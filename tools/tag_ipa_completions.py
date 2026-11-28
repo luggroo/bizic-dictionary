@@ -14,7 +14,7 @@ VARIETIES = {"北部": 1, "南部": 2}
 
 
 def ipa_key(text):
-    return unicodedata.normalize("NFC", "".join(text.split()).replace("g", "ɡ"))
+    return unicodedata.normalize("NFC", "".join(text.split()).replace("u̵", "ʉ").replace("g", "ɡ"))
 
 
 def glosses(text):
@@ -59,6 +59,7 @@ def main():
         if row.startswith("#") or not row:
             continue
         form, gloss = row.split("\t")[-2:]
+        form = form.replace("u̵", "ʉ")
         mask = matches[ipa_key(form), gloss]
         if not mask:
             parts = glosses(gloss) - {gloss}
