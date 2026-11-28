@@ -237,7 +237,7 @@ def read_android_snapshot(archive=ARCHIVE, pin=PIN, branding=None):
             files[name] = (branding / name).read_bytes()
         for name in files:
             if name.endswith((".html", ".webmanifest")):
-                files[name] = files[name].replace(b"?v=yangque1", b"?v=yangque-k01")
+                files[name] = re.sub(rb"\?v=(?:yangque1|yangque-k01)(?![A-Za-z0-9_-])", b"?v=yangque-k01-191822", files[name])
     manifest = json.loads(files[MANIFEST])
     manifest["files"] = [
         {**record, "size": len(files[record["path"]]), "sha256": sha256(files[record["path"]])}

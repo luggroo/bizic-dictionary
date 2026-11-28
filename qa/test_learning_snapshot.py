@@ -94,7 +94,7 @@ class LearningSnapshotTest(unittest.TestCase):
         root = self.output / "learning"
         for name in ("yangque-logo.svg", "icon.svg"):
             self.assertEqual((root / name).read_bytes(), (branding / name).read_bytes())
-        self.assertIn(b"?v=yangque-k01", (root / "index.html").read_bytes())
+        self.assertIn(b"?v=yangque-k01-191822", (root / "index.html").read_bytes())
         inventory = {r["path"]: r for r in json.loads((root / MANIFEST).read_bytes())["files"]}
         for name in ("yangque-logo.svg", "icon.svg", "index.html"):
             data = (root / name).read_bytes()
