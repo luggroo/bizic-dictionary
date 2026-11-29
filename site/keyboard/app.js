@@ -259,6 +259,7 @@ function submit(value,remainder='',units,choice,previous=editorContext()){
   const old=output.value;
   const formatted=bracketHanUnits(core.space(value,old.charCodeAt(start-1)||0,old.charCodeAt(end)||0),units);
   const spaced=formatted.text;
+  if(!demoActive && !remainder)output.focus({preventScroll:true});
   output.setRangeText(spaced,start,end,'end',formatted.units);
   if(end===old.length)output.scrollTop=output.scrollHeight;
   editRevision++;
@@ -271,6 +272,7 @@ function submit(value,remainder='',units,choice,previous=editorContext()){
   const sound=closed?'<s>':choice?.sound||'';
   committedContext=ids||sound?{at,ids,sound}:null;
   count();change(remainder); saveSiteNote();
+  if(!demoActive && remainder)draft.focus({preventScroll:true});
 }
 function count(){$('count').textContent=Array.from(output.value).length+' 字符'}
 function saveSiteNote(){try{sessionStorage.setItem('tujia-site-note',output.value)}catch{}}
@@ -657,24 +659,41 @@ output.addEventListener('keydown',event=>{
   if(mode===3 ? !(window.keyboardIPA?.acceptsKey(event.key)||/^[\p{Script=Latin}\p{M}¹²³⁴⁵'’-]$/u.test(event.key)) : !/^[A-Za-z'āáǎàēéěèīíǐìōóǒòūúǔù]$/u.test(event.key))return;
   event.preventDefault();editKey(event.key.toLowerCase());draft.focus({preventScroll:true});
 });
-function editKey(key){
-  if(key==='⌫'&&!draft.value){
-    let from=output.selectionStart;const to=output.selectionEnd;
-    if(from===to && from){
-      const before=output.value.slice(0,from), pair=before.match(/˻\p{Script=Han}{2}˼$/u);
-      from-=pair?pair[0].length:Array.from(before).at(-1).length;
+function deleteBackward(){
+  if(demoActive)takeOver();
+  if(draft.value){
+    let start=draft.selectionStart;
+    const end=draft.selectionEnd;
+    if(start===end){
+      start=(mode===3?window.keyboardIPA?.backspaceStart(draft.value,start):undefined)??previousGraphemeStart(draft.value,start);
     }
-    if(from!==to){output.setRangeText('',from,to,'end');output.dispatchEvent(new Event('input'))}
+    if(start!==end){draft.setRangeText('',start,end,'end');change(draft.value)}
     return;
   }
-  let a=draft.selectionStart,b=draft.selectionEnd;
-  if(key==='⌫' && a===b)a=(mode===3?window.keyboardIPA?.backspaceStart(draft.value,a):undefined)??Math.max(0,a-1);
-  draft.setRangeText(key==='⌫'?'':key,a,b,'end');
-  drafts[draftSlot()]=draft.value;candidates();
+  const [start,end]=noteDeletionRange(output.value,output.selectionStart,output.selectionEnd);
+  if(start!==end){
+    output.setRangeText('',start,end,'end');
+    output.dispatchEvent(new Event('input'));
+  }
+}
+for(const field of [draft,output]){
+  field.addEventListener('keydown',event=>{
+    if(event.key!=='Backspace'||event.isComposing||event.ctrlKey||event.metaKey||event.altKey)return;
+    event.preventDefault();deleteBackward();
+  });
+  field.addEventListener('beforeinput',event=>{
+    if(event.inputType!=='deleteContentBackward'||event.isComposing||!event.cancelable)return;
+    event.preventDefault();deleteBackward();
+  });
+}
+function editKey(key){
+  draft.setRangeText(key,draft.selectionStart,draft.selectionEnd,'end');
+  change(draft.value);
   draft.focus({preventScroll:true});
 }
-$('noteBackspace').addEventListener('pointerdown',event=>event.preventDefault());
-$('noteBackspace').onclick=()=>editKey('⌫');
+// Prevent mouse focus from leaving the editor without suppressing touch clicks in WebKit.
+$('noteBackspace').addEventListener('mousedown',event=>event.preventDefault());
+$('noteBackspace').onclick=deleteBackward;
 const pinyinTones=[['ˉ','\u0304'],['ˊ','\u0301'],['ˇ','\u030c'],['ˋ','\u0300']];
 function pinyinVowelRun(value,cursor){
   const before=value.slice(0,cursor);

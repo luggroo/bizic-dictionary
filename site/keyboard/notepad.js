@@ -19,6 +19,24 @@ function bracketHanUnits(text,units){
   parts.push(text.slice(at+joined.length));
   return {text:parts.join(''),units:parts};
 }
+const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter():null;
+function previousGraphemeStart(value,cursor){
+  if(!cursor)return 0;
+  if(graphemes)return graphemes.segment(value).containing(cursor-1).index;
+  return value.slice(0,cursor).match(/(?:[^\p{M}]\p{M}*|\p{M}+)$/u)?.index??cursor-1;
+}
+function noteDeletionRange(value,start,end){
+  if(start===end)start=previousGraphemeStart(value,start);
+  if(start!==end){
+    // The brackets and the two Han characters make up one written syllable.
+    for(const match of value.matchAll(/˻\p{Script=Han}{2}˼/gu)){
+      const from=match.index,to=from+match[0].length;
+      if(from>=end)break;
+      if(to>start){start=Math.min(start,from);end=Math.max(end,to)}
+    }
+  }
+  return [start,end];
+}
 function installNoteEditor(el){
   if(!el.isContentEditable || !document.createRange)return;
   let text='',groups=[],start=0,end=0;
