@@ -63,16 +63,17 @@
     const marked=form.includes(vowelMark)?form.replace(vowelMark,''):form+vowelMark;
     return (text.slice(0,index)+marked+text.slice(index+form.length)).normalize('NFC');
   }
+  function shortcutAt(raw){
+    return raw.match(/^:[1-5]{2}/)?.[0]??tokens.find(token=>raw.startsWith(token));
+  }
   function convert(raw) {
     let output='';
     for(let i=0;i<raw.length;){
       const rest=raw.slice(i);
       if(rest[0]==='|'){i++;continue;}
       if(rest[0]==='~'){output=toggleNasal(output);i++;continue;}
-      const tone=rest.match(/^:([1-5]{2})/);
-      if(tone){output+=superscript(tone[1]);i+=tone[0].length;continue;}
-      const token=tokens.find(t=>rest.startsWith(t));
-      if(token){output+=codes[token];i+=token.length;continue;}
+      const token=shortcutAt(rest);
+      if(token){output+=codes[token]??superscript(token.slice(1));i+=token.length;continue;}
       output+=raw[i++];
     }
     return output.normalize('NFC');
@@ -81,10 +82,16 @@
   function readingTone(value,cursor=value.length){return scheme==='ascii' && /:([1-5])?$/.test(value.slice(0,cursor));}
   function backspaceStart(value,cursor){
     const before=value.slice(0,cursor);
-    if(scheme!=='ascii'||!before.endsWith('|'))return Math.max(0,cursor-1);
-    const segment=before.slice(0,-1).split('|').at(-1);
-    const token=segment.match(/:[1-5]{2}$/)?.[0]||tokens.find(code=>segment.endsWith(code))||Array.from(segment).at(-1)||'';
-    return cursor-1-token.length;
+    if(scheme==='chart'&&/[¹²³⁴⁵]{2}$/u.test(before))return cursor-2;
+    if(scheme!=='ascii'||!before.endsWith('|'))return previousGraphemeStart(value,cursor);
+    const end=cursor-1,start=before.slice(0,end).lastIndexOf('|')+1;
+    // Follow the same left-to-right parsing as the preview for delimited keys.
+    for(let at=start;at<end;){
+      const token=shortcutAt(value.slice(at,end));
+      if(token && at+token.length===end)return at;
+      at+=token?.length??1;
+    }
+    return Math.max(start,previousGraphemeStart(value,end));
   }
   window.keyboardIPA={fromDraft,readingTone,backspaceStart,acceptsKey(key){
     return scheme==='ascii' && (/^[~:|^]$/.test(key)||(/^[1-5]$/.test(key)&&readingTone(draft.value,draft.selectionEnd)));
@@ -166,7 +173,7 @@
     try{localStorage.setItem('tujia-site-ipa-layout',scheme)}catch{}
     rebuild();candidates();
   }
-  function preserveDraft(key){key.addEventListener('pointerdown',event=>event.preventDefault());return key;}
+  function preserveDraft(key){key.addEventListener('mousedown',event=>event.preventDefault());return key;}
   function soundKey(ipa,code){
     const key=preserveDraft(button('',()=>editKey(scheme==='ascii'?(code||ipa)+'|':ipa),'key ipa-sound'));
     key.dataset.symbol=ipa;key.setAttribute('aria-label',ipa);

@@ -1,0 +1,379 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const zlib = require('node:zlib');
+const { chromium, webkit } = require('playwright');
+
+const root = path.resolve(__dirname, '../site');
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.tsv': 'text/plain', '.woff2': 'font/woff2' };
+
+function serveKeyboard() {
+  return http.createServer((req, res) => {
+    const { pathname } = new URL(req.url, 'http://localhost');
+    const file = path.resolve(root, '.' + (pathname === '/keyboard/' ? pathname + 'index.html' : pathname));
+    if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
+    try {
+      const data = fs.existsSync(file) ? fs.readFileSync(file) : zlib.gunzipSync(fs.readFileSync(file + '.gz'));
+      res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' }).end(data);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+}
+
+async function exercise(browser, url, mobile) {
+  const context = await browser.newContext({
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 },
+    isMobile: mobile,
+    hasTouch: mobile,
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+
+  const note = page.locator('#result');
+  const draft = page.locator('#draft');
+  const preview = page.locator('#preeditPreview');
+  const candidates = page.locator('#candidates .word');
+  const activate = locator => mobile ? locator.tap() : locator.click();
+  const click = selector => activate(page.locator(selector));
+  const back = () => click('#noteBackspace');
+  const physical = () => page.keyboard.press('Backspace');
+  const virtualLetter = letter => click(`#keys [data-letter="${letter}"]`);
+  const sound = symbol => click(`#ipaKeys [data-symbol="${symbol}"]`);
+  const place = (locator, from, to = from) => locator.evaluate((el, [start, end]) => {
+    el.focus();
+    el.setSelectionRange(start, end);
+  }, [from, to]);
+  // Set up text and caret fixtures, then edit through the page's real controls.
+  const seed = async (value, from = value.length, to = from) => {
+    await note.evaluate((el, text) => {
+      el.value = text;
+      el.dispatchEvent(new Event('input'));
+    }, value);
+    await place(note, from, to);
+  };
+  const expectNote = async (text, start = text.length, end = start) => {
+    assert.deepEqual(await note.evaluate(el => [el.value, el.textContent, el.selectionStart, el.selectionEnd]),
+      [text, text, start, end]);
+    assert.equal(await page.locator('#count').textContent(), `${Array.from(text).length} 字符`);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('tujia-site-note')), text);
+  };
+  const expectDraft = async (value, shown = value) => {
+    assert.equal(await draft.inputValue(), value);
+    if (shown) assert.equal(await preview.locator('.pending-text').textContent(), shown);
+    else assert.equal(await preview.isVisible(), false);
+  };
+
+  const cases = [
+    ['typing-mode candidates update as physical and screen Backspace edit a draft', async () => {
+      await seed('左边');
+      await page.keyboard.type('bizika');
+      assert(await candidates.filter({ hasText: '土家族' }).count());
+      await back();
+      await expectDraft('bizik');
+      assert.equal(await candidates.first().locator('strong').textContent(), 'bizik');
+      await physical();
+      await expectDraft('bizi');
+      await expectNote('左边');
+    }],
+    ['physical Backspace still edits the draft after moving the note caret', async () => {
+      await seed('甲乙');
+      await page.keyboard.type('go');
+      await place(note, 1);
+      await physical();
+      await expectDraft('g');
+      await expectNote('甲乙', 1);
+      await physical();
+      await expectDraft('');
+      await physical();
+      await expectNote('乙', 0);
+    }],
+    ['a selected range in the draft is deleted and the caret stays in place', async () => {
+      await seed('甲');
+      await page.keyboard.type('abcd');
+      await place(draft, 1, 3);
+      await back();
+      await expectDraft('ad');
+      assert.equal(await draft.evaluate(el => el.selectionStart), 1);
+      await physical();
+      await expectDraft('d');
+      await physical();
+      await expectDraft('d');
+      await expectNote('甲');
+    }],
+    ['the empty draft passes physical Backspace through after a number-key commit', async () => {
+      await seed('');
+      await page.keyboard.type('go');
+      await page.keyboard.press('1');
+      await expectNote('go');
+      await physical();
+      await expectNote('g');
+      await physical();
+      await expectNote('');
+    }],
+    ['clicking or tapping a candidate leaves Backspace ready to edit the committed note', async () => {
+      await seed('');
+      await page.keyboard.type('go');
+      await activate(candidates.first());
+      await expectNote('go');
+      await physical();
+      await expectNote('g');
+    }],
+    ['a physical Backspace on the empty draft can edit a selected range in the note', async () => {
+      await seed('甲乙丙丁', 1, 3);
+      await draft.focus();
+      await physical();
+      await expectNote('甲丁', 1);
+    }],
+    ['screen Backspace uses the note caret after a mid-note draft is committed', async () => {
+      await seed('甲乙甲乙', 2);
+      await virtualLetter('a');
+      await page.keyboard.press('1');
+      await expectNote('甲乙a甲乙', 3);
+      await back();
+      await expectNote('甲乙甲乙', 2);
+      await back();
+      await expectNote('甲甲乙', 1);
+    }],
+    ['screen Backspace removes only selected note text and is a no-op at its start', async () => {
+      await seed('甲乙丙丁', 1, 3);
+      await back();
+      await expectNote('甲丁', 1);
+      await place(note, 0);
+      await back();
+      await physical();
+      await expectNote('甲丁', 0);
+    }],
+    ['plain note edits retain the caret across repeated text and newlines', async () => {
+      await seed('甲甲\n甲甲', 3);
+      await physical();
+      await expectNote('甲甲甲甲', 2);
+      await back();
+      await expectNote('甲甲甲', 1);
+      await page.keyboard.press('Enter');
+      await expectNote('甲\n甲甲', 2);
+      await physical();
+      await expectNote('甲甲甲', 1);
+    }],
+    ['pinyin tone marks stay with the vowel, including decomposed accents', async () => {
+      await seed('甲');
+      await page.keyboard.type('ba');
+      await activate(page.locator('#toneKeys button').nth(1));
+      await expectDraft('bá');
+      await back();
+      await expectDraft('b');
+      await page.keyboard.insertText('a\u0304');
+      await physical();
+      await expectDraft('b');
+      await expectNote('甲');
+    }],
+    ['Han output supports deleting a partial draft and then committed characters', async () => {
+      await seed('');
+      await click('#kbMore');
+      await click('#menuHan');
+      for (const letter of 'bizikaa') await virtualLetter(letter);
+      await back();
+      await expectDraft('bizika');
+      await activate(candidates.filter({ hasText: '土家族' }).first());
+      await expectNote('秘兹佧');
+      await physical();
+      await expectNote('秘兹');
+    }],
+    ['committing a prefix leaves the suffix ready for Backspace', async () => {
+      await seed('');
+      await click('#kbMore');
+      await click('#menuHan');
+      await draft.fill('marmardiexhxif');
+      await activate(candidates.filter({ hasText: '麻麻爹' }).first());
+      await expectNote('麻麻爹');
+      await expectDraft('hxif');
+      await physical();
+      await expectDraft('hxi');
+      await expectNote('麻麻爹');
+      await back();
+      await back();
+      await back();
+      await physical();
+      await expectNote('麻麻');
+    }],
+    ['Ye spelling accepts alternating Backspace controls after candidate commit', async () => {
+      await seed('');
+      await click('#kbMore');
+      await click('#menuSpell');
+      await draft.fill('bizika');
+      await activate(candidates.filter({ hasText: '土家族' }).first());
+      await expectNote('bifzixkar');
+      await back();
+      await physical();
+      await expectNote('bifzixk');
+    }],
+    ['a bracketed two-character spelling deletes as one syllable', async () => {
+      await seed('甲乙', 1);
+      await click('#kbMore');
+      await click('#menuHan');
+      await draft.fill('kir');
+      await activate(candidates.filter({ has: page.getByText('˻克移˼', { exact: true }) }).first());
+      await expectNote('甲˻克移˼乙', 5);
+      assert.equal(await note.locator('.joined-han').textContent(), '克移');
+      await physical();
+      await expectNote('甲乙', 1);
+      await seed('甲˻克移˼乙', 4);
+      await back();
+      await expectNote('甲乙', 1);
+      await seed('甲˻克移˼乙', 3, 4);
+      await physical();
+      await expectNote('甲乙', 1);
+    }],
+    ['tone and nasal combining marks and emoji sequences stay intact in the note', async () => {
+      await seed('甲a\u0301ɤ\u0303👨‍👩‍👧‍👦🇺🇸');
+      await back();
+      await expectNote('甲a\u0301ɤ\u0303👨‍👩‍👧‍👦');
+      await physical();
+      await expectNote('甲a\u0301ɤ\u0303');
+      await back();
+      await expectNote('甲a\u0301');
+      await physical();
+      await expectNote('甲');
+    }],
+    ['IPA chart handles a two-digit tone and a decomposed nasal vowel', async () => {
+      await seed('');
+      await click('#ipaMode');
+      await sound('ɤ');
+      await click('#ipa-nasal');
+      await sound('⁵⁵');
+      await expectDraft('ɤ̃⁵⁵');
+      await physical();
+      await expectDraft('ɤ̃');
+      await back();
+      await expectDraft('');
+    }],
+    ['IPA shortcuts remove one complete screen key and keep manual codes editable', async () => {
+      await seed('');
+      await click('#ipaMode');
+      await click('#ipa-shortcuts');
+      await sound('kʰ');
+      await sound('ɤ');
+      await click('#ipa-nasal');
+      await sound('⁵⁵');
+      await expectDraft('kh|eo|~|:55|', 'kʰɤ̃⁵⁵');
+      await physical();
+      await expectDraft('kh|eo|~|', 'kʰɤ̃');
+      await back();
+      await expectDraft('kh|eo|', 'kʰɤ');
+      await physical();
+      await expectDraft('kh|', 'kʰ');
+      await back();
+      await expectDraft('');
+      await draft.focus();
+      await page.keyboard.type('kh');
+      await physical();
+      await expectDraft('k');
+    }],
+    ['IPA shortcuts use the same token boundaries for conversion and deletion', async () => {
+      await seed('');
+      await click('#ipaMode');
+      await click('#ipa-shortcuts');
+      await draft.focus();
+      await page.keyboard.type('gng|a');
+      await place(draft, 4);
+      await back();
+      await expectDraft('ga', 'ɡa');
+      await place(draft, 0);
+      await page.keyboard.type('ngh|');
+      await physical();
+      await expectDraft('ngga', 'ŋɡa');
+    }],
+    ['switching modes preserves and deletes only the active draft', async () => {
+      await seed('甲');
+      await virtualLetter('a');
+      await click('#ipaMode');
+      await sound('ɤ');
+      await back();
+      await expectDraft('');
+      await click('#typeMode');
+      await expectDraft('a');
+      await back();
+      await expectNote('甲');
+    }],
+    ['backward beforeinput deletes without a physical keydown', async () => {
+      await seed('甲乙', 1);
+      const nativeDelete = locator => locator.evaluate(el => !el.dispatchEvent(new InputEvent('beforeinput', {
+        cancelable: true, bubbles: true, inputType: 'deleteContentBackward'
+      })));
+      assert.equal(await nativeDelete(note), true);
+      await expectNote('乙', 0);
+      await virtualLetter('a');
+      assert.equal(await nativeDelete(draft), true);
+      await expectDraft('');
+    }],
+    ['system composition and unrelated controls are left to the browser', async () => {
+      await seed('甲乙');
+      const outcome = await note.evaluate(el => el.dispatchEvent(new InputEvent('beforeinput', {
+        cancelable: true, bubbles: true, isComposing: true, inputType: 'deleteContentBackward'
+      })));
+      assert.equal(outcome, true);
+      await expectNote('甲乙');
+      const copy = page.locator('#copyNote');
+      await copy.focus();
+      await physical();
+      assert.equal(await copy.evaluate(el => el === document.activeElement), true);
+      await expectNote('甲乙');
+    }],
+    ['reloading retains only the updated note', async () => {
+      await seed('甲乙');
+      await back();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      assert.equal(await note.textContent(), '甲');
+      await expectDraft('');
+    }]
+  ];
+
+  const failures = [];
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    for (const [name, run] of cases) {
+      await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      try {
+        await run();
+        console.log(`PASS [${mobile ? 'touch' : 'desktop'}] ${name}`);
+      } catch (error) {
+        failures.push(name);
+        console.error(`FAIL [${mobile ? 'touch' : 'desktop'}] ${name}\n${error.message}`);
+      }
+    }
+    assert.deepEqual(errors, [], 'unexpected page errors');
+    return failures.length;
+  } finally {
+    await context.close();
+  }
+}
+
+async function main() {
+  const engine = process.env.BROWSER || 'chromium';
+  const executablePath = process.env.CHROMIUM_EXECUTABLE ||
+    ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(file => fs.existsSync(file));
+  const browser = await (engine === 'webkit' ? webkit : chromium).launch(
+    engine === 'webkit' ? {} : { executablePath, args: ['--no-sandbox'] });
+  const server = process.env.BASE_URL ? null : serveKeyboard();
+  try {
+    if (server) await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const base = process.env.BASE_URL || 'http://127.0.0.1:' + server.address().port + '/';
+    const url = new URL('keyboard/', base).href;
+    const results = await Promise.all([exercise(browser, url, false), exercise(browser, url, true)]);
+    console.log(`${engine}: ${results[0] + results[1]} failures`);
+    process.exitCode = results.some(Boolean) ? 1 : 0;
+  } finally {
+    await browser.close();
+    if (server) server.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
