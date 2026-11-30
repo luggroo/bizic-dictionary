@@ -71,6 +71,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private static final int HAND_EDIT_ROW_DP = 52;
     static final int SPELL = 0, HAN = 1;
     private static final int HAND = 2, IPA = 4;
+    private static final String CHINESE_LOOKUP_LABEL = "打汉语出土家语";
     private static final int INK = 0xff392b27, MUTED = 0xff745950, RED = 0xffab3929;
     private static final int CORRECTION = 0xff246346;
     private static final int PAPER = 0xfffffaf5, BOARD = 0xfffae9df, HEADER = 0xfffff1e8;
@@ -615,7 +616,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         if (mode != IPA) {
             boolean checked = KeyboardSettings.chineseReverse(this);
-            key(menuRow(false), (checked ? "☑ " : "☐ ") + "汉语反查", "汉语反查", 1,
+            key(menuRow(false), (checked ? "☑ " : "☐ ") + CHINESE_LOOKUP_LABEL, CHINESE_LOOKUP_LABEL, 1,
                     KeyLook.TAB, checked, () -> {
                         HandAnchor before = strokeAnchor == null ? null : handAnchor();
                         boolean sameStroke = before != null && strokeAnchor.matches(before);
@@ -2306,7 +2307,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             String fullText = group != null ? (group.primary.meanings.isEmpty() ? "" : group.primary.fullMeanings()) : hasMeaning(c) ? c.meaning : "";
             boolean mixed = c.handPrefixLength > 0;
             if (hasCompletedHandMeaning(c)) fullText = c.meaning;
-            String hint = c.chineseReverse ? "汉语反查 " : mixed ? "更正并续写 " : nextSound ? "下一音节 " : wordCompletions.contains(c) ? (mode == HAND ? "续写 " : "补全 ") :
+            String hint = c.chineseReverse ? CHINESE_LOOKUP_LABEL + " " : mixed ? "更正并续写 " : nextSound ? "下一音节 " : wordCompletions.contains(c) ? (mode == HAND ? "续写 " : "补全 ") :
                     wordHints.contains(c) ? "联想 " : "";
             TextView gloss;
             if (group != null && group.primary.shortMeanings.size() > 1) {

@@ -32,7 +32,7 @@ final class KeyboardSettings {
     }
 
     static boolean chineseReverse(Context context) {
-        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(CHINESE_REVERSE, false);
+        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(CHINESE_REVERSE, true);
     }
 
     static void setChineseReverse(Context context, boolean enabled) {
