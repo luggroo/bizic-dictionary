@@ -24,12 +24,13 @@ final class NativeCore {
         return text.getBytes(StandardCharsets.UTF_8);
     }
 
-    static native long loadLexicon(byte[] data, byte[] ngrams, byte[] syllableBigrams, byte[] syllableSenses, byte[] readings) throws IOException;
+    static native long loadLexicon(byte[] data, byte[] ngrams, byte[] syllableBigrams, byte[] syllableSenses,
+                                  byte[] readings, byte[] glossPinyin) throws IOException;
     static native int handwritingContextLength(long model);
     static native void freeLexicon(long model);
     static native CandidateEngine.Candidate[] lookup(long model, byte[] input, int mode, int orthography, int operation, byte[] history);
     static native boolean matchesSpellingPrefix(byte[] input, byte[] ye, byte[] marked, boolean allowYe);
-    static native int scoreHandwritingPrefix(long model, byte[] glyphs);
+    static native int scoreHandwritingPrefix(long model, byte[] glyphs, boolean includeChineseGlosses);
     static native String suffix(byte[] draft, int consumedUTF16);
     static native String space(byte[] candidate, char before, char after);
 

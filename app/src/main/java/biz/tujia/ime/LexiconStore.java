@@ -40,8 +40,10 @@ final class LexiconStore {
                  InputStream senses = app.getAssets().open("syllable_senses.tsv");
                  InputStream readings = Handwriting.ENABLED ? app.getAssets().open("handwriting-readings.tsv") : null;
                  InputStream ipa = app.getAssets().open("handwriting-ipa.tsv");
-                 InputStream tones = Handwriting.ENABLED ? app.getAssets().open("handwriting-tones.tsv") : null) {
-                result = new CandidateEngine(new java.io.SequenceInputStream(words, northern), ngrams, syllables, senses, readings, ipa, tones);
+                 InputStream tones = Handwriting.ENABLED ? app.getAssets().open("handwriting-tones.tsv") : null;
+                 InputStream glossPinyin = app.getAssets().open("gloss-pinyin.tsv")) {
+                result = new CandidateEngine(new java.io.SequenceInputStream(words, northern), ngrams, syllables, senses,
+                        readings, ipa, tones, glossPinyin);
             } catch (IOException | RuntimeException | LinkageError failure) {
                 Log.e("TujiaIME", "Could not load bundled dictionary", failure);
                 result = null;

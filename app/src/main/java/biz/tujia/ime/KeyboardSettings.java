@@ -7,6 +7,7 @@ final class KeyboardSettings {
     private static final String FILE = "keyboard";
     private static final String TONE_MARKS = "spelling_tone_marks";
     private static final String IPA_DIALECTS = "ipa_completion_dialects";
+    private static final String CHINESE_REVERSE = "chinese_reverse_lookup";
 
     private static final String CRASH_RECORDING = "attach_keyboard_actions";
 
@@ -28,6 +29,14 @@ final class KeyboardSettings {
     static void setPersonalLearning(Context context, boolean enabled) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
                 .putBoolean("personal_learning", enabled).apply();
+    }
+
+    static boolean chineseReverse(Context context) {
+        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(CHINESE_REVERSE, false);
+    }
+
+    static void setChineseReverse(Context context, boolean enabled) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(CHINESE_REVERSE, enabled).apply();
     }
 
     private KeyboardSettings() { }

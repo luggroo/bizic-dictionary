@@ -34,6 +34,7 @@ struct Candidate {
     int handPrefixLength = 0;
     // Appending the candidate completes a word with an unchanged, nonempty written prefix.
     bool exactHandCompletion = false;
+    bool chineseReverse = false;
 };
 
 bool matchesSpellingPrefix(const std::string& input, const std::string& ye, const std::string& marked, bool allowYe = true);
@@ -42,11 +43,14 @@ class Lexicon {
 public:
     explicit Lexicon(const std::string& tsv, const std::string& ngrams = {},
                      const std::string& syllableBigrams = {}, const std::string& syllableSenses = {},
-                     const std::string& handwritingReadings = {});
+                     const std::string& handwritingReadings = {}, const std::string& glossPinyin = {});
     ~Lexicon();
 
     std::vector<Candidate> lookup(const std::string& input, Mode mode,
                                   Orthography orthography = Orthography::Ye) const;
+    // For typing, consume the complete draft. For handwriting, consume a Han suffix at the caret.
+    std::vector<Candidate> reverseChinese(const std::string& input, Mode output, Orthography style,
+                                          const std::string& history, bool handwritten) const;
     std::vector<Candidate> handwritingReadings(const std::string& han, Orthography style, const std::string& readings) const;
     std::vector<Candidate> spellingOnSpace(const std::string& input, Orthography style) const;
 
@@ -57,7 +61,7 @@ public:
     int handwritingContextLength() const;
     std::vector<Candidate> nextSyllables(const std::string& context, Orthography style) const;
     std::vector<Candidate> nextSyllables(const std::string& context, Mode output, Orthography style) const;
-    int scoreHandwritingPrefix(const std::string& glyphs) const;
+    int scoreHandwritingPrefix(const std::string& glyphs, bool includeChineseGlosses = false) const;
     std::vector<Candidate> spellingCompletions(const std::string& prefix, const std::string& previousIds,
                                                Mode output, Orthography style) const;
     std::vector<Candidate> nextWords(const std::string& previousIds, Mode output, Orthography style) const;

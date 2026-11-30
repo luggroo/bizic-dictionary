@@ -61,7 +61,7 @@ def project(shards):
         kept = []
         for lineno, line in enumerate(text.splitlines(keepends=True), 1):
             fields = line.rstrip("\r\n").split("\t")
-            if not line.strip() or line.startswith("#") or fields[0] in ("id", "syllable"):
+            if not line.strip() or line.startswith("#") or fields[0] in ("id", "syllable", "han"):
                 kept.append(line)
                 continue
             if name in WORD_FILES:
@@ -71,6 +71,9 @@ def project(shards):
                     omitted_ids.add(fields[0])
                 else:
                     retained_ids.add(fields[0])
+            elif name == "gloss-pinyin.tsv":
+                terms = matches(fields[:1])
+                exempt = is_tima(fields[:1])
             else:
                 terms = matches(fields[-1:] if name == "ipa-completions.tsv" else fields[1:2] + fields[3:4])
                 exempt = is_tima(fields)
@@ -93,7 +96,8 @@ def asset_files(typing_only):
         paths.update({p.relative_to(HANDWRITING).as_posix(): p
                       for p in HANDWRITING.rglob("*") if p.is_file()})
     projected, audit, removed_ids = project({name: paths[name].read_text()
-                                             for name in (*WORD_FILES, "ipa-completions.tsv", "syllable_senses.tsv")})
+                                             for name in (*WORD_FILES, "ipa-completions.tsv", "syllable_senses.tsv",
+                                                          "gloss-pinyin.tsv")})
     ngrams = paths["ngrams.tsv"].read_text().splitlines(keepends=True)
     projected["ngrams.tsv"] = "".join(
         line for line in ngrams if not removed_ids.intersection(
