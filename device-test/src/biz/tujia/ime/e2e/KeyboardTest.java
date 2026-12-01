@@ -1440,7 +1440,7 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     void longPressHandForm(String value) {
-        Card item = visibleForm(value);
+        Card item = findPagedCard(value, false);
         long start = SystemClock.uptimeMillis();
         inject(start, MotionEvent.ACTION_DOWN, item.bounds.centerX(), item.bounds.centerY());
         SystemClock.sleep(ViewConfiguration.getLongPressTimeout() + 250);
