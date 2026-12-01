@@ -709,6 +709,9 @@ struct Lexicon::Impl {
     const std::vector<VerbPattern> verbPatterns = {
         {"要","了","yao","le","hur","hux","hu","胡"},
         {"正在","","zhengzai","","lax","lar","la","啦"},
+        {"在","","zai","","lax","lar","la","啦"},
+        {"","着","","zhe","box","bor","bo","啵"},
+        {"","倒","","dao","box","bor","bo","啵"},
         {"","过","","guo","box-lax","bor-lar","bo-la","啵啦"},
         {"","了","","le","liex","lier","lie","嘞"}
     };
@@ -944,8 +947,9 @@ struct Lexicon::Impl {
             }
         }
         for (const auto& gloss : glossEntries) {
+            const auto& keyedGloss = gloss.first;
             if (std::none_of(gloss.second.begin(), gloss.second.end(), [&](size_t id) {
-                    return verbIds.count(entries[id].id);
+                    return verbStem(id, keyedGloss);
                 })) continue;
             for (const auto& pattern : verbPatterns) {
                 Query phrase;
@@ -1539,6 +1543,34 @@ struct Lexicon::Impl {
         return c;
     }
 
+    // Phrase composition uses a complete lexical label. A display definition
+    // can list alternatives or contain editorial material inside a word.
+    bool verbStem(size_t id, const std::string& gloss) const {
+        const auto& entry = entries[id];
+        if (!verbIds.count(entry.id)) return false;
+        if (entry.meaning == gloss) return true;
+        if (entry.shortMeaning != gloss) return false;
+        // Allow an independently stored short gloss only when it is also
+        // a whole, unannotated item of the original definition.
+        std::u32string item;
+        int depth = 0;
+        auto target = dictionaryScalars(gloss);
+        for (auto ch : dictionaryScalars(entry.meaning)) {
+            if (ch == U'(' || ch == U'（') ++depth;
+            if (!depth && std::u32string_view(U"、，,；;／/").find(ch) != std::u32string_view::npos) {
+                if (item == target) return true;
+                item.clear();
+            } else {
+                item.push_back(ch);
+            }
+            if (ch == U')' || ch == U'）') {
+                if (depth == 0) return false;
+                --depth;
+            }
+        }
+        return !depth && item == target;
+    }
+
     struct ReverseMatch {
         // IDs in Tujia output order. A composed phrase can supply several IDs for one source span.
         WordIds words;
@@ -1548,7 +1580,7 @@ struct Lexicon::Impl {
     };
 
     std::vector<Candidate> reverseExact(const std::string& input, Mode output, Orthography style,
-                                          const std::string& history, bool handwritten) const {
+                                          const std::string& history, bool handwritten, bool verbsOnly = false) const {
         Query q;
         if (!q.read(input) || q.scalars.empty()) return {};
         std::vector<ReverseMatch> matches;
@@ -1556,6 +1588,7 @@ struct Lexicon::Impl {
             const auto found = glossEntries.find(han);
             if (found == glossEntries.end()) return;
             for (auto id : found->second) {
+                if (verbsOnly && !verbStem(id, han)) continue;
                 if (output == Mode::Han && entries[id].han.empty()) continue;
                 matches.push_back({{id}, found->first, consumed, frequency});
             }
@@ -1616,7 +1649,7 @@ struct Lexicon::Impl {
             Candidate c = match.words.size() == 1 ? lexical(match.words.front(), output, style, match.consumed)
                     : joined(match.words, output, style, match.consumed, "");
             if (!visible.insert(c.text + '\t' + std::string(match.gloss)).second) continue;
-            if (countScalars(match.gloss) <= 6) c.shortMeaning = match.gloss;
+            if (verbsOnly || countScalars(match.gloss) <= 6) c.shortMeaning = match.gloss;
             c.plainHanLoan = false;
             c.chineseReverse = true;
             out.push_back(std::move(c));
@@ -1649,7 +1682,7 @@ struct Lexicon::Impl {
                 auto stem = key.substr(pre.size(),key.size()-pre.size()-post.size());
                 Query stemQuery;
                 stemQuery.read(stem);
-                for (auto c : reverseExact(stem,output,style,history,handwritten)) {
+                for (auto c : reverseExact(stem,output,style,history,handwritten,true)) {
                     if (!verbIds.count(c.lexemeIds) || (handwritten && c.consumed != stemQuery.utf16At.back())) continue;
                     c.meaning = c.shortMeaning = pattern.before + (handwritten ? stem : c.shortMeaning) + pattern.after;
                     c.consumed = consumed;

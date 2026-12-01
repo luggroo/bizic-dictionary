@@ -61,7 +61,7 @@ final class VerbEndings {
         if (boundary < 0) return "";
         String suffix = word.substring(boundary + 1);
         if (suffix.equals("bola") || suffix.equals("boxlax") || suffix.equals("borlar")) return "bo-la";
-        for (String base : Arrays.asList("hu","la","lie"))
+        for (String base : Arrays.asList("hu","la","lie","bo"))
             if (suffix.equals(base) || suffix.equals(base+"x") || suffix.equals(base+"r")) return base;
         return "";
     }
