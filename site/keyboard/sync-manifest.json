@@ -6,7 +6,7 @@
     "shared/src/lexicon.cpp": "f939b83071c5c81a005a82c57bc218fd3ed6ccc878b6482268e01d80bdcb3b1f",
     "tools/web-demo/embed-core.py": "ff56c8dcb5fd2b4294d18ade2134dc85a0b7dbc20c6c778d8dc80e4f24b396b9",
     "tools/web-demo/ui/core-runtime.js": "72fc6f89cc2989574f7d70eb55f6390119bd8d8aac2c5aa17386c1230ff71e11",
-    "app/src/main/java/biz/tujia/ime/TujiaIme.java": "fddf53552ca825d50e4101bb91683a098e68a7668cda0d59319fac7bdb64862b",
+    "app/src/main/java/biz/tujia/ime/TujiaIme.java": "4cc85bfb2c6c9ff9859085c4dbaaf243e83619e16305def94a390ab41c9afae4",
     "app/src/main/java/biz/tujia/ime/VerbEndings.java": "1c30050d0a3e0fcbfac5dfa8649be799c44d6394bd1fef2102a5d236e230da19",
     "app/src/main/java/biz/tujia/ime/KeyboardSettings.java": "5c99705534d8341a98adc4e9b2b77f114e1b0fdf1df6ba127f68fec5030dacfc",
     "app/src/main/assets/verb-hosts.tsv": "b35845c28e9c674575cab8aeebc35d646053a8ee6349eabef440f013e71188d1",

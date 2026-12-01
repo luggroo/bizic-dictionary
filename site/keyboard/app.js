@@ -296,7 +296,9 @@ count();
 const copyNote=$('copyNote');
 let copyNoteTimer;
 copyNote.onclick=async()=>{
-  const text=output.value;
+  const value=output.value, pending=preeditText();
+  const text=pending?value.slice(0,output.selectionStart)+pending+value.slice(output.selectionEnd):value;
+  if(!text)return;
   let copied=false;
   try{await navigator.clipboard.writeText(text);copied=true}catch{
     const buffer=document.createElement('textarea');
@@ -538,9 +540,12 @@ function groupHandMatches(matches,romans,before){
     return item;
   });
 }
+function preeditText(){
+  return mode===3?(window.keyboardIPA?.fromDraft(draft.value)??draft.value):draft.value;
+}
 function paintPreedit(){
   const preview=$('preeditPreview');
-  const value=mode===3?(window.keyboardIPA?.fromDraft(draft.value)??draft.value):draft.value;
+  const value=preeditText();
   preview.hidden=!value;
   output.classList.toggle('is-composing',!!value);
   if(!value)return;
