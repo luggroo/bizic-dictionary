@@ -548,6 +548,7 @@ public final class Playback extends Instrumentation {
 
     private Rect appContaining(String query) {
         long end=SystemClock.uptimeMillis()+12000;
+        long scrollAt=SystemClock.uptimeMillis()+500;
         do {
             AccessibilityNodeInfo r=ui.getRootInActiveWindow();
             if (r!=null) {
@@ -563,11 +564,26 @@ public final class Playback extends Instrumentation {
                             return pos;
                         } finally { n.recycle(); }
                     }
+                    if (IME.contentEquals(r.getPackageName()) && SystemClock.uptimeMillis()>=scrollAt) {
+                        scrollSettings(r);
+                        scrollAt=SystemClock.uptimeMillis()+600;
+                    }
                 } finally { r.recycle(); }
             }
             SystemClock.sleep(65);
         } while (SystemClock.uptimeMillis()<end);
         throw new AssertionError("Missing settings control " + query);
+    }
+
+    private boolean scrollSettings(AccessibilityNodeInfo node) {
+        if (node.isScrollable() && node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return true;
+        for (int i=0;i<node.getChildCount();i++) {
+            AccessibilityNodeInfo child=node.getChild(i);
+            if (child==null) continue;
+            try { if (scrollSettings(child)) return true; }
+            finally { child.recycle(); }
+        }
+        return false;
     }
 
     private void openKeyboard(String mode) {
