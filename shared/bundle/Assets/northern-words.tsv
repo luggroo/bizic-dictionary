@@ -3006,7 +3006,7 @@ w5850	zux		站	珠			0	tujia	站	zu	zū	珠
 w5856	zuf		足够	住			0	tujia	足够	zu	zú	住		
 w5859	zuaxzix		爪	爪子			0	tujia	爪	zuazi	zuāzī	爪|子		
 stedt-rn-206166	(minrzir)xiexqix		劲				0	phonetic	劲	(minzi)xieqi	(mǐnzǐ)xiēqī			
-stedt-rn-180513	(soxper)cier		水				0	phonetic	水	(sope)cie	(sōpě)ciě			
+stedt-rn-180513	(soxper)cer		水				0	phonetic	水	(sope)ce	(sōpě)cě		(soxper)cier (sōpě)ciě	
 stedt-rn-455320	-axbax		雄性／男性后缀	阿巴			0	tujia	雄性；男性后缀	-aba	-ābā	阿|巴		
 stedt-rn-455321	-buflix		小称后缀	布里			0	tujia	小称后缀	-buli	-búlī	布|里		
 stedt-rn-455322	-diex		复数后缀	爹			0	tujia	复数后缀	-die	-diē	爹		
@@ -3126,12 +3126,12 @@ stedt-rn-288974	afzaf		跨过；迈过	啊炸			0	tujia	跨过；迈过	aza	áz�
 stedt-rn-209073	afzax		跨过沟	啊渣			0	tujia	跨过沟	aza	ázā	啊|渣		
 stedt-rn-288779	afcex		茶	啊车			0	tujia	茶	ace	ácē	啊|车		
 stedt-rn-288779@2	roxbux		茶	若补			0	tujia	茶	robu	rōbū	若|补		
-stedt-rn-373730	afciextixkux		水壶；锅				0	phonetic	水壶；锅	acietiku	áciētīkū			
+stedt-rn-373730	afcextixkux		水壶；锅	啊车体苦			0	tujia	水壶；锅	acetiku	ácētīkū	啊|车|体|苦	afciextixkux áciētīkū	
 stedt-rn-289126	afcix		喜欢	啊此			0	tujia	喜欢	aci	ácī	啊|此		
 stedt-rn-402633	afcix		喜欢	啊此			0	tujia	喜欢	aci	ácī	啊|此		
 stedt-rn-406785	afzix		传染	啊子			0	tujia	传染	azi	ázī	啊|子		
-stedt-rn-353298	afriex		声音				0	phonetic	声音	arie	áriē			
-stedt-rn-206115	afriex		嗓音；声音				0	phonetic	嗓音；声音	arie	áriē			
+stedt-rn-353298	afrex		声音	啊惹			0	tujia	声音	are	árē	啊|惹	afriex áriē	
+stedt-rn-206115	afrex		嗓音；声音	啊惹			0	tujia	嗓音；声音	are	árē	啊|惹	afriex áriē	
 stedt-rn-402922	afhxax		耙田	啊呃阿			0	tujia	耙田	ahxa	áhxā	啊|呃阿		
 stedt-rn-289027	afhxif		学习	啊诶			0	tujia	学习	ahxi	áhxí	啊|诶		
 stedt-rn-288921	afhxif		教育	啊诶			0	tujia	教育	ahxi	áhxí	啊|诶		
@@ -3150,7 +3150,7 @@ stedt-rn-211929	avlanr		粘；糊	阿栏			0	tujia	粘；糊	alan	àlǎn	阿|栏
 stedt-rn-211929@2	avlangr		粘；糊	阿栏			0	tujia	粘；糊	alang	àlǎng	阿|栏		
 stedt-rn-43350	axliex		蛋	阿咧			0	tujia	蛋	alie	āliē	阿|咧		
 stedt-rn-127225	angxbixtax		大腿	安比他			0	tujia	大腿	angbita	āngbītā	安|比|他		
-stedt-rn-394093	axsier		谁				0	phonetic	谁	asie	āsiě			
+stedt-rn-394093	axser		谁	阿色			0	tujia	谁	ase	āsě	阿|色	axsier āsiě	
 stedt-rn-425914	axjiex		饭熟了	阿姐			0	tujia	饭熟了	ajie	ājiē	阿|姐		
 stedt-rn-127264	angxngax		肝	安桠			0	tujia	肝	angnga	āngngā	安|桠		
 stedt-rn-379424	axyer		鬼；灵	阿叶			0	tujia	鬼；灵	aye	āyě	阿|叶		
@@ -3189,7 +3189,7 @@ stedt-rn-224322	axjiex		熟	阿姐			0	tujia	熟	ajie	ājiē	阿|姐
 stedt-rn-399005	axhongx		生的；未煮熟的	阿轰			0	tujia	生的；未煮熟的	ahong	āhōng	阿|轰		
 stedt-rn-224271	axhongx		生	阿轰			0	tujia	生	ahong	āhōng	阿|轰		
 stedt-rn-289268	axhongx		生	阿轰			0	tujia	生	ahong	āhōng	阿|轰		
-stedt-rn-206676	axrier		鬼；魔鬼				0	phonetic	鬼；魔鬼	arie	āriě			
+stedt-rn-206676	axrer		鬼；魔鬼	阿热			0	tujia	鬼；魔鬼	are	ārě	阿|热	axrier āriě	
 stedt-rn-288716	angxngair		弟弟	安岩			0	tujia	弟弟	angngai	āngngǎi	安|岩		
 stedt-rn-288716@2	axrexnaxdix		弟弟	阿惹哪低			0	tujia	弟弟	arenadi	ārēnādī	阿|惹|哪|低		
 stedt-rn-356835	axngaix		弟弟	阿挨			0	tujia	弟弟	angai	āngāi	阿|挨		
@@ -3328,7 +3328,7 @@ stedt-rn-454303	enrzir		来	恩直			0	tujia	来	enzi	ěnzǐ	恩|直
 stedt-rn-455225	enxgex		那里	嗯隔			0	tujia	那里	en'ge	ēn'gē	嗯|隔		
 stedt-rn-127171	enrqief		耳朵	恩怯			0	tujia	耳朵	enqie	ěnqié	恩|怯		
 stedt-rn-127173	enrqiefser		耳垢	恩怯色			0	tujia	耳垢	enqiese	ěnqiésě	恩|怯|色		
-stedt-rn-127173@2	enrqiefsier		耳垢				0	phonetic	耳垢	enqiesie	ěnqiésiě			
+stedt-rn-127173@2	enrqiefser		耳垢	恩怯色			0	tujia	耳垢	enqiese	ěnqiésě	恩|怯|色	enrqiefsier ěnqiésiě	
 stedt-rn-127172	enrqiefjixlar		耳垂	恩怯几辣			0	tujia	耳垂	enqiejila	ěnqiéjīlǎ	恩|怯|几|辣		
 stedt-rn-289145	enrzir		来	恩直			0	tujia	来	enzi	ěnzǐ	恩|直		
 stedt-rn-289145@2	enrqief		来	恩怯			0	tujia	来	enqie	ěnqié	恩|怯		
@@ -3821,14 +3821,14 @@ stedt-rn-453534	kuxzav		小山丘	苦渣			0	tujia	小山丘	kuza	kūzà	苦|渣
 stedt-rn-288809	gongx		弓（武器）	弓	公		0	tujia	弓（武器）	gong	gōng	弓		plainHanLoan
 stedt-rn-202647	gux		箍；圈	箍	古		0	tujia	箍；圈	gu	gū	箍		plainHanLoan
 stedt-rn-127250	guxcer		汗	古策			0	tujia	汗	guce	gūcě	古|策		
-stedt-rn-127250@2	guxcier		汗				0	phonetic	汗	gucie	gūciě			
+stedt-rn-127250@2	guxcer		汗	古策			0	tujia	汗	guce	gūcě	古|策	guxcier gūciě	
 stedt-rn-43406	guxcer		汗	古策			0	tujia	汗	guce	gūcě	古|策		
 stedt-rn-289169	guxlox		滚动石头等	古啰			0	tujia	滚动石头等	gulo	gūlō	古|啰		
 stedt-rn-289169@2	kuxlox		滚动石头等	苦啰			0	tujia	滚动石头等	kulo	kūlō	苦|啰		
 stedt-rn-288863	gongxluflax		公路	公路拉			0	tujia	公路	gonglula	gōnglúlā	公|路|拉		
 stedt-rn-288942	gongxnier		工业	工业	公业		0	tujia	工业	gongnie	gōngniě	工|业		plainHanLoan
 stedt-rn-288941	gongxcangx		工厂	工厂	公昌		0	tujia	工厂	gongcang	gōngcāng	工|厂		plainHanLoan
-stedt-rn-352941	guxcier		汗				0	phonetic	汗	gucie	gūciě			
+stedt-rn-352941	guxcer		汗	古策			0	tujia	汗	guce	gūcě	古|策	guxcier gūciě	
 stedt-rn-418613	guxzux		抠	古珠			0	tujia	抠	guzu	gūzū	古|珠		
 stedt-rn-433789	guxzux		抓	古珠			0	tujia	抓	guzu	gūzū	古|珠		
 stedt-rn-288915	gongxrinrgaixjif		无产阶级				0	phonetic	无产阶级	gongrin'gaiji	gōngrǐn'gāijí			
@@ -3855,8 +3855,8 @@ stedt-rn-399682	gir		热	格移			0	tujia	热	gi	gǐ	格移
 stedt-rn-424644	gir		烧荒	格移			0	tujia	烧荒	gi	gǐ	格移		
 stedt-rn-383207	gifdaxnier		大前天	格意打业			0	tujia	大前天	gidanie	gídāniě	格意|打|业		
 stedt-rn-383155	gifnix		前天	格意你			0	tujia	前天	gini	gínī	格意|你		
-stedt-rn-393192	gixziex		他们				0	phonetic	他们	gizie	gīziē			
-stedt-rn-229830	gixziexniexhur		他俩；她俩				0	phonetic	他俩；她俩	gizieniehu	gīziēniēhǔ			
+stedt-rn-393192	gixzex		他们	格以者			0	tujia	他们	gize	gīzē	格以|者	gixziex gīziē	
+stedt-rn-229830	gixzexniexhur		他俩；她俩	格以者捏胡			0	tujia	他俩；她俩	gizeniehu	gīzēniēhǔ	格以|者|捏|胡	gixziexniexhur gīziēniēhǔ	
 stedt-rn-43361	kaxtaxkex		额头	卡他客			0	tujia	额头	katake	kātākē	卡|他|客		
 stedt-rn-127157	kaxtaxkex		额头；前额	卡他客			0	tujia	额头；前额	katake	kātākē	卡|他|客		
 stedt-rn-127153	kongxnongx		脑	孔浓			0	tujia	脑	kongnong	kōngnōng	孔|浓		
@@ -3989,7 +3989,7 @@ stedt-rn-386686	lafhixsox		十三	腊黑以所			0	tujia	十三	lahiso	láhīsō
 stedt-rn-387652	lafhixwanf		十万	腊黑以旺			0	tujia	十万	lahiwan	láhīwán	腊|黑以|旺		
 stedt-rn-387652@2	lafhixwangf		十万	腊黑以旺			0	tujia	十万	lahiwang	láhīwáng	腊|黑以|旺		
 stedt-rn-386836	lafhixwor		十六	腊黑以沃			0	tujia	十六	lahiwo	láhīwǒ	腊|黑以|沃		
-stedt-rn-227127	lafhixriex		十四				0	phonetic	十四	lahirie	láhīriē			
+stedt-rn-227127	lafhixrex		十四	腊黑以惹			0	tujia	十四	lahire	láhīrē	腊|黑以|惹	lafhixriex láhīriē	
 stedt-rn-386886	lafhixnier		十七	腊黑以业			0	tujia	十七	lahinie	láhīniě	腊|黑以|业		
 stedt-rn-386636	lafhixniex		十二	腊黑以捏			0	tujia	十二	lahinie	láhīniē	腊|黑以|捏		
 stedt-rn-455051	lax		持续标记（动词后小词）	拉			0	tujia	持续标记	la	lā	拉		
@@ -4136,7 +4136,7 @@ stedt-rn-43366	lofbufsifgax		眉毛	箩布是尕			0	tujia	眉毛	lobusiga	lób�
 stedt-rn-43469	lofbufdif		嫉妒	箩布地			0	tujia	嫉妒	lobudi	lóbúdí	箩|布|地		
 stedt-rn-127158	lofbux		眼睛	箩补			0	tujia	眼睛	lobu	lóbū	箩|补		
 stedt-rn-127163	lofbuxbexcer		眼泪	箩补柏策			0	tujia	眼泪	lobubece	lóbūbēcě	箩|补|柏|策		
-stedt-rn-127163@2	lofbuxbexcier		眼泪				0	phonetic	眼泪	lobubecie	lóbūbēciě			
+stedt-rn-127163@2	lofbuxbexcer		眼泪	箩补柏策			0	tujia	眼泪	lobubece	lóbūbēcě	箩|补|柏|策	lofbuxbexcier lóbūbēciě	
 stedt-rn-127161	lofbuxsifgax		眉毛	箩补是尕			0	tujia	眉毛	lobusiga	lóbūsígā	箩|补|是|尕		
 stedt-rn-127162	lofbuxqixnir		眨眼	箩补起尼			0	tujia	眨眼	lobuqini	lóbūqīnǐ	箩|补|起|尼		
 stedt-rn-127159	lofbuxtaxpar		眼皮	箩补他爬			0	tujia	眼皮	lobutapa	lóbūtāpǎ	箩|补|他|爬		
@@ -4163,8 +4163,8 @@ stedt-rn-391782	longx		鸟类量词	垄			0	tujia	鸟类量词	long	lōng	垄
 stedt-rn-418383	longx		咳嗽	垄			0	tujia	咳嗽	long	lōng	垄		
 stedt-rn-419673	longx		聋；听不见	聋	垄		0	tujia	听不见	long	lōng	聋		plainHanLoan
 stedt-rn-189540	longxmangx		大麦	垄满			0	tujia	大麦	longmang	lōngmāng	垄|满		
-stedt-rn-352991	longxsier		痰				0	phonetic	痰	longsie	lōngsiě			
-stedt-rn-194232	longxsier		痰				0	phonetic	痰	longsie	lōngsiě			
+stedt-rn-352991	longxser		痰	垄色			0	tujia	痰	longse	lōngsě	垄|色	longxsier lōngsiě	
+stedt-rn-194232	longxser		痰	垄色			0	tujia	痰	longse	lōngsě	垄|色	longxsier lōngsiě	
 stedt-rn-366292	longxsifgax		麦芒	垄是尕			0	tujia	麦芒	longsiga	lōngsígā	垄|是|尕		
 stedt-rn-355542	longxtongx		聋子	垄通			0	tujia	聋子	longtong	lōngtōng	垄|通		
 stedt-rn-385149	longxdongxbair		去年	垄东败			0	tujia	去年	longdongbai	lōngdōngbǎi	垄|东|败		
@@ -4224,8 +4224,8 @@ stedt-rn-400590	laof		油腻	涝			0	tujia	油腻	lao	láo	涝
 stedt-rn-455059	ma		疑问句末助词				0	phonetic	疑问句末助词	ma	ma			
 stedt-rn-349868	manr		乳房	忙			0	tujia	乳房	man	mǎn	忙		
 stedt-rn-349868@2	mangr		乳房	忙			0	tujia	乳房	mang	mǎng	忙		
-stedt-rn-349919	manrcier		奶；乳				0	phonetic	奶	mancie	mǎnciě			
-stedt-rn-349919@2	mangrcier		奶；乳				0	phonetic	奶	mangcie	mǎngciě			
+stedt-rn-349919	manrcer		奶；乳	忙策			0	tujia	奶	mance	mǎncě	忙|策	manrcier mǎnciě	
+stedt-rn-349919@2	mangrcer		奶；乳	忙策			0	tujia	奶	mangce	mǎngcě	忙|策	mangrcier mǎngciě	
 stedt-rn-395751	manv		满	满			0	tujia	满	man	màn	满		
 stedt-rn-395751@2	mangv		满	满			0	tujia	满	mang	màng	满		plainHanLoan
 stedt-rn-454713	maorgursix		茅古斯；土家族传统舞蹈	毛谷使			0	tujia	茅古斯；土家族传统舞蹈	maogusi	mǎogǔsī	毛|谷|使		
@@ -4247,7 +4247,7 @@ stedt-rn-127278@2	marmardiex		女性；雌性	麻麻爹			0	tujia	女性；雌�
 stedt-rn-127204	mangrbuflix		乳头	忙布里			0	tujia	乳头	mangbuli	mǎngbúlī	忙|布|里		
 stedt-rn-43386	mangrper		乳房	忙迫			0	tujia	乳房	mangpe	mǎngpě	忙|迫		
 stedt-rn-127205	mangrcer		奶；乳	忙策			0	tujia	奶	mangce	mǎngcě	忙|策		
-stedt-rn-127205@2	mangrcier		奶；乳				0	phonetic	奶	mangcie	mǎngciě			
+stedt-rn-127205@2	mangrcer		奶；乳	忙策			0	tujia	奶	mangce	mǎngcě	忙|策	mangrcier mǎngciě	
 stedt-rn-289262	marlif		快	麻利			0	tujia	快	mali	mǎlí	麻|利		
 stedt-rn-288657	marmardiex		女人；女性	麻麻爹			0	tujia	女人；女性	mamadie	mǎmǎdiē	麻|麻|爹		
 stedt-rn-353982	marmardiex		妇女	麻麻爹			0	tujia	妇女	mamadie	mǎmǎdiē	麻|麻|爹		
@@ -4272,7 +4272,7 @@ stedt-rn-359026	mav		马	马			0	tujia	马	ma	mà	马		plainHanLoan
 stedt-rn-384224	mav		马年	马			0	tujia	马年	ma	mà	马		
 stedt-rn-359128	mavbax		公马	马巴			0	tujia	公马	maba	màbā	马|巴		
 stedt-rn-359077	mavbif		马驹	马币			0	tujia	马驹	mabi	màbí	马|币		
-stedt-rn-359280	mavsier		马粪				0	phonetic	马粪	masie	màsiě			
+stedt-rn-359280	mavser		马粪	马色			0	tujia	马粪	mase	màsě	马|色	mavsier màsiě	
 stedt-rn-368616	mavsir		马饲料	马石			0	tujia	马饲料	masi	màsǐ	马|石		
 stedt-rn-359229	mavsifgax		马鬃	马是尕			0	tujia	马鬃	masiga	màsígā	马|是|尕		
 stedt-rn-370922	mavcox		马厩；马栏	马搓			0	tujia	马厩；马栏	maco	màcō	马|搓		
@@ -4425,12 +4425,12 @@ stedt-rn-382433	mefgar		上（天上）	脉夹			0	tujia	上（天上）	mega	m�
 stedt-rn-345349	meflaxhxongr		云	脉拉呃嗡			0	tujia	云	melahxong	mélāhxǒng	脉|拉|呃嗡		
 stedt-rn-355230	mefbif		皇帝	脉币			0	tujia	皇帝	mebi	mébí	脉|币		
 stedt-rn-355332	mefbif		王；国王	脉币			0	tujia	王；国王	mebi	mébí	脉|币		
-stedt-rn-345399	meftaxcier		雷				0	phonetic	雷	metacie	métāciě			
+stedt-rn-345399	meftaxcer		雷	脉他策			0	tujia	雷	metace	métācě	脉|他|策	meftaxcier métāciě	
 stedt-rn-222588	mefcax		晴朗	脉差			0	tujia	晴朗	meca	mécā	脉|差		
 stedt-rn-362368	mefcaxkuxlix		燕子；吞咽（原英释同形歧义，须结合词条核定）	脉差苦里			0	tujia	燕子；吞咽	mecakuli	mécākūlī	脉|差|苦|里		
 stedt-rn-367683	mefcifpif		面粉	脉次譬			0	tujia	面粉	mecipi	mécípí	脉|次|譬		
-stedt-rn-345503	mefzier		雨；下雨				0	phonetic	雨；下雨	mezie	méziě			
-stedt-rn-429834	mefzierzier		下雨				0	phonetic	下雨	meziezie	méziěziě			
+stedt-rn-345503	mefzer		雨；下雨	脉则			0	tujia	雨；下雨	meze	mézě	脉|则	mefzier méziě	
+stedt-rn-429834	mefzerzer		下雨	脉则则			0	tujia	下雨	mezeze	mézězě	脉|则|则	mefzierzier méziěziě	
 stedt-rn-408098	mefhxongr		雷劈	脉呃嗡			0	tujia	雷劈	mehxong	méhxǒng	脉|呃嗡		
 stedt-rn-218508	mefhxongr		雷	脉呃嗡			0	tujia	雷	mehxong	méhxǒng	脉|呃嗡		
 stedt-rn-218457	mefxiflaxbiev		闪电闪光	脉细拉憋			0	tujia	闪电闪光	mexilabie	méxílābiè	脉|细|拉|憋		
@@ -4467,9 +4467,9 @@ stedt-rn-127149	nef		睡；睡着				0	phonetic	睡觉	ne	né
 stedt-rn-127149@2	nief		睡；睡着	镍			0	tujia	睡觉	nie	nié	镍		
 stedt-rn-43459	nief		睡觉	镍			0	tujia	睡觉	nie	nié	镍		
 stedt-rn-127283	nefkixrex		打鼾				0	phonetic	打鼾	nekire	nékīrē			
-stedt-rn-127283@2	nefkixriex		打鼾				0	phonetic	打鼾	nekirie	nékīriē			
+stedt-rn-127283@2	nefkixrex		打鼾				0	phonetic	打鼾	nekire	nékīrē		nefkixriex nékīriē	
 stedt-rn-127283@3	niefkixrex		打鼾	镍克以惹			0	tujia	打鼾	niekire	niékīrē	镍|克以|惹		
-stedt-rn-127283@4	niefkixriex		打鼾				0	phonetic	打鼾	niekirie	niékīriē			
+stedt-rn-127283@4	niefkixrex		打鼾	镍克以惹			0	tujia	打鼾	niekire	niékīrē	镍|克以|惹	niefkixriex niékīriē	
 stedt-rn-127150	nefsif		醒；醒着				0	phonetic	醒；醒着	nesi	nésí			
 stedt-rn-127150@2	niefsif		醒；醒着	镍是			0	tujia	醒；醒着	niesi	niésí	镍|是		
 stedt-rn-43460	niefsif		醒；唤醒	镍是			0	tujia	醒；唤醒	niesi	niésí	镍|是		
@@ -4533,7 +4533,7 @@ stedt-rn-289017	nongx		喂	浓			0	tujia	喂	nong	nōng	浓
 stedt-rn-289183	nongx		腐烂；变坏	浓			0	tujia	腐烂；变坏	nong	nōng	浓		
 stedt-rn-289336	nongx		动物量词	浓			0	tujia	动物量词	nong	nōng	浓		
 stedt-rn-127262	nongxser		痰	浓色			0	tujia	痰	nongse	nōngsě	浓|色		
-stedt-rn-127262@2	nongxsier		痰				0	phonetic	痰	nongsie	nōngsiě			
+stedt-rn-127262@2	nongxser		痰	浓色			0	tujia	痰	nongse	nōngsě	浓|色	nongxsier nōngsiě	
 stedt-rn-127175	nongxtongx		聋	浓通			0	tujia	听不见	nongtong	nōngtōng	浓|通		
 stedt-rn-288609	nuxmux		小麦				0	phonetic	小麦	numu	nūmū			
 stedt-rn-288502	nongxdongxbaix		去年	浓东摆			0	tujia	去年	nongdongbai	nōngdōngbāi	浓|东|摆		
@@ -4780,7 +4780,7 @@ stedt-rn-417683	pev		水沸腾；水开	拍			0	tujia	沸	pe	pè	拍
 stedt-rn-219324	pev		煮；沸腾（原义未细分）	拍			0	tujia	煮；沸	pe	pè	拍		
 stedt-rn-391275	pex		夜（一夜）	拍			0	tujia	夜（一夜）	pe	pē	拍		
 stedt-rn-403394	pex		包；裹	拍			0	tujia	包；裹	pe	pē	拍		
-stedt-rn-368257	pexcier		开水；烧开的水				0	phonetic	开水；烧开的水	pecie	pēciě			
+stedt-rn-368257	pexcer		开水；烧开的水	拍策			0	tujia	开水；烧开的水	pece	pēcě	拍|策	pexcier pēciě	
 stedt-rn-404131	bianf		改变；更换	变			0	tujia	变；换	bian	bián	变		
 stedt-rn-219426	bianf		变化；转变	变			0	tujia	变	bian	bián	变		
 stedt-rn-191988	bianfzix		编辫；编织	编织	变子		0	tujia	编辫；编织	bianzi	biánzī	编|织		plainHanLoan
@@ -4892,7 +4892,7 @@ stedt-rn-127220	buxjiex		右手	补姐			0	tujia	右手	bujie	būjiē	补|姐
 stedt-rn-43347	buxjiex		右边	补姐			0	tujia	右边	bujie	būjiē	补|姐		
 stedt-rn-420647	buxbur		抚摸	补不			0	tujia	抚摸	bubu	būbǔ	补|不		
 stedt-rn-288767	buxsex		席子；垫子	补舍			0	tujia	席子；垫子	buse	būsē	补|舍		
-stedt-rn-370267	buxsiex		垫；垫子				0	phonetic	垫；垫子	busie	būsiē			
+stedt-rn-370267	buxsex		垫；垫子	补舍			0	tujia	垫；垫子	buse	būsē	补|舍	buxsiex būsiē	
 stedt-rn-288589	buxcix		蜘蛛	补此			0	tujia	蜘蛛	buci	būcī	补|此		
 stedt-rn-379630	buxcix		灵魂	补此			0	tujia	灵魂	buci	būcī	补|此		
 stedt-rn-288665	buxcor		客人	补撮			0	tujia	客人	buco	būcǒ	补|撮		
@@ -4923,8 +4923,8 @@ stedt-rn-403715	bev		抱	柏			0	tujia	抱	be	bè	柏
 stedt-rn-208767	bev		抱婴儿	柏			0	tujia	抱婴儿	be	bè	柏		
 stedt-rn-210144	bev		搬东西	柏			0	tujia	搬东西	be	bè	柏		
 stedt-rn-365165	bexliexsix		梨	柏咧使			0	tujia	梨	beliesi	bēliēsī	柏|咧|使		
-stedt-rn-353145	bexcier		眼泪				0	phonetic	眼泪	becie	bēciě			
-stedt-rn-192192	bexcier		撕				0	phonetic	撕	becie	bēciě			
+stedt-rn-353145	bexcer		眼泪	柏策			0	tujia	眼泪	bece	bēcě	柏|策	bexcier bēciě	
+stedt-rn-192192	bexcer		撕	柏策			0	tujia	撕	bece	bēcě	柏|策	bexcier bēciě	
 stedt-rn-349716	beix		背；后面；返回（原义未细分）	杯			0	tujia	背；后面；返回	bei	bēi	杯		
 stedt-rn-193161	beix		背部	杯			0	tujia	背部	bei	bēi	杯		
 stedt-rn-202953	beixzir		杯子	杯子	杯直		0	tujia	杯子	beizi	bēizǐ	杯|子		plainHanLoan
@@ -5011,7 +5011,7 @@ stedt-rn-288895	sarkarnir		土地婆；女性村社神	刹咔尼			0	tujia	土�
 stedt-rn-379841	sarlaox		事情	刹老			0	tujia	事情	salao	sǎlāo	刹|老		
 stedt-rn-221517	sarsaif		薄；瘦；细（原义未细分）	刹赛			0	tujia	薄；瘦；细	sasai	sǎsái	刹|赛		
 stedt-rn-289219	sarsar		薄；瘦；细（原义未细分）	刹刹			0	tujia	薄；瘦；细	sasa	sǎsǎ	刹|刹		
-stedt-rn-395589	sarsief		薄；瘦；细（原义未细分）				0	phonetic	薄；瘦；细	sasie	sǎsié			
+stedt-rn-395589	sarsef		薄；瘦；细（原义未细分）	刹社			0	tujia	薄；瘦；细	sase	sǎsé	刹|社	sarsief sǎsié	
 stedt-rn-454778	sar		话；事情	刹			0	tujia	话；事情	sa	sǎ	刹		
 stedt-rn-453993	sarrixmax		干部；官员	刹日马			0	tujia	干部；官员	sarima	sǎrīmā	刹|日|马		
 stedt-rn-453665	saryiflax		雨久花属植物	刹意拉			0	tujia	雨久花属植物	sayila	sǎyílā	刹|意|拉		
@@ -5040,32 +5040,32 @@ stedt-rn-288636@2	saxsix		李子	沙使			0	tujia	李子	sasi	sāsī	沙|使
 stedt-rn-288785	saxmix		油炸面圈；油炸面点	沙米			0	tujia	油炸面圈；油炸面点	sami	sāmī	沙|米		
 stedt-rn-194691	saxbuxxier		疟疾	沙补雪			0	tujia	疟疾	sabuxie	sābūxiě	沙|补|雪		
 stedt-rn-288575	saxtux		虾	沙土			0	tujia	虾	satu	sātū	沙|土		
-stedt-rn-368770	saxcier		丝				0	phonetic	丝	sacie	sāciě			
+stedt-rn-368770	saxcer		丝	沙策			0	tujia	丝	sace	sācě	沙|策	saxcier sāciě	
 stedt-rn-347269	saxzix		沙	沙子			0	tujia	沙	sazi	sāzī	沙|子		
 stedt-rn-454393	senr		容忍	神			0	tujia	容忍	sen	sěn	神		
 stedt-rn-455200	sef		你们	社			0	tujia	你们	se	sé	社		
 stedt-rn-455201	sefdor		你们自己	社夺			0	tujia	你们自己	sedo	sédǒ	社|夺		
 stedt-rn-127273	ser		粪；屎	色			0	tujia	粪；屎	se	sě	色		
-stedt-rn-127273@2	sier		粪；屎				0	phonetic	粪；屎	sie	siě			
+stedt-rn-127273@2	ser		粪；屎	色			0	tujia	粪；屎	se	sě	色	sier siě	
 stedt-rn-43427	ser		屎	色			0	tujia	屎	se	sě	色		
 stedt-rn-43411	ser		屎；拉屎	色			0	tujia	屎；拉屎	se	sě	色		
 stedt-rn-288904	ser		药	色			0	tujia	药	se	sě	色		
 stedt-rn-127210	sergurdix		臀部；髋部	色谷低			0	tujia	臀部；髋部	segudi	sěgǔdī	色|谷|低		
-stedt-rn-127210@2	siergurdix		臀部；髋部				0	phonetic	臀部；髋部	siegudi	siěgǔdī			
+stedt-rn-127210@2	sergurdix		臀部；髋部	色谷低			0	tujia	臀部；髋部	segudi	sěgǔdī	色|谷|低	siergurdix siěgǔdī	
 stedt-rn-127274	serbor		拉屎	色博			0	tujia	拉屎	sebo	sěbǒ	色|博		
-stedt-rn-127274@2	sierbor		拉屎				0	phonetic	拉屎	siebo	siěbǒ			
+stedt-rn-127274@2	serbor		拉屎	色博			0	tujia	拉屎	sebo	sěbǒ	色|博	sierbor siěbǒ	
 stedt-rn-127272	serpif		肛门；直肠	色譬			0	tujia	肛门；直肠	sepi	sěpí	色|譬		
-stedt-rn-127272@2	sierpif		肛门；直肠				0	phonetic	肛门；直肠	siepi	siěpí			
+stedt-rn-127272@2	serpif		肛门；直肠	色譬			0	tujia	肛门；直肠	sepi	sěpí	色|譬	sierpif siěpí	
 stedt-rn-43398	serper		胃	色迫			0	tujia	胃	sepe	sěpě	色|迫		
 stedt-rn-127270	serper		胃	色迫			0	tujia	胃	sepe	sěpě	色|迫		
-stedt-rn-127270@2	sierper		胃				0	phonetic	胃	siepe	siěpě			
+stedt-rn-127270@2	serper		胃	色迫			0	tujia	胃	sepe	sěpě	色|迫	sierper siěpě	
 stedt-rn-127253	sersif		肥；胖；脂肪（原义未细分）	色是			0	tujia	肥；胖；脂肪	sesi	sěsí	色|是		
-stedt-rn-127253@2	siersif		肥；胖；脂肪（原义未细分）				0	phonetic	肥；胖；脂肪	siesi	siěsí			
+stedt-rn-127253@2	sersif		肥；胖；脂肪（原义未细分）	色是			0	tujia	肥；胖；脂肪	sesi	sěsí	色|是	siersif siěsí	
 stedt-rn-127254	sersif		食用油；油脂	色是			0	tujia	食用油；油脂	sesi	sěsí	色|是		
-stedt-rn-127254@2	siersif		食用油；油脂				0	phonetic	食用油；油脂	siesi	siěsí			
+stedt-rn-127254@2	sersif		食用油；油脂	色是			0	tujia	食用油；油脂	sesi	sěsí	色|是	siersif siěsí	
 stedt-rn-43424	sersif		油	色是			0	tujia	油	sesi	sěsí	色|是		
 stedt-rn-127284	serqif		屁	色气			0	tujia	屁	seqi	sěqí	色|气		
-stedt-rn-127284@2	sierqif		屁				0	phonetic	屁	sieqi	siěqí			
+stedt-rn-127284@2	serqif		屁	色气			0	tujia	屁	seqi	sěqí	色|气	sierqif siěqí	
 stedt-rn-288472	serkex		田地	色客			0	tujia	田地	seke	sěkē	色|客		
 stedt-rn-288682	serzor		医生	色着			0	tujia	医生	sezo	sězǒ	色|着		
 stedt-rn-453759	ser		废物；排泄物	色			0	tujia	废物；排泄物	se	sě	色		
@@ -5074,7 +5074,7 @@ stedt-rn-453602	sergaxceix		一种鸟	色尕此			0	tujia	一种鸟	segacei	sěg
 stedt-rn-453760	sergurlix		底部	色谷里			0	tujia	底部	seguli	sěgǔlī	色|谷|里		
 stedt-rn-454124	serkex		田地	色客			0	tujia	田地	seke	sěkē	色|客		
 stedt-rn-127148	sef		死；死亡	社			0	tujia	死	se	sé	社		
-stedt-rn-127148@2	sief		死；死亡				0	phonetic	死	sie	sié			
+stedt-rn-127148@2	sef		死；死亡	社			0	tujia	死	se	sé	社	sief sié	
 stedt-rn-43473	sef		死	社			0	tujia	死	se	sé	社		
 stedt-rn-43348	seftaf		边；侧面	社拓			0	tujia	边；侧面	seta	sétá	社|拓		
 stedt-rn-289198	senflif		获胜	胜利			0	tujia	获胜	senli	sénlí	胜|利		
@@ -5093,29 +5093,29 @@ stedt-rn-288888	sexbaxrix		小摆手舞	舍巴日			0	tujia	小摆手舞	sebari	
 stedt-rn-288500	sextongx		年；年龄	舍通			0	tujia	年；年龄	setong	sētōng	舍|通		
 stedt-rn-457739	sixmar		忘记	使麻			0	tujia	忘记	sima	sīmǎ	使|麻		
 stedt-rn-457747	sixsix		牙齿	使使			0	tujia	牙齿	sisi	sīsī	使|使		
-stedt-rn-352789	sier		屎				0	phonetic	屎	sie	siě			
-stedt-rn-204024	sier		粪；粪肥				0	phonetic	粪；粪肥	sie	siě			
-stedt-rn-350127	siergurdix		屁股；臀部				0	phonetic	屁股；臀部	siegudi	siěgǔdī			
-stedt-rn-352890	siergufdix		屁				0	phonetic	屁	siegudi	siěgúdī			
-stedt-rn-350943	sierpif		肛门				0	phonetic	肛门	siepi	siěpí			
-stedt-rn-352637	sierper		胃				0	phonetic	胃	siepe	siěpě			
-stedt-rn-418896	sierbor		拉屎				0	phonetic	拉屎	siebo	siěbǒ			
-stedt-rn-367835	siersif		动物油				0	phonetic	动物油	siesi	siěsí			
-stedt-rn-367888	siersif		植物油				0	phonetic	植物油	siesi	siěsí			
-stedt-rn-367940	siersif		酥油（黄油）				0	phonetic	酥油（黄油）	siesi	siěsí			
-stedt-rn-200250	siersif		油				0	phonetic	油	siesi	siěsí			
-stedt-rn-354346	sierzor		医生				0	phonetic	医生	siezo	siězǒ			
-stedt-rn-424694	sief		射（射箭）				0	phonetic	射（射箭）	sie	sié			
-stedt-rn-426608	sief		死				0	phonetic	死	sie	sié			
-stedt-rn-215091	sief		射				0	phonetic	射	sie	sié			
-stedt-rn-229728	sief		你们				0	phonetic	你们	sie	sié			
-stedt-rn-381517	sieftaxper		边；侧面				0	phonetic	边；侧面	sietape	siétāpě			
-stedt-rn-353352	sieftuf		尸体				0	phonetic	尸体	sietu	siétú			
-stedt-rn-229677	siefniexhur		你俩				0	phonetic	你俩	sieniehu	siéniēhǔ			
-stedt-rn-393028	siex		你们				0	phonetic	你们	sie	siē			
-stedt-rn-391427	siextongx		年龄量词				0	phonetic	年龄量词	sietong	siētōng			
-stedt-rn-372333	siexkixpax		扫帚				0	phonetic	扫帚	siekipa	siēkīpā			
-stedt-rn-183267	siextongx		年；年龄				0	phonetic	年；年龄	sietong	siētōng			
+stedt-rn-352789	ser		屎	色			0	tujia	屎	se	sě	色	sier siě	
+stedt-rn-204024	ser		粪；粪肥	色			0	tujia	粪；粪肥	se	sě	色	sier siě	
+stedt-rn-350127	sergurdix		屁股；臀部	色谷低			0	tujia	屁股；臀部	segudi	sěgǔdī	色|谷|低	siergurdix siěgǔdī	
+stedt-rn-352890	sergufdix		屁	色固低			0	tujia	屁	segudi	sěgúdī	色|固|低	siergufdix siěgúdī	
+stedt-rn-350943	serpif		肛门	色譬			0	tujia	肛门	sepi	sěpí	色|譬	sierpif siěpí	
+stedt-rn-352637	serper		胃	色迫			0	tujia	胃	sepe	sěpě	色|迫	sierper siěpě	
+stedt-rn-418896	serbor		拉屎	色博			0	tujia	拉屎	sebo	sěbǒ	色|博	sierbor siěbǒ	
+stedt-rn-367835	sersif		动物油	色是			0	tujia	动物油	sesi	sěsí	色|是	siersif siěsí	
+stedt-rn-367888	sersif		植物油	色是			0	tujia	植物油	sesi	sěsí	色|是	siersif siěsí	
+stedt-rn-367940	sersif		酥油（黄油）	色是			0	tujia	酥油（黄油）	sesi	sěsí	色|是	siersif siěsí	
+stedt-rn-200250	sersif		油	色是			0	tujia	油	sesi	sěsí	色|是	siersif siěsí	
+stedt-rn-354346	serzor		医生	色着			0	tujia	医生	sezo	sězǒ	色|着	sierzor siězǒ	
+stedt-rn-424694	sef		射（射箭）	社			0	tujia	射（射箭）	se	sé	社	sief sié	
+stedt-rn-426608	sef		死	社			0	tujia	死	se	sé	社	sief sié	
+stedt-rn-215091	sef		射	社			0	tujia	射	se	sé	社	sief sié	
+stedt-rn-229728	sef		你们	社			0	tujia	你们	se	sé	社	sief sié	
+stedt-rn-381517	seftaxper		边；侧面	社他迫			0	tujia	边；侧面	setape	sétāpě	社|他|迫	sieftaxper siétāpě	
+stedt-rn-353352	seftuf		尸体	社兔			0	tujia	尸体	setu	sétú	社|兔	sieftuf siétú	
+stedt-rn-229677	sefniexhur		你俩	社捏胡			0	tujia	你俩	seniehu	séniēhǔ	社|捏|胡	siefniexhur siéniēhǔ	
+stedt-rn-393028	sex		你们	舍			0	tujia	你们	se	sē	舍	siex siē	
+stedt-rn-391427	sextongx		年龄量词	舍通			0	tujia	年龄量词	setong	sētōng	舍|通	siextongx siētōng	
+stedt-rn-372333	sexkixpax		扫帚	舍克以啪			0	tujia	扫帚	sekipa	sēkīpā	舍|克以|啪	siexkixpax siēkīpā	
+stedt-rn-183267	sextongx		年；年龄	舍通			0	tujia	年；年龄	setong	sētōng	舍|通	siextongx siētōng	
 stedt-rn-289141	siuf		是；系词				0	phonetic	是；系词	siu	siú			
 stedt-rn-289083	siux		拿回；收起				0	phonetic	拿回；收起	siu	siū			
 stedt-rn-288755	siuxbiaox		手表				0	phonetic	手表	siubiao	siūbiāo			
@@ -5281,7 +5281,7 @@ stedt-rn-361963	soxpuv		狐狸	所铺			0	tujia	狐狸	sopu	sōpù	所|铺
 stedt-rn-288460	soxper		雾	所迫			0	tujia	雾	sope	sōpě	所|迫		
 stedt-rn-345813	soxper		雾	所迫			0	tujia	雾	sope	sōpě	所|迫		
 stedt-rn-288462	soxcer		露水	所策			0	tujia	露水	soce	sōcě	所|策		
-stedt-rn-345760	soxcier		露水				0	phonetic	露水	socie	sōciě			
+stedt-rn-345760	soxcer		露水	所策			0	tujia	露水	soce	sōcě	所|策	soxcier sōciě	
 stedt-rn-387090	soxhix		三十	所黑以			0	tujia	三十	sohi	sōhī	所|黑以		
 stedt-rn-426661	suanf		计算	算			0	tujia	算	suan	suán	算		
 stedt-rn-394744	suanv		小	双			0	tujia	小	suan	suàn	双		
@@ -5435,12 +5435,12 @@ stedt-rn-377403	tafkix		扇风；扬簸	拓克以			0	tujia	扇风；扬簸	taki
 stedt-rn-202035	tafkix		簸箕	拓克以			0	tujia	簸箕	taki	tákī	拓|克以		
 stedt-rn-399630	taflief		丑	拓烈			0	tujia	丑	talie	tálié	拓|烈		
 stedt-rn-381572	tafbuxjiex		左（左边）	拓补姐			0	tujia	左（左边）	tabujie	tábūjiē	拓|补|姐		
-stedt-rn-365064	tafsier		刺；木刺				0	phonetic	刺；木刺	tasie	tásiě			
-stedt-rn-191733	tafsier		刺				0	phonetic	刺	tasie	tásiě			
+stedt-rn-365064	tafser		刺；木刺	拓色			0	tujia	刺；木刺	tase	tásě	拓|色	tafsier tásiě	
+stedt-rn-191733	tafser		刺	拓色			0	tujia	刺	tase	tásě	拓|色	tafsier tásiě	
 stedt-rn-289271	tafsif		刀钝	拓是			0	tujia	刀钝	tasi	tásí	拓|是		
 stedt-rn-289271@2	tafxif		刀钝	拓细			0	tujia	刀钝	taxi	táxí	拓|细		
 stedt-rn-289253	tafref		丑	拓日饿			0	tujia	丑	tare	táré	拓|日饿		
-stedt-rn-223251	tafriex		丑				0	phonetic	丑	tarie	táriē			
+stedt-rn-223251	tafrex		丑	拓惹			0	tujia	丑	tare	tárē	拓|惹	tafriex táriē	
 stedt-rn-224424	tafxix		刀钝	拓希			0	tujia	刀钝	taxi	táxī	拓|希		
 stedt-rn-383560	taixnierkur		白天	胎业窟			0	tujia	白天	tainieku	tāiniěkǔ	胎|业|窟		
 stedt-rn-433498	tav		编织	他			0	tujia	编织	ta	tà	他		
@@ -5743,8 +5743,8 @@ stedt-rn-198618	canxkux		粮仓	昌苦			0	tujia	粮仓	canku	cānkū	昌|苦
 stedt-rn-198618@2	cangxkux		粮仓	昌苦			0	tujia	粮仓	cangku	cāngkū	昌|苦		
 stedt-rn-405433	caov		炒	炒	超		0	tujia	炒	cao	cào	炒		plainHanLoan
 stedt-rn-289035	caox		炒	炒	超		0	tujia	炒	cao	cāo	炒		plainHanLoan
-stedt-rn-353043	carbixcier		口水				0	phonetic	口水	cabicie	cǎbīciě			
-stedt-rn-194283	carbixcier		唾液；口水				0	phonetic	唾液；口水	cabicie	cǎbīciě			
+stedt-rn-353043	carbixcer		口水	查比策			0	tujia	口水	cabice	cǎbīcě	查|比|策	carbixcier cǎbīciě	
+stedt-rn-194283	carbixcer		唾液；口水	查比策			0	tujia	唾液；口水	cabice	cǎbīcě	查|比|策	carbixcier cǎbīciě	
 stedt-rn-363870	carcaxkuxlix		蝗虫（蚂蚱）	查差苦里			0	tujia	蝗虫（蚂蚱）	cacakuli	cǎcākūlī	查|差|苦|里		
 stedt-rn-288713	carcir		嫂子	查尺			0	tujia	嫂子	caci	cǎcǐ	查|尺		
 stedt-rn-288713@2	zoxbaxzixnix		嫂子	左巴子你			0	tujia	嫂子	zobazini	zōbāzīnī	左|巴|子|你		
@@ -5767,29 +5767,29 @@ stedt-rn-288800	cerziflaf		纱	策致腊			0	tujia	纱	cezila	cězílá	策|致|
 stedt-rn-289050	cef		舀；铲（原义未细分）	册			0	tujia	舀；铲	ce	cé	册		
 stedt-rn-289345	cenf		寸／英寸（具体单位待核）	寸	衬		0	tujia	寸；英寸	cen	cén	寸		plainHanLoan
 stedt-rn-288865	cexzix		车子	车子			0	tujia	车子	cezi	cēzī	车|子		plainHanLoan
-stedt-rn-347422	cier		水				0	phonetic	水	cie	ciě			
-stedt-rn-408731	ciertuf		倒掉（倒掉水）				0	phonetic	倒掉（倒掉水）	cietu	ciětú			
-stedt-rn-366494	cierkuf		麻雀				0	phonetic	麻雀	cieku	ciěkú			
-stedt-rn-190203	cierkuf		苎麻				0	phonetic	苎麻	cieku	ciěkú			
-stedt-rn-407730	cierkex		打水；汲水				0	phonetic	打水；汲水	cieke	ciěkē			
-stedt-rn-346751	cierlar		沟；沟渠				0	phonetic	沟；沟渠	ciela	ciělǎ			
-stedt-rn-181227	cierlar		沟				0	phonetic	沟	ciela	ciělǎ			
-stedt-rn-352282	cierlortif		喉咙				0	phonetic	喉咙	cieloti	ciělǒtí			
-stedt-rn-223098	cierlurlur		稀（水分多）				0	phonetic	稀（水分多）	cielulu	ciělǔlǔ			
-stedt-rn-346803	ciermongx		井；好好地（原英释同形歧义，须结合词条核定）				0	phonetic	水井；好好地	ciemong	ciěmōng			
-stedt-rn-365318	cierbanfliexsix		葡萄				0	phonetic	葡萄	ciebanliesi	ciěbánliēsī			
-stedt-rn-365318@2	cierbangfliexsix		葡萄				0	phonetic	葡萄	ciebangliesi	ciěbángliēsī			
-stedt-rn-346700	cierpongr		池塘				0	phonetic	池塘	ciepong	ciěpǒng			
-stedt-rn-213153	cierzav		洗澡				0	phonetic	洗澡	cieza	ciězà			
-stedt-rn-431826	cierzax		游泳				0	phonetic	游泳	cieza	ciězā			
-stedt-rn-418517	cief		同意；答应				0	phonetic	同意	cie	cié			
-stedt-rn-431418	cief		舀水				0	phonetic	舀水	cie	cié			
-stedt-rn-351359	ciefgax		疮；疖子				0	phonetic	疮；疖子	ciega	ciégā			
-stedt-rn-194538	ciefgax		煮；沸腾（原义未细分）				0	phonetic	煮；沸	ciega	ciégā			
-stedt-rn-204381	ciefzix		车子				0	phonetic	车子	ciezi	ciézī			
-stedt-rn-198669	ciexyanr		菜园				0	phonetic	菜园	cieyan	ciēyǎn			
-stedt-rn-370163	ciexker		枕头				0	phonetic	枕头	cieke	ciēkě			
-stedt-rn-375184	ciexlunrzir		轮子				0	phonetic	轮子	cielunzi	ciēlǔnzǐ			
+stedt-rn-347422	cer		水	策			0	tujia	水	ce	cě	策	cier ciě	
+stedt-rn-408731	certuf		倒掉（倒掉水）	策兔			0	tujia	倒掉（倒掉水）	cetu	cětú	策|兔	ciertuf ciětú	
+stedt-rn-366494	cerkuf		麻雀	策库			0	tujia	麻雀	ceku	cěkú	策|库	cierkuf ciěkú	
+stedt-rn-190203	cerkuf		苎麻	策库			0	tujia	苎麻	ceku	cěkú	策|库	cierkuf ciěkú	
+stedt-rn-407730	cerkex		打水；汲水	策客			0	tujia	打水；汲水	ceke	cěkē	策|客	cierkex ciěkē	
+stedt-rn-346751	cerlar		沟；沟渠	策辣			0	tujia	沟；沟渠	cela	cělǎ	策|辣	cierlar ciělǎ	
+stedt-rn-181227	cerlar		沟	策辣			0	tujia	沟	cela	cělǎ	策|辣	cierlar ciělǎ	
+stedt-rn-352282	cerlortif		喉咙	策罗替			0	tujia	喉咙	celoti	cělǒtí	策|罗|替	cierlortif ciělǒtí	
+stedt-rn-223098	cerlurlur		稀（水分多）	策录录			0	tujia	稀（水分多）	celulu	cělǔlǔ	策|录|录	cierlurlur ciělǔlǔ	
+stedt-rn-346803	cermongx		井；好好地（原英释同形歧义，须结合词条核定）	策蒙			0	tujia	水井；好好地	cemong	cěmōng	策|蒙	ciermongx ciěmōng	
+stedt-rn-365318	cerbanfliexsix		葡萄	策办咧使			0	tujia	葡萄	cebanliesi	cěbánliēsī	策|办|咧|使	cierbanfliexsix ciěbánliēsī	
+stedt-rn-365318@2	cerbangfliexsix		葡萄	策办咧使			0	tujia	葡萄	cebangliesi	cěbángliēsī	策|办|咧|使	cierbangfliexsix ciěbángliēsī	
+stedt-rn-346700	cerpongr		池塘	策朋			0	tujia	池塘	cepong	cěpǒng	策|朋	cierpongr ciěpǒng	
+stedt-rn-213153	cerzav		洗澡	策渣			0	tujia	洗澡	ceza	cězà	策|渣	cierzav ciězà	
+stedt-rn-431826	cerzax		游泳	策渣			0	tujia	游泳	ceza	cězā	策|渣	cierzax ciězā	
+stedt-rn-418517	cef		同意；答应	册			0	tujia	同意	ce	cé	册	cief cié	
+stedt-rn-431418	cef		舀水	册			0	tujia	舀水	ce	cé	册	cief cié	
+stedt-rn-351359	cefgax		疮；疖子	册尕			0	tujia	疮；疖子	cega	cégā	册|尕	ciefgax ciégā	
+stedt-rn-194538	cefgax		煮；沸腾（原义未细分）	册尕			0	tujia	煮；沸	cega	cégā	册|尕	ciefgax ciégā	
+stedt-rn-204381	cefzix		车子	册子			0	tujia	车子	cezi	cézī	册|子	ciefzix ciézī	
+stedt-rn-198669	cexyanr		菜园	车扬			0	tujia	菜园	ceyan	cēyǎn	车|扬	ciexyanr ciēyǎn	
+stedt-rn-370163	cexker		枕头	车克			0	tujia	枕头	ceke	cēkě	车|克	ciexker ciēkě	
+stedt-rn-375184	cexlunrzir		轮子	车伦直			0	tujia	轮子	celunzi	cēlǔnzǐ	车|伦|直	ciexlunrzir ciēlǔnzǐ	
 stedt-rn-289240	cir		晴朗	尺			0	tujia	晴朗	ci	cǐ	尺		
 stedt-rn-389534	cir		成对物品中单个的量词	尺			0	tujia	成对物品中单个的量词	ci	cǐ	尺		
 stedt-rn-427513	cir		天晴；晴朗	尺			0	tujia	天晴；晴朗	ci	cǐ	尺		
@@ -5869,22 +5869,22 @@ stedt-rn-184848@2	cuxsangx		每月初三	初伞			0	tujia	每月初三	cusang	c�
 stedt-rn-288531	cuxsangx		每月初三	初伞			0	tujia	每月初三	cusang	cūsāng	初|伞		
 stedt-rn-384685	cuxif		农历初二	初亿			0	tujia	农历初二	cuyi	cūyí	初|亿		
 stedt-rn-198414	cenr		城市	橙			0	tujia	城	cen	cěn	橙		
-stedt-rn-395381	zier		窄				0	phonetic	窄	zie	ziě			
-stedt-rn-430274	zier		像；相似				0	phonetic	像；相似	zie	ziě			
-stedt-rn-218253	zier		雨；下雨				0	phonetic	雨；下雨	zie	ziě			
-stedt-rn-352333	zierloftif		喉结				0	phonetic	喉结	zieloti	ziělótí			
-stedt-rn-370318	ziersir		蓑衣				0	phonetic	蓑衣	ziesi	ziěsǐ			
-stedt-rn-199281	ziersir		树叶或麻纤维制雨衣（原英文截断）				0	phonetic	树叶或麻纤维制雨衣	ziesi	ziěsǐ			
-stedt-rn-412127	zief		告诉；讲述				0	phonetic	告诉；讲述	zie	zié			
-stedt-rn-416025	zief		教				0	phonetic	教	zie	zié			
-stedt-rn-418432	ziefgar		口渴				0	phonetic	口渴	ziega	ziégǎ			
-stedt-rn-225801	ziefgar		渴				0	phonetic	渴	ziega	ziégǎ			
-stedt-rn-355854	ziefgor		结巴				0	phonetic	结巴	ziego	ziégǒ			
-stedt-rn-400362	ziefsix		辣；辛辣				0	phonetic	辣；辛辣	ziesi	ziésī			
-stedt-rn-225393	ziefsix		辣				0	phonetic	辣	ziesi	ziésī			
-stedt-rn-389075	ziex		句（一句话）				0	phonetic	句（一句话）	zie	ziē			
-stedt-rn-392454	ziex		次；口（咬的次数）				0	phonetic	次；口（咬的次数）	zie	ziē			
-stedt-rn-361757	ziexmongxziexgair		松鼠				0	phonetic	松鼠	ziemongziegai	ziēmōngziēgǎi			
+stedt-rn-395381	zer		窄	则			0	tujia	窄	ze	zě	则	zier ziě	
+stedt-rn-430274	zer		像；相似	则			0	tujia	像；相似	ze	zě	则	zier ziě	
+stedt-rn-218253	zer		雨；下雨	则			0	tujia	雨；下雨	ze	zě	则	zier ziě	
+stedt-rn-352333	zerloftif		喉结	则箩替			0	tujia	喉结	zeloti	zělótí	则|箩|替	zierloftif ziělótí	
+stedt-rn-370318	zersir		蓑衣	则石			0	tujia	蓑衣	zesi	zěsǐ	则|石	ziersir ziěsǐ	
+stedt-rn-199281	zersir		树叶或麻纤维制雨衣（原英文截断）	则石			0	tujia	树叶或麻纤维制雨衣	zesi	zěsǐ	则|石	ziersir ziěsǐ	
+stedt-rn-412127	zef		告诉；讲述	泽			0	tujia	告诉；讲述	ze	zé	泽	zief zié	
+stedt-rn-416025	zef		教	泽			0	tujia	教	ze	zé	泽	zief zié	
+stedt-rn-418432	zefgar		口渴	泽夹			0	tujia	口渴	zega	zégǎ	泽|夹	ziefgar ziégǎ	
+stedt-rn-225801	zefgar		渴	泽夹			0	tujia	渴	zega	zégǎ	泽|夹	ziefgar ziégǎ	
+stedt-rn-355854	zefgor		结巴	泽郭			0	tujia	结巴	zego	zégǒ	泽|郭	ziefgor ziégǒ	
+stedt-rn-400362	zefsix		辣；辛辣	泽使			0	tujia	辣；辛辣	zesi	zésī	泽|使	ziefsix ziésī	
+stedt-rn-225393	zefsix		辣	泽使			0	tujia	辣	zesi	zésī	泽|使	ziefsix ziésī	
+stedt-rn-389075	zex		句（一句话）	者			0	tujia	句（一句话）	ze	zē	者	ziex ziē	
+stedt-rn-392454	zex		次；口（咬的次数）	者			0	tujia	次；口（咬的次数）	ze	zē	者	ziex ziē	
+stedt-rn-361757	zexmongxzexgair		松鼠	者蒙者钙			0	tujia	松鼠	zemongzegai	zēmōngzēgǎi	者|蒙|者|钙	ziexmongxziexgair ziēmōngziēgǎi	
 stedt-rn-288956	ziux		抓；接住				0	phonetic	抓；接住	ziu	ziū			
 stedt-rn-288956@2	zof		抓；接住	坐			0	tujia	抓；接住	zo	zó	坐		
 stedt-rn-367578	zir		米饭	直			0	tujia	饭	zi	zǐ	直		
@@ -5921,7 +5921,7 @@ stedt-rn-390409	ziv		两（50 克）	子			0	tujia	两（50 克）	zi	zì	子
 stedt-rn-229269	ziv		两（重量单位）	子			0	tujia	两（重量单位）	zi	zì	子		
 stedt-rn-359906	zivbax		公猪	子巴			0	tujia	公猪	ziba	zìbā	子|巴		
 stedt-rn-360007	zivbif		猪崽	子币			0	tujia	猪崽	zibi	zìbí	子|币		
-stedt-rn-360057	zivsier		猪粪				0	phonetic	猪粪	zisie	zìsiě			
+stedt-rn-360057	zivser		猪粪	子色			0	tujia	猪粪	zise	zìsě	子|色	zivsier zìsiě	
 stedt-rn-370871	zivcox		猪圈	子搓			0	tujia	猪圈	zico	zìcō	子|搓		
 stedt-rn-359956	zivnirgar		播种；母猪（原义未细分）	子尼夹			0	tujia	播种；母猪	ziniga	zìnǐgǎ	子|尼|夹		
 stedt-rn-288542	zix		猪	子			0	tujia	猪	zi	zī	子		
@@ -5983,9 +5983,9 @@ stedt-rn-215754	zenx		医治；治疗	诊			0	tujia	治	zen	zēn	诊
 stedt-rn-384788	zenxyex		一月	诊也			0	tujia	一月	zenye	zēnyē	诊|也		
 stedt-rn-361808	zexgar		黄鼠狼；黄鼬	者夹			0	tujia	黄鼠狼；黄鼬	zega	zēgǎ	者|夹		
 stedt-rn-127178	carpixcer		口水	查匹策			0	tujia	口水	capice	cǎpīcě	查|匹|策		
-stedt-rn-127178@2	carpixcier		口水				0	phonetic	口水	capicie	cǎpīciě			
+stedt-rn-127178@2	carpixcer		口水	查匹策			0	tujia	口水	capice	cǎpīcě	查|匹|策	carpixcier cǎpīciě	
 stedt-rn-127199	cerloftix		喉咙；食管；咽	策箩体			0	tujia	喉咙；食管；咽	celoti	cělótī	策|箩|体		
-stedt-rn-127199@2	cierloftix		喉咙；食管；咽				0	phonetic	喉咙；食管；咽	cieloti	ciělótī			
+stedt-rn-127199@2	cerloftix		喉咙；食管；咽	策箩体			0	tujia	喉咙；食管；咽	celoti	cělótī	策|箩|体	cierloftix ciělótī	
 stedt-rn-43378	cerloftix		喉咙	策箩体			0	tujia	喉咙	celoti	cělótī	策|箩|体		
 stedt-rn-43409	cersir		口水	策石			0	tujia	口水	cesi	cěsǐ	策|石		
 stedt-rn-408511	duanx		挡（挡风）	端			0	tujia	挡（挡风）	duan	duān	端		
@@ -6099,7 +6099,7 @@ stedt-rn-367108	qifbuxwanr		黄豆	气补王			0	tujia	黄豆	qibuwan	qíbūwǎn
 stedt-rn-367108@2	qifbuxwangr		黄豆	气补王			0	tujia	黄豆	qibuwang	qíbūwǎng	气|补|王		
 stedt-rn-363045	qiftax		鳞	气他			0	tujia	鳞	qita	qítā	气|他		
 stedt-rn-288867	qifcex		汽车	汽车	气车		0	tujia	汽车	qice	qícē	汽|车		plainHanLoan
-stedt-rn-204483	qifciex		汽车				0	phonetic	汽车	qicie	qíciē			
+stedt-rn-204483	qifcex		汽车	气车			0	tujia	汽车	qice	qícē	气|车	qifciex qíciē	
 stedt-rn-394258	qifduf		什么时候	气杜			0	tujia	什么时候	qidu	qídú	气|杜		
 stedt-rn-374305	qiv		秤；杆秤	起			0	tujia	秤；杆秤	qi	qì	起		
 stedt-rn-390357	qiv		斤（半千克）	起			0	tujia	斤（半千克）	qi	qì	起		
@@ -6313,7 +6313,7 @@ stedt-rn-411008	wufyerbox		牛反刍	务叶波			0	tujia	牛反刍	wuyebo	wúyě
 stedt-rn-354504	wufkaxsix		牧童	务卡使			0	tujia	牧童	wukasi	wúkāsī	务|卡|使		
 stedt-rn-358598	wufbax		公牛	务巴			0	tujia	公牛	wuba	wúbā	务|巴		
 stedt-rn-358544	wufbif		小牛；小腿（原义未细分）	务币			0	tujia	小牛；小腿	wubi	wúbí	务|币		
-stedt-rn-358702	wufsier		牛粪				0	phonetic	牛粪	wusie	wúsiě			
+stedt-rn-358702	wufser		牛粪	务色			0	tujia	牛粪	wuse	wúsě	务|色	wufsier wúsiě	
 stedt-rn-370821	wufcox		牛棚；牛栏	务搓			0	tujia	牛棚；牛栏	wuco	wúcō	务|搓		
 stedt-rn-198720	wufcox		围栏；围起来的地方	务搓			0	tujia	围栏；围起来的地方	wuco	wúcō	务|搓		
 stedt-rn-288749	wufcox		牲畜圈	务搓			0	tujia	牲畜圈	wuco	wúcō	务|搓		
@@ -6355,8 +6355,8 @@ stedt-rn-218814	haxpar		缺口的；崩缺的	哈爬			0	tujia	缺口的；崩�
 stedt-rn-288627	haxcex		蔬菜	哈车			0	tujia	蔬菜	hace	hācē	哈|车		
 stedt-rn-288775	haxcex		菜肴；盘子（原义未细分）	哈车			0	tujia	菜肴；盘子	hace	hācē	哈|车		
 stedt-rn-288776	haxcexcer		汤	哈车策			0	tujia	汤	hacece	hācēcě	哈|车|策		
-stedt-rn-366545	haxciex		蔬菜				0	phonetic	蔬菜	hacie	hāciē			
-stedt-rn-200403	haxciex		菜肴；盘子（原义未细分）				0	phonetic	菜肴；盘子	hacie	hāciē			
+stedt-rn-366545	haxcex		蔬菜	哈车			0	tujia	蔬菜	hace	hācē	哈|车	haxciex hāciē	
+stedt-rn-200403	haxcex		菜肴；盘子（原义未细分）	哈车			0	tujia	菜肴；盘子	hace	hācē	哈|车	haxciex hāciē	
 stedt-rn-409708	haxrir		理解；掌握	哈日			0	tujia	理解；掌握	hari	hārǐ	哈|日		
 stedt-rn-433445	haxrir		知道	哈日			0	tujia	知道	hari	hārǐ	哈|日		
 stedt-rn-216876	haxrir		懂；明白	哈日			0	tujia	懂；明白	hari	hārǐ	哈|日		
@@ -6391,7 +6391,7 @@ stedt-rn-420845	hor		拿住了；得到了	和			0	tujia	拿住了；得到了	h
 stedt-rn-212133	hor		揉（揉面）	和			0	tujia	揉（揉面）	ho	hǒ	和		
 stedt-rn-219834	hor		活着	和			0	tujia	活	ho	hǒ	和		
 stedt-rn-288769	hof		布	贺			0	tujia	布	ho	hó	贺		
-stedt-rn-204432	hofciex		火车；训练（原义未细分）				0	phonetic	火车；训练	hocie	hóciē			
+stedt-rn-204432	hofcex		火车；训练（原义未细分）	贺车			0	tujia	火车；训练	hoce	hócē	贺|车	hofciex hóciē	
 stedt-rn-418291	hongf		依靠	奉			0	tujia	靠	hong	hóng	奉		
 stedt-rn-209532	hongf		偏	奉			0	tujia	偏	hong	hóng	奉		
 stedt-rn-201729	hoxyour		火药	火药	喝油		0	tujia	火药	hoyou	hōyǒu	火|药		plainHanLoan
@@ -6513,9 +6513,9 @@ stedt-rn-288570	rertarsir		蝙蝠	热踏石			0	tujia	蝙蝠	retasi	rětǎsǐ	�
 stedt-rn-453496	zer		下雨（me²ze³ 的缩略形式）	则			0	tujia	下雨（me²ze³ 的缩略形式）	ze	zě	则		
 stedt-rn-454799	zer		喜欢；像（原义未细分）	则			0	tujia	喜欢；像	ze	zě	则		
 stedt-rn-127289	ref		脓	日饿			0	tujia	脓	re	ré	日饿		
-stedt-rn-127289@2	rief		脓				0	phonetic	脓	rie	rié			
+stedt-rn-127289@2	ref		脓	日饿			0	tujia	脓	re	ré	日饿	rief rié	
 stedt-rn-127200	ref		燕子；吞咽（原英释同形歧义，须结合词条核定）	日饿			0	tujia	燕子；吞咽	re	ré	日饿		
-stedt-rn-127200@2	rief		燕子；吞咽（原英释同形歧义，须结合词条核定）				0	phonetic	燕子；吞咽	rie	rié			
+stedt-rn-127200@2	ref		燕子；吞咽（原英释同形歧义，须结合词条核定）	日饿			0	tujia	燕子；吞咽	re	ré	日饿	rief rié	
 stedt-rn-288777	ref		酒；烈酒	日饿			0	tujia	酒；烈酒	re	ré	日饿		
 stedt-rn-288455	refsux		风	日饿书			0	tujia	风	resu	résū	日饿|书		
 stedt-rn-289159	refsux sux		风吹	日饿书书			0	tujia	风吹	resu su	résū sū	日饿|书|书		
@@ -6526,26 +6526,26 @@ stedt-rn-289314	rex		四	惹			0	tujia	四	re	rē	惹
 stedt-rn-288727	rexbiuf		孙女；外孙女（原义未区分）	惹比右			0	tujia	孙女；外孙女	rebiu	rēbiú	惹|比右		
 stedt-rn-288726	rex		孙子	惹			0	tujia	孙子	re	rē	惹		
 stedt-rn-288726@2	rexbif		孙子	惹币			0	tujia	孙子	rebi	rēbí	惹|币		
-stedt-rn-361705	rier		老鼠				0	phonetic	鼠	rie	riě			
-stedt-rn-383920	rier		鼠年				0	phonetic	鼠年	rie	riě			
-stedt-rn-186837	rier		鼠；老鼠				0	phonetic	鼠	rie	riě			
-stedt-rn-353196	rief		脓				0	phonetic	脓	rie	rié			
-stedt-rn-368200	rief		酒				0	phonetic	酒	rie	rié			
-stedt-rn-428539	rief		燕子；吞咽（原英释同形歧义，须结合词条核定）				0	phonetic	燕子；吞咽	rie	rié			
-stedt-rn-200505	rief		酒；烈酒				0	phonetic	酒；烈酒	rie	rié			
-stedt-rn-345450	riefsux		风				0	phonetic	风	riesu	riésū			
-stedt-rn-412841	riefsux		刮风				0	phonetic	刮风	riesu	riésū			
-stedt-rn-218406	riefsux sux		风吹				0	phonetic	风吹	riesu su	riésū sū			
-stedt-rn-399578	riev		美丽；漂亮				0	phonetic	漂亮	rie	riè			
-stedt-rn-401481	riev		聪明				0	phonetic	聪明	rie	riè			
-stedt-rn-402128	riev		乖巧；可爱（小孩）				0	phonetic	乖巧；可爱（小孩）	rie	riè			
-stedt-rn-226107	riev		聪明				0	phonetic	聪明	rie	riè			
-stedt-rn-356609	riex		孙子				0	phonetic	孙子	rie	riē			
-stedt-rn-386228	riex		四				0	phonetic	四	rie	riē			
-stedt-rn-197598	riexbiof		孙子				0	phonetic	孙子	riebio	riēbió			
-stedt-rn-356660	riexbiuf		孙女；外孙女（原义未区分）				0	phonetic	孙女；外孙女	riebiu	riēbiú			
-stedt-rn-387141	riexhix		四十				0	phonetic	四十	riehi	riēhī			
-stedt-rn-230748	riexriexmor		慢慢地				0	phonetic	慢慢地	rieriemo	riēriēmǒ			
+stedt-rn-361705	rer		老鼠	热			0	tujia	鼠	re	rě	热	rier riě	
+stedt-rn-383920	rer		鼠年	热			0	tujia	鼠年	re	rě	热	rier riě	
+stedt-rn-186837	rer		鼠；老鼠	热			0	tujia	鼠	re	rě	热	rier riě	
+stedt-rn-353196	ref		脓	日饿			0	tujia	脓	re	ré	日饿	rief rié	
+stedt-rn-368200	ref		酒	日饿			0	tujia	酒	re	ré	日饿	rief rié	
+stedt-rn-428539	ref		燕子；吞咽（原英释同形歧义，须结合词条核定）	日饿			0	tujia	燕子；吞咽	re	ré	日饿	rief rié	
+stedt-rn-200505	ref		酒；烈酒	日饿			0	tujia	酒；烈酒	re	ré	日饿	rief rié	
+stedt-rn-345450	refsux		风	日饿书			0	tujia	风	resu	résū	日饿|书	riefsux riésū	
+stedt-rn-412841	refsux		刮风	日饿书			0	tujia	刮风	resu	résū	日饿|书	riefsux riésū	
+stedt-rn-218406	refsux sux		风吹	日饿书书			0	tujia	风吹	resu su	résū sū	日饿|书|书	riefsux sux riésū sū	
+stedt-rn-399578	rev		美丽；漂亮	惹			0	tujia	漂亮	re	rè	惹	riev riè	
+stedt-rn-401481	rev		聪明	惹			0	tujia	聪明	re	rè	惹	riev riè	
+stedt-rn-402128	rev		乖巧；可爱（小孩）	惹			0	tujia	乖巧；可爱（小孩）	re	rè	惹	riev riè	
+stedt-rn-226107	rev		聪明	惹			0	tujia	聪明	re	rè	惹	riev riè	
+stedt-rn-356609	rex		孙子	惹			0	tujia	孙子	re	rē	惹	riex riē	
+stedt-rn-386228	rex		四	惹			0	tujia	四	re	rē	惹	riex riē	
+stedt-rn-197598	rexbiof		孙子				0	phonetic	孙子	rebio	rēbió		riexbiof riēbió	
+stedt-rn-356660	rexbiuf		孙女；外孙女（原义未区分）	惹比右			0	tujia	孙女；外孙女	rebiu	rēbiú	惹|比右	riexbiuf riēbiú	
+stedt-rn-387141	rexhix		四十	惹黑以			0	tujia	四十	rehi	rēhī	惹|黑以	riexhix riēhī	
+stedt-rn-230748	rexrexmor		慢慢地	惹惹莫			0	tujia	慢慢地	reremo	rērēmǒ	惹|惹|莫	riexriexmor riēriēmǒ	
 stedt-rn-454801	zif		哭	致			0	tujia	哭	zi	zí	致		
 stedt-rn-455162	zif		细长物量词	致			0	tujia	细长物量词	zi	zí	致		
 stedt-rn-127276	rir		男生殖器	日			0	tujia	男生殖器	ri	rǐ	日		
@@ -6583,7 +6583,7 @@ stedt-rn-185919	rof		羊（统称）	日卧			0	tujia	羊（统称）	ro	ró	日
 stedt-rn-186021	rof		绵羊	日卧			0	tujia	绵羊	ro	ró	日卧		
 stedt-rn-288778	rofkexbaxbax		糯米团子	日卧客巴巴			0	tujia	糯米团子	rokebaba	rókēbābā	日卧|客|巴|巴		
 stedt-rn-359488	rofbif		山羊羔	日卧币			0	tujia	山羊羔	robi	róbí	日卧|币		
-stedt-rn-359646	rofsier		羊粪				0	phonetic	羊粪	rosie	rósiě			
+stedt-rn-359646	rofser		羊粪	日卧色			0	tujia	羊粪	rose	rósě	日卧|色	rofsier rósiě	
 stedt-rn-359589	rofsifgax		羊毛	日卧是尕			0	tujia	羊毛	rosiga	rósígā	日卧|是|尕		
 stedt-rn-370973	rofcox		羊圈	日卧搓			0	tujia	羊圈	roco	rócō	日卧|搓		
 stedt-rn-416076	rongf		公鸡打鸣	日瓮			0	tujia	公鸡打鸣	rong	róng	日瓮		
@@ -6690,13 +6690,13 @@ stedt-rn-201525	hxeflax		绳子	轭拉			0	tujia	绳子	hxela	hxélā	轭|拉
 stedt-rn-361093	hxev		猴子	呃			0	tujia	猴子	hxe	hxè	呃		
 stedt-rn-384326	hxev		猴年	呃			0	tujia	猴年	hxe	hxè	呃		
 stedt-rn-217335	hxev		懂一种语言；能；会（原英文截断）	呃			0	tujia	懂一种语言；能；会	hxe	hxè	呃		
-stedt-rn-400898	hxevsiex		脏				0	phonetic	脏	hxesie	hxèsiē			
+stedt-rn-400898	hxevsex		脏	呃舍			0	tujia	脏	hxese	hxèsē	呃|舍	hxevsiex hxèsiē	
 stedt-rn-127268	hxexcex		尿	呃车			0	tujia	尿	hxece	hxēcē	呃|车		
-stedt-rn-127268@2	hxexciex		尿				0	phonetic	尿	hxecie	hxēciē			
+stedt-rn-127268@2	hxexcex		尿	呃车			0	tujia	尿	hxece	hxēcē	呃|车	hxexciex hxēciē	
 stedt-rn-127269	hxexcexbor		撒尿	呃车博			0	tujia	撒尿	hxecebo	hxēcēbǒ	呃|车|博		
-stedt-rn-127269@2	hxexciexbor		撒尿				0	phonetic	撒尿	hxeciebo	hxēciēbǒ			
+stedt-rn-127269@2	hxexcexbor		撒尿	呃车博			0	tujia	撒尿	hxecebo	hxēcēbǒ	呃|车|博	hxexciexbor hxēciēbǒ	
 stedt-rn-364277	hxextax		叶子	呃他			0	tujia	叶子	hxeta	hxētā	呃|他		
-stedt-rn-194436	hxexciex		尿				0	phonetic	尿	hxecie	hxēciē			
+stedt-rn-194436	hxexcex		尿	呃车			0	tujia	尿	hxece	hxēcē	呃|车	hxexciex hxēciē	
 stedt-rn-366393	hxir		小米	诶			0	tujia	小米	hxi	hxǐ	诶		
 stedt-rn-424211	hxir		扫	诶			0	tujia	扫	hxi	hxǐ	诶		
 stedt-rn-423191	hxif		去；离开	诶			0	tujia	去	hxi	hxí	诶		

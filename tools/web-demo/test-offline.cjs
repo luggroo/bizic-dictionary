@@ -8,6 +8,13 @@ const ctx={console,atob,Uint8Array,Int32Array,Uint32Array,Float32Array,TextEncod
 vm.createContext(ctx);
 vm.runInContext(read(path.join(web,'engine-data.js'))+'\n'+read(path.join(root,'tools/web-demo/ui/core-runtime.js'))+'\nthis.core=openTujiaCore(tujiaCoreData)',ctx);
 const exact=(query,mode,style)=>ctx.core.lookup(query,mode,style).filter(c=>c.length===query.length).map(c=>c.form);
+for (const [input,hand] of [['chiguole',false],['吃过了',true],['yaoguole',false],['咬过了',true]]) {
+  const choices=ctx.core.reverseChinese(input,0,1,'',hand);
+  for (const form of ['gá-liao','gá-bolu'])
+    assert(choices.some(c=>c.form===form && c.length===input.length && c.short===(input.startsWith('吃')||input.startsWith('chi')?'吃过了':'咬过了')),input+' '+form);
+}
+for (const [input,hand] of [['keai',false],['可爱',true]])
+  assert(ctx.core.reverseChinese(input,0,1,'',hand).some(c=>c.form==='rè' && c.length===input.length),input);
 for(const [query, expected] of [
   ['bizika',['秘兹佧','币子佧']], ['bijika',['秘基佧','币基佧']], ['mijika',['密及佧','秘基佧']]]) {
   const forms=Array.from(exact(query,1,0)).filter(x=>expected.includes(x));
