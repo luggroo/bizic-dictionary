@@ -2,9 +2,12 @@
 """Verify that the website keyboard uses the paired Android engine and data."""
 import argparse
 import base64
+import csv
 import gzip
 import hashlib
 import json
+import re
+from collections import defaultdict
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -87,6 +90,23 @@ def main():
         fields = ('term', 'zh', 'en', 'pos', 'dialect', 'dialects', '_ipa', '_loan', '_semantic', '_display')
         if any(word.get(name) != current.get(name) for name in fields) or word['_search']['forms'] != current['_search']['forms']:
             raise ValueError('Offline learning entry differs from website: ' + word['id'])
+    def normalize(form):
+        form = re.sub(r"[\s’'()\-◦]+", '', form.lower())
+        return re.sub(r'ang(?=[xfrv]|$)', 'an', form)
+    keyboard_forms = defaultdict(set)
+    for name in ('words.tsv', 'northern-words.tsv'):
+        with (assets / name).open(encoding='utf-8', newline='') as stream:
+            rows = csv.reader(stream, delimiter='\t')
+            for row in rows:
+                if len(row) < 14 or row[8] not in {'tujia', 'phonetic', 'phrase'}:
+                    continue
+                keyboard_forms[row[0].split('@')[0]].update(normalize(form) for form in (row[1], *row[13].split()))
+    for word in latest['words']:
+        forms = word.get('_display', {}).get('ye', [])
+        if '北部' not in word.get('dialects', [word.get('dialect')]) or not forms:
+            continue
+        if keyboard_forms[word['id']].isdisjoint(normalize(form['text']) for form in forms):
+            raise ValueError('Northern website entry is missing from keyboard: ' + word['id'])
     paths = sorted(set(SITE_FILES) | {p.name for p in SITE.glob('yubao-*.json')})
     result = {
         'schema': 1,

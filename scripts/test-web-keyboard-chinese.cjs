@@ -54,6 +54,12 @@ async function run(browser,mobile){
     assert(!cs.some(c=>c.form==='~duohu'));
     cs=await fill('d');assert(cs.some(c=>c.form==='~duohu'&&c.short==='可以……了'));
     await fill('');await choose('~la');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-la');
+    const frequencies=await page.evaluate(()=>JSON.parse(localStorage.getItem('tujia-site-ending-frequency-v1')||'{}'));
+    assert(Object.entries(frequencies).some(([key,count])=>key.endsWith('//la')&&count===1),'suffix selection is learned');
+    const yeForms=await page.evaluate(()=>verbEndings.options('',0,'la',{},'test',1,true).map(x=>x.form));
+    assert(yeForms.includes('~lax')&&yeForms.includes('~lar'),'Ye spelling offers both tones');
+    const yeFixed=await page.evaluate(()=>verbEndings.options('',0,'mo',{},'test',1,true).map(x=>x.form));
+    assert.deepEqual(yeFixed,['~mor'],'fixed tone has one form');
     await page.locator('#result').evaluate(e=>{e.value='';e.focus();e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
     await page.locator('#handMode').click();
     for(const glyph of ['吃','过','了'])await page.evaluate(g=>acceptGlyph(g),glyph);
