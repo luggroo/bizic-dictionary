@@ -31,7 +31,7 @@ function grammarNorthSyllable(core,tone=''){
  // Preserve other rimes and the original tone digits.
  const rime=/^(?:tɕʰ?|dʑ|ɕ|j|ʑ)ɛ$/.test(core)?'ie':GRAMMAR_RIMES[r];
  if(rime===undefined){if(!r&&onset)return {ye:GRAMMAR_ONSETS[onset],accent:GRAMMAR_ONSETS[onset]};throw Error('Unmapped northern rime: '+core);}
- const base=normalizeInitialGlides(GRAMMAR_ONSETS[onset]+rime,core),t=GRAMMAR_NORTH_TONES[tone];
+ const base=normalizeNorthernSibilantRime(normalizeInitialGlides(GRAMMAR_ONSETS[onset]+rime,core)),t=GRAMMAR_NORTH_TONES[tone];
  if(tone&&!t)throw Error('Unmapped northern tone: '+core+tone);
  return {ye:base+(t||''),accent:t?accentSyllable(base,{x:1,f:2,r:3,v:4}[t]):pinyinPalatalCore(base)};
 }

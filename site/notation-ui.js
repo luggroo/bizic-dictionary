@@ -258,9 +258,11 @@ function normalizeWInitialSyllable(core,ipaCore=''){
  return core.replace(/^wu(?=[aeiouüêı])/,'w');
 }
 function normalizeInitialGlides(core,ipaCore=''){return normalizeWInitialSyllable(normalizeYInitialSyllable(core,ipaCore),ipaCore)}
+// Written z/c/s/r represent dental sibilants, whose /ie/ is written e.
+function normalizeNorthernSibilantRime(core){return core.replace(/^([zcsr])ie$/,'$1e')}
 const W_INITIAL_RULES='拼音中，元音起首的 /u/ 写 wu，后接其他元音时写 w，如 /ua/ → wa、/uo/ → wo、/uei/ → wei。白话字沿用自己的拼写规则。';
 function sourceSyllableCores(core,p){
- return rawSourceSyllableCores(core,p)?.map(value=>normalizeYInitialSyllable(value,core));
+ return rawSourceSyllableCores(core,p)?.map(value=>normalizeNorthernSibilantRime(normalizeYInitialSyllable(value,core)));
 }
 function rawSourceSyllableCores(core,p){
  if(p.id==='brassett-phonetic')return brassettIPAInputMap()[core];

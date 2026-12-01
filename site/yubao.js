@@ -114,7 +114,7 @@ function wanmipoSpelling(raw){
   const onset=Object.keys(onsets).sort((a,b)=>b.length-a.length).find(o=>m[1].startsWith(o));
   const rime=m[1].slice(onset.length),vowel=rimes[rime],tone=WANMIPO_TONES[m[2]];
   if(!vowel||!tone)return null;
-  const core=pinyinPalatalCore(northernInitialCore(onsets[onset]+vowel,m[1]));
+  const core=pinyinPalatalCore(normalizeNorthernSibilantRime(northernInitialCore(onsets[onset]+vowel,m[1])));
   const marked=m[2]==='33'?core:accentSyllable(core,tone[1]);
   const separator=!gap&&previous&&(/^[aeiou]/.test(core)||(/n$/.test(previous)&&/^g/.test(core)))?"'":'';
   ye+=gap+core+tone[0];accent+=gap+separator+marked;previous=core;pos=m.index+m[0].length;
@@ -142,7 +142,7 @@ function northernSurveySpelling(raw,point){
   if(xr&&!onset&&rime==='un')core='wen';
   if(xr&&['ȵ','ɲ'].includes(onset))core='ni'+(['e','ɛ'].includes(rime)?'e':vowel.replace(/^i/,''));
   if(xr&&['e','ɛ'].includes(rime)&&['tɕ','tɕʰ','ɕ','ʑ'].includes(onset))core=({'tɕ':'jie','tɕʰ':'qie','ɕ':'xie','ʑ':'ye'})[onset];
-  core=pinyinPalatalCore(core);
+  core=pinyinPalatalCore(normalizeNorthernSibilantRime(core));
   const separator=!gap&&previous&&(/^[aeiou]/.test(core)||(/n$/.test(previous)&&/^g/.test(core)))?"'":'';
   ye+=gap+core+tone[0];accent+=gap+separator+accentSyllable(core,tone[1]);previous=core;pos=m.index+m[0].length;
  }
