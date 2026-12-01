@@ -37,7 +37,8 @@ final class VerbEndings {
         {"liao","过了","",""}, {"lie","了","",""}, {"la","正在","",""},
         {"bo","着","",""}, {"hu","快要","",""}, {"mo","着、同时","r","mǒ"},
         {"ji","完","",""}, {"duo","得、要","",""}, {"da","没","",""},
-        {"xi","……的","",""}, {"ci","……的东西","",""}, {"ma","……的人","",""}, {"zo","……的地方","",""},
+        {"xi","的、得","",""}, {"nie","的、还","",""}, {"niexi","的","",""},
+        {"ci","……的东西","",""}, {"ma","……的人","",""}, {"zo","……的地方","",""},
         {"lu","去了","r","lǔ"}, {"ta","不想","x","tā"}
     };
     static final String[][] AFTER_BO = {{"la","过","",""},{"xi","着的","",""}};
@@ -57,6 +58,7 @@ final class VerbEndings {
 
     static String[] spellings(String[] ending, boolean ye) {
         if (!ending[2].isEmpty()) return new String[]{ye ? ending[0]+ending[2] : ending[3]};
+        if (ye && ending[0].equals("niexi")) return new String[]{"niexxix", "nierxir"};
         return ye ? new String[]{ending[0]+"x", ending[0]+"r"} : new String[]{ending[0]};
     }
 }
