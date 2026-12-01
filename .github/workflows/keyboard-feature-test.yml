@@ -1,0 +1,25 @@
+name: Website keyboard feature checks
+on:
+  pull_request:
+    paths:
+      - 'site/keyboard/**'
+      - 'scripts/test-web-keyboard-chinese.cjs'
+      - '.github/workflows/keyboard-feature-test.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test driver
+        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-web-qa --no-save --ignore-scripts --silent playwright@1.58.2
+      - name: Test website keyboard
+        env:
+          NODE_PATH: /tmp/bizic-web-qa/node_modules
+        run: |
+          node scripts/test-web-keyboard-chinese.cjs
+          node scripts/test-keyboard-backspace.cjs
