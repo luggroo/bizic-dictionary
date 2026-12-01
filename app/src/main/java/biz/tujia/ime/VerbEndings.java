@@ -41,8 +41,35 @@ final class VerbEndings {
         {"ci","……的东西","",""}, {"ma","……的人","",""}, {"zo","……的地方","",""},
         {"lu","去了","r","lǔ"}, {"ta","不想","x","tā"}
     };
-    static final String[][] AFTER_BO = {{"la","过","",""},{"xi","着的","",""}};
-    static final String[][] AFTER_JI = {{"liao","了","",""}};
+    private static final Set<String> NOMINAL = new HashSet<>(Arrays.asList("xi","nie","niexi","ci","ma","zo"));
+
+    static String[][] following(String chain) {
+        if (chain.isEmpty()) return ROOT;
+        String last = chain.substring(chain.lastIndexOf('-') + 1);
+        if (NOMINAL.contains(last) || last.equals("mo")) return new String[0][];
+        List<String[]> choices = new ArrayList<>();
+        if (chain.equals("bo")) choices.add(new String[]{"la","过","",""});
+        if (chain.equals("ji")) choices.add(new String[]{"liao","了","",""});
+        for (String[] row : ROOT) {
+            if (NOMINAL.contains(row[0])) choices.add(row);
+        }
+        return choices.toArray(new String[0][]);
+    }
+
+    static String convertedChain(String word) {
+        int boundary = word.lastIndexOf('-');
+        if (boundary < 0) return "";
+        String suffix = word.substring(boundary + 1);
+        if (suffix.equals("bola") || suffix.equals("boxlax") || suffix.equals("borlar")) return "bo-la";
+        for (String base : Arrays.asList("hu","la","lie"))
+            if (suffix.equals(base) || suffix.equals(base+"x") || suffix.equals(base+"r")) return base;
+        return "";
+    }
+
+    static String separator(String chain, String ending) {
+        if (chain.equals("bo") && ending.equals("la")) return "";
+        return ending.equals("mo") ? " " : "-";
+    }
 
     // The modal combinations retain the tones of attested whole forms.
     static final String[][] MODALS = {

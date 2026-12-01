@@ -907,6 +907,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void remember(String history, CandidateEngine.Candidate c, String ids, String syllable) {
         setVerbHost(c == null ? "" : c.text, ids);
+        if (c != null && c.chineseReverse) endingChain = VerbEndings.convertedChain(c.text);
         recentWords = historyWith(history, ids);
         previousSyllable = syllable;
         if (c != null && !c.text.isEmpty() && sentenceEnd(c.text.charAt(c.text.length() - 1))) {
@@ -2315,9 +2316,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (mode == HAND && !handAsHan() && strokeAnchor == null) style = handFormat.style;
         else if (mode != SPELL) return;
         if (style == CandidateEngine.Orthography.IPA) return;
-        String[][] options = endingChain.isEmpty() ? VerbEndings.ROOT :
-                endingChain.equals("bo") ? VerbEndings.AFTER_BO :
-                endingChain.equals("ji") ? VerbEndings.AFTER_JI : new String[0][];
+        String[][] options = VerbEndings.following(endingChain);
         List<CandidateEngine.Candidate> endings = new ArrayList<>();
         Map<CandidateEngine.Candidate, Double> scores = new HashMap<>();
         android.content.SharedPreferences usage = getSharedPreferences("ending-frequency", MODE_PRIVATE);
@@ -2994,9 +2993,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         String ending = endingActions.get(c);
         if (ending != null) {
             if (!atVerb()) { verbSurface = ""; updateCandidates(); return; }
-            boolean completesBola = endingChain.equals("bo") && ending.equals("la");
-            String separator = completesBola ? "" : ending.equals("mo") ? " " : "-";
-            String append = separator + c.text.substring(1);
+            String append = VerbEndings.separator(endingChain, ending) + c.text.substring(1);
             if (draft.isEmpty()) {
                 if (!commit(append, false)) return;
             } else {
