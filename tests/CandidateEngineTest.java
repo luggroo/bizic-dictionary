@@ -115,7 +115,7 @@ public final class CandidateEngineTest {
                              c.text.equals("萌") && c.consumed == 0),
               "The same confirmed local pairing can suggest the specific dictionary sense");
         check(engine.nextSyllables("", Orthography.YE).isEmpty(), "Unknown context is not sentence start");
-        check(engine.lookup("arciex", Mode.HAN).get(0).lastSyllable.equals("ciex"), "Attested ending outside default table");
+        check(engine.lookup("arcex", Mode.HAN).get(0).lastSyllable.equals("cex"), "Corrected tea spelling retains its final syllable");
         check(engine.scoreHandwritingPrefix("波俐") == 2, "Complete handwriting path");
         check(engine.handwritingSuggestions("玻", Mode.HAN, Orthography.YE).stream().anyMatch(c ->
                 c.text.equals("波俐") && c.lexemeIds.equals("w309") && c.consumed == 1), "Handwritten initial alias completes whole word");
