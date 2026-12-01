@@ -2,6 +2,13 @@ const $ = id => document.getElementById(id);
 const allWords=[...entries,...storyEntries];
 const wordById=new Map(allWords.map(w=>[w.id,w]));
 const core=openTujiaCore(tujiaCoreData);
+const verbEndings=createVerbEndings(tujiaCoreData.verbHosts);
+const endingFrequencyKey='tujia-site-ending-frequency-v1';
+let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
+try {
+  chineseLookupEnabled=localStorage.getItem('tujia-site-chinese-lookup')!=='off';
+  endingFrequency=JSON.parse(localStorage.getItem(endingFrequencyKey)||'{}');
+} catch {}
 for(const row of tujiaCoreData.words.split('\n')){
   const end=row.indexOf('\t'),entry=wordById.get(row.slice(0,end));
   if(!entry)continue;
@@ -131,8 +138,12 @@ $('kbMore').onclick=()=>setMore($('kbMorePanel').hidden);
 const learningControls=node('div','','site-learning-controls'),learningLabel=node('label',''),learningToggle=document.createElement('input');
 learningToggle.type='checkbox';learningToggle.checked=learningEnabled;learningLabel.append(learningToggle,document.createTextNode('学习个人词语'));
 learningToggle.onchange=()=>{learningEnabled=learningToggle.checked;try{localStorage.setItem('tujia-site-learning',learningEnabled?'on':'off')}catch{}candidates()};
-const clearLearned=button('清除个人词库',()=>{learned=[];try{localStorage.removeItem(learnedKey)}catch{}candidates()});
-learningControls.append(learningLabel,clearLearned);$('kbMorePanel').append(learningControls);
+const clearLearned=button('清除个人词库',()=>{learned=[];endingFrequency={};try{localStorage.removeItem(learnedKey);localStorage.removeItem(endingFrequencyKey)}catch{}candidates()});
+const chineseLabel=node('label',''),chineseToggle=document.createElement('input');
+chineseToggle.type='checkbox';chineseToggle.checked=chineseLookupEnabled;
+chineseLabel.append(chineseToggle,document.createTextNode('打汉语出土家语'));
+chineseToggle.onchange=()=>{chineseLookupEnabled=chineseToggle.checked;try{localStorage.setItem('tujia-site-chinese-lookup',chineseLookupEnabled?'on':'off')}catch{}candidates()};
+learningControls.append(chineseLabel,learningLabel,clearLearned);$('kbMorePanel').append(learningControls);
 
 document.addEventListener('pointerdown',event=>{
   if(!event.target.closest('#kbMore,#kbMorePanel'))setMore(false);
@@ -271,6 +282,10 @@ function submit(value,remainder='',units,choice,previous=editorContext()){
   }
   const sound=closed?'<s>':choice?.sound||'';
   committedContext=ids||sound?{at,ids,sound}:null;
+  const certainty=choice?.kind===0 && !choice?.syllable && !remainder && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùü-]+$/iu.test(value)
+    ?verbEndings.confidence(value,choice.ids||''):0;
+  verbState=certainty?{at,surface:value,chain:choice.reverseChinese?verbEndings.convertedChain(value):'',
+    host:(choice.ids||'').trim().split(/\s+/).pop()||'form/'+value,certainty}:null;
   count();change(remainder); saveSiteNote();
   if(!demoActive && remainder)draft.focus({preventScroll:true});
 }
@@ -299,7 +314,7 @@ copyNote.onclick=async()=>{
   clearTimeout(copyNoteTimer);
   copyNoteTimer=setTimeout(()=>copyNote.textContent='复制',1500);
 };
-output.oninput=()=>{saveSiteNote();editRevision++;committedContext=null;handSession=null;count();candidates()};
+output.oninput=()=>{saveSiteNote();editRevision++;committedContext=null;verbState=null;handSession=null;count();candidates()};
 document.addEventListener('selectionchange',()=>{
   if(document.activeElement!==output||!committedContext)return;
   if(output.selectionStart===committedContext.at && output.selectionEnd===committedContext.at)return;
@@ -563,7 +578,7 @@ function candidates(){
   candidateItems=[];
   const seen=new Set(),forms=new Set(),hanSenses=new Map();
   function offer(c,source){
-    const consumed=source==='exact'?c.length:value.length;
+    const consumed=source==='exact'||source==='reverse'?c.length:value.length;
     const visible=c.form+'\0'+consumed;
     const hanOutput=mode===1 && /\p{Script=Han}/u.test(c.form);
     const key=hanOutput?[visible,c.kind,c.ids,c.sound,c.meaning].join('\0')
@@ -583,10 +598,10 @@ function candidates(){
     const short=outputMode===1 && gloss===c.form?'':gloss;
     const fullGloss=c.kind===0 && (!c.syllable||gloss)?c.meaning:'';
     function commitWith(context){
-      const replacing=hand && (source==='exact'||source==='completion');
+      const replacing=hand && (source==='exact'||source==='completion'||source==='reverse');
       const before=replacing?hand.prior:editorContext();
       if(replacing)output.setSelectionRange(hand.start,hand.at);
-      submit(c.form,source==='exact'?core.suffix(value,c.length):'',units,context,before);
+      submit(c.form,source==='exact'||source==='reverse'?core.suffix(value,c.length):'',units,context,before);
     }
     const readerLines=outputMode===1 && (c.kind!==0 || c.loan || fullGloss===c.form)?[]:undefined;
     candidateItems.push({form:c.form,meaning:c.meaning,short,fullGloss,readerLines,id:c.ids,units,source,consumed,kind:c.kind,
@@ -596,7 +611,16 @@ function candidates(){
   const {ids,sound}=editorContext();
   if(value && !(mode===2 && handHan && !draft.value)){
     const exact=core.lookup(value,outputMode,style).filter(c=>!hand || (c.length===value.length && c.kind===0));
-    for(const c of exact)if(c.kind===0&&!c.syllable&&c.length===value.length)offer(c,'exact');
+    let reverseOffered=false;
+    for(const c of exact)if(c.kind===0&&!c.syllable&&c.length===value.length){
+      offer(c,'exact');
+      if(!reverseOffered && chineseLookupEnabled){
+        for(const candidate of core.reverseChinese(value,outputMode,style,ids,!!hand))offer({...candidate,reverseChinese:true},'reverse');
+        reverseOffered=true;
+      }
+    }
+    if(!reverseOffered && chineseLookupEnabled)
+      for(const candidate of core.reverseChinese(value,outputMode,style,ids,!!hand))offer({...candidate,reverseChinese:true},'reverse');
     if(mode!==2)for(const c of core.spellingCompletions(value,ids,outputMode,style))offer(c,'completion');
     if(mode===2){
       for(const form of personalForms.filter(x=>x.form===value)){
@@ -614,6 +638,18 @@ function candidates(){
     const romans=new Map(core.handwrittenWords(before,2,1).map(c=>[c.ids,c.form]));
     const matches=groupHandMatches(core.handwrittenWords(before,1,style),romans,before);
     candidateItems.unshift(...matches);
+    if(chineseLookupEnabled){
+      const cursor=output.selectionStart, revision=editRevision;
+      const reverse=core.reverseChinese(before,0,style,ids,true).filter(c=>c.length>0&&c.length<=cursor);
+      candidateItems.unshift(...reverse.map(c=>({form:c.form,short:c.short,meaning:c.meaning,fullGloss:c.meaning,
+        source:'reverse',kind:0,id:c.ids,consumed:c.length,commit:()=>{
+          if(revision!==editRevision || output.selectionStart!==cursor || output.selectionEnd!==cursor)return;
+          const original=before.slice(-c.length);
+          rememberWord(original,c.form);
+          output.setSelectionRange(cursor-c.length,cursor);
+          submit(c.form,'',undefined,{...c,reverseChinese:true});
+        }})));
+    }
   }
   if(!(mode===2 && handHan && !draft.value)){
     const prefix=mode===2?'':val;
@@ -628,6 +664,27 @@ function candidates(){
   if(mode===1)candidateItems=groupHanCards(candidateItems,value);
   if(val){const personal=learnedChoices(value),forms=new Set(personal.map(x=>x.form));candidateItems=personal.concat(candidateItems.filter(x=>!forms.has(x.form)));}
   if(mode===0 && val){candidateItems.unshift({form:value,short:'',meaning:'',source:'verbatim',kind:0,consumed:value.length,commit:()=>submit(value)});}
+  if(verbState && output.selectionStart===verbState.at && output.selectionEnd===verbState.at &&
+      output.value.slice(0,verbState.at).endsWith(verbState.surface) && (mode===0||mode===2 && !strokes.length)){
+    const prefix=draft.value.replace(/^-/,'').toLowerCase(), state=verbState;
+    const suffixes=verbEndings.options(state.chain,style,prefix,endingFrequency,state.host,state.certainty,learningEnabled);
+    const ranked=candidateItems.map((item,i)=>({item,score:.8/(1+i)}));
+    for(const suffix of suffixes){
+      const match=candidateItems.findIndex(item=>item.form===suffix.form.slice(1));
+      const score=suffix.score+(match<0?0:state.certainty/(1+match));
+      const item={form:suffix.form,short:suffix.short,meaning:suffix.short,fullGloss:suffix.short,source:'ending',kind:0,consumed:0,commit:()=>{
+        if(verbState!==state || output.selectionStart!==state.at || output.selectionEnd!==state.at)return;
+        const text=verbEndings.separator(state.chain,suffix.base)+suffix.form.slice(1);
+        output.setRangeText(text,state.at,state.at,'end');
+        if(learningEnabled){const key=state.host+'/'+state.chain+'/'+suffix.base;endingFrequency[key]=(endingFrequency[key]||0)+1;
+          try{localStorage.setItem(endingFrequencyKey,JSON.stringify(endingFrequency))}catch{}}
+        state.at+=text.length;state.surface+=text;state.chain=state.chain?state.chain+'-'+suffix.base:suffix.base;
+        editRevision++;committedContext=null;count();change('');saveSiteNote();
+      }};
+      ranked.push({item,score});
+    }
+    ranked.sort((a,b)=>b.score-a.score);candidateItems=ranked.map(entry=>entry.item);
+  }
   $('moreForms').disabled=!/^\p{Script=Han}+$/u.test(val);
   showCandidatePage(0);
 }

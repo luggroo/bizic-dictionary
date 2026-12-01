@@ -1,0 +1,76 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),zlib=require('node:zlib');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'../site');
+const server=http.createServer((req,res)=>{
+  const pathname=new URL(req.url,'http://localhost').pathname;
+  const file=path.resolve(root,'.'+(pathname==='/keyboard/'?pathname+'index.html':pathname));
+  if(!file.startsWith(root+path.sep))return res.writeHead(403).end();
+  try {
+    const data=fs.existsSync(file)?fs.readFileSync(file):zlib.gunzipSync(fs.readFileSync(file+'.gz'));
+    res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':'application/octet-stream'}).end(data);
+  }catch{return res.writeHead(404).end();}
+});
+async function run(browser,mobile){
+  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  try{
+    await page.goto('http://127.0.0.1:'+server.address().port+'/keyboard/');
+    await page.locator('#result').click();
+    const draft=page.locator('#draft');
+    const choices=()=>page.evaluate(()=>candidateItems.map(c=>({form:c.form,short:c.short,source:c.source})));
+    const fill=async value=>{await draft.fill(value);return choices()};
+    const choose=async (form,gloss)=>{
+      for(let pageNo=0;pageNo<50;pageNo++){
+        const cards=page.locator('#candidates button.word').filter({has:page.locator('strong').getByText(form,{exact:true})});
+        const matched=gloss?cards.filter({hasText:gloss}):cards;
+        if(await matched.count()){await matched.first().click();return;}
+        const next=page.locator('#nextCandidates');if(await next.isDisabled())break;await next.click();
+      }
+      throw Error('Candidate unavailable: '+form+' / '+gloss);
+    };
+    let cs=await fill('keai');assert(cs.some(c=>c.form==='rè'),'可爱');
+    await page.locator('#kbMore').click();
+    const toggle=page.locator('label').filter({hasText:'打汉语出土家语'}).locator('input');
+    await toggle.uncheck();cs=await choices();assert(!cs.some(c=>c.form==='rè'));
+    await toggle.check();await page.locator('#kbMore').click();
+    for(const [input,form,gloss] of [
+      ['chile','gá-lie','吃了'],['yaochile','gá-hu','要吃了'],
+      ['zhengzaichi','gá-la','正在吃'],['zaichi','gá-la','在吃'],
+      ['chizhe','gá-bo','吃着'],['chidao','gá-bo','吃倒'],['chiguo','gá-bola','吃过'],
+      ['yaole','gá-liao','咬过了'],['yaoguole','gá-bolu','咬过了']]){
+      cs=await fill(input);assert(cs.some(c=>c.form===form&&c.short===gloss),input+' '+form);
+    }
+    cs=await fill('chiguole');
+    for(const form of ['gá-liao','gá-bolu'])assert(cs.some(c=>c.form===form&&c.short==='吃过了'),form);
+    await choose('gá-bolu','吃过了');
+    assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-bolu');
+    cs=await choices();assert(cs.some(c=>c.form==='~xi'&&c.short==='的、得'));
+    await choose('~xi');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-bolu-xi');
+    await page.locator('#result').evaluate(e=>{e.value='';e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
+    cs=await fill('chi');assert(cs.some(c=>c.form==='gá'&&c.source==='reverse'));
+    await choose('gá');cs=await choices();assert(cs.some(c=>c.form==='~la'&&c.short==='正在'));
+    assert(cs.some(c=>c.form==='~mǒ')&&cs.some(c=>c.form==='~lǔ'));
+    assert(!cs.some(c=>c.form==='~duohu'));
+    cs=await fill('d');assert(cs.some(c=>c.form==='~duohu'&&c.short==='可以……了'));
+    await fill('');await choose('~la');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-la');
+    const frequencies=await page.evaluate(()=>JSON.parse(localStorage.getItem('tujia-site-ending-frequency-v1')||'{}'));
+    assert(Object.entries(frequencies).some(([key,count])=>key.endsWith('//la')&&count===1),'suffix selection is learned');
+    const yeForms=await page.evaluate(()=>verbEndings.options('',0,'la',{},'test',1,true).map(x=>x.form));
+    assert(yeForms.includes('~lax')&&yeForms.includes('~lar'),'Ye spelling offers both tones');
+    const yeFixed=await page.evaluate(()=>verbEndings.options('',0,'mo',{},'test',1,true).map(x=>x.form));
+    assert.deepEqual(yeFixed,['~mor'],'fixed tone has one form');
+    await page.locator('#result').evaluate(e=>{e.value='';e.focus();e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
+    await page.locator('#handMode').click();
+    for(const glyph of ['吃','过','了'])await page.evaluate(g=>acceptGlyph(g),glyph);
+    assert.equal(await page.locator('#result').evaluate(e=>e.value),'吃过了');cs=await choices();
+    for(const form of ['gá-liao','gá-bolu'])assert(cs.some(c=>c.form===form&&c.short==='吃过了'),'hand '+form);
+    await choose('gá-bolu','吃过了');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-bolu');
+    assert.deepEqual(errors,[]);console.log('PASS: '+(mobile?'mobile':'desktop')+' Chinese lookup, settings, suffixes and handwriting');
+  }finally{await context.close()}
+}
+(async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/google-chrome',args:['--no-sandbox']});
+  try{await run(browser,false);await run(browser,true)}finally{await browser.close();server.close()}
+})().catch(error=>{console.error(error);server.close();process.exitCode=1});
