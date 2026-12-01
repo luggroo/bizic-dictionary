@@ -132,6 +132,14 @@ public final class SetupActivity extends Activity {
         TextView title = label(strings.getString(R.string.setup_keyboard_title), 26, INK, true);
         body.addView(title);
         addSpaced(body, label(strings.getString(R.string.setup_keyboard_subtitle), 14, MUTED, false), 5);
+        Button converter = action(strings.getString(R.string.setup_spelling_converter), false,
+                v -> startActivity(new Intent(this, SpellingConverterActivity.class)
+                        .putExtra(LearningActivity.EXTRA_READER_DARK, dark)
+                        .putExtra(LearningActivity.EXTRA_READER_EN, ReaderLanguage.english(strings))));
+        converter.setPadding(dp(12), dp(4), dp(12), dp(4));
+        converter.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30aa412d),
+                shape(fieldSurface, fieldBorder, 10), shape(Color.WHITE, Color.TRANSPARENT, 10)));
+        addSpaced(body, converter, 14);
         LinearLayout card = section(body, 24);
         card.setBackground(shape(cardSurface, Color.TRANSPARENT, 16));
         card.setPadding(dp(16), dp(18), dp(16), dp(12));
