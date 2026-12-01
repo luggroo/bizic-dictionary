@@ -44,8 +44,10 @@ async function run(browser,mobile){
     cs=await fill('chi');assert(cs.some(c=>c.form==='gá'&&c.source==='reverse'));
     await choose('gá');cs=await choices();assert(cs.some(c=>c.form==='~la'&&c.short==='正在'));
     await choose('~la');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-la');
-    await page.locator('#result').evaluate(e=>{e.value='吃过了';e.focus();e.setSelectionRange(3,3);e.dispatchEvent(new Event('input',{bubbles:true}))});
-    await page.locator('#handMode').click();cs=await choices();
+    await page.locator('#result').evaluate(e=>{e.value='';e.focus();e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
+    await page.locator('#handMode').click();
+    for(const glyph of ['吃','过','了'])await page.evaluate(g=>acceptGlyph(g),glyph);
+    assert.equal(await page.locator('#result').evaluate(e=>e.value),'吃过了');cs=await choices();
     for(const form of ['gá-liao','gá-bolu'])assert(cs.some(c=>c.form===form&&c.short==='吃过了'),'hand '+form);
     await choose('gá-bolu','吃过了');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-bolu');
     assert.deepEqual(errors,[]);console.log('PASS: '+(mobile?'mobile':'desktop')+' Chinese lookup, settings, suffixes and handwriting');

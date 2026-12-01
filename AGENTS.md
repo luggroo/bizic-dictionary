@@ -23,3 +23,7 @@ Write all public website content for people reading and learning about Tujia.
 - Before publishing copy changes, run `node scripts/test-reader-copy.cjs` and
   inspect the affected rendered pages. The script catches known conversation
   leaks; it does not replace editorial reading.
+
+# Input method and dictionary synchronization
+
+Follow docs/input-method-sync.md when changing the website keyboard or linguistic data. Keep luggroo/bizic-keyboard and this repository synchronized in the same task, including offline learning assets where affected. Run the corresponding checks and record the paired revisions.

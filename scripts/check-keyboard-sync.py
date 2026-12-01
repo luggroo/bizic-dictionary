@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Verify that the website keyboard uses the paired Android engine and data."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / 'site'
+MANIFEST = SITE / 'keyboard/sync-manifest.json'
+KEYBOARD_FILES = (
+    'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp',
+    'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
+    'app/src/main/java/biz/tujia/ime/TujiaIme.java',
+    'app/src/main/java/biz/tujia/ime/VerbEndings.java',
+    'app/src/main/java/biz/tujia/ime/KeyboardSettings.java',
+    'app/src/main/assets/verb-hosts.tsv', 'shared/bundle/Assets/words.tsv',
+    'shared/bundle/Assets/northern-words.tsv', 'shared/bundle/Assets/gloss-pinyin.tsv',
+    'shared/bundle/Assets/ngrams.tsv', 'shared/bundle/Assets/syllable_bigrams.tsv',
+    'shared/bundle/Assets/syllable_senses.tsv', 'shared/bundle/Assets/handwriting-readings.tsv',
+    'shared/bundle/Assets/handwriting/medians.tsv',
+    'learning-content/learning.zip', 'learning-content/learning.sha256',
+    'tools/sync_learning_snapshot.py',
+)
+SITE_FILES = (
+    'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
+    'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
+    'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
+    'lexical-reviews.js', 'spelling-boundaries.js',
+)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_engine():
+    text = gzip.decompress((SITE / 'keyboard/engine-data.js.gz').read_bytes()).decode()
+    prefix = 'globalThis.tujiaCoreData='
+    if not text.startswith(prefix) or not text.rstrip().endswith(';'):
+        raise ValueError('Invalid website keyboard engine bundle')
+    return json.loads(text[len(prefix):].rstrip()[:-1])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--keyboard', type=Path, required=True, help='Paired bizic-keyboard checkout')
+    parser.add_argument('--write', action='store_true', help='Write the verified synchronization manifest')
+    args = parser.parse_args()
+    keyboard = args.keyboard.resolve()
+    engine = load_engine()
+    assets = keyboard / 'shared/bundle/Assets'
+    hosts = (keyboard / 'app/src/main/assets/verb-hosts.tsv').read_text()
+    glosses = (assets / 'gloss-pinyin.tsv').read_text()
+    for line in hosts.splitlines():
+        fields = line.split('\t')
+        if len(fields) >= 4 and fields[3] == '1':
+            glosses += '@verb\t' + fields[0] + '\n'
+    expected = {
+        'words': (assets / 'words.tsv').read_text() + (assets / 'northern-words.tsv').read_text(),
+        'ngrams': (assets / 'ngrams.tsv').read_text(),
+        'sounds': (assets / 'syllable_bigrams.tsv').read_text(),
+        'senses': (assets / 'syllable_senses.tsv').read_text(),
+        'readings': (assets / 'handwriting-readings.tsv').read_text(),
+        'pen': (assets / 'handwriting/medians.tsv').read_text(),
+        'verbHosts': hosts, 'glosses': glosses,
+    }
+    for name, content in expected.items():
+        if engine.get(name) != content:
+            raise ValueError('Website keyboard data differs from Android: ' + name)
+    if (SITE / 'keyboard/core-runtime.js').read_bytes() != (keyboard / 'tools/web-demo/ui/core-runtime.js').read_bytes():
+        raise ValueError('Website keyboard runtime differs from the shared runtime')
+    snapshot = keyboard / 'learning-content/learning.zip'
+    if digest(snapshot.read_bytes()) != (keyboard / 'learning-content/learning.sha256').read_text().strip():
+        raise ValueError('Offline learning snapshot pin does not match')
+    with ZipFile(snapshot) as archive:
+        reader = json.loads(gzip.decompress(archive.read('prepared/word-search.json.gz')))
+    latest = json.loads(gzip.decompress((SITE / 'prepared/core.json.gz').read_bytes()))
+    words = {word['id']: word for word in latest['words']}
+    if len(words) != len(reader['words']) or {word['id'] for word in reader['words']} != words.keys():
+        raise ValueError('Offline learning vocabulary differs from website')
+    for word in reader['words']:
+        current = words[word['id']]
+        fields = ('term', 'zh', 'en', 'pos', 'dialect', 'dialects', '_ipa', '_loan', '_semantic', '_display')
+        if any(word.get(name) != current.get(name) for name in fields) or word['_search']['forms'] != current['_search']['forms']:
+            raise ValueError('Offline learning entry differs from website: ' + word['id'])
+    paths = sorted(set(SITE_FILES) | {p.name for p in SITE.glob('yubao-*.json')})
+    result = {
+        'schema': 1,
+        'keyboardFiles': {name: digest((keyboard / name).read_bytes()) for name in KEYBOARD_FILES},
+        'dictionaryFiles': {name: digest((SITE / name).read_bytes()) for name in paths},
+        'wasmSHA256': digest(base64.b64decode(engine['wasm'], validate=True)),
+    }
+    if args.write:
+        MANIFEST.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+        print('Wrote synchronization manifest')
+    else:
+        saved = json.loads(MANIFEST.read_text())
+        for section in result:
+            if result[section] != saved.get(section):
+                if isinstance(result[section], dict):
+                    changed = sorted(key for key in result[section].keys() | saved.get(section, {}).keys()
+                                     if result[section].get(key) != saved.get(section, {}).get(key))
+                    raise ValueError(section + ' changed: ' + ', '.join(changed))
+                raise ValueError(section + ' differs from synchronization manifest')
+        print('PASS: website dictionary inputs, shared engine and keyboard data are synchronized')
+
+
+if __name__ == '__main__':
+    main()
