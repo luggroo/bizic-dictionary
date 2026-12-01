@@ -176,3 +176,29 @@ mark.corpus-current-match{outline:2px solid #8c622a;outline-offset:2px;backgroun
 @media(max-width:600px){.corpus-within-search button{min-height:44px}.corpus-within-search #within-count{flex-basis:100%}}
 
 .keyboard-view{max-width:850px;margin:0 auto}.keyboard-view h1{margin:0 0 16px}.keyboard-frame{display:block;width:100%;height:740px;border:0;background:transparent}@media(max-width:800px){.keyboard-frame{height:600px}}
+
+/* Two tools share the keyboard page. Keep their names visible above the editor. */
+.keyboard-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface, #edf3ed);
+}
+.keyboard-tools button {
+  min-height: 44px;
+  padding: 5px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--green);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.keyboard-tools button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.keyboard-tools button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }

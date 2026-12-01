@@ -4,6 +4,7 @@ window.SITE_HOME_HTML=(document.getElementById('site-home-content')||document.ge
 const SitePages=(()=>{
  const definitions={
   inflate:{files:['vendor/pako_inflate.min.js']},
+  keyboard:{files:['spelling-converter/rules.js','spelling-converter/engine.js','spelling-converter/ui.js'],css:['spelling-converter/ui.css']},
   notation:{files:['notation-profiles.js','ipa-normalize.js','notation-ui.js','southern-notation.js','yubao.js','notation-pairs.js'],css:['notation-pairs.css']},
   catalogue:{requires:['notation'],files:['research.js']},
   'grammar-base':{requires:['catalogue'],files:['brassett-grammar.js','grammar-data.js','grammar-dialects.js']},
@@ -56,6 +57,7 @@ const SitePages=(()=>{
  function needs(next,id,language=window.TujiaUI?.language||'zh'){
   const modules=new Set(),parts=new Set();
   const add=view=>{
+   if(view==='keyboard')modules.add('keyboard');
    if(view==='words'){modules.add('word-list');parts.add('word-search');}
    if(view==='grammar')modules.add('grammar');
    if(view==='notation'){modules.add('dictionary');modules.add('catalogue');parts.add('word-search');parts.add('history');}
@@ -79,7 +81,7 @@ const SitePages=(()=>{
    if(modules.has('grammar'))modules.add('grammar-en');
    if(modules.has('corpus'))modules.add('corpus-en');
   }
-  if(modules.size)parts.add('catalogue');
+  if([...modules].some(name=>name!=='keyboard'))parts.add('catalogue');
   return {modules:[...modules],parts:[...parts]};
  }
  function isReady(next,id){const n=needs(next,id);return n.modules.every(x=>readyGroups.has(x))&&n.parts.every(x=>readyData.has(x));}
