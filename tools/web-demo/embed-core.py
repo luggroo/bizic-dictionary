@@ -19,5 +19,11 @@ if (assets/'handwriting-readings.tsv').exists():
     files['readings'] = 'handwriting-readings.tsv'
 data = {name:(assets/file).read_text() for name,file in files.items()}
 data['words'] += (assets/'northern-words.tsv').read_text()
+data['verbHosts'] = (root/'app/src/main/assets/verb-hosts.tsv').read_text()
+data['glosses'] = (assets/'gloss-pinyin.tsv').read_text()
+for line in data['verbHosts'].splitlines():
+    fields = line.split('\t')
+    if len(fields) >= 4 and fields[3] == '1':
+        data['glosses'] += '@verb\t' + fields[0] + '\n'
 data['wasm'] = base64.b64encode(args.wasm.read_bytes()).decode('ascii')
 args.output.write_text('globalThis.tujiaCoreData=' + json.dumps(data, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c') + ';\n')
