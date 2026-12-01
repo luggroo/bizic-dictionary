@@ -71,6 +71,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private static final int HAND_EDIT_ROW_DP = 52;
     static final int SPELL = 0, HAN = 1;
     private static final int HAND = 2, IPA = 4;
+    private static final String CHINESE_LOOKUP_LABEL = "打汉语出土家语";
     private static final int INK = 0xff392b27, MUTED = 0xff745950, RED = 0xffab3929;
     private static final int CORRECTION = 0xff246346;
     private static final int PAPER = 0xfffffaf5, BOARD = 0xfffae9df, HEADER = 0xfffff1e8;
@@ -107,6 +108,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private HandFormat handFormat;
     private String draft = "";
     private boolean draftInEditor;
+    private VerbEndings verbEndings;
+    private String verbSurface = "", verbKey = "", endingChain = "";
+    private double verbConfidence;
+    private final Map<CandidateEngine.Candidate, String> endingActions = new HashMap<>();
     private boolean pendingWordSeparator;
     private List<CandidateEngine.Candidate> candidates = Collections.emptyList();
     private final Map<CandidateEngine.Candidate, HanChoice> hanChoices = new HashMap<>();
@@ -169,6 +174,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onCreate() {
         super.onCreate();
+        try {
+            verbEndings = new VerbEndings(getAssets().open("verb-hosts.tsv"));
+        } catch (java.io.IOException failure) {
+            android.util.Log.e("TujiaIME", "Verb dictionary unavailable", failure);
+        }
         userDictionary = new UserDictionary(this);
         displayConfiguration = new Configuration(getResources().getConfiguration());
         LexiconStore.load(this, this);
@@ -337,6 +347,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void resetDraft() {
+        verbSurface = "";
         selectionRevision++;
         closeKeyAlternatives();
         shownIpaPrefix = null;
@@ -613,6 +624,19 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 outputChoice(outputs, form);
             }
         }
+        if (mode != IPA) {
+            boolean checked = KeyboardSettings.chineseReverse(this);
+            key(menuRow(false), (checked ? "☑ " : "☐ ") + CHINESE_LOOKUP_LABEL, CHINESE_LOOKUP_LABEL, 1,
+                    KeyLook.TAB, checked, () -> {
+                        HandAnchor before = strokeAnchor == null ? null : handAnchor();
+                        boolean sameStroke = before != null && strokeAnchor.matches(before);
+                        KeyboardSettings.setChineseReverse(this, !checked);
+                        if (sameStroke) strokeAnchor = handAnchor();
+                        closeMore();
+                        updateCandidates();
+                        toggleMore();
+                    });
+        }
         LinearLayout tools = menuRow(false);
         key(tools, "返回拼音", "返回拼音", 1, KeyLook.PRIMARY, false, () -> switchMode(typingMode));
         key(tools, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, () -> {
@@ -797,9 +821,12 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             end = extracted.startOffset + extracted.selectionEnd;
         }
         int limit = engine == null ? 2 * CandidateEngine.HANDWRITING_WINDOW : Math.max(1, engine.handwritingContextLength);
+        boolean reverse = KeyboardSettings.chineseReverse(this);
+        if (reverse) limit = Math.max(limit, 2 * CandidateEngine.REVERSE_HANDWRITING_WINDOW);
         CharSequence left = ic.getTextBeforeCursor(limit, 0);
         CharSequence right = ic.getTextAfterCursor(12, 0);
-        String before = CandidateEngine.handwritingTail(left == null ? "" : left.toString());
+        String before = left == null ? "" : left.toString();
+        if (!reverse) before = CandidateEngine.handwritingTail(before);
         return new HandAnchor(ic, start, end, before, right == null ? "" : right.toString());
     }
 
@@ -879,6 +906,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void remember(String history, CandidateEngine.Candidate c, String ids, String syllable) {
+        setVerbHost(c == null ? "" : c.text, ids);
+        if (c != null && c.chineseReverse) endingChain = VerbEndings.convertedChain(c.text);
         recentWords = historyWith(history, ids);
         previousSyllable = syllable;
         if (c != null && !c.text.isEmpty() && sentenceEnd(c.text.charAt(c.text.length() - 1))) {
@@ -1041,9 +1070,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private boolean extendsHandWord(String glyph) {
         String extended = handRaw + glyph;
+        boolean reverse = KeyboardSettings.chineseReverse(this);
+        int window = reverse ? CandidateEngine.REVERSE_HANDWRITING_WINDOW : CandidateEngine.HANDWRITING_WINDOW;
         return !handLocked && !handRaw.isEmpty() && engine != null
-                && extended.codePointCount(0, extended.length()) <= CandidateEngine.HANDWRITING_WINDOW
-                && engine.scoreHandwritingPrefix(extended) > 0;
+                && extended.codePointCount(0, extended.length()) <= window
+                && engine.scoreHandwritingPrefix(extended, reverse) > 0;
     }
 
     private void refreshHandCandidates() {
@@ -1069,6 +1100,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         List<CandidateEngine.Candidate> extras = addSuggestions(Collections.emptyList(), wordCompletions,
                 wordContext, soundContext, handMode(), "");
         Map<String, CandidateEngine.Candidate> readings = new LinkedHashMap<>();
+        if (!exact.isEmpty()) readings.put(exact.get(0).text, exact.get(0));
+        if (!closed && engine != null && KeyboardSettings.chineseReverse(this)) {
+            String prior = pending.isEmpty() || combined ? handHistory : recentWords;
+            for (CandidateEngine.Candidate c : engine.reverseChinese(raw, handMode(), handFormat.style, prior, true)) {
+                if (c.consumed == raw.length()) readings.putIfAbsent(c.text, c);
+            }
+        }
         for (CandidateEngine.Candidate c : exact) readings.putIfAbsent(c.text, c);
         for (CandidateEngine.Candidate c : extras) {
             if (!candidateGlossText(c).isEmpty()) readings.putIfAbsent(c.text, c);
@@ -1086,10 +1124,15 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         String before = available ? matchedAt.before : "";
         List<CandidateEngine.Candidate> matches = available
                 ? engine.handwrittenWordsAndExtensions(before) : Collections.emptyList();
+        List<CandidateEngine.Candidate> replacementsAndExtensions = new ArrayList<>();
+        if (available && KeyboardSettings.chineseReverse(this)) {
+            replacementsAndExtensions.addAll(engine.reverseChinese(before, CandidateEngine.Mode.HAN, orthography, recentWords, true));
+        }
+        replacementsAndExtensions.addAll(matches);
         Map<String, CandidateEngine.Candidate> replacements = new LinkedHashMap<>();
         Map<String, CandidateEngine.Candidate> mixed = new LinkedHashMap<>(), suffixes = new LinkedHashMap<>();
         Set<String> correctedEndings = new HashSet<>();
-        for (CandidateEngine.Candidate c : matches) {
+        for (CandidateEngine.Candidate c : replacementsAndExtensions) {
             if (c.handPrefixLength > 0) {
                 String full = HanUnitBrackets.format(c.text, c.joinedHanRanges, 0).text;
                 String prefix = full.substring(0, c.displayPrefixEnd());
@@ -1393,7 +1436,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         String history = predicting ? recentWords : handHistory;
         if (!writeHand(cursor, c.text, c.joinedHanRanges, !predicting)) { discardHandWork(); return; }
         // An explicit completion chooses a whole word, not another character to correct.
-        if (predicting || completing) {
+        if (predicting || completing || c.chineseReverse) {
             handRaw = c.text;
             handLocked = true;
             handPrefix = handPrefixOutput = "";
@@ -1551,6 +1594,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         Map<String, CandidateEngine.Candidate> forms = new HashMap<>();
         for (CandidateEngine.Candidate form : engine.handwrittenWords(anchor.before, CandidateEngine.Mode.HANDWRITING, style))
             forms.put(handMatchKey(form), form);
+        if (KeyboardSettings.chineseReverse(this)) {
+            for (CandidateEngine.Candidate form : engine.reverseChinese(anchor.before, CandidateEngine.Mode.HANDWRITING,
+                    style, recentWords, true)) forms.putIfAbsent(handMatchKey(form), form);
+        }
         return forms;
     }
 
@@ -2161,6 +2208,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         closeKeyAlternatives();
         String text = String.valueOf(c);
         recordAction("按键", text);
+        if (c == '-' && !direct && mode == SPELL && draft.isEmpty() && atVerb()) {
+            appendDraft(text);
+            return;
+        }
         if (!direct && mode == SPELL && !IpaKeyboard.continuesWord(text) && !Character.isDigit(c)) commitRaw();
         if (direct) commit(text, false);
         else if (Character.isLetter(c) || !draft.isEmpty()) appendDraft(text);
@@ -2173,6 +2224,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void appendDraft(String text) {
+        if (draft.isEmpty()) endingSpace = false;
         if (!commitTypedText(text)) return;
         draftInEditor = true;
         draft += text;
@@ -2197,7 +2249,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             wordCompletions = engine == null || draft.isEmpty() ? Collections.emptyList()
                     : engine.spellingCompletions(draft, recentWords, output, orthography);
             List<CandidateEngine.Candidate> dictionary = engine == null || draft.isEmpty()
-                    ? Collections.emptyList() : engine.lookup(draft, output, orthography);
+                    ? Collections.emptyList() : typingMatches(output);
             List<CandidateEngine.Candidate> ranked =
                     addSuggestions(dictionary, wordCompletions, recentWords, previousSyllable, output, draft);
             if (mode == SPELL && !draft.isEmpty()) {
@@ -2216,7 +2268,86 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         showCandidates();
     }
 
+    private List<CandidateEngine.Candidate> typingMatches(CandidateEngine.Mode output) {
+        List<CandidateEngine.Candidate> exact = engine.lookup(draft, output, orthography);
+        if (!KeyboardSettings.chineseReverse(this)) return exact;
+        List<CandidateEngine.Candidate> reverse = engine.reverseChinese(draft, output, orthography, recentWords, false);
+        if (reverse.isEmpty()) return exact;
+        // Give the best exact Tujia spelling priority when both routes match.
+        int insert = 0;
+        for (int i = 0; i < exact.size(); i++) {
+            CandidateEngine.Candidate c = exact.get(i);
+            if (c.kind == CandidateEngine.Kind.TUJIA && !c.syllableOnly && c.consumed == draft.length()) {
+                insert = i + 1;
+                break;
+            }
+        }
+        ArrayList<CandidateEngine.Candidate> result = new ArrayList<>(exact);
+        result.addAll(insert, reverse);
+        return result;
+    }
+
+    private void setVerbHost(String text, String ids) {
+        verbConfidence = verbEndings == null ? 0 : verbEndings.confidence(text, ids);
+        verbSurface = verbConfidence > 0 ? text : "";
+        verbKey = ids.isEmpty() ? "form/" + text : ids.substring(ids.lastIndexOf(' ') + 1);
+        endingChain = "";
+    }
+
+    private boolean endingSpace;
+    private String endingDraft() {
+        return (endingSpace && !draft.isEmpty() ? " " : "") + draft;
+    }
+
+    private boolean atVerb() {
+        InputConnection editor = getCurrentInputConnection();
+        if (verbSurface.isEmpty() || editor == null || selStart != selEnd) return false;
+        String expected = verbSurface + endingDraft();
+        return expected.contentEquals(String.valueOf(editor.getTextBeforeCursor(expected.length(), 0)));
+    }
+
+    private void mixEndings() {
+        List<CandidateEngine.Candidate> merged = new ArrayList<>(candidates);
+        merged.removeAll(endingActions.keySet());
+        endingActions.clear();
+        candidates = merged;
+        if (direct || !inputViewActive || !atVerb()) return;
+        CandidateEngine.Orthography style = orthography;
+        if (mode == HAND && !handAsHan() && strokeAnchor == null) style = handFormat.style;
+        else if (mode != SPELL) return;
+        if (style == CandidateEngine.Orthography.IPA) return;
+        String[][] options = VerbEndings.following(endingChain);
+        List<CandidateEngine.Candidate> endings = new ArrayList<>();
+        Map<CandidateEngine.Candidate, Double> scores = new HashMap<>();
+        android.content.SharedPreferences usage = getSharedPreferences("ending-frequency", MODE_PRIVATE);
+        String prefix = draft.startsWith("-") ? draft.substring(1) : draft;
+        boolean showModals = !prefix.isEmpty() && endingChain.isEmpty();
+        for (int i = 0; i < options.length + (showModals ? VerbEndings.MODALS.length : 0); i++) {
+            boolean modal = i >= options.length;
+            String[] option = modal ? VerbEndings.MODALS[i-options.length] : options[i];
+            String base = option[0];
+            int learned = canLearnWords() ? usage.getInt(verbKey + "/" + endingChain + "/" + base, 0) : 0;
+            boolean ye = style == CandidateEngine.Orthography.YE;
+            String[] spellings = modal ? new String[]{option[ye ? 2 : 3]} : VerbEndings.spellings(option, ye);
+            for (String spelling : spellings) {
+                if (!VerbEndings.matchesPrefix(prefix, option, spelling, modal)) continue;
+                CandidateEngine.Candidate choice = CandidateEngine.Candidate.ending(spelling, option[1]);
+                double score = 1.0 / (1 + i) + Math.log1p(learned);
+                for (int j = 0; j < merged.size(); j++) {
+                    if (merged.get(j).text.equals(spelling)) { score += 1.0 / (1+j); break; }
+                }
+                scores.put(choice, score * verbConfidence + (prefix.isEmpty() ? 0 : modal ? 4 : 2));
+                endingActions.put(choice, base);
+                endings.add(choice);
+            }
+        }
+        for (int i = 0; i < merged.size(); i++) scores.put(merged.get(i), 0.8 / (1+i));
+        merged.addAll(endings);
+        merged.sort((a,b) -> Double.compare(scores.get(b), scores.get(a)));
+    }
+
     private void showCandidates() {
+        mixEndings();
         choices.removeAllViews();
         prepareCandidatePage(candidates.size());
         boolean showsDraft = false;
@@ -2253,7 +2384,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             String fullText = group != null ? (group.primary.meanings.isEmpty() ? "" : group.primary.fullMeanings()) : hasMeaning(c) ? c.meaning : "";
             boolean mixed = c.handPrefixLength > 0;
             if (hasCompletedHandMeaning(c)) fullText = c.meaning;
-            String hint = mixed ? "更正并续写 " : nextSound ? "下一音节 " : wordCompletions.contains(c) ? (mode == HAND ? "续写 " : "补全 ") :
+            String hint = c.chineseReverse ? CHINESE_LOOKUP_LABEL + " " : mixed ? "更正并续写 " : nextSound ? "下一音节 " : wordCompletions.contains(c) ? (mode == HAND ? "续写 " : "补全 ") :
                     wordHints.contains(c) ? "联想 " : "";
             TextView gloss;
             if (group != null && group.primary.shortMeanings.size() > 1) {
@@ -2290,6 +2421,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             String description = !fullText.isEmpty() && !fullText.equals(c.text) ? fullText + "，" + c.text
                     : tujia ? c.text : categoryName(c) + "，" + c.text;
             LinearLayout card = addCandidateCard(gloss, form, hint + description, () -> choose(c));
+            if (endingActions.containsKey(c)) {
+                card.removeView(gloss);
+                card.addView(gloss);
+            }
             card.setHapticFeedbackEnabled(false);
             if (mode == HAND)
                 labelAccessibleActions(card, tapAction, "查看词义和写法");
@@ -2855,6 +2990,30 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (!inputViewActive || direct || !candidates.contains(c)) return;
         closeMore();
         closeReading();
+        String ending = endingActions.get(c);
+        if (ending != null) {
+            if (!atVerb()) { verbSurface = ""; updateCandidates(); return; }
+            String append = VerbEndings.separator(endingChain, ending) + c.text.substring(1);
+            if (draft.isEmpty()) {
+                if (!commit(append, false)) return;
+            } else {
+                if (!replaceTypedText(getCurrentInputConnection(), endingDraft(), append)) return;
+                draft = "";
+                draftInEditor = false;
+            }
+            endingSpace = false;
+            if (canLearnWords()) {
+                android.content.SharedPreferences usage = getSharedPreferences("ending-frequency", MODE_PRIVATE);
+                String key = verbKey + "/" + endingChain + "/" + ending;
+                usage.edit().putInt(key, usage.getInt(key, 0) + 1).apply();
+            }
+            verbSurface += append;
+            endingChain = endingChain.isEmpty() ? ending : endingChain + "-" + ending;
+            pendingWordSeparator = mode == SPELL;
+            if (mode == HAND) clearHandSession();
+            updateCandidates();
+            return;
+        }
         if (mode == HAND) {
             chooseHand(c, action);
             return;
@@ -2896,6 +3055,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void commitRaw() {
         if (!draft.isEmpty() && (draftInEditor || commit(draft, false))) {
+            setVerbHost(draft, "");
             recordAction("确认原拼写", draft);
             if (mode == SPELL) rememberUserWord(spellingForm(), draft);
             recentWords = previousSyllable = sentenceEnd(draft.charAt(draft.length() - 1)) ? "<s>" : "";
@@ -2927,6 +3087,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void space() {
+        verbSurface = "";
         recordAction("空格", "");
         if (inIpaMode()) { typeIpa(" "); return; }
         if (mode == HAND && !direct) { typeHandSeparator(" "); return; }
@@ -3021,6 +3182,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             if (before != null && before.length() > 0) {
                 int last = Character.offsetByCodePoints(before, before.length(), -1);
                 if (IpaKeyboard.continuesWord(before.subSequence(last, before.length()).toString())) {
+                    endingSpace = true;
                     text = " " + text;
                 }
             }

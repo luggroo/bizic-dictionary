@@ -2,6 +2,7 @@ import biz.tujia.ime.CandidateEngine;
 import biz.tujia.ime.CandidateEngine.Candidate;
 import biz.tujia.ime.CandidateEngine.Mode;
 import biz.tujia.ime.CandidateEngine.Orthography;
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.SequenceInputStream;
 import java.nio.charset.StandardCharsets;
@@ -43,6 +44,7 @@ public final class CandidateEngineTest {
     public static void main(String[] args) throws Exception {
         Path asset = Paths.get(args[0]);
         checkHandwrittenSuffixes(asset);
+        checkChineseReverse(asset);
         try (CandidateEngine all = new CandidateEngine(new SequenceInputStream(new FileInputStream(asset.toFile()),
                      new FileInputStream(asset.resolveSibling("northern-words.tsv").toFile())))) {
             Candidate split = all.spellingOnSpace("ngafyer", Orthography.YE);
@@ -113,7 +115,7 @@ public final class CandidateEngineTest {
                              c.text.equals("萌") && c.consumed == 0),
               "The same confirmed local pairing can suggest the specific dictionary sense");
         check(engine.nextSyllables("", Orthography.YE).isEmpty(), "Unknown context is not sentence start");
-        check(engine.lookup("arciex", Mode.HAN).get(0).lastSyllable.equals("ciex"), "Attested ending outside default table");
+        check(engine.lookup("arcex", Mode.HAN).get(0).lastSyllable.equals("cex"), "Corrected tea spelling retains its final syllable");
         check(engine.scoreHandwritingPrefix("波俐") == 2, "Complete handwriting path");
         check(engine.handwritingSuggestions("玻", Mode.HAN, Orthography.YE).stream().anyMatch(c ->
                 c.text.equals("波俐") && c.lexemeIds.equals("w309") && c.consumed == 1), "Handwritten initial alias completes whole word");
@@ -227,6 +229,60 @@ public final class CandidateEngineTest {
         check(engine.lookup("notaword", Mode.HANDWRITING).isEmpty(), "Handwriting should not accept Latin");
         check(engine.lookup("龘", Mode.PINYIN).isEmpty(), "No false matches");
         System.out.println("Passed all " + words + " words, keys, handwritten forms, segmentation, homophones, and sentence checks.");
+    }
+
+    private static void checkChineseReverse(Path asset) throws Exception {
+        try (CandidateEngine dictionary = new CandidateEngine(new SequenceInputStream(Files.newInputStream(asset),
+                     Files.newInputStream(asset.resolveSibling("northern-words.tsv"))),
+                     Files.newInputStream(asset.resolveSibling("ngrams.tsv")), null, null, null,
+                     Files.newInputStream(Paths.get("app/src/main/assets/handwriting-ipa.tsv")), null,
+                     Files.newInputStream(asset.resolveSibling("gloss-pinyin.tsv")))) {
+            for (String input : Arrays.asList("chi", "ci", "cǐ", "CHI\u0304")) {
+                List<Candidate> choices = dictionary.reverseChinese(input, Mode.PINYIN, Orthography.DIACRITIC, "w2548", false);
+                check(!choices.isEmpty() && choices.get(0).text.equals("gá") && choices.get(0).shortMeaning.equals("吃")
+                        && choices.get(0).lexemeIds.equals("w684") && choices.get(0).lastSyllable.equals("gaf")
+                        && choices.get(0).consumed == input.length() && choices.get(0).chineseReverse,
+                        "Mandarin and loan spelling lead to the same contextual Tujia entry: " + input);
+            }
+            for (String input : Arrays.asList("xuexiao", "xiaoxiao", "xiao'xiao")) {
+                check(dictionary.reverseChinese(input, Mode.PINYIN, Orthography.YE, "", false).stream()
+                        .anyMatch(c -> c.text.equals("xiaorxiaof") && c.shortMeaning.equals("学校")),
+                        "Whole Chinese word by Mandarin or a documented loan reading: " + input);
+            }
+            check(dictionary.reverseChinese("sangxgox", Mode.PINYIN, Orthography.YE, "", false).stream()
+                    .anyMatch(c -> c.shortMeaning.equals("山歌")), "A lexical loan supplies its attested donor spelling");
+            check(dictionary.reverseChinese("boji", Mode.HAN, Orthography.YE, "", false).stream()
+                    .anyMatch(c -> c.text.equals("拓克以") && c.shortMeaning.equals("簸箕")
+                            && Arrays.equals(c.joinedHanRanges, new int[]{1, 3})),
+                    "A gloss outside the ordinary Mandarin vocabulary still has a Mandarin key and joined Han output");
+            List<Candidate> byHand = dictionary.reverseChinese("前。学校", Mode.HANDWRITING, Orthography.YE, "", true);
+            check(!byHand.isEmpty() && byHand.stream().allMatch(c -> c.consumed == 2 && c.shortMeaning.equals("学校")),
+                    "Handwriting consumes only the longest Chinese gloss ending at the caret");
+            check(dictionary.reverseChinese("吃", Mode.HANDWRITING, Orthography.IPA, "w2548", true).stream()
+                    .anyMatch(c -> c.text.equals("ka²⁴") && c.chineseReverse && c.lexemeIds.equals("w684")),
+                    "Handwriting IPA output preserves the selected lexical identity");
+            check(dictionary.scoreHandwritingPrefix("织布", true) > 0,
+                    "Successive glyphs can reach a Chinese gloss in phonetic handwriting");
+            check(dictionary.reverseChinese("chidongxi", Mode.PINYIN, Orthography.YE, "", false).isEmpty(),
+                    "A missing Chinese phrase is not translated by partial roman matches");
+            check(dictionary.lookup("chi", Mode.HAN).stream().noneMatch(c -> c.chineseReverse),
+                    "The standard lookup still runs with reverse matching off");
+            check(dictionary.reverseChinese("前˻吃", Mode.HAN, Orthography.YE, "", true).isEmpty(),
+                    "A reverse choice cannot split a bracketed Han unit at the caret");
+        }
+
+        String source = "id\tword\tkey\tmeaning\trecommended\taliases\tvariants\tfrequency\tkind\tshortGloss\n" +
+                "rare\trare\t\t𠀀（注）、瓜\t甲\t\t甲\t1\ttujia\t瓜\n" +
+                "common\tcommon\t\t𠀀\t乙\t\t乙\t20\ttujia\t𠀀\n";
+        String contexts = "context\tnext\tscore\ncommon\trare\t10\n";
+        try (CandidateEngine dictionary = new CandidateEngine(new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8)),
+                     new ByteArrayInputStream(contexts.getBytes(StandardCharsets.UTF_8)))) {
+            List<Candidate> corpus = dictionary.reverseChinese("前𠀀", Mode.HAN, Orthography.YE, "", true);
+            check(corpus.size() == 2 && corpus.get(0).lexemeIds.equals("common")
+                    && corpus.stream().allMatch(c -> c.consumed == 2), "Corpus frequency and supplementary-Han edit offsets");
+            check(dictionary.reverseChinese("𠀀", Mode.HAN, Orthography.YE, "common", true).get(0).lexemeIds.equals("rare"),
+                    "The existing next-word model can promote a matching reverse candidate");
+        }
     }
 
     private static void checkHandwrittenSuffixes(Path asset) throws Exception {

@@ -536,7 +536,7 @@ void checkSyllableBigrams(const Lexicon& lex, const std::string& data) {
     }
     check(lex.nextSyllables("", Orthography::Ye).empty() && lex.nextSyllables("。", Orthography::Ye).empty() &&
           lex.nextSyllables("ngaf yer", Orthography::Ye).empty(), "Only an explicit boundary or ONE known prior syllable predicts");
-    for (const auto& p : std::vector<std::pair<std::string,std::string>>{{"boxlir","lir"},{"bangfrixcaix","caix"},{"arciex","ciex"}}) {
+    for (const auto& p : std::vector<std::pair<std::string,std::string>>{{"boxlir","lir"},{"bangfrixcaix","caix"},{"arcex","cex"}}) {
         const auto result = lex.lookup(p.first, Mode::Pinyin);
         check(!result.empty() && result.front().lastSyllable == p.second, "Multisyllabic source ending for " + p.first);
     }
@@ -715,6 +715,63 @@ int main(int argc, char** argv) {
         check(senseFile.good(), "Cannot open independently reviewed syllable senses");
         std::ostringstream senses; senses << senseFile.rdbuf();
         Lexicon lexicon(asset, ngrams.str(), sounds.str(), senses.str());
+        Lexicon phrases(asset, ngrams.str(), "", "", "", "han\tpinyin\n@verb\tw684\n吃\tchi\n咬\tyao\n");
+        for (const auto& example : std::vector<std::vector<std::string>>{
+                {"吃了","chile","gá-lie"}, {"要吃了","yaochile","gá-hu"},
+                {"正在吃","zhengzaichi","gá-la"}, {"在吃","zaichi","gá-la"},
+                {"吃着","chizhe","gá-bo"}, {"吃倒","chidao","gá-bo"}, {"吃过","chiguo","gá-bola"}}) {
+            for (bool hand : {false,true}) {
+                const auto& input = example[hand ? 0 : 1];
+                check(offers(phrases.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand),
+                             example[2], example[0], editorLength(input)), "Whole Chinese phrase: " + input);
+            }
+        }
+        const std::string annotations =
+            "id\tword\tkey\tmeaning\trecommended\taliases\tvariants\tfrequency\tkind\tshortGloss\tplain\tdiacritic\thanUnits\tromanAliases\tpresentation\n"
+            "v1\tgaf\tga\t吃、咬\t架\t\t架\t3\ttujia\t吃\tga\tgá\t架\t\t\n"
+            "v2\tbav\tba\t查（仔细、反复）看\t爸\t\t爸\t2\ttujia\t查看\tba\tbà\t爸\t\t\n"
+            "n1\tcer\tce\t水(饮用（示例）、清洁)、清水\t策\t\t策\t2\ttujia\t水\tce\tcě\t策\t\t\n";
+        Lexicon guarded(annotations, "", "", "", "", "han\tpinyin\n@verb\tv1\n@verb\tv2\n咬\tyao\n查看\tchakan\n水\tshui\n清水\tqingshui\n");
+        for (const auto& example : std::vector<std::vector<std::string>>{
+                {"咬了","yaole","咬了","v1"}, {"查看了","chakanle","查看了","v2"},
+                {"水","shui","水","n1"}, {"清水","qingshui","清水","n1"}}) {
+            for (bool hand : {true, false}) {
+                const auto& input = example[hand ? 0 : 1];
+                auto choices = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
+                check(std::any_of(choices.begin(), choices.end(), [&](const Candidate& c) {
+                    return c.lexemeIds == example[3] && c.shortMeaning == example[2] && c.consumed == editorLength(input);
+                }), "Independent dictionary sense: " + input);
+            }
+        }
+        for (bool hand : {false, true}) {
+            const std::string input = hand ? "咬了" : "Yaole";
+            const auto choices = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand);
+            for (const auto& form : {"gá-liao", "gá-bolu"})
+                check(offers(choices, form, "咬过了", editorLength(input)), "Result reading: " + input);
+            check(offers(choices, "gá-lie", "咬了", editorLength(input)), "Simple reading: " + input);
+            const auto ye = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
+            for (const auto& form : {"gaf-liaox", "gaf-liaor", "gaf-boxlur", "gaf-borlur"})
+                check(offers(ye, form, "咬过了", editorLength(input)), "Ye result reading: " + input);
+        }
+        for (const auto& example : std::vector<std::vector<std::string>>{
+                {"吃过了", "chiguole", "吃过了"}, {"咬过了", "yaoguole", "咬过了"}}) {
+            for (bool hand : {false, true}) {
+                const auto& input = example[hand ? 0 : 1];
+                const auto marked = phrases.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand);
+                for (const auto& form : {"gá-liao", "gá-bolu"})
+                    check(offers(marked, form, example[2], editorLength(input)), "Completed experience: " + input);
+                const auto ye = phrases.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
+                for (const auto& form : {"gaf-liaox", "gaf-liaor", "gaf-boxlur", "gaf-borlur"})
+                    check(offers(ye, form, example[2], editorLength(input)), "Ye completed experience: " + input);
+            }
+        }
+        for (const auto& input : {"正在仔细","正在反复","饮用","示例","清洁","清水了","qingshuile"}) {
+            const bool hand = static_cast<unsigned char>(input[0]) >= 128;
+            const auto choices = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
+            check(std::none_of(choices.begin(), choices.end(), [&](const Candidate& c) {
+                return c.consumed == editorLength(input);
+            }), std::string("Exclude segmented annotations: ") + input);
+        }
         checkReviewedLoanGrouping();
         checkRegionalFuzzyInputs();
         checkCompactPinyinGlosses();

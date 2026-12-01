@@ -30,13 +30,30 @@ TJIWords *tji_words_open_with_senses(const uint8_t *data, size_t length, const u
 TJIWords *tji_words_open_with_readings(const uint8_t *data, size_t length, const uint8_t *grams, size_t size,
                                        const uint8_t *sounds, size_t soundSize, const uint8_t *senses, size_t senseSize,
                                        const uint8_t *readings, size_t readingsSize) {
+    return tji_words_open_with_glosses(data, length, grams, size, sounds, soundSize, senses, senseSize,
+                                       readings, readingsSize, nullptr, 0);
+}
+TJIWords *tji_words_open_with_glosses(const uint8_t *data, size_t length, const uint8_t *grams, size_t size,
+                                      const uint8_t *sounds, size_t soundSize, const uint8_t *senses, size_t senseSize,
+                                      const uint8_t *readings, size_t readingsSize, const uint8_t *glosses, size_t glossSize) {
     if (!data || !length || (size && !grams) || (soundSize && !sounds) || (senseSize && !senses) ||
-        (readingsSize && !readings)) return nullptr;
+        (readingsSize && !readings) || (glossSize && !glosses)) return nullptr;
     try { return new TJIWords{tujia::Lexicon(std::string(reinterpret_cast<const char*>(data), length),
                                              size ? std::string(reinterpret_cast<const char*>(grams), size) : "",
                                              soundSize ? std::string(reinterpret_cast<const char*>(sounds), soundSize) : "",
                                              senseSize ? std::string(reinterpret_cast<const char*>(senses), senseSize) : "",
-                                             readingsSize ? std::string(reinterpret_cast<const char*>(readings), readingsSize) : "")}; }
+                                             readingsSize ? std::string(reinterpret_cast<const char*>(readings), readingsSize) : "",
+                                             glossSize ? std::string(reinterpret_cast<const char*>(glosses), glossSize) : "")}; }
+    catch (...) { return nullptr; }
+}
+
+TJIChoices *tji_reverse_chinese(const TJIWords *words, const char *input, int32_t mode,
+                                int32_t orthography, const char *history, int32_t handwritten) {
+    if (!words || !input || !history || mode < TJI_PINYIN || mode > TJI_HANDWRITING ||
+        orthography < TJI_YE || orthography > TJI_DIACRITIC) return nullptr;
+    try { return new TJIChoices{words->model.reverseChinese(input, static_cast<tujia::Mode>(mode),
+                                                            static_cast<tujia::Orthography>(orthography), history,
+                                                            handwritten != 0)}; }
     catch (...) { return nullptr; }
 }
 void tji_words_close(TJIWords *words) { delete words; }

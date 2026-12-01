@@ -56,13 +56,13 @@ def align(words, base, site, project, orthography, refs):
             options=result['display'][target]
             assert len(options['ye'])==len(options['accent'])==1,(target, options)
             w['word']=options['ye'][0]; w['id']=target; w['sourceEntry']=target
-            w['siteSyllables']=['ongr'] if target==SIT_ID else ['ar','ciex'] if target==TEA_ID else ['hur']
+            w['siteSyllables']=['ongr'] if target==SIT_ID else ['ar','cex'] if target==TEA_ID else ['hur']
             existing=next((r for r in base if r['id']==target),None)
             if existing:
                 w['inBase']=True
                 w['hanUnits']=existing['hanUnits'];w['recommended']=existing['recommended']
             else:
-                normalized_parts=['ar','ciex'] if target==TEA_ID else ['hur']
+                normalized_parts=['ar','cex'] if target==TEA_ID else ['hur']
                 witness_ipa=['a²¹','tsʰie⁵⁵'] if target==TEA_ID else ['xu²¹']
                 w['hanUnits']=orthography.units(normalized_parts,[refs[p]['first']['h'] for p in witness_ipa])
                 w['recommended']=''.join(w['hanUnits'])

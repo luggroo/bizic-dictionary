@@ -70,9 +70,11 @@ constexpr auto CALL_ERROR = "java/lang/IllegalStateException";
 } // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_biz_tujia_ime_NativeCore_loadLexicon(JNIEnv* env, jclass, jbyteArray data, jbyteArray ngrams, jbyteArray syllableBigrams, jbyteArray syllableSenses, jbyteArray readings) {
+Java_biz_tujia_ime_NativeCore_loadLexicon(JNIEnv* env, jclass, jbyteArray data, jbyteArray ngrams, jbyteArray syllableBigrams,
+                                      jbyteArray syllableSenses, jbyteArray readings, jbyteArray glossPinyin) {
     return guarded<jlong>(env, LOAD_ERROR, [&] {
-        auto value = std::make_unique<tujia::Lexicon>(bytes(env, data), bytes(env, ngrams), bytes(env, syllableBigrams), bytes(env, syllableSenses), bytes(env, readings));
+        auto value = std::make_unique<tujia::Lexicon>(bytes(env, data), bytes(env, ngrams), bytes(env, syllableBigrams),
+                                                     bytes(env, syllableSenses), bytes(env, readings), bytes(env, glossPinyin));
         return static_cast<jlong>(reinterpret_cast<uintptr_t>(value.release()));
     });
 }
@@ -101,11 +103,12 @@ Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArr
             case 8: found = lexicon->handwrittenWords(input, form, style, true); break;
             case 9: found = lexicon->handwritingReadings(input, style, bytes(env, history)); break;
             case 7: found = lexicon->spellingOnSpace(input, style); break;
+            case 10: case 11: found = lexicon->reverseChinese(input, form, style, bytes(env, history), operation == 11); break;
             default: throw std::invalid_argument("Unknown candidate operation");
         }
         jclass item = env->FindClass("biz/tujia/ime/CandidateEngine$Candidate");
         if (!item) return nullptr;
-        jmethodID init = env->GetMethodID(item, "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II[IZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IZ)V");
+        jmethodID init = env->GetMethodID(item, "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II[IZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IZZ)V");
         if (!init) return nullptr;
         jobjectArray result = env->NewObjectArray(lengthOf(found.size()), item, nullptr);
         if (!result) return nullptr;
@@ -135,7 +138,8 @@ Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArr
                                             static_cast<jint>(candidate.kind), static_cast<jint>(candidate.consumed),
                                             ranges, static_cast<jboolean>(candidate.syllableOnly), ids, syllable,
                                             static_cast<jboolean>(candidate.plainHanLoan), sense, candidate.handPrefixLength,
-                                            static_cast<jboolean>(candidate.exactHandCompletion));
+                                            static_cast<jboolean>(candidate.exactHandCompletion),
+                                            static_cast<jboolean>(candidate.chineseReverse));
             if (!value) return nullptr;
             env->SetObjectArrayElement(result, static_cast<jsize>(i), value);
             env->DeleteLocalRef(value);
@@ -158,8 +162,10 @@ Java_biz_tujia_ime_NativeCore_handwritingContextLength(JNIEnv* env, jclass, jlon
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_biz_tujia_ime_NativeCore_scoreHandwritingPrefix(JNIEnv* env, jclass, jlong handle, jbyteArray raw) {
-    return guarded<jint>(env, CALL_ERROR, [&] { return model<tujia::Lexicon>(handle)->scoreHandwritingPrefix(bytes(env, raw)); });
+Java_biz_tujia_ime_NativeCore_scoreHandwritingPrefix(JNIEnv* env, jclass, jlong handle, jbyteArray raw, jboolean includeChineseGlosses) {
+    return guarded<jint>(env, CALL_ERROR, [&] {
+        return model<tujia::Lexicon>(handle)->scoreHandwritingPrefix(bytes(env, raw), includeChineseGlosses);
+    });
 }
 
 extern "C" JNIEXPORT jboolean JNICALL

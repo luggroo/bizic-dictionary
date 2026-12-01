@@ -85,7 +85,7 @@ def run(site, web):
     tea=rows['stedt-rn-368307'];sit=rows['w1658']
     assert all(r['word']!='wunr' for r in rows.values())
     assert sit['word']=='ongr' and {'wun','wunr','wǔn'}<=set(sit['romanAliases'].split())
-    assert tea['word']=='arciex' and 'wun' not in tea['romanAliases'].split()
+    assert tea['word']=='arcex' and 'wun' not in tea['romanAliases'].split()
     print(f"{len(rows)} native rows match web; {len(display)} dictionary displays; {cursor} school song selections; {archive_count} original archive inputs; source homophones verified.")
 
 if __name__=='__main__':

@@ -26,10 +26,15 @@ TJIWords *tji_words_open_with_senses(const uint8_t *data, size_t length, const u
 TJIWords *tji_words_open_with_readings(const uint8_t *data, size_t length, const uint8_t *ngrams, size_t ngram_length,
                                        const uint8_t *sounds, size_t sound_length, const uint8_t *senses, size_t sense_length,
                                        const uint8_t *readings, size_t readings_length);
+TJIWords *tji_words_open_with_glosses(const uint8_t *data, size_t length, const uint8_t *ngrams, size_t ngram_length,
+                                      const uint8_t *sounds, size_t sound_length, const uint8_t *senses, size_t sense_length,
+                                      const uint8_t *readings, size_t readings_length, const uint8_t *glosses, size_t gloss_length);
 void tji_words_close(TJIWords *words);
 TJIChoices *tji_lookup(const TJIWords *words, const char *input, int32_t mode);
 TJIChoices *tji_lookup_with_orthography(const TJIWords *words, const char *input,
                                         int32_t mode, int32_t orthography);
+TJIChoices *tji_reverse_chinese(const TJIWords *words, const char *input, int32_t mode,
+                                int32_t orthography, const char *history, int32_t handwritten);
 
 /* Strict lexical completions consume the supplied glyphs. Next-word suggestions consume zero.
    Context is the last one or two selected word IDs, separated by an ASCII space. */

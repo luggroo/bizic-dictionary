@@ -18,6 +18,7 @@ import java.util.function.Function;
 /** Android adapter for the shared Tujia word and sentence engine. */
 public final class CandidateEngine implements AutoCloseable {
     static final int HANDWRITING_WINDOW = 4;
+    static final int REVERSE_HANDWRITING_WINDOW = 12;
     public enum Mode { PINYIN, HAN, HANDWRITING }
     public enum Kind { TUJIA, CHINESE, LITERAL, PUNCTUATION, USER }
     public enum Orthography { YE, DIACRITIC, IPA }
@@ -37,6 +38,7 @@ public final class CandidateEngine implements AutoCloseable {
         /** End-exclusive UTF-16 offset of the canonical base in a handwriting extension. */
         public final int handPrefixLength;
         public final boolean exactHandCompletion;
+        public final boolean chineseReverse;
         /** Canonical Ye spelling of the last syllable, for the syllable-level context table. */
         public final String lastSyllable;
         /** The current Han candidate uses the original loan characters without a gloss line. */
@@ -46,7 +48,9 @@ public final class CandidateEngine implements AutoCloseable {
 
         private Candidate(String text, String meaning, String shortMeaning, int kind, int consumed,
                           int[] joinedHanRanges, boolean syllableOnly, String lexemeIds, String lastSyllable,
-                          boolean plainHanLoan, String hanSenseId, int handPrefixLength, boolean exactHandCompletion) {
+                          boolean plainHanLoan, String hanSenseId, int handPrefixLength, boolean exactHandCompletion,
+                          boolean chineseReverse) {
+            this.chineseReverse = chineseReverse;
             this.exactHandCompletion = exactHandCompletion;
             this.handPrefixLength = handPrefixLength;
             this.hanSenseId = hanSenseId;
@@ -60,6 +64,11 @@ public final class CandidateEngine implements AutoCloseable {
             this.kind = KINDS[kind];
             this.consumed = consumed;
             this.joinedHanRanges = joinedHanRanges;
+        }
+
+        static Candidate ending(String form, String gloss) {
+            return new Candidate("~" + form, gloss, gloss, Kind.TUJIA.ordinal(), 0, new int[0],
+                    false, "", "", false, "", 0, false, false);
         }
 
         int displayPrefixEnd() {
@@ -76,12 +85,12 @@ public final class CandidateEngine implements AutoCloseable {
             int[] ranges = Arrays.copyOfRange(joinedHanRanges, start, joinedHanRanges.length);
             for (int i = 0; i < ranges.length; i++) ranges[i] -= handPrefixLength;
             return new Candidate(text.substring(handPrefixLength), meaning, shortMeaning, kind.ordinal(), 0,
-                    ranges, syllableOnly, lexemeIds, lastSyllable, plainHanLoan, hanSenseId, 0, true);
+                    ranges, syllableOnly, lexemeIds, lastSyllable, plainHanLoan, hanSenseId, 0, true, chineseReverse);
         }
 
         private Candidate withReading(String value) {
             return new Candidate(value, meaning, shortMeaning, kind.ordinal(), consumed, new int[0], syllableOnly,
-                    lexemeIds, lastSyllable, false, hanSenseId, 0, false);
+                    lexemeIds, lastSyllable, false, hanSenseId, 0, false, chineseReverse);
         }
     }
 
@@ -131,15 +140,21 @@ public final class CandidateEngine implements AutoCloseable {
 
     public CandidateEngine(InputStream input, InputStream ngrams, InputStream syllableBigrams, InputStream syllableSenses,
                            InputStream regionalReadings, InputStream ipa, InputStream tones) throws IOException {
+        this(input, ngrams, syllableBigrams, syllableSenses, regionalReadings, ipa, tones, null);
+    }
+
+    public CandidateEngine(InputStream input, InputStream ngrams, InputStream syllableBigrams, InputStream syllableSenses,
+                           InputStream regionalReadings, InputStream ipa, InputStream tones, InputStream glossPinyin) throws IOException {
         try (InputStream context = ngrams; InputStream sounds = syllableBigrams; InputStream senses = syllableSenses;
-             InputStream readings = regionalReadings) {
+             InputStream readings = regionalReadings; InputStream glosses = glossPinyin) {
             handwritingIpa = loadHandwritingIpa(ipa);
             handwritingTones = loadHandTones(tones);
             model = NativeCore.loadLexicon(NativeCore.readAsset(input),
                     context == null ? new byte[0] : NativeCore.readAsset(context),
                     sounds == null ? new byte[0] : NativeCore.readAsset(sounds),
                     senses == null ? new byte[0] : NativeCore.readAsset(senses),
-                    readings == null ? new byte[0] : NativeCore.readAsset(readings));
+                    readings == null ? new byte[0] : NativeCore.readAsset(readings),
+                    glosses == null ? new byte[0] : NativeCore.readAsset(glosses));
             handwritingContextLength = NativeCore.handwritingContextLength(model);
         }
     }
@@ -186,6 +201,14 @@ public final class CandidateEngine implements AutoCloseable {
         return candidates(input, mode, orthography, 0);
     }
 
+    public synchronized List<Candidate> reverseChinese(String input, Mode mode, Orthography style,
+                                                       String previousIds, boolean handwritten) {
+        if (model == 0) throw new IllegalStateException("Dictionary closed");
+        if (input == null || input.isEmpty() || mode == null || style == null) return Collections.emptyList();
+        return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(style),
+                handwritten ? 11 : 10, NativeCore.encode(previousIds == null ? "" : previousIds)), mode, style);
+    }
+
     public Candidate spellingOnSpace(String input, Orthography orthography) {
         Candidate recommended = null;
         for (Candidate word : candidates(input, Mode.PINYIN, orthography, 7)) {
@@ -214,7 +237,7 @@ public final class CandidateEngine implements AutoCloseable {
         boolean defined = original != null;
         if (!defined) {
             original = new Candidate(draft, "", "", Kind.LITERAL.ordinal(), draft.length(),
-                    new int[0], false, "", "", false, "", 0, false);
+                    new int[0], false, "", "", false, "", 0, false, false);
         }
         return rankOriginal(original, defined, ranked, candidate -> candidate.text);
     }
@@ -232,7 +255,7 @@ public final class CandidateEngine implements AutoCloseable {
 
     static Candidate userWord(String word, int consumed) {
         return new Candidate(word, "", "", Kind.USER.ordinal(), consumed,
-                new int[0], false, "", "", false, "", 0, false);
+                new int[0], false, "", "", false, "", 0, false, false);
     }
 
     public List<Candidate> handwritingSuggestions(String acceptedHan, Mode outputMode, Orthography style) {
@@ -304,9 +327,14 @@ public final class CandidateEngine implements AutoCloseable {
         return ranked;
     }
 
-    public synchronized int scoreHandwritingPrefix(String acceptedHan) {
+    public int scoreHandwritingPrefix(String acceptedHan) {
+        return scoreHandwritingPrefix(acceptedHan, false);
+    }
+
+    public synchronized int scoreHandwritingPrefix(String acceptedHan, boolean includeChineseGlosses) {
         if (model == 0) throw new IllegalStateException("Dictionary closed");
-        return acceptedHan == null || acceptedHan.isEmpty() ? 0 : NativeCore.scoreHandwritingPrefix(model, NativeCore.encode(acceptedHan));
+        return acceptedHan == null || acceptedHan.isEmpty() ? 0
+                : NativeCore.scoreHandwritingPrefix(model, NativeCore.encode(acceptedHan), includeChineseGlosses);
     }
 
     private synchronized List<Candidate> candidates(String input, Mode mode, Orthography orthography, int operation) {

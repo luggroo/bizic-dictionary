@@ -53,7 +53,9 @@ jobs:
           path: build/artifacts/shange-demo.zip
           if-no-files-found: error
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # The signed release is created by a separate workflow; do not alter the
+    # previous public release while its successor is still being verified.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[publish verified v0.4.3]')
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -79,9 +81,13 @@ jobs:
           p = Path('SHA256SUMS')
           lines = p.read_text().splitlines()
           indices = [i for i, line in enumerate(lines) if line.endswith('  shange-demo.zip')]
-          if len(indices) != 1:
-              raise SystemExit('Expected one existing demo checksum')
-          lines[indices[0]] = hashlib.sha256(Path('shange-demo.zip').read_bytes()).hexdigest() + '  shange-demo.zip'
+          if len(indices) > 1:
+              raise SystemExit('Duplicate demo checksums')
+          entry = hashlib.sha256(Path('shange-demo.zip').read_bytes()).hexdigest() + '  shange-demo.zip'
+          if indices:
+              lines[indices[0]] = entry
+          else:
+              lines.append(entry)
           p.write_text('\n'.join(lines) + '\n')
           PY
           gh release upload "$tag" shange-demo.zip SHA256SUMS --clobber --repo "$GITHUB_REPOSITORY"

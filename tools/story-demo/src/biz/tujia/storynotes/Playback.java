@@ -447,6 +447,7 @@ public final class Playback extends Instrumentation {
     private void changeSpellingStyle(String style) {
         Intent settings = new Intent().setClassName(IME, IME + ".SetupActivity");
         settings.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        settings.putExtra("biz.tujia.ime.READER_EN", false);
         runOnMainSync(() -> host.startActivity(settings));
         Rect open = appContaining("拼音输出 ·");
         SystemClock.sleep(500);
@@ -548,22 +549,42 @@ public final class Playback extends Instrumentation {
 
     private Rect appContaining(String query) {
         long end=SystemClock.uptimeMillis()+12000;
+        long scrollAt=SystemClock.uptimeMillis()+500;
         do {
             AccessibilityNodeInfo r=ui.getRootInActiveWindow();
             if (r!=null) {
                 try {
                     for (AccessibilityNodeInfo n:r.findAccessibilityNodeInfosByText(query)) {
                         try {
-                            if (!n.refresh() || !n.isEnabled() || !n.isVisibleToUser()) continue;
+                            if (!n.refresh() || !n.isEnabled()) continue;
                             Rect pos=new Rect(); n.getBoundsInScreen(pos);
-                            if (!pos.isEmpty()) return pos;
+                            if (!n.isVisibleToUser() || pos.isEmpty()) {
+                                n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
+                                continue;
+                            }
+                            return pos;
                         } finally { n.recycle(); }
+                    }
+                    if (IME.contentEquals(r.getPackageName()) && SystemClock.uptimeMillis()>=scrollAt) {
+                        scrollSettings(r);
+                        scrollAt=SystemClock.uptimeMillis()+600;
                     }
                 } finally { r.recycle(); }
             }
             SystemClock.sleep(65);
         } while (SystemClock.uptimeMillis()<end);
         throw new AssertionError("Missing settings control " + query);
+    }
+
+    private boolean scrollSettings(AccessibilityNodeInfo node) {
+        if (node.isScrollable() && node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return true;
+        for (int i=0;i<node.getChildCount();i++) {
+            AccessibilityNodeInfo child=node.getChild(i);
+            if (child==null) continue;
+            try { if (scrollSettings(child)) return true; }
+            finally { child.recycle(); }
+        }
+        return false;
     }
 
     private void openKeyboard(String mode) {

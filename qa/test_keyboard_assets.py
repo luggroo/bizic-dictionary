@@ -11,10 +11,12 @@ class KeyboardAssetsTest(unittest.TestCase):
     def test_release_variants_filter_candidates_and_retain_tima(self):
         typing, audit = asset_files(True)
         handwriting, _ = asset_files(False)
-        for name in ("words.tsv", "northern-words.tsv", "ipa-completions.tsv", "ngrams.tsv", "syllable_senses.tsv"):
+        for name in ("words.tsv", "northern-words.tsv", "ipa-completions.tsv", "ngrams.tsv", "syllable_senses.tsv", "gloss-pinyin.tsv"):
             self.assertEqual(typing[name], handwriting[name])
         self.assertNotIn("zh-中国共产党".encode(), typing["words.tsv"])
         self.assertNotIn("男生殖器".encode(), typing["northern-words.tsv"])
+        self.assertNotIn("男生殖器".encode(), typing["gloss-pinyin.tsv"])
+        self.assertIn("簸箕\tboji".encode(), typing["gloss-pinyin.tsv"])
         self.assertNotIn("阴茎".encode(), typing["ipa-completions.tsv"])
         self.assertIn("stedt-rn-354871".encode(), typing["northern-words.tsv"])
         self.assertIn("w684\tgaf".encode(), typing["words.tsv"])
