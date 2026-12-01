@@ -743,6 +743,16 @@ int main(int argc, char** argv) {
                 }), "Independent dictionary sense: " + input);
             }
         }
+        for (bool hand : {false, true}) {
+            const std::string input = hand ? "咬了" : "Yaole";
+            const auto choices = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand);
+            for (const auto& form : {"gá-liao", "gá-bolu"})
+                check(offers(choices, form, "咬过了", editorLength(input)), "Result reading: " + input);
+            check(offers(choices, "gá-lie", "咬了", editorLength(input)), "Simple reading: " + input);
+            const auto ye = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
+            for (const auto& form : {"gaf-liaox", "gaf-liaor", "gaf-boxlur", "gaf-borlur"})
+                check(offers(ye, form, "咬过了", editorLength(input)), "Ye result reading: " + input);
+        }
         for (const auto& input : {"正在仔细","正在反复","饮用","示例","清洁","清水了","qingshuile"}) {
             const bool hand = static_cast<unsigned char>(input[0]) >= 128;
             const auto choices = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);

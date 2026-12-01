@@ -705,6 +705,7 @@ struct Lexicon::Impl {
     WordIndex chineseKeys, handExtensions;
     struct VerbPattern {
         std::string before, after, romanBefore, romanAfter, ye, alternate, plain, han;
+        std::string glossAfter = "";
     };
     const std::vector<VerbPattern> verbPatterns = {
         {"要","了","yao","le","hur","hux","hu","胡"},
@@ -713,7 +714,9 @@ struct Lexicon::Impl {
         {"","着","","zhe","box","bor","bo","啵"},
         {"","倒","","dao","box","bor","bo","啵"},
         {"","过","","guo","box-lax","bor-lar","bo-la","啵啦"},
-        {"","了","","le","liex","lier","lie","嘞"}
+        {"","了","","le","liex","lier","lie","嘞"},
+        {"","了","","le","liaox","liaor","liao","了","过了"},
+        {"","了","","le","box-lur","bor-lur","bo-lu","啵录","过了"}
     };
     std::unordered_set<std::string> verbIds;
     WordIndex glossEntries;
@@ -1655,7 +1658,8 @@ struct Lexicon::Impl {
                 stemQuery.read(stem);
                 for (auto c : reverseExact(stem,output,style,history,handwritten,true)) {
                     if (!verbIds.count(c.lexemeIds) || (handwritten && c.consumed != stemQuery.utf16At.back())) continue;
-                    c.meaning = c.shortMeaning = pattern.before + (handwritten ? stem : c.shortMeaning) + pattern.after;
+                    c.meaning = c.shortMeaning = pattern.before + (handwritten ? stem : c.shortMeaning)
+                            + (pattern.glossAfter.empty() ? pattern.after : pattern.glossAfter);
                     c.consumed = consumed;
                     c.hanSenseId.clear();
                     for (const auto& ending : {pattern.ye,pattern.alternate}) {
