@@ -837,7 +837,7 @@ public final class KeyboardTest extends Instrumentation {
         press("谐音字");
         type("ga");
         int singleHan = visibleForm("架").bounds.width();
-        if (singleHan != visibleForm("夹").bounds.width())
+        if (singleHan != findPagedCard("夹", false).bounds.width())
             throw new AssertionError("One-character Han choices should have the same minimum width despite their glosses");
         press("退格");
         press("退格");

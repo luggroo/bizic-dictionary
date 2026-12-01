@@ -554,9 +554,13 @@ public final class Playback extends Instrumentation {
                 try {
                     for (AccessibilityNodeInfo n:r.findAccessibilityNodeInfosByText(query)) {
                         try {
-                            if (!n.refresh() || !n.isEnabled() || !n.isVisibleToUser()) continue;
+                            if (!n.refresh() || !n.isEnabled()) continue;
                             Rect pos=new Rect(); n.getBoundsInScreen(pos);
-                            if (!pos.isEmpty()) return pos;
+                            if (!n.isVisibleToUser() || pos.isEmpty()) {
+                                n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
+                                continue;
+                            }
+                            return pos;
                         } finally { n.recycle(); }
                     }
                 } finally { r.recycle(); }
