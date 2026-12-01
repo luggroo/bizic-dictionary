@@ -807,6 +807,7 @@ const last=node('div','','row');
 const separator=button("'",()=>editKey("'"),'key wide');
 virtualKeys.set("'",separator);last.append(separator,button('。',()=>draft.value?editKey('。'):submit('。'),'key wide'),button('空格',()=>draft.value?(firstCommit?firstCommit():editKey(' ')):submit(' '),'key wide'));$('keys').append(last);
 const ctx=canvas.getContext('2d');
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(paint).observe(canvas);
 function paint(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   const ratio=window.devicePixelRatio||1;
