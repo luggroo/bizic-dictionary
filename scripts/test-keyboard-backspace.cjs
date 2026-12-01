@@ -69,6 +69,21 @@ async function exercise(browser, url, mobile) {
   };
 
   const cases = [
+    ['copy includes unselected spelling at the caret without changing the note or draft', async () => {
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+          writeText: async value => { window.copiedKeyboardText = value; }
+        }});
+      });
+      await seed('甲乙', 1);
+      await page.keyboard.type('bizi');
+      await expectDraft('bizi');
+      await click('#copyNote');
+      assert.equal(await page.evaluate(() => window.copiedKeyboardText), '甲bizi乙');
+      await expectNote('甲乙', 1);
+      await expectDraft('bizi');
+    }],
+
     ['typing-mode candidates update as physical and screen Backspace edit a draft', async () => {
       await seed('左边');
       await page.keyboard.type('bizika');
