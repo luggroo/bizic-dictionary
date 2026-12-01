@@ -69,6 +69,41 @@ async function exercise(browser, url, mobile) {
   };
 
   const cases = [
+    ['the writing pad is square and pen coordinates match after resizing', async () => {
+      await activate(note);
+      await click('#handMode');
+      const pad = page.locator('#canvas');
+      const original = page.viewportSize();
+      const pixel = (canvas, [x, y]) => canvas.getContext('2d').getImageData(
+        Math.floor(canvas.width * x), Math.floor(canvas.height * y), 1, 1).data[3];
+      for (const width of mobile ? [320, 402] : [original.width]) {
+        await page.setViewportSize({ ...original, width });
+        await pad.scrollIntoViewIfNeeded();
+        const rect = await pad.boundingBox();
+        assert.ok(rect.width >= 180 && Math.abs(rect.height - rect.width) <= 1, JSON.stringify(rect));
+        const tools = await page.locator('#hand .tools').boundingBox();
+        assert.ok(tools.x >= rect.x + rect.width);
+        assert.ok(tools.x + tools.width <= width);
+        const y = rect.y + rect.height * .5;
+        if (mobile && !process.env.BROWSER?.includes('webkit')) {
+          const touch = await context.newCDPSession(page);
+          await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: rect.x + rect.width * .25, y }] });
+          await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: rect.x + rect.width * .75, y }] });
+          assert.ok(await pad.evaluate(pixel, [.5, .5]));
+          await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await touch.detach();
+        } else {
+          await page.mouse.move(rect.x + rect.width * .25, y);
+          await page.mouse.down();
+          await page.mouse.move(rect.x + rect.width * .75, y, { steps: 3 });
+          assert.ok(await pad.evaluate(pixel, [.5, .5]));
+          await page.mouse.up();
+        }
+        await page.locator('#reset').evaluate(button => button.click());
+        assert.equal(await pad.evaluate(pixel, [.5, .5]), 0);
+      }
+      await page.setViewportSize(original);
+    }],
     ['copy includes unselected spelling at the caret without changing the note or draft', async () => {
       await page.evaluate(() => {
         Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
