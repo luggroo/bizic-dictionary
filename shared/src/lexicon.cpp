@@ -613,8 +613,8 @@ struct OptionalIndex {
 
 // Read tonic syllables directly from a lexeme's TWO attested spellings. Each
 // letter of the underlying base must align; each tone letter must correspond
-// to the actual accent in that syllable. This also recovers source ciex/ciē
-// in 茶 and the documented Longshan forms not in the 308-base reference list.
+// to the actual accent in that syllable, including documented forms outside
+// the 308-base reference list.
 Segments sourceSyllables(const std::string& word, const std::string& accent, size_t count = 0) {
     Query ye, marked;
     if (!ye.read(word) || !marked.read(accent)) return {};

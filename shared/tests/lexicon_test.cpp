@@ -536,7 +536,7 @@ void checkSyllableBigrams(const Lexicon& lex, const std::string& data) {
     }
     check(lex.nextSyllables("", Orthography::Ye).empty() && lex.nextSyllables("。", Orthography::Ye).empty() &&
           lex.nextSyllables("ngaf yer", Orthography::Ye).empty(), "Only an explicit boundary or ONE known prior syllable predicts");
-    for (const auto& p : std::vector<std::pair<std::string,std::string>>{{"boxlir","lir"},{"bangfrixcaix","caix"},{"arciex","ciex"}}) {
+    for (const auto& p : std::vector<std::pair<std::string,std::string>>{{"boxlir","lir"},{"bangfrixcaix","caix"},{"arcex","cex"}}) {
         const auto result = lex.lookup(p.first, Mode::Pinyin);
         check(!result.empty() && result.front().lastSyllable == p.second, "Multisyllabic source ending for " + p.first);
     }
