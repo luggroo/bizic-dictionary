@@ -447,6 +447,7 @@ public final class Playback extends Instrumentation {
     private void changeSpellingStyle(String style) {
         Intent settings = new Intent().setClassName(IME, IME + ".SetupActivity");
         settings.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        settings.putExtra("biz.tujia.ime.READER_EN", false);
         runOnMainSync(() -> host.startActivity(settings));
         Rect open = appContaining("拼音输出 ·");
         SystemClock.sleep(500);
