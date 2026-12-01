@@ -12,7 +12,7 @@ globalThis.BizicConverter = (() => {
     from: ['原文方案', 'From'], to: ['目标方案', 'To'],
     swap: ['交换方案', 'Swap'],
     clear: ['清空', 'Clear'], undo: ['撤销', 'Undo'], paste: ['粘贴', 'Paste'],
-    copy: ['复制结果', 'Copy result'], copied: ['已复制', 'Copied'], input: ['原文', 'Source text'], output: ['转换结果', 'Result'],
+    copy: ['复制结果', 'Copy result'], copySource: ['复制原文', 'Copy source'], copied: ['已复制', 'Copied'], input: ['原文', 'Source text'], output: ['转换结果', 'Result'],
     resultEmpty: ['转换结果显示在这里', 'Your conversion appears here'],
     example: ['试用示例', 'Try example'], replaceExample: ['用示例替换原文', 'Replace source with example'],
     insert: ['插入字符', 'Insert characters'], check: ['需要核对', 'Review'],
@@ -134,8 +134,8 @@ globalThis.BizicConverter = (() => {
       output.replaceChildren(hasSource ? fragment : document.createTextNode(t('resultEmpty')));
       clear.disabled = !input.value.length;
       undo.hidden = !previousInput;
-      copyButton.disabled = !converted;
-      copyButton.textContent = t('copy');
+      copyButton.disabled = !hasSource;
+      copyButton.textContent = t(hasSource && !converted ? 'copySource' : 'copy');
       swap.disabled = hasSource && (unresolved || !converted);
       example.textContent = t(hasSource ? 'replaceExample' : 'example') + ' · ' + examples[model.from];
       setStatus(unresolved && converted ? 'unresolvedHint' :
