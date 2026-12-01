@@ -66,6 +66,11 @@ public final class CandidateEngine implements AutoCloseable {
             this.joinedHanRanges = joinedHanRanges;
         }
 
+        static Candidate ending(String form, String gloss) {
+            return new Candidate("~" + form, gloss, gloss, Kind.TUJIA.ordinal(), 0, new int[0],
+                    false, "", "", false, "", 0, false, false);
+        }
+
         int displayPrefixEnd() {
             int end = handPrefixLength;
             for (int i = 1; i < joinedHanRanges.length && joinedHanRanges[i] <= handPrefixLength; i += 2) end += 2;

@@ -108,6 +108,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private HandFormat handFormat;
     private String draft = "";
     private boolean draftInEditor;
+    private VerbEndings verbEndings;
+    private String verbSurface = "", verbKey = "", endingChain = "";
+    private double verbConfidence;
+    private final Map<CandidateEngine.Candidate, String> endingActions = new HashMap<>();
     private boolean pendingWordSeparator;
     private List<CandidateEngine.Candidate> candidates = Collections.emptyList();
     private final Map<CandidateEngine.Candidate, HanChoice> hanChoices = new HashMap<>();
@@ -170,6 +174,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onCreate() {
         super.onCreate();
+        try {
+            verbEndings = new VerbEndings(getAssets().open("verb-hosts.tsv"));
+        } catch (java.io.IOException failure) {
+            android.util.Log.e("TujiaIME", "Verb dictionary unavailable", failure);
+        }
         userDictionary = new UserDictionary(this);
         displayConfiguration = new Configuration(getResources().getConfiguration());
         LexiconStore.load(this, this);
@@ -338,6 +347,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void resetDraft() {
+        verbSurface = "";
         selectionRevision++;
         closeKeyAlternatives();
         shownIpaPrefix = null;
@@ -896,6 +906,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void remember(String history, CandidateEngine.Candidate c, String ids, String syllable) {
+        setVerbHost(c == null ? "" : c.text, ids);
         recentWords = historyWith(history, ids);
         previousSyllable = syllable;
         if (c != null && !c.text.isEmpty() && sentenceEnd(c.text.charAt(c.text.length() - 1))) {
@@ -2270,7 +2281,56 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         return result;
     }
 
+    private void setVerbHost(String text, String ids) {
+        verbConfidence = verbEndings == null ? 0 : verbEndings.confidence(text, ids);
+        verbSurface = verbConfidence > 0 ? text : "";
+        verbKey = ids.isEmpty() ? "form/" + text : ids.substring(ids.lastIndexOf(' ') + 1);
+        endingChain = "";
+    }
+
+    private boolean atVerb() {
+        InputConnection editor = getCurrentInputConnection();
+        if (verbSurface.isEmpty() || editor == null || selStart != selEnd) return false;
+        return verbSurface.contentEquals(String.valueOf(editor.getTextBeforeCursor(verbSurface.length(), 0)));
+    }
+
+    private void mixEndings() {
+        List<CandidateEngine.Candidate> merged = new ArrayList<>(candidates);
+        merged.removeAll(endingActions.keySet());
+        endingActions.clear();
+        candidates = merged;
+        if (direct || !inputViewActive || !draft.isEmpty() || !atVerb()) return;
+        CandidateEngine.Orthography style = orthography;
+        if (mode == HAND && !handAsHan() && strokeAnchor == null) style = handFormat.style;
+        else if (mode != SPELL) return;
+        if (style == CandidateEngine.Orthography.IPA) return;
+        String[][] options = endingChain.isEmpty() ? VerbEndings.ROOT :
+                endingChain.equals("bo") ? VerbEndings.AFTER_BO :
+                endingChain.equals("ji") ? VerbEndings.AFTER_JI : new String[0][];
+        List<CandidateEngine.Candidate> endings = new ArrayList<>();
+        Map<CandidateEngine.Candidate, Double> scores = new HashMap<>();
+        android.content.SharedPreferences usage = getSharedPreferences("ending-frequency", MODE_PRIVATE);
+        for (int i = 0; i < options.length; i++) {
+            String base = options[i][0];
+            int learned = canLearnWords() ? usage.getInt(verbKey + "/" + endingChain + "/" + base, 0) : 0;
+            for (String spelling : VerbEndings.spellings(options[i], style == CandidateEngine.Orthography.YE)) {
+                CandidateEngine.Candidate choice = CandidateEngine.Candidate.ending(spelling, options[i][1]);
+                double score = 1.0 / (1 + i) + Math.log1p(learned);
+                for (int j = 0; j < merged.size(); j++) {
+                    if (merged.get(j).text.equals(spelling)) { score += 1.0 / (1+j); break; }
+                }
+                scores.put(choice, score * verbConfidence);
+                endingActions.put(choice, base);
+                endings.add(choice);
+            }
+        }
+        for (int i = 0; i < merged.size(); i++) scores.put(merged.get(i), 0.8 / (1+i));
+        merged.addAll(endings);
+        merged.sort((a,b) -> Double.compare(scores.get(b), scores.get(a)));
+    }
+
     private void showCandidates() {
+        mixEndings();
         choices.removeAllViews();
         prepareCandidatePage(candidates.size());
         boolean showsDraft = false;
@@ -2344,6 +2404,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             String description = !fullText.isEmpty() && !fullText.equals(c.text) ? fullText + "，" + c.text
                     : tujia ? c.text : categoryName(c) + "，" + c.text;
             LinearLayout card = addCandidateCard(gloss, form, hint + description, () -> choose(c));
+            if (endingActions.containsKey(c)) {
+                card.removeView(gloss);
+                card.addView(gloss);
+            }
             card.setHapticFeedbackEnabled(false);
             if (mode == HAND)
                 labelAccessibleActions(card, tapAction, "查看词义和写法");
@@ -2909,6 +2973,23 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (!inputViewActive || direct || !candidates.contains(c)) return;
         closeMore();
         closeReading();
+        String ending = endingActions.get(c);
+        if (ending != null) {
+            if (!atVerb()) { verbSurface = ""; updateCandidates(); return; }
+            String append = (ending.equals("mo") ? " " : "-") + c.text.substring(1);
+            if (!commit(append, false)) return;
+            if (canLearnWords()) {
+                android.content.SharedPreferences usage = getSharedPreferences("ending-frequency", MODE_PRIVATE);
+                String key = verbKey + "/" + endingChain + "/" + ending;
+                usage.edit().putInt(key, usage.getInt(key, 0) + 1).apply();
+            }
+            verbSurface += append;
+            endingChain = endingChain.isEmpty() ? ending : endingChain + "-" + ending;
+            pendingWordSeparator = mode == SPELL;
+            if (mode == HAND) clearHandSession();
+            updateCandidates();
+            return;
+        }
         if (mode == HAND) {
             chooseHand(c, action);
             return;
@@ -2950,6 +3031,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void commitRaw() {
         if (!draft.isEmpty() && (draftInEditor || commit(draft, false))) {
+            setVerbHost(draft, "");
             recordAction("确认原拼写", draft);
             if (mode == SPELL) rememberUserWord(spellingForm(), draft);
             recentWords = previousSyllable = sentenceEnd(draft.charAt(draft.length() - 1)) ? "<s>" : "";

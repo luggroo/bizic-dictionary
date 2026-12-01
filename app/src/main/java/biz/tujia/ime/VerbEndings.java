@@ -1,0 +1,49 @@
+package biz.tujia.ime;
+
+import java.io.*;
+import java.util.*;
+
+final class VerbEndings {
+    final Map<String, Boolean> byId = new HashMap<>();
+    final Map<String, int[]> byForm = new HashMap<>();
+
+    VerbEndings(InputStream data) throws IOException {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(data, "UTF-8"))) {
+            for (String line; (line = reader.readLine()) != null;) {
+                String[] row = line.split("\t", -1);
+                boolean verb = row[3].equals("1");
+                byId.put(row[0], verb);
+                int weight = 1 + Integer.parseInt(row[4]);
+                add(row[1], verb, weight);
+                if (!row[2].equals(row[1])) add(row[2], verb, weight);
+            }
+        }
+    }
+
+    private void add(String form, boolean verb, int weight) {
+        int[] counts = byForm.computeIfAbsent(form, k -> new int[2]);
+        counts[verb ? 1 : 0] += weight;
+    }
+
+    double confidence(String form, String ids) {
+        String head = ids.substring(ids.lastIndexOf(' ') + 1);
+        if (!head.isEmpty()) return Boolean.TRUE.equals(byId.get(head)) ? 1 : 0;
+        int[] counts = byForm.get(form);
+        return counts == null ? 0 : (double) counts[1] / (counts[0] + counts[1]);
+    }
+
+    // base, everyday Chinese gloss, fixed Ye tone (empty for alternating tones), marked fixed form
+    static final String[][] ROOT = {
+        {"liao","过了","",""}, {"lie","了","",""}, {"la","正在","",""},
+        {"bo","着","",""}, {"hu","快要","",""}, {"mo","着、同时","r","mǒ"},
+        {"ji","完","",""}, {"duo","得、要","",""}, {"da","没","",""},
+        {"lu","去了","r","lǔ"}, {"ta","不想","x","tā"}
+    };
+    static final String[][] AFTER_BO = {{"la","过","",""},{"xi","着的","",""}};
+    static final String[][] AFTER_JI = {{"liao","了","",""}};
+
+    static String[] spellings(String[] ending, boolean ye) {
+        if (!ending[2].isEmpty()) return new String[]{ye ? ending[0]+ending[2] : ending[3]};
+        return ye ? new String[]{ending[0]+"x", ending[0]+"r"} : new String[]{ending[0]};
+    }
+}
