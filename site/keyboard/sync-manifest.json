@@ -20,7 +20,11 @@
     "shared/bundle/Assets/handwriting/medians.tsv": "3b8011cbfafefd40a0ba0d242bc246beb5abc159523cf74ffa2e36626f04543e",
     "learning-content/learning.zip": "ac8d0b095aa812e1dd4f9bf89ef17471714f11c2b6949ac7cfd6981934677617",
     "learning-content/learning.sha256": "2d5b661e1d9ababd89189cd43c292d2a9c5ff083bb0b8fb28fb4be9c33e8aee5",
-    "tools/sync_learning_snapshot.py": "cd095f1f4114b5d4f6b6e69df77d1c36af3fdfda7623dcbc6e7d77a979429e3b"
+    "tools/sync_learning_snapshot.py": "cd095f1f4114b5d4f6b6e69df77d1c36af3fdfda7623dcbc6e7d77a979429e3b",
+    "app/src/main/assets/spelling-converter/engine.js": "01553b1f2318ae4149209916f2eb553726a927c20d30fff2952006c6c338aced",
+    "app/src/main/assets/spelling-converter/rules.js": "0ae956deb988073b9a8472ab1b6f5df33433c7f944545eb7812b6bf5e47bcc45",
+    "app/src/main/assets/spelling-converter/ui.css": "65348cff66d15c87046f0f4c7d6d58dbb5cf80ef51daab2cfa6d001c5e0e6dce",
+    "app/src/main/assets/spelling-converter/ui.js": "f24c93f09e2c8adba1c77891b2c20b41012e1c8f371a1bd19f934048ddd2727d"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
@@ -36,6 +40,10 @@
     "notation-ui.js": "b0a9ecf890c40fcbfc705e2e17e30d7ad0c35f7453b8cfa10a4ab89e3b1fd9b4",
     "southern-notation.js": "fcb8697ad52a3b71e285f28d2054f58527ac6a92bdbd6cd939ba91deed898109",
     "spelling-boundaries.js": "ec8a1d70c4a095df1092f8be4029d5a80901edc94ccc295e70d8e8f3592f0851",
+    "spelling-converter/engine.js": "01553b1f2318ae4149209916f2eb553726a927c20d30fff2952006c6c338aced",
+    "spelling-converter/rules.js": "0ae956deb988073b9a8472ab1b6f5df33433c7f944545eb7812b6bf5e47bcc45",
+    "spelling-converter/ui.css": "65348cff66d15c87046f0f4c7d6d58dbb5cf80ef51daab2cfa6d001c5e0e6dce",
+    "spelling-converter/ui.js": "f24c93f09e2c8adba1c77891b2c20b41012e1c8f371a1bd19f934048ddd2727d",
     "yubao-60756-0.json": "8a571b5b862fd44c4164500f6999d1affac9a8da47e6583270326cd20c667df6",
     "yubao-60756-1.json": "aebb70ceda0f4e2b8e1e7f4be91c33a21de9aa25ad9a2a9324d5ed7cc3c04ffe",
     "yubao-60756-2.json": "9360ffc4cf24689af994a7674f2bba3baca4bc0ea020aad86c95f45c23ff3be9",

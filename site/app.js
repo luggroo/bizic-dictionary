@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>(
 const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const searchNormalize=s=>normalize(s).normalize('NFD').replace(/[\u0300\u0301\u0302\u0304\u030c\u0331]/g,'').replace(/a\u0308/g,'a').normalize('NFC').replace(/v/g,'ü').replace(/ı/g,'i').replace(/[ʔ‘’ʼʻʹ′]/g,"'");
 const contains=(s,q)=>searchNormalize(s).includes(searchNormalize(q));
-const DEFAULT_STATE={view:'home',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,corpusCollection:''};
+const DEFAULT_STATE={view:'home',keyboardTool:'typing',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,corpusCollection:''};
 let state={...DEFAULT_STATE}, currentDetail=null,currentOverlay=null;
 let wordExportPending=false;
 const titles={keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
@@ -205,7 +205,7 @@ const ROUTE_FIELDS={
  history:['q','page'],
  grammar:['q','grammarAnchor'],
  notation:[],
- keyboard:[]
+ keyboard:['keyboardTool']
 };
 let navigationReady=false,restoringNavigation=false,closingDetail=false,navigationSerial=0,lastNavigationToken='';
 const navigationPositions=new Map();
@@ -224,6 +224,7 @@ function cleanViewState(value){
  next.exact=next.exact===true||next.exact==='1';
  next.hideWholeLoans=next.hideWholeLoans===true||next.hideWholeLoans==='1';
  next.browseWords=next.browseWords===true||next.browseWords==='1';
+ if(next.keyboardTool!=='converter')next.keyboardTool='typing';
  if(!['','tujia','zh','en'].includes(next.searchLanguage))next.searchLanguage='';
  if(!['','north','south'].includes(next.grammarSourceScope))next.grammarSourceScope='';
  if(next.corpusCollection&&D&&!D.corpus.some(c=>corpusCollectionKey(c)===next.corpusCollection))next.corpusCollection='';
@@ -387,6 +388,54 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 window.addEventListener('pagehide',saveNavigationPosition);
 window.addEventListener('message',event=>{const frame=document.querySelector('.keyboard-frame');if(event.origin===location.origin && event.source===frame?.contentWindow && event.data?.type==='keyboard-height')frame.style.height=Math.max(360,Math.min(2600,Number(event.data.height)||0))+'px';});
+let keyboardConverterRoot, localizeKeyboardTools;
+function keyboardView(){
+ return `<section class="keyboard-view">${pageHeader('keyboard')}
+  <div class="keyboard-tools" role="group">
+   <button type="button" data-keyboard-tool="typing" aria-controls="keyboard-typing">在线输入</button>
+   <button type="button" data-keyboard-tool="converter" aria-controls="keyboard-converter">拼音互转</button>
+  </div>
+  <div id="keyboard-typing"></div><div id="keyboard-converter"></div>
+ </section>`;
+}
+function bindKeyboardTools(){
+ const controls=document.querySelector('.keyboard-tools');
+ const typing=$('#keyboard-typing'), converter=$('#keyboard-converter');
+ const english=()=>window.TujiaUI?.language==='en';
+ if(!keyboardConverterRoot){
+  keyboardConverterRoot=document.createElement('div');
+  keyboardConverterRoot.dataset.uiContent='';
+  keyboardConverterRoot.localize=window.BizicConverter.mount(keyboardConverterRoot,()=>english()?'en':'zh');
+ }
+ converter.append(keyboardConverterRoot);
+ const buttons=controls.querySelectorAll('button');
+ controls.dataset.uiContent='';
+ localizeKeyboardTools=()=>{
+  controls.setAttribute('aria-label',english()?'Keyboard tools':'输入法工具');
+  buttons[0].textContent=english()?'Type online':'在线输入';
+  buttons[1].textContent=english()?'Spelling converter':'拼音互转';
+  keyboardConverterRoot.localize();
+ };
+ function showTool(tool){
+  typing.hidden=tool!=='typing';
+  converter.hidden=tool!=='converter';
+  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.keyboardTool===tool)));
+  if(tool==='typing'&&!typing.firstElementChild){
+   typing.innerHTML='<iframe class="keyboard-frame" title="输入法" src="keyboard/index.html?v=backspace-1"></iframe>';
+  }
+ }
+ buttons.forEach(button=>button.onclick=()=>{
+  const tool=button.dataset.keyboardTool;
+  if(tool===state.keyboardTool)return;
+  saveNavigationPosition();
+  const previous=navigationEntry();
+  state.keyboardTool=tool;
+  showTool(tool);
+  finishNavigation(previous);
+ });
+ localizeKeyboardTools();
+ showTool(state.keyboardTool);
+}
 function render(){
  if(window.SitePages){
   saveNavigationPosition();
@@ -409,8 +458,9 @@ function render(){
   else if(button.right>box.right)nav.scrollLeft+=button.right-box.right;
  }
  $('#crumb').textContent=titles[state.view]||'知识检索';
- const views={keyboard:()=>`<section class="keyboard-view">${pageHeader('keyboard')}<iframe class="keyboard-frame" title="输入法" src="keyboard/index.html?v=backspace-1"></iframe></section>`,home:()=>state.q?globalView():overview(),words:wordView,sources:sourcesView,corpus:corpusView,history:()=>historyView(),grammar:()=>grammarView(),notation:()=>notationView()};
+ const views={keyboard:keyboardView,home:()=>state.q?globalView():overview(),words:wordView,sources:sourcesView,corpus:corpusView,history:()=>historyView(),grammar:()=>grammarView(),notation:()=>notationView()};
  $('#main').innerHTML=views[state.view]();
+ if(state.view==='keyboard')bindKeyboardTools();
  bindMain();if(typeof bindNotationView==='function')bindNotationView();if(window.tasteRefresh)tasteRefresh();if(window.TujiaUI)TujiaUI.refresh();
  finishNavigation(previous);
 }

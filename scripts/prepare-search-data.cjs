@@ -96,7 +96,8 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
   const labels=Object.fromEntries(Object.entries(translations).filter(([text])=>essential.includes(text)||/\{\w+\}/.test(text)));
   fs.writeFileSync(uiRoot,'/* Navigation and home labels; other labels load with the reader tools. */\nvar UI_TRANSLATIONS='+JSON.stringify(labels,null,1)+';\n');
  }
- const assets=Object.fromEntries(fs.readdirSync(root).filter(f=>/\.(js|css)$/.test(f)).map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex').slice(0,16)]));
+ const converterAssets=fs.readdirSync(path.join(root,'spelling-converter')).map(f=>'spelling-converter/'+f);
+ const assets=Object.fromEntries([...fs.readdirSync(root),...converterAssets].filter(f=>/\.(js|css)$/.test(f)).map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex').slice(0,16)]));
  assets['vendor/pako_inflate.min.js']=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'vendor/pako_inflate.min.js'))).digest('hex').slice(0,16);
  const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
  html=html.replace('</head>',`<meta name="prepared-data-version" content="${version}"></head>`).replace('</body>',`<script id="site-assets" type="application/json">${json(assets)}</script><script id="site-bootstrap-data" type="application/json">${json(home)}</script></body>`);

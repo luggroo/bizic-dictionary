@@ -14,6 +14,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 MANIFEST = SITE / 'keyboard/sync-manifest.json'
+CONVERTER_FILES = ('engine.js', 'rules.js', 'ui.css', 'ui.js')
+KEYBOARD_CONVERTER = 'app/src/main/assets/spelling-converter'
 KEYBOARD_FILES = (
     'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp',
     'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
@@ -27,12 +29,14 @@ KEYBOARD_FILES = (
     'shared/bundle/Assets/handwriting/medians.tsv',
     'learning-content/learning.zip', 'learning-content/learning.sha256',
     'tools/sync_learning_snapshot.py',
+    *(f'{KEYBOARD_CONVERTER}/{name}' for name in CONVERTER_FILES),
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
     'lexical-reviews.js', 'spelling-boundaries.js',
+    *(f'spelling-converter/{name}' for name in CONVERTER_FILES),
 )
 
 
@@ -76,6 +80,9 @@ def main():
             raise ValueError('Website keyboard data differs from Android: ' + name)
     if (SITE / 'keyboard/core-runtime.js').read_bytes() != (keyboard / 'tools/web-demo/ui/core-runtime.js').read_bytes():
         raise ValueError('Website keyboard runtime differs from the shared runtime')
+    for name in CONVERTER_FILES:
+        if (SITE / 'spelling-converter' / name).read_bytes() != (keyboard / KEYBOARD_CONVERTER / name).read_bytes():
+            raise ValueError('Website spelling converter differs from Android: ' + name)
     snapshot = keyboard / 'learning-content/learning.zip'
     if digest(snapshot.read_bytes()) != (keyboard / 'learning-content/learning.sha256').read_text().strip():
         raise ValueError('Offline learning snapshot pin does not match')
