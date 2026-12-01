@@ -5,6 +5,8 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.app.UiAutomation;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -772,6 +774,16 @@ public final class KeyboardTest extends Instrumentation {
         stage("Han output replaces a visible spelling between existing characters");
         runOnMainSync(() -> { host.second.setText("前后"); host.second.setSelection(1); });
         type("zhongguo");
+        expectText(host.second, "前zhongguo后");
+        press("设置");
+        press("复制当前输入");
+        runOnMainSync(() -> {
+            ClipboardManager clipboard = host.getSystemService(ClipboardManager.class);
+            ClipData copied = clipboard.getPrimaryClip();
+            if (copied == null || !"前zhongguo后".contentEquals(copied.getItemAt(0).getText())) {
+                throw new AssertionError("Clipboard should contain the unselected input once");
+            }
+        });
         expectText(host.second, "前zhongguo后");
         pressCandidate("汉语，中", false);
         expectText(host.second, "前中guo后");
