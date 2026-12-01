@@ -714,6 +714,8 @@ struct Lexicon::Impl {
         {"","着","","zhe","box","bor","bo","啵"},
         {"","倒","","dao","box","bor","bo","啵"},
         {"","过","","guo","box-lax","bor-lar","bo-la","啵啦"},
+        {"","过了","","guole","liaox","liaor","liao","了"},
+        {"","过了","","guole","box-lur","bor-lur","bo-lu","啵录"},
         {"","了","","le","liex","lier","lie","嘞"},
         {"","了","","le","liaox","liaor","liao","了","过了"},
         {"","了","","le","box-lur","bor-lur","bo-lu","啵录","过了"}

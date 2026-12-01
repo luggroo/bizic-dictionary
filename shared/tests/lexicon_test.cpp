@@ -715,7 +715,7 @@ int main(int argc, char** argv) {
         check(senseFile.good(), "Cannot open independently reviewed syllable senses");
         std::ostringstream senses; senses << senseFile.rdbuf();
         Lexicon lexicon(asset, ngrams.str(), sounds.str(), senses.str());
-        Lexicon phrases(asset, ngrams.str(), "", "", "", "han\tpinyin\n@verb\tw684\n吃\tchi\n");
+        Lexicon phrases(asset, ngrams.str(), "", "", "", "han\tpinyin\n@verb\tw684\n吃\tchi\n咬\tyao\n");
         for (const auto& example : std::vector<std::vector<std::string>>{
                 {"吃了","chile","gá-lie"}, {"要吃了","yaochile","gá-hu"},
                 {"正在吃","zhengzaichi","gá-la"}, {"在吃","zaichi","gá-la"},
@@ -752,6 +752,18 @@ int main(int argc, char** argv) {
             const auto ye = guarded.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
             for (const auto& form : {"gaf-liaox", "gaf-liaor", "gaf-boxlur", "gaf-borlur"})
                 check(offers(ye, form, "咬过了", editorLength(input)), "Ye result reading: " + input);
+        }
+        for (const auto& example : std::vector<std::vector<std::string>>{
+                {"吃过了", "chiguole", "吃过了"}, {"咬过了", "yaoguole", "咬过了"}}) {
+            for (bool hand : {false, true}) {
+                const auto& input = example[hand ? 0 : 1];
+                const auto marked = phrases.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand);
+                for (const auto& form : {"gá-liao", "gá-bolu"})
+                    check(offers(marked, form, example[2], editorLength(input)), "Completed experience: " + input);
+                const auto ye = phrases.reverseChinese(input, Mode::Pinyin, Orthography::Ye, "", hand);
+                for (const auto& form : {"gaf-liaox", "gaf-liaor", "gaf-boxlur", "gaf-borlur"})
+                    check(offers(ye, form, example[2], editorLength(input)), "Ye completed experience: " + input);
+            }
         }
         for (const auto& input : {"正在仔细","正在反复","饮用","示例","清洁","清水了","qingshuile"}) {
             const bool hand = static_cast<unsigned char>(input[0]) >= 128;
