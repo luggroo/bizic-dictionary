@@ -703,6 +703,16 @@ struct Lexicon::Impl {
     OptionalIndex nasalWords, nasalShortKeys, nasalSyllables, nasalChinese;
     std::unordered_map<char32_t, WordIds> variantInitials;
     WordIndex chineseKeys, handExtensions;
+    struct VerbPattern {
+        std::string before, after, romanBefore, romanAfter, ye, alternate, plain, han;
+    };
+    const std::vector<VerbPattern> verbPatterns = {
+        {"要","了","yao","le","hur","hux","hu","胡"},
+        {"正在","","zhengzai","","lax","lar","la","啦"},
+        {"","过","","guo","box-lax","bor-lar","bo-la","啵啦"},
+        {"","了","","le","liex","lier","lie","嘞"}
+    };
+    std::unordered_set<std::string> verbIds;
     WordIndex glossEntries;
     std::unordered_set<std::string> glossPrefixes;
     std::unordered_map<std::string, std::vector<std::string>> glossPinyin;
@@ -925,8 +935,24 @@ struct Lexicon::Impl {
             while (readLine(rows, row)) {
                 readFields(row, 2, fields);
                 std::string han(fields[0]);
+                if (han == "@verb") {
+                    verbIds.emplace(fields[1]);
+                    continue;
+                }
                 if (glossEntries.count(han) && !fields[1].empty())
                     glossPinyin[std::string(fields[1])].push_back(std::move(han));
+            }
+        }
+        for (const auto& gloss : glossEntries) {
+            if (std::none_of(gloss.second.begin(), gloss.second.end(), [&](size_t id) {
+                    return verbIds.count(entries[id].id);
+                })) continue;
+            for (const auto& pattern : verbPatterns) {
+                Query phrase;
+                phrase.read(pattern.before + gloss.first + pattern.after);
+                maxGlossLength = std::max(maxGlossLength, phrase.scalars.size());
+                for (size_t n = 1; n <= phrase.scalars.size(); ++n)
+                    glossPrefixes.insert(phrase.slice(0, n));
             }
         }
         // The LS-60 text originally split three contextual glosses into separate
@@ -1521,7 +1547,7 @@ struct Lexicon::Impl {
         uint64_t sourceFrequency;
     };
 
-    std::vector<Candidate> reverseChinese(const std::string& input, Mode output, Orthography style,
+    std::vector<Candidate> reverseExact(const std::string& input, Mode output, Orthography style,
                                           const std::string& history, bool handwritten) const {
         Query q;
         if (!q.read(input) || q.scalars.empty()) return {};
@@ -1597,6 +1623,56 @@ struct Lexicon::Impl {
             if (out.size() == 24) break;
         }
         return out;
+    }
+
+    std::vector<Candidate> reverseChinese(const std::string& input, Mode output, Orthography style,
+                                          const std::string& history, bool handwritten) const {
+        auto result = reverseExact(input, output, style, history, handwritten);
+        Query q;
+        if (verbIds.empty() || !q.read(input) || q.scalars.empty()) return result;
+        std::string key = handwritten ? input : untonedMandarin(q);
+        size_t start = 0;
+        if (handwritten) {
+            start = q.scalars.size();
+            while (start && q.scalars.size() - start < maxGlossLength && hanCharacter(q.scalars[start-1])) --start;
+        }
+        for (; start < q.scalars.size(); ++start) {
+            if (handwritten) key = q.slice(start, q.scalars.size());
+            int consumed = q.utf16At.back() - q.utf16At[start];
+            std::vector<Candidate> phrases;
+            std::unordered_set<std::string> seen;
+            for (const auto& pattern : verbPatterns) {
+                const auto& pre = handwritten ? pattern.before : pattern.romanBefore;
+                const auto& post = handwritten ? pattern.after : pattern.romanAfter;
+                if (key.size() <= pre.size()+post.size() || key.compare(0,pre.size(),pre)
+                        || key.compare(key.size()-post.size(),post.size(),post)) continue;
+                auto stem = key.substr(pre.size(),key.size()-pre.size()-post.size());
+                Query stemQuery;
+                stemQuery.read(stem);
+                for (auto c : reverseExact(stem,output,style,history,handwritten)) {
+                    if (!verbIds.count(c.lexemeIds) || (handwritten && c.consumed != stemQuery.utf16At.back())) continue;
+                    c.meaning = c.shortMeaning = pattern.before + (handwritten ? stem : c.shortMeaning) + pattern.after;
+                    c.consumed = consumed;
+                    c.hanSenseId.clear();
+                    for (const auto& ending : {pattern.ye,pattern.alternate}) {
+                        auto choice = c;
+                        choice.text += output == Mode::Han ? pattern.han :
+                            "-" + (style == Orthography::Ye ? ending : pattern.plain);
+                        choice.lastSyllable = ending.substr(ending.rfind('-')+1);
+                        if (seen.insert(choice.text + "\t" + choice.meaning).second) phrases.push_back(std::move(choice));
+                        if (output == Mode::Han || style != Orthography::Ye) break;
+                    }
+                }
+            }
+            if (!phrases.empty()) {
+                auto slot = std::find_if(result.begin(),result.end(),[&](const Candidate& c){return c.consumed < consumed;});
+                result.insert(slot,phrases.begin(),phrases.end());
+                if (result.size() > 24) result.resize(24);
+                break;
+            }
+            if (!handwritten) break;
+        }
+        return result;
     }
 
     std::vector<Candidate> handReadings(const std::string& input, Orthography style, const std::string& readings) const {

@@ -715,6 +715,16 @@ int main(int argc, char** argv) {
         check(senseFile.good(), "Cannot open independently reviewed syllable senses");
         std::ostringstream senses; senses << senseFile.rdbuf();
         Lexicon lexicon(asset, ngrams.str(), sounds.str(), senses.str());
+        Lexicon phrases(asset, ngrams.str(), "", "", "", "han\tpinyin\n@verb\tw684\n吃\tchi\n");
+        for (const auto& example : std::vector<std::vector<std::string>>{
+                {"吃了","chile","gá-lie"}, {"要吃了","yaochile","gá-hu"},
+                {"正在吃","zhengzaichi","gá-la"}, {"吃过","chiguo","gá-bo-la"}}) {
+            for (bool hand : {false,true}) {
+                const auto& input = example[hand ? 0 : 1];
+                check(offers(phrases.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand),
+                             example[2], example[0], editorLength(input)), "Whole Chinese phrase: " + input);
+            }
+        }
         checkReviewedLoanGrouping();
         checkRegionalFuzzyInputs();
         checkCompactPinyinGlosses();

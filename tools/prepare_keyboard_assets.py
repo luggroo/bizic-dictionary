@@ -98,6 +98,9 @@ def asset_files(typing_only):
     projected, audit, removed_ids = project({name: paths[name].read_text()
                                              for name in (*WORD_FILES, "ipa-completions.tsv", "syllable_senses.tsv",
                                                           "gloss-pinyin.tsv")})
+    hosts = paths["verb-hosts.tsv"].read_text().splitlines()
+    verb_ids = [row.split("\t", 1)[0] for row in hosts if row.split("\t")[3] == "1"]
+    projected["gloss-pinyin.tsv"] += "".join(f"@verb\t{key}\n" for key in verb_ids).encode()
     ngrams = paths["ngrams.tsv"].read_text().splitlines(keepends=True)
     projected["ngrams.tsv"] = "".join(
         line for line in ngrams if not removed_ids.intersection(
