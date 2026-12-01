@@ -2994,7 +2994,9 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         String ending = endingActions.get(c);
         if (ending != null) {
             if (!atVerb()) { verbSurface = ""; updateCandidates(); return; }
-            String append = (ending.equals("mo") ? " " : "-") + c.text.substring(1);
+            boolean completesBola = endingChain.equals("bo") && ending.equals("la");
+            String separator = completesBola ? "" : ending.equals("mo") ? " " : "-";
+            String append = separator + c.text.substring(1);
             if (draft.isEmpty()) {
                 if (!commit(append, false)) return;
             } else {

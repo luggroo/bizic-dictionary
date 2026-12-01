@@ -718,7 +718,7 @@ int main(int argc, char** argv) {
         Lexicon phrases(asset, ngrams.str(), "", "", "", "han\tpinyin\n@verb\tw684\n吃\tchi\n");
         for (const auto& example : std::vector<std::vector<std::string>>{
                 {"吃了","chile","gá-lie"}, {"要吃了","yaochile","gá-hu"},
-                {"正在吃","zhengzaichi","gá-la"}, {"吃过","chiguo","gá-bo-la"}}) {
+                {"正在吃","zhengzaichi","gá-la"}, {"吃过","chiguo","gá-bola"}}) {
             for (bool hand : {false,true}) {
                 const auto& input = example[hand ? 0 : 1];
                 check(offers(phrases.reverseChinese(input, Mode::Pinyin, Orthography::Diacritic, "", hand),

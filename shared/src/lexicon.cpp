@@ -1656,8 +1656,9 @@ struct Lexicon::Impl {
                     c.hanSenseId.clear();
                     for (const auto& ending : {pattern.ye,pattern.alternate}) {
                         auto choice = c;
-                        choice.text += output == Mode::Han ? pattern.han :
-                            "-" + (style == Orthography::Ye ? ending : pattern.plain);
+                        std::string suffix = style == Orthography::Ye ? ending : pattern.plain;
+                        suffix.erase(std::remove(suffix.begin(), suffix.end(), '-'), suffix.end());
+                        choice.text += output == Mode::Han ? pattern.han : "-" + suffix;
                         choice.lastSyllable = ending.substr(ending.rfind('-')+1);
                         if (seen.insert(choice.text + "\t" + choice.meaning).second) phrases.push_back(std::move(choice));
                         if (output == Mode::Han || style != Orthography::Ye) break;
