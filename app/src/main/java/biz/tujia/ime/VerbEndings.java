@@ -37,10 +37,23 @@ final class VerbEndings {
         {"liao","过了","",""}, {"lie","了","",""}, {"la","正在","",""},
         {"bo","着","",""}, {"hu","快要","",""}, {"mo","着、同时","r","mǒ"},
         {"ji","完","",""}, {"duo","得、要","",""}, {"da","没","",""},
+        {"xi","……的","",""}, {"ci","……的东西","",""}, {"ma","……的人","",""}, {"zo","……的地方","",""},
         {"lu","去了","r","lǔ"}, {"ta","不想","x","tā"}
     };
     static final String[][] AFTER_BO = {{"la","过","",""},{"xi","着的","",""}};
     static final String[][] AFTER_JI = {{"liao","了","",""}};
+
+    // The modal combinations retain the tones of attested whole forms.
+    static final String[][] MODALS = {
+        {"duohu", "可以……了", "duoxhur", "duohu"},
+        {"tihu", "该……了", "tixhur", "tihu"},
+        {"tiehu", "该……了", "tierhux", "tiehu"}
+    };
+
+    static boolean matchesPrefix(String prefix, String[] option, String spelling, boolean modal) {
+        return option[0].startsWith(prefix) || spelling.startsWith(prefix)
+                || modal && ("do".startsWith(prefix) || "def".startsWith(prefix) && !option[0].equals("duohu"));
+    }
 
     static String[] spellings(String[] ending, boolean ye) {
         if (!ending[2].isEmpty()) return new String[]{ye ? ending[0]+ending[2] : ending[3]};
