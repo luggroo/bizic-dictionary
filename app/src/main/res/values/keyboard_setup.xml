@@ -57,4 +57,6 @@
   <string name="setup_ye">叶氏拼音</string>
   <string name="setup_marked">调号拼音</string>
   <string name="setup_han">谐音字</string>
+  <string name="setup_spelling_converter">拼音互转</string>
+  <string name="setup_converter_unavailable">暂时无法打开拼音互转。</string>
 </resources>

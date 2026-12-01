@@ -17,6 +17,11 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".SpellingConverterActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
             android:name=".PrivacyActivity"
             android:exported="false"
             android:theme="@style/DisclosureTheme" />
