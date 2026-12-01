@@ -34,6 +34,13 @@ async function run(browser,mobile){
     const toggle=page.locator('label').filter({hasText:'打汉语出土家语'}).locator('input');
     await toggle.uncheck();cs=await choices();assert(!cs.some(c=>c.form==='rè'));
     await toggle.check();await page.locator('#kbMore').click();
+    for(const [input,form,gloss] of [
+      ['chile','gá-lie','吃了'],['yaochile','gá-hu','要吃了'],
+      ['zhengzaichi','gá-la','正在吃'],['zaichi','gá-la','在吃'],
+      ['chizhe','gá-bo','吃着'],['chidao','gá-bo','吃倒'],['chiguo','gá-bola','吃过'],
+      ['yaole','gá-liao','咬过了'],['yaoguole','gá-bolu','咬过了']]){
+      cs=await fill(input);assert(cs.some(c=>c.form===form&&c.short===gloss),input+' '+form);
+    }
     cs=await fill('chiguole');
     for(const form of ['gá-liao','gá-bolu'])assert(cs.some(c=>c.form===form&&c.short==='吃过了'),form);
     await choose('gá-bolu','吃过了');
@@ -43,7 +50,10 @@ async function run(browser,mobile){
     await page.locator('#result').evaluate(e=>{e.value='';e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
     cs=await fill('chi');assert(cs.some(c=>c.form==='gá'&&c.source==='reverse'));
     await choose('gá');cs=await choices();assert(cs.some(c=>c.form==='~la'&&c.short==='正在'));
-    await choose('~la');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-la');
+    assert(cs.some(c=>c.form==='~mǒ')&&cs.some(c=>c.form==='~lǔ'));
+    assert(!cs.some(c=>c.form==='~duohu'));
+    cs=await fill('d');assert(cs.some(c=>c.form==='~duohu'&&c.short==='可以……了'));
+    await fill('');await choose('~la');assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá-la');
     await page.locator('#result').evaluate(e=>{e.value='';e.focus();e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
     await page.locator('#handMode').click();
     for(const glyph of ['吃','过','了'])await page.evaluate(g=>acceptGlyph(g),glyph);
