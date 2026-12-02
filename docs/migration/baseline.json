@@ -1,0 +1,83 @@
+{
+  "commits": {
+    "bizic-dictionary": "932d358eaed36ef15ef7a2d445bde2509a7f5a7a",
+    "bizic-keyboard": "d3ad270e911bd207db1f1a0f7ca45ccab93acc97",
+    "bizic-translator": "f61d2dafad90901c7ceeb9ccca007d22ee2f21e8"
+  },
+  "reader": {
+    "schemaVersion": 1,
+    "contentVersion": "d83f6a9c8bcfcbbb",
+    "sourceRevision": "1c6aa98fca61a4dd59e962fce530bcd584b85895",
+    "counts": {
+      "words": 34696,
+      "sources": 154,
+      "corpus": 501,
+      "aliases": 17047
+    }
+  },
+  "readerFiles": 324,
+  "publicCoreSha256": "2d72737472910625597f857917138477b61030a04ccd0b64c2e47d787249e6f5",
+  "coreKeys": [
+    "generated",
+    "root",
+    "sources",
+    "corpus",
+    "topics",
+    "folders",
+    "baseSourceCount",
+    "baseWordCount",
+    "reconstructions",
+    "repository",
+    "brassett",
+    "grammarScopePolicy",
+    "dictionaryAudit",
+    "notationAudit",
+    "stedtScopeAudit",
+    "sourceVariants",
+    "sourceAliases",
+    "sourceMergeAudit",
+    "dictionaryImports",
+    "words",
+    "wordAliases",
+    "editorialNotesByWordId",
+    "_textNames"
+  ],
+  "releasedApks": {
+    "bizic-cipu-0.4.6-academy-handwriting.apk": {
+      "bytes": 86757149,
+      "sha256": "53d17af69afc09788aefaeb804ded8edd5db7ac8bc6e3ec6faa5e8faadbe55f4"
+    },
+    "bizic-cipu-0.4.6-academy-typing.apk": {
+      "bytes": 20044177,
+      "sha256": "6eca76cba2e658b3a23855dcac0b52fe50a0632a56921bca26ef5b9652d43832"
+    },
+    "bizic-cipu-0.4.6-keyboard-handwriting.apk": {
+      "bytes": 71357214,
+      "sha256": "c5d8bacefd04de6c09174a258a56bbd3b107ea88a0b5721648ec1ddfd9c6d370"
+    },
+    "bizic-cipu-0.4.6-keyboard-typing.apk": {
+      "bytes": 4644242,
+      "sha256": "d1f563f151330b562b6081469f87af5af6a646194b90f950f411393ca8d7b771"
+    }
+  },
+  "wordAliases": {
+    "count": 17047,
+    "sha256": "ab43e940208730ccb4349db845377ab405e5200e6d85767d18ac2a58dab4b6d7"
+  },
+  "words": {
+    "count": 34696,
+    "sha256": "89d1ed06133694f692b51ec645405021be8725f7284581145ce99349b1c74f3b"
+  },
+  "sources": {
+    "count": 154,
+    "sha256": "aa50ccd7f2b6df13376ece2c2fd72f39ac8c6078460b50f7c0db263f85f37401"
+  },
+  "corpus": {
+    "count": 501,
+    "sha256": "0e47678a19ac5d69cd8d014de6d99e90b966a09168459f92455e746f20cf3999"
+  },
+  "sourceVariants": {
+    "count": 8,
+    "sha256": "2ef19d78028a13d7e4b32c70b0a82aff913eac955989044e5dda75f99cfd2b0a"
+  }
+}
