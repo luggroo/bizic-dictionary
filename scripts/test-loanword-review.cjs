@@ -25,7 +25,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
 
  for(const decision of [...tableReview.decisions,...componentReview.decisions]){
   const w=get(decision.id),notes=c.editorialNotesFor(w).filter(n=>n.id.startsWith('chinese-loan-'));
-  if(decision.decision==='not-loan'){
+  if(decision.decision==='not-loan'||decision.decision==='unclassified'){
    assert.equal(notes.length,0,decision.id+' explicitly excluded');
    assert.equal(c.modernChineseLoanInfo(w).scope,'',decision.id+' no inherited loan badge');
   }else{
@@ -247,7 +247,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   c.toneNote=n.text;assert(vm.runInContext('UI_TRANSLATIONS[toneNote]',c),decision.id+' English note');
  }
  for(const id of ['yubao-60756-v-2732','yubao-60823-v-2732','yubao-60824-v-2732'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'',id+' poison remains unlabelled');
- const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2996+3+3+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-chiPeriod.reclassifiedModernNoteIds.length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
+ const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2996+3+3+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-componentReview.decisions.filter(d=>d.decision==='unclassified').length-chiPeriod.reclassifiedModernNoteIds.length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
  const componentsFollowup=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-components-followup-2026-10-23.json'),'utf8'));
  for(const {note} of componentsFollowup.decisions){
   const w=get(note.wordIds[0]),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
