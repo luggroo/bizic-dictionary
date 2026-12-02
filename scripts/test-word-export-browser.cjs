@@ -71,11 +71,11 @@ function assertRecords(records,ids){
   download=p.waitForEvent('download');await p.locator('#export-words').click();assertRecords(await downloaded(download),['yubao-60756-v-2525']);assert.equal(legacyCalls,2,'invalid legacy batches are evicted before retry');await p.close();
 
   // The full dictionary still uses batches, with every original field and note.
-  p=await fresh();await p.locator('#browse-all-words').click();const all=await results(p);assert.equal(all.length,16577);requests=[];p.on('request',r=>requests.push(r.url()));
+  p=await fresh();await p.locator('#browse-all-words').click();const all=await results(p);assert.equal(all.length,canonical.size);requests=[];p.on('request',r=>requests.push(r.url()));
   download=p.waitForEvent('download');await p.locator('#export-words').click();assertRecords(await downloaded(download),all);
   assert.equal(new Set(requests.filter(url=>/\/words-\d+\.json\.gz/.test(url))).size,Math.ceil(all.length/200));
   assert(!requests.some(url=>/\/entries\//.test(url)),'full export avoids thousands of individual requests');await p.close();
   assert.deepEqual(failures,[],'no unhandled errors for successful or failed exports');
-  console.log('PASS: click-time selections, replacement-button locking, no duplicate downloads, localized failure/retry, invalid-payload recovery, selected batches, independent/legacy single entries and all 16,577 complete source records.');
+  console.log('PASS: click-time selections, replacement-button locking, no duplicate downloads, localized failure/retry, invalid-payload recovery, selected batches, independent/legacy single entries and all complete source records.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.close());

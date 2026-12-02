@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm');
 const zlib=require('node:zlib'),crypto=require('node:crypto');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));const marks={};
 const ctx=vm.createContext({console,URL,URLSearchParams,Map,Set,window:{addEventListener(){}},localStorage:{getItem:()=>null},document:{addEventListener(){}},fetch:async name=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'))})});
-const files=['brassett-grammar.js','grammar-data.js','comparison-merge.js','research.js','grammar-dialects.js','south-zhou-phonology.js','notation-profiles.js','ipa-normalize.js','notation-ui.js','southern-notation.js','longshan-texts.js','corpus-player.js','corpus-search.js','grammar-integrated.js','grammar-evidence.js','grammar-notation.js','grammar-reviewed-data.js','grammar-xiaren-data.js','grammar-glosses.js','grammar-reviewed.js','yubao.js','semantic-categories.js','lexical-reviews.js','word-classes.js','word-merge-groups.js','word-merge.js','editorial-notes.js','spelling-boundaries.js','notation-pairs.js','ui-translations.js','content-translations.js','word-index.js'];
+const files=['brassett-grammar.js','grammar-data.js','comparison-merge.js','research.js','grammar-dialects.js','south-zhou-phonology.js','notation-profiles.js','ipa-normalize.js','notation-ui.js','southern-notation.js','longshan-texts.js','corpus-player.js','corpus-search.js','grammar-integrated.js','grammar-evidence.js','grammar-notation.js','grammar-reviewed-data.js','grammar-xiaren-data.js','grammar-glosses.js','grammar-reviewed.js','yubao.js','semantic-categories.js','lexical-reviews.js','word-classes.js','word-merge-groups.js','han-tujia-cross-source-groups.js','lexical-variant-groups.js', 'semantic-gloss-reviews.js','word-merge.js','editorial-notes.js','spelling-boundaries.js','notation-pairs.js','ui-translations.js','content-translations.js','word-index.js'];
 let canonicalUI;
 for(const f of files){
  vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
@@ -25,10 +25,12 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  mark('search-index');
  const compiled=path.join(root,'prepared');fs.mkdirSync(compiled,{recursive:true});
  function write(name,value){fs.writeFileSync(path.join(compiled,name+'.json.gz'),zlib.gzipSync(JSON.stringify(value),{level:9}));}
- const kept=['id','term','zh','en','pos','source','sourceIds','dialect','dialects','location','locations','positions','schemes','_search','_semantic','formHeadwords'];
+ const kept=['id','term','zh','en','pos','source','sourceIds','dialect','dialects','location','locations','positions','schemes','_search','_semantic','formHeadwords','lexicalPrimaryVariety'];
+ const wordClassReview=vm.runInContext('WordClasses.review',ctx);
  const coreWords=[];const chunkSize=200;
  for(let i=0;i<data.words.length;i++){
   const w=data.words[i],mini=Object.fromEntries(kept.filter(k=>w[k]!==undefined).map(k=>[k,w[k]]));
+  const review=wordClassReview(w);if(review)mini._classReview=review;
   mini._loan=ctx.modernChineseLoanInfo(w);mini._ipa=ctx.wordIPA(w);mini._display={};
   ctx.currentWord=w;
   for(const mode of (ctx.isSouthernWord(w)?['accent','poj']:['accent','ye'])){
@@ -41,13 +43,14 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  const textNames=[];
  const stripText=s=>{if(!s.text)return {...s,text:s.text||''};const name='source-'+textNames.length;textNames.push(name);write(name,{id:s.id,text:s.text});return {...s,text:'',_textChunk:name};};
  const core={...data,words:coreWords,sources:data.sources.map(stripText),sourceVariants:(data.sourceVariants||[]).map(stripText),_textNames:textNames};
- delete core.dictionaryFile;delete core.reconstructionOriginals;
+ delete core.dictionaryFile;delete core.reconstructionOriginals;delete core.dictionarySourceRows;
+ // Grouping senses can shrink the dictionary between builds.
+ for(const name of fs.readdirSync(compiled))if(/^words-\d+\.json\.gz$/.test(name)&&Number(name.slice(6,-8))*chunkSize>=data.words.length)fs.unlinkSync(path.join(compiled,name));
  for(let i=0;i<data.words.length;i+=chunkSize){write('words-'+Math.floor(i/chunkSize),data.words.slice(i,i+chunkSize).map(w=>{const out={...w};delete out._search;delete out._semantic;return out;}));}
  write('core',core);
  // The reading index contains no original attestations or entry notes. Its
  // normalized search forms refer to displayed strings instead of repeating them.
- const wordClassReview=vm.runInContext('WordClasses.review',ctx);
- const summaries=coreWords.map((w,i)=>({...w,_classReview:wordClassReview(data.words[i]),
+ const summaries=coreWords.map((w,i)=>({...w,_classReview:w._classReview||null,
   _display:Object.fromEntries(Object.entries(w._display).map(([mode,values])=>[mode,values.map(v=>({...v,...(v.ipaForms?{ipaForms:v.ipaForms.map(ipa=>ctx.displayReviewedIPA(data.words[i],ipa))}:{})}))]))
  }));
  const wordIndex=vm.runInContext('WordIndex.pack',ctx)(summaries,core.wordAliases);

@@ -56,7 +56,14 @@ function displayBrassett(text,mode=spellingDisplay){const raw=plainTones(text);i
 function accentForNotation(w,v){if(v.accent)return v.accent;const b=notationValues(w,'brassett').find(b=>standardBrassettToYe(plainTones(b.text))===v.text);return b?displayBrassett(b.text,'accent').replace(/⟦[^⟧]*⟧/g,'□'):yeToAccent(v.text)}
 function visibleNotationValues(w){if(isSouthernWord(w))return southernNotationValues(w).map(v=>({...v,text:typeof reviewedSpelling==='function'?reviewedSpelling(w,v[southernDisplay==='poj'?'poj':'accent'],southernDisplay):v[southernDisplay==='poj'?'poj':'accent']}));const vals=notationValues(w,'ye');return vals.map(v=>({...v,text:typeof reviewedSpelling==='function'?reviewedSpelling(w,spellingDisplay==='accent'?accentForNotation(w,v):v.text.replace(/⟦[^⟧]*⟧/g,'□'),spellingDisplay):(spellingDisplay==='accent'?accentForNotation(w,v):v.text.replace(/⟦[^⟧]*⟧/g,'□'))})).filter((v,i,a)=>a.findIndex(x=>x.text===v.text)===i)}
 function wordIPA(w){return [...new Set((w._ipa||notationValues(w,'ipa').map(v=>v.text)).flatMap(text=>text.split(/[~～]/)).map(text=>normalizeIPA(text.trim())).map(text=>typeof displayReviewedIPA==='function'?displayReviewedIPA(w,text):text).filter(Boolean))]}
-function completeSpellings(w){if(w._display)return w._display[isSouthernWord(w)?southernDisplay:spellingDisplay]||[];return visibleNotationValues(w).filter(v=>v.method!=='source-partial'&&!/[□⟦⟧]/.test(v.text))}
+function completeSpellings(w){
+ if(w._display)return w._display[isSouthernWord(w)?southernDisplay:spellingDisplay]||[];
+ const values=visibleNotationValues(w).filter(v=>v.method!=='source-partial'&&!/[□⟦⟧]/.test(v.text));
+ const underlying=w.lexicalToneVariants?.underlying;
+ if(!underlying?.length||isSouthernWord(w))return values;
+ const preferred=new Set(spellingDisplay==='accent'?underlying.map(yeToAccent):underlying);
+ return [...values.filter(v=>preferred.has(v.text)),...values.filter(v=>!preferred.has(v.text))];
+}
 const spellingLoanRangeCache=new WeakMap();
 function spellingLoanRanges(w,value,mode=isSouthernWord(w)?southernDisplay:spellingDisplay){
  if(Array.isArray(value.loanRanges))return value.loanRanges;

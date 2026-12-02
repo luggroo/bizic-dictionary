@@ -28,14 +28,16 @@ KEYBOARD_FILES = (
     'shared/bundle/Assets/syllable_senses.tsv', 'shared/bundle/Assets/handwriting-readings.tsv',
     'shared/bundle/Assets/handwriting/medians.tsv',
     'learning-content/learning.zip', 'learning-content/learning.sha256',
-    'tools/sync_learning_snapshot.py',
+    'tools/sync_learning_snapshot.py', 'tools/sync_display_glosses.py',
+    'tools/data/reviewed-gloss-links.tsv', 'app/src/main/assets/ipa-completions.tsv',
     *(f'{KEYBOARD_CONVERTER}/{name}' for name in CONVERTER_FILES),
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
-    'lexical-reviews.js', 'spelling-boundaries.js',
+    'lexical-reviews.js', 'spelling-boundaries.js', 'word-merge.js',
+    'han-tujia-cross-source-groups.js', 'lexical-variant-groups.js', 'semantic-gloss-reviews.js',
     *(f'spelling-converter/{name}' for name in CONVERTER_FILES),
 )
 
@@ -83,6 +85,8 @@ def main():
     for name in CONVERTER_FILES:
         if (SITE / 'spelling-converter' / name).read_bytes() != (keyboard / KEYBOARD_CONVERTER / name).read_bytes():
             raise ValueError('Website spelling converter differs from Android: ' + name)
+    if (SITE / 'keyboard/ipa-completions.tsv').read_bytes() != (keyboard / 'app/src/main/assets/ipa-completions.tsv').read_bytes():
+        raise ValueError('Website IPA candidate glosses differ from Android')
     snapshot = keyboard / 'learning-content/learning.zip'
     if digest(snapshot.read_bytes()) != (keyboard / 'learning-content/learning.sha256').read_text().strip():
         raise ValueError('Offline learning snapshot pin does not match')
