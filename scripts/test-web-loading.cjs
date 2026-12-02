@@ -98,6 +98,22 @@ const server=http.createServer((req,res)=>{
   }
   p=await page();await p.goto(base+'?id=brassett-2006#sources');await p.waitForSelector('dialog[open] .grammar-summary');await p.close();
 
+  const bookId='129i49OLgzuSONFwWnK20mUjMJ5vH86FF';
+  p=await page();await p.goto(base+'#sources');await p.waitForSelector('.source-row');
+  assert.equal(await p.locator('.source-row .card-title').first().getAttribute('data-open'),bookId);
+  await p.locator('.source-row .card-title').first().click();
+  const book=p.locator('dialog[open]');
+  await book.getByRole('heading',{name:/汉土家语词典/}).waitFor();
+  assert.match(await book.getByRole('link',{name:/打开原书/}).getAttribute('href'),/1GzYirwm4E_uQ1-SJ1w1ACDvHQ1ec56m8/);
+  assert.match(await book.getByRole('link',{name:/打开校订词表/}).getAttribute('href'),new RegExp(bookId));
+  await book.getByRole('button',{name:'检索本来源词条'}).click();
+  await p.waitForSelector('.word-card');assert.equal(await p.locator('[data-filter="sourceFilter"]').inputValue(),bookId);
+  await p.goto(base+'?id=han-tujia-1-147110326e87a8#words');
+  await p.locator('dialog[open]').getByText('出处与原记音',{exact:true}).click();
+  await p.locator('dialog[open] [data-open="'+bookId+'"]').click();
+  await p.locator('dialog[open]').getByRole('heading',{name:/汉土家语词典/}).waitFor();
+  await p.close();
+
   p=await page();requests=[];p.on('request',r=>requests.push(r.url()));
   await p.goto(base+'#corpus');await p.waitForSelector('.corpus-card');
   assert.equal(await p.evaluate(()=>D.corpus.filter(c=>c.text||c.blocks).length),0,'the corpus opens with a catalogue, without transcripts');
