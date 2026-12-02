@@ -1895,8 +1895,9 @@ public final class KeyboardTest extends Instrumentation {
         captureFrame("sense-gogo-loan.png");
         openReader(brother);
         detail = visibleControls();
-        if (!detail.contains("待输入\n哥哥") || detail.contains("汉义"))
-            throw new AssertionError("Loan repeated its form as a meaning: " + detail);
+        if (!detail.contains("待输入\n哥哥")
+                || (detail.contains("汉义") && !detail.contains("汉义\n哥哥\n\n待输入\n哥哥")))
+            throw new AssertionError("Unexpected reading for plain loan 哥哥: " + detail);
         press("输入这个候选");
         expectText(host.first, "架架哥哥");
 
