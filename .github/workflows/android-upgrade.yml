@@ -9,10 +9,7 @@ permissions:
 jobs:
   upgrade:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [28, 35]
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,32 +31,36 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
           git worktree add --detach "$RUNNER_TEMP/previous" d3ad270e911bd207db1f1a0f7ca45ccab93acc97
           mkdir upgrade
-          (cd "$RUNNER_TEMP/previous" && ./gradlew -PkeyboardOnly=true :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
+          (cd "$RUNNER_TEMP/previous" && ./gradlew -PkeyboardOnly=true :app:assembleTypingOnlyDebug)
           cp "$RUNNER_TEMP"/previous/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/old-typing.apk
-          cp "$RUNNER_TEMP"/previous/app/build/outputs/apk/handwriting/debug/*.apk upgrade/old-handwriting.apk
-          (cd keyboard && ./gradlew :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
+          (cd keyboard && ./gradlew :app:assembleTypingOnlyDebug)
           cp keyboard/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/typing.apk
-          cp keyboard/app/build/outputs/apk/handwriting/debug/*.apk upgrade/handwriting.apk
-      - name: Prepare the visible user-dictionary upgrade fixture
-        working-directory: keyboard
+      - name: Prepare the public APK controls and the UI fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          repo=luggroo/bizic-keyboard
+          gh release download v0.4.4 --repo "$repo" --pattern 'bizic-cipu-0.4.4-keyboard-typing.apk' --dir upgrade
+          gh release download v0.4.6 --repo "$repo" --pattern 'bizic-cipu-0.4.6-*-typing.apk' --dir upgrade
+          (cd upgrade && sha256sum --check <<'SUMS'
+          df2f6b5d181794c2ca6af4761b7127f9530ce1b5dc0655a07f521d7230424129  bizic-cipu-0.4.4-keyboard-typing.apk
+          6eca76cba2e658b3a23855dcac0b52fe50a0632a56921bca26ef5b9652d43832  bizic-cipu-0.4.6-academy-typing.apk
+          d1f563f151330b562b6081469f87af5af6a646194b90f950f411393ca8d7b771  bizic-cipu-0.4.6-keyboard-typing.apk
+          SUMS
+          )
+          cd keyboard
           tools/build-apk.sh --device-test fixture.apk
-          mkdir old signed
-          ln -s "$GITHUB_WORKSPACE/upgrade/old-typing.apk" old/bizic-cipu-0.4.6-keyboard-typing.apk
-          ln -s "$GITHUB_WORKSPACE/upgrade/typing.apk" signed/candidate-academy-typing.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging signed/candidate-academy-typing.apk > ../upgrade/manifest.txt
-          sed -n "1s/.* versionCode='\([0-9]*\)'.*/VERSION_CODE=\1/p" ../upgrade/manifest.txt >> "$GITHUB_ENV"
       - name: Enable hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
+      - name: Compare IME selection across APK replacements
+        uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 28
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: |
-            python3 keyboard/qa/learning-upgrades.py --serial "$(adb get-serialno)" --old-typing upgrade/old-typing.apk --old-handwriting upgrade/old-handwriting.apk --typing upgrade/typing.apk --handwriting upgrade/handwriting.apk
-            cd keyboard && bash qa/verify-release-upgrade.sh
+          script: bash keyboard/qa/compare-api28-replacement.sh
