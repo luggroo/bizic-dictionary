@@ -38,7 +38,7 @@ def card(gloss):
     return head if 0 < len(head) <= 6 else ''
 
 
-def sync(site):
+def sync(site, assets=ASSETS, ipa_file=IPA):
     with gzip.open(site / 'prepared/core.json.gz', 'rt') as stream:
         data = json.load(stream)
     words = {w['id']: w for w in data['words']}
@@ -50,7 +50,7 @@ def sync(site):
         if glosses and (len(glosses) > 1 or ident in merged):
             reviewed[ident] = glosses
 
-    paths = [ASSETS / 'words.tsv', ASSETS / 'northern-words.tsv']
+    paths = [assets / 'words.tsv', assets / 'northern-words.tsv']
     tables = [path.read_text().splitlines() for path in paths]
     links = {}
     link_file = ROOT / 'tools/data/reviewed-gloss-links.tsv'
@@ -120,7 +120,7 @@ def sync(site):
             seen.add(key)
             result.append(f'{mask}\t{ipa}\t{text}')
 
-    for line in IPA.read_text().splitlines():
+    for line in ipa_file.read_text().splitlines():
         if line.startswith('#') or not line:
             comments.append(line)
             continue
@@ -139,7 +139,7 @@ def sync(site):
     for mask, ipa, label in additions:
         if (3, ipa_key(ipa), label) not in seen:
             add(mask, ipa, label)
-    IPA.write_text('\n'.join([*comments, *result]) + '\n')
+    ipa_file.write_text('\n'.join([*comments, *result]) + '\n')
     print(f'{len(by_word)} canonical entries, {changed} changed typing rows, {len(result)} IPA rows')
 
 

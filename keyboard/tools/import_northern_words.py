@@ -39,7 +39,7 @@ def han_units(word, orthography):
     return orthography.units(parts[0], [""] * len(parts[0])) if len(parts) == 1 else []
 
 
-def build(site):
+def build(site, assets=ASSETS):
     with LOANS.open(encoding="utf-8") as stream:
         loans = {(r['id'], r['ye']): r for r in csv.DictReader(stream, delimiter='\t')}
     with SURVEY_LOANS.open(encoding="utf-8") as stream:
@@ -67,7 +67,7 @@ def build(site):
     run = subprocess.run(["node", ROOT / "tools/site_spellings.cjs", site], check=True,
                          input=json.dumps(dict(entries=words, includeAlternatives=True)), capture_output=True, text=True)
     displays = json.loads(run.stdout)["display"]
-    with (ASSETS / "words.tsv").open() as stream:
+    with (assets / "words.tsv").open() as stream:
         reader = csv.DictReader(stream, delimiter="\t")
         fields = reader.fieldnames
         existing = {r["id"]: r for r in reader}
@@ -76,7 +76,7 @@ def build(site):
                             check=True, capture_output=True, text=True)
     survey_words = json.loads(survey.stdout)
     added = []
-    with (ASSETS / "northern-words.tsv").open("w") as stream:
+    with (assets / "northern-words.tsv").open("w") as stream:
         writer = csv.DictWriter(stream, fields, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         for w in words:
             ident = w["id"]
