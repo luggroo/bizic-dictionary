@@ -2,8 +2,6 @@ name: Android upgrade state
 on:
   workflow_call:
   workflow_dispatch:
-  pull_request:
-    paths: ['keyboard/app/**', 'keyboard/qa/learning-upgrades.py', 'keyboard/gradle/**', '.github/workflows/android-upgrade.yml']
 permissions:
   contents: read
 jobs:
