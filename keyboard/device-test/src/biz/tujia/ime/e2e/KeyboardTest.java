@@ -125,18 +125,10 @@ public final class KeyboardTest extends Instrumentation {
                     press("空格");
                 }
                 checkPersonalIpa("qvq", "qvqvqv", true);
-                newPredictionEditor();
-                press("叶氏拼音");
-                type("ngafyer");
-                press("空格");
-                expectText(host.first, "ngaf yer ");
+                exerciseSavedYeOutput(true);
             }
             if (suite.equals("upgrade-read")) {
-                newPredictionEditor();
-                press("拼音");
-                type("ngafyer");
-                press("空格");
-                expectText(host.first, "ngaf yer ");
+                exerciseSavedYeOutput(false);
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 pressCandidate("用户词，qvqvqv", false);
                 expectText(host.first, "qvqvqv");
@@ -906,6 +898,17 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("The longer Han choice should be wider");
         pressCandidate("，秘兹佧", true);
         expectText(host.first, "秘兹佧");
+    }
+
+    private void exerciseSavedYeOutput(boolean selectStyle) {
+        newPredictionEditor();
+        runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
+                .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
+        press(selectStyle ? "叶氏拼音" : "拼音");
+        type("bizika");
+        Card choice = card("土家族，bifzixkar", 90_000);
+        tap(choice.bounds.centerX(), choice.bounds.centerY());
+        expectText(host.first, "bifzixkar");
     }
 
     private void testUserDictionary() {
