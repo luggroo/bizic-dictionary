@@ -40,6 +40,15 @@ jobs:
           (cd keyboard && ./gradlew :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
           cp keyboard/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/typing.apk
           cp keyboard/app/build/outputs/apk/handwriting/debug/*.apk upgrade/handwriting.apk
+      - name: Prepare the visible user-dictionary upgrade fixture
+        working-directory: keyboard
+        run: |
+          tools/build-apk.sh --device-test fixture.apk
+          mkdir old signed
+          ln -s "$GITHUB_WORKSPACE/upgrade/old-typing.apk" old/bizic-cipu-0.4.6-keyboard-typing.apk
+          ln -s "$GITHUB_WORKSPACE/upgrade/typing.apk" signed/candidate-academy-typing.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging signed/candidate-academy-typing.apk > ../upgrade/manifest.txt
+          sed -n "1s/.* versionCode='\([0-9]*\)'.*/VERSION_CODE=\1/p" ../upgrade/manifest.txt >> "$GITHUB_ENV"
       - name: Enable hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -51,4 +60,6 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: python3 keyboard/qa/learning-upgrades.py --serial "$(adb get-serialno)" --old-typing upgrade/old-typing.apk --old-handwriting upgrade/old-handwriting.apk --typing upgrade/typing.apk --handwriting upgrade/handwriting.apk
+          script: |
+            python3 keyboard/qa/learning-upgrades.py --serial "$(adb get-serialno)" --old-typing upgrade/old-typing.apk --old-handwriting upgrade/old-handwriting.apk --typing upgrade/typing.apk --handwriting upgrade/handwriting.apk
+            cd keyboard && bash qa/verify-release-upgrade.sh

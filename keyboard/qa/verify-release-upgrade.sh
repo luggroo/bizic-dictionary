@@ -17,6 +17,11 @@ for old_apk in old/*.apk; do
     done
     adb shell ime enable "$ime"
     adb shell ime set "$ime"
+    check_user_state=false
+    if [[ "$old_apk" == old/bizic-cipu-0.4.6-keyboard-typing.apk && "$new_apk" == *-academy-typing.apk ]]; then
+      check_user_state=true
+      TUJIA_E2E_SUITE=upgrade-seed device-test/run.sh "$old_apk" fixture.apk
+    fi
     adb install -r "$new_apk"
     for ((i=0; i<30; i++)); do
       current=$(adb shell settings get secure default_input_method | tr -d '\r')
@@ -29,6 +34,9 @@ for old_apk in old/*.apk; do
     if (( i == 30 )); then
       echo "IME after upgrade: selected=$current enabled=$enabled" >&2
       exit 1
+    fi
+    if "$check_user_state"; then
+      TUJIA_E2E_SUITE=upgrade-read device-test/run.sh "$new_apk" fixture.apk
     fi
     package_info=$(adb shell dumpsys package "$pkg")
     grep -Fq "versionCode=$VERSION_CODE " <<< "$package_info"

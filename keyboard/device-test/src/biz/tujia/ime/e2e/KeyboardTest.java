@@ -116,6 +116,24 @@ public final class KeyboardTest extends Instrumentation {
                 testPrivateFieldHistory();
                 testPersonalLearningControls();
             }
+            if (suite.equals("upgrade-seed")) {
+                checkPersonalIpa("qvq", "qvqvqv", false);
+                newPredictionEditor();
+                press("音标");
+                for (int use = 0; use < 2; use++) {
+                    for (char letter : "qvqvqv".toCharArray()) press(String.valueOf(letter));
+                    press("空格");
+                }
+                checkPersonalIpa("qvq", "qvqvqv", true);
+                setStyleFromLauncher("调号拼音");
+            }
+            if (suite.equals("upgrade-read")) {
+                if (!"调号拼音".equals(setStyleFromLauncher(null)))
+                    throw new AssertionError("Upgrade lost the saved spelling output");
+                checkPersonalIpa("qvq", "qvqvqv", true);
+                pressCandidate("用户词，qvqvqv", false);
+                expectText(host.first, "qvqvqv");
+            }
             if (suite.equals("private-history")) testPrivateFieldHistory();
             if (suite.equals("ipa-detail")) testIpaDetail();
             if (suite.equals("dictionary-detail") || suite.equals("dictionary-large")) testDictionaryDetail();

@@ -16,6 +16,10 @@ on:
         description: 'Run core input tests on Android API 24, 28 and 35'
         type: boolean
         default: false
+      upgrade_qa:
+        description: 'Test stored and visible input preferences after in-place upgrades'
+        type: boolean
+        default: false
       reader_device_qa:
         description: 'Exercise the Android academy WebView and native privacy flow in airplane mode'
         type: boolean
@@ -80,7 +84,7 @@ jobs:
       suite: core
 
   upgrade:
-    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    if: github.event_name == 'workflow_dispatch' && (inputs.platform_qa || inputs.upgrade_qa)
     uses: ./.github/workflows/android-upgrade.yml
 
   released-device:
