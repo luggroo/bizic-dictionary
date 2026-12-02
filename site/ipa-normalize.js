@@ -4,6 +4,9 @@
  * Never apply this to Ye, Brassett or POJ romanization.
  */
 const IPA_TONE_SUPERSCRIPTS='⁰¹²³⁴⁵⁶⁷⁸⁹';
+// Tian 1986 southern STEDT uses barred/underlined h for the sound written ħ here.
+function normalizeTianSouthern(value){return String(value??'').normalize('NFC').replaceAll('h̄','ħ').replaceAll('ẖ','ħ')}
+function isTianSouthern(record){return record?.source==='stedt-cb523fc3dc'&&record?.dialect==='南部'}
 function normalizeIPAAspiration(value){
  return String(value??'').normalize('NFC')
   .replace(/(tɕ|tʂ|tʃ|ts|dʑ|dz|ʦ|ʨ|ʧ|ʥ|ʈ|ɖ|p|b|t|d|k|g|q|c|ɟ)(?:h|['’])/gu,'$1ʰ');
@@ -52,6 +55,24 @@ function isBrassettSource(source){
  return /brassett/i.test(source||'')||['1EkBQ1pph-C7zHYTg9wuraMsM7cgCwnfE','165XnSc-ZLEptpsYT3_gGkCR2lMznvbIO','stedt-07898ef938','stedt-39f4cd9a6b','1w-0oecUhi3MkzPM64qzGNWsm7WSNa_YF'].includes(source);
 }
 function normalizeIPAWord(word){
+ const witnesses=word?.attestations||[];
+ for(const a of witnesses)if(isTianSouthern(a)&&typeof a.term==='string'){
+  const normalized=normalizeTianSouthern(a.term);
+  if(normalized!==a.term){a.originalTerm??=a.term;a.term=normalized;if(a.scheme==='STEDT 原始记音')a.scheme='IPA'}
+ }
+ if(isTianSouthern(word)&&typeof word.term==='string'){
+  const normalized=normalizeTianSouthern(word.term);
+  if(normalized!==word.term){word.term=normalized;if(word.scheme==='STEDT 原始记音')word.scheme='IPA'}
+ }
+ if(witnesses.length&&witnesses.every(isTianSouthern)&&word.forms)word.forms=word.forms.map(normalizeTianSouthern);
+ if(witnesses.length&&witnesses.every(a=>isTianSouthern(a)&&a.originalTerm)&&word.schemes)word.schemes=word.schemes.map(s=>s==='STEDT 原始记音'?'IPA':s);
+ for(const item of word?.notations?.ipa||[]){
+  const matches=witnesses.filter(a=>(item.attestationIds||[]).includes(a.id));
+  if(matches.length&&matches.every(isTianSouthern)||(!matches.length&&item.profile==='stedt-cb523fc3dc:south')){
+   const normalized=normalizeTianSouthern(item.text);
+   if(normalized!==item.text){item.originalTexts=[...new Set([...(item.originalTexts||[]),item.text])];item.text=normalized}
+  }
+ }
  if(word?.notations?.ipa)word.notations.ipa=mergeIPANotations(word.notations.ipa,word);
  return word;
 }
@@ -65,4 +86,4 @@ function normalizeIPAData(data){
  return data;
 }
 if(typeof module!=='undefined'&&module.exports)
- module.exports={normalizeIPAAspiration,normalizeIPA,ipaIdentity,mergeIPANotations,normalizeIPAWord,normalizeIPAData};
+ module.exports={normalizeTianSouthern,normalizeIPAAspiration,normalizeIPA,ipaIdentity,mergeIPANotations,normalizeIPAWord,normalizeIPAData};

@@ -54,3 +54,13 @@ assert.deepEqual(scoped.words[0].notations.ipa.map(n=>n.text),['ɸu²⁴','fu²�
 assert.equal(scoped.words[0].attestations[0].term,'fu24');
 assert.deepEqual(scoped.words[0].notations.ipa[0].originalTexts,['fu24']);
 assert.equal(normalizeIPA(normalizeIPA('ɲi55 tsɨ21')),'ȵi⁵⁵ tsɿ²¹');
+const tian={words:[{id:'narrow',source:'stedt-cb523fc3dc',dialect:'南部',term:'h̄a²¹',scheme:'STEDT 原始记音',schemes:['STEDT 原始记音'],forms:['h̄a²¹'],attestations:[{id:'a',source:'stedt-cb523fc3dc',dialect:'南部',term:'h̄a²¹',scheme:'STEDT 原始记音'}],notations:{ipa:[{text:'h̄a²¹',profile:'stedt-cb523fc3dc:south',attestationIds:['a']}]}}]};
+normalizeIPAData(tian);normalizeIPAData(tian);
+assert.equal(tian.words[0].term,'ħa²¹');
+assert.equal(tian.words[0].attestations[0].term,'ħa²¹');
+assert.equal(tian.words[0].attestations[0].scheme,'IPA');assert.deepEqual(tian.words[0].schemes,['IPA']);
+assert.equal(tian.words[0].attestations[0].originalTerm,'h̄a²¹');
+assert.equal(tian.words[0].notations.ipa[0].text,'ħa²¹');
+assert.deepEqual(tian.words[0].notations.ipa[0].originalTexts,['h̄a²¹']);
+const other={words:[{source:'stedt-cb523fc3dc',dialect:'北部',term:'h̄a²¹',attestations:[{id:'b',source:'stedt-cb523fc3dc',dialect:'北部',term:'h̄a²¹'}],notations:{ipa:[{text:'h̄a²¹',attestationIds:['b']}]}}]};
+normalizeIPAData(other);assert.equal(other.words[0].attestations[0].term,'h̄a²¹');assert.equal(other.words[0].notations.ipa[0].text,'h̄a²¹');
