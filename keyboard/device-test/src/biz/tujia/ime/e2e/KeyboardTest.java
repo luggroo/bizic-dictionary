@@ -1501,9 +1501,8 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.second, corrected + "波");
         tapForm("～俐");
         expectText(host.second, corrected + "波俐");
-        Card prediction = nextSoundCard();
-        tap(prediction.bounds.centerX(), prediction.bounds.centerY());
-        String expectedSecond = corrected + "波俐" + appendedText(prediction);
+        pressCandidate("联想 吃，架", false, "吃", "架");
+        String expectedSecond = corrected + "波俐架";
         expectText(host.second, expectedSecond);
 
         stage("Pending strokes and correction cannot cross editor or cursor changes");
