@@ -2,6 +2,14 @@ name: Android device QA
 run-name: Android device QA · ${{ github.event_name == 'pull_request' && 'IPA regression' || inputs.suite }} ${{ inputs.release_tag }}
 
 on:
+  workflow_call:
+    inputs:
+      api_level:
+        type: string
+        required: true
+      suite:
+        type: string
+        default: all
   pull_request:
     paths:
       - 'keyboard/app/**'

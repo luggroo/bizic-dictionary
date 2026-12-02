@@ -1,6 +1,7 @@
 name: Build single-file offline demo
 
 on:
+  workflow_call:
   pull_request:
     paths:
       - 'keyboard/tools/web-demo/**'

@@ -6,6 +6,11 @@ on:
       - 'scripts/**'
       - '.github/workflows/check-skill-contract.yml'
   workflow_dispatch:
+    inputs:
+      platform_qa:
+        description: 'Run cross-platform migration checks and emulator suites'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,3 +38,30 @@ jobs:
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-contract-qa --no-save --ignore-scripts --silent playwright@1.58.2
           NODE_PATH=/tmp/bizic-contract-qa/node_modules node scripts/test-readable-dictionary.cjs site
+
+  reader-and-engine:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    uses: ./.github/workflows/platform-checks.yml
+
+  android:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    uses: ./.github/workflows/android.yml
+
+  swift:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    uses: ./.github/workflows/swift.yml
+
+  demo:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    uses: ./.github/workflows/update-offline-demo.yml
+
+  device:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['24', '28', '35']
+    uses: ./.github/workflows/device-qa.yml
+    with:
+      api_level: ${{ matrix.api }}
+      suite: core

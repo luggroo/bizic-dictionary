@@ -1,5 +1,6 @@
 name: Shared platform checks
 on:
+  workflow_call:
   pull_request:
     paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/tools/**', 'keyboard/app/src/main/assets/**', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
   push:
