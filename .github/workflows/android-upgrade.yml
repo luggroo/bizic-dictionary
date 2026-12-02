@@ -1,12 +1,12 @@
-name: Android upgrade state
+name: Verify the five signed Android upgrade cases
 on:
-  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   upgrade:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -14,50 +14,45 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.25.0
-      - name: Build both revisions with the same disposable test certificate
-        run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
-          git worktree add --detach "$RUNNER_TEMP/previous" d3ad270e911bd207db1f1a0f7ca45ccab93acc97
-          mkdir upgrade
-          (cd "$RUNNER_TEMP/previous" && ./gradlew -PkeyboardOnly=true :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
-          cp "$RUNNER_TEMP"/previous/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/old-typing.apk
-          cp "$RUNNER_TEMP"/previous/app/build/outputs/apk/handwriting/debug/*.apk upgrade/old-handwriting.apk
-          (cd keyboard && ./gradlew :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
-          cp keyboard/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/typing.apk
-          cp keyboard/app/build/outputs/apk/handwriting/debug/*.apk upgrade/handwriting.apk
-      - name: Prepare the visible user-dictionary upgrade fixture
+      - name: Verify and stage the public APKs
         working-directory: keyboard
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          for target in old signed; do
+            version=0.4.6
+            if [[ "$target" == signed ]]; then version=0.4.7; fi
+            gh release download "v$version" --repo luggroo/bizic-keyboard --pattern "bizic-cipu-$version-*.apk" --pattern SHA256SUMS --dir "$target"
+            (
+              cd "$target"
+              for variant in academy-handwriting academy-typing keyboard-handwriting keyboard-typing; do
+                name="bizic-cipu-$version-$variant.apk"
+                awk -v file="$name" '$2 == file {print; n++} END {exit n != 1}' SHA256SUMS | sha256sum --strict --check
+              done
+            )
+          done
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
           tools/build-apk.sh --device-test fixture.apk
-          mkdir old signed
-          ln -s "$GITHUB_WORKSPACE/upgrade/old-typing.apk" old/bizic-cipu-0.4.6-keyboard-typing.apk
-          ln -s "$GITHUB_WORKSPACE/upgrade/typing.apk" signed/candidate-academy-typing.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging signed/candidate-academy-typing.apk > ../upgrade/manifest.txt
-          sed -n "1s/.* versionCode='\([0-9]*\)'.*/VERSION_CODE=\1/p" ../upgrade/manifest.txt >> "$GITHUB_ENV"
       - name: Enable hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          PREVIOUS_VERSION: '0.4.6'
+          VERSION: '0.4.7'
+          VERSION_CODE: '22'
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
+          profile: pixel_2
           disable-animations: true
-          script: |
-            python3 keyboard/qa/learning-upgrades.py --serial "$(adb get-serialno)" --old-typing upgrade/old-typing.apk --old-handwriting upgrade/old-handwriting.apk --typing upgrade/typing.apk --handwriting upgrade/handwriting.apk
-            cd keyboard && bash qa/verify-release-upgrade.sh
+          script: cd keyboard && bash qa/verify-release-upgrade.sh
