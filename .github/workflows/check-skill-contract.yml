@@ -16,6 +16,10 @@ on:
         description: 'Run core input tests on Android API 24, 28 and 35'
         type: boolean
         default: false
+      reader_device_qa:
+        description: 'Exercise the Android academy WebView and native privacy flow in airplane mode'
+        type: boolean
+        default: false
       release_baseline:
         description: 'Exercise the published 0.4.6 academy APK with the current core device fixture'
         type: boolean
@@ -87,3 +91,14 @@ jobs:
       suite: core
       release_tag: v0.4.6
       apk_sha256: 53d17af69afc09788aefaeb804ded8edd5db7ac8bc6e3ec6faa5e8faadbe55f4
+
+  installed-reader:
+    if: github.event_name == 'workflow_dispatch' && (inputs.platform_qa || inputs.reader_device_qa)
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['24', '28', '35']
+    uses: ./.github/workflows/device-qa.yml
+    with:
+      api_level: ${{ matrix.api }}
+      suite: reader
