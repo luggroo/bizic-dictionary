@@ -174,8 +174,14 @@ jobs:
           echo '53758397664f4a132e0b346b8c1738f5e024ee3fb2db3e32d2a6114330717599  old/bizic-cipu-0.4.3-keyboard-typing.apk' | sha256sum -c
           gh release download v0.4.4 --repo luggroo/bizic-keyboard --pattern 'bizic-cipu-0.4.4-keyboard-typing.apk' --dir old
           echo 'df2f6b5d181794c2ca6af4761b7127f9530ce1b5dc0655a07f521d7230424129  old/bizic-cipu-0.4.4-keyboard-typing.apk' | sha256sum -c
-          gh release download v0.4.6 --repo luggroo/bizic-keyboard --pattern 'bizic-cipu-0.4.6-keyboard-typing.apk' --dir old
-          echo "d1f563f151330b562b6081469f87af5af6a646194b90f950f411393ca8d7b771  old/bizic-cipu-0.4.6-keyboard-typing.apk" | sha256sum -c
+          gh release download v0.4.6 --repo luggroo/bizic-keyboard --pattern 'bizic-cipu-0.4.6-*.apk' --dir old
+          (cd old && sha256sum --check <<'SUMS'
+          53d17af69afc09788aefaeb804ded8edd5db7ac8bc6e3ec6faa5e8faadbe55f4  bizic-cipu-0.4.6-academy-handwriting.apk
+          6eca76cba2e658b3a23855dcac0b52fe50a0632a56921bca26ef5b9652d43832  bizic-cipu-0.4.6-academy-typing.apk
+          c5d8bacefd04de6c09174a258a56bbd3b107ea88a0b5721648ec1ddfd9c6d370  bizic-cipu-0.4.6-keyboard-handwriting.apk
+          d1f563f151330b562b6081469f87af5af6a646194b90f950f411393ca8d7b771  bizic-cipu-0.4.6-keyboard-typing.apk
+          SUMS
+          )
           (cd signed && sha256sum -c SHA256SUMS)
       - uses: actions/setup-node@v4
         with:

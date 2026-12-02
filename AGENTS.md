@@ -26,7 +26,7 @@ Write all public website content for people reading and learning about Tujia.
 
 # Input method and dictionary synchronization
 
-Follow docs/input-method-sync.md when changing the website keyboard or linguistic data. Keep luggroo/bizic-keyboard and this repository synchronized in the same task, including offline learning assets where affected. Run the corresponding checks and record the paired revisions.
+Follow docs/input-method-sync.md when changing the website keyboard or linguistic data. Rebuild affected consumers from the same checkout and verify the website, candidate tables and offline reader with make check-sync. Use the legacy keyboard repository for historical downloads and verified release distribution.
 
 # Platform development
 
