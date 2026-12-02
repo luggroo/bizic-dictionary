@@ -17,6 +17,7 @@ MANIFEST = SITE / 'keyboard/sync-manifest.json'
 CONVERTER_FILES = ('engine.js', 'rules.js', 'ui.css', 'ui.js')
 KEYBOARD_FILES = (
     'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp',
+    'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
     'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
     'app/src/main/java/biz/tujia/ime/TujiaIme.java',
     'app/src/main/java/biz/tujia/ime/VerbEndings.java',
@@ -27,7 +28,8 @@ KEYBOARD_FILES = (
     'shared/bundle/Assets/syllable_senses.tsv', 'shared/bundle/Assets/handwriting-readings.tsv',
     'shared/bundle/Assets/handwriting/medians.tsv',
     'learning-content/learning.zip', 'learning-content/learning.sha256',
-    'tools/sync_learning_snapshot.py', 'tools/sync_display_glosses.py',
+    'tools/build_platform_lexicon.py', 'tools/data/northern-candidate-reviews.json',
+    'tools/import_northern_words.py', 'tools/sync_display_glosses.py',
     'tools/keyboard_gloss.py', 'tools/ime_dictionary_index.py',
     'tools/data/reviewed-gloss-links.tsv', 'app/src/main/assets/ipa-completions.tsv',
 )

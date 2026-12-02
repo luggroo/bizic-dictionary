@@ -1,0 +1,41 @@
+name: Shared platform checks
+on:
+  pull_request:
+    paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/tools/**', 'keyboard/app/src/main/assets/**', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/tools/**', 'keyboard/app/src/main/assets/**', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: make check-sync
+      - run: python3 scripts/test-offline-parity.py build/data keyboard/build/platform-reader/learning.zip
+      - run: node scripts/test-skill-contract.cjs build/data
+      - name: Compare two clean exports
+        run: |
+          python3 scripts/export-offline.py build/rebuilt.zip --android
+          cmp build/rebuilt.zip keyboard/build/platform-reader/learning.zip
+  browser-engine:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the same portable engine as Android and Swift
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/wasi.tgz" https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sdk-25.0-x86_64-linux.tar.gz
+          echo '52640dde13599bf127a95499e61d6d640256119456d1af8897ab6725bcf3d89c  wasi.tgz' | (cd "$RUNNER_TEMP" && sha256sum -c)
+          tar -xzf "$RUNNER_TEMP/wasi.tgz" -C "$RUNNER_TEMP"
+          gzip -dc site/keyboard/engine-data.js.gz > "$RUNNER_TEMP/published.js"
+          WASI_SDK_PATH="$RUNNER_TEMP/wasi-sdk-25.0-x86_64-linux" make wasm
+          gzip -dc site/keyboard/engine-data.js.gz | cmp - "$RUNNER_TEMP/published.js"
+          git diff --exit-code -- site/keyboard/core-runtime.js site/keyboard/ipa-completions.tsv

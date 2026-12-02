@@ -22,11 +22,15 @@ def finish(root):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--data-only', action='store_true')
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument('--data-only', action='store_true')
+    mode.add_argument('--finish-in-place', action='store_true', help='Finish a prepared Pages checkout')
     cli.add_argument('--in-place', action='store_true', help='Prepare the disposable Pages checkout')
     cli.add_argument('--font-archive', type=Path)
     args = cli.parse_args()
-    if args.in_place:
+    if args.finish_in_place:
+        finish(SITE)
+    elif args.in_place:
         prepare_data(SITE, args.font_archive)
         if not args.data_only:
             finish(SITE)

@@ -65,7 +65,7 @@ jobs:
         env:
           NODE_PATH: /tmp/bizic-grammar-qa/node_modules
         run: |
-          PYTHONPATH=scripts python3 -c "import runpy; module = runpy.run_path('scripts/build-platform-site.py'); module['finish'](module['SITE'])"
+          python3 scripts/build-platform-site.py --finish-in-place
           python3 scripts/test-sitemaps.py site
       - name: Test loading, exports, audio timing and mobile navigation
         env:

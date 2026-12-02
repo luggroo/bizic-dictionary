@@ -28,7 +28,12 @@ def check(site, archive):
             assert not file['path'].endswith(('.pdf', '.mp3', '.mp4', '.onnx')), file['path']
         assert not any(name.startswith(('text/', 'prepared/entries/', 'prepared/corpus-entries/')) for name in paths)
         assert {'data.json.gz', 'dictionary.json.gz', 'prepared/core.json.gz', 'prepared/words-index.json.gz'}.isdisjoint(paths)
-        assert bundle.read('yangque-logo.svg') == (site / 'yangque-logo.svg').read_bytes()
+        android = manifest.get('profile') == 'android-offline-v1'
+        branding = Path(__file__).resolve().parents[1] / 'keyboard/artwork/learning-brand' if android else site
+        assert bundle.read('yangque-logo.svg') == (branding / 'yangque-logo.svg').read_bytes()
+        if android:
+            assert not any(p.lower().endswith('.pdf') or re.fullmatch(r'prepared/source-[0-9]+\.json\.gz', p) for p in paths)
+            assert {'translation.html', 'translation-en.html'}.isdisjoint(paths)
         keyboard_mark = Path(__file__).resolve().parents[1] / 'offline' / 'tujia-keyboard.svg'
         assert bundle.read(keyboard_mark.name) == keyboard_mark.read_bytes()
         for homepage in ('index.html', 'en/index.html'):
@@ -43,7 +48,8 @@ def check(site, archive):
             for view in ('grammar', 'notation', 'history'):
                 key = f'data-view="{view}"'
                 assert key in knowledge and key not in home and key not in drawer, (homepage, view)
-            assert 'data-academy-translation' in home and 'href="/_app/keyboard"' in home
+            assert ('data-academy-translation' in home) == (not android)
+            assert 'href="/_app/keyboard"' in home
             assert 'id="academy-ime-status"' in home and home.count('name="academy-scope"') == 2
             assert re.search(r'<img\b[^>]*class="academy-ime-icon"[^>]*src="tujia-keyboard\.svg"', home)
 
@@ -53,7 +59,13 @@ def check(site, archive):
         # Assert full dataset and field equality, including verbatim attestations,
         # loan scopes, glosses, location data, citations and both language editions' notes.
         for name in ('home','history','catalogue','corpus-index','corpus-search','corpus'):
-            assert mobile(name) == production(name), name
+            expected = production(name)
+            if android and name == 'catalogue':
+                for row in [*expected['sources'], *expected['sourceVariants']]:
+                    if row.pop('_textChunk', None) or row.get('text'):
+                        row['text'] = ''
+                        row.pop('textNotice', None)
+            assert mobile(name) == expected, name
         search_test = Path(__file__).with_name('test-prepared-search.cjs')
         subprocess.run(['node', search_test, site.resolve(), '--check-offline'], check=True,
                        input=bundle.read('prepared/word-search.json.gz'))
@@ -75,7 +87,7 @@ def check(site, archive):
                 assert mobile(source['_textChunk']) == production(source['_textChunk']), source['id']
         assert all('fonts/' + f in paths for f in ['Charis-Regular.woff2','Charis-Bold.woff2','NotoSerifTibetan.woff',
                                                    *(f'GentiumPlus-{style}.woff2' for style in ['Regular','Bold','Italic','BoldItalic'])])
-        assert all(name in paths for name in ['vendor/pako_inflate.min.js','translation.html','translation-en.html','brassett/grammar.json',
+        assert all(name in paths for name in ['vendor/pako_inflate.min.js', *([] if android else ['translation.html','translation-en.html']), 'brassett/grammar.json',
                                                'grammar-reviewed-data.js','grammar-xiaren-data.js','notation-profiles.js'])
         print('PASS', json.dumps(dict(manifest['counts'], wordBatches=len(batches), verifiedFiles=len(paths) - 1)))
 

@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'site/keyboard/**'
+      - 'keyboard/shared/**'
+      - 'keyboard/tools/web-demo/**'
       - 'scripts/test-web-keyboard-chinese.cjs'
       - '.github/workflows/keyboard-feature-test.yml'
 permissions:
