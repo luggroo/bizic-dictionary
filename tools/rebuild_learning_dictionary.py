@@ -69,6 +69,7 @@ def rebuild(site, source_revision):
     files = read_snapshot()
     manifest = json.loads(files[MANIFEST])
     records = {item["path"]: item for item in manifest["files"]}
+    files["editorial-notes.js"] = (site / "editorial-notes.js").read_bytes()
     prepared = site / "prepared"
     core = unpacked((prepared / "core.json.gz").read_bytes())
     chunks = defaultdict(list)
