@@ -1546,22 +1546,29 @@ public final class KeyboardTest extends Instrumentation {
             new SystemTypography(this, host).assertToolbarUnderline("手写");
         setHandwritingOutput(true);
         runOnMainSync(() -> { host.first.setText("前波粒后"); host.first.setSelection(3); });
-        Card first = visibleForm("波俐"), second = visibleForm("波立");
         int minimum = Math.round(47 * host.getResources().getDisplayMetrics().density);
-        if (first.bounds.height() < minimum || second.bounds.height() < minimum)
-            throw new AssertionError("Handwriting candidates are cramped");
         if (findNode("改词", false) != null || findNode("续写", false) != null)
             throw new AssertionError("Handwriting still requires a tab switch");
-        AccessibilityNodeInfo combinedRow = candidateRow(first);
+        AccessibilityNodeInfo combinedRow = rowBesidePager();
         try {
-            if (rowCards(combinedRow).stream().noneMatch(item -> item.name.startsWith("续写 ")
-                    || item.name.startsWith("联想 ") || item.name.startsWith("下一音节 ")))
-                throw new AssertionError("A replacement and append choice should share the first page");
+            List<Card> cards = rowCards(combinedRow);
+            if (cards.stream().noneMatch(item -> item.name.startsWith("续写 ")
+                    || item.name.startsWith("更正并续写 ") || item.name.startsWith("联想 ")
+                    || item.name.startsWith("下一音节 ")))
+                throw new AssertionError("The combined row should offer an append choice");
+            for (int i = 0; i < cards.size(); i++) {
+                Card card = cards.get(i);
+                if (card.bounds.height() < minimum)
+                    throw new AssertionError("Handwriting candidate is cramped: " + card.name);
+                if (i > 0 && cards.get(i - 1).bounds.right > card.bounds.left)
+                    throw new AssertionError("Handwriting candidates overlap: " + card.name);
+            }
         } finally { combinedRow.recycle(); }
-        if (first.bounds.right > second.bounds.left)
-            throw new AssertionError("Handwriting candidates overlap: " + first.bounds + " / " + second.bounds);
-        for (Rect line : first.lineBounds) if (!first.bounds.contains(line))
-            throw new AssertionError("Candidate text extends beyond its card: " + line + " / " + first.bounds);
+        Card replacement = findPagedCard("波俐", false);
+        if (replacement.bounds.height() < minimum)
+            throw new AssertionError("Handwriting replacement is cramped: " + replacement.name);
+        for (Rect line : replacement.lineBounds) if (!replacement.bounds.contains(line))
+            throw new AssertionError("Candidate text extends beyond its card: " + line + " / " + replacement.bounds);
         if (suite.equals("hand-ux")) captureFrame("hand-ux-main.png");
         longPressHandForm("波俐");
         expectText(host.first, "前波粒后");
@@ -1569,7 +1576,8 @@ public final class KeyboardTest extends Instrumentation {
         if (suite.equals("hand-ux")) captureFrame("hand-ux-detail.png");
         press("返回手写");
         expectText(host.first, "前波粒后");
-        tapForm("波俐");
+        replacement = findPagedCard("波俐", false);
+        tap(replacement.bounds.centerX(), replacement.bounds.centerY());
         expectText(host.first, "前波俐后");
 
         stage("Handwriting eraser clears pending ink and backspace edits ink before text");
@@ -1589,7 +1597,7 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "前波后");
 
         stage("Handwriting appends only the text after the wave mark, including through the reader");
-        Card continuation = visibleForm("～俐");
+        Card continuation = findPagedCard("～俐", false);
         if (!continuation.lines.equals(Arrays.asList("小孩", "～俐")))
             throw new AssertionError("Expected the completed word's meaning above its next character: " + continuation.lines);
         if (suite.equals("hand-ux")) {
