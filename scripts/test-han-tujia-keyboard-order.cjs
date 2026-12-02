@@ -10,6 +10,12 @@ const negative = core.lookup('povtav', 0, 0).find(c => c.form === 'pov-tav');
 assert(negative);
 assert.equal(negative.short.split('；')[0], '不停');
 assert(core.lookup('duordaf', 0, 0).some(c => c.form === 'duor-daf' && c.short.includes('不对')));
+const merged = core.lookup('rir', 0, 0).find(c => c.form === 'rir');
+assert(merged);
+const meanings = merged.meaning.split('；');
+assert.equal(meanings[0], '多');
+assert(meanings.includes('男生殖器'));
+assert.equal(meanings.length, new Set(meanings).size);
 for (const [zh, form] of [['停止','pov'],['不停','pov-tav'],['不已','pov-tav'],['不置','pov-tav']])
   assert(core.reverseChinese(zh,0,0,'',true).some(c => c.form === form), zh);
 console.log('PASS: basic senses, negative spelling and literary reverse lookup');

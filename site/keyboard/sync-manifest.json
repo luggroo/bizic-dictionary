@@ -3,7 +3,7 @@
   "keyboardFiles": {
     "shared/include/tujia_core.h": "4c9bfd0a5ef04be8e5d59c1a04f629383825080f8c8cb7d4fa7704f12fb06c29",
     "shared/src/tujia_core.cpp": "30f371c06a444b18242d7f3139695d6abdd9242dc63679be49e0e3fa1fda0235",
-    "shared/src/lexicon.cpp": "7735b9c98af7d668747aedbf2f125647bb89880bfa127789f2af96477875ed53",
+    "shared/src/lexicon.cpp": "99dae71292ecd984a352ac76ccd8fa7b27277ee4adb0ec569af4da20d5ace950",
     "tools/web-demo/embed-core.py": "ff56c8dcb5fd2b4294d18ade2134dc85a0b7dbc20c6c778d8dc80e4f24b396b9",
     "tools/web-demo/ui/core-runtime.js": "72fc6f89cc2989574f7d70eb55f6390119bd8d8aac2c5aa17386c1230ff71e11",
     "app/src/main/java/biz/tujia/ime/TujiaIme.java": "4cc85bfb2c6c9ff9859085c4dbaaf243e83619e16305def94a390ab41c9afae4",
@@ -11,7 +11,7 @@
     "app/src/main/java/biz/tujia/ime/KeyboardSettings.java": "5c99705534d8341a98adc4e9b2b77f114e1b0fdf1df6ba127f68fec5030dacfc",
     "app/src/main/assets/verb-hosts.tsv": "0e216ca543845f332895f1fe15d2e30ed35124e9466f9f453e1a54f1e6f7c00f",
     "shared/bundle/Assets/words.tsv": "dfcccd94ccd93f2eff09c783ebeaef96a5f1632c624589660396b8f7a6b58523",
-    "shared/bundle/Assets/northern-words.tsv": "4999c9c6a0935039507f0e042264de1af0e8f707a57c7be2dd1ebd0f5942eaab",
+    "shared/bundle/Assets/northern-words.tsv": "24737ba89268680060ed5b2793459cb524841ed00dfc4793f08b0407baf86a51",
     "shared/bundle/Assets/gloss-pinyin.tsv": "8d698ea393555ba4aaebef20ddd6753543e7e8e3294b63799f6fec506d90fb5b",
     "shared/bundle/Assets/ngrams.tsv": "ebf162ef3d314fe5268ab68105db404bd7e727eb50117551e15229e8ef8a95b9",
     "shared/bundle/Assets/syllable_bigrams.tsv": "be7c9bce576dcfda5fa2bb4c61440a929c0d0b7b0cdef8e7891682dbd594458e",
@@ -22,6 +22,8 @@
     "learning-content/learning.sha256": "7d3e6fa5a21086e88cf41f17e6b5fad1b3b67188d92302541f4c735bd587d608",
     "tools/sync_learning_snapshot.py": "cd095f1f4114b5d4f6b6e69df77d1c36af3fdfda7623dcbc6e7d77a979429e3b",
     "tools/sync_display_glosses.py": "b97ab76b0ff7605ae23f25f9afbc714118bc0b4574297684cccbba6a1fe278e5",
+    "tools/keyboard_gloss.py": "6a561aa18c3f89ff17d617bf24e28f9b659ebdb875e26753c065d38b51ded26e",
+    "tools/ime_dictionary_index.py": "b13833b3bccbca61edc528cedb061896d447c9af34002628ec38901fd301751b",
     "tools/data/reviewed-gloss-links.tsv": "4ea36d7a79cd4edbc0ac3e157b9c964c6fb24d2caa41d92b10bf79e2ae1d7f67",
     "app/src/main/assets/ipa-completions.tsv": "e93b70e9fa13c48651e97ebee064beb3f81a6e36201e2d4d1c3496409b865d4f",
     "app/src/main/assets/spelling-converter/engine.js": "01553b1f2318ae4149209916f2eb553726a927c20d30fff2952006c6c338aced",
@@ -78,5 +80,5 @@
     "yubao-manifest.json": "cb29eed737f9a085840c1cb0507da8cf97402bbf2989bb5e92dd6d7b55dfbcc0",
     "yubao.js": "65ce78cf670d85b18071b0de7033417fda1be91ffff23981df831fa83e495d3d"
   },
-  "wasmSHA256": "1e296f879d4e13d8fa37544732c5e99c9826308c9c631af41a2293f0f0799aad"
+  "wasmSHA256": "ac1b5638b3cb403247ca3d1af1698c076faac31644b8269be4c371de4b890f92"
 }
