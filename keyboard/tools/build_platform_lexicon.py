@@ -7,7 +7,6 @@ import shutil
 import tempfile
 
 from import_northern_words import ASSETS, ROOT, build
-from sync_display_glosses import IPA, sync
 
 
 def generate(site, output):
@@ -15,9 +14,7 @@ def generate(site, output):
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp)
         shutil.copyfile(ASSETS / 'words.tsv', stage / 'words.tsv')
-        shutil.copyfile(IPA, stage / 'ipa.tsv')
         build(site, stage)
-        sync(site, stage, stage / 'ipa.tsv')
         with (stage / 'words.tsv').open() as stream:
             columns = next(csv.reader(stream, delimiter='\t'))
         with (stage / 'northern-words.tsv').open() as stream:
