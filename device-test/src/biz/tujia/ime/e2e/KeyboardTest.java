@@ -913,11 +913,14 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "ngaf yer ");
         type("pifpav");
         press("空格");
-        expectText(host.first, "ngaf yer pifpav ");
+        expectText(host.first, "ngaf yer pif pav ");
+        type("pifpaqq");
+        press("空格");
+        expectText(host.first, "ngaf yer pif pav pifpaqq ");
         press("调号拼音");
         type("bizika");
         press("空格");
-        expectText(host.first, "ngaf yer pifpav bízīkǎ ");
+        expectText(host.first, "ngaf yer pif pav pifpaqq bízīkǎ ");
     }
 
     private void checkPersonalIpa(String prefix, String word, boolean available) {

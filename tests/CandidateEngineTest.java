@@ -11,6 +11,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 /** Run with the repository's test-engine.sh script using only a JDK. */
 public final class CandidateEngineTest {
@@ -54,7 +58,10 @@ public final class CandidateEngineTest {
             check(corrected != null && corrected.text.equals("bifzixkar"), "Space selects a known spelling");
             Candidate marked = all.spellingOnSpace("bizika", Orthography.DIACRITIC);
             check(marked != null && marked.text.equals("bízīkǎ"), "Space uses the current output form");
-            check(all.spellingOnSpace("pifpav", Orthography.YE) == null,
+            Candidate newSplit = all.spellingOnSpace("pifpav", Orthography.YE);
+            check(newSplit != null && newSplit.text.equals("pif pav"),
+                    "The new source supplies the complete second word pav");
+            check(all.spellingOnSpace("pifpaqq", Orthography.YE) == null,
                     "A known prefix must not change the user's entire original");
             check(all.spellingOnSpace("BIFZIXKAR", Orthography.YE) == null,
                     "Space preserves capitalization of an otherwise exact spelling");
@@ -123,6 +130,13 @@ public final class CandidateEngineTest {
         check(nextMeal.lexemeIds.equals("w684") && nextMeal.consumed == 0 && nextMeal.text.equals("架"), "Attested next lexeme");
         List<String> rows = Files.readAllLines(asset, StandardCharsets.UTF_8);
         int words = 0;
+        Map<String, Set<String>> attestedHan = new HashMap<>();
+        for (String row : rows.subList(1, rows.size())) {
+            String[] parts = row.split("\t", -1);
+            if (parts.length >= 10 && parts[8].equals("tujia")) {
+                attestedHan.computeIfAbsent(parts[1] + "\t" + parts[3], unused -> new HashSet<>()).add(parts[4]);
+            }
+        }
         int compactGlosses = 0;
         String threeSyllables = "";
         for (String line : rows.subList(1, rows.size())) {
@@ -131,6 +145,10 @@ public final class CandidateEngineTest {
             words++;
             String id = f[0], spelled = f[1], key = f[2], meaning = f[3], han = f[4];
             if (id.equals("w2643")) threeSyllables = han;
+            Set<String> possibleHan = attestedHan.getOrDefault(spelled + "\t" + meaning, java.util.Collections.singleton(han));
+            Candidate selectedHan = engine.lookup(spelled, Mode.HAN).stream().filter(c ->
+                    possibleHan.contains(c.text) && c.meaning.equals(meaning) && c.consumed == spelled.length())
+                    .findFirst().orElseThrow(() -> new AssertionError(id + ": phonetic Han"));
             List<Candidate> nativeWords = engine.lookup(spelled, Mode.PINYIN);
             String compact = f.length >= 10 && !f[9].isEmpty() ? f[9] : meaning;
             boolean hasGloss = false;
@@ -153,15 +171,11 @@ public final class CandidateEngineTest {
                     }
                     pos += unit.length();
                 }
-                Candidate selected = engine.lookup(spelled, Mode.HAN).stream().filter(c -> c.text.equals(han) &&
-                        c.meaning.equals(meaning) && c.consumed == spelled.length()).findFirst().get();
-                check(Arrays.equals(selected.joinedHanRanges, offsets.stream().mapToInt(Integer::intValue).toArray()),
+                if (selectedHan.text.equals(han)) check(Arrays.equals(selectedHan.joinedHanRanges, offsets.stream().mapToInt(Integer::intValue).toArray()),
                       id + ": joined Han UTF-16 ranges");
             }
-            check(offers(engine.lookup(spelled, Mode.HAN), han, meaning, spelled.length()), id + ": phonetic Han");
             if (!key.isEmpty()) {
-                Candidate source = engine.lookup(spelled, Mode.HAN).stream().filter(c ->
-                        c.text.equals(han) && c.meaning.equals(meaning) && c.consumed == spelled.length()).findFirst().get();
+                Candidate source = selectedHan;
                 check(!source.hanSenseId.isEmpty() && engine.lookup(key, Mode.HAN).stream().anyMatch(c ->
                         c.hanSenseId.equals(source.hanSenseId) && c.meaning.equals(meaning) && c.consumed == key.length()),
                         id + ": short key reaches the same sense");
@@ -203,7 +217,7 @@ public final class CandidateEngineTest {
         String four = "zaovguxdiexgaf";
         Candidate prefix = first(engine, four, Mode.HAN);
         check(prefix.text.equals(threeSyllables) && four.substring(prefix.consumed).equals("gaf"), "Three plus one");
-        check(offers(engine.lookup(four.substring(prefix.consumed), Mode.HAN), "架", "吃、咬", 3), "Suffix lookup");
+        check(offers(engine.lookup(four.substring(prefix.consumed), Mode.HAN), "架", "吃", 3), "Suffix lookup");
         Candidate unknown = first(engine, "早箍得龘", Mode.HANDWRITING);
         check(unknown.text.equals("zaovguxdiex") && unknown.consumed == 3, "Unrecognized suffix");
         List<Candidate> meal = engine.lookup("ngafyergaf。", Mode.PINYIN);
@@ -221,7 +235,8 @@ public final class CandidateEngineTest {
                          first(engine, "gaf", Mode.HAN).text + "。";
         check(first(engine, "NGAF YER GAF。", Mode.HAN).text.equals(mealHan), "Han sentence");
         check(offers(engine.lookup("jir", Mode.HAN), "及", "脚", 3), "Foot vs step");
-        check(offers(engine.lookup("jir", Mode.HAN), "迹", "步、脚步", 3), "Step vs foot");
+        check(offers(engine.lookup("jir", Mode.HAN), "及", "步", 3) &&
+              offers(engine.lookup("迹", Mode.HANDWRITING), "jir", "脚步", 1), "Merged step sense keeps its former handwriting lookup");
         check(offers(engine.lookup("jir", Mode.HAN), "基", "下面", 3), "Third sense");
         check(offers(engine.lookup("倮", Mode.HANDWRITING), "lov", "人", 1), "Word-specific glyph");
         check(!offers(engine.lookup("倮", Mode.HANDWRITING), "lov", "暖和", 1), "Avoid cross-sense borrowing");
@@ -349,7 +364,7 @@ public final class CandidateEngineTest {
                 check(split.stream().allMatch(c -> c.consumed <= 2) && offers(split, "布里", "水果", 2), "Host boundary " + separator);
             }
             List<Candidate> next = dictionary.nextHandwrittenGlyphs("玻");
-            check(next.stream().anyMatch(c -> c.text.equals("俐") && c.shortMeaning.equals("小孩")) &&
+            check(next.stream().anyMatch(c -> c.text.equals("俐") && c.shortMeaning.equals("孩子")) &&
                     next.stream().allMatch(c -> c.consumed == 0 && c.text.codePointCount(0, c.text.length()) == 1), "Append just the next glyph");
         }
         String source = "id\tword\tkey\tmeaning\trecommended\taliases\tvariants\n" +

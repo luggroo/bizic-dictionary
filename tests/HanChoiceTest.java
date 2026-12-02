@@ -33,7 +33,7 @@ public final class HanChoiceTest {
             HanChoice go = group(engine.lookup("go", CandidateEngine.Mode.HAN), "过");
             expect("讨", HanChoice.gloss(go.primary.shortMeanings, true));
             expect("讨", HanChoice.gloss(go.primary.shortMeanings, false));
-            expect("讨、过错", go.primary.fullMeanings());
+            expect("讨；讨（讨饭）、过错", go.primary.fullMeanings());
             expect("", go.primary.ids());
             expect("gof", go.primary.lastSyllable());
             HanChoice ga = group(engine.lookup("ga", CandidateEngine.Mode.HAN), "夹");
@@ -44,7 +44,8 @@ public final class HanChoiceTest {
                 throw new AssertionError("The raw syllable must consume the full spelling without a gloss");
             HanChoice.Action partial = ri.actions.get(0) == ri.primary ? ri.actions.get(1) : ri.actions.get(0);
             expect("f", CandidateEngine.suffixAfterChoice("rif", partial.consumed));
-            if (!partial.meanings.contains("做") || !partial.meanings.contains("多"))
+            if (partial.meanings.stream().noneMatch(m -> m.split("；", 2)[0].equals("做")) ||
+                    partial.meanings.stream().noneMatch(m -> m.split("；", 2)[0].equals("多")))
                 throw new AssertionError("Partial boundary lost distinct senses");
             // A spelling that explicitly selects a single tone and sense can retain that word ID.
             HanChoice marked = group(engine.lookup("gǒ", CandidateEngine.Mode.HAN), "郭");
@@ -93,14 +94,16 @@ public final class HanChoiceTest {
                 throw new AssertionError("Northern 夹 senses missing or reordered: " + gaGloss);
             java.util.Map<String, String> ids = new java.util.LinkedHashMap<>();
             fullGa.primary.articles(ids);
-            expect("干、渴", ids.get("w687"));
-            expect("上面", ids.get("w686"));
-            expect("乌鸦", ids.get("w688"));
-            if (HanChoice.identitiesPresent("w688 yubao-60823-v-0229", ids.keySet()))
-                throw new AssertionError("夹 retained only the representative for the crow group");
+            expect("干", ids.get("w687").split("；", 2)[0]);
+            if (!java.util.Arrays.asList(ids.get("w687").split("；")).contains("渴"))
+                throw new AssertionError("The older reading 渴 must remain available");
+            expect("上面", ids.get("w686").split("；", 2)[0]);
+            expect("乌鸦", ids.get("w688").split("；", 2)[0]);
+            if (!HanChoice.identitiesPresent("w688 yubao-60823-v-0229", ids.keySet()))
+                throw new AssertionError("夹 must retain the two regional crow articles");
             ids.clear();
             group(full.lookup("go", CandidateEngine.Mode.HAN), "过").primary.articles(ids);
-            expect("讨", ids.get("w802"));
+            expect("讨", ids.get("w802").split("；", 2)[0]);
             if (HanChoice.identitiesPresent("stedt-rn-427219 w802", ids.keySet()))
                 throw new AssertionError("The separate STEDT witness was not retained for 讨");
             ids.put("stedt-rn-427219", "讨");
@@ -114,7 +117,9 @@ public final class HanChoiceTest {
             sentence.articles(ids);
             if (!ids.isEmpty()) throw new AssertionError("Sentence words appeared as competing dictionary articles");
             HanChoice nga = group(full.lookup("nga", CandidateEngine.Mode.HAN), "牙");
-            expect("¹我²压", HanChoice.gloss(nga.primary.shortMeanings, false));
+            String ngaGloss = HanChoice.gloss(nga.primary.shortMeanings, false);
+            if (!ngaGloss.startsWith("¹我²压") || nga.primary.shortMeanings.contains("吾"))
+                throw new AssertionError("The first-person entry should lead with 我: " + ngaGloss);
         }
         System.out.println("Han form grouping, pronunciation consensus, short glosses and prefix boundaries passed");
     }

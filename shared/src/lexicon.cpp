@@ -1409,7 +1409,28 @@ struct Lexicon::Impl {
             candidate = joined(picked, mode, orthography, q.utf16At[markEnd], q.slice(stop, markEnd));
             return true;
         }
-        if (!mealEnd) return false;
+        if (!mealEnd) {
+            // A dictionary phrase such as yer gaf can cover two words of the
+            // attested sentence. Recover its individual history IDs even when
+            // the minimum-word path took that longer phrase.
+            if (path[start].count < 2 || picked.empty() || entries[picked.front()].id != meal.front())
+                return false;
+            size_t at = start;
+            picked.clear();
+            for (const auto& word : meal) {
+                const auto known = lexicalIds.find(word);
+                if (known == lexicalIds.end()) return false;
+                size_t end = std::min(at + maxKey, stop);
+                for (; end > at; --end) {
+                    const auto options = match(q, at, end, mode, orthography);
+                    if (std::find(options.begin(), options.end(), known->second) != options.end()) break;
+                }
+                if (end == at) return false;
+                picked.push_back(known->second);
+                at = q.skipSpaces(end);
+            }
+            mealEnd = at;
+        }
         picked.resize(meal.size());
         const bool withTail = mealEnd == stop;
         candidate = joined(picked, mode, orthography, q.utf16At[withTail ? markEnd : mealEnd],
