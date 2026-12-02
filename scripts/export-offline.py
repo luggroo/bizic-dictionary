@@ -228,8 +228,7 @@ def build_reader(root, output):
                      'sources':len(prepared_json(root, 'catalogue')['sources'])}
 
 
-def write_zip(output, archive, version, counts, android):
-    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+def write_zip(output, archive, version, counts, android, revision, inputs_digest):
     entries = sorted((p.relative_to(output) for p in output.rglob('*') if p.is_file()), key=Path.as_posix)
     files = []
     for name in entries:
@@ -238,6 +237,7 @@ def write_zip(output, archive, version, counts, android):
     manifest = {'schemaVersion':1, 'contentVersion':version, 'sourceRevision':revision, 'counts':counts, 'files':files}
     if android:
         manifest['profile'] = 'android-offline-v1'
+    manifest['inputsSha256'] = inputs_digest
     manifest['generatorVersions'] = {
         'node': subprocess.check_output(['node', '--version'], text=True).strip(),
         'python': sys.version.split()[0],
@@ -266,6 +266,13 @@ def main():
         parser.error('--directory must be a new directory')
     archive = options.archive.resolve()
     archive.parent.mkdir(parents=True, exist_ok=True)
+    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+    inputs = subprocess.check_output(['git', 'ls-files', '-z', 'site', 'offline', 'scripts',
+                                      'keyboard/tools', 'keyboard/artwork/learning-brand'], cwd=REPO)
+    digest_inputs = hashlib.sha256()
+    for relative in sorted(filter(None, inputs.split(b'\0'))):
+        digest_inputs.update(relative + b'\0')
+        digest_inputs.update(hashlib.sha256((REPO / relative.decode()).read_bytes()).digest())
     with tempfile.TemporaryDirectory(dir=archive.parent) as scratch:
         temp = Path(scratch)
         root, output = temp / 'pages', temp / 'mobile'
@@ -287,7 +294,7 @@ def main():
                 (output / name).write_bytes(data)
         run('node', SCRIPTS / 'mobile-compat/build.cjs', output)
         result = temp / 'snapshot.zip'
-        write_zip(output, result, version, counts, options.android)
+        write_zip(output, result, version, counts, options.android, revision, digest_inputs.hexdigest())
         pin = temp / 'learning.sha256'
         pin.write_text(digest(result.read_bytes()) + '\n')
         if options.android:

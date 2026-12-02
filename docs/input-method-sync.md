@@ -1,24 +1,30 @@
-# 输入法与网站同步协议
+# 词典与输入法的构建和核对
 
-本协议适用于 luggroo/bizic-keyboard 和 luggroo/bizic-dictionary。一次涉及共同功能或数据的修改，应在两个仓库的同一轮工作中完成、测试并交叉记录提交。
+词条、例句、来源、原始记音、词形归并和边界审订以 `site/` 为准。叶式、附标拼音和 Brassett 的公开转换器位于 `site/spelling-converter/`，Android 资产任务将相同的文件装入四种 APK。修改记音规则后运行 `node scripts/build-spelling-converter.cjs` 和转换测试。
 
-## 输入法功能变更
+## 从同一次检出构建
 
-- Android 输入、候选、手写、音标、词频、拼写和设置发生变化时，同时检查网站 site/keyboard/ 的对应入口，更新可在浏览器中实现的相同行为。保留两端既有的输出格式与交互习惯。
-- 共用的查词、分词、排序和数据处理优先实现于输入法仓库的 shared/。网站使用同一份代码构建的 WebAssembly 和同一份词库。界面和系统集成分别在各端实现。
-- 修改源代码后重建网站引擎和数据，确认网页载入新版本。每项新增行为在 Android 和网站各测试正常输入、设置、提交结果及相关边界情况。词频或个性化功能还要检查更新、持久化和关闭后的表现。
+| 命令 | 产物或检查 |
+| --- | --- |
+| `make data` | 在 `build/data/` 准备词条、索引、来源和译者数据契约 |
+| `make lexicon` | 从词典、调查材料、键盘汉字选择和已审候选生成北部词表 |
+| `make wasm` | 用 WASI SDK 25 及 C++17 源码重建浏览器输入引擎；设置 `WASI_SDK_PATH` |
+| `make web` | 在 `build/web/` 生成可部署站点、两种语言的静态页面及站点地图 |
+| `make offline` | 在 `keyboard/build/platform-reader/` 生成 Android 专用 ZIP 及 SHA-256 |
+| `make android` | 从 `keyboard/` 构建辞谱手写版及打字版；独立键盘使用同一 Gradle 任务加 `-PkeyboardOnly=true` |
+| `make test` | 检查本地 C++/JNI、键盘资产和网站拼写规则 |
+| `make check-sync` | 比较网站、Android 读本、候选表和引擎清单，复生成北部词表并逐字节比较 |
 
-## 网站词库与语言数据变更
+网站构建使用 Node、Python、Playwright 及 Chromium。可将 Playwright 1.58.2 安装在单独目录，将其 `node_modules` 加入 `NODE_PATH`。Android 使用 JDK 17、SDK 35、NDK 28.2.13676358、CMake 3.22.1。读本转译依赖由 pnpm 按 `scripts/mobile-compat/pnpm-lock.yaml` 安装。Gentium Plus 6.200 的下载和本地归档使用同一摘要校验；`scripts/export-offline.py --font-archive` 可指定缓存文件。
 
-- 更新网站词条、释义、方言、语法类别、拼写转换、借词、例句或词频来源时，检查输入法的北部词库、汉字读音、释义检索、动词宿主、排序与网站键盘，重新生成受影响的数据。
-- 同步离线学堂资料时，更新快照及校验摘要，核实清单中的来源版本，并保留应用已有的隐私和离线资源约束。不要覆盖用户词库或随意改变已有词条 ID。
-- 生成完整离线快照时，先展开网站数据，依次运行 apply-gloss-reviews.py、refresh-brassett-ipa.cjs、normalize-ipa-data.cjs 和 prepare-search-data.cjs，使用与网站发布相同的已审释义及拼写数据。
-- 仅拼写发生变化且词条内容一致时，在网站生成 prepared 数据后，可在输入法仓库运行 python3 tools/sync_learning_snapshot.py /网站/site 完整网站提交号。该命令校验词条内容、更新离线显示及搜索拼写并重算快照摘要。词条或释义发生变化时，应重新导出完整快照。
-- 词典转换过程中保留原文记音、方言范围、来源及可追溯的旧输入。自动生成无法可靠判断的项目时，核对来源和既有审订后再写入。
+## 数据责任
 
-## 核对和发布
+保留 `keyboard/shared/bundle/Assets/words.tsv`、声调、字频、手写、汉读和 `keyboard/app/src/main/assets/ipa-completions.tsv` 中现有的键盘专用审订。北部词表从来源词条生成。同一辞谱条目可含多个文献义项；候选卡片沿用各自的汉字、释义及顺序。`keyboard/tools/data/northern-candidate-reviews.json` 保存已发行候选与生成值的逐字段差异。来源字段变更时，生成器报告冲突的词条和字段，供复核。
 
-1. 在相邻工作树中准备两个仓库的对应版本，运行输入法核心测试和网站键盘的桌面、移动浏览器测试。
-2. 在词典仓库运行 python3 scripts/check-keyboard-sync.py --keyboard /输入法仓库路径，核对网站内嵌的词表、动词宿主、查词数据、共享运行时、WebAssembly 摘要及网站词库来源。网站相关词库源文件发生变化时，重新核对输入法并运行同一命令附加 --write 更新同步清单。网站发布流程会检查输入法主分支。
-3. 在两个仓库的提交或拉取请求中记录对方的提交及检查结果。分别验证汉语拼音、借音、手写、土家语拼写、后缀、词频和设置开关等受影响的正常入口。
-4. 发布时先使输入法仓库的对应版本可供网站构建使用，再发布网站。Android 正式包通过签名证书、版本号和覆盖升级检查后发布。任何一端尚未同步或未通过检查时，明确标明待完成事项并继续修复。
+Swift Package 和 Android、浏览器的候选均使用 `keyboard/shared/` 的 C++17 引擎。浏览器 DOM、Android InputConnection、iOS textDocumentProxy、系统设置及用户词库分别由端侧适配器管理。`make wasm` 同时重建浏览器紧凑词表并复制共享运行时。核对 `scripts/check-keyboard-sync.py` 的内容检查后，可带 `--write` 更新 `site/keyboard/sync-manifest.json`。
+
+## 读本、发布与回退
+
+通常的辞谱构建直接使用当前网站源码、离线导航模板及 Android 内容规则，包含逐文件 SHA-256、构建输入摘要、版本及提交号。书目、来源引用和语料保留，出版物全文分片、PDF 和外部翻译引导排除。键盘详情索引由同一份已核验读本派生。离线恢复构建可用 `-PpinnedReader=true` 或 Gradle 的 `--offline` 选用 0.4.6 已发行快照。需要在依赖均已缓存时重新导出读本，可使用本地字体归档。
+
+Pages 在网站仓库独立部署。Android 正式签名工作流仅允许主分支手动启动；四种 APK 通过签名、清单、内容与覆盖升级检查后，发布到原键盘 Releases 地址。发布需要原签名密钥，以及仅能向原键盘仓库发布发行版的 `BIZIC_KEYBOARD_RELEASE_TOKEN`。历史 APK 和各次 Pages 部署保留独立的回退点。
