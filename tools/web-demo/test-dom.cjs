@@ -84,9 +84,11 @@ click('#handMode');
 click('#kbMore');click('#menuHan');
 const cards=Array.from(d.querySelectorAll('#candidates button'));
 const matches=cards.filter(e=>e.querySelector('strong')?.textContent==='树树');
-if(matches.length!==3)throw Error('expected three distinct handwritten readings: '+matches.length);
 const shown=matches.map(e=>e.querySelector('small').textContent);
-for(const text of ['雪súsú','雪súsū','月亮sǔsǔ'])if(!shown.includes(text))throw Error('missing reading '+text+': '+shown);
+// The imported dictionary also attests súsú "雪花" as a separate sense.
+const expectedReadings=['雪súsú','雪花súsú','雪súsū','月亮sǔsǔ'];
+if(matches.length!==expectedReadings.length||new Set(shown).size!==shown.length)throw Error('incorrect handwritten readings: '+shown);
+for(const text of expectedReadings)if(!shown.includes(text))throw Error('missing reading '+text+': '+shown);
 if(!cards.some(e=>e.querySelector('strong')?.textContent==='树'))throw Error('missing shorter suffix');
 matches.find(e=>e.querySelector('small').textContent==='雪súsú').click();
 const details=d.querySelector('#readMeaning').textContent;
