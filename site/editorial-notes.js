@@ -72516,50 +72516,6 @@ EDITORIAL_NOTES.push(...[
   "reviewBatch": "south-vo-loan-review-2026-11-17"
  },
  {
-  "id": "chinese-loan-reviewed-yubao-60756-v-0863",
-  "wordIds": [
-   "yubao-60756-v-0863"
-  ],
-  "kind": "借词来源",
-  "donor": "打",
-  "donorVariety": "汉语",
-  "scope": "component",
-  "text": "其中打（第1音节）借自汉语。",
-  "reviewedForms": [
-   {
-    "ipa": "ta⁵⁵xa⁵⁵",
-    "span": [
-     1,
-     1
-    ],
-    "donor": "打"
-   }
-  ],
-  "reviewBatch": "south-vo-loan-review-2026-11-17"
- },
- {
-  "id": "chinese-loan-reviewed-yubao-60823-v-0863",
-  "wordIds": [
-   "yubao-60823-v-0863"
-  ],
-  "kind": "借词来源",
-  "donor": "打",
-  "donorVariety": "汉语",
-  "scope": "component",
-  "text": "其中打（第1音节）借自汉语。",
-  "reviewedForms": [
-   {
-    "ipa": "ta⁵⁵xa⁵⁵",
-    "span": [
-     1,
-     1
-    ],
-    "donor": "打"
-   }
-  ],
-  "reviewBatch": "south-vo-loan-review-2026-11-17"
- },
- {
   "id": "chinese-loan-reviewed-w529",
   "wordIds": [
    "w529"
