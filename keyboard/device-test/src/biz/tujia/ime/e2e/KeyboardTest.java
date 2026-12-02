@@ -1264,14 +1264,22 @@ public final class KeyboardTest extends Instrumentation {
 
     private String setStyleFromLauncher(String requested) {
         openKeyboardSettings();
-        String label = launcherControl("拼音输出 · ", true, false);
-        String previous = label.substring("拼音输出 · ".length());
+        boolean english = englishSettings();
+        String prefix = english ? "Spelling output · " : "拼音输出 · ";
+        String label = launcherControl(prefix, true, false);
+        String shown = label.substring(prefix.length());
+        String[] styles = {"调号拼音", "叶氏拼音", "谐音字"};
+        String[] names = english ? new String[]{"Tone-marked spelling", "Ye spelling", "Chinese characters"} : styles;
+        String[] examples = {"bízīkǎ", "bifzixkar", "秘兹佧"};
+        int current = java.util.Arrays.asList(names).indexOf(shown);
+        if (current < 0) throw new AssertionError("Unknown output style: " + shown);
+        String previous = styles[current];
         if (requested != null && !requested.equals(previous)) {
+            int next = java.util.Arrays.asList(styles).indexOf(requested);
+            if (next < 0) throw new AssertionError("Unknown requested output style: " + requested);
             launcherControl(label, false, true);
-            String example = "调号拼音".equals(requested) ? "bízīkǎ"
-                    : "叶氏拼音".equals(requested) ? "bifzixkar" : "秘兹佧";
-            launcherControl(requested + "，" + example, false, true);
-            launcherControl("拼音输出 · " + requested, false, false);
+            launcherControl(names[next] + (english ? ", " : "，") + examples[next], false, true);
+            launcherControl(prefix + names[next], false, false);
         }
         returnFromKeyboardSettings();
         return previous;

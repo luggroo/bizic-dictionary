@@ -28,3 +28,5 @@ check-sync: data offline
 	python3 scripts/check-keyboard-sync.py --site build/data --reader keyboard/build/platform-reader
 	python3 keyboard/tools/build_platform_lexicon.py build/data build/northern-words.tsv
 	cmp build/northern-words.tsv keyboard/shared/bundle/Assets/northern-words.tsv
+	python3 keyboard/tools/import_syllable_bigrams.py build/data --output build/syllable_bigrams.tsv
+	cmp build/syllable_bigrams.tsv keyboard/shared/bundle/Assets/syllable_bigrams.tsv

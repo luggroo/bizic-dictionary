@@ -22,7 +22,7 @@ def compile_table(site, output):
     # Keep it distinct from ongr, which has its own separately ranked pair.
     with (ASSETS / "words.tsv").open(encoding="utf-8") as fp:
         sit = next(row for row in csv.DictReader(fp, delimiter="\t") if row["id"] == "w1658")
-    if sit["meaning"] != "坐" or not {"wunr", "wongr"} <= set(sit["romanAliases"].split()):
+    if sit["shortGloss"] != "坐" or "坐" not in sit["meaning"].split("；") or not {"wunr", "wongr"} <= set(sit["romanAliases"].split()):
         raise ValueError("Review the dictionary entry for the source spelling wunr")
     normalize = {"wunr": "wongr"}
     compiled = [(normalize.get(a, a), normalize.get(b, b)) for a, b in pairs]
