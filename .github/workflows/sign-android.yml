@@ -107,6 +107,7 @@ jobs:
           retention-days: 1
 
   sign:
+    environment: android-release
     needs: build
     runs-on: ubuntu-24.04
     steps:
@@ -220,6 +221,7 @@ jobs:
             { adb logcat -d -b crash; exit 1; })
 
   publish:
+    environment: android-release
     if: github.ref == 'refs/heads/main' && inputs.publish
     needs: [build, sign, upgrade]
     runs-on: ubuntu-24.04

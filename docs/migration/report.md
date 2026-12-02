@@ -43,18 +43,18 @@
 
 ## APK、签名及发布
 
-下表以字节计。0.4.6 为从公开发行页下载的签名包，0.4.7 为本地构建的未签名候选（versionCode 22，上一版为 21）。签名及打包元数据影响最终下载大小。
+下表以字节计。0.4.6 为从公开发行页下载的签名包，0.4.7 为 ff05f38 本地构建的未签名候选（versionCode 22，上一版为 21）。签名及打包元数据影响最终下载大小。
 
 | 版本 | 0.4.6 已签名 | 0.4.7 未签名 | 差值 |
 | --- | ---: | ---: | ---: |
-| 学堂＋键盘，手写 | 86,757,149 | 86,945,244 | +188,095 |
+| 学堂＋键盘，手写 | 86,757,149 | 86,945,248 | +188,099 |
 | 学堂＋键盘，打字 | 20,044,177 | 20,236,844 | +192,667 |
 | 独立键盘，手写 | 71,357,214 | 71,341,791 | −15,423 |
 | 独立键盘，打字 | 4,644,242 | 4,633,391 | −10,851 |
 
 四个历史 APK 都通过发行 SHA-256 与 apksigner 检验。共同证书 SHA-256 为 `76a10e80a87bd4a6e5eab23767a303e5c8f7652eaaaa741df10f4c905f20773b`。候选保留 `biz.tujia.ime/.TujiaIme`、minSdk 24、受限 WebView 和独立 `:learning` 进程。四个变体均无 INTERNET 权限；打字版排除手写模型，独立键盘排除学堂读本。
 
-PR 阶段尚未用原证书签发 0.4.7。受信任的主分支签名作业会校验旧证书、版本号及四种候选，使用历史签名 APK 执行覆盖安装，全部成功后才能发布到原键盘 Releases。旧键盘仓库保存原签名密钥。新仓库也使用同一密钥时，需要仓库管理员从原始备份设置 ANDROID_KEYSTORE_BASE64、ANDROID_STORE_PASSWORD、ANDROID_KEY_ALIAS 和 ANDROID_KEY_PASSWORD。GitHub 不返回已保存的 secret 值。跨库发布使用单独的 BIZIC_KEYBOARD_RELEASE_TOKEN。0.4.6 及既有网站部署是各自的回退点。[签名和升级工作流](../../.github/workflows/sign-android.yml) · [历史发行](https://github.com/luggroo/bizic-keyboard/releases)
+PR 阶段尚未用原证书签发 0.4.7。受信任的主分支签名作业会校验旧证书、版本号及四种候选，使用历史签名 APK 执行覆盖安装，全部成功后才能发布到原键盘 Releases。旧键盘仓库保存原签名密钥。目标签名作业绑定只允许 main 的 android-release 环境。唯一副本在旧仓库时，所有者可通过旧仓库的一次性配置工作流将四项原凭据直接加密写入该环境。该作业需要仅对目标仓库有 Environments 写权限的临时令牌。当前集成访问目标 Secrets 和管理环境的请求均返回 403，迁移过程中尚未复制凭据。[密钥配置 PR #83](https://github.com/luggroo/bizic-keyboard/pull/83)跨库发布使用单独的 BIZIC_KEYBOARD_RELEASE_TOKEN。0.4.6 及既有网站部署是各自的回退点。[签名和升级工作流](../../.github/workflows/sign-android.yml) · [历史发行](https://github.com/luggroo/bizic-keyboard/releases)
 
 上游词典主分支 `4716a56` 的 Pages 部署成功。线上契约 `data_version=f8e8b9f0d1c2a9b2`，公开词条 w1392 返回 HTTP 200。这次部署来自原主分支。迁移 PR 仍待合并。[Pages 部署](https://github.com/luggroo/bizic-dictionary/actions/runs/46935065128) · [线上契约](https://tujia.biz/text/contract.json) · [词条 w1392](https://tujia.biz/text/entry/w1392.html)
 
