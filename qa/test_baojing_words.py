@@ -50,7 +50,7 @@ class BaojingWords(unittest.TestCase):
                                 ('mijika', ['密及佧', '秘基佧']),
                                 ('mirjirkar', ['密及佧', '秘基佧']),
                                 ('mifjixkax', ['密及佧', '秘基佧'])]:
-            self.assertEqual([c.text for c in self.full(query) if c.gloss == '土家族'], expected, query)
+            self.assertEqual([c.text for c in self.full(query) if '土家族' in c.gloss.split('；')], expected, query)
 
     def test_pinyin_deduplicates_readings_without_losing_senses(self):
         for query, style, readings in [

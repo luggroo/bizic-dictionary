@@ -2847,6 +2847,9 @@ public final class KeyboardTest extends Instrumentation {
                 waitSelectedControl("拼音");
             }
             tapControl("设置");
+            // At larger system font sizes the output choice can be below the
+            // visible settings viewport; scroll just as a user would.
+            if (findNode(label, false) == null) scrollKeyboardTo(label, 1);
             tapControl(label);
             waitAbsent(label);
             waitSelectedControl("拼音");
