@@ -15,29 +15,33 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 MANIFEST = SITE / 'keyboard/sync-manifest.json'
 CONVERTER_FILES = ('engine.js', 'rules.js', 'ui.css', 'ui.js')
-KEYBOARD_CONVERTER = 'app/src/main/assets/spelling-converter'
 KEYBOARD_FILES = (
     'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp',
+    'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
     'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
     'app/src/main/java/biz/tujia/ime/TujiaIme.java',
     'app/src/main/java/biz/tujia/ime/VerbEndings.java',
     'app/src/main/java/biz/tujia/ime/KeyboardSettings.java',
-    'app/src/main/assets/verb-hosts.tsv', 'shared/bundle/Assets/words.tsv',
+    'app/src/main/assets/ismantic/mobilenet-v2.onnx.0', 'app/src/main/assets/ismantic/mobilenet-v2.onnx.1',
+    'app/src/main/assets/ismantic/characters.txt', 'app/src/main/assets/verb-hosts.tsv',
+    'shared/bundle/Assets/words.tsv',
     'shared/bundle/Assets/northern-words.tsv', 'shared/bundle/Assets/gloss-pinyin.tsv',
     'shared/bundle/Assets/ngrams.tsv', 'shared/bundle/Assets/syllable_bigrams.tsv',
     'shared/bundle/Assets/syllable_senses.tsv', 'shared/bundle/Assets/handwriting-readings.tsv',
     'shared/bundle/Assets/handwriting/medians.tsv',
     'learning-content/learning.zip', 'learning-content/learning.sha256',
-    'tools/sync_learning_snapshot.py', 'tools/sync_display_glosses.py',
+    'tools/build_platform_lexicon.py', 'tools/data/northern-candidate-reviews.json',
+    'tools/data/northern-han-loans.tsv', 'tools/data/northern-legacy-forms.tsv',
+    'tools/data/survey-loan-forms.tsv', 'tools/data/survey-loan-components.tsv',
+    'tools/import_northern_words.py', 'tools/sync_display_glosses.py',
     'tools/keyboard_gloss.py', 'tools/ime_dictionary_index.py',
     'tools/data/reviewed-gloss-links.tsv', 'app/src/main/assets/ipa-completions.tsv',
-    *(f'{KEYBOARD_CONVERTER}/{name}' for name in CONVERTER_FILES),
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
-    'lexical-reviews.js', 'spelling-boundaries.js', 'word-merge.js',
+    'editorial-notes.js', 'semantic-gloss-reviews.js', 'lexical-reviews.js', 'spelling-boundaries.js', 'word-merge.js',
     'han-tujia-cross-source-groups.js', 'lexical-variant-groups.js', 'semantic-gloss-reviews.js','longshan-sense-groups.js',
     *(f'spelling-converter/{name}' for name in CONVERTER_FILES),
 )
@@ -57,8 +61,10 @@ def load_engine():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--keyboard', type=Path, required=True, help='Paired bizic-keyboard checkout')
+    parser.add_argument('--keyboard', type=Path, default=ROOT / 'keyboard', help='Integrated keyboard directory')
     parser.add_argument('--write', action='store_true', help='Write the verified synchronization manifest')
+    parser.add_argument('--site', type=Path, default=SITE, help='Prepared website to compare with the reader')
+    parser.add_argument('--reader', type=Path, help='Directory containing the built archive and SHA-256 pin')
     args = parser.parse_args()
     keyboard = args.keyboard.resolve()
     engine = load_engine()
@@ -83,17 +89,20 @@ def main():
             raise ValueError('Website keyboard data differs from Android: ' + name)
     if (SITE / 'keyboard/core-runtime.js').read_bytes() != (keyboard / 'tools/web-demo/ui/core-runtime.js').read_bytes():
         raise ValueError('Website keyboard runtime differs from the shared runtime')
-    for name in CONVERTER_FILES:
-        if (SITE / 'spelling-converter' / name).read_bytes() != (keyboard / KEYBOARD_CONVERTER / name).read_bytes():
-            raise ValueError('Website spelling converter differs from Android: ' + name)
     if (SITE / 'keyboard/ipa-completions.tsv').read_bytes() != (keyboard / 'app/src/main/assets/ipa-completions.tsv').read_bytes():
         raise ValueError('Website IPA candidate glosses differ from Android')
-    snapshot = keyboard / 'learning-content/learning.zip'
-    if digest(snapshot.read_bytes()) != (keyboard / 'learning-content/learning.sha256').read_text().strip():
+    recovery = keyboard / 'learning-content'
+    if digest((recovery / 'learning.zip').read_bytes()) != (recovery / 'learning.sha256').read_text().strip():
+        raise ValueError('Pinned recovery archive and digest differ')
+    folder = args.reader or keyboard / 'build/platform-reader'
+    snapshot = folder / 'learning.zip'
+    if digest(snapshot.read_bytes()) != (folder / 'learning.sha256').read_text().strip():
         raise ValueError('Offline learning snapshot pin does not match')
     with ZipFile(snapshot) as archive:
         reader = json.loads(gzip.decompress(archive.read('prepared/word-search.json.gz')))
-    latest = json.loads(gzip.decompress((SITE / 'prepared/core.json.gz').read_bytes()))
+    latest = json.loads(gzip.decompress((args.site / 'prepared/core.json.gz').read_bytes()))
+    if reader['wordAliases'] != latest['wordAliases']:
+        raise ValueError('Offline reader alias resolution differs from website')
     words = {word['id']: word for word in latest['words']}
     if len(words) != len(reader['words']) or {word['id'] for word in reader['words']} != words.keys():
         raise ValueError('Offline learning vocabulary differs from website')

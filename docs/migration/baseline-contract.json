@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "producer": "luggroo/bizic-dictionary",
+  "data_version": "d83f6a9c8bcfcbbb",
+  "source_sha256": "bf8d04aae9d1d330c58ccc4ea85e8646a79642407529f01b929156effbeb3390",
+  "metadata_source_sha256": "4bede31445ff37438fc77e74e9dd5e28924895caca20a05090aab0b536264143",
+  "dictionary_entries": 31364,
+  "dictionary_attestations": 42204,
+  "entry_ids_sha256": "50f71acf2deeeaffac2c2a4d4b261196254d1b009ae526e216ffd49c5a4f193d",
+  "attestation_ids_sha256": "83e4569bcc04558604b35cba21fe606e4e88245c60a351ae6aee7cd474618b1d",
+  "attestation_sources_sha256": "c43d57b5847032637774786d01a2a883f5cba17312c2ca262886e506d6b32b54",
+  "source_ids_sha256": "227548744a94519c1faabd367fe4910293938794b41cca115a0f6edff7b39e0f",
+  "site_converter_sha256": {
+    "ipa-normalize.js": "f96bc324d1e2d4e677c71bbbeefb6da286fea1f9179dc07691d6b28972370cf3",
+    "notation-profiles.js": "c55a952891410ff74f78253178bf3089a1af2b5a809dbc3555135b2d4cb0872b",
+    "notation-ui.js": "e59a6433edf9c2a93ec97f0119834a39e7ce563ab98195a408daf8a16bd8a778",
+    "southern-notation.js": "b8f7915840ab63c5c2444a33287bfa362299eaa2c059526e4d167e93e2200d3d",
+    "yubao.js": "65ce78cf670d85b18071b0de7033417fda1be91ffff23981df831fa83e495d3d",
+    "grammar-notation.js": "455993460a54cfed1cdc51193524c2ba60b2d81f7bd6fa9b5eceb1f94fbacd00",
+    "lexical-reviews.js": "ba4ef722ba48b5a50ac1c0591f74ade1e2eec656629c2d559a095b5ea440e99e",
+    "spelling-boundaries.js": "ec8a1d70c4a095df1092f8be4029d5a80901edc94ccc295e70d8e8f3592f0851"
+  },
+  "catalog_url": "https://tujia.biz/text/catalog.json",
+  "templates": {
+    "exact_zh": "https://tujia.biz/text/lookup/zh/{query}.html",
+    "initial_zh": "https://tujia.biz/text/initial/zh/{initial}.html",
+    "entry": "https://tujia.biz/text/entry/{entry_id}.html"
+  }
+}

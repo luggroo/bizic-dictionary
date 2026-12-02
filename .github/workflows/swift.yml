@@ -1,0 +1,17 @@
+name: Swift Package
+on:
+  workflow_call:
+  pull_request:
+    paths: ['keyboard/Package.swift', 'keyboard/shared/**', 'keyboard/apple/**', '.github/workflows/swift.yml']
+  push:
+    branches: [main]
+    paths: ['keyboard/Package.swift', 'keyboard/shared/**', 'keyboard/apple/**', '.github/workflows/swift.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swift:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test -c release --package-path keyboard

@@ -80,3 +80,7 @@ site/en/sources.html
 
 # Keyboard engine expands during the Pages build
 site/keyboard/engine-data.js
+
+# Local platform build products
+/build/
+__pycache__/
