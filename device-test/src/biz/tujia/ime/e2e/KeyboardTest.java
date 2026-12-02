@@ -625,13 +625,12 @@ public final class KeyboardTest extends Instrumentation {
         boolean buffered = findNode("正在加载词库，可先输入拼写", false) != null;
         expectText(host.first, "ga");
         // No more keyboard events: the model must fill this exact live draft on its own.
-        Rect match = pollNode("吃、咬，架", false, 90000);
-        if (match == null) throw new AssertionError("First draft never received candidates");
+        card("吃、咬，架", 90_000);
         waitForNode("待选拼写 ga", false);
         expectText(host.first, "ga");
         awaitKeyboardAtRest();
-        match = waitForNode("吃、咬，架", false);
-        tap(match.centerX(), match.centerY());
+        Card match = card("吃、咬，架");
+        tap(match.bounds.centerX(), match.bounds.centerY());
         expectText(host.first, "架");
         stage("First draft committed; loading visible at first key=" + loadingAtFirstKey
                 + ", after typing=" + buffered);
@@ -2712,9 +2711,13 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private Card card(String name) {
+        return card(name, WAIT_MS);
+    }
+
+    private Card card(String name, long timeout) {
         int comma = name.lastIndexOf('，');
         String search = comma > 0 ? name.substring(comma + 1) : name;
-        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        long deadline = SystemClock.uptimeMillis() + timeout;
         do {
             for (Card item : pageCards(search))
                 if (candidateNameMatches(name, item.name)) return item;
