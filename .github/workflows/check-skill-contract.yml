@@ -12,6 +12,10 @@ on:
         type: boolean
         default: false
 
+      device_qa:
+        description: 'Run core input tests on Android API 24, 28 and 35'
+        type: boolean
+        default: false
       release_baseline:
         description: 'Exercise the published 0.4.6 academy APK with the current core device fixture'
         type: boolean
@@ -61,7 +65,7 @@ jobs:
     uses: ./.github/workflows/update-offline-demo.yml
 
   device:
-    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    if: github.event_name == 'workflow_dispatch' && (inputs.platform_qa || inputs.device_qa)
     strategy:
       fail-fast: false
       matrix:

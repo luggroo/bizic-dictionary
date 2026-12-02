@@ -690,7 +690,8 @@ public final class KeyboardTest extends Instrumentation {
         setHandwritingOutput(false);
         Rect pad = waitForNode("汉字手写区", false);
         drawThree(pad);
-        expectText(host.second, "ngaf yer ga诶sangx");
+        // The installed handwriting tone table assigns 三 to sanx sanv sanr sanf.
+        expectText(host.second, "ngaf yer ga诶sanx");
         if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Handwriting pad moved while drawing");
 
         stage("Handwrite 尬, distinguish the eating sense, commit the recommended Han form");
@@ -702,25 +703,25 @@ public final class KeyboardTest extends Instrumentation {
         drawStroke(pad, .61f,.21f, .72f,.34f, .81f,.41f, .93f,.43f);
         drawStroke(pad, .50f,.43f, .54f,.47f, .53f,.59f, .49f,.67f, .43f,.72f);
         drawStroke(pad, .65f,.40f, .68f,.44f, .68f,.77f);
-        expectText(host.second, "ngaf yer ga诶sangx尬");
-        waitForNode("干、渴、夹，夹", false);
+        expectText(host.second, "ngaf yer ga诶sanx尬");
+        card("干；渴，夹");
         pressCandidate("吃、咬，架", false);
-        expectText(host.second, "ngaf yer ga诶sangx架");
+        expectText(host.second, "ngaf yer ga诶sanx架");
         press("退格");
-        expectText(host.second, "ngaf yer ga诶sangx");
+        expectText(host.second, "ngaf yer ga诶sanx");
 
         press("设置");
         press("返回拼音");
         waitSelectedControl("拼音");
         waitForNode("退格", false);
-        expectText(host.second, "ngaf yer ga诶sangx");
+        expectText(host.second, "ngaf yer ga诶sanx");
 
         stage("Four candidate columns, Tujia priority and Mandarin fallback");
         press("谐音字");
         type("ga");
         List<Card> mixed = fourCards();
         assertMixedPage(mixed);
-        expectText(host.second, "ngaf yer ga诶sangxga");
+        expectText(host.second, "ngaf yer ga诶sanxga");
         // Completions can shift the Mandarin list onto a later page. Verify the
         // leading Mandarin characters and first Tujia result irrespective of the page break.
         List<String> mandarin = new ArrayList<>();
@@ -745,10 +746,10 @@ public final class KeyboardTest extends Instrumentation {
         if (!china.lines.equals(Collections.singletonList("中国")))
             throw new AssertionError("Unexpected Chinese candidate labels: " + china.lines);
         pressCandidate("汉语，中", false);
-        expectText(host.second, "ngaf yer ga诶sangx中guo");
+        expectText(host.second, "ngaf yer ga诶sanx中guo");
         waitForNode("待选拼写 guo", false);
         pressCandidate("汉语，国", false);
-        expectText(host.second, "ngaf yer ga诶sangx中国");
+        expectText(host.second, "ngaf yer ga诶sanx中国");
         waitForNode("待选拼写 ", false);
 
         stage("Brief sense and full reader");
@@ -757,17 +758,17 @@ public final class KeyboardTest extends Instrumentation {
         if (!"架".equals(outputLine(eating)) || !eating.name.contains("吃"))
             throw new AssertionError("Unexpected brief sense or word: " + eating.lines);
         openReader(eating);
-        if (!visibleControls().contains("吃、咬"))
+        if (!visibleControls().contains("吃；咬"))
             throw new AssertionError("Full sense missing from reader");
-        expectText(host.second, "ngaf yer ga诶sangx中国gafhxif");
+        expectText(host.second, "ngaf yer ga诶sanx中国gafhxif");
         assertEditorAboveKeyboard(host.second, "返回候选");
         press("返回候选");
         waitForNode("待选拼写 gafhxif", false);
         pressCandidate("吃、咬，架", false);
-        expectText(host.second, "ngaf yer ga诶sangx中国架hxif");
+        expectText(host.second, "ngaf yer ga诶sanx中国架hxif");
         waitForNode("待选拼写 hxif", false);
         press("退格");
-        expectText(host.second, "ngaf yer ga诶sangx中国架hxi");
+        expectText(host.second, "ngaf yer ga诶sanx中国架hxi");
         runOnMainSync(() -> host.first.setText("麻麻爹诶及"));
     }
 
@@ -1804,7 +1805,7 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("The native ga reading lost its eating sense: " + eating.lines);
         captureFrame("sense-ga-native.png");
         openReader(eating);
-        if (!visibleControls().contains("吃、咬")) throw new AssertionError("Full ga sense missing");
+        if (!visibleControls().contains("吃；咬")) throw new AssertionError("Full ga sense missing");
         press("输入这个候选");
         expectText(host.first, "架");
 
@@ -1868,7 +1869,7 @@ public final class KeyboardTest extends Instrumentation {
         openReader(visibleForm("架"));
         waitForNode("查看学堂词条", false);
         expectText(host.first, "ga");
-        if (!visibleControls().contains("吃、咬"))
+        if (!visibleControls().contains("吃；咬"))
             throw new AssertionError("Pending candidate meaning disappeared");
         press("查看学堂词条");
         captureDictionaryFrame("dictionary-entry.png", "查看读音");
@@ -1884,7 +1885,7 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "ga");
         if (large) {
             press("查看候选全文");
-            requireArticleText("吃、咬");
+            requireArticleText("吃；咬");
             press("返回候选");
             openReader(visibleForm("架"));
             press("查看学堂词条");
@@ -2113,7 +2114,7 @@ public final class KeyboardTest extends Instrumentation {
         press("谐音字");
         type("ga");
         openReader(visibleForm("架"));
-        if (pollNode("查看学堂词条", false, 1500) != null || !visibleControls().contains("吃、咬"))
+        if (pollNode("查看学堂词条", false, 1500) != null || !visibleControls().contains("吃；咬"))
             throw new AssertionError("Missing dictionary resources did not fall back to the native definition");
         press("输入这个候选");
         expectText(host.first, "架");
