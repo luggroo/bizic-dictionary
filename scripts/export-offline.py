@@ -253,7 +253,7 @@ def build_reader(root, output):
                      'sources':len(prepared_json(root, 'catalogue')['sources'])}
 
 
-def write_zip(output, archive, version, counts):
+def write_zip(output, archive, version, counts, android):
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
     entries = sorted((p.relative_to(output) for p in output.rglob('*') if p.is_file()), key=Path.as_posix)
     files = []
@@ -261,6 +261,13 @@ def write_zip(output, archive, version, counts):
         data = (output / name).read_bytes()
         files.append({'path':name.as_posix(), 'size':len(data), 'sha256':digest(data), 'category':category(name)})
     manifest = {'schemaVersion':1, 'contentVersion':version, 'sourceRevision':revision, 'counts':counts, 'files':files}
+    if android:
+        manifest['profile'] = 'android-offline-v1'
+    manifest['generatorVersions'] = {
+        'node': subprocess.check_output(['node', '--version'], text=True).strip(),
+        'python': sys.version.split()[0],
+        'compatLockSha256': digest((SCRIPTS / 'mobile-compat/pnpm-lock.yaml').read_bytes()),
+    }
     manifest_path = Path('offline-manifest.json')
     (output / manifest_path).write_bytes(json_bytes(manifest) + b'\n')
     with ZipFile(archive, 'w') as bundle:
@@ -275,6 +282,8 @@ def write_zip(output, archive, version, counts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
+    parser.add_argument('--android', action='store_true', help='Apply the Android offline content and navigation profile')
+    parser.add_argument('--pin', type=Path, help='Write the validated archive SHA-256')
     parser.add_argument('--directory', type=Path, help='Also write extracted assets to this new directory')
     parser.add_argument('--font-archive', type=Path, help='Use the cached upstream GentiumPlus-6.200.zip')
     options = parser.parse_args()
@@ -288,12 +297,31 @@ def main():
         output.mkdir()
         prepare(root, options.font_archive)
         version, counts = build_reader(root, output)
+        if options.android:
+            sys.path.insert(0, str(REPO / 'keyboard/tools'))
+            from prepare_learning_assets import BRANDING, apply_android_profile, validate_android_files
+            files = {p.relative_to(output).as_posix(): p.read_bytes() for p in output.rglob('*') if p.is_file()}
+            apply_android_profile(files, BRANDING)
+            validate_android_files(files)
+            for path in output.rglob('*'):
+                if path.is_file() and path.relative_to(output).as_posix() not in files:
+                    path.unlink()
+            for name, data in files.items():
+                (output / name).write_bytes(data)
         run('node', SCRIPTS / 'mobile-compat/build.cjs', output)
         result = temp / 'snapshot.zip'
-        write_zip(output, result, version, counts)
+        write_zip(output, result, version, counts, options.android)
+        pin = temp / 'learning.sha256'
+        pin.write_text(digest(result.read_bytes()) + '\n')
+        if options.android:
+            from prepare_learning_assets import read_android_snapshot
+            read_android_snapshot(result, pin)
         if options.directory:
             shutil.copytree(output, options.directory)
         result.replace(archive)
+        if options.pin:
+            options.pin.parent.mkdir(parents=True, exist_ok=True)
+            options.pin.write_bytes(pin.read_bytes())
         print(json.dumps({'archive':str(archive), 'bytes':archive.stat().st_size, 'sha256':digest(archive.read_bytes()),
                           'contentVersion':version, **counts}, ensure_ascii=False))
 

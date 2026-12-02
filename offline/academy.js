@@ -168,7 +168,17 @@
     const view = body.dataset.view || 'home';
     body.dataset.academyHome = home ? 'yes' : 'no';
     const label = titles[view] || titles.home;
-    caption(title, home ? '' : label[0], home ? '' : label[1]);
+    const spelling = title.querySelector('[data-ui-tujia]');
+    if (spelling) {
+      const key = titles[view] ? view : 'home';
+      if (spelling.dataset.uiTujia !== key) {
+        spelling.dataset.uiTujia = key;
+        spelling.textContent = window.TujiaUI.spelling(key);
+      }
+      caption(spelling.nextElementSibling, label[0], label[1]);
+    } else {
+      caption(title, home ? '' : label[0], home ? '' : label[1]);
+    }
     if (['grammar','notation','history'].includes(view)) {
       const knowledgeLink = menu.querySelector('[data-view="knowledge"]');
       knowledgeLink.classList.add('active');

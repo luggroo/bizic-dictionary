@@ -92,7 +92,7 @@ def read_snapshot(archive=ARCHIVE, pin=PIN):
     return data
 
 
-def add_android_titles(files):
+def add_android_titles(files, legacy=True):
     """Add Android navigation titles to the reader's existing spelling selector."""
     if "academy.js" not in files:
         return
@@ -149,24 +149,25 @@ def add_android_titles(files):
                             '<span id="academy-title">' + title("home", "<span></span>") + "</span>")
         files[name] = text.encode()
 
-    language = files["ui-language.js"].decode()
-    language = replace_once(language, "const labels=Object.freeze({", "const labels=Object.freeze({"
-                            + "".join(f"{key}:'{ye}'," for key, (ye, _) in ANDROID_TITLES.items()))
-    language = replace_once(language, "const homeAccents={", "const homeAccents={"
-                            + "".join(f'"{key}":"{accent}",' for key, (_, accent) in ANDROID_TITLES.items()))
-    files["ui-language.js"] = language.encode()
+    if legacy:
+        language = files["ui-language.js"].decode()
+        language = replace_once(language, "const labels=Object.freeze({", "const labels=Object.freeze({"
+                                + "".join(f"{key}:'{ye}'," for key, (ye, _) in ANDROID_TITLES.items()))
+        language = replace_once(language, "const homeAccents={", "const homeAccents={"
+                                + "".join(f'"{key}":"{accent}",' for key, (_, accent) in ANDROID_TITLES.items()))
+        files["ui-language.js"] = language.encode()
 
-    academy = files["academy.js"].decode()
-    academy = replace_once(
-        academy,
-        "caption(title,home?'':label[0],home?'':label[1]);",
-        "const spelling=title.querySelector('[data-ui-tujia]');"
-        "const key=titles[view]?view:'home';"
-        "if(spelling.dataset.uiTujia!==key){"
-        "spelling.dataset.uiTujia=key;spelling.textContent=window.TujiaUI.spelling(key);}"
-        "caption(spelling.nextElementSibling,label[0],label[1]);",
-    )
-    files["academy.js"] = academy.encode()
+        academy = files["academy.js"].decode()
+        academy = replace_once(
+            academy,
+            "caption(title,home?'':label[0],home?'':label[1]);",
+            "const spelling=title.querySelector('[data-ui-tujia]');"
+            "const key=titles[view]?view:'home';"
+            "if(spelling.dataset.uiTujia!==key){"
+            "spelling.dataset.uiTujia=key;spelling.textContent=window.TujiaUI.spelling(key);}"
+            "caption(spelling.nextElementSibling,label[0],label[1]);",
+        )
+        files["academy.js"] = academy.encode()
     files["academy.css"] += b"""
 .academy-title-stack { display:flex; flex-direction:column; align-items:inherit; gap:2px; }
 .academy-title-stack > .tujia-ui { margin:0; line-height:1.4; }
@@ -183,6 +184,30 @@ html[data-edition] #academy-drawer > nav .academy-title-stack > [data-ui-source]
 
 def read_android_snapshot(archive=ARCHIVE, pin=PIN, branding=None):
     files = read_snapshot(archive, pin)
+    if json.loads(files[MANIFEST]).get("profile") == "android-offline-v1":
+        validate_android_files(files)
+        return files
+    apply_android_profile(files, branding, legacy=True)
+    manifest = json.loads(files[MANIFEST])
+    manifest["files"] = [
+        {**record, "size": len(files[record["path"]]), "sha256": sha256(files[record["path"]])}
+        for record in manifest["files"] if record["path"] in files
+    ]
+    files[MANIFEST] = json.dumps(manifest, separators=(",", ":")).encode()
+    return files
+
+
+def validate_android_files(files):
+    for path in files:
+        if path.lower().endswith(".pdf") or PUBLICATION_TEXT.fullmatch(path):
+            raise ValueError(f"Publication content in Android reader: {path}")
+    catalogue = json.loads(gzip.decompress(files[CATALOGUE]))
+    for section in ("sources", "sourceVariants"):
+        if any(record.get("text") or "_textChunk" in record for record in catalogue.get(section, [])):
+            raise ValueError("Publication text in Android catalogue")
+
+
+def apply_android_profile(files, branding, legacy=False):
     catalogue = json.loads(gzip.decompress(files[CATALOGUE]))
     for section in ("sources", "sourceVariants"):
         for record in catalogue.get(section, []):
@@ -225,9 +250,9 @@ def read_android_snapshot(archive=ARCHIVE, pin=PIN, branding=None):
         )
         files[name] = text.encode()
     for name in list(files):
-        if PUBLICATION_TEXT.fullmatch(name):
+        if PUBLICATION_TEXT.fullmatch(name) or name.lower().endswith(".pdf"):
             del files[name]
-    add_android_titles(files)
+    add_android_titles(files, legacy=legacy)
     # App branding follows the launcher, independent of the pinned dictionary content.
     # Only the two known, inventoried SVGs may be overridden, after snapshot verification.
     if branding is not None:
@@ -238,15 +263,6 @@ def read_android_snapshot(archive=ARCHIVE, pin=PIN, branding=None):
         for name in files:
             if name.endswith((".html", ".webmanifest")):
                 files[name] = re.sub(rb"\?v=(?:yangque1|yangque-k01)(?![A-Za-z0-9_-])", b"?v=yangque-k01-191822", files[name])
-    manifest = json.loads(files[MANIFEST])
-    manifest["files"] = [
-        {**record, "size": len(files[record["path"]]), "sha256": sha256(files[record["path"]])}
-        for record in manifest["files"] if record["path"] in files
-    ]
-    files[MANIFEST] = json.dumps(manifest, separators=(",", ":")).encode()
-    return files
-
-
 def android_ime_index(files, vocabulary):
     with tempfile.TemporaryDirectory() as temp:
         paths = [Path(temp) / name for name in WORD_FILES]
