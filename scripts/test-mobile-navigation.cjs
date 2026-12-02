@@ -349,11 +349,11 @@ async function main(){
   await frame.locator('.initial-grid [data-symbol="ħ"]:not(.ipa-unattested)').waitFor();
   await frame.locator('.initial-grid [data-symbol="ȵ"]:not(.ipa-unattested)').waitFor();
   await frame.locator('.initial-grid [data-symbol="ħ"]').click();
-  assert((await frame.locator('#candidates .word strong').allTextContents()).some(form=>form.normalize('NFD').startsWith('h')));
+  assert((await frame.locator('#candidates .word strong').allTextContents()).some(form=>form.length>1&&form.startsWith('ħ')));
   await frame.locator('#noteBackspace').click();
   await frame.locator('.initial-grid [data-symbol="ʕ"]').click();
-  const southernH=(await frame.locator('#candidates .word strong').allTextContents()).map(form=>form.normalize('NFD')).filter(form=>form.startsWith('h'));
-  assert(southernH.length&&southernH.every(form=>/^h\p{M}*[iyeɪʏøɨʉ]/u.test(form)));
+  const southernH=(await frame.locator('#candidates .word strong').allTextContents()).map(form=>form.normalize('NFD')).filter(form=>form!=='ʕ');
+  assert(southernH.length&&southernH.every(form=>/^ħ[iyeɪʏøɨʉ]/u.test(form)));
   await frame.locator('#noteBackspace').click();
   assert.equal(await frame.locator('.initial-grid [data-symbol="ʕ"]').count(),1);
   assert.equal(await frame.locator('.vowel-plot [data-symbol="ʉ"]').count(),1);
