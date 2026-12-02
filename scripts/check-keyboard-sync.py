@@ -87,7 +87,10 @@ def main():
         raise ValueError('Website keyboard runtime differs from the shared runtime')
     if (SITE / 'keyboard/ipa-completions.tsv').read_bytes() != (keyboard / 'app/src/main/assets/ipa-completions.tsv').read_bytes():
         raise ValueError('Website IPA candidate glosses differ from Android')
-    folder = args.reader or keyboard / 'learning-content'
+    recovery = keyboard / 'learning-content'
+    if digest((recovery / 'learning.zip').read_bytes()) != (recovery / 'learning.sha256').read_text().strip():
+        raise ValueError('Pinned recovery archive and digest differ')
+    folder = args.reader or keyboard / 'build/platform-reader'
     snapshot = folder / 'learning.zip'
     if digest(snapshot.read_bytes()) != (folder / 'learning.sha256').read_text().strip():
         raise ValueError('Offline learning snapshot pin does not match')

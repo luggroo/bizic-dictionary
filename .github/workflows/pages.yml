@@ -27,6 +27,13 @@ jobs:
           node scripts/test-network.cjs
           node scripts/test-corpus-search.cjs
           node scripts/test-annotated-books.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: make offline
       - name: Build canonical data
         run: python3 scripts/build-platform-site.py --in-place --data-only
       - name: Check reader-facing copy
