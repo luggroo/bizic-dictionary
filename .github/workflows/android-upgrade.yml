@@ -31,10 +31,12 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
           git worktree add --detach "$RUNNER_TEMP/previous" d3ad270e911bd207db1f1a0f7ca45ccab93acc97
           mkdir upgrade
-          (cd "$RUNNER_TEMP/previous" && ./gradlew -PkeyboardOnly=true :app:assembleTypingOnlyDebug)
+          (cd "$RUNNER_TEMP/previous" && ./gradlew -PkeyboardOnly=true :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
           cp "$RUNNER_TEMP"/previous/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/old-typing.apk
-          (cd keyboard && ./gradlew :app:assembleTypingOnlyDebug)
+          cp "$RUNNER_TEMP"/previous/app/build/outputs/apk/handwriting/debug/*.apk upgrade/old-handwriting.apk
+          (cd keyboard && ./gradlew :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug)
           cp keyboard/app/build/outputs/apk/typingOnly/debug/*.apk upgrade/typing.apk
+          cp keyboard/app/build/outputs/apk/handwriting/debug/*.apk upgrade/handwriting.apk
       - name: Prepare the public APK controls and the UI fixture
         env:
           GH_TOKEN: ${{ github.token }}

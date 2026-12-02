@@ -73,13 +73,21 @@ check_replacement() {
   printf 'RESULT %s %s selected=%s enabled=%s\n' "$label" "$outcome" "$current" "$enabled"
 }
 
-for trial in 1 2 3; do
-  check_replacement "public-44-keyboard-to-46-academy/$trial" "$baseline44" "$academy46"
-  check_replacement "public-46-keyboard-to-46-academy/$trial" "$baseline46" "$academy46"
-  check_replacement "test-46-keyboard-to-47-academy/$trial" "$old_debug" "$candidate_debug"
-done
+run_flavor_prelude() {
+  local label="$1" status=0
+  printf '\nPRELUDE %s\n' "$label"
+  adb uninstall "$pkg" >/dev/null 2>&1 || true
+  python3 keyboard/qa/learning-upgrades.py --serial "$(adb get-serialno)" \
+    --old-typing "$old_debug" --old-handwriting upgrade/old-handwriting.apk \
+    --typing "$candidate_debug" --handwriting upgrade/handwriting.apk || status=$?
+  printf 'PRELUDE RESULT %s exit=%s selected=%s enabled=%s\n' \
+    "$label" "$status" "$(setting default_input_method)" "$(setting enabled_input_methods)"
+}
+
 for trial in 1 2; do
-  check_replacement "public-46-keyboard-to-46-academy-after-typing/$trial" "$baseline46" "$academy46" true
-  check_replacement "test-46-keyboard-to-47-academy-after-typing/$trial" "$old_debug" "$candidate_debug" true
+  run_flavor_prelude "test-candidate/$trial"
+  check_replacement "test-46-keyboard-to-47-academy-after-prelude/$trial" "$old_debug" "$candidate_debug" true
+  run_flavor_prelude "public-control/$trial"
+  check_replacement "public-46-keyboard-to-46-academy-after-prelude/$trial" "$baseline46" "$academy46" true
 done
 adb uninstall "$pkg" >/dev/null
