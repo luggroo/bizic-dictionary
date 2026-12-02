@@ -10,6 +10,10 @@ on:
       suite:
         type: string
         default: all
+      release_tag:
+        type: string
+      apk_sha256:
+        type: string
   pull_request:
     paths:
       - 'keyboard/app/**'
@@ -82,8 +86,12 @@ jobs:
           mkdir -p build
           if [[ -n "$RELEASE_TAG" ]]; then
             [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$APK_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]
+            version="${RELEASE_TAG#v}"
+            names=$(gh release view "$RELEASE_TAG" --repo luggroo/bizic-keyboard --json assets --jq '.assets[].name')
+            asset="bizic-cipu-$version-academy-handwriting.apk"
+            if ! grep -Fxq "$asset" <<< "$names"; then asset="tujia-keyboard-$version.apk"; fi
             gh release download "$RELEASE_TAG" --repo luggroo/bizic-keyboard \
-              --pattern "tujia-keyboard-${RELEASE_TAG#v}.apk" --output build/qa-keyboard.apk
+              --pattern "$asset" --output build/qa-keyboard.apk
             echo "$APK_SHA256  build/qa-keyboard.apk" | sha256sum --check
           else
             [[ -z "$APK_SHA256" ]]

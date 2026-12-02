@@ -12,6 +12,11 @@ on:
         type: boolean
         default: false
 
+      release_baseline:
+        description: 'Exercise the published 0.4.6 academy APK with the current core device fixture'
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -69,3 +74,12 @@ jobs:
   upgrade:
     if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
     uses: ./.github/workflows/android-upgrade.yml
+
+  released-device:
+    if: github.event_name == 'workflow_dispatch' && inputs.release_baseline
+    uses: ./.github/workflows/device-qa.yml
+    with:
+      api_level: '28'
+      suite: core
+      release_tag: v0.4.6
+      apk_sha256: 53d17af69afc09788aefaeb804ded8edd5db7ac8bc6e3ec6faa5e8faadbe55f4
