@@ -798,8 +798,7 @@ public final class KeyboardTest extends Instrumentation {
         if (!"架".equals(outputLine(eating)) || !eating.name.contains("吃"))
             throw new AssertionError("Unexpected brief sense or word: " + eating.lines);
         openReader(eating);
-        if (!visibleControls().contains("吃；咬"))
-            throw new AssertionError("Full sense missing from reader");
+        waitForReaderText("吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
         expectText(host.second, "ngaf yer ga诶sanx中国gafhxif");
         assertEditorAboveKeyboard(host.second, "返回候选");
         press("返回候选");
@@ -1454,14 +1453,14 @@ public final class KeyboardTest extends Instrumentation {
         }
 
         type("rif");
-        Card bare = findPlainHan("入");
-        openReader(bare);
-        String detail = visibleControls();
-        if (!detail.contains("待输入\n入") || detail.contains("音节"))
-            throw new AssertionError("Bare syllable reader is mislabeled: " + detail);
+        Card fallback = findPagedCard("汉语，入", true);
+        if (!fallback.lines.equals(Collections.singletonList("入")))
+            throw new AssertionError("Unexpected Mandarin fallback rows: " + fallback.lines);
+        openReader(fallback);
+        waitForReaderText("汉语\n入");
         press("返回候选");
-        bare = findPlainHan("入");
-        tap(bare.bounds.centerX(), bare.bounds.centerY());
+        fallback = findPagedCard("汉语，入", true);
+        tap(fallback.bounds.centerX(), fallback.bounds.centerY());
         expectText(host.second, committed + "入");
         assertJoinedRanges(host.second);
     }
@@ -2726,6 +2725,17 @@ public final class KeyboardTest extends Instrumentation {
         SystemClock.sleep(ViewConfiguration.getLongPressTimeout() + 250);
         inject(start, MotionEvent.ACTION_UP, card.bounds.centerX(), card.bounds.centerY());
         waitForNode("输入这个候选", false);
+    }
+
+    private void waitForReaderText(String expected) {
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        String shown;
+        do {
+            shown = visibleControls();
+            if (shown.contains(expected)) return;
+            SystemClock.sleep(60);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("Expected reader text " + expected + "; screen=" + shown);
     }
 
     private List<Card> pageCards(String search) {
