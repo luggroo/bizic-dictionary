@@ -901,10 +901,13 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private void exerciseSavedYeOutput(boolean selectStyle) {
+        String previous = setStyleFromLauncher(selectStyle ? "叶氏拼音" : null);
+        if (!selectStyle && !"叶氏拼音".equals(previous))
+            throw new AssertionError("Upgrade lost the saved Ye spelling output: " + previous);
         newPredictionEditor();
         runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
                 .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
-        press(selectStyle ? "叶氏拼音" : "拼音");
+        press("拼音");
         type("bizika");
         Card choice = card("土家族，bifzixkar", 90_000);
         tap(choice.bounds.centerX(), choice.bounds.centerY());
@@ -1356,6 +1359,14 @@ public final class KeyboardTest extends Instrumentation {
             if (root != null) {
                 try {
                     if (IME_PACKAGE.contentEquals(root.getPackageName() == null ? "" : root.getPackageName())) {
+                        // Standalone 0.4.6 opens its disclosure on the first settings visit.
+                        if (suite.equals("upgrade-seed")) {
+                            for (AccessibilityNodeInfo accept : root.findAccessibilityNodeInfosByViewId(
+                                    IME_PACKAGE + ":id/privacy_accept")) {
+                                try { accept.performAction(AccessibilityNodeInfo.ACTION_CLICK); }
+                                finally { accept.recycle(); }
+                            }
+                        }
                         for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(query)) {
                             try {
                                 if (!node.refresh()) continue;
