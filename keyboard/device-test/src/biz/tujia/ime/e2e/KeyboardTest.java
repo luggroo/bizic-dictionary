@@ -637,6 +637,8 @@ public final class KeyboardTest extends Instrumentation {
     private void testFirstInput() {
         stage("First input after IME startup");
         tapField(host.first);
+        runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
+                .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
         press("谐音字");
         boolean loadingAtFirstKey = findNode("正在加载词库，可先输入拼写", false) != null;
         type("ga");
@@ -720,14 +722,24 @@ public final class KeyboardTest extends Instrumentation {
         setHandwritingOutput(true);
         awaitKeyboardAtRest();
         pad = waitForNode("汉字手写区", false);
-        drawStroke(pad, .13f,.31f, .21f,.31f, .42f,.26f);
-        drawStroke(pad, .25f,.08f, .29f,.13f, .25f,.47f, .18f,.64f, .06f,.81f);
-        drawStroke(pad, .32f,.38f, .34f,.41f, .33f,.64f, .35f,.76f, .44f,.83f, .63f,.85f, .83f,.79f, .89f,.75f, .90f,.62f);
-        drawStroke(pad, .57f,.07f, .61f,.12f, .51f,.33f, .40f,.47f);
-        drawStroke(pad, .61f,.21f, .72f,.34f, .81f,.41f, .93f,.43f);
-        drawStroke(pad, .50f,.43f, .54f,.47f, .53f,.59f, .49f,.67f, .43f,.72f);
-        drawStroke(pad, .65f,.40f, .68f,.44f, .68f,.77f);
+        // Trace the reviewed 尬 medians in the 1024-unit handwriting grid.
+        drawStroke(pad, 0.132f,0.318f, 0.169f,0.321f, 0.209f,0.314f, 0.356f,0.264f, 0.398f,0.254f,
+                0.422f,0.257f);
+        drawStroke(pad, 0.254f,0.082f, 0.277f,0.101f, 0.293f,0.126f, 0.273f,0.330f, 0.243f,0.469f,
+                0.218f,0.553f, 0.179f,0.643f, 0.121f,0.739f, 0.063f,0.811f);
+        drawStroke(pad, 0.317f,0.378f, 0.344f,0.411f, 0.329f,0.634f, 0.339f,0.730f, 0.351f,0.763f,
+                0.373f,0.789f, 0.428f,0.819f, 0.519f,0.841f, 0.617f,0.845f, 0.693f,0.838f,
+                0.788f,0.816f, 0.848f,0.789f, 0.884f,0.759f, 0.895f,0.625f);
+        drawStroke(pad, 0.573f,0.072f, 0.596f,0.090f, 0.609f,0.114f, 0.572f,0.208f, 0.502f,0.341f,
+                0.450f,0.419f, 0.403f,0.471f);
+        drawStroke(pad, 0.608f,0.205f, 0.618f,0.229f, 0.710f,0.329f, 0.804f,0.411f, 0.934f,0.431f);
+        drawStroke(pad, 0.505f,0.432f, 0.537f,0.460f, 0.541f,0.474f, 0.536f,0.536f, 0.521f,0.610f,
+                0.496f,0.664f, 0.465f,0.698f, 0.428f,0.720f);
+        drawStroke(pad, 0.648f,0.404f, 0.682f,0.434f, 0.684f,0.442f, 0.679f,0.772f);
         // Select the intended recognized glyph before testing its lexical alternatives.
+        // The recognizer offers up to twelve glyphs, five per sidebar page.
+        for (int page = 0; page < 2 && pollNode("手写字形 尬", false, 1500) == null; page++)
+            press("更多手写字形");
         press("手写字形 尬");
         expectText(host.second, "ngaf yer ga诶sanx尬");
         card("吃；咬，架");
