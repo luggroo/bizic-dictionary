@@ -688,14 +688,20 @@ public final class KeyboardTest extends Instrumentation {
         press("手写");
         stage("Automatic handwriting in spelling output");
         setHandwritingOutput(false);
+        awaitKeyboardAtRest();
         Rect pad = waitForNode("汉字手写区", false);
         drawThree(pad);
         // The installed handwriting tone table assigns 三 to sanx sanv sanr sanf.
         expectText(host.second, "ngaf yer ga诶sanx");
-        if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Handwriting pad moved while drawing");
+        awaitKeyboardAtRest();
+        Rect afterDrawing = waitForNode("汉字手写区", false);
+        if (!pad.equals(afterDrawing))
+            throw new AssertionError("Handwriting pad moved from " + pad + " to " + afterDrawing);
 
         stage("Handwrite 尬, distinguish the eating sense, commit the recommended Han form");
         setHandwritingOutput(true);
+        awaitKeyboardAtRest();
+        pad = waitForNode("汉字手写区", false);
         drawStroke(pad, .13f,.31f, .21f,.31f, .42f,.26f);
         drawStroke(pad, .25f,.08f, .29f,.13f, .25f,.47f, .18f,.64f, .06f,.81f);
         drawStroke(pad, .32f,.38f, .34f,.41f, .33f,.64f, .35f,.76f, .44f,.83f, .63f,.85f, .83f,.79f, .89f,.75f, .90f,.62f);
@@ -703,8 +709,11 @@ public final class KeyboardTest extends Instrumentation {
         drawStroke(pad, .61f,.21f, .72f,.34f, .81f,.41f, .93f,.43f);
         drawStroke(pad, .50f,.43f, .54f,.47f, .53f,.59f, .49f,.67f, .43f,.72f);
         drawStroke(pad, .65f,.40f, .68f,.44f, .68f,.77f);
+        // Select the intended recognized glyph before testing its lexical alternatives.
+        press("手写字形 尬");
         expectText(host.second, "ngaf yer ga诶sanx尬");
-        card("干；渴，夹");
+        card("吃；咬，架");
+        waitForNode("更正并续写 上面，夹下", false);
         pressCandidate("吃、咬，架", false);
         expectText(host.second, "ngaf yer ga诶sanx架");
         press("退格");

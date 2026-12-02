@@ -105,9 +105,6 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Install WebView test driver
-        if: matrix.suite == 'reader'
-        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/reader-driver" --no-save --ignore-scripts playwright@1.58.2
       - name: Exercise installed input method
         if: matrix.suite != 'reader'
         env:
@@ -129,7 +126,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: NODE_PATH="$RUNNER_TEMP/reader-driver/node_modules" node keyboard/qa/learning-device.cjs "$(adb get-serialno)" keyboard/build/qa-keyboard.apk scripts/test-offline-mobile.cjs keyboard/build/device-qa
+          script: TUJIA_QA_RAW_CDP=1 node keyboard/qa/learning-device.cjs "$(adb get-serialno)" keyboard/build/qa-keyboard.apk scripts/test-offline-mobile.cjs keyboard/build/device-qa
       - uses: actions/upload-artifact@v4
         if: always()
         with:
