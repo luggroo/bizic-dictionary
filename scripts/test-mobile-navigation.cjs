@@ -294,7 +294,7 @@ async function main(){
   assert.equal(await frame.locator('#voiceMode').count(),0);
   assert.equal(await voicePanel.locator('#voiceRecord').isEnabled(),true);
   const note=frame.locator('#result');
-  await note.fill('');
+  await note.evaluate(el=>{el.value='';el.dispatchEvent(new Event('input',{bubbles:true}))});
   await note.click();
   await frame.locator('#keys [data-letter="g"]').click();
   assert.equal(await frame.locator('.pending-text').textContent(),'g');
