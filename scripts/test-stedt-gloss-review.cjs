@@ -58,9 +58,15 @@ const plain=x=>JSON.parse(JSON.stringify(x));
  for(const w of data.words)for(const a of w.attestations||[])assert.equal(JSON.stringify(a),evidence.get(a.id),a.id+' all source records preserved');
  const coreFile=path.join(root,'prepared/core.json.gz');
  if(fs.existsSync(coreFile)){
-  const core=new Map(JSON.parse(zlib.gunzipSync(fs.readFileSync(coreFile))).words.map(w=>[w.id,w]));
+  // New cross-source merges can make a reviewed ID an alias. Compare the
+  // prepared index with its complete canonical entry in that case too.
+  const prepared=JSON.parse(zlib.gunzipSync(fs.readFileSync(coreFile)));
+  const core=new Map(prepared.words.map(w=>[w.id,w]));
   for(const d of batch.decisions){
-   const full=by.get(d.id),mini=core.get(d.id);assert.equal(mini.zh,full.zh,d.id+' prepared title');
+   const id=prepared.wordAliases[d.id]||d.id,mini=core.get(id);
+   assert(mini,d.id+' prepared canonical entry '+id);
+   const full=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/entries',id+'.json.gz'))));
+   assert.equal(mini.zh,full.zh,d.id+' prepared title');
    for(const a of d.review.zhAliases)assert.equal(score(mini,a),100,d.id+' prepared exact alias '+a);
    c.mode='accent';vm.runInContext('spellingDisplay=mode;southernDisplay=mode;',c);
    assert.equal(c.wordCardNotation(mini),c.wordCardNotation(full),d.id+' prepared form-name display');
