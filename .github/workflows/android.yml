@@ -68,6 +68,8 @@ jobs:
           python3 qa/test_orthography_revisions.py
       - name: Build APK
         run: ./gradlew --no-daemon :app:assembleHandwritingDebug :app:assembleTypingOnlyDebug
+      - name: Verify reviewed senses in the newly built reader
+        run: BIZIC_TEST_READER=build/platform-reader/learning.zip python3 qa/test_learning_snapshot.py
       - name: Verify APK signature
         run: '"$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk'
       - name: Verify typing-only APK

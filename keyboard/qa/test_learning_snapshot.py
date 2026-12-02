@@ -2,6 +2,7 @@
 """Exercise the build-time learning snapshot contract without an Android SDK."""
 import gzip
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -132,7 +133,7 @@ class LearningSnapshotTest(unittest.TestCase):
 
 class ReleasedDictionarySnapshotTest(unittest.TestCase):
     def test_reviewed_glosses_are_present_in_search_and_entries(self):
-        archive = Path(__file__).resolve().parents[1] / "learning-content/learning.zip"
+        archive = Path(os.environ.get("BIZIC_TEST_READER", Path(__file__).resolve().parents[1] / "learning-content/learning.zip"))
         with ZipFile(archive) as bundle:
             index = json.loads(gzip.decompress(bundle.read("prepared/word-search.json.gz")))
             words = {word["id"]: word for word in index["words"]}
