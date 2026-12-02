@@ -1461,6 +1461,9 @@ public final class KeyboardTest extends Instrumentation {
         press("返回候选");
         fallback = findPagedCard("汉语，入", true);
         tap(fallback.bounds.centerX(), fallback.bounds.centerY());
+        expectText(host.second, committed + "入f");
+        waitForNode("待选拼写 f", false);
+        press("退格");
         expectText(host.second, committed + "入");
         assertJoinedRanges(host.second);
     }
