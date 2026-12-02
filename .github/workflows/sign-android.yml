@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && inputs.publish
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.metadata.outputs.version }}
@@ -79,6 +79,20 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then [[ "$GITHUB_REF_NAME" == "v$version" ]]; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "version-code=$version_code" >> "$GITHUB_OUTPUT"
+      - name: Require an upgrade over the current published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_CODE: ${{ steps.metadata.outputs.version-code }}
+        run: |
+          set -euo pipefail
+          repo=luggroo/bizic-keyboard
+          tag=$(gh release view --repo "$repo" --json tagName --jq .tagName)
+          gh release download "$tag" --repo "$repo" --pattern "bizic-cipu-${tag#v}-keyboard-typing.apk" --output "$RUNNER_TEMP/latest.apk"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --print-certs "$RUNNER_TEMP/latest.apk" | grep -F 'certificate SHA-256 digest: 76a10e80a87bd4a6e5eab23767a303e5c8f7652eaaaa741df10f4c905f20773b'
+          "$tools/aapt" dump badging "$RUNNER_TEMP/latest.apk" > "$RUNNER_TEMP/previous.manifest"
+          previous=$(sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/previous.manifest")
+          [[ "$previous" =~ ^[1-9][0-9]*$ && "$VERSION_CODE" -gt "$previous" ]]
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-release
@@ -200,7 +214,7 @@ jobs:
             { adb logcat -d -b crash; exit 1; })
 
   publish:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish verified v0.4.6]')))
+    if: github.ref == 'refs/heads/main' && inputs.publish
     needs: [build, sign, upgrade]
     runs-on: ubuntu-24.04
     permissions:

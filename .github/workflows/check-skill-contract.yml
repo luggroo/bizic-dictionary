@@ -65,3 +65,7 @@ jobs:
     with:
       api_level: ${{ matrix.api }}
       suite: core
+
+  upgrade:
+    if: github.event_name == 'workflow_dispatch' && inputs.platform_qa
+    uses: ./.github/workflows/android-upgrade.yml
