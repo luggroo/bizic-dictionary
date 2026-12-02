@@ -73579,7 +73579,12 @@ function loanIPAForms(value){
 // Match earlier review symbols only when the entire candidate is independently
 // derived from this word's Brassett spelling. Original review records stay intact.
 function loanIPAReviewedForms(w,value){
- const forms=loanIPAForms(value);
+ let forms=loanIPAForms(value);
+ // Match a source-specific normalized spelling only to its own witness.
+ for(const a of w.attestations||[])if(a.originalTerm&&isTianSouthern(a)){
+  const original=loanIPAForms(a.originalTerm);
+  if(forms.some(f=>original.includes(f)))forms=[...new Set([...forms,...loanIPAForms(a.term)])];
+ }
  if(!w.notations?.brassett?.length)return forms;
  const brassett=new Set(w.notations.brassett.flatMap(v=>loanIPAForms(standardBrassettIPA(v.text)||'')));
  return [...new Set(forms.flatMap(form=>{
