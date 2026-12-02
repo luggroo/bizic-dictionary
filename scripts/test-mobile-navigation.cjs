@@ -294,7 +294,14 @@ async function main(){
   assert.equal(await frame.locator('#voiceMode').count(),0);
   assert.equal(await voicePanel.locator('#voiceRecord').isEnabled(),true);
   const note=frame.locator('#result');
-  await note.evaluate(el=>{el.value='';el.dispatchEvent(new Event('input',{bubbles:true}))});
+  await note.evaluate(async el=>{
+   const deadline=performance.now()+30000;
+   while(!Object.getOwnPropertyDescriptor(el,'value')?.set){
+    if(performance.now()>=deadline)throw Error('Keyboard note editor did not initialize');
+    await new Promise(done=>setTimeout(done,25));
+   }
+   el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   await note.click();
   await frame.locator('#keys [data-letter="g"]').click();
   assert.equal(await frame.locator('.pending-text').textContent(),'g');
