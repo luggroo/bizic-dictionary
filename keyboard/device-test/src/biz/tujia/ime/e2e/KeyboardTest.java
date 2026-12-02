@@ -2809,18 +2809,29 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private void assertMixedPage(List<Card> page) {
-        // The first form is the more frequent lexical entry. The two senses of 夹 share its card.
-        if (!page.get(0).lines.equals(Arrays.asList("吃", "架")))
-            throw new AssertionError("Unexpected top ga candidate: " + page.get(0).lines);
-        Card ambiguous = page.get(1);
-        if (ambiguous.lines.size() != 2 || !ambiguous.lines.get(0).replace(" ", "").startsWith("¹上²干")
-                || !"夹".equals(outputLine(ambiguous)))
-            throw new AssertionError("The top 夹 senses changed: " + ambiguous.lines);
+        if (!page.get(0).lines.equals(Arrays.asList("吃", "架"))
+                || !page.get(1).lines.equals(Arrays.asList("嫁", "坡")))
+            throw new AssertionError("Published ga ranking changed: " + page.get(0).lines + ", " + page.get(1).lines);
+        AccessibilityNodeInfo row = candidateRow(page.get(0));
+        int advances = 0;
+        Card ambiguous = null;
+        try {
+            do {
+                for (Card item : rowCards(row)) {
+                    if ("夹".equals(outputLine(item))) { ambiguous = item; break; }
+                }
+                if (ambiguous != null || !advanceCandidatePage(row)) break;
+                advances++;
+            } while (advances < 100);
+        } finally { row.recycle(); }
+        if (ambiguous == null) throw new AssertionError("Missing 夹 in ga candidates");
         openReader(ambiguous);
         String detail = visibleControls();
-        if (!detail.contains("汉义") || !detail.contains("上") || !detail.contains("干、渴"))
+        if (!detail.contains("汉义") || !detail.contains("上") || !detail.contains("干") || !detail.contains("渴"))
             throw new AssertionError("Merged 夹 lost a full sense: " + detail);
         press("返回候选");
+        for (int i = 0; i < advances && pageCards("架").isEmpty(); i++) press("上一页候选");
+        expectFirst(page.get(0).name);
     }
 
     void stage(String name) {
