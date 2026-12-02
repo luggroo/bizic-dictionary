@@ -126,17 +126,17 @@ public final class KeyboardTest extends Instrumentation {
                 }
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 newPredictionEditor();
-                press("调号拼音");
-                type("bizika");
+                press("叶氏拼音");
+                type("ngafyer");
                 press("空格");
-                expectText(host.first, "bízīkǎ ");
+                expectText(host.first, "ngaf yer ");
             }
             if (suite.equals("upgrade-read")) {
                 newPredictionEditor();
                 press("拼音");
-                type("bizika");
+                type("ngafyer");
                 press("空格");
-                expectText(host.first, "bízīkǎ ");
+                expectText(host.first, "ngaf yer ");
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 pressCandidate("用户词，qvqvqv", false);
                 expectText(host.first, "qvqvqv");
@@ -2830,7 +2830,8 @@ public final class KeyboardTest extends Instrumentation {
         if (!detail.contains("汉义") || !detail.contains("上") || !detail.contains("干") || !detail.contains("渴"))
             throw new AssertionError("Merged 夹 lost a full sense: " + detail);
         press("返回候选");
-        for (int i = 0; i < advances && pageCards("架").isEmpty(); i++) press("上一页候选");
+        for (int i = 0; i < advances && pollNode(page.get(0).name, false, 500) == null; i++)
+            press("上一页候选");
         expectFirst(page.get(0).name);
     }
 
