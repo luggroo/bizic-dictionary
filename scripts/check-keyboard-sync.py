@@ -29,6 +29,7 @@ KEYBOARD_FILES = (
     'shared/bundle/Assets/handwriting/medians.tsv',
     'learning-content/learning.zip', 'learning-content/learning.sha256',
     'tools/sync_learning_snapshot.py', 'tools/sync_display_glosses.py',
+    'tools/keyboard_gloss.py', 'tools/ime_dictionary_index.py',
     'tools/data/reviewed-gloss-links.tsv', 'app/src/main/assets/ipa-completions.tsv',
     *(f'{KEYBOARD_CONVERTER}/{name}' for name in CONVERTER_FILES),
 )

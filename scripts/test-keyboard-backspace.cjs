@@ -44,6 +44,17 @@ async function exercise(browser, url, mobile) {
   const physical = () => page.keyboard.press('Backspace');
   const virtualLetter = letter => click(`#keys [data-letter="${letter}"]`);
   const sound = symbol => click(`#ipaKeys [data-symbol="${symbol}"]`);
+  const activateCandidate = async text => {
+    await candidates.first().waitFor({ state: 'visible' });
+    for (let number = 0; number < 50; number++) {
+      const match = candidates.filter({ has: page.getByText(text, { exact: true }) }).first();
+      if (await match.count()) return activate(match);
+      const next = page.locator('#nextCandidates');
+      if (await next.isDisabled()) break;
+      await activate(next);
+    }
+    throw new Error(`Candidate not found on any page: ${text}`);
+  };
   const place = (locator, from, to = from) => locator.evaluate((el, [start, end]) => {
     el.focus();
     el.setSelectionRange(start, end);
@@ -266,7 +277,7 @@ async function exercise(browser, url, mobile) {
       await click('#kbMore');
       await click('#menuHan');
       await draft.fill('kir');
-      await activate(candidates.filter({ has: page.getByText('˻克移˼', { exact: true }) }).first());
+      await activateCandidate('˻克移˼');
       await expectNote('甲˻克移˼乙', 5);
       assert.equal(await note.locator('.joined-han').textContent(), '克移');
       await physical();
