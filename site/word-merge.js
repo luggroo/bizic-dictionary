@@ -50,16 +50,18 @@ function mergeDictionaryWords(data){
  applyYubaoGlossReview(data);
  const byId=new Map(data.words.map(w=>[w.id,w])),removed=new Set(),aliases={...(data.wordAliases||{})};
  const unique=a=>[...new Set(a.filter(v=>v!==undefined&&v!==null&&v!==''))];
- for(const ids of WORD_MERGE_GROUPS){
-  const ws=ids.map(id=>byId.get(id)).filter(Boolean);if(ws.length<2)continue;
+ function mergeGroup(ids,reviewedVariant=false){
+  const ws=ids.filter(id=>!removed.has(id)).map(id=>byId.get(id)).filter(Boolean);if(ws.length<2)return;
   const kind=wordVarietyInfo(ws[0]).kind;
-  if(!['longshan','south'].includes(kind)||ws.some(w=>wordVarietyInfo(w).kind!==kind))continue;
+  if(!reviewedVariant&&(!['longshan','south'].includes(kind)||ws.some(w=>wordVarietyInfo(w).kind!==kind)))return;
   const base=ws[0],out={...base};
+  if(reviewedVariant)out.lexicalPrimaryVariety=wordVarietyInfo(base);
   out.senses=ws.flatMap(w=>w.senses||[{zh:w.zh||'',en:w.en||'',wordIds:[w.id],attestationIds:(w.attestations||[]).map(a=>a.id)}]);
   out.zh=dictionaryGlosses(ws.map(w=>w.zh),'zh').join('; ');out.en=dictionaryGlosses(ws.map(w=>w.en),'en').join('; ');
   out.attestations=[...new Map(ws.flatMap(w=>w.attestations||[]).map(a=>[a.id,a])).values()];
   for(const key of ['sourceIds','schemes','dialects','collections','positions','categories','forms','glosses','zhVariants'])out[key]=unique(ws.flatMap(w=>w[key]||[]));
   out.forms=unique([...out.forms,...ws.map(w=>w.term)]);
+  out.positions=unique([...out.positions,...ws.map(w=>w.pos),...out.attestations.map(a=>a.pos)]);
   out.glosses=unique([...out.glosses,...ws.map(w=>w.en)]);
   out.zhVariants=unique([...out.zhVariants,...ws.map(w=>w.zh)]);
   out.notations={};
@@ -72,12 +74,85 @@ function mergeDictionaryWords(data){
   }
   out.zhReviewEvidence=unique(ws.map(w=>w.zhReviewEvidence)).join('；');
   out.mergedWordIds=unique(ws.flatMap(w=>w.mergedWordIds||[w.id]));
+  const examples=ws.flatMap(w=>w.examples||[]);
+  if(examples.length)out.examples=[...new Map(examples.map(e=>[e.id,e])).values()];
+  if(ws.some(w=>Object.hasOwn(w,'boundaryReview')))out.boundaryReview=ws.some(w=>w.boundaryReview);
+  const heads=ws.flatMap(w=>w.formHeadwords||[]);
+  if(heads.length)out.formHeadwords=[...new Map(heads.map(head=>[JSON.stringify(head),head])).values()];
+  const roles={};
+  for(const role of ['underlying','surface','recorded']){
+   const forms=unique(ws.flatMap(w=>w.lexicalToneVariants?.[role]||[]));
+   if(forms.length)roles[role]=forms;
+  }
+  if(roles.recorded){
+   roles.recorded=roles.recorded.filter(form=>!roles.underlying?.includes(form)&&!roles.surface?.includes(form));
+   if(!roles.recorded.length)delete roles.recorded;
+  }
+  if(Object.keys(roles).length)out.lexicalToneVariants=roles;
+  const homophones=unique(ws.flatMap(w=>w.homophoneIds||[]));
+  if(homophones.length)out.homophoneIds=homophones;
+  const locations=unique(ws.flatMap(w=>w.locations||[w.location]));
+  if(locations.length)out.locations=locations;
   byId.set(base.id,out);
   for(const w of ws.slice(1)){removed.add(w.id);aliases[w.id]=base.id}
  }
- // Resolve old aliases directly, so saved words and existing links survive.
- for(const old of Object.keys(aliases)){let id=aliases[old],seen=new Set([old]);while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id]}aliases[old]=id}
- data.words=data.words.filter(w=>!removed.has(w.id)).map(w=>byId.get(w.id));data.wordAliases=aliases;
+ const activeWords=()=>data.words.filter(w=>!removed.has(w.id)).map(w=>byId.get(w.id));
+ for(const ids of WORD_MERGE_GROUPS)mergeGroup(ids);
+ data.words=activeWords();
  for(const w of data.words){normalizeIPAWord(w);w.zh=dictionaryGlosses([w.zh],'zh').join('; ');w.en=dictionaryGlosses([w.en],'en').join('; ')}
  if(typeof applyLexicalGlossReviews==='function')applyLexicalGlossReviews(data);
+ // Apply newer source groups after older editorial glosses and sense reviews.
+ if(typeof HAN_TUJIA_CROSS_SOURCE_GROUPS!=='undefined'){
+  for(const ids of HAN_TUJIA_CROSS_SOURCE_GROUPS){
+   mergeGroup(ids);
+   if(byId.has(ids[0]))normalizeIPAWord(byId.get(ids[0]));
+  }
+  data.words=activeWords();
+  for(const [a,b] of HAN_TUJIA_CROSS_SOURCE_HOMOPHONES){
+   if(!byId.has(a)||!byId.has(b)||removed.has(a)||removed.has(b))continue;
+   const left=byId.get(a),right=byId.get(b);
+   left.homophoneIds=[...(left.homophoneIds||[]),b];
+   right.homophoneIds=[...(right.homophoneIds||[]),a];
+  }
+ }
+ if(typeof LEXICAL_VARIANT_GROUPS!=='undefined'){
+  for(const ids of LEXICAL_VARIANT_GROUPS){
+   mergeGroup(ids,true);
+   if(byId.has(ids[0]))normalizeIPAWord(byId.get(ids[0]));
+  }
+  data.words=activeWords();
+  for(const w of data.words){
+   if(Object.hasOwn(LEXICAL_TONE_VARIANTS,w.id))w.lexicalToneVariants=LEXICAL_TONE_VARIANTS[w.id];
+  }
+ }
+ if(typeof SEMANTIC_ENTRY_GROUPS!=='undefined'){
+  for(const ids of SEMANTIC_ENTRY_GROUPS){
+   mergeGroup(ids,true);
+   const word=byId.get(ids[0]);
+   if(word)normalizeIPAWord(word);
+  }
+  data.words=activeWords();
+  for(const w of data.words){
+   const reviewed=SEMANTIC_GLOSS_ORDERS[w.id];
+   if(reviewed){
+    const original=dictionaryGlosses([w.zh],'zh');
+    const added=EDITORIAL_GLOSS_ADDITIONS[w.id];
+    const available=new Set(added?[...original,added]:original);
+    const order=reviewed.filter(g=>available.has(g));
+    w.zh=dictionaryGlosses([...order,...original],'zh').join('; ');
+    if(added)w.editorialGlossAdditions=[added];
+   }
+   if(w.senses?.length>1){
+    const priority=new Map(dictionaryGlosses([w.zh],'zh').map((g,i)=>[g,i]));
+    const first=sense=>Math.min(Infinity,...dictionaryGlosses([sense.zh],'zh').map(g=>priority.get(g)??Infinity));
+    w.senses.sort((left,right)=>first(left)-first(right));
+   }
+  }
+ }
+ // Resolve old aliases directly, so saved words and existing links survive.
+ for(const old of Object.keys(aliases)){let id=aliases[old],seen=new Set([old]);while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id]}aliases[old]=id}
+ data.wordAliases=aliases;
+ for(const w of data.words){
+  if(w.homophoneIds)w.homophoneIds=unique(w.homophoneIds.map(id=>aliases[id]||id)).filter(id=>id!==w.id&&byId.has(id)&&!removed.has(id));
+ }
 }

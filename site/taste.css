@@ -102,7 +102,15 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 #detail-body .word-entry-definition .word-metadata{margin:6px 0 0;gap:4px 8px}
 #detail-body .word-entry-summary .detail-actions{margin:0;gap:8px}
 #detail-body .word-entry-summary .detail-actions button{min-height:36px;padding:7px 12px}
-#detail-body>.word-entry-summary+details{margin:20px 0 18px;padding:14px 0}
+#detail-body>.word-entry-summary+details,#detail-body>.word-entry-examples+details{margin:20px 0 18px;padding:14px 0}
+.word-entry-examples{margin-top:24px}
+.word-entry-examples h3{margin:0 0 6px}
+.word-entry-examples ul{list-style:none;padding:0;margin:0}
+.word-entry-examples li{border-bottom:1px solid var(--line);padding:10px 0}
+.word-entry-examples li p{margin:0}
+.word-entry-examples .word-example-meaning{color:var(--muted);font-size:14px;margin-top:3px}
+.word-entry-examples .word-example-original{border:0;margin:4px 0 0;padding:0;font-size:13px}
+.word-entry-examples .word-example-original summary{cursor:pointer}
 .word-entry-definition>.gloss-evidence{margin:10px 0 0;padding:0;border:0;font-size:12px}
 .word-entry-definition>.gloss-evidence>summary{cursor:pointer;font-weight:600}
 .word-entry-definition>.gloss-evidence p{margin:8px 0 0;font-size:13px}

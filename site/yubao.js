@@ -39,7 +39,7 @@ function dialectTags(item){
  dialectCache.set(item,tags);return tags;
 }
 function dialectMatches(item){return !state.dialect||dialectTags(item).has(state.dialect)}
-function wordVarietyInfo(w){const tags=dialectTags(w),loc=String(w.location||'').trim();if(tags.has('保靖阳朝'))return {label:'北部 · 保靖阳朝',kind:'yangchao'};if(tags.has('保靖碗米坡'))return {label:'北部 · 保靖碗米坡',kind:'wanmipo'};if(tags.has('保靖'))return {label:loc||'保靖',kind:'baojing'};if(tags.has('龙山')||tags.has('北部'))return {label:'北部 · 龙山',kind:'longshan'};if(tags.has('南部'))return {label:'南部 · 泸溪潭溪',kind:'south'};return {label:loc||w.dialect||'未标明',kind:'other'}}
+function wordVarietyInfo(w){if(w.lexicalPrimaryVariety)return w.lexicalPrimaryVariety;const tags=dialectTags(w),loc=String(w.location||'').trim();if(tags.has('保靖阳朝'))return {label:'北部 · 保靖阳朝',kind:'yangchao'};if(tags.has('保靖碗米坡'))return {label:'北部 · 保靖碗米坡',kind:'wanmipo'};if(tags.has('保靖'))return {label:loc||'保靖',kind:'baojing'};if(tags.has('龙山')||tags.has('北部'))return {label:'北部 · 龙山',kind:'longshan'};if(tags.has('南部'))return {label:'南部 · 泸溪潭溪',kind:'south'};return {label:loc||w.dialect||'未标明',kind:'other'}}
 function wordVarietyPill(w){const v=wordVarietyInfo(w);return `<span class="pill variety-pill variety-${v.kind}">${E(v.label)}</span>`}
 function corpusCitation(c){return [c.title,S[c.source]?.title,'编号 '+c.code,c.page?'PDF 第 '+c.page+' 页':'',S[c.source]?.url,S[c.audio]?.url?'录音：'+S[c.audio].url:''].filter(Boolean).join('；')}
 // Parallel lexical alternatives recorded together; spaces elsewhere retain their phrase meaning.

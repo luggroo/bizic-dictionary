@@ -107,6 +107,8 @@ var UI_TRANSLATIONS={
  "第 {page} 页": "Page {page}",
  "中国语保 · {location}": "Yubao · {location}",
  "例句": "Example sentences",
+ "原记音": "Original notation",
+ "同音词": "Homophones",
  "土家语，{location}": "Tujia, {location}",
  "土家语": "Tujia",
  "中国语保 · 例句 {number}": "Yubao · Sentence {number}",

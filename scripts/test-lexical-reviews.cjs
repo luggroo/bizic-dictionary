@@ -22,7 +22,10 @@ const run=s=>vm.runInContext(s,ctx);
   const w=get(id);assert(w,id+' missing');ctx.w=w;
   assert(run('WordClasses.ids(w)').includes(category),id+' category');classified++;
  }
- assert.equal(classified,11518);assert.equal(data.words.length,16577);
+ assert.equal(classified,11518);
+ // Additional dictionary sources can add entries while the reviewed baseline
+ // and all of its source evidence must remain available.
+ assert(data.words.length>=16577,'reviewed vocabulary must not shrink when sources are imported');
  const check=(id,category)=>{ctx.w=get(id);assert(run('WordClasses.ids(w)').includes(category),id);};
  for(const point of ['60757','60756','60823','60824']){
   for(const number of ['1073','1074','1075'])check('yubao-'+point+'-v-'+number,'numeral');

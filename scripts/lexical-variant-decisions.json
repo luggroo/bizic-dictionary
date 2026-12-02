@@ -1,0 +1,96 @@
+{
+  "merge": {
+    "01": [
+      "han-tujia-278-ee44f96daa5b05",
+      "w1745"
+    ],
+    "02": [
+      "han-tujia-486-7d18158cc0942a",
+      "yubao-60757-v-0596"
+    ],
+    "03": [
+      "w2166",
+      "han-tujia-618-b4ed2081da49aa"
+    ],
+    "04": [
+      "stedt-rn-289234",
+      "han-tujia-441-8749db0c67d3cf"
+    ],
+    "05": [
+      "w3596",
+      "han-tujia-145-377b035d9062a3"
+    ],
+    "07": [
+      "stedt-rn-288705",
+      "han-tujia-203-8399ccc8b02373"
+    ],
+    "08": [
+      "stedt-rn-391017",
+      "han-tujia-314-813f3face7dd2b",
+      "han-tujia-679-4c58656f7c5299"
+    ],
+    "09": [
+      "w684",
+      "han-tujia-134-5c220d2aa18ef2",
+      "han-tujia-84-ca5cb19cf7fe03"
+    ],
+    "10": [
+      "w1962",
+      "han-tujia-243-b7dae2252a6c8c",
+      "han-tujia-491-4c1cc22cb5902d",
+      "han-tujia-491-ea5024a18a2e93",
+      "han-tujia-625-0dd0dc46d59b11"
+    ],
+    "11": [
+      "stedt-rn-127254",
+      "han-tujia-722-202feaf36a71fe"
+    ],
+    "12": [
+      "stedt-rn-289107",
+      "han-tujia-22-1c030335611f98"
+    ],
+    "13": [
+      "w1827",
+      "han-tujia-102-36262130648971",
+      "han-tujia-249-0517de55b90731"
+    ],
+    "14": [
+      "w1489",
+      "han-tujia-528-d0aff5d304bd55"
+    ],
+    "15": [
+      "w447",
+      "han-tujia-77-1657019c237307"
+    ],
+    "16": [
+      "stedt-rn-127279",
+      "han-tujia-658-c18abd0c56641b"
+    ],
+    "17": [
+      "han-tujia-278-ee44f96daa5b05",
+      "yubao-60823-v-2334"
+    ],
+    "18": [
+      "han-tujia-35-f7ae50de0e10e8",
+      "yubao-60756-v-2516"
+    ],
+    "19": [
+      "han-tujia-435-036eba511eaf8f",
+      "yubao-60823-v-1282"
+    ],
+    "20": [
+      "han-tujia-306-ec863b3ed89dc9",
+      "yubao-60824-v-2903"
+    ],
+    "21": [
+      "yubao-60757-v-1686",
+      "han-tujia-307-fcf9b6fc59c929"
+    ]
+  },
+  "separate": {
+    "06": [
+      "han-tujia-278-ee44f96daa5b05",
+      "han-tujia-324-b757f55ce335af"
+    ]
+  }
+}

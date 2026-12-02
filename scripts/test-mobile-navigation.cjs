@@ -293,8 +293,16 @@ async function main(){
   await voicePanel.waitFor({state:'visible'});
   assert.equal(await frame.locator('#voiceMode').count(),0);
   assert.equal(await voicePanel.locator('#voiceRecord').isEnabled(),true);
-  await frame.locator('#result').click();
-  const startingNote=await frame.locator('#result').textContent();
+  const note=frame.locator('#result');
+  await note.evaluate(async el=>{
+   const deadline=performance.now()+30000;
+   while(!Object.getOwnPropertyDescriptor(el,'value')?.set){
+    if(performance.now()>=deadline)throw Error('Keyboard note editor did not initialize');
+    await new Promise(done=>setTimeout(done,25));
+   }
+   el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await note.click();
   await frame.locator('#keys [data-letter="g"]').click();
   assert.equal(await frame.locator('.pending-text').textContent(),'g');
   const glyphFits=await frame.locator('#keyboardPanel').evaluate(async panel=>{
@@ -324,7 +332,7 @@ async function main(){
   await frame.locator('#draft').press('1');
   assert.match(await frame.locator('#result').textContent(),/à$/u);
   await frame.locator('#noteBackspace').click();
-  assert.equal(await frame.locator('#result').textContent(),startingNote);
+  assert.equal(await note.textContent(),'');
   await frame.locator('#ipaMode').click();
   assert.equal(await voicePanel.isVisible(),true);
   await frame.locator('#ipa-shortcuts').setChecked(false);
