@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.metadata.outputs.version }}
+      version-code: ${{ steps.metadata.outputs.version-code }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,9 +66,12 @@ jobs:
           done
           for apk in unsigned/*.apk; do diff <(head -1 unsigned/academy-handwriting.apk.manifest) <(head -1 "$apk.manifest"); done
           version=$(sed -n "1s/.* versionName='\([^']*\)'.*/\1/p" unsigned/academy-handwriting.apk.manifest)
+          version_code=$(sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p" unsigned/academy-handwriting.apk.manifest)
           [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          [[ "$version_code" =~ ^[1-9][0-9]*$ ]]
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then [[ "$GITHUB_REF_NAME" == "v$version" ]]; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version-code=$version_code" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-release
@@ -136,6 +140,8 @@ jobs:
           echo 'a637bfc0f10154bf639e06e0188acb1f896c1d92b37fd935c3fe69c369f0fdce  old/tujia-keyboard-0.3.6-no-handwriting.apk' | sha256sum -c
           gh release download v0.4.3 --repo "$GITHUB_REPOSITORY" --pattern 'bizic-cipu-0.4.3-keyboard-typing.apk' --dir old
           echo '53758397664f4a132e0b346b8c1738f5e024ee3fb2db3e32d2a6114330717599  old/bizic-cipu-0.4.3-keyboard-typing.apk' | sha256sum -c
+          gh release download v0.4.4 --repo "$GITHUB_REPOSITORY" --pattern 'bizic-cipu-0.4.4-keyboard-typing.apk' --dir old
+          echo 'df2f6b5d181794c2ca6af4761b7127f9530ce1b5dc0655a07f521d7230424129  old/bizic-cipu-0.4.4-keyboard-typing.apk' | sha256sum -c
           (cd signed && sha256sum -c SHA256SUMS)
       - uses: actions/setup-java@v4
         with:
@@ -153,6 +159,7 @@ jobs:
       - name: Verify signed upgrades and visible Han-mode drafts
         env:
           VERSION: ${{ needs.build.outputs.version }}
+          VERSION_CODE: ${{ needs.build.outputs.version-code }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api-level }}

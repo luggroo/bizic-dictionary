@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run only on an isolated Android emulator: this removes the test package.
 set -euo pipefail
+: "${VERSION_CODE:?Set VERSION_CODE from the candidate APK manifest}"
 pkg=biz.tujia.ime
 ime="$pkg/.TujiaIme"
 adb shell input keyevent KEYCODE_WAKEUP
@@ -30,6 +31,6 @@ for old_apk in old/*.apk; do
       exit 1
     fi
     package_info=$(adb shell dumpsys package "$pkg")
-    grep -q 'versionCode=19 ' <<< "$package_info"
+    grep -Fq "versionCode=$VERSION_CODE " <<< "$package_info"
   done
 done
