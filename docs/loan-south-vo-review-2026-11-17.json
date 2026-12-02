@@ -8774,7 +8774,7 @@
         }
       ],
       "syllables": 2,
-      "loanScope": "component",
+      "loanScope": "unclassified",
       "borrowedForms": [
         {
           "ipa": "ta⁵⁵xa⁵⁵",
@@ -8787,7 +8787,7 @@
       ],
       "stage": "combination",
       "datasetId": "north-vo-loans-e7fb85d-4b56771-v1",
-      "decision": "loan",
+      "decision": "unclassified",
       "note": {
         "id": "chinese-loan-reviewed-yubao-60756-v-0863",
         "wordIds": [
@@ -8853,7 +8853,7 @@
         }
       ],
       "syllables": 2,
-      "loanScope": "component",
+      "loanScope": "unclassified",
       "borrowedForms": [
         {
           "ipa": "ta⁵⁵xa⁵⁵",
@@ -8866,7 +8866,7 @@
       ],
       "stage": "combination",
       "datasetId": "north-vo-loans-e7fb85d-4b56771-v1",
-      "decision": "loan",
+      "decision": "unclassified",
       "note": {
         "id": "chinese-loan-reviewed-yubao-60823-v-0863",
         "wordIds": [
