@@ -36,10 +36,10 @@
 | C++17、JNI、WASM 和 Swift | 本地原生引擎测试通过；WASM 字节与 0.4.6 相同，SHA-256 为 `ac1b5638b3cb403247ca3d1af1698c076faac31644b8269be4c371de4b890f92`。完整解压浏览器包一致。Swift 12 项在 Linux 和 macOS 通过 |
 | 网站界面 | 静态读取、站点地图 13,192 个链接、移动导航、Web 键盘及转换器均有通过记录。词条 w1392 的 390px 和 1280px 弹窗分别与归并后的上游截图逐像素一致。桌面整屏背景在基线的连续截图之间也会变化 |
 | Android 构建 | 四个 release 变体在本地构建，包体、模型、原生库、启动入口及权限已核对。托管 APK、lint、读本与浏览器引擎作业通过；33 项 Python 资产和数据测试通过 |
-| Android 升级 | API 28 和 35 用同一张临时测试证书从 0.4.6 源码构建的旧版覆盖升级至候选。验证用户词频、偏好、诊断记录，以及系统启用并选中的 IME。API 35 还通过真实键盘界面学习了自造词，升级后可继续选词并打出保存的叶氏拼音。正式签名包升级须由受信任发布作业验证 |
+| Android 升级 | API 28 和 35 用同一张临时测试证书从 0.4.6 源码构建的旧版覆盖升级至候选。验证用户词频、偏好、诊断记录，以及系统启用并选中的 IME。API 28 和 35 还通过真实键盘界面学习了自造词，升级后可继续选词并打出保存的叶氏拼音。正式签名包升级须由受信任发布作业验证 |
 | Android 输入流程 | API 24、28、35 安装成功并能实际编辑。旧测试预期手写「三」自动输出 sangx，设备输出 sanx。发行版的手写声调表列出 sanx、sanv、sanr、sanf；在 API 28 上，已签名的 0.4.6 公开 APK 也实际输出 sanx，复现了同一个旧断言失败 |
 
-[跨平台构建及升级记录](https://github.com/luggroo/bizic-dictionary/actions/runs/46934834301) · [原版 APK 对照](https://github.com/luggroo/bizic-dictionary/actions/runs/46935134248) · [更新后设备测试](https://github.com/luggroo/bizic-dictionary/actions/runs/46935246725)
+[升级后实际输入与个人词库](https://github.com/luggroo/bizic-dictionary/actions/runs/46941652415) · [跨平台构建及升级记录](https://github.com/luggroo/bizic-dictionary/actions/runs/46934834301) · [原版 APK 对照](https://github.com/luggroo/bizic-dictionary/actions/runs/46935134248) · [更新后设备测试](https://github.com/luggroo/bizic-dictionary/actions/runs/46935246725)
 
 66 个网站准备及测试步骤也在迁移前后进行了对照。补充脚本仍有既有失败，涉及旧 VM/DOM 测试环境（cleanup-equivalence、grammar-pages、share-links）、旧 Chromium 启动测试的等待超时，以及 han-tujia-import、loanword-browser、loanword-spelling-browser、spelling-display、typography 的断言。后者中包括借词分类 mixed/whole、wótú/wótū 的拼写及 9/7 个排版元素。独立的 Playwright 语法滚动已通过。龙山版本的通用离线读本在 Chromium 中完成全套导航、读词、语法、语料、记音和设置测试，共加载 138 个本地资源，外部请求、缺失文件、JS 和 CSP 错误均为零。上述失败继续单列，语言审订保持原样。
 
