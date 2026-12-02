@@ -31,6 +31,14 @@ const plain=x=>JSON.parse(JSON.stringify(x));
   else{assert.equal(w.zh,r.zh,d.id+' display Chinese');assert.equal(w.en,r.en,d.id+' display English');}
   const actualIPA=Array.from(c.wordIPA(w));
   const expectedIPA=d.originalIPA.map(ipa=>{
+   const witness=w.attestations?.find(a=>a.id===d.id);
+   if(witness?.source==='stedt-cb523fc3dc'&&witness.dialect==='南部'&&/h̄|ẖ|ẖ/u.test(ipa)){
+    const display=ipa.normalize('NFC').replace(/h̄|ẖ/gu,'ħ');
+    assert.equal(witness.originalTerm,ipa,d.id+' original source transcription');
+    assert.equal(witness.term,display,d.id+' normalized southern attestation');
+    assert(w.notations.ipa.some(n=>n.text===display&&n.originalTexts?.includes(ipa)),d.id+' linked original IPA');
+    return display;
+   }
    const canonical=c.normalizeIPA(ipa),brassett=c.normalizeIPA(ipa,{brassett:true});
    return w.notations?.brassett?.length&&actualIPA.includes(brassett)?brassett:canonical;
   });
