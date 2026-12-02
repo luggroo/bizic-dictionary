@@ -133,6 +133,13 @@ function mergeDictionaryWords(data){
   }
   data.words=activeWords();
   for(const w of data.words){
+   const recorded=typeof LONGSHAN_RECORDED_TONES==='undefined'?null:LONGSHAN_RECORDED_TONES[w.id];
+   if(recorded){
+    const roles=w.lexicalToneVariants||{};
+    const assigned=new Set([...(roles.underlying||[]),...(roles.surface||[])]);
+    const alternatives=unique([...(roles.recorded||[]),...recorded]).filter(form=>!assigned.has(form));
+    if(alternatives.length)w.lexicalToneVariants={...roles,recorded:alternatives};
+   }
    const reviewed=SEMANTIC_GLOSS_ORDERS[w.id];
    if(reviewed){
     const original=dictionaryGlosses([w.zh],'zh');

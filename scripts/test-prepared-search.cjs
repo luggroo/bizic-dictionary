@@ -3,6 +3,15 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const read=n=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared',n+'.json.gz'))));
 const core=read('core');
+const salt=read('entries/stedt-rn-288774');
+assert.equal(core.wordAliases['stedt-rn-348156'],salt.id,'Longshan salt variants resolve to one entry');
+const saltIPA=core.words.find(w=>w.id===salt.id)._ipa;
+for(const ipa of ['la²⁴pu⁵⁵','la³⁵pu³⁵','la³⁵pu⁵⁵','la⁵⁵pu⁵⁵'])assert(saltIPA.includes(ipa),ipa);
+assert(salt.attestations.some(a=>a.id==='stedt-rn-348156'),'salt preserves the original source record');
+assert(core.words.some(w=>w.id==='yubao-60756-v-0418'),'Yangchao salt retains its own entry');
+const fire=read('entries/w1544');
+const recordedTones=Object.values(fire.lexicalToneVariants).flat().map(s=>s.replace(/\s+/g,''));
+assert(recordedTones.includes('mivtuf')&&recordedTones.includes('mixtuf'),'x/v source forms remain visible on one entry');
 const fullWords=fs.readdirSync(path.join(root,'prepared')).filter(n=>/^words-\d+\.json.gz$/.test(n)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))).flatMap(n=>read(n.replace('.json.gz','')));
 function context(data,compact=false){
  const ctx=vm.createContext({console,URL,URLSearchParams,Map,Set,window:{addEventListener(){}},localStorage:{getItem:()=>null},document:{addEventListener(){}}});

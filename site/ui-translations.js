@@ -2121,6 +2121,8 @@ var UI_TRANSLATIONS=Object.assign(globalThis.UI_TRANSLATIONS||{},{
   "知识检索": "Search",
   "· 土家语知识索引": "· Tujia Language Library",
   "打开来源原件 ↗": "Open original source ↗",
+  "打开原书 ↗": "Open the original book ↗",
+  "打开校订词表 ↗": "Open the reviewed word list ↗",
   "复制引用": "Copy citation",
   "查找同义词": "Find synonyms",
   "出处与原记音": "Sources and original notation",
