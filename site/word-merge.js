@@ -162,6 +162,35 @@ function mergeDictionaryWords(data){
    }
   }
  }
+ // Match after the editorial groups have settled. A former Wanmipo ID may
+ // now denote a multi-variety entry and must never be a target for this book.
+ const bookWords=data.words.filter(w=>w.id.startsWith('baojing-shilu-'));
+ if(bookWords.length){
+  const matchKey=w=>{
+   const forms=w.notations?.ye||[];
+   if(forms.length!==1||!forms[0].accent||forms[0].ambiguous)return null;
+   const compact=text=>text.normalize('NFC').replace(/[\s'’]/gu,'');
+   return JSON.stringify([w.zh,compact(forms[0].text),compact(forms[0].accent)]);
+  };
+  const targets=new Map();
+  for(const w of data.words){
+   if(w.sourceIds?.length!==1||w.sourceIds[0]!=='yubao-60823')continue;
+   const key=matchKey(w);
+   if(key)targets.set(key,targets.has(key)?null:w.id);
+  }
+  const matches=new Map();
+  for(const w of bookWords){
+   const target=targets.get(matchKey(w));
+   if(!target)continue;
+   if(!matches.has(target))matches.set(target,[target]);
+   matches.get(target).push(w.id);
+  }
+  for(const ids of matches.values()){
+   mergeGroup(ids,true);
+   normalizeIPAWord(byId.get(ids[0]));
+  }
+  data.words=activeWords();
+ }
  // Resolve old aliases directly, so saved words and existing links survive.
  for(const old of Object.keys(aliases)){let id=aliases[old],seen=new Set([old]);while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id]}aliases[old]=id}
  data.wordAliases=aliases;

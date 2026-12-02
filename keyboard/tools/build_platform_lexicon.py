@@ -20,8 +20,14 @@ def generate(site, output):
         with (stage / 'northern-words.tsv').open() as stream:
             rows = list(csv.DictReader(stream, fieldnames=columns, delimiter='\t', quoting=csv.QUOTE_NONE))
 
-    # The published survey vocabulary precedes the Han–Tujia supplement in ties.
-    rows.sort(key=lambda row: row['id'].startswith('han-tujia-'))
+    # Preserve the published priority of the survey, Han–Tujia and Baojing blocks.
+    def source_priority(row):
+        ident = row['id']
+        if ident.startswith('baojing-shilu-'):
+            return 2
+        return int(ident.startswith('han-tujia-'))
+
+    rows.sort(key=source_priority)
     by_id = {row['id']: row for row in rows}
     if len(by_id) != len(rows):
         raise ValueError('Duplicate generated candidate ID')

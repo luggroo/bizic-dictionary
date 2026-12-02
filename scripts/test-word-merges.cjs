@@ -8,8 +8,17 @@ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');vm.runInContext(app.s
  await ctx.loadYubao(data);ctx.removeExcludedSource(data);ctx.initializeSemanticCategories(data.words);ctx.data=data;vm.runInContext('D=data;S=Object.fromEntries(D.sources.map(s=>[s.id,s]));',ctx);
  const assert=require('assert');const before=data.words.length;const bao=data.words.filter(w=>['yangchao','wanmipo'].includes(ctx.wordVarietyInfo(w).kind)).map(w=>w.id);
  ctx.mergeDictionaryWords(data);
- assert.equal(before-data.words.length,2137);assert.equal(new Set(data.words.map(w=>w.id)).size,data.words.length);
- assert.deepEqual(data.words.filter(w=>['yangchao','wanmipo'].includes(ctx.wordVarietyInfo(w).kind)).map(w=>w.id),bao);
+ const bookAliases=Object.entries(data.wordAliases).filter(([id])=>id.startsWith('baojing-shilu-'));
+ assert(bookAliases.length>0);
+ const merged=new Map(data.words.map(w=>[w.id,w]));
+ for(const [id,target] of bookAliases){
+  const w=merged.get(target);
+  assert(target.startsWith('yubao-60823-v-'));
+  assert.deepEqual([...w.sourceIds].sort(),['1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ','yubao-60823']);
+  assert(w.attestations.some(a=>a.id===id));
+ }
+ assert.equal(before-data.words.length,2137+bookAliases.length);assert.equal(new Set(data.words.map(w=>w.id)).size,data.words.length);
+ assert.deepEqual(data.words.filter(w=>['yangchao','wanmipo'].includes(ctx.wordVarietyInfo(w).kind)).map(w=>w.id),bao.filter(id=>!data.wordAliases[id]));
  for(const w of data.words){const ds=new Set((w.attestations||[]).map(a=>a.dialect));assert(!(ds.has('北部')&&ds.has('南部')),w.id+' mixed dialect attestations');const ipa=w.notations?.ipa||[];assert.equal(new Set(ipa.map(v=>ctx.ipaIdentity(v.text))).size,ipa.length,w.id+' duplicate IPA');for(const v of ipa)assert.equal(v.text,ctx.normalizeIPA(v.text),w.id+' noncanonical IPA');}
  const by=new Map(data.words.map(w=>[w.id,w]));assert(by.has('w1760'));assert.notEqual(data.wordAliases['w1759']||'w1759',data.wordAliases['w1758']||'w1758');
  assert.equal(ctx.dictionaryGlosses(['cut / clip / trim','clip;cut'],'en').join('; '),'cut; clip; trim');
