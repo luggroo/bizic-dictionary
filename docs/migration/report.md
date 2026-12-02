@@ -43,6 +43,8 @@
 
 66 个网站准备及测试步骤也在迁移前后进行了对照。补充脚本仍有既有失败，涉及旧 VM/DOM 测试环境（cleanup-equivalence、grammar-pages、share-links）、旧 Chromium 启动测试的等待超时，以及 han-tujia-import、loanword-browser、loanword-spelling-browser、spelling-display、typography 的断言。后者中包括借词分类 mixed/whole、wótú/wótū 的拼写及 9/7 个排版元素。独立的 Playwright 语法滚动已通过。龙山版本的通用离线读本在 Chromium 中完成全套导航、读词、语法、语料、记音和设置测试，共加载 138 个本地资源，外部请求、缺失文件、JS 和 CSP 错误均为零。上述失败继续单列，语言审订保持原样。
 
+词典 #22 将南部 Tian 86 来源中相应的记号统一显示为 ħ，并保留原始记音。网站和 Android 的 IPA 补全表逐字节相同。迁移分支已用更新后的数据重新生成学堂读本并通过同步检查。旧键盘配套分支的手写版和打字版 release 构建均已通过。[词典 #22](https://github.com/luggroo/bizic-dictionary/pull/22) · [键盘 #89](https://github.com/luggroo/bizic-keyboard/pull/89)
+
 ## APK、签名及发布
 
 下表以字节计。0.4.6 为从公开发行页下载的签名包，0.4.7 为 `5a2c1e5` 本地构建的未签名候选（versionCode 22，上一版为 21）。签名及打包元数据影响最终下载大小。
@@ -75,3 +77,5 @@ API 24、28、35 的真实 WebView 均已在飞行模式下运行学堂，检查
 | 预测数据 | 已复现发行版音节二元表。重新训练的预测样本产生不同的排序，原有排序与人工数据继续随版本固定。完整替换依赖历史示例数据的导入器、采用新一轮训练结果，需要单独核对预测质量 |
 | 切换 | 词典主分支继续独立部署 tujia.biz，迁移分支尚未部署。合并、原证书发行、仓库更名及旧键盘 README 和工作流切换均须在相应关键验证成功后执行。更名时须核对 Pages 自定义域名、译者定时任务中的仓库/API 地址、原始文件地址和发布凭据；保留原仓库名的 GitHub 重定向。当前名称可用性检查未找到公开的 luggroo/bizic-platform 仓库，更名前应复查；仓库所有者也可在 Settings → General → Repository name 中输入 bizic-platform 并选择 Rename |
 
+
+0.4.7 正式上线并核实原地址可下载四种 APK 后，合并旧仓库的退役 PR。届时 `bizic-keyboard` 默认分支只保留指向 Releases 和开发仓库的 README；后续版本由主项目发布到同一地址。Git 历史、标签、已发布附件和实验语音分支继续保留。[旧仓库退役 PR #88](https://github.com/luggroo/bizic-keyboard/pull/88)
