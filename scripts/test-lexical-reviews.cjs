@@ -35,7 +35,7 @@ const run=s=>vm.runInContext(s,ctx);
  }
  check('w17','affix.suffix.verbal');check('yubao-60757-v-0273','phrase.verb');
  check('w2192','property');assert.equal(get('w2192').zh,'怀孕');assert.equal(get('w419').zh,'水沸');assert.equal(get('w1236').zh,'裂开');
- assert.equal(get('stedt-rn-454490').zh,'酒壶');assert.equal(get('stedt-rn-127290').zh,'拃');
+ assert(get('stedt-rn-454490').zh.split('; ').includes('酒壶'));assert.equal(get('stedt-rn-127290').zh,'拃');
  for(const id of ['yubao-60756-v-1122','yubao-60823-v-1122']){check(id,'phrase.quantity');assert.equal(get(id).zh,'一点');}
  for(const id of ['yubao-60757-v-1140','yubao-60757-v-1080']){ctx.w=get(id);assert(!run('WordClasses.ids(w)').includes('pronoun'));assert(!run('WordClasses.ids(w)').includes('numeral'));}
  let boundaries=0;

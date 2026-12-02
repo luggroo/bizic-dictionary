@@ -131,23 +131,29 @@ function mergeDictionaryWords(data){
    const word=byId.get(ids[0]);
    if(word)normalizeIPAWord(word);
   }
+ }
+ // Longshan homophones/variants merge when they represent the same Tujia lexeme
+ // (synonymous or co-extensive senses); distinct homophones keep separate entries.
+ mergeLongshanSpellingGroups(data,mergeGroup,activeWords,normalizeIPAWord);
+ if(typeof SEMANTIC_ENTRY_GROUPS!=='undefined'||typeof LONGSHAN_SENSE_GROUPS!=='undefined'){
   data.words=activeWords();
   for(const w of data.words){
-   const recorded=typeof LONGSHAN_RECORDED_TONES==='undefined'?null:LONGSHAN_RECORDED_TONES[w.id];
-   if(recorded){
+   const memberIds=[w.id,...(w.mergedWordIds||[])];
+   const recorded=typeof LONGSHAN_RECORDED_TONES==='undefined'?null:unique(memberIds.flatMap(id=>LONGSHAN_RECORDED_TONES[id]||[]));
+   if(recorded?.length){
     const roles=w.lexicalToneVariants||{};
     const assigned=new Set([...(roles.underlying||[]),...(roles.surface||[])]);
     const alternatives=unique([...(roles.recorded||[]),...recorded]).filter(form=>!assigned.has(form));
     if(alternatives.length)w.lexicalToneVariants={...roles,recorded:alternatives};
    }
-   const reviewed=SEMANTIC_GLOSS_ORDERS[w.id];
-   if(reviewed){
+   const reviewedIds=typeof SEMANTIC_GLOSS_ORDERS==='undefined'?[]:memberIds.filter(id=>Object.hasOwn(SEMANTIC_GLOSS_ORDERS,id));
+   if(reviewedIds.length){
     const original=dictionaryGlosses([w.zh],'zh');
-    const added=EDITORIAL_GLOSS_ADDITIONS[w.id];
-    const available=new Set(added?[...original,added]:original);
-    const order=reviewed.filter(g=>available.has(g));
+    const additions=typeof EDITORIAL_GLOSS_ADDITIONS==='undefined'?[]:unique(memberIds.map(id=>EDITORIAL_GLOSS_ADDITIONS[id]));
+    const available=new Set([...original,...additions]);
+    const order=unique(reviewedIds.flatMap(id=>SEMANTIC_GLOSS_ORDERS[id])).filter(g=>available.has(g));
     w.zh=dictionaryGlosses([...order,...original],'zh').join('; ');
-    if(added)w.editorialGlossAdditions=[added];
+    if(additions.length)w.editorialGlossAdditions=additions;
    }
    if(w.senses?.length>1){
     const priority=new Map(dictionaryGlosses([w.zh],'zh').map((g,i)=>[g,i]));
@@ -162,4 +168,48 @@ function mergeDictionaryWords(data){
  for(const w of data.words){
   if(w.homophoneIds)w.homophoneIds=unique(w.homophoneIds.map(id=>aliases[id]||id)).filter(id=>id!==w.id&&byId.has(id)&&!removed.has(id));
  }
+}
+// Groups Longshan words by normalized Ye spelling (tone letter included; hyphens
+// and spaces ignored), whatever their IPA. A word that only has IPA
+// joins the single group with that IPA, if there is exactly one.
+function longshanSpellingGroups(words){
+ // Tone letters x (55) and v (53/51) alternate, so they count as one tone. A tone
+ // letter follows a vowel, n or g; an initial x follows a tone letter, h or nothing.
+ const spelling=text=>String(text||'').normalize('NFC').toLowerCase().replace(/[\s\-◦｜|·]/g,'').replace(/([aeiouüyw\u0300-\u036fng])x/g,'$1v');
+ const sound=text=>ipaIdentity(String(text||'')).replace(/[\s\-◦｜|·]/g,'');
+ const parent=new Map(words.map(w=>[w.id,w.id]));
+ const find=id=>{while(parent.get(id)!==id){parent.set(id,parent.get(parent.get(id)));id=parent.get(id)}return id};
+ const join=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(b,a)};
+ const owner=new Map(),soundless=[],bySound=new Map();
+ for(const w of words){
+  const ipa=[...new Set((w.notations?.ipa||[]).map(v=>sound(v.text)).filter(Boolean))];
+  const ye=(w.notations?.ye||[]).filter(v=>v.text&&!v.ambiguous);
+  if(!ipa.length)continue;
+  if(!ye.length){soundless.push([w,ipa]);continue;}
+  // The spelling alone identifies the form; IPA variants of one spelling belong together.
+  for(const spell of ye){
+   const key=spelling(spell.text);
+   if(owner.has(key))join(owner.get(key),w.id);else owner.set(key,w.id);
+  }
+  for(const form of ipa){if(!bySound.has(form))bySound.set(form,new Set());bySound.get(form).add(w.id);}
+ }
+ // IPA-only words: attach where the sound belongs to one spelling group.
+ for(const [w,ipa] of soundless){
+  for(const form of ipa){
+   const roots=new Set([...(bySound.get(form)||[])].map(find));
+   if(roots.size===1)join([...roots][0],w.id);
+   else if(!roots.size){const key='|'+form;if(owner.has(key))join(owner.get(key),w.id);else owner.set(key,w.id);}
+  }
+ }
+ const groups=new Map(),order=new Map(words.map((w,i)=>[w.id,i]));
+ for(const w of words){const root=find(w.id);if(!groups.has(root))groups.set(root,[]);groups.get(root).push(w.id)}
+ return [...groups.values()].filter(ids=>ids.length>1).map(ids=>ids.sort((a,b)=>order.get(a)-order.get(b)));
+}
+// Applies the reviewed same-form synonym groups (scripts/build-longshan-sense-groups.cjs).
+function mergeLongshanSpellingGroups(data,mergeGroup,activeWords,normalizeWord){
+ if(typeof LONGSHAN_SENSE_GROUPS==='undefined')return;
+ for(const ids of LONGSHAN_SENSE_GROUPS)mergeGroup(ids,true);
+ const heads=new Set(LONGSHAN_SENSE_GROUPS.map(ids=>ids[0]));
+ data.words=activeWords();
+ for(const w of data.words)if(heads.has(w.id))normalizeWord(w);
 }

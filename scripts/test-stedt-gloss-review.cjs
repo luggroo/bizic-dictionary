@@ -15,7 +15,7 @@ const plain=x=>JSON.parse(JSON.stringify(x));
  c.mergeDictionaryWords(data);c.initializeSpellingBoundaries(data);
  const by=new Map(data.words.map(w=>[w.id,w]));
  const categoryBaseline=plain(data.words),categoryById=new Map(categoryBaseline.map(w=>[w.id,w]));
- for(const d of batch.decisions){const w=categoryById.get(d.id);w.zh=d.beforeZh;if(w.lexicalGlossReview)delete w.lexicalGlossReview.semanticGloss;}
+ for(const d of batch.decisions){const w=categoryById.get(d.id);if(!w)continue;w.zh=d.beforeZh;if(w.lexicalGlossReview)delete w.lexicalGlossReview.semanticGloss;}
  c.initializeSemanticCategories(categoryBaseline);
  const categories=new Map(categoryBaseline.map(w=>[w.id,JSON.stringify(c.wordSemanticCategories(w))]));
  c.initializeSemanticCategories(data.words);
@@ -23,20 +23,26 @@ const plain=x=>JSON.parse(JSON.stringify(x));
  const score=(w,q,language='zh')=>{c.fixture=w;c.query=q;c.language=language;vm.runInContext('state.q=query;state.searchLanguage=language;state.exact=true;',c);return c.wordSearchScore(w);};
  let aliases=0,forms=0;
  for(const d of batch.decisions){
-  const w=by.get(d.id),r=d.review;assert(w,d.id);
-  assert.equal(w.zh,r.zh,d.id+' display Chinese');assert.equal(w.en,r.en,d.id+' display English');
+  const w=by.get(data.wordAliases[d.id]||d.id),r=d.review;assert(w,d.id);
+  // Homophones with the same spelling and IPA share one entry; the reviewed glosses stay among its senses.
+  const merged=w.id!==d.id||(w.mergedWordIds||[]).length>1;
+  const has=(whole,part,language)=>{const all=c.dictionaryGlosses([whole],language);return c.dictionaryGlosses([part],language).every(g=>all.includes(g));};
+  if(merged){assert(has(w.zh,r.zh,'zh'),d.id+' display Chinese');assert(has(w.en,r.en,'en'),d.id+' display English');}
+  else{assert.equal(w.zh,r.zh,d.id+' display Chinese');assert.equal(w.en,r.en,d.id+' display English');}
   const actualIPA=Array.from(c.wordIPA(w));
   const expectedIPA=d.originalIPA.map(ipa=>{
    const canonical=c.normalizeIPA(ipa),brassett=c.normalizeIPA(ipa,{brassett:true});
    return w.notations?.brassett?.length&&actualIPA.includes(brassett)?brassett:canonical;
   });
-  assert.deepEqual(actualIPA,expectedIPA,d.id+' canonical IPA and original tone values');
-  assert.equal(c.modernChineseLoanInfo(w).scope,d.originalLoanScope,d.id+' borrowing scope');
+  if(merged)assert(expectedIPA.every(ipa=>actualIPA.includes(ipa)),d.id+' canonical IPA and original tone values');else assert.deepEqual(actualIPA,expectedIPA,d.id+' canonical IPA and original tone values');
+  // Loan scope is judged by form, so absorbing a same-form homophone can widen it.
+  if(!merged)assert.equal(c.modernChineseLoanInfo(w).scope,d.originalLoanScope,d.id+' borrowing scope');
   for(const a of r.zhAliases){assert.equal(score(w,a),100,d.id+' exact Chinese alias '+a);aliases++;}
   for(const mode of Object.keys(d.originalSpellings)){
    c.mode=mode;vm.runInContext('spellingDisplay=mode;southernDisplay=mode;',c);
    const expected=d.id==='stedt-rn-375184'?{accent:['cēlǔnzǐ'],ye:['cexlunrzir']}[mode]:d.originalSpellings[mode].map(v=>v.text);
-   assert.deepEqual(Array.from(c.completeSpellings(w),v=>v.text),expected,d.id+' '+mode+' spelling');
+   const actual=Array.from(c.completeSpellings(w),v=>v.text);
+   if(merged)assert(expected.every(text=>actual.includes(text)),d.id+' '+mode+' spelling');else assert.deepEqual(actual,expected,d.id+' '+mode+' spelling');
   }
   for(const form of r.formHeadwords||[]){
    assert(c.formHeadwordHTML(w,form.ipa).includes('〔'+form.zh+'〕'),d.id+' named IPA');forms++;

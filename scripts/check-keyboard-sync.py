@@ -38,7 +38,7 @@ SITE_FILES = (
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
     'lexical-reviews.js', 'spelling-boundaries.js', 'word-merge.js',
-    'han-tujia-cross-source-groups.js', 'lexical-variant-groups.js', 'semantic-gloss-reviews.js',
+    'han-tujia-cross-source-groups.js', 'lexical-variant-groups.js', 'semantic-gloss-reviews.js','longshan-sense-groups.js',
     *(f'spelling-converter/{name}' for name in CONVERTER_FILES),
 )
 
