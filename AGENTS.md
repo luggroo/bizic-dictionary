@@ -27,3 +27,23 @@ Write all public website content for people reading and learning about Tujia.
 # Input method and dictionary synchronization
 
 Follow docs/input-method-sync.md when changing the website keyboard or linguistic data. Keep luggroo/bizic-keyboard and this repository synchronized in the same task, including offline learning assets where affected. Run the corresponding checks and record the paired revisions.
+
+# Platform development
+
+The reviewed dictionary, corpus, notation profiles and lexical decisions under
+`site/` supply linguistic evidence for every reader and input product. Preserve
+canonical IDs, legacy aliases, source IDs, original transcriptions, dialects,
+examples and citations. Resolve disagreements from reviewed sources. Keep
+ranking, fuzzy search, Han recommendations and Android presentation policies
+in their product modules.
+
+Change each shared implementation at its source. Generate runtime indexes,
+converter rules, browser engine bundles and offline snapshots with the
+documented tools. Inspect the resulting changes and test every consuming
+platform. When one case fails, check other cases governed by the same rule.
+
+The keyboard package owns the portable C++17 engine and the native Android
+and Swift adapters. Preserve the IME service, signing certificate, application
+ID, increasing release code, stored user data, offline manifest, separate reader
+process and restricted local WebView origin. Keep signing in trusted release
+jobs. Website deployment, application distribution and rollback run independently.

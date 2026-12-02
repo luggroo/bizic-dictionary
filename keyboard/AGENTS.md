@@ -1,3 +1,5 @@
-# Input method and website
-
-Follow the synchronization protocol in docs/input-method-sync.md for shared input features and dictionary data. Keep luggroo/bizic-dictionary and this repository synchronized in the same task, including the website keyboard and offline learning snapshot where affected. Run the corresponding checks and record the paired revisions.
+Follow the platform rules in ../AGENTS.md. The Android, browser and Swift
+adapters share the C++17 engine under shared/. Run tools/test-core.sh for
+engine changes. Use the integrated dictionary and its reviewed notation
+profiles for lexical imports. Preserve keyboard-specific aliases, handwriting
+data, candidate frequencies and reviewed Han forms.

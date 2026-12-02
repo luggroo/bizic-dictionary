@@ -57,7 +57,7 @@ def load_engine():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--keyboard', type=Path, required=True, help='Paired bizic-keyboard checkout')
+    parser.add_argument('--keyboard', type=Path, default=ROOT / 'keyboard', help='Integrated keyboard directory')
     parser.add_argument('--write', action='store_true', help='Write the verified synchronization manifest')
     args = parser.parse_args()
     keyboard = args.keyboard.resolve()

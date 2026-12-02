@@ -67,8 +67,7 @@ jobs:
           node scripts/test-prepared-version.cjs site
       - name: Verify keyboard and dictionary synchronization
         run: |
-          git clone --depth 1 --filter=blob:none https://github.com/luggroo/bizic-keyboard.git "$RUNNER_TEMP/bizic-keyboard-sync"
-          python3 scripts/check-keyboard-sync.py --keyboard "$RUNNER_TEMP/bizic-keyboard-sync"
+          python3 scripts/check-keyboard-sync.py
       - name: Version browser assets
         run: |
           python3 - <<'PYCODE'
