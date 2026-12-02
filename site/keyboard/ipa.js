@@ -43,7 +43,7 @@
       const letter=sounds.test(part);
       if(prev&&(letter||part==='-')) result+='[¹²³⁴⁵]*';
       if(southernH&&part==='ħ')result+='(?:ħ|h\\p{M}*)';
-      else if(southernH&&part==='ʕ')result+='(?:ʕ|h\\p{M}*(?=[iyeɪʏøɨʉ]))';
+      else if(southernH&&part==='ʕ')result+='(?:ʕ|(?:ħ|h\\p{M}*)(?=[iyeɪʏøɨʉ]))';
       else result+=escape(part);
       if(nasal && part.length===1 && 'aeiouyɑɐəɛɜɤɨɪɔʊʉɯøʌ'.includes(part)) result+='\\u0303?';
       prev=letter;
