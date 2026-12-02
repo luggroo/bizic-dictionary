@@ -4,6 +4,7 @@ import gzip
 import json
 import re
 from collections import defaultdict
+from pathlib import Path
 from zlib import crc32
 
 # Both sides use the UTF-8 CRC32 low six bits. No word or editor-text lookup.
@@ -11,6 +12,7 @@ BUCKETS = 64
 # IDs are opaque, including IDs from new sources. They never become paths.
 ID = re.compile(r"[^\s\x00-\x1f\x7f]{1,160}")
 BATCH = re.compile(r"prepared/words-([0-9]+)\.json\.gz")
+REVIEWED_LINKS = Path(__file__).resolve().parent / "data/reviewed-gloss-links.tsv"
 
 
 def entry_ranges(compressed):
@@ -121,6 +123,10 @@ def index_assets(files, words, northern):
         direct = resolve(key)
         if direct:
             return direct
+        if key in lexical:
+            linked = reviewed_links.get((key.split('@')[0], lexical[key][1]))
+            if linked:
+                return resolve(linked)
         numbered = re.fullmatch(r"(.+)@[1-9][0-9]*", key)
         if numbered and key in imported_forms and numbered[1] not in conflicts:
             return resolve(numbered[1])
@@ -129,10 +135,14 @@ def index_assets(files, words, northern):
         ethnic = re.fullmatch(r"ethnonym-(?:primary|alt)-(.+)-(bizika|bijika|mijika)", key)
         if ethnic and ethnic[1] in lexical and ethnic[1] not in conflicts:
             parent = lexical[ethnic[1]]
-            if parent[2] == lexical[key][2] == "土家族" and lexical[key][3] == ethnic[2]:
+            if ("土家族" in parent[2].split("；") and "土家族" in lexical[key][2].split("；")
+                    and lexical[key][3] == ethnic[2]):
                 return resolve(ethnic[1])
         return None
 
+    with REVIEWED_LINKS.open(encoding="utf-8", newline="") as stream:
+        reviewed_links = {(row["candidateId"], row["spelling"]): row["dictionaryId"]
+                          for row in csv.DictReader(stream, delimiter="\t")}
     targets = {key: target_for(key) for key in lexical if key not in conflicts}
     # Native Han grouping can collapse equal toneless readings and meanings.
     # A surviving representative ID need not describe all entries in that group.

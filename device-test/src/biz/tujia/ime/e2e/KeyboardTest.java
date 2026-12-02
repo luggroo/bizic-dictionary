@@ -202,7 +202,9 @@ public final class KeyboardTest extends Instrumentation {
         press("调号拼音");
         if (pollNode("联想 那，āi", false, 45_000) == null)
             throw new AssertionError("Typing starter missing after cold dictionary initialization: " + visibleControls());
-        waitForNode("联想 我，ngá", false);
+        Card firstPerson = card("联想 我，ngá");
+        if (!firstPerson.lines.equals(Arrays.asList("我", "ngá")))
+            throw new AssertionError("Unexpected first-person prediction: " + firstPerson.lines);
         waitForNode("下一音节 gó", false);
         waitForNode("下一音节 ní", false);
         press("手写");
@@ -913,11 +915,14 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "ngaf yer ");
         type("pifpav");
         press("空格");
-        expectText(host.first, "ngaf yer pifpav ");
+        expectText(host.first, "ngaf yer pif pav ");
+        type("pifpaqq");
+        press("空格");
+        expectText(host.first, "ngaf yer pif pav pifpaqq ");
         press("调号拼音");
         type("bizika");
         press("空格");
-        expectText(host.first, "ngaf yer pifpav bízīkǎ ");
+        expectText(host.first, "ngaf yer pif pav pifpaqq bízīkǎ ");
     }
 
     private void checkPersonalIpa(String prefix, String word, boolean available) {
@@ -2842,6 +2847,9 @@ public final class KeyboardTest extends Instrumentation {
                 waitSelectedControl("拼音");
             }
             tapControl("设置");
+            // At larger system font sizes the output choice can be below the
+            // visible settings viewport; scroll just as a user would.
+            if (findNode(label, false) == null) scrollKeyboardTo(label, 1);
             tapControl(label);
             waitAbsent(label);
             waitSelectedControl("拼音");

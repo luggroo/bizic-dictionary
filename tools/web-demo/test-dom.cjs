@@ -84,15 +84,23 @@ click('#handMode');
 click('#kbMore');click('#menuHan');
 const cards=Array.from(d.querySelectorAll('#candidates button'));
 const matches=cards.filter(e=>e.querySelector('strong')?.textContent==='树树');
-if(matches.length!==3)throw Error('expected three distinct handwritten readings: '+matches.length);
 const shown=matches.map(e=>e.querySelector('small').textContent);
-for(const text of ['雪súsú','雪súsū','月亮sǔsǔ'])if(!shown.includes(text))throw Error('missing reading '+text+': '+shown);
-if(!cards.some(e=>e.querySelector('strong')?.textContent==='树'))throw Error('missing shorter suffix');
+// The imported dictionary also attests súsú "雪花" as a separate sense.
+const expectedReadings=['雪súsú','雪花súsú','雪súsū','月亮sǔsǔ'];
+if(matches.length!==expectedReadings.length||new Set(shown).size!==shown.length)throw Error('incorrect handwritten readings: '+shown);
+for(const text of expectedReadings)if(!shown.includes(text))throw Error('missing reading '+text+': '+shown);
 matches.find(e=>e.querySelector('small').textContent==='雪súsú').click();
 const details=d.querySelector('#readMeaning').textContent;
 if(!details.includes('súsú')||!details.includes('雪'))throw Error('missing reading details: '+details);
 click('#readBack');
 if(result.value!=='树树')throw Error('viewing a match modified the note');
+let hasShorterSuffix=false;
+for(let page=0;page<20;page++){
+  if(Array.from(d.querySelectorAll('#candidates button strong')).some(e=>e.textContent==='树')){hasShorterSuffix=true;break}
+  if(d.querySelector('#nextCandidates').disabled)break;
+  click('#nextCandidates');
+}
+if(!hasShorterSuffix)throw Error('missing shorter suffix on all candidate pages');
 for(const [form,sample] of outputs){
   result.value='前秘兹佧后';result.setSelectionRange(4,4);click('#handMode');
   candidate('秘兹佧').click();checkButtons('#readOutputs');chooseForm('#readOutputs',form);
@@ -107,7 +115,7 @@ result.value='';result.setSelectionRange(0,0);
 w.eval("acceptGlyph('斯')");
 const handCards=w.eval('candidateItems.map(c=>({form:c.form, meaning:c.meaning, roman:c.roman, source:c.source}))');
 if(result.value!=='斯')throw Error('handwritten glyph was not committed');
-if(handCards.filter(c=>c.form==='斯' && c.meaning==='肉' && c.roman==='sǐ').length!==1)throw Error('missing or duplicated 斯／肉: '+JSON.stringify(handCards));
+if(handCards.filter(c=>c.form==='斯' && c.meaning.split(/[;；]/).includes('肉') && c.roman==='sǐ').length!==1)throw Error('missing or duplicated 斯／肉: '+JSON.stringify(handCards));
 if(handCards.some(c=>c.form==='石' && c.meaning.includes('肉')))throw Error('duplicate 石／肉: '+JSON.stringify(handCards));
 const grouped=w.eval(`groupHandMatches([
   {ids:'a',length:1,meaning:'肉',short:'肉',kind:0},

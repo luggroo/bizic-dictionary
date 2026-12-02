@@ -37,12 +37,20 @@ class BaojingWords(unittest.TestCase):
                             r['diacritic'] == r['plain'] for r in self.rows))
 
     def test_ethnonym_variants(self):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+        from keyboard_gloss import ethnonym_variants, update_row
+        merged = dict(next(r for r in self.rows if r['id'] == 'w286'))
+        self.assertIn('土家族', merged['meaning'].split('；'))
+        merged['recommended'] = '其他'
+        self.assertEqual(update_row(merged)['recommended'], '秘兹佧')
+        self.assertEqual({r['recommended'] for r in ethnonym_variants(merged)}, {'币子佧', '秘基佧', '币基佧'})
         for query, expected in [('bizika', ['秘兹佧', '币子佧']),
                                 ('bijika', ['秘基佧', '币基佧']),
                                 ('mijika', ['密及佧', '秘基佧']),
                                 ('mirjirkar', ['密及佧', '秘基佧']),
                                 ('mifjixkax', ['密及佧', '秘基佧'])]:
-            self.assertEqual([c.text for c in self.full(query) if c.gloss == '土家族'], expected, query)
+            self.assertEqual([c.text for c in self.full(query) if '土家族' in c.gloss.split('；')], expected, query)
 
     def test_pinyin_deduplicates_readings_without_losing_senses(self):
         for query, style, readings in [
@@ -102,7 +110,7 @@ class BaojingWords(unittest.TestCase):
         self.assertEqual(normalize_meaning('燕子；吞咽'), '燕子；吞咽')
         self.assertEqual(normalize_meaning('雪'), '雪')
         self.assertEqual(normalize_meaning('月亮'), '月亮')
-        stones = [c for c in self.full('aba') if c.gloss == '石头']
+        stones = [c for c in self.full('aba') if c.gloss.split('；', 1)[0] == '石头']
         self.assertEqual(len(stones), 1)
 
     def test_pronouns_and_distinct_homophones(self):
@@ -110,7 +118,8 @@ class BaojingWords(unittest.TestCase):
         self.assertEqual([(c.text,c.short) for c in self.full('nif') if c.gloss == '你'], [('伲','你')])
         go = self.full('gof')
         self.assertEqual([c.text for c in go if c.gloss == '他'], ['个'])
-        self.assertTrue({('过','讨'),('过','过错')}.issubset({(c.text,c.gloss) for c in go}))
+        self.assertTrue({('过','讨'),('过','过错')}.issubset(
+            {(c.text, c.gloss.split('；', 1)[0]) for c in go}))
 
 if __name__ == '__main__':
     unittest.main()

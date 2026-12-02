@@ -130,5 +130,21 @@ class LearningSnapshotTest(unittest.TestCase):
         self.assertEqual(inventory[CATALOGUE]["sha256"], sha256(files[CATALOGUE]))
 
 
+class ReleasedDictionarySnapshotTest(unittest.TestCase):
+    def test_reviewed_glosses_are_present_in_search_and_entries(self):
+        archive = Path(__file__).resolve().parents[1] / "learning-content/learning.zip"
+        with ZipFile(archive) as bundle:
+            index = json.loads(gzip.decompress(bundle.read("prepared/word-search.json.gz")))
+            words = {word["id"]: word for word in index["words"]}
+            for ident, expected in (("w90", "外祖母"), ("w1392", "天气")):
+                with self.subTest(ident=ident):
+                    word = words[ident]
+                    self.assertEqual(word["zh"].split(";")[0].strip(), expected)
+                    path = f"prepared/words-{word['_chunk']}.json.gz"
+                    entries = json.loads(gzip.decompress(bundle.read(path)))
+                    entry = next(entry for entry in entries if entry["id"] == ident)
+                    self.assertEqual(entry["zh"], word["zh"])
+
+
 if __name__ == "__main__":
     unittest.main()

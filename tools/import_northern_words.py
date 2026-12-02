@@ -173,4 +173,8 @@ def build(site):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]))
+    site = Path(sys.argv[1])
+    build(site)
+    if (site / 'prepared/core.json.gz').exists():
+        from sync_display_glosses import sync
+        sync(site)

@@ -17,6 +17,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.demo.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +35,7 @@ jobs:
           tar -xzf onnxruntime-web-1.20.0.tgz -C onnx
           npm install --no-save --prefix "$RUNNER_TEMP/dom" jsdom@26
       - name: Build and check offline demo
+        id: demo
         run: |
           set -euo pipefail
           python3 qa/test_survey_loans.py
@@ -45,7 +48,10 @@ jobs:
           python3 tools/web-demo/embed-core.py build/input.wasm build/web/engine-data.js
           python3 tools/web-demo/embed-hand-model.py "$RUNNER_TEMP/onnx/package/dist" build/web
           node tools/web-demo/test-offline.cjs build/web "$RUNNER_TEMP/onnx/package/dist"
-          python3 tools/web-demo/package.py build/web build/artifacts --version 0.3.6
+          version=$(sed -n "s/^[[:space:]]*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          python3 tools/web-demo/package.py build/web build/artifacts --version "$version"
           NODE_PATH="$RUNNER_TEMP/dom/node_modules" node tools/web-demo/test-dom.cjs build/artifacts/index.html
       - uses: actions/upload-artifact@v4
         with:
@@ -55,7 +61,7 @@ jobs:
   publish:
     # The signed release is created by a separate workflow; do not alter the
     # previous public release while its successor is still being verified.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[publish verified v0.4.3]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[publish verified v')
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -69,10 +75,15 @@ jobs:
       - name: Update the latest release demo and checksum
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
           [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$GITHUB_SHA" ]]
           tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          if [[ "$tag" != "v$VERSION" ]]; then
+            echo "Demo version $VERSION is awaiting its signed release"
+            exit 0
+          fi
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS --dir build/artifacts
           cd build/artifacts
           python3 - <<'PY'

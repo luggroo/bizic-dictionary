@@ -81,13 +81,14 @@ void checkNasalReadings(const Lexicon& model) {
             return c.text == "输入法" && c.kind == CandidateKind::Chinese && c.consumed == editorLength(query);
         }), "Complete Chinese word for su ru fa");
     }
-    check(!offers(model.lookup("gaf", Mode::Pinyin, Orthography::Diacritic), "gá", "吃、咬", 3) &&
-          offers(model.lookup("ga", Mode::Pinyin, Orthography::Diacritic), "gá", "吃、咬", 2) &&
+    check(!offers(model.lookup("gaf", Mode::Pinyin, Orthography::Diacritic), "gá", "吃", 3) &&
+          offers(model.lookup("ga", Mode::Pinyin, Orthography::Diacritic), "gá", "吃", 2) &&
+          offers(model.lookup("ga", Mode::Pinyin, Orthography::Diacritic), "gá", "咬", 2) &&
           !tujia::matchesSpellingPrefix("gaf", "gaf", "gá", false), "Ignore Ye tone keys in marked mode");
     check(mandarin("fangan", "反感") && mandarin("fanggan", "反感") && !mandarin("fanan", "反感"),
           "Coda variation cannot remove the onset of gan");
-    check(offers(model.lookup("ga", Mode::Han), "架", "吃、咬", 2) &&
-          !offers(model.lookup("jia", Mode::Han), "架", "吃、咬", 3), "Tujia meanings belong to their actual readings");
+    check(offers(model.lookup("ga", Mode::Han), "架", "吃", 2) &&
+          !offers(model.lookup("jia", Mode::Han), "架", "吃", 3), "Tujia meanings belong to their actual readings");
     for (const std::string q : {"buoxlir", "buōlǐ"})
         check(offers(model.lookup(q, Mode::Han), "波俐", "小孩", editorLength(q)), "buo preserves the word and consumed prefix");
     check(offers(model.lookup("arkuox", Mode::Han), "吖可", "哥哥", 6), "kuo matches ko inside a word");
@@ -197,8 +198,15 @@ Candidate first(const Lexicon& lexicon, const std::string& query, Mode mode) {
 }
 
 void checkCorpus(const Lexicon& lexicon, const std::string& asset) {
-    std::istringstream rows(asset);
+    std::map<std::pair<std::string,std::string>,std::set<std::string>> attestedHan;
+    std::istringstream inventory(asset);
     std::string line, threeSyllables;
+    std::getline(inventory,line);
+    while(std::getline(inventory,line)){
+        const auto f=split(line,'\t');
+        if(f.size()>=10 && f[8]=="tujia") attestedHan[{f[1],f[3]}].insert(f[4]);
+    }
+    std::istringstream rows(asset);
     std::getline(rows, line);
     unsigned count = 0, ordinary = 0, syllables = 0;
     while (std::getline(rows, line)) {
@@ -230,11 +238,15 @@ void checkCorpus(const Lexicon& lexicon, const std::string& asset) {
             check(offers(lexicon.lookup(query, mode, form), output, meaning, editorLength(query)), id + ": " + query);
         };
         verify(Mode::Pinyin, word, word);
-        verify(Mode::Han, word, han);
+        // Equivalent rows may share a single recommended Han output. Every
+        // surviving output must be attested for this exact tone and meaning.
+        auto allowedHan = attestedHan[{word,meaning}];
+        allowedHan.insert(han);
         const auto explicitReading = lexicon.lookup(word, Mode::Han);
         const auto source = std::find_if(explicitReading.begin(), explicitReading.end(), [&](const Candidate& c) {
-            return c.text == han && c.meaning == meaning && c.consumed == editorLength(word);
+            return allowedHan.count(c.text) && c.meaning == meaning && c.consumed == editorLength(word);
         });
+        check(source != explicitReading.end(), id + ": exact written reading");
         const auto verifyHanSense = [&](const std::string& query) {
             const auto choices = lexicon.lookup(query, Mode::Han);
             check(!source->hanSenseId.empty() && std::any_of(choices.begin(), choices.end(), [&](const Candidate& c) {
@@ -278,7 +290,7 @@ void checkCorpus(const Lexicon& lexicon, const std::string& asset) {
     Candidate three = first(lexicon, fourSyllables, Mode::Han);
     check(three.text == threeSyllables && fourSyllables.substr(three.consumed) == "gaf",
           "Three-syllable head plus uncommitted suffix");
-    check(offers(lexicon.lookup(fourSyllables.substr(three.consumed), Mode::Han), "架", "吃、咬", 3),
+    check(offers(lexicon.lookup(fourSyllables.substr(three.consumed), Mode::Han), "架", "吃", 3),
           "Still offers the remaining syllable");
 }
 
@@ -296,7 +308,7 @@ void checkSentences(const Lexicon& lexicon) {
                    first(lexicon, "gaf", Mode::Han).text + "。";
     check(first(lexicon, " NGAF YER GAF。", Mode::Han).text == mealHan, "Han sentence");
     auto homophones = lexicon.lookup("jir", Mode::Han);
-    check(offers(homophones, "及", "脚", 3) && offers(homophones, "迹", "步、脚步", 3) &&
+    check(offers(homophones, "及", "脚", 3) && offers(homophones, "及", "步", 3) && offers(homophones, "及", "脚步", 3) &&
           offers(homophones, "基", "下面", 3), "Homophones remain selectable");
     auto human = lexicon.lookup("倮", Mode::Handwriting);
     check(offers(human, "lov", "人", 1) && !offers(human, "lov", "暖和", 1), "Word-specific glyph");
@@ -433,7 +445,7 @@ void checkContext(const Lexicon& lex) {
     check(lex.scoreHandwritingPrefix("波俐") == 2 && lex.scoreHandwritingPrefix("玻") > 0 &&
           lex.scoreHandwritingPrefix("波。") == 0 && lex.scoreHandwritingPrefix("") == 0, "Recognition evidence and boundaries");
     check(!lex.nextWords("w2548",han,ye).empty() && lex.nextWords("w2548",han,ye).front().lexemeIds == "w684", "Attested 饭→吃");
-    check(offers(lex.nextWords("w2548",Mode::Pinyin,marked), "gá", "吃、咬", 0), "Prediction consumes zero, uses chosen orthography");
+    check(offers(lex.nextWords("w2548",Mode::Pinyin,marked), "gá", "吃", 0), "Prediction consumes zero, uses chosen orthography");
     check(lex.nextWords("w2548 。",han,ye).empty() && lex.nextWords("unknown",han,ye).empty(), "No cross-boundary inference");
     check(lex.lookup("ngafyergaf。", Mode::Pinyin).front().lexemeIds.empty() &&
           lex.lookup("ngafyergaf", Mode::Pinyin).front().lexemeIds == "w1585 w2548 w684", "Sentence context reset after punctuation");
@@ -635,6 +647,17 @@ void checkCompactPinyinGlosses() {
     check(std::any_of(han.begin(), han.end(), [](const Candidate& c) {
         return c.meaning == "肢体、米糕、桶等的量词" && c.shortMeaning == c.meaning;
     }), "Han hints retain their longer distinct sense");
+
+    Lexicon merged(
+        "id\tword\tkey\tmeaning\trecommended\taliases\tvariants\tfrequency\tkind\tshortGloss\tplain\tdiacritic\n"
+        "a\tbaf\tba\t摸；抚摸\t巴\t\t巴\t5\ttujia\t摸\tba\tbá\n"
+        "b\tbaf\tba\t抚摸；触摸（手；面）；揉\t巴\t\t巴\t1\ttujia\t抚摸\tba\tbá\n");
+    auto matches = merged.lookup("baf", Mode::Pinyin);
+    auto combined = std::find_if(matches.begin(), matches.end(), [](const Candidate& c) {
+        return c.text == "baf" && c.consumed == 3;
+    });
+    check(combined != matches.end() && combined->meaning == "摸；抚摸；触摸（手；面）；揉",
+          "Merged pinyin meanings retain their order, distinct senses and parentheses without duplicates");
 }
 
 

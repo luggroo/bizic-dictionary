@@ -41,11 +41,13 @@ class HanSenseTest(unittest.TestCase):
         self.assertTrue(any(item.kind == 1 and item.text == '台' for item in tai))
         go = [item for item in self.model.choices('go') if item.ids and item.consumed == 2]
         self.assertEqual([item.text for item in go if item.gloss == '他'], ['个'])
-        senses = {(item.gloss, item.plain_han_loan) for item in go if item.text == '过'}
+        senses = {(item.gloss.split('；', 1)[0], item.plain_han_loan)
+                  for item in go if item.text == '过'}
         self.assertEqual(senses, {('讨', False), ('过错', True)})
         tanie = self.model.choices('tanie')
-        self.assertIn(('他捏', '后面'), {(item.text, item.gloss) for item in tanie})
-        self.assertIn(('他业', '后头'), {(item.text, item.gloss) for item in tanie})
+        first_meanings = {(item.text, item.gloss.split('；', 1)[0]) for item in tanie}
+        self.assertIn(('他捏', '后面'), first_meanings)
+        self.assertIn(('他业', '后头'), first_meanings)
 
     def test_completing_a_word_does_not_duplicate_its_sense(self):
         choices = self.model.choices('ma', op='spelling_completions')

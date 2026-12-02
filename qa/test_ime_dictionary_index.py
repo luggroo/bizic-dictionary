@@ -25,8 +25,17 @@ class ImeDictionaryIndexTest(unittest.TestCase):
             row = record(key)
             self.assertEqual((row[1], row[5], row[8]), ("w802", number, ""))
             self.assertEqual(set(row[9].split()), {"w802", "stedt-rn-427219"})
-        self.assertEqual(set(record("w688")[8].split()), {"w688", "yubao-60757-v-0229", "yubao-60823-v-0229"})
-        self.assertEqual(record("w684")[8:], ["", ""])
+        crow = record("w688")
+        self.assertEqual((crow[1], crow[8]), ("w688", ""))
+        same_article = {"w688", "yubao-60757-v-0229", "han-tujia-567-dd37367a229e88"}
+        self.assertTrue(same_article.issubset(set(crow[9].split())))
+        # The other source's reading still has its own article and witnesses.
+        self.assertNotIn("yubao-60823-v-0229", crow[9].split())
+        self.assertEqual(record("yubao-60823-v-0229")[1], "yubao-60823-v-0229")
+        self.assertEqual(record("w684")[8], "")
+        self.assertIn("w684", record("w684")[9].split())
+        self.assertEqual(record("ethnonym-alt-w286-bizika")[1], record("w286")[1])
+        self.assertEqual(record("xu213-1-3")[1], record("w286")[1])
 
     def test_reading_identity_and_multibyte_coordinates(self):
         words = [{"id":"w1", "term":"土家话 } ]", "attestations":[{"id":"old-A","source":"book","locator":"词条 3"},

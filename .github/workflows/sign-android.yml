@@ -17,10 +17,11 @@ permissions:
 
 jobs:
   build:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[android candidate v0.4.4]') || contains(github.event.head_commit.message, '[publish verified v0.4.4]'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[android candidate v0.4.5]') || contains(github.event.head_commit.message, '[publish verified v0.4.5]'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.metadata.outputs.version }}
+      version-code: ${{ steps.metadata.outputs.version-code }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,9 +66,12 @@ jobs:
           done
           for apk in unsigned/*.apk; do diff <(head -1 unsigned/academy-handwriting.apk.manifest) <(head -1 "$apk.manifest"); done
           version=$(sed -n "1s/.* versionName='\([^']*\)'.*/\1/p" unsigned/academy-handwriting.apk.manifest)
+          version_code=$(sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p" unsigned/academy-handwriting.apk.manifest)
           [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          [[ "$version_code" =~ ^[1-9][0-9]*$ ]]
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then [[ "$GITHUB_REF_NAME" == "v$version" ]]; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version-code=$version_code" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-release
@@ -136,6 +140,8 @@ jobs:
           echo 'a637bfc0f10154bf639e06e0188acb1f896c1d92b37fd935c3fe69c369f0fdce  old/tujia-keyboard-0.3.6-no-handwriting.apk' | sha256sum -c
           gh release download v0.4.3 --repo "$GITHUB_REPOSITORY" --pattern 'bizic-cipu-0.4.3-keyboard-typing.apk' --dir old
           echo '53758397664f4a132e0b346b8c1738f5e024ee3fb2db3e32d2a6114330717599  old/bizic-cipu-0.4.3-keyboard-typing.apk' | sha256sum -c
+          gh release download v0.4.4 --repo "$GITHUB_REPOSITORY" --pattern 'bizic-cipu-0.4.4-keyboard-typing.apk' --dir old
+          echo 'df2f6b5d181794c2ca6af4761b7127f9530ce1b5dc0655a07f521d7230424129  old/bizic-cipu-0.4.4-keyboard-typing.apk' | sha256sum -c
           (cd signed && sha256sum -c SHA256SUMS)
       - uses: actions/setup-java@v4
         with:
@@ -153,6 +159,7 @@ jobs:
       - name: Verify signed upgrades and visible Han-mode drafts
         env:
           VERSION: ${{ needs.build.outputs.version }}
+          VERSION_CODE: ${{ needs.build.outputs.version-code }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api-level }}
@@ -167,11 +174,12 @@ jobs:
             { adb logcat -d -b crash; exit 1; })
 
   publish:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish verified v0.4.4]')))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish verified v0.4.5]')))
     needs: [build, sign, upgrade]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -187,6 +195,18 @@ jobs:
         run: |
           set -euo pipefail
           (cd signed && sha256sum -c SHA256SUMS)
+          # The demo is built from the same main-branch commit as the APKs.
+          demo_run=''
+          for attempt in $(seq 1 40); do
+            demo_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow update-offline-demo.yml \
+              --commit "$GITHUB_SHA" --event push --limit 10 --json databaseId,status,conclusion \
+              --jq 'map(select(.status == "completed" and .conclusion == "success")) | first | .databaseId // empty')
+            if [[ -n "$demo_run" ]]; then break; fi
+            sleep 15
+          done
+          [[ -n "$demo_run" ]]
+          gh run download "$demo_run" --repo "$GITHUB_REPOSITORY" --name single-file-shange-demo --dir signed
+          (cd signed && sha256sum -- shange-demo.zip >> SHA256SUMS && sha256sum -c SHA256SUMS)
           tag="v$VERSION"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --draft --target "$GITHUB_SHA" \
@@ -194,5 +214,5 @@ jobs:
           fi
           test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
           test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
-          gh release upload "$tag" signed/*.apk signed/SHA256SUMS --clobber
+          gh release upload "$tag" signed/*.apk signed/shange-demo.zip signed/SHA256SUMS --clobber
           gh release edit "$tag" --draft=false
