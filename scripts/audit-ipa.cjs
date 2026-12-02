@@ -26,7 +26,7 @@ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');vm.runInContext(app.s
   if(!ctx.completeSpellings(w).length){c.unconverted++;const partialSpellings=[...new Set(ctx.visibleNotationValues(w).map(v=>v.text))],partial=partialSpellings.length>0;if(partial)c.partial++;unconverted.push({id:w.id,place,zh:w.zh||w.en,ipa:ctx.wordIPA(w),partial,partialSpellings,placeholder:ctx.wordIPA(w).every(text=>!/[\p{L}\p{N}]/u.test(text)),sources:w.sourceIds.map(id=>data.sources.find(s=>s.id===id)?.title||id)})}
  }
  const categoryCounts={},unmapped=new Set();for(const w of data.words){for(const c of ctx.wordSemanticCategories(w))categoryCounts[c]=(categoryCounts[c]||0)+1;for(const c of w.categories||[])if(c&&!vm.runInContext('SEMANTIC_LOOKUP',ctx).has(c))unmapped.add(c)}
- const order=['北部 · 龙山','北部 · 保靖阳朝','北部 · 保靖碗米坡','南部 · 泸溪潭溪','未标明'];
+ const order=['北部·福石','北部·厦','北部·沙沙','南部 · 泸溪潭溪','未标明'];
  const orderedCounts=Object.fromEntries([...order,...Object.keys(counts).filter(p=>!order.includes(p))].filter(p=>counts[p]).map(p=>[p,counts[p]]));
  const result={counts:orderedCounts,unconverted,pending,categoryCounts,unmapped:[...unmapped]};
  fs.writeFileSync('/tmp/ipa-audit.json',JSON.stringify(result,null,2));
