@@ -28993,9 +28993,24854 @@ EDITORIAL_NOTES.push(...[
   "donor": "味道",
   "donorVariety": "西南官话",
   "scope": "whole",
-  
-... 481671 bytes omitted ...
--2026-10-23"
+  "reviewedForms": [
+   {
+    "ipa": "ui¹³tau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1032",
+  "wordIds": [
+   "yubao-60823-v-1032"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「气味」。",
+  "donor": "气味",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi¹³ui⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1036",
+  "wordIds": [
+   "yubao-60823-v-1036"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「甜」。",
+  "donor": "甜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰiã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1040",
+  "wordIds": [
+   "yubao-60823-v-1040"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「香」。",
+  "donor": "香",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1073",
+  "wordIds": [
+   "yubao-60823-v-1073"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「三十」。",
+  "donor": "三十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã⁵⁵sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1199",
+  "wordIds": [
+   "yubao-60823-v-1199"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「如果」。",
+  "donor": "如果",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zu³³ko⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1208",
+  "wordIds": [
+   "yubao-60823-v-1208"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「光」。",
+  "donor": "光",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1246",
+  "wordIds": [
+   "yubao-60823-v-1246"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「雪山」。",
+  "donor": "雪山",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕie³³sã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1281",
+  "wordIds": [
+   "yubao-60823-v-1281"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「公路」。",
+  "donor": "公路",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kũ⁵⁵lu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1293",
+  "wordIds": [
+   "yubao-60823-v-1293"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「金子」。",
+  "donor": "金子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1299",
+  "wordIds": [
+   "yubao-60823-v-1299"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「钢」。",
+  "donor": "钢",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1302",
+  "wordIds": [
+   "yubao-60823-v-1302"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「铅」。",
+  "donor": "铅",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1306",
+  "wordIds": [
+   "yubao-60823-v-1306"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「玻璃」。",
+  "donor": "玻璃",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "po⁵⁵li³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1321",
+  "wordIds": [
+   "yubao-60823-v-1321"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「火镰」。",
+  "donor": "火镰",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵liã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1328",
+  "wordIds": [
+   "yubao-60823-v-1328"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「碱水」。",
+  "donor": "碱水",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã⁵⁵sui³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1329",
+  "wordIds": [
+   "yubao-60823-v-1329"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「春天」。",
+  "donor": "春天",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰuɤ̃⁵⁵tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1331",
+  "wordIds": [
+   "yubao-60823-v-1331"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「秋天」。",
+  "donor": "秋天",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiɤu⁵⁵tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1332",
+  "wordIds": [
+   "yubao-60823-v-1332"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「冬天」。",
+  "donor": "冬天",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tũ⁵⁵tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1356",
+  "wordIds": [
+   "yubao-60823-v-1356"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初三」。",
+  "donor": "初三",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵sã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1357",
+  "wordIds": [
+   "yubao-60823-v-1357"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初四」。",
+  "donor": "初四",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵sɿ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1358",
+  "wordIds": [
+   "yubao-60823-v-1358"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初五」。",
+  "donor": "初五",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵u⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1359",
+  "wordIds": [
+   "yubao-60823-v-1359"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初六」。",
+  "donor": "初六",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵lu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1360",
+  "wordIds": [
+   "yubao-60823-v-1360"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初七」。",
+  "donor": "初七",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵³tɕʰi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1361",
+  "wordIds": [
+   "yubao-60823-v-1361"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初八」。",
+  "donor": "初八",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵pa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1362",
+  "wordIds": [
+   "yubao-60823-v-1362"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初九」。",
+  "donor": "初九",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵tɕiɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1363",
+  "wordIds": [
+   "yubao-60823-v-1363"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初十」。",
+  "donor": "初十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1365",
+  "wordIds": [
+   "yubao-60823-v-1365"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「半天」。",
+  "donor": "半天",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã¹³tʰiã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1382",
+  "wordIds": [
+   "yubao-60823-v-1382"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「中间」。",
+  "donor": "中间",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsũ⁵⁵kã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1397",
+  "wordIds": [
+   "yubao-60823-v-1397"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「万年青」。",
+  "donor": "万年青",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "uã¹³niã³³tɕʰĩ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1414",
+  "wordIds": [
+   "yubao-60823-v-1414"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「西瓜」。",
+  "donor": "西瓜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵kua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1422",
+  "wordIds": [
+   "yubao-60823-v-1422"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「香蕉」。",
+  "donor": "香蕉",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã⁵⁵tɕiau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1423",
+  "wordIds": [
+   "yubao-60823-v-1423"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「芭蕉」。",
+  "donor": "芭蕉",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa⁵⁵tɕiau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1427",
+  "wordIds": [
+   "yubao-60823-v-1427"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「山楂」。",
+  "donor": "山楂",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã⁵⁵tsa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1431",
+  "wordIds": [
+   "yubao-60823-v-1431"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「杏仁」。",
+  "donor": "杏仁",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕĩ¹³zɤ̃³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1517",
+  "wordIds": [
+   "yubao-60823-v-1517"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「豆芽菜」。",
+  "donor": "豆芽菜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɤu³³ŋa⁵⁵tsʰai³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1518",
+  "wordIds": [
+   "yubao-60823-v-1518"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「四季豆」。",
+  "donor": "四季豆",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³tɕi⁵⁵tɤu⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1521",
+  "wordIds": [
+   "yubao-60823-v-1521"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「冬瓜」。",
+  "donor": "冬瓜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tũ⁵⁵kua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1522",
+  "wordIds": [
+   "yubao-60823-v-1522"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「苦瓜」。",
+  "donor": "苦瓜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰu⁵⁵kua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1544",
+  "wordIds": [
+   "yubao-60823-v-1544"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「狮子」。",
+  "donor": "狮子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1546",
+  "wordIds": [
+   "yubao-60823-v-1546"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「大熊猫」。",
+  "donor": "大熊猫",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta¹³ɕũ³³mau⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1547",
+  "wordIds": [
+   "yubao-60823-v-1547"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「狗熊」。",
+  "donor": "狗熊",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kɤu⁵⁵ɕũ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1548",
+  "wordIds": [
+   "yubao-60823-v-1548"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「熊掌」。",
+  "donor": "熊掌",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕũ³³tsã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1549",
+  "wordIds": [
+   "yubao-60823-v-1549"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「熊胆」。",
+  "donor": "熊胆",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕũ³³tã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1557",
+  "wordIds": [
+   "yubao-60823-v-1557"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「狐狸」。",
+  "donor": "狐狸",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xu³³li¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1561",
+  "wordIds": [
+   "yubao-60823-v-1561"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「水獭」。",
+  "donor": "水獭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sui⁵³tʰa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1562",
+  "wordIds": [
+   "yubao-60823-v-1562"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「旱獭」。",
+  "donor": "旱獭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xã¹³tʰa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1618",
+  "wordIds": [
+   "yubao-60823-v-1618"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「地蚕」。",
+  "donor": "地蚕",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti³³tsʰã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1642",
+  "wordIds": [
+   "yubao-60823-v-1642"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「乌龟」。",
+  "donor": "乌龟",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "u⁵³kui³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1649",
+  "wordIds": [
+   "yubao-60823-v-1649"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「黄鳝」。",
+  "donor": "黄鳝",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "uã³³sã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1742",
+  "wordIds": [
+   "yubao-60823-v-1742"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「桩子」。",
+  "donor": "桩子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuã⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1762",
+  "wordIds": [
+   "yubao-60823-v-1762"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「箱子」。",
+  "donor": "箱子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1784",
+  "wordIds": [
+   "yubao-60823-v-1784"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「洗盆」。",
+  "donor": "洗盆",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi³³pʰɤ̃⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1788",
+  "wordIds": [
+   "yubao-60823-v-1788"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「茶盘」。",
+  "donor": "茶盘",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰa³³pʰã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1809",
+  "wordIds": [
+   "yubao-60823-v-1809"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「丝瓜瓤瓤」。",
+  "donor": "丝瓜瓤瓤",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵kua³¹zã³³zã⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1847",
+  "wordIds": [
+   "yubao-60823-v-1847"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「锤子」。",
+  "donor": "锤子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰui³³tsɿ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1864",
+  "wordIds": [
+   "yubao-60823-v-1864"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「子弹壳壳」。",
+  "donor": "子弹壳壳",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɿ⁵⁵tã³³kʰo³³kʰo⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1875",
+  "wordIds": [
+   "yubao-60823-v-1875"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马鞭鞭」。",
+  "donor": "马鞭鞭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³piã¹³piã⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1886",
+  "wordIds": [
+   "yubao-60823-v-1886"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「锥子」。",
+  "donor": "锥子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsui⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1912",
+  "wordIds": [
+   "yubao-60823-v-1912"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「水磨」。",
+  "donor": "水磨",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sui⁵⁵mo³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1934",
+  "wordIds": [
+   "yubao-60823-v-1934"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「火镰」。",
+  "donor": "火镰",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵liã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1940",
+  "wordIds": [
+   "yubao-60823-v-1940"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「拖拉机」。",
+  "donor": "拖拉机",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰo⁵⁵la⁵⁵tɕi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1949",
+  "wordIds": [
+   "yubao-60823-v-1949"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「棉布」。",
+  "donor": "棉布",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã³³pu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1954",
+  "wordIds": [
+   "yubao-60823-v-1954"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「棉纱」。",
+  "donor": "棉纱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã³³sa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1968",
+  "wordIds": [
+   "yubao-60823-v-1968"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「扣眼」。",
+  "donor": "扣眼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰɤu¹³ŋã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1973",
+  "wordIds": [
+   "yubao-60823-v-1973"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「裙子」。",
+  "donor": "裙子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ³¹tsɿ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1979",
+  "wordIds": [
+   "yubao-60823-v-1979"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「裤裆」。",
+  "donor": "裤裆",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰu¹³tã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2021",
+  "wordIds": [
+   "yubao-60823-v-2021"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「粉皮」。",
+  "donor": "粉皮",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuɤ̃⁵⁵pʰi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2022",
+  "wordIds": [
+   "yubao-60823-v-2022"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「面片子」。",
+  "donor": "面片子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã¹³pʰiã¹³tsɿ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2024",
+  "wordIds": [
+   "yubao-60823-v-2024"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「烧饼」。",
+  "donor": "烧饼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sau⁵⁵pĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2038",
+  "wordIds": [
+   "yubao-60823-v-2038"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「糖」。",
+  "donor": "糖",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2040",
+  "wordIds": [
+   "yubao-60823-v-2040"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「冰糖」。",
+  "donor": "冰糖",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pĩ⁵⁵tʰã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2041",
+  "wordIds": [
+   "yubao-60823-v-2041"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「红糖」。",
+  "donor": "红糖",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xũ³¹tʰã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2044",
+  "wordIds": [
+   "yubao-60823-v-2044"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「浓茶」。",
+  "donor": "浓茶",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nũ³¹tsʰa¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2052",
+  "wordIds": [
+   "yubao-60823-v-2052"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「八角香」。",
+  "donor": "八角香",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa³³ko¹³ɕiã⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2054",
+  "wordIds": [
+   "yubao-60823-v-2054"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「花椒」。",
+  "donor": "花椒",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua⁵⁵tɕiau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2057",
+  "wordIds": [
+   "yubao-60823-v-2057"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「面面糊」。",
+  "donor": "面面糊",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã¹³miã³³xu⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2058",
+  "wordIds": [
+   "yubao-60823-v-2058"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「麻花」。",
+  "donor": "麻花",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma³³xua⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2060",
+  "wordIds": [
+   "yubao-60823-v-2060"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「牛奶」。",
+  "donor": "牛奶",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "niɤu³³lai⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2072",
+  "wordIds": [
+   "yubao-60823-v-2072"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「寡蛋」。",
+  "donor": "寡蛋",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kua⁵⁵tã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2091",
+  "wordIds": [
+   "yubao-60823-v-2091"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「肝」。",
+  "donor": "肝",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2097",
+  "wordIds": [
+   "yubao-60823-v-2097"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「筋」。",
+  "donor": "筋",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2155",
+  "wordIds": [
+   "yubao-60823-v-2155"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「绒毛」。",
+  "donor": "绒毛",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zũ³¹mau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2225",
+  "wordIds": [
+   "yubao-60823-v-2225"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「中风」。",
+  "donor": "中风",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsũ¹³xũ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2249",
+  "wordIds": [
+   "yubao-60823-v-2249"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「记号」。",
+  "donor": "记号",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi¹³xau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2252",
+  "wordIds": [
+   "yubao-60823-v-2252"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「灰指甲」。",
+  "donor": "灰指甲",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xui⁵⁵tsɿ⁵⁵tɕia³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2275",
+  "wordIds": [
+   "yubao-60823-v-2275"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「年纪」。",
+  "donor": "年纪",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "niã³³tɕi¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2297",
+  "wordIds": [
+   "yubao-60823-v-2297"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「经书」。",
+  "donor": "经书",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵su⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2319",
+  "wordIds": [
+   "yubao-60823-v-2319"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「土司」。",
+  "donor": "土司",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu⁵⁵sɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2331",
+  "wordIds": [
+   "yubao-60823-v-2331"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「姓」。",
+  "donor": "姓",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕĩ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2333",
+  "wordIds": [
+   "yubao-60823-v-2333"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「兵」。",
+  "donor": "兵",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pĩ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2341",
+  "wordIds": [
+   "yubao-60823-v-2341"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「证人」。",
+  "donor": "证人",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɤ̃¹³zɤ̃⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2345",
+  "wordIds": [
+   "yubao-60823-v-2345"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「皇帝」。",
+  "donor": "皇帝",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "uã³³ti¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2349",
+  "wordIds": [
+   "yubao-60823-v-2349"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「篾匠」。",
+  "donor": "篾匠",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mie³³tɕiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2364",
+  "wordIds": [
+   "yubao-60823-v-2364"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「大舅娘」。",
+  "donor": "大舅娘",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta³³tɕiɤu³³niã⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2377",
+  "wordIds": [
+   "yubao-60823-v-2377"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「侄女子」。",
+  "donor": "侄女子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɿ³³ni⁵⁵tsɿ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2398",
+  "wordIds": [
+   "yubao-60823-v-2398"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「亲家」。",
+  "donor": "亲家",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ¹³ka⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2399",
+  "wordIds": [
+   "yubao-60823-v-2399"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「亲家」。",
+  "donor": "亲家",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ¹³ka⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2400",
+  "wordIds": [
+   "yubao-60823-v-2400"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「亲家母」。",
+  "donor": "亲家母",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ¹³ka⁵⁵mu³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2429",
+  "wordIds": [
+   "yubao-60823-v-2429"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「铲子」。",
+  "donor": "铲子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰã⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2430",
+  "wordIds": [
+   "yubao-60823-v-2430"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「铲子」。",
+  "donor": "铲子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰã⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2447",
+  "wordIds": [
+   "yubao-60823-v-2447"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「鞭子」。",
+  "donor": "鞭子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "piã¹³tsɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2451",
+  "wordIds": [
+   "yubao-60823-v-2451"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「细筛」。",
+  "donor": "细筛",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi¹³sai⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2454",
+  "wordIds": [
+   "yubao-60823-v-2454"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马棚」。",
+  "donor": "马棚",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵pʰũ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2505",
+  "wordIds": [
+   "yubao-60823-v-2505"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「政府」。",
+  "donor": "政府",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɤ̃¹³xu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2506",
+  "wordIds": [
+   "yubao-60823-v-2506"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「乡政府」。",
+  "donor": "乡政府",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã⁵⁵tsɤ̃¹³xu⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2507",
+  "wordIds": [
+   "yubao-60823-v-2507"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「省」。",
+  "donor": "省",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɤ̃⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2508",
+  "wordIds": [
+   "yubao-60823-v-2508"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「县」。",
+  "donor": "县",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2509",
+  "wordIds": [
+   "yubao-60823-v-2509"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「村」。",
+  "donor": "村",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰuɤ̃⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2510",
+  "wordIds": [
+   "yubao-60823-v-2510"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「章子」。",
+  "donor": "章子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsã⁵⁵tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2511",
+  "wordIds": [
+   "yubao-60823-v-2511"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「私章」。",
+  "donor": "私章",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵tsã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2512",
+  "wordIds": [
+   "yubao-60823-v-2512"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「记号」。",
+  "donor": "记号",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi¹³xau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2545",
+  "wordIds": [
+   "yubao-60823-v-2545"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「簧」。",
+  "donor": "簧",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2551",
+  "wordIds": [
+   "yubao-60823-v-2551"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「相片」。",
+  "donor": "相片",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã¹³pʰiã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2556",
+  "wordIds": [
+   "yubao-60823-v-2556"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「面糊」。",
+  "donor": "面糊",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã³³xu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2557",
+  "wordIds": [
+   "yubao-60823-v-2557"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「地图」。",
+  "donor": "地图",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti¹³tʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2561",
+  "wordIds": [
+   "yubao-60823-v-2561"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「算」。",
+  "donor": "算",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2564",
+  "wordIds": [
+   "yubao-60823-v-2564"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「减」。",
+  "donor": "减",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2602",
+  "wordIds": [
+   "yubao-60823-v-2602"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「剪」。",
+  "donor": "剪",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2610",
+  "wordIds": [
+   "yubao-60823-v-2610"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「焖」。",
+  "donor": "焖",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mɤ̃¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2644",
+  "wordIds": [
+   "yubao-60823-v-2644"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「吃亏」。",
+  "donor": "吃亏",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³³kʰui⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2645",
+  "wordIds": [
+   "yubao-60823-v-2645"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「上当」。",
+  "donor": "上当",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã¹³tã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2672",
+  "wordIds": [
+   "yubao-60823-v-2672"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「扳」。",
+  "donor": "扳",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2673",
+  "wordIds": [
+   "yubao-60823-v-2673"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「捧」。",
+  "donor": "捧",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰũ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2707",
+  "wordIds": [
+   "yubao-60823-v-2707"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「染」。",
+  "donor": "染",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2787",
+  "wordIds": [
+   "yubao-60823-v-2787"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「服侍」。",
+  "donor": "服侍",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xu⁵³sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2811",
+  "wordIds": [
+   "yubao-60823-v-2811"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「钉」。",
+  "donor": "钉",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɤ̃⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2833",
+  "wordIds": [
+   "yubao-60823-v-2833"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「变」。",
+  "donor": "变",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "piã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2844",
+  "wordIds": [
+   "yubao-60823-v-2844"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「介绍」。",
+  "donor": "介绍",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kai¹³sau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2850",
+  "wordIds": [
+   "yubao-60823-v-2850"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「正」。",
+  "donor": "正",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɤ̃¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2851",
+  "wordIds": [
+   "yubao-60823-v-2851"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「反」。",
+  "donor": "反",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2853",
+  "wordIds": [
+   "yubao-60823-v-2853"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「横」。",
+  "donor": "横",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuɤ̃³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2856",
+  "wordIds": [
+   "yubao-60823-v-2856"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「满」。",
+  "donor": "满",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2865",
+  "wordIds": [
+   "yubao-60823-v-2865"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「乱」。",
+  "donor": "乱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "luã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2890",
+  "wordIds": [
+   "yubao-60823-v-2890"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「方便」。",
+  "donor": "方便",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã⁵⁵piã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2894",
+  "wordIds": [
+   "yubao-60823-v-2894"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「聪明」。",
+  "donor": "聪明",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰũ⁵⁵mĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2895",
+  "wordIds": [
+   "yubao-60823-v-2895"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「狡猾」。",
+  "donor": "狡猾",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiau⁵⁵xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2898",
+  "wordIds": [
+   "yubao-60823-v-2898"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「慌张」。",
+  "donor": "慌张",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã⁵⁵tsã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2899",
+  "wordIds": [
+   "yubao-60823-v-2899"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「麻利」。",
+  "donor": "麻利",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma¹³li³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2913",
+  "wordIds": [
+   "yubao-60823-v-2913"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十三」。",
+  "donor": "十三",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³sã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2914",
+  "wordIds": [
+   "yubao-60823-v-2914"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十四」。",
+  "donor": "十四",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³sɿ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2915",
+  "wordIds": [
+   "yubao-60823-v-2915"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十五」。",
+  "donor": "十五",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³u⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2916",
+  "wordIds": [
+   "yubao-60823-v-2916"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十六」。",
+  "donor": "十六",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³lu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2917",
+  "wordIds": [
+   "yubao-60823-v-2917"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十七」。",
+  "donor": "十七",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³tɕʰi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2918",
+  "wordIds": [
+   "yubao-60823-v-2918"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十八」。",
+  "donor": "十八",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³pa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2919",
+  "wordIds": [
+   "yubao-60823-v-2919"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十九」。",
+  "donor": "十九",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³tɕiɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2921",
+  "wordIds": [
+   "yubao-60823-v-2921"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「四十」。",
+  "donor": "四十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2922",
+  "wordIds": [
+   "yubao-60823-v-2922"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「五十」。",
+  "donor": "五十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "u⁵⁵sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2923",
+  "wordIds": [
+   "yubao-60823-v-2923"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「六十」。",
+  "donor": "六十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu¹³sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2924",
+  "wordIds": [
+   "yubao-60823-v-2924"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「七十」。",
+  "donor": "七十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi¹³sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2925",
+  "wordIds": [
+   "yubao-60823-v-2925"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「八十」。",
+  "donor": "八十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa¹³sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2926",
+  "wordIds": [
+   "yubao-60823-v-2926"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「九十」。",
+  "donor": "九十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiɤu⁵⁵sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2929",
+  "wordIds": [
+   "yubao-60823-v-2929"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「千把个」。",
+  "donor": "千把个",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã⁵⁵pa³³ko³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2931",
+  "wordIds": [
+   "yubao-60823-v-2931"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「三四个」。",
+  "donor": "三四个",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã⁵⁵sɿ¹³ko⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2932",
+  "wordIds": [
+   "yubao-60823-v-2932"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十几个」。",
+  "donor": "十几个",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³tɕi⁵⁵ko³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2933",
+  "wordIds": [
+   "yubao-60823-v-2933"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十多个」。",
+  "donor": "十多个",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³to⁵⁵ko³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2935",
+  "wordIds": [
+   "yubao-60823-v-2935"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「第三」。",
+  "donor": "第三",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti¹³sã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2937",
+  "wordIds": [
+   "yubao-60823-v-2937"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「半个」。",
+  "donor": "半个",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã¹³ko⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2951",
+  "wordIds": [
+   "yubao-60823-v-2951"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「钱」。",
+  "donor": "钱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2954",
+  "wordIds": [
+   "yubao-60823-v-2954"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「寸」。",
+  "donor": "寸",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰuɤ̃³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2956",
+  "wordIds": [
+   "yubao-60823-v-2956"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「丈」。",
+  "donor": "丈",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0015",
+  "wordIds": [
+   "yubao-60824-v-0015"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冰雹」。",
+  "donor": "冰雹",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pĩ³³pʰau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0018",
+  "wordIds": [
+   "yubao-60824-v-0018"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「露水」。",
+  "donor": "露水",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu¹³suei⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0038",
+  "wordIds": [
+   "yubao-60824-v-0038"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「池塘」。",
+  "donor": "池塘",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzi¹³dã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0044",
+  "wordIds": [
+   "yubao-60824-v-0044"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「地震」。",
+  "donor": "地震",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti¹³tsẽ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0050",
+  "wordIds": [
+   "yubao-60824-v-0050"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水泥」。",
+  "donor": "水泥",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵ni²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0051",
+  "wordIds": [
+   "yubao-60824-v-0051"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「沙子」。",
+  "donor": "沙子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sa⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0055",
+  "wordIds": [
+   "yubao-60824-v-0055"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「煤油」。",
+  "donor": "煤油",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me¹³jiʉ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0056",
+  "wordIds": [
+   "yubao-60824-v-0056"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「炭」。",
+  "donor": "炭",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0058",
+  "wordIds": [
+   "yubao-60824-v-0058"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灰尘」。",
+  "donor": "灰尘",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuei³³dzẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0066",
+  "wordIds": [
+   "yubao-60824-v-0066"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「磁铁」。",
+  "donor": "磁铁",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzi²¹tʰie¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0078",
+  "wordIds": [
+   "yubao-60824-v-0078"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「往年」。",
+  "donor": "往年",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wã⁵⁵niã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0079",
+  "wordIds": [
+   "yubao-60824-v-0079"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「年初」。",
+  "donor": "年初",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "niã¹³tsʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0080",
+  "wordIds": [
+   "yubao-60824-v-0080"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「年底」。",
+  "donor": "年底",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "niã¹³ti⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0089",
+  "wordIds": [
+   "yubao-60824-v-0089"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「每天」。",
+  "donor": "每天",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mei⁵⁵tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0091",
+  "wordIds": [
+   "yubao-60824-v-0091"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「上午」。",
+  "donor": "上午",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã¹³wu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0093",
+  "wordIds": [
+   "yubao-60824-v-0093"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「下午」。",
+  "donor": "下午",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕia¹³wu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0097",
+  "wordIds": [
+   "yubao-60824-v-0097"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「半夜」。",
+  "donor": "半夜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã¹³je³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0099",
+  "wordIds": [
+   "yubao-60824-v-0099"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「年初一」。",
+  "donor": "年初一",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "niã¹³tsʰu³³ji²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0101",
+  "wordIds": [
+   "yubao-60824-v-0101"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「清明」。",
+  "donor": "清明",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ²¹mĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0102",
+  "wordIds": [
+   "yubao-60824-v-0102"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「端午」。",
+  "donor": "端午",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tuã⁵⁵wu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0104",
+  "wordIds": [
+   "yubao-60824-v-0104"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「中秋」。",
+  "donor": "中秋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsõ³³tɕʰiʉ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0105",
+  "wordIds": [
+   "yubao-60824-v-0105"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冬至」。",
+  "donor": "冬至",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ³³tsi¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0110",
+  "wordIds": [
+   "yubao-60824-v-0110"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「阳历」。",
+  "donor": "阳历",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jã²¹li²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0125",
+  "wordIds": [
+   "yubao-60824-v-0125"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「对面」。",
+  "donor": "对面",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tuei¹³mẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0153",
+  "wordIds": [
+   "yubao-60824-v-0153"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「梅花」。",
+  "donor": "梅花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mei¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0155",
+  "wordIds": [
+   "yubao-60824-v-0155"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「荷花」。",
+  "donor": "荷花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0160",
+  "wordIds": [
+   "yubao-60824-v-0160"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「苹果」。",
+  "donor": "苹果",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bĩ¹³ko⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0161",
+  "wordIds": [
+   "yubao-60824-v-0161"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「桃子」。",
+  "donor": "桃子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dau¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0163",
+  "wordIds": [
+   "yubao-60824-v-0163"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「李子」。",
+  "donor": "李子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0167",
+  "wordIds": [
+   "yubao-60824-v-0167"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「柿子」。",
+  "donor": "柿子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0168",
+  "wordIds": [
+   "yubao-60824-v-0168"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「石榴」。",
+  "donor": "石榴",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si¹³liʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0169",
+  "wordIds": [
+   "yubao-60824-v-0169"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「枣子」。",
+  "donor": "枣子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0170",
+  "wordIds": [
+   "yubao-60824-v-0170"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「板栗」。",
+  "donor": "板栗",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa⁵⁵li²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0171",
+  "wordIds": [
+   "yubao-60824-v-0171"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「核桃」。",
+  "donor": "核桃",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xe¹³dau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0176",
+  "wordIds": [
+   "yubao-60824-v-0176"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「香菇」。",
+  "donor": "香菇",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã³³ku³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0186",
+  "wordIds": [
+   "yubao-60824-v-0186"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「棉花」。",
+  "donor": "棉花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã³³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0187",
+  "wordIds": [
+   "yubao-60824-v-0187"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「油菜」。",
+  "donor": "油菜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jiʉ²¹tsʰai¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0189",
+  "wordIds": [
+   "yubao-60824-v-0189"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「葵花」。",
+  "donor": "葵花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɡuei¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0192",
+  "wordIds": [
+   "yubao-60824-v-0192"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「落花生」。",
+  "donor": "落花生",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lo¹³xua³³sẽ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0196",
+  "wordIds": [
+   "yubao-60824-v-0196"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「白菜」。",
+  "donor": "白菜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pe²¹tsʰai¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0199",
+  "wordIds": [
+   "yubao-60824-v-0199"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「芹菜」。",
+  "donor": "芹菜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑĩ²¹tsʰai¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0201",
+  "wordIds": [
+   "yubao-60824-v-0201"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「韭葱」。",
+  "donor": "韭葱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ⁵⁵tsʰõ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0206",
+  "wordIds": [
+   "yubao-60824-v-0206"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「洋葱」。",
+  "donor": "洋葱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jã¹³tsʰõ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0213",
+  "wordIds": [
+   "yubao-60824-v-0213"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「丝瓜」。",
+  "donor": "丝瓜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³³kua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0227",
+  "wordIds": [
+   "yubao-60824-v-0227"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「麻雀子」。",
+  "donor": "麻雀子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma²¹tɕʰio²¹tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0232",
+  "wordIds": [
+   "yubao-60824-v-0232"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「爪子」。",
+  "donor": "爪子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0245",
+  "wordIds": [
+   "yubao-60824-v-0245"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蚊子」。",
+  "donor": "蚊子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wẽ¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0261",
+  "wordIds": [
+   "yubao-60824-v-0261"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「骡子」。",
+  "donor": "骡子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ly²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0281",
+  "wordIds": [
+   "yubao-60824-v-0281"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毛兔子」。",
+  "donor": "毛兔子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mau¹³tʰu¹³tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0288",
+  "wordIds": [
+   "yubao-60824-v-0288"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「鸭子」。",
+  "donor": "鸭子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ja²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0303",
+  "wordIds": [
+   "yubao-60824-v-0303"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「茅屋」。",
+  "donor": "茅屋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mau¹³wu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0314",
+  "wordIds": [
+   "yubao-60824-v-0314"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「窗户」。",
+  "donor": "窗户",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰuã³³fu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0319",
+  "wordIds": [
+   "yubao-60824-v-0319"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「家具」。",
+  "donor": "家具",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕia³³tɕy¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0321",
+  "wordIds": [
+   "yubao-60824-v-0321"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「炕」。",
+  "donor": "炕",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0328",
+  "wordIds": [
+   "yubao-60824-v-0328"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「席子」。",
+  "donor": "席子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0329",
+  "wordIds": [
+   "yubao-60824-v-0329"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蚊帐」。",
+  "donor": "蚊帐",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wẽ²¹tsã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0331",
+  "wordIds": [
+   "yubao-60824-v-0331"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「柜子」。",
+  "donor": "柜子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuei¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0337",
+  "wordIds": [
+   "yubao-60824-v-0337"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「菜刀」。",
+  "donor": "菜刀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰai³⁵tau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0338",
+  "wordIds": [
+   "yubao-60824-v-0338"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「木勺」。",
+  "donor": "木勺",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³so⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0347",
+  "wordIds": [
+   "yubao-60824-v-0347"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「火柴」。",
+  "donor": "火柴",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵dzai³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0349",
+  "wordIds": [
+   "yubao-60824-v-0349"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钥匙」。",
+  "donor": "钥匙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jau²¹si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0350",
+  "wordIds": [
+   "yubao-60824-v-0350"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「热水瓶」。",
+  "donor": "热水瓶",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ze¹³suei⁵⁵bĩ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0353",
+  "wordIds": [
+   "yubao-60824-v-0353"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「帕子」。",
+  "donor": "帕子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰa¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0360",
+  "wordIds": [
+   "yubao-60824-v-0360"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「电筒」。",
+  "donor": "电筒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã³⁵dõ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0361",
+  "wordIds": [
+   "yubao-60824-v-0361"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「伞」。",
+  "donor": "伞",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0368",
+  "wordIds": [
+   "yubao-60824-v-0368"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「背心子」。",
+  "donor": "背心子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pei⁵⁵sẽ³³tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0376",
+  "wordIds": [
+   "yubao-60824-v-0376"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「帽子」。",
+  "donor": "帽子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mau³⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0378",
+  "wordIds": [
+   "yubao-60824-v-0378"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「袜子」。",
+  "donor": "袜子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wa²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0379",
+  "wordIds": [
+   "yubao-60824-v-0379"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「围巾」。",
+  "donor": "围巾",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wei¹³tɕĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0380",
+  "wordIds": [
+   "yubao-60824-v-0380"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「围裙」。",
+  "donor": "围裙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wei¹³dʑyẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0393",
+  "wordIds": [
+   "yubao-60824-v-0393"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「馒头」。",
+  "donor": "馒头",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mã¹³do³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0394",
+  "wordIds": [
+   "yubao-60824-v-0394"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「包子」。",
+  "donor": "包子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pau³³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0417",
+  "wordIds": [
+   "yubao-60824-v-0417"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「酱油」。",
+  "donor": "酱油",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã³⁵jiʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0421",
+  "wordIds": [
+   "yubao-60824-v-0421"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「草烟」。",
+  "donor": "草烟",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰau⁵⁵jã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0425",
+  "wordIds": [
+   "yubao-60824-v-0425"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「茶叶」。",
+  "donor": "茶叶",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dza¹³je³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0452",
+  "wordIds": [
+   "yubao-60824-v-0452"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「旋」。",
+  "donor": "旋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕyã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0457",
+  "wordIds": [
+   "yubao-60824-v-0457"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「眼珠子」。",
+  "donor": "眼珠子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ŋã³⁵tsu⁵⁵tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0459",
+  "wordIds": [
+   "yubao-60824-v-0459"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「眉毛」。",
+  "donor": "眉毛",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mi¹³mau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0469",
+  "wordIds": [
+   "yubao-60824-v-0469"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「下巴」。",
+  "donor": "下巴",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xa¹³pa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0533",
+  "wordIds": [
+   "yubao-60824-v-0533"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「结婚」。",
+  "donor": "结婚",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕie¹³xuẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0537",
+  "wordIds": [
+   "yubao-60824-v-0537"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「新郎官」。",
+  "donor": "新郎官",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕĩ³³lã¹³kuã³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0549",
+  "wordIds": [
+   "yubao-60824-v-0549"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「生日」。",
+  "donor": "生日",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sẽ³³zi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0553",
+  "wordIds": [
+   "yubao-60824-v-0553"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「自杀」。",
+  "donor": "自杀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi³⁵sa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0555",
+  "wordIds": [
+   "yubao-60824-v-0555"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「入殓」。",
+  "donor": "入殓",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zu²¹liã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0564",
+  "wordIds": [
+   "yubao-60824-v-0564"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「观音」。",
+  "donor": "观音",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuã³³jĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0565",
+  "wordIds": [
+   "yubao-60824-v-0565"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灶神」。",
+  "donor": "灶神",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau³⁵sẽ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0567",
+  "wordIds": [
+   "yubao-60824-v-0567"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「祠堂」。",
+  "donor": "祠堂",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzi¹³dã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0568",
+  "wordIds": [
+   "yubao-60824-v-0568"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「和尚」。",
+  "donor": "和尚",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo²¹sã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0569",
+  "wordIds": [
+   "yubao-60824-v-0569"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「尼姑」。",
+  "donor": "尼姑",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ni¹³ku³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0586",
+  "wordIds": [
+   "yubao-60824-v-0586"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「邻居」。",
+  "donor": "邻居",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lĩ¹³tɕy³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0591",
+  "wordIds": [
+   "yubao-60824-v-0591"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「泥水匠」。",
+  "donor": "泥水匠",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ni¹³suei⁵⁵tɕiã¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0593",
+  "wordIds": [
+   "yubao-60824-v-0593"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「裁缝」。",
+  "donor": "裁缝",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzai¹³fõ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0595",
+  "wordIds": [
+   "yubao-60824-v-0595"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「厨师」。",
+  "donor": "厨师",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzu¹³si³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0596",
+  "wordIds": [
+   "yubao-60824-v-0596"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「师傅」。",
+  "donor": "师傅",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³³fu³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0597",
+  "wordIds": [
+   "yubao-60824-v-0597"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「徒弟」。",
+  "donor": "徒弟",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "du²¹ti¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0607",
+  "wordIds": [
+   "yubao-60824-v-0607"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「癫子」。",
+  "donor": "癫子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0633",
+  "wordIds": [
+   "yubao-60824-v-0633"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「舅母」。",
+  "donor": "舅母",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ¹³mu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0655",
+  "wordIds": [
+   "yubao-60824-v-0655"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「重孙」。",
+  "donor": "重孙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzõ¹³suẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0658",
+  "wordIds": [
+   "yubao-60824-v-0658"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「外孙」。",
+  "donor": "外孙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wai¹³suẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0673",
+  "wordIds": [
+   "yubao-60824-v-0673"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「扁担」。",
+  "donor": "扁担",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "piã⁵⁵tã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0675",
+  "wordIds": [
+   "yubao-60824-v-0675"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「筛子」。",
+  "donor": "筛子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sai³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0679",
+  "wordIds": [
+   "yubao-60824-v-0679"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「轮子」。",
+  "donor": "轮子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "luẽ¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0687",
+  "wordIds": [
+   "yubao-60824-v-0687"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钳子」。",
+  "donor": "钳子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑiã¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0688",
+  "wordIds": [
+   "yubao-60824-v-0688"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「起子」。",
+  "donor": "起子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0690",
+  "wordIds": [
+   "yubao-60824-v-0690"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钉子」。",
+  "donor": "钉子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tẽ³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0694",
+  "wordIds": [
+   "yubao-60824-v-0694"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「商店」。",
+  "donor": "商店",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã³³tiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0695",
+  "wordIds": [
+   "yubao-60824-v-0695"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「馆子」。",
+  "donor": "馆子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuã³³tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0705",
+  "wordIds": [
+   "yubao-60824-v-0705"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「本钱」。",
+  "donor": "本钱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pẽ⁵⁵dʑiã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0707",
+  "wordIds": [
+   "yubao-60824-v-0707"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「路费」。",
+  "donor": "路费",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu¹³xuei¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0709",
+  "wordIds": [
+   "yubao-60824-v-0709"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「赚」。",
+  "donor": "赚",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0712",
+  "wordIds": [
+   "yubao-60824-v-0712"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「算盘」。",
+  "donor": "算盘",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suã¹³bã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0718",
+  "wordIds": [
+   "yubao-60824-v-0718"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「学堂」。",
+  "donor": "学堂",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕio¹³dã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0719",
+  "wordIds": [
+   "yubao-60824-v-0719"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「学堂」。",
+  "donor": "学堂",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕio¹³dã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0722",
+  "wordIds": [
+   "yubao-60824-v-0722"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「考试」。",
+  "donor": "考试",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰau⁵⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0723",
+  "wordIds": [
+   "yubao-60824-v-0723"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「书包」。",
+  "donor": "书包",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "su³³pau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0724",
+  "wordIds": [
+   "yubao-60824-v-0724"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「本子」。",
+  "donor": "本子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pẽ⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0726",
+  "wordIds": [
+   "yubao-60824-v-0726"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钢笔」。",
+  "donor": "钢笔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã³³pi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0728",
+  "wordIds": [
+   "yubao-60824-v-0728"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毛笔」。",
+  "donor": "毛笔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mau²¹pi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0731",
+  "wordIds": [
+   "yubao-60824-v-0731"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「信」。",
+  "donor": "信",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕĩ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0767",
+  "wordIds": [
+   "yubao-60824-v-0767"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「含」。",
+  "donor": "含",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0797",
+  "wordIds": [
+   "yubao-60824-v-0797"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「挺」。",
+  "donor": "挺",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰẽ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0860",
+  "wordIds": [
+   "yubao-60824-v-0860"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「转」。",
+  "donor": "转",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕyã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0876",
+  "wordIds": [
+   "yubao-60824-v-0876"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「记得」。",
+  "donor": "记得",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi¹³tu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0884",
+  "wordIds": [
+   "yubao-60824-v-0884"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「舒服」。",
+  "donor": "舒服",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "su³³fu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0894",
+  "wordIds": [
+   "yubao-60824-v-0894"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「欺负」。",
+  "donor": "欺负",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³³fu³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0895",
+  "wordIds": [
+   "yubao-60824-v-0895"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「装」。",
+  "donor": "装",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0915",
+  "wordIds": [
+   "yubao-60824-v-0915"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「应该」。",
+  "donor": "应该",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jĩ¹³kai³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0933",
+  "wordIds": [
+   "yubao-60824-v-0933"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「对不住」。",
+  "donor": "对不住",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tuei¹³pu³³tsu¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0934",
+  "wordIds": [
+   "yubao-60824-v-0934"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「再见」。",
+  "donor": "再见",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsai¹³tɕiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0953",
+  "wordIds": [
+   "yubao-60824-v-0953"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「浅」。",
+  "donor": "浅",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0957",
+  "wordIds": [
+   "yubao-60824-v-0957"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「扁」。",
+  "donor": "扁",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "piã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0998",
+  "wordIds": [
+   "yubao-60824-v-0998"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「干净」。",
+  "donor": "干净",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã³³tɕĩ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1007",
+  "wordIds": [
+   "yubao-60824-v-1007"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「松」。",
+  "donor": "松",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sõ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1008",
+  "wordIds": [
+   "yubao-60824-v-1008"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「紧」。",
+  "donor": "紧",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1024",
+  "wordIds": [
+   "yubao-60824-v-1024"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「闲」。",
+  "donor": "闲",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1028",
+  "wordIds": [
+   "yubao-60824-v-1028"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「热闹」。",
+  "donor": "热闹",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ze²¹nau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1029",
+  "wordIds": [
+   "yubao-60824-v-1029"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「熟悉」。",
+  "donor": "熟悉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "su²¹ɕi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1031",
+  "wordIds": [
+   "yubao-60824-v-1031"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「味道」。",
+  "donor": "味道",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wei¹³tau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1040",
+  "wordIds": [
+   "yubao-60824-v-1040"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「香」。",
+  "donor": "香",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1055",
+  "wordIds": [
+   "yubao-60824-v-1055"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「老实」。",
+  "donor": "老实",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1076",
+  "wordIds": [
+   "yubao-60824-v-1076"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「一万」。",
+  "donor": "一万",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji²¹wã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1079",
+  "wordIds": [
+   "yubao-60824-v-1079"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「第一」。",
+  "donor": "第一",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti³³ji²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1118",
+  "wordIds": [
+   "yubao-60824-v-1118"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「行」。",
+  "donor": "行",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xã²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1160",
+  "wordIds": [
+   "yubao-60824-v-1160"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「很」。",
+  "donor": "很",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xẽ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1173",
+  "wordIds": [
+   "yubao-60824-v-1173"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「常时」。",
+  "donor": "常时",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzã¹³si³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1178",
+  "wordIds": [
+   "yubao-60824-v-1178"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「反正」。",
+  "donor": "反正",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fã⁵⁵tsẽ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1187",
+  "wordIds": [
+   "yubao-60824-v-1187"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「随便」。",
+  "donor": "随便",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei²¹piã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1189",
+  "wordIds": [
+   "yubao-60824-v-1189"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「肯定」。",
+  "donor": "肯定",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰẽ⁵⁵tĩ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1190",
+  "wordIds": [
+   "yubao-60824-v-1190"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「可能」。",
+  "donor": "可能",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰo⁵⁵nẽ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1195",
+  "wordIds": [
+   "yubao-60824-v-1195"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「往」。",
+  "donor": "往",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1197",
+  "wordIds": [
+   "yubao-60824-v-1197"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「按」。",
+  "donor": "按",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ŋã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1199",
+  "wordIds": [
+   "yubao-60824-v-1199"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「如果」。",
+  "donor": "如果",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zu¹³ko⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1209",
+  "wordIds": [
+   "yubao-60824-v-1209"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「影子」。",
+  "donor": "影子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jĩ⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1226",
+  "wordIds": [
+   "yubao-60824-v-1226"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水蒸气」。",
+  "donor": "水蒸气",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei³⁵tsẽ³⁵tɕʰi¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1230",
+  "wordIds": [
+   "yubao-60824-v-1230"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「荒山」。",
+  "donor": "荒山",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã³³sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1245",
+  "wordIds": [
+   "yubao-60824-v-1245"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「荒山」。",
+  "donor": "荒山",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã³³sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1251",
+  "wordIds": [
+   "yubao-60824-v-1251"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「阴山」。",
+  "donor": "阴山",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jĩ³³sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1278",
+  "wordIds": [
+   "yubao-60824-v-1278"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「岔路」。",
+  "donor": "岔路",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰa¹³lu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1287",
+  "wordIds": [
+   "yubao-60824-v-1287"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灰尘」。",
+  "donor": "灰尘",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuei³³dzẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1293",
+  "wordIds": [
+   "yubao-60824-v-1293"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「金子」。",
+  "donor": "金子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1302",
+  "wordIds": [
+   "yubao-60824-v-1302"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铅」。",
+  "donor": "铅",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1306",
+  "wordIds": [
+   "yubao-60824-v-1306"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「玻璃」。",
+  "donor": "玻璃",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "po³³li³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1307",
+  "wordIds": [
+   "yubao-60824-v-1307"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「硫磺」。",
+  "donor": "硫磺",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "liʉ²¹xuã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1308",
+  "wordIds": [
+   "yubao-60824-v-1308"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「碱」。",
+  "donor": "碱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1309",
+  "wordIds": [
+   "yubao-60824-v-1309"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「火药」。",
+  "donor": "火药",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵jio²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1315",
+  "wordIds": [
+   "yubao-60824-v-1315"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「打火石」。",
+  "donor": "打火石",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta⁵⁵xo⁵⁵si³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1323",
+  "wordIds": [
+   "yubao-60824-v-1323"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「汽油」。",
+  "donor": "汽油",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi⁵⁵jiʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1328",
+  "wordIds": [
+   "yubao-60824-v-1328"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「碱水」。",
+  "donor": "碱水",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã⁵⁵suei⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1329",
+  "wordIds": [
+   "yubao-60824-v-1329"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「春天」。",
+  "donor": "春天",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰuẽ³³tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1330",
+  "wordIds": [
+   "yubao-60824-v-1330"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「夏天」。",
+  "donor": "夏天",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕia¹³tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1331",
+  "wordIds": [
+   "yubao-60824-v-1331"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「秋天」。",
+  "donor": "秋天",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiʉ¹³tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1332",
+  "wordIds": [
+   "yubao-60824-v-1332"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冬天」。",
+  "donor": "冬天",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ³³tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1335",
+  "wordIds": [
+   "yubao-60824-v-1335"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「每年」。",
+  "donor": "每年",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mei⁵⁵niã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1336",
+  "wordIds": [
+   "yubao-60824-v-1336"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「上半年」。",
+  "donor": "上半年",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã¹³pã³⁵niã²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1337",
+  "wordIds": [
+   "yubao-60824-v-1337"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「下半年」。",
+  "donor": "下半年",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕia²¹pã³⁵niã²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1354",
+  "wordIds": [
+   "yubao-60824-v-1354"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初一」。",
+  "donor": "初一",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³ji²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1356",
+  "wordIds": [
+   "yubao-60824-v-1356"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初三」。",
+  "donor": "初三",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1357",
+  "wordIds": [
+   "yubao-60824-v-1357"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初四」。",
+  "donor": "初四",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³si³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1358",
+  "wordIds": [
+   "yubao-60824-v-1358"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初五」。",
+  "donor": "初五",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³wu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1359",
+  "wordIds": [
+   "yubao-60824-v-1359"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初六」。",
+  "donor": "初六",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³lu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1360",
+  "wordIds": [
+   "yubao-60824-v-1360"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初七」。",
+  "donor": "初七",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³tɕʰi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1361",
+  "wordIds": [
+   "yubao-60824-v-1361"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初八」。",
+  "donor": "初八",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³pa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1362",
+  "wordIds": [
+   "yubao-60824-v-1362"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初九」。",
+  "donor": "初九",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³tɕiʉ³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1363",
+  "wordIds": [
+   "yubao-60824-v-1363"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「初十」。",
+  "donor": "初十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1365",
+  "wordIds": [
+   "yubao-60824-v-1365"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「半天」。",
+  "donor": "半天",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã³⁵tʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1367",
+  "wordIds": [
+   "yubao-60824-v-1367"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「东」。",
+  "donor": "东",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1371",
+  "wordIds": [
+   "yubao-60824-v-1371"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「正面」。",
+  "donor": "正面",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ¹³miã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1372",
+  "wordIds": [
+   "yubao-60824-v-1372"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「反面」。",
+  "donor": "反面",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fã⁵⁵miã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1414",
+  "wordIds": [
+   "yubao-60824-v-1414"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「西瓜」。",
+  "donor": "西瓜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi³³kua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1417",
+  "wordIds": [
+   "yubao-60824-v-1417"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「樱桃」。",
+  "donor": "樱桃",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jĩ³³dau²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1422",
+  "wordIds": [
+   "yubao-60824-v-1422"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「香蕉」。",
+  "donor": "香蕉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã³³tɕiau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1423",
+  "wordIds": [
+   "yubao-60824-v-1423"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「芭蕉」。",
+  "donor": "芭蕉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa³³tɕiau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1426",
+  "wordIds": [
+   "yubao-60824-v-1426"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「橙子」。",
+  "donor": "橙子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzẽ¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1432",
+  "wordIds": [
+   "yubao-60824-v-1432"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「葵花子」。",
+  "donor": "葵花子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɡuei¹³xua³³tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1436",
+  "wordIds": [
+   "yubao-60824-v-1436"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「仙人掌」。",
+  "donor": "仙人掌",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã³⁵zẽ²¹tsã⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1442",
+  "wordIds": [
+   "yubao-60824-v-1442"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「菊花」。",
+  "donor": "菊花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕy¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1443",
+  "wordIds": [
+   "yubao-60824-v-1443"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「桂花」。",
+  "donor": "桂花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuei³⁵xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1445",
+  "wordIds": [
+   "yubao-60824-v-1445"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「月季花」。",
+  "donor": "月季花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ye²¹tɕi²¹xua³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1448",
+  "wordIds": [
+   "yubao-60824-v-1448"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「鸡冠花」。",
+  "donor": "鸡冠花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi³³kuã³³xua³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1449",
+  "wordIds": [
+   "yubao-60824-v-1449"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「葵花」。",
+  "donor": "葵花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɡuei¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1452",
+  "wordIds": [
+   "yubao-60824-v-1452"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「金银花」。",
+  "donor": "金银花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ³³nĩ³³xua³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1467",
+  "wordIds": [
+   "yubao-60824-v-1467"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「莲子」。",
+  "donor": "莲子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "liã¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1473",
+  "wordIds": [
+   "yubao-60824-v-1473"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蒲公英」。",
+  "donor": "蒲公英",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bu¹³kõ³³jĩ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1475",
+  "wordIds": [
+   "yubao-60824-v-1475"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灵芝」。",
+  "donor": "灵芝",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lĩ¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1498",
+  "wordIds": [
+   "yubao-60824-v-1498"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「稗子」。",
+  "donor": "稗子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pai¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1505",
+  "wordIds": [
+   "yubao-60824-v-1505"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「燕麦」。",
+  "donor": "燕麦",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jã³⁵me⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1507",
+  "wordIds": [
+   "yubao-60824-v-1507"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「苦荞」。",
+  "donor": "苦荞",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰu⁵⁵dʑiau²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1514",
+  "wordIds": [
+   "yubao-60824-v-1514"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蓖麻子」。",
+  "donor": "蓖麻子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pi⁵⁵ma²¹tsi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1521",
+  "wordIds": [
+   "yubao-60824-v-1521"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冬瓜」。",
+  "donor": "冬瓜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ³³kua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1522",
+  "wordIds": [
+   "yubao-60824-v-1522"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「苦瓜」。",
+  "donor": "苦瓜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰu⁵⁵kua²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1524",
+  "wordIds": [
+   "yubao-60824-v-1524"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「花菜」。",
+  "donor": "花菜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua³³tsʰai¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1537",
+  "wordIds": [
+   "yubao-60824-v-1537"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冬笋」。",
+  "donor": "冬笋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ²¹suẽ³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1544",
+  "wordIds": [
+   "yubao-60824-v-1544"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「狮子」。",
+  "donor": "狮子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1557",
+  "wordIds": [
+   "yubao-60824-v-1557"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「狐狸」。",
+  "donor": "狐狸",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fu¹³li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1559",
+  "wordIds": [
+   "yubao-60824-v-1559"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「黄鼠狼」。",
+  "donor": "黄鼠狼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã¹³su⁵⁵lã²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1561",
+  "wordIds": [
+   "yubao-60824-v-1561"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水獭」。",
+  "donor": "水獭",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵tʰa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1563",
+  "wordIds": [
+   "yubao-60824-v-1563"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「野牛」。",
+  "donor": "野牛",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "je⁵⁵niʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1566",
+  "wordIds": [
+   "yubao-60824-v-1566"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「骆驼」。",
+  "donor": "骆驼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "no¹³do³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1576",
+  "wordIds": [
+   "yubao-60824-v-1576"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「燕子」。",
+  "donor": "燕子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jã¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1577",
+  "wordIds": [
+   "yubao-60824-v-1577"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「野鸡」。",
+  "donor": "野鸡",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "je⁵⁵tɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1581",
+  "wordIds": [
+   "yubao-60824-v-1581"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「孔雀」。",
+  "donor": "孔雀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰõ⁵⁵tɕʰio²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1582",
+  "wordIds": [
+   "yubao-60824-v-1582"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「鹦鹉」。",
+  "donor": "鹦鹉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jĩ⁵⁵wu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1583",
+  "wordIds": [
+   "yubao-60824-v-1583"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「画眉」。",
+  "donor": "画眉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua⁵⁵mi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1590",
+  "wordIds": [
+   "yubao-60824-v-1590"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「麝香」。",
+  "donor": "麝香",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "se¹³ɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1593",
+  "wordIds": [
+   "yubao-60824-v-1593"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毒蛇」。",
+  "donor": "毒蛇",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tu²¹se²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1594",
+  "wordIds": [
+   "yubao-60824-v-1594"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蟒蛇」。",
+  "donor": "蟒蛇",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mã⁵⁵se²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1595",
+  "wordIds": [
+   "yubao-60824-v-1595"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水蛇」。",
+  "donor": "水蛇",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵se²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1600",
+  "wordIds": [
+   "yubao-60824-v-1600"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「七寸」。",
+  "donor": "七寸",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹tsʰuẽ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1606",
+  "wordIds": [
+   "yubao-60824-v-1606"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「四脚蛇」。",
+  "donor": "四脚蛇",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³⁵tɕio²¹se²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1624",
+  "wordIds": [
+   "yubao-60824-v-1624"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「飞蛾」。",
+  "donor": "飞蛾",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fei³³ŋo²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1629",
+  "wordIds": [
+   "yubao-60824-v-1629"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蚂蟥」。",
+  "donor": "蚂蟥",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵wã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1637",
+  "wordIds": [
+   "yubao-60824-v-1637"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「屎蛆蛆」。",
+  "donor": "屎蛆蛆",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "se³⁵tɕʰy³³tɕʰy³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1651",
+  "wordIds": [
+   "yubao-60824-v-1651"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「金鱼」。",
+  "donor": "金鱼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ³³y²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1689",
+  "wordIds": [
+   "yubao-60824-v-1689"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「绵羊」。",
+  "donor": "绵羊",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã¹³jã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1724",
+  "wordIds": [
+   "yubao-60824-v-1724"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「仓库」。",
+  "donor": "仓库",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰã³³kʰu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1725",
+  "wordIds": [
+   "yubao-60824-v-1725"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「棚子」。",
+  "donor": "棚子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bõ¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1741",
+  "wordIds": [
+   "yubao-60824-v-1741"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「栏杆」。",
+  "donor": "栏杆",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nã³⁵kã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1742",
+  "wordIds": [
+   "yubao-60824-v-1742"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「桩子」。",
+  "donor": "桩子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuã³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1753",
+  "wordIds": [
+   "yubao-60824-v-1753"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「围墙」。",
+  "donor": "围墙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wei¹³dʑiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1764",
+  "wordIds": [
+   "yubao-60824-v-1764"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「皮箱」。",
+  "donor": "皮箱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bi¹³ɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1765",
+  "wordIds": [
+   "yubao-60824-v-1765"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「衣柜」。",
+  "donor": "衣柜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji³³kuei¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1766",
+  "wordIds": [
+   "yubao-60824-v-1766"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「桌子」。",
+  "donor": "桌子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tso²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1769",
+  "wordIds": [
+   "yubao-60824-v-1769"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「电视」。",
+  "donor": "电视",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã³⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1770",
+  "wordIds": [
+   "yubao-60824-v-1770"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冰箱」。",
+  "donor": "冰箱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pĩ³³ɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1771",
+  "wordIds": [
+   "yubao-60824-v-1771"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「洗衣机」。",
+  "donor": "洗衣机",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵ji³³tɕi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1772",
+  "wordIds": [
+   "yubao-60824-v-1772"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「电灯」。",
+  "donor": "电灯",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã³⁵tẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1773",
+  "wordIds": [
+   "yubao-60824-v-1773"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灯泡」。",
+  "donor": "灯泡",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tẽ³³pʰau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1774",
+  "wordIds": [
+   "yubao-60824-v-1774"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「电线」。",
+  "donor": "电线",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã¹³ɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1775",
+  "wordIds": [
+   "yubao-60824-v-1775"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「开关」。",
+  "donor": "开关",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰai³³kuã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1777",
+  "wordIds": [
+   "yubao-60824-v-1777"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灯罩」。",
+  "donor": "灯罩",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tẽ³³tsau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1779",
+  "wordIds": [
+   "yubao-60824-v-1779"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灯花」。",
+  "donor": "灯花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tẽ³³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1780",
+  "wordIds": [
+   "yubao-60824-v-1780"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「灯笼」。",
+  "donor": "灯笼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tẽ³³lõ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1787",
+  "wordIds": [
+   "yubao-60824-v-1787"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「篮子」。",
+  "donor": "篮子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nã¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1793",
+  "wordIds": [
+   "yubao-60824-v-1793"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「抹布」。",
+  "donor": "抹布",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma²¹pu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1795",
+  "wordIds": [
+   "yubao-60824-v-1795"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蓑衣」。",
+  "donor": "蓑衣",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "so³³ji³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1798",
+  "wordIds": [
+   "yubao-60824-v-1798"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「炉子」。",
+  "donor": "炉子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1799",
+  "wordIds": [
+   "yubao-60824-v-1799"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「火筒」。",
+  "donor": "火筒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵dõ³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1800",
+  "wordIds": [
+   "yubao-60824-v-1800"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铁夹」。",
+  "donor": "铁夹",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰie²¹ka²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1809",
+  "wordIds": [
+   "yubao-60824-v-1809"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「丝瓜瓤瓤」。",
+  "donor": "丝瓜瓤瓤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³³kua³³zã³³zã³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1816",
+  "wordIds": [
+   "yubao-60824-v-1816"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「砧板」。",
+  "donor": "砧板",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ⁵⁵pã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1825",
+  "wordIds": [
+   "yubao-60824-v-1825"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「尖刀」。",
+  "donor": "尖刀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã³³tau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1828",
+  "wordIds": [
+   "yubao-60824-v-1828"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「刀面」。",
+  "donor": "刀面",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tau³⁵miã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1831",
+  "wordIds": [
+   "yubao-60824-v-1831"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「柴刀」。",
+  "donor": "柴刀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzai¹³tau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1834",
+  "wordIds": [
+   "yubao-60824-v-1834"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「杯子」。",
+  "donor": "杯子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pei³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1835",
+  "wordIds": [
+   "yubao-60824-v-1835"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「玻璃杯」。",
+  "donor": "玻璃杯",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "po³³li³³pei³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1851",
+  "wordIds": [
+   "yubao-60824-v-1851"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「凿子」。",
+  "donor": "凿子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰo¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1862",
+  "wordIds": [
+   "yubao-60824-v-1862"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「子弹」。",
+  "donor": "子弹",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi⁵⁵tã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1864",
+  "wordIds": [
+   "yubao-60824-v-1864"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「子弹壳壳」。",
+  "donor": "子弹壳壳",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi⁵⁵tã¹³kʰo²¹kʰo²¹",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1871",
+  "wordIds": [
+   "yubao-60824-v-1871"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毒箭」。",
+  "donor": "毒箭",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tu²¹tɕiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1886",
+  "wordIds": [
+   "yubao-60824-v-1886"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「锥子」。",
+  "donor": "锥子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuei³³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1889",
+  "wordIds": [
+   "yubao-60824-v-1889"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「蒲团」。",
+  "donor": "蒲团",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bu¹³duã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1891",
+  "wordIds": [
+   "yubao-60824-v-1891"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「眼镜」。",
+  "donor": "眼镜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jã⁵⁵tɕĩ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1895",
+  "wordIds": [
+   "yubao-60824-v-1895"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钱包」。",
+  "donor": "钱包",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑiã¹³pau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1898",
+  "wordIds": [
+   "yubao-60824-v-1898"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「烟灰」。",
+  "donor": "烟灰",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jã³³xuei³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1901",
+  "wordIds": [
+   "yubao-60824-v-1901"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水烟枪」。",
+  "donor": "水烟枪",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵jã²¹tɕʰiã³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1906",
+  "wordIds": [
+   "yubao-60824-v-1906"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「洗衣粉」。",
+  "donor": "洗衣粉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵ji³³fẽ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1911",
+  "wordIds": [
+   "yubao-60824-v-1911"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「锯末粉」。",
+  "donor": "锯末粉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kɨ³⁵mu²¹fẽ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1917",
+  "wordIds": [
+   "yubao-60824-v-1917"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钳子」。",
+  "donor": "钳子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑiã¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1918",
+  "wordIds": [
+   "yubao-60824-v-1918"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「推剪」。",
+  "donor": "推剪",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰuei¹³tɕiã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1924",
+  "wordIds": [
+   "yubao-60824-v-1924"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毯子」。",
+  "donor": "毯子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰã⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1933",
+  "wordIds": [
+   "yubao-60824-v-1933"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「门帘」。",
+  "donor": "门帘",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mẽ¹³liã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1934",
+  "wordIds": [
+   "yubao-60824-v-1934"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「火镰」。",
+  "donor": "火镰",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵liã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1935",
+  "wordIds": [
+   "yubao-60824-v-1935"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「火盆」。",
+  "donor": "火盆",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵bẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1939",
+  "wordIds": [
+   "yubao-60824-v-1939"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水碾」。",
+  "donor": "水碾",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵niã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1940",
+  "wordIds": [
+   "yubao-60824-v-1940"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「拖拉机」。",
+  "donor": "拖拉机",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰo³³la³³tɕi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1943",
+  "wordIds": [
+   "yubao-60824-v-1943"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「牙刷」。",
+  "donor": "牙刷",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ja¹³sua²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1944",
+  "wordIds": [
+   "yubao-60824-v-1944"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「牙膏」。",
+  "donor": "牙膏",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ja¹³kau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1947",
+  "wordIds": [
+   "yubao-60824-v-1947"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「飞机」。",
+  "donor": "飞机",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fei³³tɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1950",
+  "wordIds": [
+   "yubao-60824-v-1950"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「麻布」。",
+  "donor": "麻布",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma²¹pu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1954",
+  "wordIds": [
+   "yubao-60824-v-1954"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「棉线」。",
+  "donor": "棉线",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã²¹ɕiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1958",
+  "wordIds": [
+   "yubao-60824-v-1958"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「皮子」。",
+  "donor": "皮子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bi²¹tsi³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1964",
+  "wordIds": [
+   "yubao-60824-v-1964"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「单衣」。",
+  "donor": "单衣",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tã³³ji³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1967",
+  "wordIds": [
+   "yubao-60824-v-1967"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「短袖」。",
+  "donor": "短袖",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tuã⁵⁵ɕiʉ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1979",
+  "wordIds": [
+   "yubao-60824-v-1979"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「裤裆」。",
+  "donor": "裤裆",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰu¹³tã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1981",
+  "wordIds": [
+   "yubao-60824-v-1981"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「靴子」。",
+  "donor": "靴子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕye³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1983",
+  "wordIds": [
+   "yubao-60824-v-1983"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「皮鞋」。",
+  "donor": "皮鞋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bi¹³xai³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1984",
+  "wordIds": [
+   "yubao-60824-v-1984"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「胶鞋」。",
+  "donor": "胶鞋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiau³³xai²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1989",
+  "wordIds": [
+   "yubao-60824-v-1989"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「皮帽子」。",
+  "donor": "皮帽子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bi¹³mau⁵⁵tsi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2000",
+  "wordIds": [
+   "yubao-60824-v-2000"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「项链」。",
+  "donor": "项链",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã¹³liã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2001",
+  "wordIds": [
+   "yubao-60824-v-2001"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「珠子」。",
+  "donor": "珠子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tso³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2002",
+  "wordIds": [
+   "yubao-60824-v-2002"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「粉」。",
+  "donor": "粉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fẽ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2008",
+  "wordIds": [
+   "yubao-60824-v-2008"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「排骨」。",
+  "donor": "排骨",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bai²¹ku²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2011",
+  "wordIds": [
+   "yubao-60824-v-2011"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「腊肉」。",
+  "donor": "腊肉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la¹³zu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2013",
+  "wordIds": [
+   "yubao-60824-v-2013"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「五花肉」。",
+  "donor": "五花肉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wu⁵⁵xua³³zu²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2015",
+  "wordIds": [
+   "yubao-60824-v-2015"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「坨坨肉」。",
+  "donor": "坨坨肉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "do²¹do²¹zu²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2018",
+  "wordIds": [
+   "yubao-60824-v-2018"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「粉丝」。",
+  "donor": "粉丝",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fẽ⁵⁵si³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2020",
+  "wordIds": [
+   "yubao-60824-v-2020"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「粉条」。",
+  "donor": "粉条",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fẽ⁵⁵diau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2021",
+  "wordIds": [
+   "yubao-60824-v-2021"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「粉皮皮」。",
+  "donor": "粉皮皮",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fẽ⁵⁵bi²¹bi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2022",
+  "wordIds": [
+   "yubao-60824-v-2022"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「面片」。",
+  "donor": "面片",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã¹³pʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2032",
+  "wordIds": [
+   "yubao-60824-v-2032"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「米汤」。",
+  "donor": "米汤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mi⁵⁵tʰã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2037",
+  "wordIds": [
+   "yubao-60824-v-2037"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「面筋」。",
+  "donor": "面筋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã¹³tɕĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2040",
+  "wordIds": [
+   "yubao-60824-v-2040"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冰糖」。",
+  "donor": "冰糖",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bĩ³³dã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2042",
+  "wordIds": [
+   "yubao-60824-v-2042"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「瓜子」。",
+  "donor": "瓜子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kua⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2046",
+  "wordIds": [
+   "yubao-60824-v-2046"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「板油」。",
+  "donor": "板油",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã⁵⁵jiʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2051",
+  "wordIds": [
+   "yubao-60824-v-2051"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「花生油」。",
+  "donor": "花生油",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua³³sẽ³³jiʉ²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2052",
+  "wordIds": [
+   "yubao-60824-v-2052"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「八角」。",
+  "donor": "八角",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa²¹ko²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2054",
+  "wordIds": [
+   "yubao-60824-v-2054"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「花椒」。",
+  "donor": "花椒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua³³tɕiau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2055",
+  "wordIds": [
+   "yubao-60824-v-2055"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「胡椒粉」。",
+  "donor": "胡椒粉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fu¹³tɕiau³³fẽ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2058",
+  "wordIds": [
+   "yubao-60824-v-2058"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「麻花」。",
+  "donor": "麻花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2074",
+  "wordIds": [
+   "yubao-60824-v-2074"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「凉粉」。",
+  "donor": "凉粉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "liã¹³fẽ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2078",
+  "wordIds": [
+   "yubao-60824-v-2078"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「皮肤」。",
+  "donor": "皮肤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bi¹³fu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2097",
+  "wordIds": [
+   "yubao-60824-v-2097"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「筋」。",
+  "donor": "筋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2112",
+  "wordIds": [
+   "yubao-60824-v-2112"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「气管」。",
+  "donor": "气管",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi¹³kuã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2115",
+  "wordIds": [
+   "yubao-60824-v-2115"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「酒窝」。",
+  "donor": "酒窝",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ⁵⁵wo³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2117",
+  "wordIds": [
+   "yubao-60824-v-2117"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「太阳心」。",
+  "donor": "太阳心",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰai³⁵jã²¹sẽ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2118",
+  "wordIds": [
+   "yubao-60824-v-2118"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「眼皮」。",
+  "donor": "眼皮",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ŋã⁵⁵bi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2119",
+  "wordIds": [
+   "yubao-60824-v-2119"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「单眼皮」。",
+  "donor": "单眼皮",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tã³³ŋã⁵⁵bi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2120",
+  "wordIds": [
+   "yubao-60824-v-2120"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「双眼皮」。",
+  "donor": "双眼皮",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suã³³ŋã⁵⁵bi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2133",
+  "wordIds": [
+   "yubao-60824-v-2133"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「门牙」。",
+  "donor": "门牙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mẽ¹³ŋa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2139",
+  "wordIds": [
+   "yubao-60824-v-2139"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「假牙」。",
+  "donor": "假牙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕia⁵⁵ja²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2143",
+  "wordIds": [
+   "yubao-60824-v-2143"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「人中」。",
+  "donor": "人中",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zẽ¹³tsõ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2145",
+  "wordIds": [
+   "yubao-60824-v-2145"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「八字胡」。",
+  "donor": "八字胡",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa²¹tsi²¹fu²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2159",
+  "wordIds": [
+   "yubao-60824-v-2159"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「指纹」。",
+  "donor": "指纹",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi⁵⁵wẽ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2163",
+  "wordIds": [
+   "yubao-60824-v-2163"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「脚肚子」。",
+  "donor": "脚肚子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕio²¹tu⁵⁵tsi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2172",
+  "wordIds": [
+   "yubao-60824-v-2172"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「子宫」。",
+  "donor": "子宫",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi⁵⁵kõ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2180",
+  "wordIds": [
+   "yubao-60824-v-2180"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「药店」。",
+  "donor": "药店",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jio²¹tiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2182",
+  "wordIds": [
+   "yubao-60824-v-2182"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「西医」。",
+  "donor": "西医",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi³³ji³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2185",
+  "wordIds": [
+   "yubao-60824-v-2185"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「内伤」。",
+  "donor": "内伤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "luei¹³sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2186",
+  "wordIds": [
+   "yubao-60824-v-2186"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「外伤」。",
+  "donor": "外伤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wai¹³sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2189",
+  "wordIds": [
+   "yubao-60824-v-2189"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「药粉」。",
+  "donor": "药粉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jau²¹fẽ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2192",
+  "wordIds": [
+   "yubao-60824-v-2192"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「药酒」。",
+  "donor": "药酒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jio¹³tɕiʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2193",
+  "wordIds": [
+   "yubao-60824-v-2193"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「草药」。",
+  "donor": "草药",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰau³³jio³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2195",
+  "wordIds": [
+   "yubao-60824-v-2195"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毒药」。",
+  "donor": "毒药",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tu¹³jio³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2200",
+  "wordIds": [
+   "yubao-60824-v-2200"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「麻药」。",
+  "donor": "麻药",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma²¹jio²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2201",
+  "wordIds": [
+   "yubao-60824-v-2201"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「补药」。",
+  "donor": "补药",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pu⁵⁵jio²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2207",
+  "wordIds": [
+   "yubao-60824-v-2207"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「感冒」。",
+  "donor": "感冒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã⁵⁵mau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2208",
+  "wordIds": [
+   "yubao-60824-v-2208"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「传染」。",
+  "donor": "传染",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑyã¹³sã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2220",
+  "wordIds": [
+   "yubao-60824-v-2220"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「天花」。",
+  "donor": "天花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰiã³³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2232",
+  "wordIds": [
+   "yubao-60824-v-2232"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「痔疮」。",
+  "donor": "痔疮",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi³³tsʰuã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2235",
+  "wordIds": [
+   "yubao-60824-v-2235"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水泡子」。",
+  "donor": "水泡子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵pʰau¹³tsi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2238",
+  "wordIds": [
+   "yubao-60824-v-2238"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「梅毒」。",
+  "donor": "梅毒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mei²¹tu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2243",
+  "wordIds": [
+   "yubao-60824-v-2243"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「伤」。",
+  "donor": "伤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2248",
+  "wordIds": [
+   "yubao-60824-v-2248"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「麻子」。",
+  "donor": "麻子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2250",
+  "wordIds": [
+   "yubao-60824-v-2250"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「结巴」。",
+  "donor": "结巴",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕie²¹pa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2251",
+  "wordIds": [
+   "yubao-60824-v-2251"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「脚气」。",
+  "donor": "脚气",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕio²¹tɕʰi¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2256",
+  "wordIds": [
+   "yubao-60824-v-2256"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「近视眼」。",
+  "donor": "近视眼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ³⁵si²¹ŋã⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2257",
+  "wordIds": [
+   "yubao-60824-v-2257"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「老花眼」。",
+  "donor": "老花眼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵xua³³ŋã⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2258",
+  "wordIds": [
+   "yubao-60824-v-2258"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「白内障」。",
+  "donor": "白内障",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pe²¹luei³⁵tsã¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2268",
+  "wordIds": [
+   "yubao-60824-v-2268"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「离婚」。",
+  "donor": "离婚",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li³⁵xuẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2271",
+  "wordIds": [
+   "yubao-60824-v-2271"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「脐带」。",
+  "donor": "脐带",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑi²¹tai³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2275",
+  "wordIds": [
+   "yubao-60824-v-2275"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「岁数」。",
+  "donor": "岁数",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei¹³su³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2277",
+  "wordIds": [
+   "yubao-60824-v-2277"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「尸体」。",
+  "donor": "尸体",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si⁵⁵tʰi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2294",
+  "wordIds": [
+   "yubao-60824-v-2294"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「神仙」。",
+  "donor": "神仙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sẽ¹³ɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2316",
+  "wordIds": [
+   "yubao-60824-v-2316"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「工人」。",
+  "donor": "工人",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kõ³³zẽ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2319",
+  "wordIds": [
+   "yubao-60824-v-2319"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「土司」。",
+  "donor": "土司",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu⁵⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2320",
+  "wordIds": [
+   "yubao-60824-v-2320"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「医生」。",
+  "donor": "医生",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji¹³sẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2322",
+  "wordIds": [
+   "yubao-60824-v-2322"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「屠夫」。",
+  "donor": "屠夫",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʉ²¹fu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2323",
+  "wordIds": [
+   "yubao-60824-v-2323"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「老板」。",
+  "donor": "老板",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵pã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2325",
+  "wordIds": [
+   "yubao-60824-v-2325"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「土匪」。",
+  "donor": "土匪",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu⁵⁵fei³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2328",
+  "wordIds": [
+   "yubao-60824-v-2328"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「民族」。",
+  "donor": "民族",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mĩ²¹tsʰʉ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2330",
+  "wordIds": [
+   "yubao-60824-v-2330"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「老百姓」。",
+  "donor": "老百姓",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵pe²¹ɕĩ¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2332",
+  "wordIds": [
+   "yubao-60824-v-2332"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「主人家」。",
+  "donor": "主人家",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsu⁵⁵zẽ²¹ka²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2333",
+  "wordIds": [
+   "yubao-60824-v-2333"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「兵」。",
+  "donor": "兵",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pĩ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2336",
+  "wordIds": [
+   "yubao-60824-v-2336"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「敌人」。",
+  "donor": "敌人",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti¹³zẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2338",
+  "wordIds": [
+   "yubao-60824-v-2338"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「裁判」。",
+  "donor": "裁判",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzai²¹pʰã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2341",
+  "wordIds": [
+   "yubao-60824-v-2341"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「证人」。",
+  "donor": "证人",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ³⁵zẽ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2345",
+  "wordIds": [
+   "yubao-60824-v-2345"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「皇帝」。",
+  "donor": "皇帝",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuã¹³ti³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2349",
+  "wordIds": [
+   "yubao-60824-v-2349"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「篾匠」。",
+  "donor": "篾匠",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mie²¹tɕiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2350",
+  "wordIds": [
+   "yubao-60824-v-2350"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铁匠」。",
+  "donor": "铁匠",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰie²¹tɕiã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2354",
+  "wordIds": [
+   "yubao-60824-v-2354"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「叛徒」。",
+  "donor": "叛徒",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰã³⁵du²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2356",
+  "wordIds": [
+   "yubao-60824-v-2356"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「私生子」。",
+  "donor": "私生子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³³sẽ³³tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2359",
+  "wordIds": [
+   "yubao-60824-v-2359"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「长辈」。",
+  "donor": "长辈",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsã⁵⁵pei¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2377",
+  "wordIds": [
+   "yubao-60824-v-2377"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「侄女」。",
+  "donor": "侄女",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi¹³ny⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2382",
+  "wordIds": [
+   "yubao-60824-v-2382"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「祖宗」。",
+  "donor": "祖宗",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʉ⁵⁵tsõ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2385",
+  "wordIds": [
+   "yubao-60824-v-2385"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「男朋友」。",
+  "donor": "男朋友",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nã²¹bõ¹³jiʉ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2386",
+  "wordIds": [
+   "yubao-60824-v-2386"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「女朋友」。",
+  "donor": "女朋友",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ny⁵⁵bõ¹³jiʉ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2394",
+  "wordIds": [
+   "yubao-60824-v-2394"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「重孙」。",
+  "donor": "重孙",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dzõ¹³suẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2399",
+  "wordIds": [
+   "yubao-60824-v-2399"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「亲家」。",
+  "donor": "亲家",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ³⁵ka²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2419",
+  "wordIds": [
+   "yubao-60824-v-2419"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「肥料」。",
+  "donor": "肥料",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuei²¹liau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2430",
+  "wordIds": [
+   "yubao-60824-v-2430"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铲子」。",
+  "donor": "铲子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰã⁵⁵tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2436",
+  "wordIds": [
+   "yubao-60824-v-2436"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铡刀」。",
+  "donor": "铡刀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsa¹³tau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2454",
+  "wordIds": [
+   "yubao-60824-v-2454"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「马棚棚」。",
+  "donor": "马棚棚",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³bõ³³bõ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2457",
+  "wordIds": [
+   "yubao-60824-v-2457"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「笼子」。",
+  "donor": "笼子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lõ¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2458",
+  "wordIds": [
+   "yubao-60824-v-2458"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「猪槽」。",
+  "donor": "猪槽",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsu³³dzau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2474",
+  "wordIds": [
+   "yubao-60824-v-2474"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「出租」。",
+  "donor": "出租",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu¹³tsʉ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+ "id": "chinese-loan-yubao-60824-v-2483",
+ "wordIds": [
+  "yubao-60824-v-2483"
+ ],
+ "kind": "借词来源",
+ "text": "可能借自湘语「火车」。",
+ "donor": "火车",
+ "donorVariety": "湘语",
+ "scope": "whole",
+ "reviewedForms": [
+  {
+   "ipa": "xo⁵⁵tsʰe³³",
+   "span": [
+    1,
+    2
+   ]
+  }
+ ],
+ "reviewBatch": "ma-car-dragonfly-2026-10-23"
+},
+ {
+ "id": "chinese-loan-yubao-60824-v-2484",
+ "wordIds": [
+  "yubao-60824-v-2484"
+ ],
+ "kind": "借词来源",
+ "text": "可能借自湘语「汽车」。",
+ "donor": "汽车",
+ "donorVariety": "湘语",
+ "scope": "whole",
+ "reviewedForms": [
+  {
+   "ipa": "tɕʰi¹³tsʰe³³",
+   "span": [
+    1,
+    2
+   ]
+  }
+ ],
+ "reviewBatch": "ma-car-dragonfly-2026-10-23"
+},
+ {
+  "id": "chinese-loan-yubao-60824-v-2486",
+  "wordIds": [
+   "yubao-60824-v-2486"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「渡船」。",
+  "donor": "渡船",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tu¹³dʑuã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2489",
+  "wordIds": [
+   "yubao-60824-v-2489"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「电话」。",
+  "donor": "电话",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã¹³xua³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2490",
+  "wordIds": [
+   "yubao-60824-v-2490"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「机器」。",
+  "donor": "机器",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi³³tɕʰi¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2506",
+  "wordIds": [
+   "yubao-60824-v-2506"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「乡政府」。",
+  "donor": "乡政府",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã³³tsẽ¹³fu⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2507",
+  "wordIds": [
+   "yubao-60824-v-2507"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「省」。",
+  "donor": "省",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sẽ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2510",
+  "wordIds": [
+   "yubao-60824-v-2510"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「章子」。",
+  "donor": "章子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsã³³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2511",
+  "wordIds": [
+   "yubao-60824-v-2511"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「私章」。",
+  "donor": "私章",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³³tsã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2512",
+  "wordIds": [
+   "yubao-60824-v-2512"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「记号」。",
+  "donor": "记号",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi¹³xau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2513",
+  "wordIds": [
+   "yubao-60824-v-2513"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「证据」。",
+  "donor": "证据",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ¹³tɕy³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2514",
+  "wordIds": [
+   "yubao-60824-v-2514"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「黑板」。",
+  "donor": "黑板",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xe¹³pã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2515",
+  "wordIds": [
+   "yubao-60824-v-2515"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「粉笔」。",
+  "donor": "粉笔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fẽ⁵⁵pi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2520",
+  "wordIds": [
+   "yubao-60824-v-2520"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「小学」。",
+  "donor": "小学",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiau⁵⁵ɕye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2522",
+  "wordIds": [
+   "yubao-60824-v-2522"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「大学」。",
+  "donor": "大学",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta³⁵ɕye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2525",
+  "wordIds": [
+   "yubao-60824-v-2525"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「毕业」。",
+  "donor": "毕业",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pi²¹nie²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2539",
+  "wordIds": [
+   "yubao-60824-v-2539"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「琴」。",
+  "donor": "琴",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑĩ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2549",
+  "wordIds": [
+   "yubao-60824-v-2549"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「木鱼」。",
+  "donor": "木鱼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³ji²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2551",
+  "wordIds": [
+   "yubao-60824-v-2551"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「相片」。",
+  "donor": "相片",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã¹³pʰiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2554",
+  "wordIds": [
+   "yubao-60824-v-2554"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「墨水」。",
+  "donor": "墨水",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me¹³suei⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2555",
+  "wordIds": [
+   "yubao-60824-v-2555"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「墨汁」。",
+  "donor": "墨汁",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2556",
+  "wordIds": [
+   "yubao-60824-v-2556"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「糨糊」。",
+  "donor": "糨糊",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã³³fu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2557",
+  "wordIds": [
+   "yubao-60824-v-2557"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「地图」。",
+  "donor": "地图",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti³⁵du²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2558",
+  "wordIds": [
+   "yubao-60824-v-2558"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「图画」。",
+  "donor": "图画",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "du²¹xua¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2564",
+  "wordIds": [
+   "yubao-60824-v-2564"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「减」。",
+  "donor": "减",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2571",
+  "wordIds": [
+   "yubao-60824-v-2571"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「棋子」。",
+  "donor": "棋子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑi²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2572",
+  "wordIds": [
+   "yubao-60824-v-2572"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「比赛」。",
+  "donor": "比赛",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pi⁵⁵sai¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2643",
+  "wordIds": [
+   "yubao-60824-v-2643"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「争」。",
+  "donor": "争",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2644",
+  "wordIds": [
+   "yubao-60824-v-2644"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「吃亏」。",
+  "donor": "吃亏",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³³kʰuei³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2645",
+  "wordIds": [
+   "yubao-60824-v-2645"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「上当」。",
+  "donor": "上当",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã¹³tã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2651",
+  "wordIds": [
+   "yubao-60824-v-2651"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「犯法」。",
+  "donor": "犯法",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fuã³⁵fa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2652",
+  "wordIds": [
+   "yubao-60824-v-2652"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「赌博」。",
+  "donor": "赌博",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tu⁵⁵po²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2656",
+  "wordIds": [
+   "yubao-60824-v-2656"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「呛」。",
+  "donor": "呛",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2668",
+  "wordIds": [
+   "yubao-60824-v-2668"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「弹」。",
+  "donor": "弹",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2691",
+  "wordIds": [
+   "yubao-60824-v-2691"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「搬」。",
+  "donor": "搬",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2706",
+  "wordIds": [
+   "yubao-60824-v-2706"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「卷」。",
+  "donor": "卷",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕyã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2711",
+  "wordIds": [
+   "yubao-60824-v-2711"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「填」。",
+  "donor": "填",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "diã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2713",
+  "wordIds": [
+   "yubao-60824-v-2713"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「用」。",
+  "donor": "用",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jiõ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2727",
+  "wordIds": [
+   "yubao-60824-v-2727"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「招待」。",
+  "donor": "招待",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau³³tai¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2748",
+  "wordIds": [
+   "yubao-60824-v-2748"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「垫」。",
+  "donor": "垫",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2787",
+  "wordIds": [
+   "yubao-60824-v-2787"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「照顾」。",
+  "donor": "照顾",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau¹³ku³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2791",
+  "wordIds": [
+   "yubao-60824-v-2791"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「劳改」。",
+  "donor": "劳改",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau¹³kai⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2811",
+  "wordIds": [
+   "yubao-60824-v-2811"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钉」。",
+  "donor": "钉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tẽ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2831",
+  "wordIds": [
+   "yubao-60824-v-2831"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「放心」。",
+  "donor": "放心",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fã¹³ɕĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2834",
+  "wordIds": [
+   "yubao-60824-v-2834"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「恼火」。",
+  "donor": "恼火",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nau⁵⁵xo⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2839",
+  "wordIds": [
+   "yubao-60824-v-2839"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「可惜」。",
+  "donor": "可惜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰo⁵⁵ɕi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2844",
+  "wordIds": [
+   "yubao-60824-v-2844"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「介绍」。",
+  "donor": "介绍",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kai¹³sau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2850",
+  "wordIds": [
+   "yubao-60824-v-2850"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「正」。",
+  "donor": "正",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2851",
+  "wordIds": [
+   "yubao-60824-v-2851"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「反」。",
+  "donor": "反",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2859",
+  "wordIds": [
+   "yubao-60824-v-2859"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「冷清」。",
+  "donor": "冷清",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lẽ⁵⁵tɕʰĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2865",
+  "wordIds": [
+   "yubao-60824-v-2865"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「乱」。",
+  "donor": "乱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "luã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2875",
+  "wordIds": [
+   "yubao-60824-v-2875"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「纯」。",
+  "donor": "纯",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suẽ²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2878",
+  "wordIds": [
+   "yubao-60824-v-2878"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「强」。",
+  "donor": "强",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑiã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2881",
+  "wordIds": [
+   "yubao-60824-v-2881"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「清楚」。",
+  "donor": "清楚",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ³³tsʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2889",
+  "wordIds": [
+   "yubao-60824-v-2889"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「不要紧」。",
+  "donor": "不要紧",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pu²¹jau¹³tɕĩ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2890",
+  "wordIds": [
+   "yubao-60824-v-2890"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「方便」。",
+  "donor": "方便",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fuã³³piã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2891",
+  "wordIds": [
+   "yubao-60824-v-2891"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「浪费」。",
+  "donor": "浪费",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nã¹³fei³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2892",
+  "wordIds": [
+   "yubao-60824-v-2892"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「大意」。",
+  "donor": "大意",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta¹³ji³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2894",
+  "wordIds": [
+   "yubao-60824-v-2894"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「聪明」。",
+  "donor": "聪明",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰõ³³mĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2895",
+  "wordIds": [
+   "yubao-60824-v-2895"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「狡猾」。",
+  "donor": "狡猾",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiau⁵⁵xua²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2911",
+  "wordIds": [
+   "yubao-60824-v-2911"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十一」。",
+  "donor": "十一",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹ji²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2913",
+  "wordIds": [
+   "yubao-60824-v-2913"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十三」。",
+  "donor": "十三",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2914",
+  "wordIds": [
+   "yubao-60824-v-2914"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十四」。",
+  "donor": "十四",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹si¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2915",
+  "wordIds": [
+   "yubao-60824-v-2915"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十五」。",
+  "donor": "十五",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹wu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2916",
+  "wordIds": [
+   "yubao-60824-v-2916"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十六」。",
+  "donor": "十六",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹lu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2917",
+  "wordIds": [
+   "yubao-60824-v-2917"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十七」。",
+  "donor": "十七",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹tɕʰi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2918",
+  "wordIds": [
+   "yubao-60824-v-2918"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十八」。",
+  "donor": "十八",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹pa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2919",
+  "wordIds": [
+   "yubao-60824-v-2919"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十九」。",
+  "donor": "十九",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹tɕiʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2921",
+  "wordIds": [
+   "yubao-60824-v-2921"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「四十」。",
+  "donor": "四十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2922",
+  "wordIds": [
+   "yubao-60824-v-2922"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「五十」。",
+  "donor": "五十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wu⁵⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2923",
+  "wordIds": [
+   "yubao-60824-v-2923"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「六十」。",
+  "donor": "六十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu²¹si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2924",
+  "wordIds": [
+   "yubao-60824-v-2924"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「七十」。",
+  "donor": "七十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2925",
+  "wordIds": [
+   "yubao-60824-v-2925"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「八十」。",
+  "donor": "八十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa²¹si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2926",
+  "wordIds": [
+   "yubao-60824-v-2926"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「九十」。",
+  "donor": "九十",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ⁵⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2927",
+  "wordIds": [
+   "yubao-60824-v-2927"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「一百零一」。",
+  "donor": "一百零一",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji³⁵pe²¹nẽ²¹ji²¹",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2930",
+  "wordIds": [
+   "yubao-60824-v-2930"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「左右」。",
+  "donor": "左右",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tso⁵⁵jiʉ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2933",
+  "wordIds": [
+   "yubao-60824-v-2933"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十多个」。",
+  "donor": "十多个",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹to³³ko¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2935",
+  "wordIds": [
+   "yubao-60824-v-2935"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「第三」。",
+  "donor": "第三",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti³⁵sã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2936",
+  "wordIds": [
+   "yubao-60824-v-2936"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「大致」。",
+  "donor": "大致",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2937",
+  "wordIds": [
+   "yubao-60824-v-2937"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「一半」。",
+  "donor": "一半",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji¹³pã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2940",
+  "wordIds": [
+   "yubao-60824-v-2940"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「间」。",
+  "donor": "间",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2951",
+  "wordIds": [
+   "yubao-60824-v-2951"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「钱」。",
+  "donor": "钱",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑiã²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2954",
+  "wordIds": [
+   "yubao-60824-v-2954"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「寸」。",
+  "donor": "寸",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰuẽ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2956",
+  "wordIds": [
+   "yubao-60824-v-2956"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「丈」。",
+  "donor": "丈",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2973",
+  "wordIds": [
+   "yubao-60824-v-2973"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「到底」。",
+  "donor": "到底",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tau¹³ti⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2974",
+  "wordIds": [
+   "yubao-60824-v-2974"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「差不多」。",
+  "donor": "差不多",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰa³³pu³³to³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2975",
+  "wordIds": [
+   "yubao-60824-v-2975"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「起码」。",
+  "donor": "起码",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi⁵⁵ma⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2979",
+  "wordIds": [
+   "yubao-60824-v-2979"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「一直」。",
+  "donor": "一直",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji¹³tsi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2991",
+  "wordIds": [
+   "yubao-60824-v-2991"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「难道」。",
+  "donor": "难道",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "nã¹³tau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2992",
+  "wordIds": [
+   "yubao-60824-v-2992"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「究竟」。",
+  "donor": "究竟",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ¹³tɕĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2993",
+  "wordIds": [
+   "yubao-60824-v-2993"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「也许」。",
+  "donor": "也许",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "je⁵⁵ɕy²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2994",
+  "wordIds": [
+   "yubao-60824-v-2994"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「一定」。",
+  "donor": "一定",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji¹³tẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2995",
+  "wordIds": [
+   "yubao-60824-v-2995"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「暂时」。",
+  "donor": "暂时",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsã³⁵si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2996",
+  "wordIds": [
+   "yubao-60824-v-2996"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「互相」。",
+  "donor": "互相",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fu¹³ɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2997",
+  "wordIds": [
+   "yubao-60824-v-2997"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「居然」。",
+  "donor": "居然",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕy³³zã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2999",
+  "wordIds": [
+   "yubao-60824-v-2999"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「像」。",
+  "donor": "像",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiã¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w771",
+  "wordIds": [
+   "w771"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「共青团」。",
+  "donor": "共青团",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kɔŋ²⁴tɕʰiŋ⁵⁵tʰuɛn²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288913",
+  "wordIds": [
+   "stedt-rn-288913"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「共青团」。",
+  "donor": "共青团",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kũ³⁵tɕʰĩ⁵⁵tʰuã²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w1061",
+  "wordIds": [
+   "w1061"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「金銮宝殿」。",
+  "donor": "金銮宝殿",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiŋ⁵⁵lɔŋ²¹pau⁵⁵tiɛn²⁴",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w1798",
+  "wordIds": [
+   "w1798"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「其他的」。",
+  "donor": "其他的",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹tʰa⁵⁵ti⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2021",
+  "wordIds": [
+   "w2021"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「社会主义」。",
+  "donor": "社会主义",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɤ²⁴fei⁵⁵tsu⁵⁵ȵi²⁴",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2082",
+  "wordIds": [
+   "w2082"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「四个现代化」。",
+  "donor": "四个现代化",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɨ²⁴kuɔ²⁴ɕiɛn²⁴tai⁵⁵fa²⁴",
+    "span": [
+     1,
+     5
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2320",
+  "wordIds": [
+   "w2320"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「土地坛」。",
+  "donor": "土地坛",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu⁵⁵ti²⁴tʰaŋ²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2322",
+  "wordIds": [
+   "w2322"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「土家族」。",
+  "donor": "土家族",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu⁵⁵tɕia⁵⁵tsu²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2662",
+  "wordIds": [
+   "w2662"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「责任制」。",
+  "donor": "责任制",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɤ²¹zɜŋ²⁴tsɨ²⁴",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2670",
+  "wordIds": [
+   "w2670"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「真的话」。",
+  "donor": "真的话",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɜŋ⁵⁵ti⁵⁵fa⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2645",
+  "wordIds": [
+   "w2645"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「早饭」。",
+  "donor": "早饭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau⁵¹fɛn²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-375184",
+  "wordIds": [
+   "stedt-rn-375184"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「车轮子」。",
+  "donor": "车轮子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰie⁵⁵luən²¹tsi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0727",
+  "wordIds": [
+   "yubao-60756-v-0727"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「圆珠笔」。",
+  "donor": "圆珠笔",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑaŋ³³tsu³³pi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0727",
+  "wordIds": [
+   "yubao-60824-v-0727"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「圆珠笔」。",
+  "donor": "圆珠笔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jyã¹³tsu³³pi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0687",
+  "wordIds": [
+   "yubao-60756-v-0687"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「老虎钳子」。",
+  "donor": "老虎钳子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵³xu³³tɕʰaŋ³³tsɿ³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1917",
+  "wordIds": [
+   "yubao-60756-v-1917"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「老虎钳子」。",
+  "donor": "老虎钳子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵xu⁵⁵tɕʰaŋ⁵⁵tsɿ⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1917",
+  "wordIds": [
+   "yubao-60823-v-1917"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「老虎钳子」。",
+  "donor": "老虎钳子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵xu³³tɕʰiã³³tsɿ¹³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0565",
+  "wordIds": [
+   "yubao-60756-v-0565"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「灶神菩萨」。",
+  "donor": "灶神菩萨",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau⁵⁵seŋ⁵⁵pʰu³³sa³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0565",
+  "wordIds": [
+   "yubao-60823-v-0565"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「灶菩萨」。",
+  "donor": "灶菩萨",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau³³pʰu⁵⁵sa⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0544",
+  "wordIds": [
+   "yubao-60756-v-0544"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「双胞胎」。",
+  "donor": "双胞胎",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suaŋ⁵⁵pau⁵⁵tʰɛ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0544",
+  "wordIds": [
+   "yubao-60824-v-0544"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「双生子」。",
+  "donor": "双生子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suã³³sẽ³³tsi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0072",
+  "wordIds": [
+   "yubao-60756-v-0072"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一辈子」。",
+  "donor": "一辈子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³³pe³³tsɿ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0099",
+  "wordIds": [
+   "yubao-60756-v-0099"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「大年初一」。",
+  "donor": "大年初一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta⁵⁵ȵaŋ⁵⁵tsʰu³³ʑi³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0362",
+  "wordIds": [
+   "yubao-60756-v-0362"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「脚踏车」。",
+  "donor": "脚踏车",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕau³³tʰa³³tsʰe⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0641",
+  "wordIds": [
+   "yubao-60756-v-0641"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「弟媳妇」。",
+  "donor": "弟媳妇",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ti⁵⁵ɕi⁵⁵xu⁵³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0655",
+  "wordIds": [
+   "yubao-60756-v-0655"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「重孙子」。",
+  "donor": "重孙子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɔŋ³³sun³³tsɿ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1077",
+  "wordIds": [
+   "yubao-60756-v-1077"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百零五」。",
+  "donor": "一百零五",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³⁵pe⁵³leŋ³³u⁵³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1078",
+  "wordIds": [
+   "yubao-60756-v-1078"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百五十」。",
+  "donor": "一百五十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³⁵pe⁵³u⁵³sɿ³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1216",
+  "wordIds": [
+   "yubao-60756-v-1216"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「毛毛雨」。",
+  "donor": "毛毛雨",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mau³³mau³³ʑi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1243",
+  "wordIds": [
+   "yubao-60756-v-1243"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「试验田」。",
+  "donor": "试验田",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵ȵaŋ⁵⁵tʰiaŋ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1451",
+  "wordIds": [
+   "yubao-60756-v-1451"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「茉莉花」。",
+  "donor": "茉莉花",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mɔ³³li⁵⁵xua⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1517",
+  "wordIds": [
+   "yubao-60756-v-1517"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「豆芽菜」。",
+  "donor": "豆芽菜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "təu⁵⁵ŋa⁵⁵tsʰɛ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1525",
+  "wordIds": [
+   "yubao-60756-v-1525"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「空心菜」。",
+  "donor": "空心菜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰɔŋ⁵⁵ɕiŋ⁵⁵tsʰɛ⁵³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1596",
+  "wordIds": [
+   "yubao-60756-v-1596"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「眼镜蛇」。",
+  "donor": "眼镜蛇",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑaŋ⁵⁵tɕiŋ⁵⁵sə⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1638",
+  "wordIds": [
+   "yubao-60756-v-1638"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「滚屎虫」。",
+  "donor": "滚屎虫",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kun⁵⁵sɿ⁵⁵tsʰɔŋ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1654",
+  "wordIds": [
+   "yubao-60756-v-1654"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「娃娃鱼」。",
+  "donor": "娃娃鱼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ua³³ua³³ʑi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1699",
+  "wordIds": [
+   "yubao-60756-v-1699"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「哈巴狗」。",
+  "donor": "哈巴狗",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xa⁵³pa³³kə³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2058",
+  "wordIds": [
+   "yubao-60756-v-2058"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「麻花糖」。",
+  "donor": "麻花糖",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma³³xua⁵⁵tʰaŋ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2107",
+  "wordIds": [
+   "yubao-60756-v-2107"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「后脑壳」。",
+  "donor": "后脑壳",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xəu³³lau³³kʰɔ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2257",
+  "wordIds": [
+   "yubao-60756-v-2257"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「老花眼」。",
+  "donor": "老花眼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lau⁵⁵xua³³ʑaŋ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2310",
+  "wordIds": [
+   "yubao-60756-v-2310"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小伙子」。",
+  "donor": "小伙子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau⁵⁵xɔ⁵⁵tsɿ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2380",
+  "wordIds": [
+   "yubao-60756-v-2380"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「外孙女」。",
+  "donor": "外孙女",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "uɛ³³sun³³ȵi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2386",
+  "wordIds": [
+   "yubao-60756-v-2386"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「女朋友」。",
+  "donor": "女朋友",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ȵi⁵⁵pʰɔŋ⁵⁵ʑu⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2920",
+  "wordIds": [
+   "yubao-60756-v-2920"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「二十一」。",
+  "donor": "二十一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɚ³⁵sɿ³³ʑi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2927",
+  "wordIds": [
+   "yubao-60756-v-2927"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百零一」。",
+  "donor": "一百零一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³⁵pe⁵³leŋ³³ʑi⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0402",
+  "wordIds": [
+   "yubao-60823-v-0402"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「粽子粑粑」。",
+  "donor": "粽子粑粑",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsũ¹³tsɿ⁵⁵pa⁵⁵pa³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1077",
+  "wordIds": [
+   "yubao-60823-v-1077"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百零五」。",
+  "donor": "一百零五",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi¹³pɤe³¹lɤ̃³³u⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1078",
+  "wordIds": [
+   "yubao-60823-v-1078"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百五十」。",
+  "donor": "一百五十",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi¹³pɤe³¹u⁵⁵sɿ³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1412",
+  "wordIds": [
+   "yubao-60823-v-1412"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「火麻草」。",
+  "donor": "火麻草",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo³³ma⁵⁵tsʰau³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1439",
+  "wordIds": [
+   "yubao-60823-v-1439"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「车前草」。",
+  "donor": "车前草",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɤe⁵⁵tɕʰiã³³tsʰau⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1643",
+  "wordIds": [
+   "yubao-60823-v-1643"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「螃蟹夹子」。",
+  "donor": "螃蟹夹子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰã³³ka⁵⁵ka³³tsɿ⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1654",
+  "wordIds": [
+   "yubao-60823-v-1654"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「娃娃鱼」。",
+  "donor": "娃娃鱼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ua³³ua⁵⁵ʑi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1945",
+  "wordIds": [
+   "yubao-60823-v-1945"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「收音机」。",
+  "donor": "收音机",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɤu⁵⁵ʑĩ⁵⁵tɕi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2928",
+  "wordIds": [
+   "yubao-60823-v-2928"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「百把个」。",
+  "donor": "百把个",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pɤe³³pa⁵⁵ko³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1077",
+  "wordIds": [
+   "yubao-60824-v-1077"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「一百零五」。",
+  "donor": "一百零五",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji³⁵pe²¹lĩ²¹wu⁵⁵",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1292",
+  "wordIds": [
+   "yubao-60824-v-1292"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「锅烟煤」。",
+  "donor": "锅烟煤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ko³³jiã³³mei³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1457",
+  "wordIds": [
+   "yubao-60824-v-1457"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「水葫芦」。",
+  "donor": "水葫芦",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵fu¹³lu³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1517",
+  "wordIds": [
+   "yubao-60824-v-1517"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「豆芽菜」。",
+  "donor": "豆芽菜",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʉ³⁵ŋa²¹tsʰai¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1525",
+  "wordIds": [
+   "yubao-60824-v-1525"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「空心菜」。",
+  "donor": "空心菜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kõ³³ɕĩ³³tsʰai¹³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1560",
+  "wordIds": [
+   "yubao-60824-v-1560"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「穿山甲」。",
+  "donor": "穿山甲",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰyã³³sã³³ka³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1688",
+  "wordIds": [
+   "yubao-60824-v-1688"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「马鬃毛」。",
+  "donor": "马鬃毛",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³tsõ³³mau³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1699",
+  "wordIds": [
+   "yubao-60824-v-1699"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「哈巴狗」。",
+  "donor": "哈巴狗",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xa⁵⁵pa²¹kʉ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+ "id": "chinese-loan-yubao-60824-v-1811",
+ "wordIds": [
+  "yubao-60824-v-1811"
+ ],
+ "kind": "借词来源",
+ "text": "「刷把」部分（第 3—4 音节）可能借自湘语或西南官话；前两个音节为“锅”词根。",
+ "donor": "刷把",
+ "donorVariety": "湘语或西南官话",
+ "scope": "component",
+ "reviewedForms": [
+  {
+   "ipa": "tʉ²¹kʉ²¹sua²¹pa²¹",
+   "span": [
+    3,
+    4
+   ]
+  }
+ ],
+ "reviewBatch": "rime-followup-2026-10-23"
+},
+ {
+  "id": "chinese-loan-yubao-60824-v-1863",
+  "wordIds": [
+   "yubao-60824-v-1863"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「子弹头子」。",
+  "donor": "子弹头子",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsi⁵⁵tã¹³dʉ¹³tsi³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1881",
+  "wordIds": [
+   "yubao-60824-v-1881"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「缝纫机」。",
+  "donor": "缝纫机",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xõ¹³zẽ³³tɕi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1945",
+  "wordIds": [
+   "yubao-60824-v-1945"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「收音机」。",
+  "donor": "收音机",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sʉ³³jĩ³³tɕi³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2155",
+  "wordIds": [
+   "yubao-60824-v-2155"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「绒绒毛」。",
+  "donor": "绒绒毛",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zõ²¹zõ³⁵mau²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2255",
+  "wordIds": [
+   "yubao-60824-v-2255"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「六指头」。",
+  "donor": "六指头",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu²¹tsi²¹dʉ²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2400",
+  "wordIds": [
+   "yubao-60824-v-2400"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「亲家母」。",
+  "donor": "亲家母",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ³⁵ka²¹mu⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289554",
+  "wordIds": [
+   "stedt-rn-289554"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「洋芋」。",
+  "donor": "洋芋",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jiã²¹jy¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289814",
+  "wordIds": [
+   "stedt-rn-289814"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铅笔」。",
+  "donor": "铅笔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jyã¹³pi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-290218",
+  "wordIds": [
+   "stedt-rn-290218"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「光荣」。",
+  "donor": "光荣",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuã³³jyẽ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289457",
+  "wordIds": [
+   "stedt-rn-289457"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「六月」。",
+  "donor": "六月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu²¹jye³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289459",
+  "wordIds": [
+   "stedt-rn-289459"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「八月」。",
+  "donor": "八月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa²¹jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289454",
+  "wordIds": [
+   "stedt-rn-289454"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「三月」。",
+  "donor": "三月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã³³jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289848",
+  "wordIds": [
+   "stedt-rn-289848"
+  ],
+  "kind": "借词来源",
+  "text": "/tɕiaɨ¹³jyi³³/ 可能借自西南官话或湘语「教育」。",
+  "donor": "教育",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiaɨ¹³jyi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289461",
+  "wordIds": [
+   "stedt-rn-289461"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「十月」。",
+  "donor": "十月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si²¹jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289455",
+  "wordIds": [
+   "stedt-rn-289455"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「四月」。",
+  "donor": "四月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si¹³jye³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289613",
+  "wordIds": [
+   "stedt-rn-289613"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「党员」。",
+  "donor": "党员",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tã⁵⁵jyã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-290109",
+  "wordIds": [
+   "stedt-rn-290109"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「动员」。",
+  "donor": "动员",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ³⁵jyã³¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289452",
+  "wordIds": [
+   "stedt-rn-289452"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「正月」。",
+  "donor": "正月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ³³jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-290119",
+  "wordIds": [
+   "stedt-rn-290119"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「斗争」。",
+  "donor": "斗争",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tu̵¹³tsẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289458",
+  "wordIds": [
+   "stedt-rn-289458"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「七月」。",
+  "donor": "七月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289460",
+  "wordIds": [
+   "stedt-rn-289460"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「九月」。",
+  "donor": "九月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiu̵⁵⁵jye³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0185",
+  "wordIds": [
+   "yubao-60756-v-0185"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「玉米」。",
+  "donor": "玉米",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³³mi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0218",
+  "wordIds": [
+   "yubao-60756-v-0218"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「芋头」。",
+  "donor": "芋头",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi⁵⁵tʰəu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0334",
+  "wordIds": [
+   "yubao-60756-v-0334"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「椅子」。",
+  "donor": "椅子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi⁵³tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0916",
+  "wordIds": [
+   "yubao-60756-v-0916"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「可以」。",
+  "donor": "可以",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰɔ⁵³ʑi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1074",
+  "wordIds": [
+   "yubao-60756-v-1074"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百」。",
+  "donor": "一百",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³⁵pe⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1076",
+  "wordIds": [
+   "yubao-60756-v-1076"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一万」。",
+  "donor": "一万",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³³uaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1186",
+  "wordIds": [
+   "yubao-60756-v-1186"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「故意」。",
+  "donor": "故意",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ku³³ʑi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1354",
+  "wordIds": [
+   "yubao-60756-v-1354"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初一」。",
+  "donor": "初一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1651",
+  "wordIds": [
+   "yubao-60756-v-1651"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「金鱼」。",
+  "donor": "金鱼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiŋ⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1765",
+  "wordIds": [
+   "yubao-60756-v-1765"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「衣柜」。",
+  "donor": "衣柜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³⁵kui⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1771",
+  "wordIds": [
+   "yubao-60756-v-1771"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「洗衣机」。",
+  "donor": "洗衣机",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵ʑi⁵⁵tɕi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1943",
+  "wordIds": [
+   "yubao-60756-v-1943"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「牙刷」。",
+  "donor": "牙刷",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑa³³sua⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1944",
+  "wordIds": [
+   "yubao-60756-v-1944"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「牙膏」。",
+  "donor": "牙膏",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑa³³kau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1964",
+  "wordIds": [
+   "yubao-60756-v-1964"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「单衣」。",
+  "donor": "单衣",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "taŋ⁵⁵ʑi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2182",
+  "wordIds": [
+   "yubao-60756-v-2182"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「西医」。",
+  "donor": "西医",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2827",
+  "wordIds": [
+   "yubao-60756-v-2827"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「满意」。",
+  "donor": "满意",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "maŋ⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2905",
+  "wordIds": [
+   "yubao-60756-v-2905"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「光荣」。",
+  "donor": "光荣",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuaŋ⁵⁵ʑiŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2911",
+  "wordIds": [
+   "yubao-60756-v-2911"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十一」。",
+  "donor": "十一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2979",
+  "wordIds": [
+   "yubao-60756-v-2979"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一直」。",
+  "donor": "一直",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³⁵tsɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2994",
+  "wordIds": [
+   "yubao-60756-v-2994"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一定」。",
+  "donor": "一定",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³³teŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0370",
+  "wordIds": [
+   "yubao-60823-v-0370"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「棉衣」。",
+  "donor": "棉衣",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miã³³ʑi¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0398",
+  "wordIds": [
+   "yubao-60823-v-0398"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「油条」。",
+  "donor": "油条",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑiɤu³¹tʰiau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0417",
+  "wordIds": [
+   "yubao-60823-v-0417"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「酱油」。",
+  "donor": "酱油",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã³³ʑiɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0421",
+  "wordIds": [
+   "yubao-60823-v-0421"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「草烟」。",
+  "donor": "草烟",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰau⁵⁵ʑiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0572",
+  "wordIds": [
+   "yubao-60823-v-0572"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「运气」。",
+  "donor": "运气",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑĩ¹³tɕʰi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1076",
+  "wordIds": [
+   "yubao-60823-v-1076"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一万」。",
+  "donor": "一万",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi¹³uã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1323",
+  "wordIds": [
+   "yubao-60823-v-1323"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「汽油」。",
+  "donor": "汽油",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³³ʑiɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1340",
+  "wordIds": [
+   "yubao-60823-v-1340"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「三月」。",
+  "donor": "三月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã⁵⁵ʑie³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1341",
+  "wordIds": [
+   "yubao-60823-v-1341"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「四月」。",
+  "donor": "四月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³ʑie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1342",
+  "wordIds": [
+   "yubao-60823-v-1342"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「五月」。",
+  "donor": "五月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "u⁵⁵ʑie³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1343",
+  "wordIds": [
+   "yubao-60823-v-1343"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「六月」。",
+  "donor": "六月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu³³ʑie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1344",
+  "wordIds": [
+   "yubao-60823-v-1344"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「七月」。",
+  "donor": "七月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³³ʑie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1345",
+  "wordIds": [
+   "yubao-60823-v-1345"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「八月」。",
+  "donor": "八月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pa³³ʑie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1346",
+  "wordIds": [
+   "yubao-60823-v-1346"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「九月」。",
+  "donor": "九月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiɤu⁵⁵ʑie³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1347",
+  "wordIds": [
+   "yubao-60823-v-1347"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十月」。",
+  "donor": "十月",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³¹ʑie¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1354",
+  "wordIds": [
+   "yubao-60823-v-1354"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「初一」。",
+  "donor": "初一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵ʑi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1563",
+  "wordIds": [
+   "yubao-60823-v-1563"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「野牛」。",
+  "donor": "野牛",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑie⁵⁵niɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1651",
+  "wordIds": [
+   "yubao-60823-v-1651"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「金鱼」。",
+  "donor": "金鱼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵ʑi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1652",
+  "wordIds": [
+   "yubao-60823-v-1652"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「带鱼」。",
+  "donor": "带鱼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tai¹³ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1765",
+  "wordIds": [
+   "yubao-60823-v-1765"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「衣柜」。",
+  "donor": "衣柜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi⁵⁵kui³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1891",
+  "wordIds": [
+   "yubao-60823-v-1891"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「眼镜」。",
+  "donor": "眼镜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑiã⁵⁵tɕĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2016",
+  "wordIds": [
+   "yubao-60823-v-2016"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「猪腰子」。",
+  "donor": "猪腰子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɿ⁵³ʑiau⁵⁵tsɿ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2025",
+  "wordIds": [
+   "yubao-60823-v-2025"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「月饼」。",
+  "donor": "月饼",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑie³³pĩ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2181",
+  "wordIds": [
+   "yubao-60823-v-2181"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「中医」。",
+  "donor": "中医",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsũ⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2182",
+  "wordIds": [
+   "yubao-60823-v-2182"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「西医」。",
+  "donor": "西医",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2769",
+  "wordIds": [
+   "yubao-60823-v-2769"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「烧窑」。",
+  "donor": "烧窑",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sau⁵⁵ʑiau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2911",
+  "wordIds": [
+   "yubao-60823-v-2911"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「十一」。",
+  "donor": "十一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ¹³ʑi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2930",
+  "wordIds": [
+   "yubao-60823-v-2930"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「左右」。",
+  "donor": "左右",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tso⁵⁵ʑiɤu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0194",
+  "wordIds": [
+   "yubao-60824-v-0194"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「绿豆」。",
+  "donor": "绿豆",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lʉ¹³tʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0250",
+  "wordIds": [
+   "yubao-60824-v-0250"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「鲤鱼」。",
+  "donor": "鲤鱼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li⁵⁵jy³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0323",
+  "wordIds": [
+   "yubao-60824-v-0323"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「枕头」。",
+  "donor": "枕头",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsẽ⁵⁵dʉ³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0332",
+  "wordIds": [
+   "yubao-60824-v-0332"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「抽屉」。",
+  "donor": "抽屉",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰʉ³³di²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0382",
+  "wordIds": [
+   "yubao-60824-v-0382"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「扣子」。",
+  "donor": "扣子",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰʉ¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0399",
+  "wordIds": [
+   "yubao-60824-v-0399"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「豆浆」。",
+  "donor": "豆浆",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʉ¹³tɕiã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0476",
+  "wordIds": [
+   "yubao-60824-v-0476"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「左手」。",
+  "donor": "左手",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tso⁵⁵sʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0477",
+  "wordIds": [
+   "yubao-60824-v-0477"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「右手」。",
+  "donor": "右手",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jiʉ¹³sʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0478",
+  "wordIds": [
+   "yubao-60824-v-0478"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「拳头」。",
+  "donor": "拳头",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑyã¹³dʉ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0572",
+  "wordIds": [
+   "yubao-60824-v-0572"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「运气」。",
+  "donor": "运气",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jyã¹³tɕʰi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0725",
+  "wordIds": [
+   "yubao-60824-v-0725"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「铅笔」。",
+  "donor": "铅笔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jyã²¹pi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1257",
+  "wordIds": [
+   "yubao-60824-v-1257"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「平原」。",
+  "donor": "平原",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "bĩ¹³jyã³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1276",
+  "wordIds": [
+   "yubao-60824-v-1276"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「洞口」。",
+  "donor": "洞口",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tõ¹³kʰʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1338",
+  "wordIds": [
+   "yubao-60824-v-1338"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「闰月」。",
+  "donor": "闰月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zuẽ³⁵jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1341",
+  "wordIds": [
+   "yubao-60824-v-1341"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「四月」。",
+  "donor": "四月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "si³⁵jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1342",
+  "wordIds": [
+   "yubao-60824-v-1342"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「五月」。",
+  "donor": "五月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wu⁵⁵jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1343",
+  "wordIds": [
+   "yubao-60824-v-1343"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「六月」。",
+  "donor": "六月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lu²¹jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1346",
+  "wordIds": [
+   "yubao-60824-v-1346"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「九月」。",
+  "donor": "九月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ⁵⁵jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1350",
+  "wordIds": [
+   "yubao-60824-v-1350"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「每月」。",
+  "donor": "每月",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mei⁵⁵jye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1351",
+  "wordIds": [
+   "yubao-60824-v-1351"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「月初」。",
+  "donor": "月初",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jye¹³tsʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1352",
+  "wordIds": [
+   "yubao-60824-v-1352"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「月底」。",
+  "donor": "月底",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jye¹³ti⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1547",
+  "wordIds": [
+   "yubao-60824-v-1547"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「狗熊」。",
+  "donor": "狗熊",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʉ⁵⁵ɕiõ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1633",
+  "wordIds": [
+   "yubao-60824-v-1633"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「臭虫」。",
+  "donor": "臭虫",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰʉ³⁵dzõ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1735",
+  "wordIds": [
+   "yubao-60824-v-1735"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「榫头」。",
+  "donor": "榫头",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suẽ⁵⁵dʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1745",
+  "wordIds": [
+   "yubao-60824-v-1745"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「圆木」。",
+  "donor": "圆木",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jyã¹³mu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1748",
+  "wordIds": [
+   "yubao-60824-v-1748"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「楼板」。",
+  "donor": "楼板",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lʉ¹³pã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1797",
+  "wordIds": [
+   "yubao-60824-v-1797"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「雨衣」。",
+  "donor": "雨衣",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jy⁵⁵ji³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1852",
+  "wordIds": [
+   "yubao-60824-v-1852"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「墨斗」。",
+  "donor": "墨斗",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me¹³tʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1890",
+  "wordIds": [
+   "yubao-60824-v-1890"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「手表」。",
+  "donor": "手表",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sʉ⁵⁵piau³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1946",
+  "wordIds": [
+   "yubao-60824-v-1946"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「手机」。",
+  "donor": "手机",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sʉ³³tɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1957",
+  "wordIds": [
+   "yubao-60824-v-1957"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「绸子」。",
+  "donor": "绸子",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰʉ²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1991",
+  "wordIds": [
+   "yubao-60824-v-1991"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「手套」。",
+  "donor": "手套",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sʉ⁵⁵tʰau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2010",
+  "wordIds": [
+   "yubao-60824-v-2010"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「扣肉」。",
+  "donor": "扣肉",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰʉ³⁵zu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2025",
+  "wordIds": [
+   "yubao-60824-v-2025"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「月饼」。",
+  "donor": "月饼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jye¹³pĩ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2030",
+  "wordIds": [
+   "yubao-60824-v-2030"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「豆豉」。",
+  "donor": "豆豉",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʉ¹³si⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2056",
+  "wordIds": [
+   "yubao-60824-v-2056"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「豆腐渣」。",
+  "donor": "豆腐渣",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʉ¹³fu⁵⁵tsa³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2152",
+  "wordIds": [
+   "yubao-60824-v-2152"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「手背」。",
+  "donor": "手背",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sʉ⁵⁵pei¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2160",
+  "wordIds": [
+   "yubao-60824-v-2160"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「虎口」。",
+  "donor": "虎口",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fu⁵⁵kʰʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2179",
+  "wordIds": [
+   "yubao-60824-v-2179"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「医院」。",
+  "donor": "医院",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji³³jyã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2274",
+  "wordIds": [
+   "yubao-60824-v-2274"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「寿命」。",
+  "donor": "寿命",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sʉ²¹mĩ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2306",
+  "wordIds": [
+   "yubao-60824-v-2306"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「光头」。",
+  "donor": "光头",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kuã¹³dʉ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2832",
+  "wordIds": [
+   "yubao-60824-v-2832"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「愿意」。",
+  "donor": "愿意",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jyã¹³ji²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w725",
+  "wordIds": [
+   "w725"
+  ],
+  "kind": "借词来源",
+  "text": "「甘蔗」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "甘蔗",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kaŋ⁵⁵tsa⁵⁵kɜŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w1282",
+  "wordIds": [
+   "w1282"
+  ],
+  "kind": "借词来源",
+  "text": "「南边」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "南边",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "laŋ²¹piɛn⁵⁵la⁵⁵pi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w1981",
+  "wordIds": [
+   "w1981"
+  ],
+  "kind": "借词来源",
+  "text": "「辫子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "辫子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sa²⁴tɕʰi⁵⁵piɛn⁵⁵tsɨ⁵⁵",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w2135",
+  "wordIds": [
+   "w2135"
+  ],
+  "kind": "借词来源",
+  "text": "「柿子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "柿子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɨ²⁴tsɨ⁵⁵pu²⁴li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289576",
+  "wordIds": [
+   "stedt-rn-289576"
+  ],
+  "kind": "借词来源",
+  "text": "「桃子」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "桃子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "daɨ¹³tsi⁵⁵su³⁵bu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-364595",
+  "wordIds": [
+   "stedt-rn-364595"
+  ],
+  "kind": "借词来源",
+  "text": "「杨柳」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "杨柳",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "jian²¹liu²¹kʰa²¹moŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288605",
+  "wordIds": [
+   "stedt-rn-288605"
+  ],
+  "kind": "借词来源",
+  "text": "「杨柳」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "杨柳",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "jiã²¹liu⁵⁵kʰa²¹mũ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288615",
+  "wordIds": [
+   "stedt-rn-288615"
+  ],
+  "kind": "借词来源",
+  "text": "「甘蔗」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "甘蔗",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kã⁵⁵tsa⁵⁵kẽ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288863",
+  "wordIds": [
+   "stedt-rn-288863"
+  ],
+  "kind": "借词来源",
+  "text": "「公路」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "公路",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kũ⁵⁵lu³⁵la⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-387705",
+  "wordIds": [
+   "stedt-rn-387705"
+  ],
+  "kind": "借词来源",
+  "text": "「百万」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "百万",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "la³⁵pɯe²¹wan³⁵",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-387756",
+  "wordIds": [
+   "stedt-rn-387756"
+  ],
+  "kind": "借词来源",
+  "text": "「千万」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "千万",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "la³⁵tɕʰian⁵⁵wan³⁵",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289546",
+  "wordIds": [
+   "stedt-rn-289546"
+  ],
+  "kind": "借词来源",
+  "text": "「柳树」部分（第 1—2 音节）可能借自西南官话或湘语。对应读音：/liu̵³³su²¹kʰo⁵⁵/。",
+  "donor": "柳树",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "liu̵³³su²¹kʰo⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289427",
+  "wordIds": [
+   "stedt-rn-289427"
+  ],
+  "kind": "借词来源",
+  "text": "「沙子」部分（第 2—3 音节）可能借自西南官话或湘语。",
+  "donor": "沙子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "lu̵³⁵sa⁵⁵tsi²¹",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288546",
+  "wordIds": [
+   "stedt-rn-288546"
+  ],
+  "kind": "借词来源",
+  "text": "「毛兔」部分（第 1—2 音节）可能借自西南官话。对应读音：/mau²¹tʰo⁵⁵li⁵⁵/。",
+  "donor": "毛兔",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mau²¹tʰo⁵⁵li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-360263",
+  "wordIds": [
+   "stedt-rn-360263"
+  ],
+  "kind": "借词来源",
+  "text": "「毛兔」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "毛兔",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mau²¹tʰo⁵⁵li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289433",
+  "wordIds": [
+   "stedt-rn-289433"
+  ],
+  "kind": "借词来源",
+  "text": "「南边」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "南边",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "nã³³piã³³ta²¹ze³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289569",
+  "wordIds": [
+   "stedt-rn-289569"
+  ],
+  "kind": "借词来源",
+  "text": "「白菜」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "白菜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "pɨe³³tsʰai¹³ʔa²¹ɕi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288628",
+  "wordIds": [
+   "stedt-rn-288628"
+  ],
+  "kind": "借词来源",
+  "text": "「白菜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "白菜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "pɨe³⁵tsʰai³⁵xa⁵⁵tsʰe⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-43363",
+  "wordIds": [
+   "stedt-rn-43363"
+  ],
+  "kind": "借词来源",
+  "text": "「辫子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "辫子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sa³⁵ tɕʰi⁵⁵ piã⁵⁵ tsi⁵⁵",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288639",
+  "wordIds": [
+   "stedt-rn-288639"
+  ],
+  "kind": "借词来源",
+  "text": "「柿子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "柿子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "si³⁵tsi⁵⁵pu³⁵li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289580",
+  "wordIds": [
+   "stedt-rn-289580"
+  ],
+  "kind": "借词来源",
+  "text": "「柿子」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "柿子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "si¹³tsi⁵⁵su³⁵bu²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289404",
+  "wordIds": [
+   "stedt-rn-289404"
+  ],
+  "kind": "借词来源",
+  "text": "「雹子」部分（第 4—5 音节）可能借自西南官话或湘语。",
+  "donor": "雹子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "su²¹su²¹lẽ¹³pʰaɨ¹³tsi³³",
+    "span": [
+     4,
+     5
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289735",
+  "wordIds": [
+   "stedt-rn-289735"
+  ],
+  "kind": "借词来源",
+  "text": "「拖拉机」部分（第 1—3 音节）可能借自西南官话或湘语。",
+  "donor": "拖拉机",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tʰo³³la³³tɕi³³li²¹tsʰo²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288796",
+  "wordIds": [
+   "stedt-rn-288796"
+  ],
+  "kind": "借词来源",
+  "text": "「拖拉机」部分（第 1—3 音节）可能借自西南官话。",
+  "donor": "拖拉机",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tʰo⁵⁵la⁵⁵tɕi⁵⁵kʰa⁵⁵tʰe⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289790",
+  "wordIds": [
+   "stedt-rn-289790"
+  ],
+  "kind": "借词来源",
+  "text": "「电灯」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "电灯",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tiã³³tẽ³³ku²¹su³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288854",
+  "wordIds": [
+   "stedt-rn-288854"
+  ],
+  "kind": "借词来源",
+  "text": "「电灯」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "电灯",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tiã³⁵tẽ⁵⁵tʰe⁵⁵tʰe²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-367007",
+  "wordIds": [
+   "stedt-rn-367007"
+  ],
+  "kind": "借词来源",
+  "text": "「黄瓜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "黄瓜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "wuan²¹kua²¹si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288625",
+  "wordIds": [
+   "stedt-rn-288625"
+  ],
+  "kind": "借词来源",
+  "text": "「黄瓜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "黄瓜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "wuã²¹ka²¹si²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-185103",
+  "wordIds": [
+   "stedt-rn-185103"
+  ],
+  "kind": "借词来源",
+  "text": "「十日」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "十日",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ɯ³⁵si⁵⁵zi²¹",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60757-v-0212",
+  "wordIds": [
+   "yubao-60757-v-0212"
+  ],
+  "kind": "借词来源",
+  "text": "「黄瓜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "黄瓜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "uaŋ²²kua²²sɿ²²",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60757-v-1573",
+  "wordIds": [
+   "yubao-60757-v-1573"
+  ],
+  "kind": "借词来源",
+  "text": "「啄木」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "啄木",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsua²⁴mu⁵⁵ka⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60757-v-2012",
+  "wordIds": [
+   "yubao-60757-v-2012"
+  ],
+  "kind": "借词来源",
+  "text": "「腊肉」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "腊肉",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "la⁵⁵zu⁵⁵kʰu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60757-v-2570",
+  "wordIds": [
+   "yubao-60757-v-2570"
+  ],
+  "kind": "借词来源",
+  "text": "「山歌」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "山歌",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "san⁵⁵kuo⁵⁵san⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60757-v-2770",
+  "wordIds": [
+   "yubao-60757-v-2770"
+  ],
+  "kind": "借词来源",
+  "text": "「石灰」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "石灰",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ²⁴xuei³³u²⁴",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0163",
+  "wordIds": [
+   "yubao-60756-v-0163"
+  ],
+  "kind": "借词来源",
+  "text": "「李子」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "李子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "me³³li⁵⁵tsɿ⁵⁵",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0173",
+  "wordIds": [
+   "yubao-60756-v-0173"
+  ],
+  "kind": "借词来源",
+  "text": "「甘蔗」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "甘蔗",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kaŋ⁵⁵tsa³³keŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0320",
+  "wordIds": [
+   "yubao-60756-v-0320"
+  ],
+  "kind": "借词来源",
+  "text": "「东西」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "东西",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɔŋ⁵⁵ɕi³³ ʑe³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0436",
+  "wordIds": [
+   "yubao-60756-v-0436"
+  ],
+  "kind": "借词来源",
+  "text": "「早饭」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "早饭",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsau⁵⁵xuaŋ⁵³ka³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0451",
+  "wordIds": [
+   "yubao-60756-v-0451"
+  ],
+  "kind": "借词来源",
+  "text": "「辫子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "辫子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sa³³tɕʰi³³piaŋ³³tsɿ³³",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0512",
+  "wordIds": [
+   "yubao-60756-v-0512"
+  ],
+  "kind": "借词来源",
+  "text": "「中暑」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "中暑",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsɔŋ⁵⁵su³³lu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0524",
+  "wordIds": [
+   "yubao-60756-v-0524"
+  ],
+  "kind": "借词来源",
+  "text": "「吊针」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "吊针",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tiau⁵⁵tseŋ⁵⁵xa⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0637",
+  "wordIds": [
+   "yubao-60756-v-0637"
+  ],
+  "kind": "借词来源",
+  "text": "「姊妹」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "姊妹",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsɿ⁵³me³³ka³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0739",
+  "wordIds": [
+   "yubao-60756-v-0739"
+  ],
+  "kind": "借词来源",
+  "text": "「唱歌」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "唱歌",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰaŋ³³kɔ³³ kɔ³⁵tsʰaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0747",
+  "wordIds": [
+   "yubao-60756-v-0747"
+  ],
+  "kind": "借词来源",
+  "text": "「麻将」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "麻将",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma³³tɕaŋ³³xa⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0748",
+  "wordIds": [
+   "yubao-60756-v-0748"
+  ],
+  "kind": "借词来源",
+  "text": "「魔术」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "魔术",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mɔ³³su³³uaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0749",
+  "wordIds": [
+   "yubao-60756-v-0749"
+  ],
+  "kind": "借词来源",
+  "text": "「故事」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "故事",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ku⁵⁵sɿ⁵⁵li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1388",
+  "wordIds": [
+   "yubao-60756-v-1388"
+  ],
+  "kind": "借词来源",
+  "text": "「桑树」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "桑树",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "saŋ⁵⁵su⁵³kʰa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1396",
+  "wordIds": [
+   "yubao-60756-v-1396"
+  ],
+  "kind": "借词来源",
+  "text": "「青冈」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "青冈",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiŋ⁵⁵kaŋ³³kʰa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1573",
+  "wordIds": [
+   "yubao-60756-v-1573"
+  ],
+  "kind": "借词来源",
+  "text": "「啄木」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "啄木",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsua³³mu⁵⁵kua⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1630",
+  "wordIds": [
+   "yubao-60756-v-1630"
+  ],
+  "kind": "借词来源",
+  "text": "「蚂蟥」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "蚂蟥",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kaŋ⁵⁵ma⁵⁵uaŋ³³",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1751",
+  "wordIds": [
+   "yubao-60756-v-1751"
+  ],
+  "kind": "借词来源",
+  "text": "「门板」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "门板",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɔ⁵⁵meŋ⁵⁵paŋ⁵³",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1766",
+  "wordIds": [
+   "yubao-60756-v-1766"
+  ],
+  "kind": "借词来源",
+  "text": "「桌子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "桌子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsɿ³³kɛ³⁵tsɔ³³tsɿ³³",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1809",
+  "wordIds": [
+   "yubao-60756-v-1809"
+  ],
+  "kind": "借词来源",
+  "text": "「丝瓜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "丝瓜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵kua³³sɿ⁵³sɚ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1976",
+  "wordIds": [
+   "yubao-60756-v-1976"
+  ],
+  "kind": "借词来源",
+  "text": "「领子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "领子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵³pa³³leŋ⁵³tsɿ³³",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2001",
+  "wordIds": [
+   "yubao-60756-v-2001"
+  ],
+  "kind": "借词来源",
+  "text": "「珠子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "珠子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsu⁵³tsɿ³³pu³³lɛ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2012",
+  "wordIds": [
+   "yubao-60756-v-2012"
+  ],
+  "kind": "借词来源",
+  "text": "「腊肉」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "腊肉",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "la³³zu⁵⁵kʰu⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2042",
+  "wordIds": [
+   "yubao-60756-v-2042"
+  ],
+  "kind": "借词来源",
+  "text": "「瓜子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "瓜子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kua⁵⁵tsɿ³³pu³³lɛ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2051",
+  "wordIds": [
+   "yubao-60756-v-2051"
+  ],
+  "kind": "借词来源",
+  "text": "「落花生」部分（第 1—3 音节）可能借自西南官话。",
+  "donor": "落花生",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "lɔ³³xua³³seŋ⁵⁵sɿ³³sɿ³⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2066",
+  "wordIds": [
+   "yubao-60756-v-2066"
+  ],
+  "kind": "借词来源",
+  "text": "「生饭」部分（第 2—3 音节）可能借自西南官话。",
+  "donor": "生饭",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tʰaŋ³³seŋ³³xuaŋ³⁵",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2130",
+  "wordIds": [
+   "yubao-60756-v-2130"
+  ],
+  "kind": "借词来源",
+  "text": "「鼻梁」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "鼻梁",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "e⁵⁵tɕʰi⁵⁵pi³³liaŋ³⁵",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2199",
+  "wordIds": [
+   "yubao-60756-v-2199"
+  ],
+  "kind": "借词来源",
+  "text": "「手术」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "手术",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "səu⁵⁵su⁵³zɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2393",
+  "wordIds": [
+   "yubao-60756-v-2393"
+  ],
+  "kind": "借词来源",
+  "text": "「姐妹」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "姐妹",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕe³⁵me⁵⁵ȵe³³na³³xu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2395",
+  "wordIds": [
+   "yubao-60756-v-2395"
+  ],
+  "kind": "借词来源",
+  "text": "「母子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "母子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mu⁵³tsɿ³³ȵe³³na³³xu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2396",
+  "wordIds": [
+   "yubao-60756-v-2396"
+  ],
+  "kind": "借词来源",
+  "text": "「父女」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "父女",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xu³³ȵi³³ȵe³³na³³xu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2404",
+  "wordIds": [
+   "yubao-60756-v-2404"
+  ],
+  "kind": "借词来源",
+  "text": "「母女」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "母女",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mu³³ȵi³³ȵe³³na⁵⁵xu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2530",
+  "wordIds": [
+   "yubao-60756-v-2530"
+  ],
+  "kind": "借词来源",
+  "text": "「武术」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "武术",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "u⁵⁵su⁵³liaŋ³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2531",
+  "wordIds": [
+   "yubao-60756-v-2531"
+  ],
+  "kind": "借词来源",
+  "text": "「弹弓」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "弹弓",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "taŋ³³kɔŋ³³xa⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2570",
+  "wordIds": [
+   "yubao-60756-v-2570"
+  ],
+  "kind": "借词来源",
+  "text": "「山歌」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "山歌",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "saŋ³⁵kɔ⁵³tsʰaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2770",
+  "wordIds": [
+   "yubao-60756-v-2770"
+  ],
+  "kind": "借词来源",
+  "text": "「石灰」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "石灰",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³xui⁵⁵u⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2821",
+  "wordIds": [
+   "yubao-60756-v-2821"
+  ],
+  "kind": "借词来源",
+  "text": "「围裙」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "围裙",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ui³³tɕʰiŋ⁵⁵a³³tʰi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0102",
+  "wordIds": [
+   "yubao-60823-v-0102"
+  ],
+  "kind": "借词来源",
+  "text": "「端午」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "端午",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tuã⁵⁵u³³kʰa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0104",
+  "wordIds": [
+   "yubao-60823-v-0104"
+  ],
+  "kind": "借词来源",
+  "text": "「中秋」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "中秋",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsũ⁵⁵tɕʰiɤu³³kʰa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0155",
+  "wordIds": [
+   "yubao-60823-v-0155"
+  ],
+  "kind": "借词来源",
+  "text": "「荷花」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "荷花",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xo³³xua⁵⁵kʰa⁵⁵pʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0168",
+  "wordIds": [
+   "yubao-60823-v-0168"
+  ],
+  "kind": "借词来源",
+  "text": "「石榴」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "石榴",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³¹liɤu³¹pu¹³li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0190",
+  "wordIds": [
+   "yubao-60823-v-0190"
+  ],
+  "kind": "借词来源",
+  "text": "「蚕豆」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "蚕豆",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰã³¹tɤu¹³pu³³li³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0192",
+  "wordIds": [
+   "yubao-60823-v-0192"
+  ],
+  "kind": "借词来源",
+  "text": "「花生」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "花生",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xua⁵⁵sɤ̃⁵⁵pu¹³li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0194",
+  "wordIds": [
+   "yubao-60823-v-0194"
+  ],
+  "kind": "借词来源",
+  "text": "「绿豆」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "绿豆",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "lu¹³tɤu⁵⁵pu⁵⁵li⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0198",
+  "wordIds": [
+   "yubao-60823-v-0198"
+  ],
+  "kind": "借词来源",
+  "text": "「菠菜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "菠菜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "po⁵⁵tsʰai⁵⁵a⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0201",
+  "wordIds": [
+   "yubao-60823-v-0201"
+  ],
+  "kind": "借词来源",
+  "text": "「韭菜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "韭菜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiɤu⁵⁵tsʰai³³a⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0213",
+  "wordIds": [
+   "yubao-60823-v-0213"
+  ],
+  "kind": "借词来源",
+  "text": "「丝瓜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "丝瓜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ⁵⁵kua³¹a⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0230",
+  "wordIds": [
+   "yubao-60823-v-0230"
+  ],
+  "kind": "借词来源",
+  "text": "「鸽子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "鸽子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ko³³tsɿ³¹nie¹³pi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0232",
+  "wordIds": [
+   "yubao-60823-v-0232"
+  ],
+  "kind": "借词来源",
+  "text": "「爪子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "爪子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi³³pʰa³¹tsua⁵⁵tsɿ³³",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0436",
+  "wordIds": [
+   "yubao-60823-v-0436"
+  ],
+  "kind": "借词来源",
+  "text": "「早饭」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "早饭",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsau⁵⁵xuã³¹ka¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0451",
+  "wordIds": [
+   "yubao-60823-v-0451"
+  ],
+  "kind": "借词来源",
+  "text": "「辫子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "辫子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sa⁵⁵tɕʰi⁵⁵piã¹³tsɿ⁵⁵",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0524",
+  "wordIds": [
+   "yubao-60823-v-0524"
+  ],
+  "kind": "借词来源",
+  "text": "「吊针」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "吊针",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tiau¹³tsɤ̃⁵⁵xa⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0592",
+  "wordIds": [
+   "yubao-60823-v-0592"
+  ],
+  "kind": "借词来源",
+  "text": "「木匠」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "木匠",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mu³³tɕiã⁵⁵zɿ⁵³ma³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0747",
+  "wordIds": [
+   "yubao-60823-v-0747"
+  ],
+  "kind": "借词来源",
+  "text": "「麻将」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "麻将",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma³³tɕiã⁵⁵xa⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1230",
+  "wordIds": [
+   "yubao-60823-v-1230"
+  ],
+  "kind": "借词来源",
+  "text": "「荒山」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "荒山",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xuã⁵⁵sã³³zo³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1245",
+  "wordIds": [
+   "yubao-60823-v-1245"
+  ],
+  "kind": "借词来源",
+  "text": "「荒山」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "荒山",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xuã⁵⁵sã³³kʰo³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1395",
+  "wordIds": [
+   "yubao-60823-v-1395"
+  ],
+  "kind": "借词来源",
+  "text": "「水冬瓜」部分（第 1—3 音节）可能借自西南官话。",
+  "donor": "水冬瓜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sui⁵⁵tũ³³kua³³kʰa³³mu³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1408",
+  "wordIds": [
+   "yubao-60823-v-1408"
+  ],
+  "kind": "借词来源",
+  "text": "「松香」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "松香",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰũ³³ko³³sũ⁵⁵ɕiã⁵⁵",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1442",
+  "wordIds": [
+   "yubao-60823-v-1442"
+  ],
+  "kind": "借词来源",
+  "text": "「菊花」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "菊花",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕi³³xua⁵⁵kʰa⁵⁵pʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1443",
+  "wordIds": [
+   "yubao-60823-v-1443"
+  ],
+  "kind": "借词来源",
+  "text": "「桂花」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "桂花",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kui³³xua⁵⁵kʰa⁵⁵pʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1447",
+  "wordIds": [
+   "yubao-60823-v-1447"
+  ],
+  "kind": "借词来源",
+  "text": "「水仙」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "水仙",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sui⁵⁵ɕiã³¹kʰa⁵⁵pʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1452",
+  "wordIds": [
+   "yubao-60823-v-1452"
+  ],
+  "kind": "借词来源",
+  "text": "「金银」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "金银",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵nĩ³³kʰa⁵⁵pʰu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1472",
+  "wordIds": [
+   "yubao-60823-v-1472"
+  ],
+  "kind": "借词来源",
+  "text": "「紫苏」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "紫苏",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsɿ⁵⁵su⁵⁵ɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1474",
+  "wordIds": [
+   "yubao-60823-v-1474"
+  ],
+  "kind": "借词来源",
+  "text": "「马蓝」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "马蓝",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵lã³³ɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1498",
+  "wordIds": [
+   "yubao-60823-v-1498"
+  ],
+  "kind": "借词来源",
+  "text": "「稗子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "稗子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "pai¹³tsɿ⁵⁵ɕi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1525",
+  "wordIds": [
+   "yubao-60823-v-1525"
+  ],
+  "kind": "借词来源",
+  "text": "「空心」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "空心",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kʰũ⁵⁵ɕĩ⁵⁵a⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1530",
+  "wordIds": [
+   "yubao-60823-v-1530"
+  ],
+  "kind": "借词来源",
+  "text": "「苦菜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "苦菜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kʰu⁵⁵tsʰai³¹a⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1572",
+  "wordIds": [
+   "yubao-60823-v-1572"
+  ],
+  "kind": "借词来源",
+  "text": "「金丝」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "金丝",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ⁵⁵sɿ⁵⁵ɣɤe⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1573",
+  "wordIds": [
+   "yubao-60823-v-1573"
+  ],
+  "kind": "借词来源",
+  "text": "「啄木」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "啄木",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsua³³mu⁵⁵ka³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1593",
+  "wordIds": [
+   "yubao-60823-v-1593"
+  ],
+  "kind": "借词来源",
+  "text": "「毒蛇」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "毒蛇",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tu¹³ɕie⁵⁵nie⁵⁵ɣo⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1629",
+  "wordIds": [
+   "yubao-60823-v-1629"
+  ],
+  "kind": "借词来源",
+  "text": "「蚂蟥」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "蚂蟥",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³kʰɤe⁵⁵ma⁵⁵uã³³",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1630",
+  "wordIds": [
+   "yubao-60823-v-1630"
+  ],
+  "kind": "借词来源",
+  "text": "「蚂蟥」部分（第 4—5 音节）可能借自西南官话。",
+  "donor": "蚂蟥",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kʰã³¹kʰu⁵⁵nie³¹ma⁵⁵uã⁵⁵",
+    "span": [
+     4,
+     5
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1699",
+  "wordIds": [
+   "yubao-60823-v-1699"
+  ],
+  "kind": "借词来源",
+  "text": "「哈巴」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "哈巴",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xa⁵⁵pa³³xa⁵⁵lie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1728",
+  "wordIds": [
+   "yubao-60823-v-1728"
+  ],
+  "kind": "借词来源",
+  "text": "「碉楼」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "碉楼",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tiau⁵⁵lɤu³³tsʰo⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1835",
+  "wordIds": [
+   "yubao-60823-v-1835"
+  ],
+  "kind": "借词来源",
+  "text": "「玻璃」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "玻璃",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "po⁵⁵li³¹xu³³tsʰɿ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1976",
+  "wordIds": [
+   "yubao-60823-v-1976"
+  ],
+  "kind": "借词来源",
+  "text": "「领子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "领子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵³pa³³lɤ̃⁵⁵tsɿ³³",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1990",
+  "wordIds": [
+   "yubao-60823-v-1990"
+  ],
+  "kind": "借词来源",
+  "text": "「棉帽」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "棉帽",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "miã³³mau³¹tie⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2010",
+  "wordIds": [
+   "yubao-60823-v-2010"
+  ],
+  "kind": "借词来源",
+  "text": "「扣肉」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "扣肉",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kʰɤu¹³zu³³sɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2020",
+  "wordIds": [
+   "yubao-60823-v-2020"
+  ],
+  "kind": "借词来源",
+  "text": "「粉条」部分（第 4—5 音节）可能借自西南官话。",
+  "donor": "粉条",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³ka³³la³¹xuɤ̃⁵⁵tʰiau⁵⁵",
+    "span": [
+     4,
+     5
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2029",
+  "wordIds": [
+   "yubao-60823-v-2029"
+  ],
+  "kind": "借词来源",
+  "text": "「酸菜」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "酸菜",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "suã⁵⁵tsʰai³¹a⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2051",
+  "wordIds": [
+   "yubao-60823-v-2051"
+  ],
+  "kind": "借词来源",
+  "text": "「花生」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "花生",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xua⁵⁵sɤ̃⁵⁵sɤ⁵⁵sɿ¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2219",
+  "wordIds": [
+   "yubao-60823-v-2219"
+  ],
+  "kind": "借词来源",
+  "text": "「麻风」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "麻风",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma³³xũ³¹lai³³pʰie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2304",
+  "wordIds": [
+   "yubao-60823-v-2304"
+  ],
+  "kind": "借词来源",
+  "text": "「凤凰」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "凤凰",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xũ¹³xuã³³nie¹³pi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2378",
+  "wordIds": [
+   "yubao-60823-v-2378"
+  ],
+  "kind": "借词来源",
+  "text": "「外甥」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "外甥",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "uai¹³sɤ̃⁵⁵piɤu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2530",
+  "wordIds": [
+   "yubao-60823-v-2530"
+  ],
+  "kind": "借词来源",
+  "text": "「武术」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "武术",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "u⁵⁵su³¹a¹³ɣɤe⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2570",
+  "wordIds": [
+   "yubao-60823-v-2570"
+  ],
+  "kind": "借词来源",
+  "text": "「山歌」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "山歌",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sã⁵⁵ko³³tsʰã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2770",
+  "wordIds": [
+   "yubao-60823-v-2770"
+  ],
+  "kind": "借词来源",
+  "text": "「石灰」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "石灰",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sɿ³³xui⁵⁵u¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2821",
+  "wordIds": [
+   "yubao-60823-v-2821"
+  ],
+  "kind": "借词来源",
+  "text": "「围裙」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "围裙",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ui³³tɕʰĩ³¹pu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0684",
+  "wordIds": [
+   "yubao-60824-v-0684"
+  ],
+  "kind": "借词来源",
+  "text": "「江湖」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "江湖",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã³³fu²¹bu²¹ɣe¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0746",
+  "wordIds": [
+   "yubao-60824-v-0746"
+  ],
+  "kind": "借词来源",
+  "text": "「扑克」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "扑克",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "pʰo⁵⁵kʰei²¹bu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0747",
+  "wordIds": [
+   "yubao-60824-v-0747"
+  ],
+  "kind": "借词来源",
+  "text": "「麻将」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "麻将",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma²¹tɕiã¹³bu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0748",
+  "wordIds": [
+   "yubao-60824-v-0748"
+  ],
+  "kind": "借词来源",
+  "text": "「魔术」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "魔术",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo²¹su²¹wã¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0930",
+  "wordIds": [
+   "yubao-60824-v-0930"
+  ],
+  "kind": "借词来源",
+  "text": "「玩笑」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "玩笑",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "wã²¹ɕiau¹³kʰai³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1395",
+  "wordIds": [
+   "yubao-60824-v-1395"
+  ],
+  "kind": "借词来源",
+  "text": "「水冬瓜」部分（第 1—3 音节）可能借自西南官话或湘语。",
+  "donor": "水冬瓜",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "suei⁵⁵tõ³³kua³³kʰo³⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1396",
+  "wordIds": [
+   "yubao-60824-v-1396"
+  ],
+  "kind": "借词来源",
+  "text": "「青冈」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "青冈",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰĩ³³ kã³³kʰo³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1573",
+  "wordIds": [
+   "yubao-60824-v-1573"
+  ],
+  "kind": "借词来源",
+  "text": "「啄木」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "啄木",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsua¹³mu⁵⁵ko²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1597",
+  "wordIds": [
+   "yubao-60824-v-1597"
+  ],
+  "kind": "借词来源",
+  "text": "「菜花」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "菜花",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰai¹³xua³⁵wã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2012",
+  "wordIds": [
+   "yubao-60824-v-2012"
+  ],
+  "kind": "借词来源",
+  "text": "「腊肉」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "腊肉",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "la¹³zu³³suẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2016",
+  "wordIds": [
+   "yubao-60824-v-2016"
+  ],
+  "kind": "借词来源",
+  "text": "「腰子」部分（第 2—3 音节）可能借自西南官话或湘语。",
+  "donor": "腰子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "si¹³jau⁵⁵tsi²¹",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2309",
+  "wordIds": [
+   "yubao-60824-v-2309"
+  ],
+  "kind": "借词来源",
+  "text": "「年轻」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "年轻",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "niã¹³tɕʰĩ³³nia³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2364",
+  "wordIds": [
+   "yubao-60824-v-2364"
+  ],
+  "kind": "借词来源",
+  "text": "「舅母」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "舅母",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ³⁵mu⁵⁵tɕʰi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2365",
+  "wordIds": [
+   "yubao-60824-v-2365"
+  ],
+  "kind": "借词来源",
+  "text": "「舅母」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "舅母",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiʉ³⁵mu⁵⁵sa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2435",
+  "wordIds": [
+   "yubao-60824-v-2435"
+  ],
+  "kind": "借词来源",
+  "text": "「犁把」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "犁把",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "li¹³pa³³suei⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2441",
+  "wordIds": [
+   "yubao-60824-v-2441"
+  ],
+  "kind": "借词来源",
+  "text": "「晒谷」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "晒谷",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "sai³⁵ku³³bĩ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2626",
+  "wordIds": [
+   "yubao-60824-v-2626"
+  ],
+  "kind": "借词来源",
+  "text": "「懒腰」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "懒腰",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "nã⁵⁵jau³³tsʰẽ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2770",
+  "wordIds": [
+   "yubao-60824-v-2770"
+  ],
+  "kind": "借词来源",
+  "text": "「石灰」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "石灰",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "si¹³xuei³³ʉ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2816",
+  "wordIds": [
+   "yubao-60824-v-2816"
+  ],
+  "kind": "借词来源",
+  "text": "「脾气」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "脾气",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "pi²¹tɕʰi³³fa³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2920",
+  "wordIds": [
+   "yubao-60824-v-2920"
+  ],
+  "kind": "借词来源",
+  "text": "「十一」部分（第 2—3 音节）可能借自西南官话或湘语。",
+  "donor": "十一",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ɣau³⁵si²¹ji²¹",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w375",
+  "wordIds": [
+   "w375"
+  ],
+  "kind": "借词来源",
+  "text": "「茶子」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "茶子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰa²¹tsɨ²¹kʰa²¹mɔŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-w5480",
+  "wordIds": [
+   "w5480"
+  ],
+  "kind": "借词来源",
+  "text": "「武艺」部分（第 1—2 音节）可能借自西南官话。",
+  "donor": "武艺",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "wu⁵⁵ȵi²¹tsɨ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289799",
+  "wordIds": [
+   "stedt-rn-289799"
+  ],
+  "kind": "借词来源",
+  "text": "「公路」部分（第 1—2 音节）可能借自西南官话或湘语。",
+  "donor": "公路",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kõ³³lu²¹lo³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0147",
+  "wordIds": [
+   "yubao-60756-v-0147"
+  ],
+  "kind": "借词来源",
+  "text": "「杨柳树」部分（第 1—3 音节）可能借自西南官话。",
+  "donor": "杨柳树",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ʑaŋ³³liu⁵⁵su⁵⁵ka⁵³mu³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1986",
+  "wordIds": [
+   "yubao-60756-v-1986"
+  ],
+  "kind": "借词来源",
+  "text": "「鞋后跟」部分（第 2—4 音节）可能借自西南官话。",
+  "donor": "鞋后跟",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɔ³³ɕe⁵⁵xəu³³keŋ³³",
+    "span": [
+     2,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2156",
+  "wordIds": [
+   "yubao-60756-v-2156"
+  ],
+  "kind": "借词来源",
+  "text": "「汗毛洞」部分（第 1—3 音节）可能借自西南官话。",
+  "donor": "汗毛洞",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "xaŋ⁵⁵mau⁵⁵tɔŋ⁵⁵ka⁵³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1985",
+  "wordIds": [
+   "yubao-60823-v-1985"
+  ],
+  "kind": "借词来源",
+  "text": "「鞋底子」部分（第 2—4 音节）可能借自西南官话。",
+  "donor": "鞋底子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "so³³ɕie³¹ti⁵⁵tsɿ³³",
+    "span": [
+     2,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1987",
+  "wordIds": [
+   "yubao-60824-v-1987"
+  ],
+  "kind": "借词来源",
+  "text": "「鞋带子」部分（第 2—4 音节）可能借自西南官话或湘语。",
+  "donor": "鞋带子",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "no¹³ɕie⁵⁵tai¹³tsi³³",
+    "span": [
+     2,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "complete-components-4"
+ }
+]);
+// Supplementary word and component analyses; exact forms preserve dialect scope.
+EDITORIAL_NOTES.push(...[
+ {
+  "id": "chinese-loan-yubao-60824-v-0200",
+  "wordIds": [
+   "yubao-60824-v-0200"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「莴笋」。",
+  "donor": "莴笋",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "o⁵⁵suei²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0473",
+  "wordIds": [
+   "yubao-60824-v-0473"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「肩膀」。",
+  "donor": "肩膀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã³³po³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-127351",
+  "wordIds": [
+   "stedt-rn-127351"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「肩膀」。",
+  "donor": "肩膀",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiã⁵⁵ po²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2124",
+  "wordIds": [
+   "yubao-60824-v-2124"
+  ],
+  "kind": "借词来源",
+  "text": "「眼眼」部分（第 3—4 音节）可能借自西南官话或湘语。",
+  "donor": "眼眼",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsa¹³po⁵⁵ŋã⁵⁵ŋã²¹",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0890",
+  "wordIds": [
+   "yubao-60824-v-0890"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「悔」。",
+  "donor": "悔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuei⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2838",
+  "wordIds": [
+   "yubao-60824-v-2838"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「悔」。",
+  "donor": "悔",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuei⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0916",
+  "wordIds": [
+   "yubao-60824-v-0916"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「可以」。",
+  "donor": "可以",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kʰo⁵⁵ji²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2754",
+  "wordIds": [
+   "yubao-60824-v-2754"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话或湘语「过滤」。",
+  "donor": "过滤",
+  "donorVariety": "西南官话或湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ko²¹ly¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2773",
+  "wordIds": [
+   "yubao-60824-v-2773"
+  ],
+  "kind": "借词来源",
+  "text": "「绣」部分（第 3 音节）可能借自西南官话或湘语。",
+  "donor": "绣",
+  "donorVariety": "西南官话或湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsu³³pu³⁵xe¹³",
+    "span": [
+     3,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2773",
+  "wordIds": [
+   "yubao-60756-v-2773"
+  ],
+  "kind": "借词来源",
+  "text": "「绣」部分（第 3 音节）可能借自西南官话。",
+  "donor": "绣",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kʰa⁵³pʰu³³xə³³",
+    "span": [
+     3,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1974",
+  "wordIds": [
+   "yubao-60756-v-1974"
+  ],
+  "kind": "借词来源",
+  "text": "「绣」部分（第 3 音节）可能借自西南官话。",
+  "donor": "绣",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "kʰa⁵³pʰu³³ɕu⁵⁵lɛ⁵⁵ɕi⁵⁵",
+    "span": [
+     3,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1721",
+  "wordIds": [
+   "w1721"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「皮」。",
+  "donor": "皮",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2618",
+  "wordIds": [
+   "yubao-60756-v-2618"
+  ],
+  "kind": "借词来源",
+  "text": "「酿」部分（第 2 音节）可能借自西南官话。",
+  "donor": "酿",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "zə⁵⁵liaŋ⁵⁵",
+    "span": [
+     2,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289703",
+  "wordIds": [
+   "stedt-rn-289703"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「袜」。",
+  "donor": "袜",
+  "donorVariety": "湘语",
+  "evidenceStatus": "tentative",
+  "borrowingPeriod": "undetermined",
+  "scope": "whole",
+  "reviewedForms": [{"ipa": "ʔo³⁵", "span": [1, 1]}],
+  "reviewBatch": "loan-supplement-2026-10-23"
+ }
+]);
+EDITORIAL_NOTES.push(...[
+ {
+  "id": "chinese-loan-stedt-rn-289482",
+  "wordIds": [
+   "stedt-rn-289482",
+   "yubao-60824-v-0259"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「马」。",
+  "donor": "马",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1792",
+  "wordIds": [
+   "yubao-60824-v-1792"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「钩子」。",
+  "donor": "钩子",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kai¹³tɕi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0052",
+  "wordIds": [
+   "yubao-60824-v-0052"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「砖」。",
+  "donor": "砖",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕyã³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289676",
+  "wordIds": [
+   "stedt-rn-289676"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「砖」。",
+  "donor": "砖",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕya³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-290190",
+  "wordIds": [
+   "stedt-rn-290190"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「真」。",
+  "donor": "真",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕĩ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1685",
+  "wordIds": [
+   "yubao-60824-v-1685"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自湘语。",
+  "donor": "马",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³bo¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1686",
+  "wordIds": [
+   "yubao-60824-v-1686"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自湘语。",
+  "donor": "马",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³ni³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1687",
+  "wordIds": [
+   "yubao-60824-v-1687"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自湘语。",
+  "donor": "马",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³bie²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2574",
+  "wordIds": [
+   "yubao-60824-v-2574"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自湘语。",
+  "donor": "马",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo²¹dʑi¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2358",
+  "wordIds": [
+   "yubao-60824-v-2358"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自湘语。",
+  "donor": "马",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³a²¹dʑie¹³nia³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0929",
+  "wordIds": [
+   "yubao-60824-v-0929"
+  ],
+  "kind": "借词来源",
+  "text": "「马屁股」部分（第 1—3 音节）可能借自湘语。",
+  "donor": "马屁股",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "mo¹³pʰie¹³ku⁵⁵pʰe²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2768",
+  "wordIds": [
+   "yubao-60824-v-2768"
+  ],
+  "kind": "借词来源",
+  "text": "「砖」部分（第 1 音节）可能借自湘语。",
+  "donor": "砖",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕyã³³ʉ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2772",
+  "wordIds": [
+   "yubao-60824-v-2772"
+  ],
+  "kind": "借词来源",
+  "text": "「穿」部分（第 3 音节）可能借自湘语。",
+  "donor": "穿",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "a¹³ɣe⁵⁵tɕʰyã³³",
+    "span": [
+     3,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2479",
+  "wordIds": [
+   "yubao-60824-v-2479"
+  ],
+  "kind": "借词来源",
+  "text": "「钩子」部分（第 2—3 音节）可能借自湘语。",
+  "donor": "钩子",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³³kai¹³tɕie⁵⁵",
+    "span": [
+     2,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "xiang-confirmation-2026-10-23"
+ }
+]);
+EDITORIAL_NOTES.push(...[
+ {
+  "id": "chinese-loan-yubao-60756-v-1875",
+  "wordIds": [
+   "yubao-60756-v-1875"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马鞭子」。",
+  "donor": "马鞭子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³pʰiaŋ³³tsɿ³³",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0259",
+  "wordIds": [
+   "yubao-60756-v-0259"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马」。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1685",
+  "wordIds": [
+   "yubao-60756-v-1685"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵a⁵³pa³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1686",
+  "wordIds": [
+   "yubao-60756-v-1686"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵ȵi⁵⁵ka⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1687",
+  "wordIds": [
+   "yubao-60756-v-1687"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma³⁵pi⁵⁵pi³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1688",
+  "wordIds": [
+   "yubao-60756-v-1688"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³ɕi³³ka³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2574",
+  "wordIds": [
+   "yubao-60756-v-2574"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵tɕʰi⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-384224",
+  "wordIds": [
+   "stedt-rn-384224"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马」。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-359128",
+  "wordIds": [
+   "stedt-rn-359128"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³pa⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-359077",
+  "wordIds": [
+   "stedt-rn-359077"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³pi³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-359280",
+  "wordIds": [
+   "stedt-rn-359280"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³sie²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-359229",
+  "wordIds": [
+   "stedt-rn-359229"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³si³⁵ka⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-370922",
+  "wordIds": [
+   "stedt-rn-370922"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³tsʰo⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-359178",
+  "wordIds": [
+   "stedt-rn-359178"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³ȵi²¹ka²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288541",
+  "wordIds": [
+   "stedt-rn-288541"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马」。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0259",
+  "wordIds": [
+   "yubao-60823-v-0259"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马」。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1685",
+  "wordIds": [
+   "yubao-60823-v-1685"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵a⁵³pa³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1686",
+  "wordIds": [
+   "yubao-60823-v-1686"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵ni⁵³ka¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1687",
+  "wordIds": [
+   "yubao-60823-v-1687"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³pi¹³pi⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1688",
+  "wordIds": [
+   "yubao-60823-v-1688"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵ɕi¹³ka⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2574",
+  "wordIds": [
+   "yubao-60823-v-2574"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵tũ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1459",
+  "wordIds": [
+   "w1459"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马」。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵¹",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "ma⁵³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1462",
+  "wordIds": [
+   "w1462"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵¹tɕi⁵¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2358",
+  "wordIds": [
+   "yubao-60823-v-2358"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵tɕie⁵³ma³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2358",
+  "wordIds": [
+   "yubao-60756-v-2358"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³tɕe³³xa³³ma³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1873",
+  "wordIds": [
+   "yubao-60823-v-1873"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³lũ³³tsʰɿ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1874",
+  "wordIds": [
+   "yubao-60823-v-1874"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵³ɣɤe¹³la⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1876",
+  "wordIds": [
+   "yubao-60823-v-1876"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵nie³³no⁵⁵tũ¹³tsʰɿ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1880",
+  "wordIds": [
+   "yubao-60756-v-1880"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵ɣə³³la³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2498",
+  "wordIds": [
+   "yubao-60823-v-2498"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马」。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1460",
+  "wordIds": [
+   "w1460"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「马鞍子」。",
+  "donor": "马鞍子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵¹aŋ⁵⁵tsɨ⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1878",
+  "wordIds": [
+   "yubao-60823-v-1878"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵nie³¹tsɿ⁵⁵kɤe³¹ɣɤe¹³la⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1879",
+  "wordIds": [
+   "yubao-60823-v-1879"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵nie³¹tʰa⁵⁵nie³¹ɣɤe¹³la⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1880",
+  "wordIds": [
+   "yubao-60823-v-1880"
+  ],
+  "kind": "借词来源",
+  "text": "「马」部分（第 1 音节）可能借自西南官话。",
+  "donor": "马",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "ma⁵⁵ɕi⁵⁵nie³¹ɣɤe¹³la⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1887",
+  "wordIds": [
+   "yubao-60824-v-1887"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语。",
+  "donor": "",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰʉ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2442",
+  "wordIds": [
+   "yubao-60824-v-2442"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「风车」。",
+  "donor": "风车",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "fẽ³³tsʰe³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0362",
+  "wordIds": [
+   "yubao-60824-v-0362"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「单车」。",
+  "donor": "单车",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tã³³tsʰe³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1281",
+  "wordIds": [
+   "yubao-60824-v-1281"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语「车路」。",
+  "donor": "车路",
+  "donorVariety": "湘语",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰe³³lu¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-204483",
+  "wordIds": [
+   "stedt-rn-204483"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「汽车」。",
+  "donor": "汽车",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi³⁵tsʰie⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60757-v-2442",
+  "wordIds": [
+   "yubao-60757-v-2442"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「车子」。",
+  "donor": "车子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɘ³³tsɿ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0362",
+  "wordIds": [
+   "yubao-60823-v-0362"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「单车」。",
+  "donor": "单车",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tã⁵⁵tsʰɤ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2483",
+  "wordIds": [
+   "yubao-60823-v-2483"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「火车」。",
+  "donor": "火车",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xo⁵⁵tsʰɤe⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2484",
+  "wordIds": [
+   "yubao-60823-v-2484"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「汽车」。",
+  "donor": "汽车",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi¹³tsʰɤe⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2442",
+  "wordIds": [
+   "yubao-60823-v-2442"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「风车」。",
+  "donor": "风车",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xũ⁵⁵tsʰɤe³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1887",
+  "wordIds": [
+   "yubao-60823-v-1887"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「车轴」。",
+  "donor": "车轴",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɤe⁵⁵tsʰɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-0678",
+  "wordIds": [
+   "yubao-60823-v-0678"
+  ],
+  "kind": "借词来源",
+  "text": "「车」部分（第 6 音节）可能借自西南官话。",
+  "donor": "车",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "luɤ̃³³tsɿ³¹na¹³pu⁵⁵nie⁵⁵tsʰɤ⁵⁵",
+    "span": [
+     6,
+     6
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1855",
+  "wordIds": [
+   "yubao-60823-v-1855"
+  ],
+  "kind": "借词来源",
+  "text": "「车子」部分（第 3—4 音节）可能借自西南官话。",
+  "donor": "车子",
+  "donorVariety": "西南官话",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰɤ³³sa³¹tsʰɤe⁵⁵tsʰɿ⁵⁵",
+    "span": [
+     3,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289522",
+  "wordIds": [
+   "stedt-rn-289522"
+  ],
+  "kind": "借词来源",
+  "text": "「蟜娘」部分（第 1—2 音节）可能借自湘语。",
+  "donor": "蟜娘",
+  "donorVariety": "湘语",
+  "scope": "component",
+  "reviewedForms": [
+   {
+    "ipa": "dʑio²¹niã³⁵du̵²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "xiang-etymology-stedt-rn-289737",
+  "wordIds": [
+   "stedt-rn-289737"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语，借入年代未定。",
+  "donorVariety": "湘语",
+  "borrowingPeriod": "undetermined",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰo³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ },
+ {
+  "id": "phrase-structure-yubao-60823-v-2790",
+  "wordIds": [
+   "yubao-60823-v-2790"
+  ],
+  "kind": "结构分析",
+  "text": "宾动短语：no⁵⁵「人」＋pu¹³「杀」。",
+  "reviewBatch": "ma-car-dragonfly-2026-10-23"
+ }
+]);
+EDITORIAL_NOTES.push({
+ "id": "chinese-loan-yubao-60824-v-2903",
+ "wordIds": [
+  "yubao-60824-v-2903"
+ ],
+ "kind": "借词来源",
+ "text": "当代湘语借词，原词为「造孽」。",
+ "donor": "造孽",
+ "donorVariety": "湘语",
+ "borrowingPeriod": "contemporary",
+ "scope": "whole",
+ "reviewedForms": [
+  {
+   "ipa": "tsau³⁵nie²¹",
+   "span": [
+    1,
+    2
+   ]
+  }
+ ],
+ "reviewBatch": "xiang-contemporary-2026-10-23"
+});
+EDITORIAL_NOTES.push(...[
+ {
+  "id": "chinese-loan-w2258",
+  "wordIds": [
+   "w2258"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「提高」。",
+  "donor": "提高",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰi²¹kau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289187",
+  "wordIds": [
+   "stedt-rn-289187"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「提高」。",
+  "donor": "提高",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰi²¹kau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-181176",
+  "wordIds": [
+   "stedt-rn-181176"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「泉」。",
+  "donor": "泉",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰian²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2901",
+  "wordIds": [
+   "yubao-60756-v-2901"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「厉害」。",
+  "donor": "厉害",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li³³xɛ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w472",
+  "wordIds": [
+   "w472"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「除」。",
+  "donor": "除",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2566",
+  "wordIds": [
+   "yubao-60756-v-2566"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「除」。",
+  "donor": "除",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2566",
+  "wordIds": [
+   "yubao-60823-v-2566"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「除」。",
+  "donor": "除",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2566",
+  "wordIds": [
+   "yubao-60824-v-2566"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「除」。",
+  "donor": "除",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zu²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2550",
+  "wordIds": [
+   "yubao-60756-v-2550"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「照相」。按宾动语序重组为「相 照」，两个成分均为借词。",
+  "donor": "照相",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕaŋ³⁵tsau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2550",
+  "wordIds": [
+   "yubao-60823-v-2550"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「照相」。按宾动语序重组为「相 照」，两个成分均为借词。",
+  "donor": "照相",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã¹³tsau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2550",
+  "wordIds": [
+   "yubao-60824-v-2550"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「照相」。按宾动语序重组为「相 照」，两个成分均为借词。",
+  "donor": "照相",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiã¹³tsau¹³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "loan-followup-2026-10-23"
+ }
+]);
+// Reviewed source forms: complete loans and borrowed components.
+EDITORIAL_NOTES.push(...[
+ {
+  "id": "chinese-loan-stedt-rn-290263",
+  "wordIds": [
+   "stedt-rn-290263"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「亩」。",
+  "donor": "亩",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mu⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-290263--south",
+  "wordIds": [
+   "stedt-rn-290263--south"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「亩」。",
+  "donor": "亩",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mu⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1578",
+  "wordIds": [
+   "w1578"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「亩」。",
+  "donor": "亩",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mu⁵¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2957",
+  "wordIds": [
+   "yubao-60823-v-2957"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「亩」。",
+  "donor": "亩",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mu⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2518",
+  "wordIds": [
+   "w2518"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「修」。",
+  "donor": "修",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiu⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2170",
+  "wordIds": [
+   "w2170"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「刷」。",
+  "donor": "刷",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sua²⁴",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2950",
+  "wordIds": [
+   "yubao-60756-v-2950"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「厘」。",
+  "donor": "厘",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2950",
+  "wordIds": [
+   "yubao-60823-v-2950"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「厘」。",
+  "donor": "厘",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2950",
+  "wordIds": [
+   "yubao-60824-v-2950"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「厘」。",
+  "donor": "厘",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "li²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0729",
+  "wordIds": [
+   "yubao-60824-v-0729"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「墨」。",
+  "donor": "墨",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-290261",
+  "wordIds": [
+   "stedt-rn-290261"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「寸」。",
+  "donor": "寸",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰẽ¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-229065",
+  "wordIds": [
+   "stedt-rn-229065"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「尺」。",
+  "donor": "尺",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰi³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-390713",
+  "wordIds": [
+   "stedt-rn-390713"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「尺」。",
+  "donor": "尺",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰi³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2955",
+  "wordIds": [
+   "yubao-60824-v-2955"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「尺」。",
+  "donor": "尺",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2736",
+  "wordIds": [
+   "w2736"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「州」。",
+  "donor": "州",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsou⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-198516",
+  "wordIds": [
+   "stedt-rn-198516"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「庙」。",
+  "donor": "庙",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miau⁵³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1549",
+  "wordIds": [
+   "w1549"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「庙」。",
+  "donor": "庙",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "miau²⁴",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "miau³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2149",
+  "wordIds": [
+   "w2149"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「搜」。",
+  "donor": "搜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sou⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w703",
+  "wordIds": [
+   "w703"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「改」。",
+  "donor": "改",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kai⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1012",
+  "wordIds": [
+   "w1012"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「教」。",
+  "donor": "教",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiau⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1778",
+  "wordIds": [
+   "w1778"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「旗」。",
+  "donor": "旗",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w391",
+  "wordIds": [
+   "w391"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「槽」。",
+  "donor": "槽",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰau²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1700",
+  "wordIds": [
+   "w1700"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「炮」。",
+  "donor": "炮",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰau⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1866",
+  "wordIds": [
+   "yubao-60756-v-1866"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「炮」。",
+  "donor": "炮",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰau³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1866",
+  "wordIds": [
+   "yubao-60824-v-1866"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「炮」。",
+  "donor": "炮",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰau¹³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289428",
+  "wordIds": [
+   "stedt-rn-289428"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「煤」。",
+  "donor": "煤",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me²¹",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "mɨe²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1519",
+  "wordIds": [
+   "w1519"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「煤」。",
+  "donor": "煤",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mei²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0054",
+  "wordIds": [
+   "yubao-60756-v-0054"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「煤」。",
+  "donor": "煤",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2639",
+  "wordIds": [
+   "w2639"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「照」。",
+  "donor": "照",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsau²⁴",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1874",
+  "wordIds": [
+   "w1874"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「球」。",
+  "donor": "球",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiu²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w596",
+  "wordIds": [
+   "w596"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「电」。",
+  "donor": "电",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tiɛn²⁴",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1310",
+  "wordIds": [
+   "yubao-60823-v-1310"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「硝」。",
+  "donor": "硝",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiau⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1310",
+  "wordIds": [
+   "yubao-60824-v-1310"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「硝」。",
+  "donor": "硝",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiau³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1308",
+  "wordIds": [
+   "yubao-60756-v-1308"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「碱」。",
+  "donor": "碱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕaŋ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-378325",
+  "wordIds": [
+   "stedt-rn-378325"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「笔」。",
+  "donor": "笔",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pi³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2516",
+  "wordIds": [
+   "yubao-60756-v-2516"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「笔」。",
+  "donor": "笔",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pi³⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2516",
+  "wordIds": [
+   "yubao-60824-v-2516"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「笔」。",
+  "donor": "笔",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2541",
+  "wordIds": [
+   "yubao-60823-v-2541"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「箫」。",
+  "donor": "箫",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiau⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2812",
+  "wordIds": [
+   "yubao-60824-v-2812"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「绞」。",
+  "donor": "绞",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕiau⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2750",
+  "wordIds": [
+   "w2750"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「转」。",
+  "donor": "转",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuɛn⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2751",
+  "wordIds": [
+   "w2751"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「转」。",
+  "donor": "转",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsuɛn²⁴",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2726",
+  "wordIds": [
+   "w2726"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「钟」。",
+  "donor": "钟",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɔŋ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "tsoŋ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289425",
+  "wordIds": [
+   "stedt-rn-289425"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「锡」。",
+  "donor": "锡",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289425--south",
+  "wordIds": [
+   "stedt-rn-289425--south"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「锡」。",
+  "donor": "锡",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1300",
+  "wordIds": [
+   "yubao-60756-v-1300"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「锡」。",
+  "donor": "锡",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1300",
+  "wordIds": [
+   "yubao-60823-v-1300"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「锡」。",
+  "donor": "锡",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-1300",
+  "wordIds": [
+   "yubao-60824-v-1300"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「锡」。",
+  "donor": "锡",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕi²¹",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2535",
+  "wordIds": [
+   "yubao-60756-v-2535"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「锣」。",
+  "donor": "锣",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "lɔ³³",
+    "span": [
+     1,
+     1
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1075",
+  "wordIds": [
+   "yubao-60756-v-1075"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一千」。",
+  "donor": "一千",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³³tɕʰaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1075",
+  "wordIds": [
+   "yubao-60823-v-1075"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一千」。",
+  "donor": "一千",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi¹³tɕʰiã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-1074",
+  "wordIds": [
+   "yubao-60823-v-1074"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百」。",
+  "donor": "一百",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi¹³pɤe³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2927",
+  "wordIds": [
+   "yubao-60823-v-2927"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一百零一」。",
+  "donor": "一百零一",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi¹³pɤe³¹lɤ̃³³ʑi³³",
+    "span": [
+     1,
+     4
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2587",
+  "wordIds": [
+   "w2587"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一起」。",
+  "donor": "一起",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ji²⁴tɕʰi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1191",
+  "wordIds": [
+   "yubao-60756-v-1191"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「一边」。",
+  "donor": "一边",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʑi³³piaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2181",
+  "wordIds": [
+   "yubao-60756-v-2181"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「中医」。",
+  "donor": "中医",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɔŋ⁵⁵ʑi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2521",
+  "wordIds": [
+   "yubao-60824-v-2521"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「中学」。",
+  "donor": "中学",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsõ³³ɕye²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2113",
+  "wordIds": [
+   "w2113"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「事情」。",
+  "donor": "事情",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sɨ²⁴tɕʰiŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289456",
+  "wordIds": [
+   "stedt-rn-289456"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「五月」。",
+  "donor": "五月",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ʔu⁵⁵jye³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288914",
+  "wordIds": [
+   "stedt-rn-288914"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「人民」。",
+  "donor": "人民",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "zĩ²¹mĩ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288872",
+  "wordIds": [
+   "stedt-rn-288872"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「价钱」。",
+  "donor": "价钱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕia³⁵tɕʰiã²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w996",
+  "wordIds": [
+   "w996"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「价钱」。",
+  "donor": "价钱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕia²⁴tɕʰiɛn²¹",
+    "span": [
+     1,
+     2
+    ]
+   },
+   {
+    "ipa": "tɕia³⁵tɕʰian²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2229",
+  "wordIds": [
+   "yubao-60824-v-2229"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「伤口子」。",
+  "donor": "伤口子",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sã³³kʰʉ⁵⁵tsi²¹",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1813",
+  "wordIds": [
+   "w1813"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「全部」。",
+  "donor": "全部",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiɛn²¹pu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2757",
+  "wordIds": [
+   "w2757"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「准备」。",
+  "donor": "准备",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsun⁵⁵pei²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2119",
+  "wordIds": [
+   "yubao-60756-v-2119"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「单眼皮」。",
+  "donor": "单眼皮",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "taŋ⁵⁵ʑaŋ⁵⁵pʰi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0595",
+  "wordIds": [
+   "yubao-60756-v-0595"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「厨师」。",
+  "donor": "厨师",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsʰu³³sɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2120",
+  "wordIds": [
+   "yubao-60756-v-2120"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「双眼皮」。",
+  "donor": "双眼皮",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "suaŋ⁵⁵ʑaŋ⁵⁵pʰi⁵⁵",
+    "span": [
+     1,
+     3
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2838",
+  "wordIds": [
+   "yubao-60756-v-2838"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「反悔」。",
+  "donor": "反悔",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuaŋ⁵⁵xui³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1372",
+  "wordIds": [
+   "yubao-60756-v-1372"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「反面」。",
+  "donor": "反面",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuaŋ⁵⁵miaŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289186",
+  "wordIds": [
+   "stedt-rn-289186"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「发展」。",
+  "donor": "发展",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua³⁵tsã⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1670",
+  "wordIds": [
+   "yubao-60756-v-1670"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「发情」。",
+  "donor": "发情",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xua³³tɕʰiŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-127338",
+  "wordIds": [
+   "stedt-rn-127338"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「哑子」。",
+  "donor": "哑子",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "a⁵⁵ tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2546",
+  "wordIds": [
+   "yubao-60824-v-2546"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「哨子」。",
+  "donor": "哨子",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sau¹³tsi⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1225",
+  "wordIds": [
+   "w1225"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「喇叭」。",
+  "donor": "喇叭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la⁵⁵pa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2547",
+  "wordIds": [
+   "yubao-60756-v-2547"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「喇叭」。",
+  "donor": "喇叭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la⁵³pa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60823-v-2547",
+  "wordIds": [
+   "yubao-60823-v-2547"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「喇叭」。",
+  "donor": "喇叭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la⁵⁵pa³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2547",
+  "wordIds": [
+   "yubao-60824-v-2547"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「喇叭」。",
+  "donor": "喇叭",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la⁵⁵pa²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2336",
+  "wordIds": [
+   "w2336"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「团圆」。",
+  "donor": "团圆",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰuɛn²¹jɛn²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2337",
+  "wordIds": [
+   "w2337"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「团长」。",
+  "donor": "团长",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰuɛn²¹tsaŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1819",
+  "wordIds": [
+   "w1819"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「圈圈」。",
+  "donor": "圈圈",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiɛn⁵⁵tɕʰiɛn⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-204126",
+  "wordIds": [
+   "stedt-rn-204126"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「垃圾」。",
+  "donor": "垃圾",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la²¹tɕi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0318",
+  "wordIds": [
+   "yubao-60756-v-0318"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「垃圾」。",
+  "donor": "垃圾",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la⁵⁵tɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-0318",
+  "wordIds": [
+   "yubao-60824-v-0318"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「垃圾」。",
+  "donor": "垃圾",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "la³³tɕi³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0729",
+  "wordIds": [
+   "yubao-60756-v-0729"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「墨子」。",
+  "donor": "墨子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "me³³tsɿ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2186",
+  "wordIds": [
+   "yubao-60756-v-2186"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「外伤」。",
+  "donor": "外伤",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "uɛ³³saŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0658",
+  "wordIds": [
+   "yubao-60756-v-0658"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「外孙」。",
+  "donor": "外孙",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "uɛ³³sun³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2561",
+  "wordIds": [
+   "w2561"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「夜饭」。",
+  "donor": "夜饭",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "jɤ²⁴fɛn⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2101",
+  "wordIds": [
+   "yubao-60756-v-2101"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「大肠」。",
+  "donor": "大肠",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ta⁵⁵tsʰaŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2227",
+  "wordIds": [
+   "w2227"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「太公」。",
+  "donor": "太公",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰai²⁴kɔŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0643",
+  "wordIds": [
+   "yubao-60756-v-0643"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「姐夫」。",
+  "donor": "姐夫",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕe⁵³xu³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2397",
+  "wordIds": [
+   "yubao-60756-v-2397"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「婆家」。",
+  "donor": "婆家",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰɔ³³tɕa⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2484",
+  "wordIds": [
+   "w2484"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「宵夜」。",
+  "donor": "宵夜",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕiau⁵⁵jɤ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2272",
+  "wordIds": [
+   "yubao-60756-v-2272"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小产」。",
+  "donor": "小产",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau⁵⁵tsʰaŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0881",
+  "wordIds": [
+   "yubao-60756-v-0881"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小心」。",
+  "donor": "小心",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau⁵⁵ɕiŋ³³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1059",
+  "wordIds": [
+   "yubao-60756-v-1059"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小气」。",
+  "donor": "小气",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau³⁵tɕʰi⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2183",
+  "wordIds": [
+   "yubao-60756-v-2183"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小病」。",
+  "donor": "小病",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau³⁵piŋ⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2102",
+  "wordIds": [
+   "yubao-60756-v-2102"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小肠」。",
+  "donor": "小肠",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau⁵⁵tsʰaŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-1280",
+  "wordIds": [
+   "yubao-60756-v-1280"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「小路」。",
+  "donor": "小路",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "ɕau³⁵lu⁵³",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2322",
+  "wordIds": [
+   "yubao-60756-v-2322"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「屠夫」。",
+  "donor": "屠夫",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu³³xu³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-289620",
+  "wordIds": [
+   "stedt-rn-289620"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「工人」。",
+  "donor": "工人",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kõ³³ze⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0706",
+  "wordIds": [
+   "yubao-60756-v-0706"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「工钱」。",
+  "donor": "工钱",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "kɔŋ⁵⁵tɕʰaŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60824-v-2324",
+  "wordIds": [
+   "yubao-60824-v-2324"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自湘语或西南官话「强盗」。",
+  "donor": "强盗",
+  "donorVariety": "湘语或西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "dʑiã³³tau³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0597",
+  "wordIds": [
+   "yubao-60756-v-0597"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「徒弟」。",
+  "donor": "徒弟",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰu³³ti³⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1867",
+  "wordIds": [
+   "w1867"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「情意」。",
+  "donor": "情意",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰiŋ²¹ji²⁴",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2153",
+  "wordIds": [
+   "w2153"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「手脚」。",
+  "donor": "手脚",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "sou⁵⁵tɕiau²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+ "id": "chinese-loan-w1725",
+ "wordIds": [
+  "w1725"
+ ],
+ "kind": "借词来源",
+ "text": "可能借自西南官话「批评」。",
+ "donor": "批评",
+ "donorVariety": "西南官话",
+ "scope": "whole",
+ "reviewedForms": [
+  {
+   "ipa": "pʰi⁵⁵pʰiŋ²¹",
+   "span": [
+    1,
+    2
+   ]
+  },
+  {
+   "ipa": "pʰi⁵⁵pʰĩ²¹",
+   "span": [
+    1,
+    2
+   ]
+  }
+ ],
+ "reviewBatch": "coverage-pass-2026-10-23"
+},
+ {
+  "id": "chinese-loan-w2314",
+  "wordIds": [
+   "w2314"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「投生」。",
+  "donor": "投生",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tʰou²¹sɜŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1692",
+  "wordIds": [
+   "w1692"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「排长」。",
+  "donor": "排长",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰai²¹tsaŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2668",
+  "wordIds": [
+   "w2668"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「政策」。",
+  "donor": "政策",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɜŋ²⁴tsʰɤ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2675",
+  "wordIds": [
+   "w2675"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「整齐」。",
+  "donor": "整齐",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tsɜŋ⁵⁵tɕʰi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w2371",
+  "wordIds": [
+   "w2371"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「文化」。",
+  "donor": "文化",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "wɜŋ²¹fa²⁴",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2890",
+  "wordIds": [
+   "yubao-60756-v-2890"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「方便」。",
+  "donor": "方便",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "xuaŋ⁵⁵piaŋ⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1697",
+  "wordIds": [
+   "w1697"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「旁人」。",
+  "donor": "旁人",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰaŋ²¹zɜŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-stedt-rn-288899",
+  "wordIds": [
+   "stedt-rn-288899"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「旗子」。",
+  "donor": "旗子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹tsi²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1800",
+  "wordIds": [
+   "w1800"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「旗子」。",
+  "donor": "旗子",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹tsɨ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-w1789",
+  "wordIds": [
+   "w1789"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「旗杆」。",
+  "donor": "旗杆",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "tɕʰi²¹kaŋ²¹",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-0585",
+  "wordIds": [
+   "yubao-60756-v-0585"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「朋友」。",
+  "donor": "朋友",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "pʰɔŋ³³ʑu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
+ },
+ {
+  "id": "chinese-loan-yubao-60756-v-2459",
+  "wordIds": [
+   "yubao-60756-v-2459"
+  ],
+  "kind": "借词来源",
+  "text": "可能借自西南官话「木槽」。",
+  "donor": "木槽",
+  "donorVariety": "西南官话",
+  "scope": "whole",
+  "reviewedForms": [
+   {
+    "ipa": "mu³³tsʰau⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   }
+  ],
+  "reviewBatch": "coverage-pass-2026-10-23"
  },
  {
   "id": "chinese-loan-w965",
