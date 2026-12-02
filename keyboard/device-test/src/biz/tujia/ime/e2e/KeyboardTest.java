@@ -1427,7 +1427,7 @@ public final class KeyboardTest extends Instrumentation {
         press("谐音字");
         String[][] examples = {
                 {"bangricai", "中午，半日猜"}, {"bangfrixcaix", "中午，半日猜"},
-                {"rix", "做，日"}, {"rif", "日"}, {"rir", "多，日"},
+                {"rix", "做，日"}, {"rif", "嘲，日"}, {"rir", "多，日"},
                 {"riv", "将做，日"}, {"zix", "两，兹"}, {"cix", "此"}, {"six", "使"}
         };
         StringBuilder committed = new StringBuilder();
@@ -1443,16 +1443,6 @@ public final class KeyboardTest extends Instrumentation {
                 Card day = visibleForm("日");
                 if (example[1].contains("，") && !day.name.contains(example[1].split("，")[0]))
                     throw new AssertionError("Missing lexical meaning for " + example[0] + ": " + day.name);
-                if (example[0].equals("rif")) {
-                    if (!day.lines.equals(Collections.singletonList("日")))
-                        throw new AssertionError("Bare syllable has a displayed gloss: " + day.lines);
-                    openReader(day);
-                    String detail = visibleControls();
-                    if (!detail.contains("待输入\n日") || detail.contains("音节"))
-                        throw new AssertionError("Bare syllable reader is mislabeled: " + detail);
-                    press("返回候选");
-                    day = visibleForm("日");
-                }
                 tap(day.bounds.centerX(), day.bounds.centerY());
             } else if (!example[1].contains("，")) {
                 Card written = findPagedCard(example[1], false);
@@ -1462,6 +1452,20 @@ public final class KeyboardTest extends Instrumentation {
             expectText(host.second, committed.toString());
             assertJoinedRanges(host.second);
         }
+
+        type("rif");
+        Card bare = findPagedCard("入", true);
+        if (!bare.lines.equals(Collections.singletonList("入")))
+            throw new AssertionError("Bare syllable has a displayed gloss: " + bare.lines);
+        openReader(bare);
+        String detail = visibleControls();
+        if (!detail.contains("待输入\n入") || detail.contains("音节"))
+            throw new AssertionError("Bare syllable reader is mislabeled: " + detail);
+        press("返回候选");
+        bare = findPagedCard("入", true);
+        tap(bare.bounds.centerX(), bare.bounds.centerY());
+        expectText(host.second, committed + "入");
+        assertJoinedRanges(host.second);
     }
 
     private void testContinuousHandwriting() {
