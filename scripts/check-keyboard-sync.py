@@ -31,6 +31,8 @@ KEYBOARD_FILES = (
     'shared/bundle/Assets/handwriting/medians.tsv',
     'learning-content/learning.zip', 'learning-content/learning.sha256',
     'tools/build_platform_lexicon.py', 'tools/data/northern-candidate-reviews.json',
+    'tools/data/northern-han-loans.tsv', 'tools/data/northern-legacy-forms.tsv',
+    'tools/data/survey-loan-forms.tsv', 'tools/data/survey-loan-components.tsv',
     'tools/import_northern_words.py', 'tools/sync_display_glosses.py',
     'tools/keyboard_gloss.py', 'tools/ime_dictionary_index.py',
     'tools/data/reviewed-gloss-links.tsv', 'app/src/main/assets/ipa-completions.tsv',
@@ -39,7 +41,7 @@ SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
-    'lexical-reviews.js', 'spelling-boundaries.js', 'word-merge.js',
+    'editorial-notes.js', 'semantic-gloss-reviews.js', 'lexical-reviews.js', 'spelling-boundaries.js', 'word-merge.js',
     'han-tujia-cross-source-groups.js', 'lexical-variant-groups.js', 'semantic-gloss-reviews.js','longshan-sense-groups.js',
     *(f'spelling-converter/{name}' for name in CONVERTER_FILES),
 )
