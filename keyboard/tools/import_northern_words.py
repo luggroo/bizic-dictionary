@@ -56,6 +56,12 @@ def build(site, assets=ASSETS):
         legacy = {(r['id'], r['ye']): r['aliases'].split() for r in csv.DictReader(stream, delimiter='\t')}
     with gzip.open(site / "dictionary.json.gz", "rt") as stream:
         words = [w for w in json.load(stream)["words"] if "北部" in w.get("dialects", [w.get("dialect")])]
+    # Book witnesses merged into a Wanmipo entry already have a survey candidate.
+    index = site / "prepared/word-search.json.gz"
+    if index.exists():
+        with gzip.open(index, "rt") as stream:
+            aliases = json.load(stream)["wordAliases"]
+        words = [w for w in words if not (w["id"].startswith("baojing-shilu-") and w["id"] in aliases)]
     # Restrict mixed-dialect entries to attested northern readings.
     for w in words:
         if len(w.get("dialects", [])) > 1:
