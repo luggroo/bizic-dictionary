@@ -267,10 +267,30 @@ jobs:
         run: |
           set -euo pipefail
           : "${GH_TOKEN:?Use the verified bundle for a manual release or configure BIZIC_KEYBOARD_RELEASE_TOKEN}"
-          (cd signed && sha256sum --strict --check SHA256SUMS)
+          cd signed
+          sha256sum --strict --check SHA256SUMS
           tag="v$VERSION"
           repo=luggroo/bizic-keyboard
-          target=$(gh api "repos/$repo/commits/main" --jq .sha)
           notes="Built from https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
-          gh release create "$tag" --draft --repo "$repo" --target "$target" --title "毕兹辞谱 $VERSION" --notes "$notes" signed/*.apk signed/shange-demo.zip signed/SHA256SUMS
-          gh release edit "$tag" --repo "$repo" --draft=false --latest
+          assets=(*.apk shange-demo.zip SHA256SUMS)
+          if ! release=$(gh release view "$tag" --repo "$repo" --json apiUrl,body,isDraft); then
+            target=$(gh api "repos/$repo/commits/main" --jq .sha)
+            gh release create "$tag" --draft --repo "$repo" --target "$target" --title "毕兹辞谱 $VERSION" --notes "$notes"
+            release=$(gh release view "$tag" --repo "$repo" --json apiUrl,body,isDraft)
+          fi
+          [[ "$(jq -r .body <<< "$release")" == "$notes" ]] || {
+            echo "$tag already exists with different release notes" >&2
+            exit 1
+          }
+          release_api=$(jq -r .apiUrl <<< "$release")
+          expected=$(sha256sum "${assets[@]}" | awk '{print $2 "\tsha256:" $1}' | sort)
+          uploaded() {
+            gh api "$release_api" --jq '.assets[] | select(.state == "uploaded") | [.name, .digest] | @tsv' | sort
+          }
+          if [[ "$(jq -r .isDraft <<< "$release")" == true ]]; then
+            gh release upload "$tag" --repo "$repo" --clobber "${assets[@]}"
+            diff -u <(printf '%s\n' "$expected") <(uploaded)
+            gh release edit "$tag" --repo "$repo" --draft=false --latest
+          else
+            diff -u <(printf '%s\n' "$expected") <(uploaded)
+          fi
