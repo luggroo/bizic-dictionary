@@ -1809,7 +1809,7 @@ public final class KeyboardTest extends Instrumentation {
         newPredictionEditor();
         press("谐音字");
         type("go");
-        Card pronoun = visibleForm("过");
+        Card pronoun = findPagedCard("过", false);
         if (!pronoun.lines.equals(Arrays.asList("讨", "过")))
             throw new AssertionError("Expected the current 讨／过 card: " + pronoun.lines);
         captureFrame("sense-go.png");
@@ -1819,10 +1819,11 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("Both meanings must remain available in the reader: " + detail);
         expectText(host.first, "go");
         press("返回候选");
+        press("退格"); press("退格"); type("go");
         int goPages = verifyUniqueFormsAcrossPages("过");
         stage("Across all " + goPages + " go pages, one 过 card shows 讨, with the loan 过错 kept in the reader");
         press("退格"); press("退格"); type("go");
-        pronoun = visibleForm("过");
+        pronoun = findPagedCard("过", false);
         tap(pronoun.bounds.centerX(), pronoun.bounds.centerY());
         expectText(host.first, "过");
         type("g"); holdTone("o", "ǒ");
@@ -1848,7 +1849,7 @@ public final class KeyboardTest extends Instrumentation {
             type("zaolai");
             pressCandidate("早饭，早来", false);
             type("go");
-            Card ambiguous = visibleForm("过");
+            Card ambiguous = findPagedCard("过", false);
             tap(ambiguous.bounds.centerX(), ambiguous.bounds.centerY());
             press("句号");
         }
@@ -2295,7 +2296,7 @@ public final class KeyboardTest extends Instrumentation {
 
     private int verifyUniqueFormsAcrossPages(String witness) {
         java.util.Set<String> seen = new java.util.LinkedHashSet<>();
-        AccessibilityNodeInfo row = candidateRow(visibleForm(witness));
+        AccessibilityNodeInfo row = rowBesidePager();
         try {
             List<String> forms = pageForms(row);
             for (int page = 1; page <= 100; page++) {

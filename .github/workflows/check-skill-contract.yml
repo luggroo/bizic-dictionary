@@ -89,9 +89,13 @@ jobs:
 
   released-device:
     if: github.event_name == 'workflow_dispatch' && inputs.release_baseline
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['24', '28']
     uses: ./.github/workflows/device-qa.yml
     with:
-      api_level: '28'
+      api_level: ${{ matrix.api }}
       suite: core
       release_tag: v0.4.6
       apk_sha256: 53d17af69afc09788aefaeb804ded8edd5db7ac8bc6e3ec6faa5e8faadbe55f4
