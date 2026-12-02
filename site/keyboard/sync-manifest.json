@@ -37,17 +37,17 @@
     "tools/keyboard_gloss.py": "6a561aa18c3f89ff17d617bf24e28f9b659ebdb875e26753c065d38b51ded26e",
     "tools/ime_dictionary_index.py": "a30c2abb053a9a06d4db4eb337d38a780bf69f362d088b263bc613a647a276a3",
     "tools/data/reviewed-gloss-links.tsv": "f6f4199d868c4f19575a2e8fab7953688a713675f1c172b091ff8e1b5d8f9cf5",
-    "app/src/main/assets/ipa-completions.tsv": "e93b70e9fa13c48651e97ebee064beb3f81a6e36201e2d4d1c3496409b865d4f"
+    "app/src/main/assets/ipa-completions.tsv": "4dd5a5b308fda14dcacb5889114aa77216a845cce4c853f408db5a72e2550bb1"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
     "data.json.gz": "4bede31445ff37438fc77e74e9dd5e28924895caca20a05090aab0b536264143",
     "dictionary.json.gz": "bf8d04aae9d1d330c58ccc4ea85e8646a79642407529f01b929156effbeb3390",
-    "editorial-notes.js": "1f9925eb5082ecd3732680296c1fa410508b306318b77b0c06f3b6a68fc7dfe2",
+    "editorial-notes.js": "ddde715fe5cd55ef67eb70c549c0b2f32f97894a5971a6a938b7174fc2261b26",
     "gloss-reviews.json": "e662b551005d8af98052be15f7a6eca7d53ecb265c47cf69cabe14899fa2d584",
     "grammar-notation.js": "455993460a54cfed1cdc51193524c2ba60b2d81f7bd6fa9b5eceb1f94fbacd00",
     "han-tujia-cross-source-groups.js": "b824bb208ad90db60353349b8720a0311b0f3cef058fb20590bde3bfb4e2f3cd",
-    "ipa-normalize.js": "f96bc324d1e2d4e677c71bbbeefb6da286fea1f9179dc07691d6b28972370cf3",
+    "ipa-normalize.js": "88860819bd6484b6a862a7ebbdb3e00f2f56ee4b0fba0dd03be6e3592ab3f3d7",
     "lexical-reviews.js": "b0e8af7f2fb27901e0c8bc0b4aace7f6442e7633294b2237a107709a5b6346fd",
     "lexical-variant-groups.js": "dd40695df27c487d4ec6bd59f56902e1fd80959dd077f7fdfaf32166f0d2f7c0",
     "longshan-sense-groups.js": "60d24f7cc8cd0767388265520bfbfe7ce97b8ecdcad15de97dffc3364af21d0d",
