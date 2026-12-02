@@ -779,10 +779,12 @@ public final class KeyboardTest extends Instrumentation {
         press("退格");
 
         type("zhongguo");
-        expectFirst("汉语，中国");
-        Card china = card("汉语，中国");
-        if (!china.lines.equals(Collections.singletonList("中国")))
-            throw new AssertionError("Unexpected Chinese candidate labels: " + china.lines);
+        // With reverse lookup enabled, the released lexicon offers the Tujia translation first.
+        String reverseChina = "打汉语出土家语 中国，中姑崴";
+        expectFirst(reverseChina);
+        Card china = card(reverseChina);
+        if (!china.lines.equals(Arrays.asList("中国", "中˻姑崴˼")))
+            throw new AssertionError("Unexpected Chinese reverse lookup labels: " + china.lines);
         pressCandidate("汉语，中", false);
         expectText(host.second, "ngaf yer ga诶sanx中guo");
         waitForNode("待选拼写 guo", false);
@@ -2844,6 +2846,8 @@ public final class KeyboardTest extends Instrumentation {
         if (!detail.contains("汉义") || !detail.contains("上") || !detail.contains("干") || !detail.contains("渴"))
             throw new AssertionError("Merged 夹 lost a full sense: " + detail);
         press("返回候选");
+        waitAbsent("返回候选");
+        awaitKeyboardAtRest();
         for (int i = 0; i < advances && pollNode(page.get(0).name, false, 500) == null; i++)
             press("上一页候选");
         expectFirst(page.get(0).name);
