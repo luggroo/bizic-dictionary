@@ -162,7 +162,7 @@ public final class LearningActivity extends Activity {
             return;
         }
         // Read only the two presentation preferences. No Java object is exposed to scripts.
-        String presentation = "(function(r){return {theme:r.getAttribute('data-theme'),language:r.lang};})(document.documentElement)";
+        String presentation = "(function(r){return r ? {theme:r.getAttribute('data-theme'),language:r.lang} : {};})(document.documentElement)";
         current.evaluateJavascript(presentation, value -> {
             if (current != browser || isFinishing() || isDestroyed()) return;
             boolean dark = systemDark();
