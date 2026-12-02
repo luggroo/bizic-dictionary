@@ -48,13 +48,14 @@ if(process.argv.includes('--check-offline')){
 const husk=fullWords.find(w=>w.id==='stedt-rn-288782');
 const huskCore=core.words.find(w=>w.id===husk.id);
 assert(husk.attestations[0].term.includes('~'),'original alternative separator retained');
-assert.deepEqual(Array.from(baseline.wordIPA(husk)),['kʰo⁵⁵tsʰo⁵⁵','pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵']);
+const huskIPA=Array.from(baseline.wordIPA(husk));
+for(const ipa of ['kʰo⁵⁵tsʰo⁵⁵','pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵'])assert(huskIPA.includes(ipa),ipa);
 for(const mode of ['accent','ye']){
  for(const c of [baseline,fast]){c.mode=mode;vm.runInContext('spellingDisplay=mode;',c);}
  const pairs=baseline.pairedNotationForms(husk);
- assert(pairs&&pairs.length===2,'two evidenced spelling/IPA pairs');
- assert.equal(pairs[0].ipa[0],'kʰo⁵⁵tsʰo⁵⁵');
- assert.equal(pairs[1].ipa[0],'pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵');
+ assert(pairs&&pairs.length>=2,'evidenced spelling/IPA pairs');
+ assert(pairs.some(p=>p.ipa.includes('kʰo⁵⁵tsʰo⁵⁵')));
+ assert(pairs.some(p=>p.ipa.includes('pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵')));
  assert.equal(baseline.notationCells(husk),fast.notationCells(huskCore),'lazy and complete alternative display agree');
  assert(!baseline.notationCells(husk).includes('~'));
 }

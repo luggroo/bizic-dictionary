@@ -6,8 +6,9 @@ for(const [category,ids] of Object.entries(LEXICAL_REVIEWS.groups))for(const id 
 const lexicalTentative=new Set(LEXICAL_REVIEWS.tentative.split(' '));
 function lexicalReviewFor(w){
  const ids=[w?.id,...(w?.mergedWordIds||[]),...(w?.attestations||[]).map(a=>a.id)];
- const id=ids.find(id=>lexicalClassById.has(id));
- return id?{classes:lexicalClassById.get(id),method:'site-ai-assisted',date:LEXICAL_REVIEWS.date,
+ // A merged entry keeps the reviewed classes of every homophone it absorbed.
+ const reviewed=ids.filter(id=>lexicalClassById.has(id)),id=reviewed[0];
+ return id?{classes:[...new Set(reviewed.flatMap(id=>lexicalClassById.get(id)))],method:'site-ai-assisted',date:LEXICAL_REVIEWS.date,
    ...(LEXICAL_REVIEWS.structures[id]?{structure:LEXICAL_REVIEWS.structures[id]}:{}),tentative:lexicalTentative.has(id)}:null;
 }
 function applyLexicalGlossReviews(data){
