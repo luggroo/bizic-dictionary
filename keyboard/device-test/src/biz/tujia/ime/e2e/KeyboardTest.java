@@ -1454,15 +1454,13 @@ public final class KeyboardTest extends Instrumentation {
         }
 
         type("rif");
-        Card bare = findPagedCard("入", true);
-        if (!bare.lines.equals(Collections.singletonList("入")))
-            throw new AssertionError("Bare syllable has a displayed gloss: " + bare.lines);
+        Card bare = findPlainHan("入");
         openReader(bare);
         String detail = visibleControls();
         if (!detail.contains("待输入\n入") || detail.contains("音节"))
             throw new AssertionError("Bare syllable reader is mislabeled: " + detail);
         press("返回候选");
-        bare = findPagedCard("入", true);
+        bare = findPlainHan("入");
         tap(bare.bounds.centerX(), bare.bounds.centerY());
         expectText(host.second, committed + "入");
         assertJoinedRanges(host.second);

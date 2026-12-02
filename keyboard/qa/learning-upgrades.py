@@ -73,9 +73,16 @@ def main():
         if private_file(REPORT_PATH) != REPORT:
             raise AssertionError('Crash record changed')
         accepted = (COMPONENT, PACKAGE + '/' + PACKAGE + '.TujiaIme')
-        enabled = {item.split(';', 1)[0] for item in setting('enabled_input_methods').split(':')}
-        if setting('default_input_method') not in accepted or not enabled.intersection(accepted):
-            raise AssertionError('Android did not retain the enabled and selected IME')
+        # Package replacement and InputMethodManager's settings update are asynchronous.
+        deadline = time.monotonic() + 10
+        while True:
+            selected = setting('default_input_method')
+            enabled = {item.split(';', 1)[0] for item in setting('enabled_input_methods').split(':')}
+            if selected in accepted and enabled.intersection(accepted):
+                break
+            if time.monotonic() >= deadline:
+                raise AssertionError(f'IME state after registration: selected={selected!r}, enabled={sorted(enabled)!r}')
+            time.sleep(0.25)
 
     def wait_for_registration():
         for _ in range(40):
