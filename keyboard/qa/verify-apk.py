@@ -63,11 +63,12 @@ def verify_component_icons(apk, aapt, manifest, keyboard_only=False):
     print(f"{apk.name}: launcher and IME use their individual artwork")
 
 
-def verify(apk, typing_only, keyboard_only=False):
+def verify(apk, typing_only, keyboard_only=False, reader=None):
     expected, _ = asset_files(typing_only)
     learning = {}
     if not keyboard_only:
-        snapshot = read_android_snapshot(branding=BRANDING)
+        folder = reader or ROOT / 'build/platform-reader'
+        snapshot = read_android_snapshot(folder / 'learning.zip', folder / 'learning.sha256', BRANDING)
         learning = {"learning/" + name: data for name, data in snapshot.items()}
         learning.update(android_ime_index(snapshot, expected))
     libraries = ["libtujia_core.so"]
@@ -106,10 +107,11 @@ if __name__ == "__main__":
     parser.add_argument("--typing-only", action="store_true")
     parser.add_argument("--keyboard-only", action="store_true")
     parser.add_argument("--aapt", type=Path, help="Verify the offline manifest with Android Build Tools aapt")
+    parser.add_argument("--reader", type=Path, help="Directory containing the exact learning.zip and pin used to build the APK")
     args = parser.parse_args()
     if args.aapt:
         manifest = verify_offline_manifest(args.apk, args.aapt)
         verify_component_icons(args.apk, args.aapt, manifest, args.keyboard_only)
         if args.keyboard_only and 'biz.tujia.ime.LearningActivity' in manifest:
             raise ValueError("Standalone keyboard unexpectedly registers the learning activity")
-    verify(args.apk, args.typing_only, args.keyboard_only)
+    verify(args.apk, args.typing_only, args.keyboard_only, args.reader)

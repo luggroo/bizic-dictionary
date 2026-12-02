@@ -43,10 +43,37 @@ abstract class PrepareLearningAssets extends DefaultTask {
     }
 }
 
+// A pinned legacy archive supports disconnected builds without a JavaScript toolchain.
+def pinnedReader = providers.gradleProperty('pinnedReader').map { it.toBoolean() }.getOrElse(false)
+def platform = rootProject.projectDir.parentFile
+def generated = rootProject.layout.buildDirectory.dir('platform-reader')
+def exportReader = tasks.register('exportPlatformReader', Exec) {
+    workingDir platform
+    def tracked = providers.exec {
+        workingDir platform
+        commandLine 'git', 'ls-files', '-z', 'site', 'scripts', 'offline', 'keyboard/artwork/learning-brand', 'keyboard/tools'
+    }.standardOutput.asText
+    inputs.files(tracked.map { paths -> paths.tokenize('\u0000').collect { new File(platform, it) } })
+    inputs.property('revision', providers.exec {
+        workingDir platform
+        commandLine 'git', 'rev-parse', 'HEAD'
+    }.standardOutput.asText)
+    outputs.dir(generated)
+    def folder = generated.get().asFile
+    commandLine 'python3', 'scripts/export-offline.py', new File(folder, 'learning.zip'),
+        '--android', '--pin', new File(folder, 'learning.sha256')
+}
+
 androidComponents.onVariants(androidComponents.selector().all()) { variant ->
     def task = tasks.register("prepare${variant.name.capitalize()}LearningAssets", PrepareLearningAssets) {
-        snapshot.set(rootProject.layout.projectDirectory.file('learning-content/learning.zip'))
-        pin.set(rootProject.layout.projectDirectory.file('learning-content/learning.sha256'))
+        if (pinnedReader) {
+            snapshot.set(rootProject.layout.projectDirectory.file('learning-content/learning.zip'))
+            pin.set(rootProject.layout.projectDirectory.file('learning-content/learning.sha256'))
+        } else {
+            dependsOn(exportReader)
+            snapshot.set(generated.map { it.file('learning.zip') })
+            pin.set(generated.map { it.file('learning.sha256') })
+        }
         preparer.set(rootProject.layout.projectDirectory.file('tools/prepare_learning_assets.py'))
         keyboardPreparer.set(rootProject.layout.projectDirectory.file('tools/prepare_keyboard_assets.py'))
         indexer.set(rootProject.layout.projectDirectory.file('tools/ime_dictionary_index.py'))
