@@ -52,13 +52,13 @@
 | 独立键盘，手写 | 71,357,214 | 71,341,791 | −15,423 |
 | 独立键盘，打字 | 4,644,242 | 4,633,391 | −10,851 |
 
-四个历史 APK 都通过发行 SHA-256 与 apksigner 检验。共同证书 SHA-256 为 `76a10e80a87bd4a6e5eab23767a303e5c8f7652eaaaa741df10f4c905f20773b`。候选保留 `biz.tujia.ime/.TujiaIme`、minSdk 24、受限 WebView 和独立 `:learning` 进程。四个变体均无 INTERNET 权限；打字版排除手写模型，独立键盘排除学堂读本。
+四个历史 APK 都通过发行 SHA-256 与 apksigner 检验。共同证书 SHA-256 为 `76a10e80a87bd4a6e5eab23767a303e5c8f7652eaaaa741df10f4c905f20773b`。四包证书的 subject 均为 `CN=Android Debug, O=Android, C=US`，正式签名校验固定上述完整 SHA-256 指纹。候选保留 `biz.tujia.ime/.TujiaIme`、minSdk 24、受限 WebView 和独立 `:learning` 进程。四个变体均无 INTERNET 权限；打字版排除手写模型，独立键盘排除学堂读本。
 
 PR 阶段尚未用原证书签发 0.4.7。受信任的主分支签名作业会校验旧证书、版本号及四种候选，使用历史签名 APK 执行覆盖安装，全部成功后才能发布到原键盘 Releases。旧键盘仓库保存原签名密钥。目标签名作业绑定只允许 main 的 android-release 环境。唯一副本在旧仓库时，所有者可通过旧仓库的一次性配置工作流将四项原凭据直接加密写入该环境。该作业需要仅对目标仓库有 Environments 写权限的临时令牌。当前集成访问目标 Secrets 和管理环境的请求均返回 403，迁移过程中尚未复制凭据。[密钥配置 PR #83](https://github.com/luggroo/bizic-keyboard/pull/83)跨库发布使用单独的 BIZIC_KEYBOARD_RELEASE_TOKEN。0.4.6 及既有网站部署是各自的回退点。[签名和升级工作流](../../.github/workflows/sign-android.yml) · [历史发行](https://github.com/luggroo/bizic-keyboard/releases)
 
 上游词典主分支 `4716a56` 的 Pages 部署成功。线上契约 `data_version=f8e8b9f0d1c2a9b2`，公开词条 w1392 返回 HTTP 200。这次部署来自原主分支。迁移 PR 仍待合并。[Pages 部署](https://github.com/luggroo/bizic-dictionary/actions/runs/46935065128) · [线上契约](https://tujia.biz/text/contract.json) · [词条 w1392](https://tujia.biz/text/entry/w1392.html)
 
-API 24 和 28 的真实 WebView 已在飞行模式下运行学堂，检查首次隐私披露、字典搜索、原生设置、语法和语料。API 35 发现原生层偶尔在新文档出现前查询主题，产生 JavaScript 异常。`a837e0c` 将此时的主题和语言回退至系统值。键盘核心输入流程仍有单列的候选排序和手写交互断言，完整结果见设备记录。[学堂和输入法日志](https://github.com/luggroo/bizic-dictionary/actions/runs/46935630920) · [修复后重测](https://github.com/luggroo/bizic-dictionary/actions/runs/46936644468)
+API 24、28、35 的真实 WebView 均已在飞行模式下运行学堂，检查首次隐私披露、字典搜索、原生设置、语法和语料。API 35 发现原生层偶尔在新文档出现前查询主题，产生 JavaScript 异常。`a837e0c` 将此时的主题和语言回退至系统值。三个 API 的学堂测试在该修复后全部通过。API 28、35 的 IPA 设备回归也已通过。核心输入流程中，旧断言假定输入 ga 时「夹」排第二，实际第二张卡为「嫁／坡」。在公开签名 0.4.6 和迁移 APK 上独立复现。更新了排序测试，将「夹」的词义核对移到它实际出现的候选页。[已签名版本对照](https://github.com/luggroo/bizic-dictionary/actions/runs/46937241406) · [核心输入复测](https://github.com/luggroo/bizic-dictionary/actions/runs/46938767904) · [IPA 设备检查](https://github.com/luggroo/bizic-dictionary/actions/runs/46937276571)[学堂和输入法日志](https://github.com/luggroo/bizic-dictionary/actions/runs/46935630920) · [修复后重测](https://github.com/luggroo/bizic-dictionary/actions/runs/46936644468)
 
 ## 大文件与后续切换
 
@@ -69,5 +69,5 @@ API 24 和 28 的真实 WebView 已在飞行模式下运行学堂，检查首次
 | 可再生资源 | 读本和索引从源码生成；保留一个 16,819,189 字节的已发行恢复 ZIP。紧凑词表与浏览器资产仍可离线使用，CI 核对其内容及来源 |
 | 发行包和 QA 证据 | APK 保存在原发行端点，调试及设备证据由 Actions 提供。原有翻译实验压缩包、评估及手写对照保留其历史记录 |
 | 预测数据 | 已复现发行版音节二元表。重新训练的预测样本产生不同的排序，原有排序与人工数据继续随版本固定。完整替换依赖历史示例数据的导入器、采用新一轮训练结果，需要单独核对预测质量 |
-| 切换 | 词典主分支继续独立部署 tujia.biz，迁移分支尚未部署。合并、原证书发行、仓库更名及旧键盘 README 和工作流切换均须在相应关键验证成功后执行。更名时须核对 Pages 自定义域名、译者定时任务中的仓库/API 地址、原始文件地址和发布凭据；保留原仓库名的 GitHub 重定向 |
+| 切换 | 词典主分支继续独立部署 tujia.biz，迁移分支尚未部署。合并、原证书发行、仓库更名及旧键盘 README 和工作流切换均须在相应关键验证成功后执行。更名时须核对 Pages 自定义域名、译者定时任务中的仓库/API 地址、原始文件地址和发布凭据；保留原仓库名的 GitHub 重定向。当前名称可用性检查未找到公开的 luggroo/bizic-platform 仓库，更名前应复查；仓库所有者也可在 Settings → General → Repository name 中输入 bizic-platform 并选择 Rename |
 
