@@ -60,7 +60,7 @@
 
 旧键盘仓库保留原签名密钥，四项签名凭据也已写入词典仓库的 `android-release` 环境。该环境只允许 `main` 分支。词典仓库已用这些凭据签署临时 JAR，签名证书的 SHA-256 与 0.4.6 四个公开 APK 完全一致。[凭据复制记录](https://github.com/luggroo/bizic-keyboard/actions/runs/46946812254) · [目标仓库验签记录](https://github.com/luggroo/bizic-dictionary/actions/runs/46947208862)
 
-0.4.7 四个 APK 的正式签名和从已发布 0.4.6 覆盖安装的验证仍待完成。主分支发布作业会检查证书、版本号和四个变体的升级结果，再用单独的 `BIZIC_KEYBOARD_RELEASE_TOKEN` 向原键盘仓库发布。0.4.6 和既有网站部署分别作为回退点。[签名和升级工作流](../../.github/workflows/sign-android.yml) · [历史发行](https://github.com/luggroo/bizic-keyboard/releases)
+0.4.7 的四种 APK 均使用原证书签名，已在 API 28 和 35 上验证覆盖升级，并在原键盘发行页公开。发版工作流把签名、升级验证和附件校验集中到一次运行。它可用 `BIZIC_KEYBOARD_RELEASE_TOKEN` 发布经校验的附件，也可供维护者下载后上传。0.4.6 和既有网站部署分别作为回退点。[0.4.7 发行](https://github.com/luggroo/bizic-keyboard/releases/tag/v0.4.7) · [签名和升级记录](https://github.com/luggroo/bizic-dictionary/actions/runs/46991159291) · [签名工作流](../../.github/workflows/sign-android.yml)
 
 上游词典主分支 `4716a56` 的 Pages 部署成功。线上契约 `data_version=f8e8b9f0d1c2a9b2`，公开词条 w1392 返回 HTTP 200。这次部署来自原主分支。迁移 PR 仍待合并。[Pages 部署](https://github.com/luggroo/bizic-dictionary/actions/runs/46935065128) · [线上契约](https://tujia.biz/text/contract.json) · [词条 w1392](https://tujia.biz/text/entry/w1392.html)
 
@@ -78,4 +78,4 @@ API 24、28、35 的真实 WebView 均已在飞行模式下运行学堂，检查
 | 切换 | 词典主分支继续独立部署 tujia.biz，迁移分支尚未部署。合并、原证书发行、仓库更名及旧键盘 README 和工作流切换均须在相应关键验证成功后执行。更名时须核对 Pages 自定义域名、译者定时任务中的仓库/API 地址、原始文件地址和发布凭据；保留原仓库名的 GitHub 重定向。当前名称可用性检查未找到公开的 luggroo/bizic-platform 仓库，更名前应复查；仓库所有者也可在 Settings → General → Repository name 中输入 bizic-platform 并选择 Rename |
 
 
-0.4.7 正式上线并核实原地址可下载四种 APK 后，合并旧仓库的退役 PR。届时 `bizic-keyboard` 默认分支只保留指向 Releases 和开发仓库的 README；后续版本由主项目发布到同一地址。Git 历史、标签、已发布附件和实验语音分支继续保留。[旧仓库退役 PR #88](https://github.com/luggroo/bizic-keyboard/pull/88)
+0.4.7 的四种 APK 已从原地址下载并通过校验。新平台完成生产切换后，合并旧仓库的退役 PR。`bizic-keyboard` 默认分支将保留指向 Releases 和开发仓库的 README，后续版本由主项目发布到同一地址。Git 历史、标签、已发布附件和实验语音分支继续保留。[旧仓库退役 PR #88](https://github.com/luggroo/bizic-keyboard/pull/88)
