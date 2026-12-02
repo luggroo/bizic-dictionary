@@ -1,0 +1,30 @@
+.PHONY: data lexicon web offline wasm android test check-sync
+data:
+	python3 scripts/build-platform-site.py --data-only
+
+lexicon: data
+	python3 keyboard/tools/build_platform_lexicon.py build/data keyboard/shared/bundle/Assets/northern-words.tsv
+
+web:
+	python3 scripts/build-platform-site.py
+
+offline:
+	pnpm --dir scripts/mobile-compat --ignore-workspace install --frozen-lockfile --ignore-scripts
+	python3 scripts/export-offline.py keyboard/build/platform-reader/learning.zip --android --pin keyboard/build/platform-reader/learning.sha256
+
+wasm:
+	scripts/build-platform-wasm.sh
+
+android:
+	cd keyboard && ./gradlew :app:assembleTypingOnlyDebug :app:assembleHandwritingDebug
+
+test:
+	keyboard/tools/test-core.sh
+	python3 -m unittest discover -s keyboard/qa -p 'test_*.py'
+	node scripts/test-spelling-converter.cjs
+	node scripts/test-lexical-reviews.cjs
+
+check-sync: data offline
+	python3 scripts/check-keyboard-sync.py --site build/data --reader keyboard/build/platform-reader
+	python3 keyboard/tools/build_platform_lexicon.py build/data build/northern-words.tsv
+	cmp build/northern-words.tsv keyboard/shared/bundle/Assets/northern-words.tsv

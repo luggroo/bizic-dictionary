@@ -2,7 +2,7 @@ name: Publish Tujia knowledge index
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/prepare-webfonts.py', 'scripts/prepare-search-data.cjs', 'scripts/build-tab-pages.cjs', 'scripts/build-localized-home.cjs', 'scripts/build-sitemaps.cjs', 'scripts/test-sitemaps.py', 'scripts/test-localized-home.cjs', 'scripts/build-readable-dictionary.cjs', 'scripts/skill-contract.cjs', 'scripts/test-skill-contract.cjs', 'scripts/test-readable-dictionary.cjs', 'scripts/test-prepared-search.cjs', 'scripts/test-prepared-readers.cjs', 'scripts/test-prepared-loader.cjs', 'scripts/test-network.cjs', 'scripts/test-web-loading.cjs', 'scripts/test-word-export-browser.cjs', 'scripts/test-language-recovery-browser.cjs', 'scripts/test-corpus-timing-browser.cjs', 'scripts/test-corpus-search.cjs', 'scripts/test-annotated-books.cjs', 'scripts/test-mobile-navigation.cjs', 'scripts/test-keyboard-backspace.cjs', 'scripts/test-spelling-converter.cjs', 'scripts/test-spelling-converter-copy.cjs', 'scripts/test-web-keyboard-chinese.cjs', 'scripts/check-keyboard-sync.py', 'scripts/test-prepared-version.cjs', 'scripts/apply-gloss-reviews.py', 'scripts/test-reader-copy.cjs', 'scripts/test-loanword-review.cjs', 'scripts/test-stedt-gloss-review.cjs', 'scripts/normalize-ipa-data.cjs', 'scripts/refresh-brassett-ipa.cjs', 'scripts/test-brassett-ipa.cjs', 'scripts/test-ipa-normalize.cjs', 'scripts/test-word-merges.cjs', 'scripts/test-word-classes.cjs', 'scripts/test-southern-notation.cjs', 'scripts/test-southern-source-rimes.cjs', 'scripts/test-notation-pairs.cjs', 'scripts/test-sibilant-rimes.cjs', 'scripts/test-y-initial.cjs', 'scripts/test-w-initial.cjs', 'scripts/test-spelling-boundaries.cjs', 'scripts/test-lexical-reviews.cjs', 'scripts/test-reviewed-grammar.cjs', 'scripts/test-grammar-scroll-playwright.cjs', '.github/workflows/pages.yml']
+    paths: ['site/**', 'scripts/platform_data.py', 'scripts/build-platform-site.py', 'scripts/prepare-webfonts.py', 'scripts/prepare-search-data.cjs', 'scripts/build-tab-pages.cjs', 'scripts/build-localized-home.cjs', 'scripts/build-sitemaps.cjs', 'scripts/test-sitemaps.py', 'scripts/test-localized-home.cjs', 'scripts/build-readable-dictionary.cjs', 'scripts/skill-contract.cjs', 'scripts/test-skill-contract.cjs', 'scripts/test-readable-dictionary.cjs', 'scripts/test-prepared-search.cjs', 'scripts/test-prepared-readers.cjs', 'scripts/test-prepared-loader.cjs', 'scripts/test-network.cjs', 'scripts/test-web-loading.cjs', 'scripts/test-word-export-browser.cjs', 'scripts/test-language-recovery-browser.cjs', 'scripts/test-corpus-timing-browser.cjs', 'scripts/test-corpus-search.cjs', 'scripts/test-annotated-books.cjs', 'scripts/test-mobile-navigation.cjs', 'scripts/test-keyboard-backspace.cjs', 'scripts/test-spelling-converter.cjs', 'scripts/test-spelling-converter-copy.cjs', 'scripts/test-web-keyboard-chinese.cjs', 'scripts/check-keyboard-sync.py', 'scripts/test-prepared-version.cjs', 'scripts/apply-gloss-reviews.py', 'scripts/test-reader-copy.cjs', 'scripts/test-loanword-review.cjs', 'scripts/test-stedt-gloss-review.cjs', 'scripts/normalize-ipa-data.cjs', 'scripts/refresh-brassett-ipa.cjs', 'scripts/test-brassett-ipa.cjs', 'scripts/test-ipa-normalize.cjs', 'scripts/test-word-merges.cjs', 'scripts/test-word-classes.cjs', 'scripts/test-southern-notation.cjs', 'scripts/test-southern-source-rimes.cjs', 'scripts/test-notation-pairs.cjs', 'scripts/test-sibilant-rimes.cjs', 'scripts/test-y-initial.cjs', 'scripts/test-w-initial.cjs', 'scripts/test-spelling-boundaries.cjs', 'scripts/test-lexical-reviews.cjs', 'scripts/test-reviewed-grammar.cjs', 'scripts/test-grammar-scroll-playwright.cjs', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,16 +27,8 @@ jobs:
           node scripts/test-network.cjs
           node scripts/test-corpus-search.cjs
           node scripts/test-annotated-books.cjs
-      - name: Expand website datasets
-        run: find site -name '*.gz' -exec gzip -dk {} \;
-      - name: Install same-origin Gentium Plus webfonts
-        run: python3 scripts/prepare-webfonts.py site
-      - name: Apply reviewed Chinese glosses
-        run: python3 scripts/apply-gloss-reviews.py site
-      - name: Refresh derived Brassett IPA
-        run: node scripts/refresh-brassett-ipa.cjs site
-      - name: Canonicalize published IPA and deduplicate forms
-        run: node scripts/normalize-ipa-data.cjs site
+      - name: Build canonical data
+        run: python3 scripts/build-platform-site.py --in-place --data-only
       - name: Check reader-facing copy
         run: node scripts/test-reader-copy.cjs
       - name: Verify hyphenated particles
@@ -58,7 +50,6 @@ jobs:
           node scripts/test-loanword-review.cjs
       - name: Prepare fast dictionary search
         run: |
-          node scripts/prepare-search-data.cjs site
           node scripts/test-skill-contract.cjs site
           node scripts/test-stedt-gloss-review.cjs site
           node scripts/test-prepared-search.cjs site
@@ -68,30 +59,13 @@ jobs:
       - name: Verify keyboard and dictionary synchronization
         run: |
           python3 scripts/check-keyboard-sync.py
-      - name: Version browser assets
-        run: |
-          python3 - <<'PYCODE'
-          import hashlib, pathlib, re
-          root = pathlib.Path('site')
-          page = root / 'index.html'
-          def version(match):
-              name = match.group(2)
-              digest = hashlib.sha256((root / name).read_bytes()).hexdigest()[:16]
-              return match.group(1) + name + '?v=' + digest + '"'
-          html = re.sub(r'(src="|href=")([^"?]+\.(?:js|css))(?:\?[^" ]*)?"', version, page.read_text())
-          page.write_text(html)
-          PYCODE
-      - name: Build English homepage
-        run: node scripts/build-localized-home.cjs site
       - name: Install mobile browser QA driver
         run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-grammar-qa --no-save --ignore-scripts --silent playwright@1.58.2
-      - name: Build and verify tab pages
+      - name: Build localized pages, tab routes and sitemaps
         env:
           NODE_PATH: /tmp/bizic-grammar-qa/node_modules
-        run: node scripts/build-tab-pages.cjs site
-      - name: Build and verify sitemaps
         run: |
-          node scripts/build-sitemaps.cjs site
+          PYTHONPATH=scripts python3 -c "import runpy; module = runpy.run_path('scripts/build-platform-site.py'); module['finish'](module['SITE'])"
           python3 scripts/test-sitemaps.py site
       - name: Test loading, exports, audio timing and mobile navigation
         env:

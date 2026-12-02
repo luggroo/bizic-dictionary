@@ -57,6 +57,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--keyboard', type=Path, default=ROOT / 'keyboard', help='Integrated keyboard directory')
     parser.add_argument('--write', action='store_true', help='Write the verified synchronization manifest')
+    parser.add_argument('--site', type=Path, default=SITE, help='Prepared website to compare with the reader')
+    parser.add_argument('--reader', type=Path, help='Directory containing the built archive and SHA-256 pin')
     args = parser.parse_args()
     keyboard = args.keyboard.resolve()
     engine = load_engine()
@@ -83,12 +85,15 @@ def main():
         raise ValueError('Website keyboard runtime differs from the shared runtime')
     if (SITE / 'keyboard/ipa-completions.tsv').read_bytes() != (keyboard / 'app/src/main/assets/ipa-completions.tsv').read_bytes():
         raise ValueError('Website IPA candidate glosses differ from Android')
-    snapshot = keyboard / 'learning-content/learning.zip'
-    if digest(snapshot.read_bytes()) != (keyboard / 'learning-content/learning.sha256').read_text().strip():
+    folder = args.reader or keyboard / 'learning-content'
+    snapshot = folder / 'learning.zip'
+    if digest(snapshot.read_bytes()) != (folder / 'learning.sha256').read_text().strip():
         raise ValueError('Offline learning snapshot pin does not match')
     with ZipFile(snapshot) as archive:
         reader = json.loads(gzip.decompress(archive.read('prepared/word-search.json.gz')))
-    latest = json.loads(gzip.decompress((SITE / 'prepared/core.json.gz').read_bytes()))
+    latest = json.loads(gzip.decompress((args.site / 'prepared/core.json.gz').read_bytes()))
+    if reader['wordAliases'] != latest['wordAliases']:
+        raise ValueError('Offline reader alias resolution differs from website')
     words = {word['id']: word for word in latest['words']}
     if len(words) != len(reader['words']) or {word['id'] for word in reader['words']} != words.keys():
         raise ValueError('Offline learning vocabulary differs from website')

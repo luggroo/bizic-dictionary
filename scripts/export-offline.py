@@ -13,13 +13,7 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-REPO = Path(__file__).resolve().parents[1]
-SITE = REPO / 'site'
-SCRIPTS = REPO / 'scripts'
-
-
-def run(*args):
-    subprocess.run(args, cwd=REPO, check=True)
+from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources
 
 
 def digest(data):
@@ -32,25 +26,6 @@ def json_bytes(value):
 
 def prepared_json(root, name):
     return json.loads(gzip.decompress((root / 'prepared' / (name + '.json.gz')).read_bytes()))
-
-
-def prepare(root, font_archive):
-    # A working checkout can also contain the generated multi-thousand-page SEO tree.
-    # Start from tracked Pages inputs, not from the contents of a previous build.
-    names = subprocess.check_output(['git', 'ls-files', '-z', 'site'], cwd=REPO).decode().split('\0')
-    for name in filter(None, names):
-        source = REPO / name
-        destination = root / source.relative_to(SITE)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, destination)
-    for name in ('data.json', 'dictionary.json'):
-        (root / name).write_bytes(gzip.decompress((root / (name + '.gz')).read_bytes()))
-    font_args = ['--archive', str(font_archive.resolve())] if font_archive else []
-    run(sys.executable, SCRIPTS / 'prepare-webfonts.py', root, *font_args)
-    run(sys.executable, SCRIPTS / 'apply-gloss-reviews.py', root)
-    for script in ('refresh-brassett-ipa', 'normalize-ipa-data', 'prepare-search-data', 'build-localized-home'):
-        flags = ['--offline-reader'] if script == 'prepare-search-data' else []
-        run('node', SCRIPTS / (script + '.cjs'), root, *flags)
 
 
 def category(path):
@@ -295,7 +270,9 @@ def main():
         temp = Path(scratch)
         root, output = temp / 'pages', temp / 'mobile'
         output.mkdir()
-        prepare(root, options.font_archive)
+        stage_sources(root)
+        prepare_data(root, options.font_archive, offline=True)
+        run('node', SCRIPTS / 'build-localized-home.cjs', root)
         version, counts = build_reader(root, output)
         if options.android:
             sys.path.insert(0, str(REPO / 'keyboard/tools'))
