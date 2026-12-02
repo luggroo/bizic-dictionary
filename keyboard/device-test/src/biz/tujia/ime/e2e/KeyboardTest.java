@@ -125,11 +125,18 @@ public final class KeyboardTest extends Instrumentation {
                     press("空格");
                 }
                 checkPersonalIpa("qvq", "qvqvqv", true);
-                setStyleFromLauncher("调号拼音");
+                newPredictionEditor();
+                press("调号拼音");
+                type("bizika");
+                press("空格");
+                expectText(host.first, "bízīkǎ ");
             }
             if (suite.equals("upgrade-read")) {
-                if (!"调号拼音".equals(setStyleFromLauncher(null)))
-                    throw new AssertionError("Upgrade lost the saved spelling output");
+                newPredictionEditor();
+                press("拼音");
+                type("bizika");
+                press("空格");
+                expectText(host.first, "bízīkǎ ");
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 pressCandidate("用户词，qvqvqv", false);
                 expectText(host.first, "qvqvqv");
