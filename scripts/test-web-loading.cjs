@@ -2,7 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),zlib=require('node:zlib');
 const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
-const expectedWordCount=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/core.json.gz')))).words.length;
+const preparedCore=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/core.json.gz'))));
+const wordCount=preparedCore.words.length;
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html',file=path.resolve(root,name);
@@ -24,7 +25,7 @@ const server=http.createServer((req,res)=>{
   let p=await page(),requests=[],attempts=0;p.on('request',r=>requests.push(r.url()));
   await p.route('**/prepared/**',route=>route.abort());
   await p.goto(base);await p.waitForFunction(()=>window.fastReady);
-  assert.equal(await p.locator('.metric b').first().innerText(),expectedWordCount.toLocaleString('en-US'));
+  assert.equal(await p.locator('.metric b').first().innerText(),wordCount.toLocaleString('en-US'));
   assert(!requests.some(url=>/\.json\.gz|editorial-notes|grammar-reviewed-data/.test(url)),'home does not request reader data or reader scripts');
   await p.locator('.display-settings > summary').click();
   await p.locator('#spelling-control [data-spelling-display="north"]').selectOption('ye');
@@ -47,7 +48,9 @@ const server=http.createServer((req,res)=>{
   releaseIndex();await p.waitForSelector('.word-card');
   assert.equal(await p.inputValue('#query'),'水');
   assert.equal(await p.evaluate(()=>state.q),'水','a query submitted during the download runs when the index is ready');
-  assert.match(await p.locator('.result-summary').innerText(),/[1-9]\d*/,'the submitted query reports matching results');
+  const resultCount=Number((await p.locator('.result-summary > span').innerText()).match(/^[\d,]+/)?.[0].replaceAll(',',''));
+  assert(resultCount>0&&resultCount<wordCount,'the queued query filters the dictionary');
+  assert((await p.locator('.word-card-meaning').first().innerText()).includes('水'),'the leading result matches the queued query');
   assert.equal(await p.evaluate(()=>D.words.filter(w=>w.attestations).length),0,'search never loads full entries');
   assert(!requests.some(url=>/editorial-notes\.js|lexical-reviews\.js|word-merge\.js|spelling-boundaries\.js|\/prepared\/(?:entries\/|words-\d+)/.test(url)),'entry data and editorial scripts wait for a word to be opened');
   await p.unroute(/\/(?:editorial-notes|lexical-reviews|word-merge|spelling-boundaries)\.js/);
@@ -143,7 +146,7 @@ const server=http.createServer((req,res)=>{
   await p.locator('.table-wrap [data-open]').first().click();await p.waitForSelector('dialog[open] h1');
   assert.equal(await p.evaluate(()=>D.words.length),0,'a comparison opens without the dictionary index');
   assert(!requests.some(url=>/word-search\.json|brassett-grammar\.js|grammar-data\.js|grammar-dialects\.js|ui-translations\.js/.test(url)),'Chinese comparison browsing avoids dictionary and grammar payloads');
-  await p.locator('[data-comparison-words]').click();await p.waitForFunction(count=>D.words.length===count,expectedWordCount);await p.waitForSelector('dialog[open] h1');
+  await p.locator('[data-comparison-words]').click();await p.waitForFunction(count=>D.words.length===count,wordCount);await p.waitForSelector('dialog[open] h1');
   assert.equal(requests.filter(url=>/word-search\.json/.test(url)).length,1,'related dictionary links load only on request');await p.close();
 
   p=await page();requests=[];p.on('request',r=>requests.push(r.url()));let proseAttempts=0;
