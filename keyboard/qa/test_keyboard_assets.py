@@ -4,13 +4,17 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from prepare_keyboard_assets import asset_files
+from prepare_keyboard_assets import CONVERTER, CONVERTER_FILES, asset_files
 
 
 class KeyboardAssetsTest(unittest.TestCase):
     def test_release_variants_filter_candidates_and_retain_tima(self):
         typing, audit = asset_files(True)
         handwriting, _ = asset_files(False)
+        for name in CONVERTER_FILES:
+            expected = (CONVERTER / name).read_bytes()
+            self.assertEqual(typing[f"spelling-converter/{name}"], expected)
+            self.assertEqual(handwriting[f"spelling-converter/{name}"], expected)
         for name in ("words.tsv", "northern-words.tsv", "ipa-completions.tsv", "ngrams.tsv", "syllable_senses.tsv", "gloss-pinyin.tsv"):
             self.assertEqual(typing[name], handwriting[name])
         self.assertNotIn("zh-中国共产党".encode(), typing["words.tsv"])

@@ -25,11 +25,7 @@
     "tools/keyboard_gloss.py": "6a561aa18c3f89ff17d617bf24e28f9b659ebdb875e26753c065d38b51ded26e",
     "tools/ime_dictionary_index.py": "a30c2abb053a9a06d4db4eb337d38a780bf69f362d088b263bc613a647a276a3",
     "tools/data/reviewed-gloss-links.tsv": "f6f4199d868c4f19575a2e8fab7953688a713675f1c172b091ff8e1b5d8f9cf5",
-    "app/src/main/assets/ipa-completions.tsv": "e93b70e9fa13c48651e97ebee064beb3f81a6e36201e2d4d1c3496409b865d4f",
-    "app/src/main/assets/spelling-converter/engine.js": "01553b1f2318ae4149209916f2eb553726a927c20d30fff2952006c6c338aced",
-    "app/src/main/assets/spelling-converter/rules.js": "0ae956deb988073b9a8472ab1b6f5df33433c7f944545eb7812b6bf5e47bcc45",
-    "app/src/main/assets/spelling-converter/ui.css": "65348cff66d15c87046f0f4c7d6d58dbb5cf80ef51daab2cfa6d001c5e0e6dce",
-    "app/src/main/assets/spelling-converter/ui.js": "f24c93f09e2c8adba1c77891b2c20b41012e1c8f371a1bd19f934048ddd2727d"
+    "app/src/main/assets/ipa-completions.tsv": "e93b70e9fa13c48651e97ebee064beb3f81a6e36201e2d4d1c3496409b865d4f"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",

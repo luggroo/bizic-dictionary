@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARED = ROOT / "shared/bundle/Assets"
 ANDROID = ROOT / "app/src/main/assets"
 HANDWRITING = ROOT / "app/src/handwriting/assets"
+CONVERTER = ROOT.parent / "site/spelling-converter"
+CONVERTER_FILES = ("engine.js", "rules.js", "ui.css", "ui.js")
 WORD_FILES = ("words.tsv", "northern-words.tsv")
 TERMS = {
     "政治": "中国共产党 共产党 共產黨 国民党 國民黨 解放军 人民解放军 红军 紅軍 工农红军 中央军委 政府 乡政府 人民政府 政治 政权 政黨 政党 党中央 黨中央 党员 黨員 党支部 总书记 總書記 人民代表 全國人大 全国人大 毛泽东 毛澤東 习近平 習近平 蒋介石 天安门 天安門 六四事件 大跃进 大躍進 文革 文化大革命 法轮功 法輪功 台独 臺獨 藏独 疆独 分裂国家 反革命",
@@ -88,6 +90,8 @@ def project(shards):
 def asset_files(typing_only):
     paths = {p.relative_to(SHARED).as_posix(): p for p in SHARED.rglob("*") if p.is_file()}
     paths.update({p.relative_to(ANDROID).as_posix(): p for p in ANDROID.rglob("*") if p.is_file()})
+    for name in CONVERTER_FILES:
+        paths[f"spelling-converter/{name}"] = CONVERTER / name
     if typing_only:
         paths = {name: path for name, path in paths.items()
                  if not name.startswith(("handwriting/", "ismantic/"))

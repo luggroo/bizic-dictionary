@@ -56,7 +56,7 @@ androidComponents {
         def typingOnly = variant.productFlavors.any { it.second == 'typingOnly' }
         def task = tasks.register("prepare${variant.name.capitalize()}KeyboardAssets", PrepareKeyboardAssets) {
             script.set(rootProject.layout.projectDirectory.file('tools/prepare_keyboard_assets.py'))
-            sourceFiles.from(rootProject.file('shared/bundle/Assets'), file('src/main/assets'), file('src/handwriting/assets'))
+            sourceFiles.from(rootProject.file('../site/spelling-converter'), rootProject.file('shared/bundle/Assets'), file('src/main/assets'), file('src/handwriting/assets'))
             typing.set(typingOnly)
         }
         variant.sources.assets.addGeneratedSourceDirectory(task, { it.outputDirectory })
