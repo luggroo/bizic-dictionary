@@ -3,6 +3,15 @@ import XCTest
 import TujiaInput
 
 final class TujiaInputTests: XCTestCase {
+    // Spelling choices combine the distinct source senses of the same displayed reading.
+    private func containsSenses(_ full: String, _ source: String) -> Bool {
+        func senses(_ text: String) -> Set<String> {
+            Set(text.components(separatedBy: CharacterSet(charactersIn: ";；"))
+                .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
+        }
+        return senses(source).isSubset(of: senses(full))
+    }
+
     func testTwoCharacterSyllableCommitsBrackets() throws {
         let dictionary = try TujiaDictionary()
         let candidate = try XCTUnwrap(dictionary.candidates(for: "kir", form: .recommendedHan)
@@ -81,8 +90,8 @@ final class TujiaInputTests: XCTestCase {
         let groups = dictionary.hanCandidates(for: "go")
         XCTAssertEqual(Set(groups.map { $0.primary.text }).count, groups.count)
         let go = try XCTUnwrap(groups.first { $0.primary.text == "过" })
-        XCTAssertEqual(go.caption(), "¹他 ²讨")
-        XCTAssertEqual(go.caption(compact: true), "¹他²讨")
+        XCTAssertEqual(go.caption(), "讨")
+        XCTAssertEqual(go.caption(compact: true), "讨")
         XCTAssertTrue(go.primary.meaning.contains("过错（借词本字）"))
         XCTAssertEqual(go.primary.lexemeIds, "")
         XCTAssertEqual(dictionary.selection(go.primary, in: "go")?.text, "过")
@@ -110,15 +119,16 @@ final class TujiaInputTests: XCTestCase {
         let input = "marmardiexhxif"
         let first = try XCTUnwrap(dic.candidates(for: input, form: .recommendedHan).first)
         XCTAssertEqual(first.text, "麻麻爹")
-        XCTAssertEqual(first.meaning, "女人")
+        XCTAssertEqual(first.shortMeaning, "女人")
+        XCTAssertTrue(containsSenses(first.meaning, "女人；妇女"))
         let picked = try XCTUnwrap(dic.selection(first, in: input))
         XCTAssertEqual(picked.text, "麻麻爹")
         XCTAssertEqual(picked.remainingInput, "hxif")
         XCTAssertNil(dic.selection(first, in: "jir"))
         let following = dic.candidates(for: picked.remainingInput, form: .recommendedHan)
-        XCTAssertTrue(following.contains { $0.text == "诶" && $0.meaning == "走" })
+        XCTAssertTrue(following.contains { $0.text == "诶" && containsSenses($0.meaning, "走") })
         let senses = dic.candidates(for: "jir", form: .recommendedHan)
-        XCTAssertTrue(senses.contains { $0.meaning == "脚" && $0.text == "及" })
+        XCTAssertTrue(senses.contains { containsSenses($0.meaning, "脚") && $0.text == "及" })
         let sentence = try XCTUnwrap(dic.candidates(for: "ngafyergaf。", form: .spelling).first)
         XCTAssertEqual(sentence.text, "ngaf yer gaf。")
         let marked = try XCTUnwrap(dic.candidates(for: "ngáyěgá。", form: .spelling, orthography: .diacritic).first)
@@ -146,26 +156,39 @@ final class TujiaInputTests: XCTestCase {
     func testEveryBundledEntryThroughSwift() throws {
         let project = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
-        let rows = try String(contentsOf: project.appendingPathComponent("shared/bundle/Assets/words.tsv"),
-                              encoding: .utf8).split(separator: "\n").dropFirst()
+        let assets = project.appendingPathComponent("shared/bundle/Assets")
+        func table(_ name: String) throws -> [[String]] {
+            try String(contentsOf: assets.appendingPathComponent(name), encoding: .utf8)
+                .split(separator: "\n").map { $0.components(separatedBy: "\t") }
+        }
+        let rows = try table("words.tsv").dropFirst()
+        let allRows = Array(rows) + (try table("northern-words.tsv"))
+        let byId = Dictionary(allRows.map { ($0[0], $0) }, uniquingKeysWith: { first, _ in first })
+        XCTAssertEqual(byId["w957"]?[4], "及")
+        XCTAssertEqual(byId["w958"]?[4], "迹")
         let dic = try TujiaDictionary()
         var words = 0
         var compactGlosses = 0
-        for row in rows {
-            let fields = row.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+        for fields in rows {
             if fields.count >= 9 && ["zh", "syllable"].contains(fields[8]) { continue }
             let spelling = fields[1], gloss = fields[3], han = fields[4]
+            // Han choices group complete readings with identical full definitions.
+            // Inspect the selected source row as the compact caption and glyph can differ.
             let candidate = try XCTUnwrap(dic.candidates(for: spelling, form: .recommendedHan)
-                .first { $0.text == han && $0.meaning == gloss }, fields[0])
-            let compact = fields.count >= 10 && !fields[9].isEmpty ? fields[9] : gloss
-            let loan = fields.count >= 15 && fields[14] == "plainHanLoan"
+                .first { choice in
+                    guard choice.meaning == gloss, let selected = byId[choice.lexemeIds] else { return false }
+                    return selected[10] == fields[10] && selected[3] == gloss && choice.text == selected[4]
+                }, fields[0])
+            let selected = try XCTUnwrap(byId[candidate.lexemeIds])
+            let compact = selected[9].isEmpty ? gloss : selected[9]
+            let loan = selected.count >= 15 && selected[14] == "plainHanLoan"
             XCTAssertEqual(candidate.shortMeaning, loan ? "" : compact, fields[0])
             XCTAssertEqual(candidate.plainHanLoan, loan, fields[0])
             XCTAssertEqual(candidate.kind, .tujia, fields[0])
-            if fields.count >= 13 {
+            if selected.count >= 13 {
                 var expected: [Int] = []
                 var offset = 0
-                for unit in fields[12].split(separator: "|") {
+                for unit in selected[12].split(separator: "|") {
                     if unit.unicodeScalars.count == 2 && unit.unicodeScalars.allSatisfy({ $0.properties.isIdeographic }) {
                         expected.append(contentsOf: [offset, offset + unit.utf16.count])
                     }
@@ -174,15 +197,15 @@ final class TujiaInputTests: XCTestCase {
                 XCTAssertEqual(candidate.joinedHanRanges, expected, fields[0])
             }
             XCTAssertTrue(dic.candidates(for: han, form: .handwritingToSpelling)
-                .contains { $0.text == spelling && $0.meaning == gloss }, fields[0])
+                .contains { $0.text == spelling && containsSenses($0.meaning, gloss) }, fields[0])
             if fields.count >= 12 && !fields[10].isEmpty && !fields[11].isEmpty {
                 let plain = fields[10], marked = fields[11]
                 for (form, key) in [(InputForm.spelling, plain), (.handwritingToSpelling, han)] {
                     let result = dic.candidates(for: key, form: form, orthography: .diacritic)
-                    XCTAssertTrue(result.contains { $0.text == marked && $0.meaning == gloss }, fields[0])
+                    XCTAssertTrue(result.contains { $0.text == marked && containsSenses($0.meaning, gloss) }, fields[0])
                 }
                 XCTAssertTrue(dic.candidates(for: plain, form: .spelling, orthography: .ye)
-                    .contains { $0.text == spelling && $0.meaning == gloss }, fields[0])
+                    .contains { $0.text == spelling && containsSenses($0.meaning, gloss) }, fields[0])
             }
             words += 1
             if compact != gloss { compactGlosses += 1 }
@@ -191,15 +214,25 @@ final class TujiaInputTests: XCTestCase {
         XCTAssertGreaterThan(compactGlosses, 0)
     }
 
+    func testPublishedJirHanGroupAndHandwrittenVariant() throws {
+        let dictionary = try TujiaDictionary()
+        let choices = dictionary.candidates(for: "jir", form: .recommendedHan)
+            .filter { $0.kind == .tujia && containsSenses($0.meaning, "脚；足") }
+        XCTAssertEqual(choices.map { $0.text }, ["及"])
+        XCTAssertEqual(choices.map { $0.hanSenseId }, ["w957"])
+        XCTAssertTrue(dictionary.candidates(for: "迹", form: .handwritingToSpelling)
+            .contains { $0.text == "jir" && containsSenses($0.meaning, "脚；足") })
+    }
+
     func testDecomposedMarkedSelection() throws {
         let dic = try TujiaDictionary()
         let input = "GA\u{301}hxif"
         let choice = try XCTUnwrap(dic.candidates(for: input, form: .recommendedHan)
-            .first { $0.meaning == "吃、咬" })
+            .first { containsSenses($0.meaning, "吃；咬") })
         XCTAssertEqual(choice.consumedUTF16, 3)
         XCTAssertEqual(dic.selection(choice, in: input)?.remainingInput, "hxif")
         XCTAssertNil(dic.selection(choice, in: input.precomposedStringWithCanonicalMapping))
-        XCTAssertFalse(dic.candidates(for: "gá", form: .spelling).contains { $0.meaning == "干、渴" })
+        XCTAssertFalse(dic.candidates(for: "gá", form: .spelling).contains { containsSenses($0.meaning, "干；渴") })
     }
 
     func testChinesePinyinAndSelection() throws {
@@ -229,7 +262,7 @@ final class TujiaInputTests: XCTestCase {
         let dic = try TujiaDictionary()
         for glyph in ["嘎", "尬"] {
             let words = dic.candidates(for: glyph, form: .handwritingToSpelling)
-            XCTAssertTrue(words.contains { $0.text == "gaf" && $0.meaning == "吃、咬" })
+            XCTAssertTrue(words.contains { $0.text == "gaf" && containsSenses($0.meaning, "吃；咬") })
         }
     }
 }
