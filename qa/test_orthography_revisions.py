@@ -56,15 +56,15 @@ def main():
             if loan and record['id'].startswith('yubao-'):
                 seen_loans.add((record['id'], record['word']))
                 assert record['presentation'] == 'plainHanLoan' and record['recommended'] == loan['han'], record['id']
-            if record['id'].startswith(('yubao-', 'ethnonym-')) or (record['word'] == 'bifzixkar' and record['meaning'] == '土家族'):
+            if record['id'].startswith(('yubao-', 'ethnonym-')) or (record['word'] == 'bifzixkar' and '土家族' in record['meaning'].split('；')):
                 assert record['recommended'] == ''.join(record['hanUnits'].split('|')), record['id']
                 continue
-            if (record['word'], record['meaning']) in (('nif', '你'), ('gof', '他')):
+            if (record['word'], record['meaning'].split('；', 1)[0]) in (('nif', '你'), ('gof', '他')):
                 expected = ['伲' if record['word'] == 'nif' else '个']
             loan = loans.get((record['id'], record['word']))
             if loan:
                 seen_loans.add((record['id'], record['word']))
-                assert loan['meaning'] == record['meaning'], record['id']
+                assert set(loan['meaning'].split('；')) <= set(record['meaning'].split('；')), record['id']
                 expected = list(loan['han'])
                 assert record['presentation'] == 'plainHanLoan', record['id']
             assert expected and record['hanUnits'] == '|'.join(expected), record['id']

@@ -34,6 +34,7 @@ class ImeDictionaryIndexTest(unittest.TestCase):
         self.assertEqual(record("yubao-60823-v-0229")[1], "yubao-60823-v-0229")
         self.assertEqual(record("w684")[8], "")
         self.assertIn("w684", record("w684")[9].split())
+        self.assertEqual(record("ethnonym-alt-w286-bizika")[1], record("w286")[1])
 
     def test_reading_identity_and_multibyte_coordinates(self):
         words = [{"id":"w1", "term":"土家话 } ]", "attestations":[{"id":"old-A","source":"book","locator":"词条 3"},

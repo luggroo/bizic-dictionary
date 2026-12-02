@@ -647,6 +647,17 @@ void checkCompactPinyinGlosses() {
     check(std::any_of(han.begin(), han.end(), [](const Candidate& c) {
         return c.meaning == "肢体、米糕、桶等的量词" && c.shortMeaning == c.meaning;
     }), "Han hints retain their longer distinct sense");
+
+    Lexicon merged(
+        "id\tword\tkey\tmeaning\trecommended\taliases\tvariants\tfrequency\tkind\tshortGloss\tplain\tdiacritic\n"
+        "a\tbaf\tba\t摸；抚摸\t巴\t\t巴\t5\ttujia\t摸\tba\tbá\n"
+        "b\tbaf\tba\t抚摸；触摸（手；面）；揉\t巴\t\t巴\t1\ttujia\t抚摸\tba\tbá\n");
+    auto matches = merged.lookup("baf", Mode::Pinyin);
+    auto combined = std::find_if(matches.begin(), matches.end(), [](const Candidate& c) {
+        return c.text == "baf" && c.consumed == 3;
+    });
+    check(combined != matches.end() && combined->meaning == "摸；抚摸；触摸（手；面）；揉",
+          "Merged pinyin meanings retain their order, distinct senses and parentheses without duplicates");
 }
 
 

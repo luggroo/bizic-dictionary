@@ -129,7 +129,8 @@ def index_assets(files, words, northern):
         ethnic = re.fullmatch(r"ethnonym-(?:primary|alt)-(.+)-(bizika|bijika|mijika)", key)
         if ethnic and ethnic[1] in lexical and ethnic[1] not in conflicts:
             parent = lexical[ethnic[1]]
-            if parent[2] == lexical[key][2] == "土家族" and lexical[key][3] == ethnic[2]:
+            if ("土家族" in parent[2].split("；") and "土家族" in lexical[key][2].split("；")
+                    and lexical[key][3] == ethnic[2]):
                 return resolve(ethnic[1])
         return None
 

@@ -1451,15 +1451,38 @@ struct Lexicon::Impl {
     // meanings. Keep all meanings visible and do not claim one specific sense.
     template<class Reading>
     static void mergePinyinMeaning(Candidate& candidate, const Reading& entry) {
-        auto append = [](std::string& target, const std::string& value, const std::string& separator) {
+        auto append = [](std::string& target, const std::string& value) {
             if (value.empty()) return;
-            if (target.empty()) { target = value; return; }
-            if ((separator + target + separator).find(separator + value + separator) == std::string::npos)
-                target += separator + value;
+            std::vector<std::u32string> labels;
+            const auto collect = [&](const std::string& text) {
+                std::u32string label;
+                int depth = 0;
+                const auto flush = [&]() {
+                    while (!label.empty() && space(label.front())) label.erase(label.begin());
+                    while (!label.empty() && space(label.back())) label.pop_back();
+                    if (!label.empty() && std::find(labels.begin(), labels.end(), label) == labels.end())
+                        labels.push_back(label);
+                    label.clear();
+                };
+                for (char32_t cp : dictionaryScalars(text)) {
+                    if (cp == U'（' || cp == U'(') ++depth;
+                    if ((cp == U'）' || cp == U')') && depth) --depth;
+                    if (!depth && (cp == U'；' || cp == U';')) flush();
+                    else label.push_back(cp);
+                }
+                flush();
+            };
+            collect(target);
+            collect(value);
+            target.clear();
+            for (const auto& label : labels) {
+                if (!target.empty()) appendUtf8(target, U'；');
+                for (char32_t cp : label) appendUtf8(target, cp);
+            }
         };
         if (candidate.meaning != entry.meaning) candidate.lexemeIds.clear();
-        append(candidate.meaning, entry.meaning, "；");
-        append(candidate.shortMeaning, entry.shortMeaning, "；");
+        append(candidate.meaning, entry.meaning);
+        append(candidate.shortMeaning, entry.shortMeaning);
     }
 
     std::vector<Candidate> lookup(const std::string& input, Mode mode, Orthography orthography,

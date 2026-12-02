@@ -45,9 +45,11 @@ def main():
                                '；'.join(c.gloss for c in exact if c.gloss)))
             r = [c for c in model.choices('rǐ', 0, 1) if c.text == 'rǐ' and c.consumed == 2]
             assert len(r) == 1 and r[0].short == '多；男生殖器', r
-            assert r[0].gloss == '多；男生殖器', r
+            meanings = r[0].gloss.split('；')
+            assert meanings[0] == '多' and '男生殖器' in meanings, r
+            assert len(meanings) == len(set(meanings)), r
             han = [c for c in model.choices('rir', 1, 0) if c.text == '日' and c.consumed == 3]
-            assert {'多', '男生殖器'} <= {c.gloss for c in han}, han
+            assert {'多', '男生殖器'} <= {sense for c in han for sense in c.gloss.split('；')}, han
         finally:
             dll.tji_words_close(model.handle)
     if args.output:

@@ -202,7 +202,9 @@ public final class KeyboardTest extends Instrumentation {
         press("调号拼音");
         if (pollNode("联想 那，āi", false, 45_000) == null)
             throw new AssertionError("Typing starter missing after cold dictionary initialization: " + visibleControls());
-        waitForNode("联想 我，ngá", false);
+        Card firstPerson = card("联想 我，ngá");
+        if (!firstPerson.lines.equals(Arrays.asList("我", "ngá")))
+            throw new AssertionError("Unexpected first-person prediction: " + firstPerson.lines);
         waitForNode("下一音节 gó", false);
         waitForNode("下一音节 ní", false);
         press("手写");

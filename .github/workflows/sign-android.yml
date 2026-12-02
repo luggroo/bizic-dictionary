@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[android candidate v0.4.4]') || contains(github.event.head_commit.message, '[publish verified v0.4.4]'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[android candidate v0.4.5]') || contains(github.event.head_commit.message, '[publish verified v0.4.5]'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.metadata.outputs.version }}
@@ -167,7 +167,7 @@ jobs:
             { adb logcat -d -b crash; exit 1; })
 
   publish:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish verified v0.4.4]')))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish verified v0.4.5]')))
     needs: [build, sign, upgrade]
     runs-on: ubuntu-24.04
     permissions:
@@ -187,6 +187,18 @@ jobs:
         run: |
           set -euo pipefail
           (cd signed && sha256sum -c SHA256SUMS)
+          # The demo is built from the same main-branch commit as the APKs.
+          demo_run=''
+          for attempt in $(seq 1 40); do
+            demo_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow update-offline-demo.yml \
+              --commit "$GITHUB_SHA" --event push --limit 10 --json databaseId,status,conclusion \
+              --jq 'map(select(.status == "completed" and .conclusion == "success")) | first | .databaseId // empty')
+            if [[ -n "$demo_run" ]]; then break; fi
+            sleep 15
+          done
+          [[ -n "$demo_run" ]]
+          gh run download "$demo_run" --repo "$GITHUB_REPOSITORY" --name single-file-shange-demo --dir signed
+          (cd signed && sha256sum -- shange-demo.zip >> SHA256SUMS && sha256sum -c SHA256SUMS)
           tag="v$VERSION"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --draft --target "$GITHUB_SHA" \
@@ -194,5 +206,5 @@ jobs:
           fi
           test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
           test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
-          gh release upload "$tag" signed/*.apk signed/SHA256SUMS --clobber
+          gh release upload "$tag" signed/*.apk signed/shange-demo.zip signed/SHA256SUMS --clobber
           gh release edit "$tag" --draft=false

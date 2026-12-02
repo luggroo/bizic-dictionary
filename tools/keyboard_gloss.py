@@ -161,7 +161,7 @@ def update_row(row):
     row['meaning'] = normalize_meaning(row['meaning'])
     row['shortGloss'] = short_gloss(row.get('shortGloss') or row['meaning'])
     preferred = {'bifzixkar': '秘兹佧', 'mirjirkar': '密及佧', 'mifjixkax': '密及佧'}
-    if row['meaning'] == '土家族' and row['word'] in preferred and row.get('recommended'):
+    if '土家族' in row['meaning'].split('；') and row['word'] in preferred and row.get('recommended'):
         old = row['recommended']
         han = preferred[row['word']]
         if old != han:
@@ -177,7 +177,8 @@ def update_row(row):
             row['hanUnits'] = '|'.join(units)
             row['recommended'] = ''.join(units)
     if row['word'] in ('nif', 'gof'):
-        wanted = {('nif', '你'): '伲', ('gof', '他'): '个'}.get((row['word'], row['meaning']))
+        meaning = '你' if row['word'] == 'nif' else '他'
+        wanted = {'nif': '伲', 'gof': '个'}.get(row['word']) if meaning in row['meaning'].split('；') else None
         if wanted and row.get('recommended'):
             old = row['recommended']
             aliases = row.get('aliases', '').split()
@@ -191,7 +192,7 @@ def update_row(row):
 def ethnonym_variants(row):
     """Offer the user's reviewed alternate spellings as separate candidates."""
     from copy import deepcopy
-    if row.get('meaning') != '土家族' or row.get('kind') != 'tujia':
+    if '土家族' not in row.get('meaning', '').split('；') or row.get('kind') != 'tujia':
         return []
     word = row['word']
     forms = []
