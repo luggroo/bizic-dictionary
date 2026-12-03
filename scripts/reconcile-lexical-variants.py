@@ -6,35 +6,50 @@ import gzip
 import itertools
 import json
 import re
+import subprocess
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent
-SYLLABLE = re.compile(r"([ '\u2019-]*)([a-züê]*?[aeiouüê][a-züê]*?)([xfrv])")
+FORM_ANALYSES = {}
 
 
-def parse(spelling):
-    result = tuple(SYLLABLE.findall(spelling))
-    if ''.join(''.join(part) for part in result) == spelling:
-        return result
-    return ()
+def prepare_forms(requests):
+    missing = list(dict.fromkeys((text, tuple(sources)) for text, sources in requests
+                                 if (text, tuple(sources)) not in FORM_ANALYSES))
+    if not missing:
+        return
+    result = subprocess.run(['node', SCRIPT/'lexical-form-keys.cjs'], check=True, text=True,
+                            input=json.dumps([{'text': text, 'sourceForms': sources}
+                                              for text, sources in missing]), capture_output=True)
+    analyses = json.loads(result.stdout)
+    if len(analyses) != len(missing):
+        raise ValueError('Incomplete lexical form comparison results')
+    FORM_ANALYSES.update(zip(missing, analyses))
+
+
+def parse(spelling, source_forms=()):
+    prepare_forms([(spelling, source_forms)])
+    return tuple((part['boundary'], part['core'], part['tone'], part['segment'])
+                 for part in FORM_ANALYSES[spelling, tuple(source_forms)]['syllables'])
 
 
 def segment_key(parts):
-    return tuple(part[:2] for part in parts)
+    return tuple(part[3] for part in parts)
 
 
 def tone_relation(first, second):
-    if segment_key(first) != segment_key(second):
+    if not first or not second or segment_key(first) != segment_key(second):
         return ''
     changes = set()
-    for i, ((boundary, _, old), (_, _, new)) in enumerate(zip(first, second)):
+    spelling_changed = any(a[1] != b[1] for a, b in zip(first, second))
+    for i, ((boundary, _, old, _), (_, _, new, _)) in enumerate(zip(first, second)):
         if old == new:
             continue
         if {old, new} == {'x', 'v'}:
             changes.add('x/v')
-        elif not boundary and i and first[i - 1][2] == second[i - 1][2] == 'f':
+        elif not boundary and not second[i][0] and i and first[i - 1][2] == second[i - 1][2] == 'f':
             if old == 'f' and new in 'vx':
                 changes.add('surface')
             elif new == 'f' and old in 'vx':
@@ -49,7 +64,7 @@ def tone_relation(first, second):
         return 'surface'
     if 'underlying' in changes:
         return 'underlying'
-    return 'x/v' if changes else ''
+    return 'x/v' if changes else 'spelling' if spelling_changed else ''
 
 
 def reconcile(core, args):
@@ -68,9 +83,11 @@ def reconcile(core, args):
         if word.get('dialect') != '北部':
             return result
         for value in word['_display'].get('ye', []):
+            if value.get('ambiguous'):
+                continue
             text = unicodedata.normalize('NFC', value['text']).lower().replace('’', "'")
-            parts = parse(text)
-            if parts and not value.get('ambiguous'):
+            parts = parse(text, value.get('ipaForms', ()))
+            if parts:
                 result[text] = parts
         return result
 
@@ -79,6 +96,10 @@ def reconcile(core, args):
         lemma, values = line.split('\t')
         senses[lemma] = set(values.split())
 
+    prepare_forms((unicodedata.normalize('NFC', value['text']).lower().replace('’', "'"),
+                   value.get('ipaForms', ()))
+                  for word in words.values() if word.get('dialect') == '北部'
+                  for value in word['_display'].get('ye', []) if not value.get('ambiguous'))
     forms = {k: ye(w) for k, w in words.items()}
     features = {}
     for ident, w in words.items():
@@ -128,8 +149,8 @@ def reconcile(core, args):
             if not kind:
                 continue
             pair = tuple(sorted((a, b)))
-            prior = candidates.get(pair)
-            if prior is None or kind != 'x/v':
+            # A spelling-only match must not erase an attested underlying form.
+            if pair not in candidates or kind in ('surface', 'underlying'):
                 preferred = a if kind == 'surface' else b if kind == 'underlying' else None
                 candidates[pair] = preferred
 

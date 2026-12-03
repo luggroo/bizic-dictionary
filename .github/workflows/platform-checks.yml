@@ -10,6 +10,39 @@ on:
 permissions:
   contents: read
 jobs:
+  lexical-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_PATH: /tmp/bizic-lexical-qa/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Chinese fonts for browser screenshots
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
+      - name: Install lexical browser QA driver
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-lexical-qa --no-save --ignore-scripts --silent playwright@1.58.2
+          bizic_browser="$(command -v google-chrome || command -v chromium)"
+          test -x "$bizic_browser"
+          printf 'CHROMIUM_EXECUTABLE=%s\n' "$bizic_browser" >> "$GITHUB_ENV"
+      - name: Build current website
+        run: make web
+      - name: Verify lexical families in desktop and mobile browsers
+        run: node scripts/test-lexical-forms-browser.cjs build/web
+      - name: Verify progressive loading and reader navigation
+        run: node scripts/test-web-loading.cjs build/web
+      - name: Upload lexical form browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexical-form-qa-platform
+          path: build/lexical-form-qa
+          if-no-files-found: ignore
   reader:
     runs-on: ubuntu-24.04
     steps:
@@ -21,6 +54,11 @@ jobs:
         with:
           version: 11.25.0
       - run: make check-sync
+      - name: Verify shared lexical comparison rules
+        run: |
+          node scripts/test-lexical-form-keys.cjs
+          python3 scripts/test-lexical-form-keys.py
+      - run: node scripts/test-lexical-form-reviews.cjs
       - run: python3 scripts/test-offline-parity.py build/data keyboard/build/platform-reader/learning.zip
       - run: node scripts/test-skill-contract.cjs build/data
       - name: Compare two clean exports

@@ -73569,7 +73569,12 @@ function editorialNotesFor(w){
  const ids=new Set([w.id,...(w.mergedWordIds||[]),...(w.attestations||[]).map(a=>a.id)]);
  const inferred=typeof WordClasses!=='undefined'&&WordClasses.provenance(w).some(p=>p.origin==='site-ai-assisted');
  const posNote=inferred?[{id:'site-pos-inference',kind:'词性',text:'带虚线的词性由本站借助 AI 根据现有释义和资料推测，可能有误。原文献标签保留在词性说明中。'}]:[];
- return [...(w.editorialNotes||[]),...posNote,...particleToneNotesFor(w),...[...ids].flatMap(id=>editorialNotesByWordId.get(id)||[])].filter((n,i,a)=>a.findIndex(x=>x.id===n.id)===i);
+ const notes=[...(w.editorialNotes||[]),...posNote,...particleToneNotesFor(w),...[...ids].flatMap(id=>editorialNotesByWordId.get(id)||[])].filter((n,i,a)=>a.findIndex(x=>x.id===n.id)===i);
+ if(!w.attestationReadings)return notes;
+ // A note on one reading of a parallel source must not mark its other lexeme
+ // as a loan. The original review remains available on the matching reading.
+ const forms=new Set(wordIPA(w).flatMap(loanIPAForms));
+ return notes.filter(note=>!note.reviewedForms?.length||note.reviewedForms.some(form=>loanIPAReviewedForms(w,form.ipa).some(ipa=>forms.has(ipa))));
 }
 const modernChineseLoanCache=new WeakMap();
 function loanIPAForms(value){

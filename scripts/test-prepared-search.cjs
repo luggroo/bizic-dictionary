@@ -80,20 +80,30 @@ if(process.argv.includes('--check-offline')){
  assert.deepEqual(bundled.classCounts,Object.fromEntries(totals));
  console.log('PASS: every expanded reader search value, reviewed card, lexical ID, POS ID, class count and source filter agrees with the packed website index');
 }
-// Alternatives split for reading, while the attested source string stays intact.
-const husk=fullWords.find(w=>w.id==='stedt-rn-288782');
-const huskCore=core.words.find(w=>w.id===husk.id);
-assert(husk.attestations[0].term.includes('~'),'original alternative separator retained');
-const huskIPA=Array.from(baseline.wordIPA(husk));
-for(const ipa of ['kʰo⁵⁵tsʰo⁵⁵','pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵'])assert(huskIPA.includes(ipa),ipa);
+// A basic noun and its compound have separate entries. Their shared source
+// attestation stays intact, while each display/search view uses its own reading.
+const husks=['stedt-rn-288782','stedt-rn-288782--form-2'].map(id=>fullWords.find(w=>w.id===id));
+assert(husks.every(Boolean),'both reviewed husk forms remain independently addressable');
+const huskReadings=['kʰo⁵⁵tsʰo⁵⁵','pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵'];
+const huskSource=husks[0].attestations.find(a=>a.id==='stedt-rn-288782');
+assert(huskSource.term.includes('~'),'original alternative separator retained');
+for(const [i,husk]of husks.entries()){
+ assert.equal(JSON.stringify(husk.attestations.find(a=>a.id===huskSource.id)),JSON.stringify(huskSource),'both views preserve the complete original attestation');
+ assert(husk.lexicalRelatedIds.includes(husks[1-i].id),'related lexical forms link to one another');
+ const ipa=Array.from(baseline.wordIPA(husk));
+ assert(ipa.includes(huskReadings[i]),'entry displays its assigned husk reading');
+ assert(!ipa.includes(huskReadings[1-i]),'entry excludes the other lexical form from its IPA');
+}
 for(const mode of ['accent','ye']){
- for(const c of [baseline,fast]){c.mode=mode;vm.runInContext('spellingDisplay=mode;',c);}
- const pairs=baseline.pairedNotationForms(husk);
- assert(pairs&&pairs.length>=2,'evidenced spelling/IPA pairs');
- assert(pairs.some(p=>p.ipa.includes('kʰo⁵⁵tsʰo⁵⁵')));
- assert(pairs.some(p=>p.ipa.includes('pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵')));
- assert.equal(baseline.notationCells(husk),fast.notationCells(huskCore),'lazy and complete alternative display agree');
- assert(!baseline.notationCells(husk).includes('~'));
+ for(const c of [baseline,fast,compact]){c.mode=mode;vm.runInContext('spellingDisplay=mode;',c);}
+ for(const [i,husk]of husks.entries()){
+  const huskCore=core.words.find(w=>w.id===husk.id),huskCompact=compact.data.words.find(w=>w.id===husk.id);
+  const pairs=baseline.pairedNotationForms(husk);
+  if(pairs)assert(pairs.every(p=>!p.ipa.includes(huskReadings[1-i])),'spelling/IPA pairs stay within this lexical form');
+  assert.equal(baseline.notationCells(husk),fast.notationCells(huskCore),'lazy and complete husk displays agree');
+  assert.equal(baseline.notationCells(husk),compact.notationCells(huskCompact),'packed and complete husk displays agree');
+  assert(!baseline.notationCells(husk).includes('~'),'unsplit source alternatives stay in provenance');
+ }
 }
 assert.equal(baseline.pairedNotationForms({_ipa:['a⁵⁵','pa⁵⁵'],_display:{ye:[{text:'ax'},{text:'bax'}]}}),null,'do not pair by array order without source links');
 assert.equal(core.words.length,fullWords.length);

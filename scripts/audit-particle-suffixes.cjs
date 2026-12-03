@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../site');
 const c=vm.createContext({console,window:{addEventListener(){}},localStorage:{getItem:()=>null},document:{addEventListener(){}},fetch:async p=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'))})});
-for(const file of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','southern-notation.js','yubao.js','semantic-categories.js','word-merge-groups.js','lexical-reviews.js','word-merge.js','editorial-notes.js'])
+for(const file of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','southern-notation.js','yubao.js','semantic-categories.js','word-merge-groups.js','lexical-reviews.js','lexical-form-reviews.js','word-merge.js','editorial-notes.js'])
  vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),c,{filename:file});
 const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
 vm.runInContext(app.slice(0,app.indexOf('document.addEventListener(')),c);

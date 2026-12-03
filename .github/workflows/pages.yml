@@ -2,7 +2,7 @@ name: Publish Tujia knowledge index
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/platform_data.py', 'scripts/build-platform-site.py', 'scripts/prepare-webfonts.py', 'scripts/prepare-search-data.cjs', 'scripts/build-tab-pages.cjs', 'scripts/build-localized-home.cjs', 'scripts/build-sitemaps.cjs', 'scripts/test-sitemaps.py', 'scripts/test-localized-home.cjs', 'scripts/build-readable-dictionary.cjs', 'scripts/skill-contract.cjs', 'scripts/test-skill-contract.cjs', 'scripts/test-readable-dictionary.cjs', 'scripts/test-prepared-search.cjs', 'scripts/test-prepared-readers.cjs', 'scripts/test-prepared-loader.cjs', 'scripts/test-network.cjs', 'scripts/test-web-loading.cjs', 'scripts/test-word-export-browser.cjs', 'scripts/test-language-recovery-browser.cjs', 'scripts/test-corpus-timing-browser.cjs', 'scripts/test-corpus-search.cjs', 'scripts/test-annotated-books.cjs', 'scripts/test-mobile-navigation.cjs', 'scripts/test-keyboard-backspace.cjs', 'scripts/test-spelling-converter.cjs', 'scripts/test-spelling-converter-copy.cjs', 'scripts/test-web-keyboard-chinese.cjs', 'scripts/check-keyboard-sync.py', 'scripts/test-prepared-version.cjs', 'scripts/apply-gloss-reviews.py', 'scripts/test-reader-copy.cjs', 'scripts/test-loanword-review.cjs', 'scripts/test-stedt-gloss-review.cjs', 'scripts/normalize-ipa-data.cjs', 'scripts/refresh-brassett-ipa.cjs', 'scripts/test-brassett-ipa.cjs', 'scripts/test-ipa-normalize.cjs', 'scripts/test-word-merges.cjs', 'scripts/test-word-classes.cjs', 'scripts/test-southern-notation.cjs', 'scripts/test-southern-source-rimes.cjs', 'scripts/test-notation-pairs.cjs', 'scripts/test-sibilant-rimes.cjs', 'scripts/test-y-initial.cjs', 'scripts/test-w-initial.cjs', 'scripts/test-spelling-boundaries.cjs', 'scripts/test-lexical-reviews.cjs', 'scripts/test-reviewed-grammar.cjs', 'scripts/test-grammar-scroll-playwright.cjs', '.github/workflows/pages.yml']
+    paths: ['site/**', 'scripts/platform_data.py', 'scripts/build-platform-site.py', 'scripts/prepare-webfonts.py', 'scripts/prepare-search-data.cjs', 'scripts/build-tab-pages.cjs', 'scripts/build-localized-home.cjs', 'scripts/build-sitemaps.cjs', 'scripts/test-sitemaps.py', 'scripts/test-localized-home.cjs', 'scripts/build-readable-dictionary.cjs', 'scripts/skill-contract.cjs', 'scripts/test-skill-contract.cjs', 'scripts/test-readable-dictionary.cjs', 'scripts/test-prepared-search.cjs', 'scripts/test-prepared-readers.cjs', 'scripts/test-prepared-loader.cjs', 'scripts/test-network.cjs', 'scripts/test-web-loading.cjs', 'scripts/test-word-export-browser.cjs', 'scripts/test-language-recovery-browser.cjs', 'scripts/test-corpus-timing-browser.cjs', 'scripts/test-corpus-search.cjs', 'scripts/test-annotated-books.cjs', 'scripts/test-mobile-navigation.cjs', 'scripts/test-keyboard-backspace.cjs', 'scripts/test-spelling-converter.cjs', 'scripts/test-spelling-converter-copy.cjs', 'scripts/test-web-keyboard-chinese.cjs', 'scripts/check-keyboard-sync.py', 'scripts/test-prepared-version.cjs', 'scripts/apply-gloss-reviews.py', 'scripts/test-reader-copy.cjs', 'scripts/test-loanword-review.cjs', 'scripts/test-stedt-gloss-review.cjs', 'scripts/normalize-ipa-data.cjs', 'scripts/refresh-brassett-ipa.cjs', 'scripts/test-brassett-ipa.cjs', 'scripts/test-ipa-normalize.cjs', 'scripts/test-word-merges.cjs', 'scripts/test-word-classes.cjs', 'scripts/test-southern-notation.cjs', 'scripts/test-southern-source-rimes.cjs', 'scripts/test-notation-pairs.cjs', 'scripts/test-sibilant-rimes.cjs', 'scripts/test-y-initial.cjs', 'scripts/test-w-initial.cjs', 'scripts/test-spelling-boundaries.cjs', 'scripts/test-lexical-reviews.cjs', 'scripts/test-lexical-form-reviews.cjs', 'scripts/lexical-form-keys.cjs', 'scripts/reconcile-lexical-variants.py', 'scripts/test-lexical-form-keys.cjs', 'scripts/test-lexical-form-keys.py', 'scripts/test-lexical-forms-browser.cjs', 'scripts/test-reviewed-grammar.cjs', 'scripts/test-grammar-scroll-playwright.cjs', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -55,6 +55,9 @@ jobs:
           node scripts/test-spelling-boundaries.cjs
           node scripts/test-spelling-converter.cjs
           node scripts/test-lexical-reviews.cjs
+          node scripts/test-lexical-form-keys.cjs
+          python3 scripts/test-lexical-form-keys.py
+          node scripts/test-lexical-form-reviews.cjs site
           node scripts/test-loanword-review.cjs
       - name: Prepare fast dictionary search
         run: |
@@ -67,22 +70,30 @@ jobs:
       - name: Verify keyboard and dictionary synchronization
         run: |
           python3 scripts/check-keyboard-sync.py
+      - name: Install Chinese fonts for browser screenshots
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
       - name: Install mobile browser QA driver
-        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-grammar-qa --no-save --ignore-scripts --silent playwright@1.58.2
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-grammar-qa --no-save --ignore-scripts --silent playwright@1.58.2
+          bizic_browser="$(command -v google-chrome || command -v chromium)"
+          test -x "$bizic_browser"
+          printf 'CHROMIUM_EXECUTABLE=%s\n' "$bizic_browser" >> "$GITHUB_ENV"
       - name: Build localized pages, tab routes and sitemaps
         env:
           NODE_PATH: /tmp/bizic-grammar-qa/node_modules
         run: |
           python3 scripts/build-platform-site.py --finish-in-place
           python3 scripts/test-sitemaps.py site
-      - name: Test loading, exports, audio timing and mobile navigation
+      - name: Test loading, lexical forms, exports, audio timing and mobile navigation
         env:
           NODE_PATH: /tmp/bizic-grammar-qa/node_modules
         run: |
           node - <<'JSCODE'
           const {spawnSync}=require('node:child_process');
           let failed=false;
-          for(const test of ['test-localized-home','test-readable-dictionary','test-web-loading','test-word-export-browser','test-language-recovery-browser','test-corpus-timing-browser','test-baojing-examples-browser','test-mobile-navigation','test-keyboard-backspace','test-spelling-converter-copy','test-web-keyboard-chinese','test-reviewed-grammar','test-grammar-scroll-playwright']){
+          for(const test of ['test-localized-home','test-lexical-forms-browser','test-readable-dictionary','test-web-loading','test-word-export-browser','test-language-recovery-browser','test-corpus-timing-browser','test-baojing-examples-browser','test-mobile-navigation','test-keyboard-backspace','test-spelling-converter-copy','test-web-keyboard-chinese','test-reviewed-grammar','test-grammar-scroll-playwright']){
             const result=spawnSync(process.execPath,['scripts/'+test+'.cjs'],{encoding:'utf8',maxBuffer:16*1024*1024});
             process.stdout.write(result.stdout||'');process.stderr.write(result.stderr||'');
             if(result.status!==0){
@@ -93,6 +104,13 @@ jobs:
           }
           process.exitCode=failed?1:0;
           JSCODE
+      - name: Upload lexical form browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexical-form-qa-pages
+          path: build/lexical-form-qa
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

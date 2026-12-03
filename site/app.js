@@ -560,10 +560,11 @@ function sourceLink(id,label){
 function wordRelations(w){
  if(wordIndexPartial())return '';
  const homophones=(w.homophoneIds||[]).map(id=>W[id]).filter(Boolean);
- const otherSounds=new Set((w.homophoneIds||[]));
+ const lexicalRelations=(w.lexicalRelatedIds||[]).map(id=>W[id]).filter(Boolean);
+ const otherSounds=new Set([...(w.homophoneIds||[]),...(w.lexicalRelatedIds||[])]);
  const related=D.words.filter(x=>x.id!==w.id&&!otherSounds.has(x.id)&&((w.zh&&normalize(x.zh)===normalize(w.zh))||(w.en&&normalize(x.en)===normalize(w.en)))).slice(0,10);
  const entryLinks=items=>`<div class="stack">${items.map(x=>`<button data-open="${x.id}">${notationHeadHTML(x)} · ${E(wordVarietyInfo(x).label)} · ${E(x.zh||x.en)}</button>`).join('')}</div>`;
- return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${related.length?`<h3>同义词条</h3>${entryLinks(related)}`:''}`;
+ return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<h3>同义词条</h3>${entryLinks(related)}`:''}`;
 }
 function wordDetail(w){
  const metadata=WordClasses.badges(w)+wordLoanBadge(w);
