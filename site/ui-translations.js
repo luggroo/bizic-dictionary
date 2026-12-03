@@ -4123,3 +4123,4 @@ Object.assign(UI_TRANSLATIONS, {
   "「灯芯」部分（第 1—2 音节）可能借自汉语。": "The 灯芯 component (syllables 1–2) may be borrowed from Chinese.",
   "「戏」部分（第 1 音节）可能借自汉语。": "The 戏 component (syllable 1) may be borrowed from Chinese."
 });
+Object.assign(UI_TRANSLATIONS,{'《保靖县土家语实录》':'Baojing Tujia Records','{count} 条例句':'{count} examples','{count} 条例句 · 查看篇目 →':'{count} examples · View examples →','原表标音':'Source transcription','原表记音汉字':'Source characters','原表标音待核':'Source transcription needs checking','原表标音待核。':'The source transcription needs checking.','查看原书 ↗':'View source page ↗'});

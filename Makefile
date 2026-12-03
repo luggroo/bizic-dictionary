@@ -23,6 +23,7 @@ test:
 	python3 -m unittest discover -s keyboard/qa -p 'test_*.py'
 	node scripts/test-spelling-converter.cjs
 	node scripts/test-lexical-reviews.cjs
+	node scripts/test-baojing-examples.cjs
 
 check-sync: data offline
 	python3 scripts/check-keyboard-sync.py --site build/data --reader keyboard/build/platform-reader
