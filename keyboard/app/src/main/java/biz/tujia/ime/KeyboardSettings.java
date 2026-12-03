@@ -8,6 +8,16 @@ final class KeyboardSettings {
     private static final String TONE_MARKS = "spelling_tone_marks";
     private static final String IPA_DIALECTS = "ipa_completion_dialects";
     private static final String CHINESE_REVERSE = "chinese_reverse_lookup";
+    private static final String CHINESE_PRONUNCIATION = "chinese_pronunciation";
+    private static final String CHINESE_FUZZY_RULES = "chinese_fuzzy_rules";
+
+    enum ChinesePronunciation {
+        MANDARIN("普通话"), FUZZY("模糊音"), SOUTHWESTERN("西南官话");
+
+        final String label;
+
+        ChinesePronunciation(String label) { this.label = label; }
+    }
 
     private static final String CRASH_RECORDING = "attach_keyboard_actions";
 
@@ -37,6 +47,36 @@ final class KeyboardSettings {
 
     static void setChineseReverse(Context context, boolean enabled) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(CHINESE_REVERSE, enabled).apply();
+    }
+
+    static ChinesePronunciation chinesePronunciation(Context context) {
+        String value = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+                .getString(CHINESE_PRONUNCIATION, ChinesePronunciation.MANDARIN.name());
+        for (ChinesePronunciation choice : ChinesePronunciation.values()) {
+            if (choice.name().equals(value)) return choice;
+        }
+        return ChinesePronunciation.MANDARIN;
+    }
+
+    static void setChinesePronunciation(Context context, ChinesePronunciation pronunciation) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+                .putString(CHINESE_PRONUNCIATION, pronunciation.name()).apply();
+    }
+
+    static int chineseFuzzyRules(Context context) {
+        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getInt(CHINESE_FUZZY_RULES, 1) & 255;
+    }
+
+    static void setChineseFuzzyRules(Context context, int mask) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putInt(CHINESE_FUZZY_RULES, mask).apply();
+    }
+
+    static int chineseInputFlags(Context context) {
+        switch (chinesePronunciation(context)) {
+            case FUZZY: return CandidateEngine.CHINESE_FUZZY | chineseFuzzyRules(context);
+            case SOUTHWESTERN: return CandidateEngine.CHINESE_SOUTHWESTERN;
+            default: return 0;
+        }
     }
 
     private KeyboardSettings() { }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill Mandarin input keys for dictionary glosses outside the ordinary Chinese vocabulary."""
+"""Prepare Mandarin input keys with syllable boundaries for dictionary glosses."""
 import argparse
 import re
 import sys
@@ -53,10 +53,12 @@ def main():
 
         with args.out.open("w", encoding="utf-8", newline="\n") as stream:
             stream.write("han\tpinyin\n")
-            for gloss in sorted(equivalents - chinese):
-                key = "".join(lazy_pinyin(gloss))
-                if PINYIN.fullmatch(key):
-                    stream.write(f"{gloss}\t{key}\n")
+            for gloss in sorted(equivalents):
+                if len(gloss) == 1 and gloss in chinese:
+                    continue
+                syllables = lazy_pinyin(gloss)
+                if len(syllables) == len(gloss) and all(PINYIN.fullmatch(s) for s in syllables):
+                    stream.write(f"{gloss}\t" + "'".join(syllables) + "\n")
 
 
 if __name__ == "__main__":

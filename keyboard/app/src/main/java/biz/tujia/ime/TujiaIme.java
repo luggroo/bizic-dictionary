@@ -640,6 +640,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                         updateCandidates();
                         toggleMore();
                     });
+            if (checked && (mode == SPELL || mode == HAN)) addChinesePronunciationSettings();
         }
         LinearLayout tools = menuRow(false);
         key(tools, "返回拼音", "返回拼音", 1, KeyLook.PRIMARY, false, () -> switchMode(typingMode));
@@ -730,6 +731,45 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             showIpaCandidates();
             toggleMore();
         });
+    }
+
+    private void addChinesePronunciationSettings() {
+        menuCaption("汉语输入");
+        KeyboardSettings.ChinesePronunciation selected = KeyboardSettings.chinesePronunciation(this);
+        LinearLayout variants = menuRow(false);
+        for (KeyboardSettings.ChinesePronunciation choice : KeyboardSettings.ChinesePronunciation.values()) {
+            key(variants, choice.label, choice.label, 1, KeyLook.TAB, selected == choice, () -> {
+                KeyboardSettings.setChinesePronunciation(this, choice);
+                refreshChineseSettings();
+            });
+        }
+        if (selected == KeyboardSettings.ChinesePronunciation.SOUTHWESTERN) {
+            menuCaption("例如 qihuan → 吃饭");
+        }
+        if (selected != KeyboardSettings.ChinesePronunciation.FUZZY) return;
+        String[] labels = {"f / hu", "zh / z", "ch / c", "sh / s", "n / l", "an / ang", "en / eng", "in / ing"};
+        int rules = KeyboardSettings.chineseFuzzyRules(this);
+        for (int i = 0; i < labels.length;) {
+            LinearLayout row = menuRow(false);
+            for (int column = 0; column < 2 && i < labels.length; column++, i++) {
+                String label = labels[i];
+                int rule = 1 << i;
+                boolean checked = (rules & rule) != 0;
+                key(row, (checked ? "☑ " : "☐ ") + label, label, 1, KeyLook.TAB, checked, () -> {
+                    KeyboardSettings.setChineseFuzzyRules(this, rules ^ rule);
+                    refreshChineseSettings();
+                });
+            }
+        }
+    }
+
+    private void refreshChineseSettings() {
+        int scrollY = moreScroll.getScrollY();
+        closeMore();
+        updateCandidates();
+        toggleMore();
+        ScrollView menu = moreScroll;
+        menu.post(() -> menu.scrollTo(0, scrollY));
     }
 
     private LinearLayout menuRow(boolean twoLines) {
@@ -2303,7 +2343,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private List<CandidateEngine.Candidate> typingMatches(CandidateEngine.Mode output) {
         List<CandidateEngine.Candidate> exact = engine.lookup(draft, output, orthography);
         if (!KeyboardSettings.chineseReverse(this)) return exact;
-        List<CandidateEngine.Candidate> reverse = engine.reverseChinese(draft, output, orthography, recentWords, false);
+        List<CandidateEngine.Candidate> reverse = engine.reverseChinese(draft, output, orthography, recentWords, false,
+                KeyboardSettings.chineseInputFlags(this));
         if (reverse.isEmpty()) return exact;
         // Give the best exact Tujia spelling priority when both routes match.
         int insert = 0;

@@ -244,7 +244,13 @@ body.keyboard-open #play {padding-bottom: 0}
 #wordOptions input {accent-color: var(--red); width: 16px; height: 16px; flex: none; margin: 0}
 #clearRememberedWords {margin-left: auto; min-height: 32px; padding: 2px 4px; font-size: .8rem; color: var(--quiet); text-decoration: underline; text-underline-offset: .18em}
 #rememberWordsHint {margin: 2px 0 0; color: var(--quiet); font: .75rem/1.4 var(--sans)}
-#inputSettings :is(button,input):focus-visible {outline: 2px solid var(--red); outline-offset: 2px}
+#wordOptions .chinese-pronunciation {flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center}
+#wordOptions .chinese-pronunciation[hidden], #wordOptions .chinese-fuzzy-options[hidden] {display:none}
+#chinesePronunciation {font: inherit; color: inherit; background: #fff; border: 1px solid var(--rule); border-radius: 6px; min-height: 30px; padding: 2px 5px}
+.chinese-input-example {color: var(--quiet); font-size: .78rem}
+.chinese-fuzzy-options {flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 12px}
+.chinese-fuzzy-options .word-option {white-space: nowrap}
+#inputSettings :is(button,input,select):focus-visible {outline: 2px solid var(--red); outline-offset: 2px}
 #raw.raw-choice {align-self: center; height: 28px; min-height: 28px; padding-inline: 4px; font-size: .8rem; color: var(--quiet); white-space: nowrap}
 @media(max-width: 480px){
   #inputSettings {padding: 7px 7px 6px; margin-bottom: 8px}

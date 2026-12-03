@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -8,6 +9,20 @@ namespace tujia {
 
 enum class Mode { Pinyin = 0, Han = 1, Handwriting = 2 };
 enum class Orthography { Ye = 0, Diacritic = 1 };
+// Reverse lookup only. Zero preserves the original reading and loan aliases.
+enum ChineseInput : uint32_t {
+    ChineseFHu = 1 << 0,
+    ChineseZhZ = 1 << 1,
+    ChineseChC = 1 << 2,
+    ChineseShS = 1 << 3,
+    ChineseNL = 1 << 4,
+    ChineseAnAng = 1 << 5,
+    ChineseEnEng = 1 << 6,
+    ChineseInIng = 1 << 7,
+    ChineseCustom = 1 << 8,
+    ChineseSouthwestern = 1 << 9,
+};
+
 enum class CandidateKind { Tujia = 0, Chinese = 1, Literal = 2, Punctuation = 3 };
 
 struct Candidate {
@@ -50,7 +65,7 @@ public:
                                   Orthography orthography = Orthography::Ye) const;
     // For typing, consume the complete draft. For handwriting, consume a Han suffix at the caret.
     std::vector<Candidate> reverseChinese(const std::string& input, Mode output, Orthography style,
-                                          const std::string& history, bool handwritten) const;
+                                          const std::string& history, bool handwritten, uint32_t chineseInput = 0) const;
     std::vector<Candidate> handwritingReadings(const std::string& han, Orthography style, const std::string& readings) const;
     std::vector<Candidate> spellingOnSpace(const std::string& input, Orthography style) const;
 

@@ -85,7 +85,7 @@ Java_biz_tujia_ime_NativeCore_freeLexicon(JNIEnv*, jclass, jlong handle) {
 }
 
 extern "C" JNIEXPORT jobjectArray JNICALL
-Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArray raw, jint mode, jint orthography, jint operation, jbyteArray history) {
+Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArray raw, jint mode, jint orthography, jint operation, jbyteArray history, jint chineseInput) {
     return guarded<jobjectArray>(env, CALL_ERROR, [&]() -> jobjectArray {
         const auto lexicon = model<tujia::Lexicon>(handle);
         const auto input = bytes(env, raw);
@@ -103,7 +103,8 @@ Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArr
             case 8: found = lexicon->handwrittenWords(input, form, style, true); break;
             case 9: found = lexicon->handwritingReadings(input, style, bytes(env, history)); break;
             case 7: found = lexicon->spellingOnSpace(input, style); break;
-            case 10: case 11: found = lexicon->reverseChinese(input, form, style, bytes(env, history), operation == 11); break;
+            case 10: case 11: found = lexicon->reverseChinese(input, form, style, bytes(env, history), operation == 11,
+                                                            static_cast<uint32_t>(chineseInput)); break;
             default: throw std::invalid_argument("Unknown candidate operation");
         }
         jclass item = env->FindClass("biz/tujia/ime/CandidateEngine$Candidate");
