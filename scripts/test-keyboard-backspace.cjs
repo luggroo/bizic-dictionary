@@ -305,7 +305,6 @@ async function exercise(browser, url, mobile) {
     }],
     ['Han output supports deleting a partial draft and then committed characters', async () => {
       await seed('');
-      await click('#kbMore');
       await click('#menuHan');
       for (const letter of 'bizikaa') await virtualLetter(letter);
       await back();
@@ -317,7 +316,6 @@ async function exercise(browser, url, mobile) {
     }],
     ['committing a prefix leaves the suffix ready for Backspace', async () => {
       await seed('');
-      await click('#kbMore');
       await click('#menuHan');
       await draft.fill('marmardiexhxif');
       await activate(candidates.filter({ hasText: '麻麻爹' }).first());
@@ -334,7 +332,6 @@ async function exercise(browser, url, mobile) {
     }],
     ['Ye spelling accepts alternating Backspace controls after candidate commit', async () => {
       await seed('');
-      await click('#kbMore');
       await click('#menuSpell');
       await draft.fill('bizika');
       await activate(candidates.filter({ hasText: '土家族' }).first());
@@ -345,7 +342,6 @@ async function exercise(browser, url, mobile) {
     }],
     ['a bracketed two-character spelling deletes as one syllable', async () => {
       await seed('甲乙', 1);
-      await click('#kbMore');
       await click('#menuHan');
       await draft.fill('kir');
       await activateCandidate('˻克移˼');

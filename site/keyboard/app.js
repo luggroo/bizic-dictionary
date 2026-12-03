@@ -27,9 +27,9 @@ try{
 function spelling(e){return (demoSpelling || orthography)==='diacritic'?e.diacritic:e.word}
 const exampleWord=wordById.get('xu213-1-3');
 const outputChoices=[
-  {form:'ye',name:'用叶氏拼音',sample:exampleWord.word,menuId:'menuSpell'},
-  {form:'diacritic',name:'用带调号拼音',sample:exampleWord.diacritic,menuId:'menuMarked'},
-  {form:'han',name:'用汉字谐音',sample:exampleWord.recommended,menuId:'menuHan'}
+  {form:'ye',name:'叶氏拼音',sample:exampleWord.word,menuId:'menuSpell'},
+  {form:'diacritic',name:'带调号拼音',sample:exampleWord.diacritic,menuId:'menuMarked'},
+  {form:'han',name:'汉字谐音',sample:exampleWord.recommended,menuId:'menuHan'}
 ];
 const draft=$('draft'), output=$('result'), canvas=$('canvas');
 installNoteEditor(output);
@@ -74,12 +74,8 @@ function fitVisibleViewport(){
 }
 window.visualViewport?.addEventListener('resize',fitVisibleViewport);
 window.visualViewport?.addEventListener('scroll',fitVisibleViewport);
-function setMore(open){
-  $('kbMorePanel').hidden=!open;
-  $('kbMore').setAttribute('aria-expanded',String(open));
-}
 function keyboardOpen(open){
-  if(!open){setMore(false);clearTimeout(handTimer);inkRevision++}
+  if(!open){clearTimeout(handTimer);inkRevision++}
   if(open){fitVisibleViewport();sizeDesktopDock();$('formLookup').hidden=true}
   $('keyboardPanel').hidden=!open;
   document.body.classList.toggle('keyboard-open',open);
@@ -90,7 +86,7 @@ output.setAttribute('inputmode','none');
 output.onfocus=output.onclick=()=>{keyboardOpen(true);candidates()};
 $('hideKeyboard').onclick=()=>{takeOver();keyboardOpen(false);output.blur()};
 function choose(i,scroll=false){
-  setMore(false);
+
   if(i!==2){clearTimeout(handTimer);inkRevision++;handSession=null}
   mode=i;
   if(i<2 && !demoActive)typingMode=i;
@@ -98,20 +94,20 @@ function choose(i,scroll=false){
   if(scroll)keyboardOpen(true);
   if(scroll && matchMedia('(max-width:800px)').matches)$('play').scrollIntoView({block:'start'});
 }
-function selectOutput(form,where){
+function selectOutput(form){
   if(demoActive)takeOver();
-  const han=form==='han',hand=mode===2 && where!=='typing';
+  const han=form==='han',hand=mode===2;
   if(!han)orthography=form;
-  if(!hand || where==='settings')typingMode=han?1:0;
-  if(hand || where==='settings')handHan=han;
+  if(!hand)typingMode=han?1:0;
+  if(hand)handHan=han;
   try{
     localStorage.setItem('tujia-orthography',orthography);
-    if(!hand || where==='settings')localStorage.setItem('tujia-typing-output',han?'han':'spelling');
-    if(hand || where==='settings')localStorage.setItem('tujia-hand-output',han?'han':'spelling');
+    if(!hand)localStorage.setItem('tujia-typing-output',han?'han':'spelling');
+    if(hand)localStorage.setItem('tujia-hand-output',han?'han':'spelling');
   }catch{}
   if(hand){
-    clearTimeout(handTimer);inkRevision++;handSession=null;strokes=[];glyphButtons();setMore(false);render();
-  }else choose(typingMode,where==='typing');
+    clearTimeout(handTimer);inkRevision++;handSession=null;strokes=[];glyphButtons();render();
+  }else choose(typingMode);
 }
 const learnedKey='tujia-site-learned-words-v1';
 let learningEnabled=true;try{learningEnabled=localStorage.getItem('tujia-site-learning')!=='off'}catch{}
@@ -130,29 +126,26 @@ function learnedChoices(value){
 }
 $('typeMode').onclick=()=>choose(typingMode);
 $('handMode').onclick=()=>choose(2);
-addOutputChoices($('menuOutputs'),form=>selectOutput(form,'keyboard'));
-addOutputChoices($('typingOutputs'),form=>selectOutput(form,'typing'));
-addOutputChoices($('orthography'),form=>selectOutput(form,'settings'));
-$('menuBackToTyping').onclick=()=>choose(typingMode);
-$('kbMore').onclick=()=>setMore($('kbMorePanel').hidden);
-const learningControls=node('div','','site-learning-controls'),learningLabel=node('label',''),learningToggle=document.createElement('input');
-learningToggle.type='checkbox';learningToggle.checked=learningEnabled;learningLabel.append(learningToggle,document.createTextNode('学习个人词语'));
+addOutputChoices($('menuOutputs'),selectOutput);
+const learningControls=$('wordOptions'),learningLabel=node('label','','word-option'),learningToggle=document.createElement('input');
+learningToggle.type='checkbox';learningToggle.id='rememberWords';learningToggle.checked=learningEnabled;
+learningToggle.setAttribute('aria-describedby','rememberWordsHint');
+learningLabel.append(learningToggle,node('span','记住我的常用词'));
 learningToggle.onchange=()=>{learningEnabled=learningToggle.checked;try{localStorage.setItem('tujia-site-learning',learningEnabled?'on':'off')}catch{}candidates()};
-const clearLearned=button('清除个人词库',()=>{learned=[];endingFrequency={};try{localStorage.removeItem(learnedKey);localStorage.removeItem(endingFrequencyKey)}catch{}candidates()});
-const chineseLabel=node('label',''),chineseToggle=document.createElement('input');
-chineseToggle.type='checkbox';chineseToggle.checked=chineseLookupEnabled;
-chineseLabel.append(chineseToggle,document.createTextNode('打汉语出土家语'));
+const clearLearned=button('清除用词记录',()=>{
+  const message=document.documentElement.lang==='en'?'Clear your saved word and selection history in this browser?':'清除这个浏览器中的用词记录？';
+  if(!window.confirm(message))return;
+  learned=[];endingFrequency={};
+  try{localStorage.removeItem(learnedKey);localStorage.removeItem(endingFrequencyKey)}catch{}
+  candidates();
+});
+clearLearned.type='button';clearLearned.id='clearRememberedWords';
+const chineseLabel=node('label','','word-option'),chineseToggle=document.createElement('input');
+chineseLabel.id='chineseLookupOption';
+chineseToggle.type='checkbox';chineseToggle.id='chineseLookup';chineseToggle.checked=chineseLookupEnabled;
+chineseLabel.append(chineseToggle,node('span','打汉语出土家语'));
 chineseToggle.onchange=()=>{chineseLookupEnabled=chineseToggle.checked;try{localStorage.setItem('tujia-site-chinese-lookup',chineseLookupEnabled?'on':'off')}catch{}candidates()};
-learningControls.append(chineseLabel,learningLabel,clearLearned);$('kbMorePanel').append(learningControls);
-
-document.addEventListener('pointerdown',event=>{
-  if(!event.target.closest('#kbMore,#kbMorePanel'))setMore(false);
-});
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && !$('kbMorePanel').hidden){
-    event.preventDefault();setMore(false);$('kbMore').focus({preventScroll:true});
-  }
-});
+learningControls.append(chineseLabel,learningLabel,clearLearned);
 function render(){
   const selected=mode;
   $('demoHand').setAttribute('aria-pressed',selected===2);
@@ -170,12 +163,11 @@ function render(){
   $('handMode').setAttribute('aria-pressed',String(selected===2)); $('ipaMode').setAttribute('aria-pressed',String(selected===3));
   const han=mode===2?handHan:mode===1;
   const active=han?'han':demoSpelling||orthography;
-  markOutput($('menuOutputs'),active);
-  markOutput($('orthography'),active);
-  markOutput($('typingOutputs'),selected<2?active:null);
+  markOutput($('menuOutputs'),mode===3?null:active);
+  $('outputOptions').hidden=mode===3;
+  $('chineseLookupOption').hidden=mode===3;
   $('keys').hidden=mode===2||mode===3; $('ipaKeys').hidden=mode!==3; $('hand').hidden=mode!==2;
   $('keyboardPanel').classList.toggle('ipa-mode',mode===3);
-  $('menuOutputs').hidden=mode===3;
   $('raw').hidden=true;
   $('inputDock').classList.toggle('ipa-mode',mode===3);
   $('toneKeys').hidden=!(mode===1 || mode===0 && (demoSpelling||orthography)==='diacritic');
@@ -791,7 +783,7 @@ draft.onkeydown=e=>{
   if(!draft.value){submit(e.key==='Enter'?'\n':' ');return}
   if(firstCommit)firstCommit();else if(mode!==1)submit(draft.value);
 };
-$('raw').onclick=()=>{setMore(false);submit(draft.value)};
+$('raw').onclick=()=>{submit(draft.value)};
 output.addEventListener('keydown',event=>{
   if(event.isComposing||event.ctrlKey||event.metaKey||event.altKey||mode===2)return;
   if(mode===3 ? !(window.keyboardIPA?.acceptsKey(event.key)||/^[\p{Script=Latin}\p{M}¹²³⁴⁵'’-]$/u.test(event.key)) : !/^[A-Za-z'āáǎàēéěèīíǐìōóǒòūúǔù]$/u.test(event.key))return;
@@ -977,7 +969,8 @@ $('showScene').onclick=()=>{
 };
 
 $('tryForms').onclick=()=>{
-  restoreManual();choose(typingMode,true);change(exampleWord.plain);setMore(true);
+  restoreManual();choose(typingMode,true);change(exampleWord.plain);
+  $('menuOutputs').scrollIntoView({block:'nearest'});
   $('playStatus').textContent='选一种写法，再点「土家族」下面的词';
 };
 
@@ -1067,7 +1060,7 @@ $('pause').onclick=()=>{
 };
 $('take').onclick=()=>{takeOver();choose(typingMode);keyboardOpen(true);draft.focus()};
 function handleManual(e){
-  if(!demoActive || e.target.closest('.transport,.demo-select,#settingsPanel,#openSettings,#kbSettings'))return;
+  if(!demoActive || e.target.closest('.transport,.demo-select'))return;
   takeOver();
 }
 document.addEventListener('pointerdown',handleManual,true);
@@ -1079,18 +1072,6 @@ function switchPlayback(han,tones=false){
   $('demoTone').setAttribute('aria-pressed',tones);
   startPlayback();
 }
-const settings=$('settingsPanel');
-let resumeAfterSettings=false;
-$('kbSettings').onclick=$('openSettings').onclick=()=>{
-  setMore(false);
-  resumeAfterSettings=playing;
-  clearTimeout(timer);playing=false;mark(null);
-  if(settings.showModal)settings.showModal();else settings.setAttribute('open','');
-};
-settings.addEventListener('close',()=>{
-  if(resumeAfterSettings && demoActive){playing=true;if(phase==='commit')phase='review';schedule(300)}
-  resumeAfterSettings=false;
-});
 $('demoHand').onclick=()=>{restoreManual();handHan=false;choose(2);keyboardOpen(true);
   updateTransport('写一个记音字，停笔可输入拼写','播放山歌')};
 $('demoHan').onclick=()=>switchPlayback(true);

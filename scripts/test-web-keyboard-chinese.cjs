@@ -58,10 +58,21 @@ async function run(browser,mobile){
     assert.deepEqual(diversity.qualified,['clothes','hole','again']);
     assert.deepEqual(diversity.parts,['走','跑(奔跑、逃跑)','逃']);
     let cs=await fill('keai');assert(cs.some(c=>c.form==='rè'),'可爱');
-    await page.locator('#kbMore').click();
-    const toggle=page.locator('label').filter({hasText:'打汉语出土家语'}).locator('input');
+    const toggle=page.locator('#chineseLookup');
+    assert(await toggle.isVisible());
+    assert(await page.locator('#rememberWords').isVisible());
+    assert.equal(await page.locator('#inputSettings').evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById('result').getBoundingClientRect().top),true);
+    assert.equal(await page.locator('#menuMarked').getAttribute('aria-pressed'),'true');
+    await page.locator('#menuSpell').click();
+    assert.equal(await page.locator('#menuSpell').getAttribute('aria-pressed'),'true');
+    await page.locator('#menuMarked').click();
+    const learning=page.locator('#rememberWords');
+    await learning.uncheck();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('tujia-site-learning')),'off');
+    await learning.check();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('tujia-site-learning')),'on');
     await toggle.uncheck();cs=await choices();assert(!cs.some(c=>c.form==='rè'));
-    await toggle.check();await page.locator('#kbMore').click();
+    await toggle.check();
     for(const [input,form,gloss] of [
       ['chile','gá-lie','吃了'],['yaochile','gá-hu','要吃了'],
       ['zhengzaichi','gá-la','正在吃'],['zaichi','gá-la','在吃'],

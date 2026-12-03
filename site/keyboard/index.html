@@ -77,15 +77,10 @@ h1 span {display:block;color:var(--red)}
 .liveDraft input:focus-visible {outline:0}
 #hideKeyboard .buttonLabel {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #hideKeyboard::after {margin:0;width:8px;height:8px}
-#kbMore,#hideKeyboard {color:#65564a;font-size:0.9375rem}
+#hideKeyboard {color:#65564a;font-size:0.9375rem}
 #hideKeyboard::after {content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin-left:5px}
-#kbMore[aria-expanded=true] {color:var(--red)}
-#kbMorePanel {position:absolute;z-index:4;top:var(--tools-height);inset-inline:0;background:#fff8ed;box-shadow:0 9px 18px -14px #482a15;padding:8px 12px;border-bottom:1px solid #c6a58a}
-#kbMorePanel .otherMenu {display:grid;grid-template-columns:1fr 1fr}
-#kbMorePanel .outputMenu {border-bottom:1px solid var(--key-rule)}
-#kbMorePanel button {min-height:45px;text-align:left;padding:3px 10px;font:560 1rem/1.25 var(--sans)}
 .outputMenu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-.outputMenu .formChoice,#kbMorePanel .formChoice {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;min-width:0;min-height:3.8em;padding:.35em .06em .55em;text-align:center;font:600 1rem/1.22 var(--sans);color:#392b27;overflow-wrap:anywhere}
+.outputMenu .formChoice {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;min-width:0;min-height:3.8em;padding:.35em .06em .55em;text-align:center;font:600 1rem/1.22 var(--sans);color:#392b27;overflow-wrap:anywhere}
 .formChoice {container-type:inline-size}
 .formChoice .sample {font-size:min(.86em,20cqi);font-weight:500;color:#625e5b}
 .formChoice>span {max-width:100%;font-size:min(1em,30cqi)}
@@ -170,7 +165,6 @@ dialog {width:min(calc(100% - 32px),390px);border:0;border-top:3px solid var(--r
 dialog::backdrop {background:#2f28245e}
 dialog h2 {font:600 1.6875rem var(--serif);margin-bottom:17px}
 dialog .outputMenu {margin:8px 0 14px}
-#closeSettings {background:var(--red);color:white;padding:0 21px;min-height:43px;margin-top:19px}
 @media (prefers-reduced-motion:no-preference) {
   .keyboard-open #keyboardPanel {animation:dock-arrive .16s ease-out}
   @keyframes dock-arrive {from {opacity:.78;transform:translateY(7px)} to {opacity:1;transform:translateY(0)}}
@@ -239,9 +233,8 @@ dialog .outputMenu {margin:8px 0 14px}
 }
 .kb {--sans:system-ui,sans-serif;--tools-height:inherit;container-type:inline-size;padding-inline:5px;font-family:var(--sans)}
 .kbhead {height:var(--tools-height)}
-.kbhead button,#kbMore,#hideKeyboard {font-size:.9375rem}
+.kbhead button,#hideKeyboard {font-size:.9375rem}
 .liveDraft input {font-size:1rem}
-#kbMorePanel button {font-size:1rem;min-height:max(44px,1.8rem)}
 .candidateBar {height:var(--candidate-height)}
 .word small {font-size:.875rem;line-height:1.12}
 .word strong {font-size:1.1875rem;line-height:1.13}
@@ -278,8 +271,7 @@ dialog .outputMenu {margin:8px 0 14px}
     --candidate-height:clamp(37px,2.7rem,69px);
     --key-lines-height:clamp(80px,29svh,136px);
   }
-  .kbhead button,#kbMorePanel button {font-size:.875rem}
-  #kbMorePanel button {min-height:32px}
+  .kbhead button {font-size:.875rem}
   .key {font-size:min(1.1875rem,6.4svh)}
 }
 #candidateReading {font-family:system-ui,sans-serif;overflow-wrap:anywhere}
@@ -304,7 +296,6 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
 #inputDock{width:100%!important;position:static!important;max-height:none!important}
 .paper{height:220px;position:relative}.paper:has(#preeditPreview:not([hidden])) #result:empty::before{content:""}#preeditPreview{position:absolute;z-index:2;pointer-events:none;white-space:pre;overflow:hidden;max-width:85%;background:#fffdf8;color:#8c301c;text-decoration:underline;font:500 1.5625rem/1.57 var(--serif)}.kb{height:355px}#ipaKeys{min-height:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;border-top:1px solid var(--key-rule);position:relative}
 .ipa-settings{display:flex;gap:14px;align-items:center;padding:5px 10px;font-size:.9rem}.ipa-settings label{display:flex;gap:4px;align-items:center}.ipa-popup{position:absolute;z-index:8;bottom:42px;left:2%;right:2%;display:flex;flex-wrap:wrap;padding:5px;background:#fffaf1;box-shadow:0 2px 10px #35241e55}.ipa-popup button{min-width:42px;min-height:42px;font-size:1.2rem;text-align:center}
-.site-learning-controls{display:flex;gap:16px;align-items:center;padding:6px 10px;font-size:.9rem}.site-learning-controls label{display:flex;align-items:center;gap:5px}.site-learning-controls button{font-size:.9rem!important}
 #voicePanel{margin-top:18px;padding:18px;background:#f9f6ef;border:1px solid #ded5c6;border-radius:8px}#voicePanel h2{font-size:1.12rem}#voicePanel h3{font-size:.95rem;margin-top:12px}.voice-notice,#voiceStatus{color:#645e55;font-size:.86rem}.voice-actions,#voiceMatches{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.voice-actions button,.voice-upload,#voiceInsert,#voiceMatches button{border:1px solid #cfbba5;background:white;border-radius:6px;padding:8px 12px}.voice-upload input{position:absolute;width:1px;height:1px;opacity:0}#voiceAudio,#voiceSpeechAudio{width:100%;max-width:400px}#voiceSpeak{border:1px solid #cfbba5;background:white;border-radius:6px;padding:8px 12px}#voiceRaw{font-size:1.2rem;overflow-wrap:anywhere}#voiceMatches button span{display:block;color:#645e55;font-size:.8rem}
 /* Individual key caps for both spelling and IPA layouts. */
 #keys .row,#ipaKeys .row{gap:4px;padding:2px 1px}
@@ -313,7 +304,7 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
 #keys .tone-hint.down{bottom:0}
 #toneKeys .tone-key,.ipa-popup button{border:1px solid #d6bda5}
 @media(max-width:800px){body.keyboard-open #inputDock{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-height:none!important}.workspace{padding:0!important}.paper{height:190px}.kb{height:340px}}
-</style><link rel="stylesheet" href="layout.css?v=handwriting-pad-1"></head>
+</style><link rel="stylesheet" href="layout.css?v=inline-settings-1"></head>
 <body>
 <header class="mast">
   <a class="brand" href="#play"><span class="brand-mark" aria-hidden="true"></span>土家语输入法</a>
@@ -342,18 +333,21 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
       <div id="art" hidden aria-hidden="true"></div>
     </section>
     <section id="play" aria-labelledby="note-heading">
-      <div class="panelhead"><h2 id="note-heading">记事本</h2><button id="copyNote" type="button">复制</button><button id="openSettings" aria-haspopup="dialog">输出设置</button></div>
+      <section id="inputSettings" aria-label="输入设置">
+        <div id="outputOptions">
+          <h2 id="outputTitle">输出形式</h2>
+          <div class="outputMenu" id="menuOutputs" role="group" aria-labelledby="outputTitle"></div>
+        </div>
+        <div id="wordOptions" role="group" aria-label="选词设置"></div>
+        <p id="rememberWordsHint">同一词选用两次后优先推荐，仅保存在本浏览器。</p>
+      </section>
+      <div class="panelhead"><h2 id="note-heading">记事本</h2><button id="copyNote" type="button">复制</button></div>
       <div id="inputDock"><div class="paper"><span id="notebook-title">输入</span><div class="note-body"><div id="result" role="textbox" contenteditable="true" aria-multiline="true" tabindex="0" aria-label="记事本正文" aria-describedby="notebook-title" data-placeholder="在这里输入土家语…"></div><div id="preeditPreview" aria-hidden="true" hidden></div></div><div class="editorFoot"><small id="count">0 字符</small><button id="noteBackspace" type="button" aria-label="退格">⌫</button></div></div><div class="kb" id="keyboardPanel" hidden><div class="kbhead">
           <div class="inputModes" role="group" aria-label="输入方式"><button id="typeMode" type="button" aria-label="拼音"><span class="toolbar-icon" aria-hidden="true">Aa</span>拼音</button><button id="handMode" type="button" aria-label="手写"><span class="toolbar-icon" aria-hidden="true">✎</span>手写</button><button id="ipaMode" type="button" aria-label="音标"><span class="toolbar-icon" aria-hidden="true">ɤ³⁵</span>音标</button></div>
           <div class="liveDraft" id="draftBar"><input id="draft" aria-label="输入草稿" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" dir="auto"></div>
-          <button id="kbMore" type="button" aria-label="设置" aria-controls="kbMorePanel" aria-expanded="false"><span class="toolbar-icon" aria-hidden="true">⚙</span>设置</button>
           <button id="hideKeyboard" type="button" aria-label="收起土家语键盘"><span class="buttonLabel">收起</span></button>
         </div>
-        <div id="kbMorePanel" role="group" aria-label="键盘设置" hidden>
-          <div class="outputMenu" id="menuOutputs" role="group" aria-label="输出形式"></div>
-          <div class="otherMenu"><button id="menuBackToTyping" type="button">返回拼音</button><button id="kbSettings" type="button" aria-haspopup="dialog">更多设置</button></div>
-          <button id="raw" type="button" hidden>用原拼写</button>
-        </div>
+        <button id="raw" class="raw-choice" type="button" hidden>用原拼写</button>
         <div id="typing"><div class="candidateBar"><button id="previousCandidates" aria-label="上一页候选">‹</button><div class="candidates" id="candidates" aria-live="polite"></div><button id="nextCandidates" aria-label="下一页候选">›</button></div><div id="keys"><div id="toneKeys" role="group" aria-label="声调" hidden></div></div><div id="ipaKeys" hidden></div><div id="hand" hidden><div class="pad"><canvas id="canvas" aria-label="手写区域"></canvas></div><div class="tools"><button id="moreForms">关联词</button><button id="undo">撤一笔</button><button id="reset">重写</button></div><div id="han" class="candidates" role="group" aria-label="选择手写示例字"></div></div></div></div></div>
       <section id="voicePanel" aria-labelledby="voiceTitle"><h2 id="voiceTitle">北部土家语语音输入</h2><p>录音或上传短音频，识别为国际音标。</p><p class="voice-notice">开始识别时，音频会发送至 TujiaNLP 的在线服务。</p>
         <div class="voice-recorder">
@@ -375,7 +369,7 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
   </div>
   <div class="references">
     <aside class="reference-tools">
-      <section aria-labelledby="modes-heading"><h2 id="modes-heading">输入方式</h2><div id="typingOutputs" class="outputMenu" role="group" aria-label="拼音输出形式"></div><div class="choices" id="choices"></div></section>
+      <section aria-labelledby="modes-heading"><h2 id="modes-heading">输入方式</h2><div class="choices" id="choices"></div></section>
     </aside>
     <section id="library" aria-labelledby="library-heading">
       <h2 id="library-heading">毕兹学堂试用词表</h2>
@@ -396,4 +390,4 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
   <h2 id="readForm"></h2><div id="readMeaning"></div><div id="readEdits"></div>
   <div id="readOutputs" class="outputMenu" role="group" aria-label="将这个词写成" hidden></div>
   <div class="readActions"><button id="readBack" type="button">返回候选</button><button id="readChoose" type="button">输入这个词</button></div>
-</dialog><dialog id="settingsPanel" aria-labelledby="outputTitle"><form method="dialog"><h2 id="outputTitle">输出形式</h2><div id="orthography" class="outputMenu" role="group" aria-labelledby="outputTitle"></div><p class="sub">点调号键给当前音节加调。</p><button id="closeSettings" value="done">完成</button></form></dialog><script src="words.js"></script><script src="story-words.js"></script><script src="engine-data.js?v=85198e793f7494a7"></script><script src="core-runtime.js"></script><script src="notepad.js?v=backspace-1"></script><script src="verb-endings.js"></script><script src="app.js?v=handwriting-pad-1"></script><script src="ipa.js?v=backspace-1"></script><script src="voice.js?v=phonology-3"></script><script src="i18n.js?v=chinese-lookup-1"></script></body></html>
+</dialog><script src="words.js"></script><script src="story-words.js"></script><script src="engine-data.js?v=85198e793f7494a7"></script><script src="core-runtime.js"></script><script src="notepad.js?v=backspace-1"></script><script src="verb-endings.js"></script><script src="app.js?v=inline-settings-1"></script><script src="ipa.js?v=backspace-1"></script><script src="voice.js?v=phonology-3"></script><script src="i18n.js?v=inline-settings-1"></script></body></html>
