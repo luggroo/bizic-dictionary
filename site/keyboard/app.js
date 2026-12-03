@@ -4,14 +4,28 @@ const wordById=new Map(allWords.map(w=>[w.id,w]));
 const core=openTujiaCore(tujiaCoreData);
 const webCandidatePolicy=createWebCandidatePolicy(tujiaCoreData.words,tujiaCoreData.glosses,mandarinAlternateReadings);
 function reverseTypingCandidates(value,outputMode,style,ids,handwritten){
-  const original=core.reverseChinese(value,outputMode,style,ids,handwritten);
-  return handwritten?original:webCandidatePolicy.reverse(value,outputMode,style,original);
+  if(!handwritten&&!chineseMandarin&&!chineseSouthwestern)return [];
+  const flags=(chineseSouthwestern?512:0)|(chineseMandarin?256|chineseFuzzyRules:1024);
+  const original=core.reverseChinese(value,outputMode,style,ids,handwritten,handwritten?0:flags);
+  return handwritten||!chineseMandarin?original:webCandidatePolicy.reverse(value,outputMode,style,original);
 }
 const verbEndings=createVerbEndings(tujiaCoreData.verbHosts);
 const endingFrequencyKey='tujia-site-ending-frequency-v1';
 let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
+// The order matches the ChineseInput flags in the shared engine.
+const chineseFuzzyPairs=[['f / hu',1],['z / c / s = zh / ch / sh',14],['n / l',16],['an / ang',32],['en / eng',64],['in / ing',128]];
+const chineseModeKey='tujia-site-chinese-pronunciation', chineseFuzzyKey='tujia-site-chinese-fuzzy-rules';
+const chineseMandarinKey='tujia-site-chinese-mandarin', chineseSouthwesternKey='tujia-site-chinese-southwestern';
+let chineseMandarin=true, chineseSouthwestern=true, chineseFuzzyRules=0;
 try {
   chineseLookupEnabled=localStorage.getItem('tujia-site-chinese-lookup')!=='off';
+  const storedMode=localStorage.getItem(chineseModeKey);
+  chineseMandarin=localStorage.getItem(chineseMandarinKey)!=='off';
+  chineseSouthwestern=localStorage.getItem(chineseSouthwesternKey)!=='off';
+  const savedRules=localStorage.getItem(chineseFuzzyKey);
+  chineseFuzzyRules=savedRules!==null?Number(savedRules)&255:0;
+  if(storedMode && storedMode!=='fuzzy' && localStorage.getItem(chineseMandarinKey)===null)chineseFuzzyRules=0;
+  if(chineseFuzzyRules&14)chineseFuzzyRules|=14;
   endingFrequency=JSON.parse(localStorage.getItem(endingFrequencyKey)||'{}');
 } catch {}
 for(const row of tujiaCoreData.words.split('\n')){
@@ -149,8 +163,59 @@ const chineseLabel=node('label','','word-option'),chineseToggle=document.createE
 chineseLabel.id='chineseLookupOption';
 chineseToggle.type='checkbox';chineseToggle.id='chineseLookup';chineseToggle.checked=chineseLookupEnabled;
 chineseLabel.append(chineseToggle,node('span','打汉语出土家语'));
-chineseToggle.onchange=()=>{chineseLookupEnabled=chineseToggle.checked;try{localStorage.setItem('tujia-site-chinese-lookup',chineseLookupEnabled?'on':'off')}catch{}candidates()};
-learningControls.append(chineseLabel,learningLabel,clearLearned);
+const chineseInputDialog=$('chineseInputDialog');
+const pronunciationButton=button('汉语输入设置',()=>chineseInputDialog.showModal());
+pronunciationButton.id='chineseInputSettings';
+pronunciationButton.setAttribute('aria-haspopup','dialog');
+pronunciationButton.setAttribute('aria-controls',chineseInputDialog.id);
+const pronunciationLabel=node('label','','word-option chinese-pronunciation');
+const mandarinToggle=document.createElement('input');
+mandarinToggle.type='checkbox';mandarinToggle.id='chineseMandarin';mandarinToggle.checked=chineseMandarin;
+pronunciationLabel.append(mandarinToggle,node('span','普通话'));
+const fuzzyTitle=node('div','模糊音','chinese-fuzzy-title');
+const southwesternLabel=node('label','','word-option chinese-pronunciation');
+const southwesternToggle=document.createElement('input');
+southwesternToggle.type='checkbox';southwesternToggle.id='chineseSouthwestern';southwesternToggle.checked=chineseSouthwestern;
+southwesternLabel.append(southwesternToggle,node('span','西南官话'));
+const regionalExample=node('span','例如 qihuan → 吃饭','chinese-input-example');
+const fuzzyOptions=node('div','','chinese-fuzzy-options');
+fuzzyOptions.setAttribute('role','group');fuzzyOptions.setAttribute('aria-label','模糊音');
+for(const [pair,rule] of chineseFuzzyPairs){
+  const label=node('label','','word-option'), box=document.createElement('input');
+  box.type='checkbox';box.checked=!!(chineseFuzzyRules&rule);box.disabled=!chineseMandarin;
+  box.onchange=()=>{
+    chineseFuzzyRules=box.checked?chineseFuzzyRules|rule:chineseFuzzyRules&~rule;
+    try{localStorage.setItem(chineseFuzzyKey,String(chineseFuzzyRules))}catch{}
+    candidates();
+  };
+  label.append(box,node('span',pair));fuzzyOptions.append(label);
+}
+$('chineseInputOptions').append(pronunciationLabel,fuzzyTitle,fuzzyOptions,southwesternLabel,regionalExample);
+function showChinesePronunciation(){
+  pronunciationButton.hidden=mode>=2||!chineseLookupEnabled;
+  if(pronunciationButton.hidden&&chineseInputDialog.open)chineseInputDialog.close();
+  for(const input of fuzzyOptions.querySelectorAll('input'))input.disabled=!chineseMandarin;
+}
+mandarinToggle.onchange=()=>{
+  chineseMandarin=mandarinToggle.checked;
+  try{localStorage.setItem(chineseMandarinKey,chineseMandarin?'on':'off')}catch{}
+  showChinesePronunciation();candidates();
+};
+southwesternToggle.onchange=()=>{
+  chineseSouthwestern=southwesternToggle.checked;
+  try{localStorage.setItem(chineseSouthwesternKey,chineseSouthwestern?'on':'off')}catch{}
+  candidates();
+};
+chineseToggle.onchange=()=>{
+  chineseLookupEnabled=chineseToggle.checked;
+  try{localStorage.setItem('tujia-site-chinese-lookup',chineseLookupEnabled?'on':'off')}catch{}
+  showChinesePronunciation();candidates();
+};
+const chineseControls=node('div','','word-option-group');
+chineseControls.append(chineseLabel,pronunciationButton);
+const rememberedControls=node('div','','word-option-group remembered-word-controls');
+rememberedControls.append(learningLabel,clearLearned);
+learningControls.append(chineseControls,rememberedControls);
 function render(){
   const selected=mode;
   $('demoHand').setAttribute('aria-pressed',selected===2);
@@ -171,6 +236,7 @@ function render(){
   markOutput($('menuOutputs'),mode===3?null:active);
   $('outputOptions').hidden=mode===3;
   $('chineseLookupOption').hidden=mode===3;
+  showChinesePronunciation();
   $('keys').hidden=mode===2||mode===3; $('ipaKeys').hidden=mode!==3; $('hand').hidden=mode!==2;
   $('keyboardPanel').classList.toggle('ipa-mode',mode===3);
   $('raw').hidden=true;

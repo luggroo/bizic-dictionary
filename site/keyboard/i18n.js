@@ -5,6 +5,7 @@
   '上一页候选':'Previous candidates','下一页候选':'Next candidates','输入草稿':'Composition','记事本正文':'Notepad',
   '叶氏拼音':'Ye romanization','带调号拼音':'Tone-marked spelling','汉字谐音':'Chinese characters',
   '输出形式':'Output form','更多设置':'More settings','返回拼音':'Back to typing','完成':'Done','打汉语出土家语':'Type Chinese for Tujia',
+  '汉语输入设置':'Chinese input settings','汉语输入':'Chinese pronunciation','普通话':'Mandarin','模糊音':'Fuzzy pinyin','西南官话':'Southwestern Mandarin','例如 qihuan → 吃饭':'Example: qihuan → 吃饭 (eat a meal)',
   '点调号键给当前音节加调。':'Tap a tone key to mark the current syllable.','空格':'Space','退格':'Backspace','词库用于补全。灰字表示所选方言中少见或未见记录的音，仍可输入。':'The dictionary supplies suggestions. Gray keys are rare or unattested in the selected variety and can still be used.','北部':'Northern','南部':'Southern',
   '音标补全：':'IPA suggestions:','北部土家语语音输入':'Northern Tujia voice input',
   '语音识别来源':'Speech recognition source','土家语模型项目':'Tujia language model project',

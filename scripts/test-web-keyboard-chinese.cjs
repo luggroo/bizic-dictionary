@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
   if(!file.startsWith(root+path.sep))return res.writeHead(403).end();
   try {
     const data=fs.existsSync(file)?fs.readFileSync(file):zlib.gunzipSync(fs.readFileSync(file+'.gz'));
-    res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':'application/octet-stream'}).end(data);
+    res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':'application/octet-stream'}).end(data);
   }catch{return res.writeHead(404).end();}
 });
 async function run(browser,mobile){
@@ -82,6 +82,9 @@ async function run(browser,mobile){
     const toggle=page.locator('#chineseLookup');
     assert(await toggle.isVisible());
     assert(await page.locator('#rememberWords').isVisible());
+    const wordSettingsRight=await page.locator('#wordOptions').evaluate(el=>
+      el.getBoundingClientRect().right-el.querySelector('#clearRememberedWords').getBoundingClientRect().right);
+    assert(Math.abs(wordSettingsRight)<1,'remembered word controls are right-aligned: '+wordSettingsRight);
     assert.equal(await page.locator('#inputSettings').evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById('result').getBoundingClientRect().top),true);
     assert.equal(await page.locator('#menuMarked').getAttribute('aria-pressed'),'true');
     await page.locator('#menuSpell').click();
@@ -94,6 +97,76 @@ async function run(browser,mobile){
     assert.equal(await page.evaluate(()=>localStorage.getItem('tujia-site-learning')),'on');
     await toggle.uncheck();cs=await choices();assert(!cs.some(c=>c.form==='rè'));
     await toggle.check();
+    const chineseSettings=page.getByRole('button',{name:'汉语输入设置',exact:true});
+    const dialog=page.getByRole('dialog',{name:'汉语输入设置',exact:true});
+    const mandarin=dialog.getByRole('checkbox',{name:'普通话',exact:true});
+    const southwestern=dialog.getByRole('checkbox',{name:'西南官话',exact:true});
+    const open=()=>chineseSettings.click();
+    const close=()=>dialog.getByRole('button',{name:'完成'}).click();
+    const meal=(items)=>items.some(c=>c.source==='reverse'&&c.short==='吃饭'&&c.form==='zǐ gá');
+    assert(!(await dialog.isVisible()),'settings start closed');
+    assert(meal(await fill('chifan')),'standard Mandarin phrase');
+    assert(meal(await fill('qihuan')),'regional phrase is enabled by default');
+    await open();
+    assert(await mandarin.isChecked() && await southwestern.isChecked(),'both varieties are checked');
+    const labials=dialog.getByRole('checkbox',{name:'f / hu',exact:true});
+    assert(!(await labials.isChecked()),'fuzzy pairs are individually selectable');
+    await labials.check();
+    await southwestern.uncheck();
+    await close();
+    assert.equal(await draft.inputValue(),'qihuan','opening and closing settings preserves the draft');
+    assert(meal(await fill('chihuan')),'f / hu recognizes a full phrase');
+    await open();
+    await labials.uncheck();
+    assert(!meal(await choices()),'removing f / hu refreshes the current draft');
+    await labials.check();
+    await close();
+    assert(!meal(await fill('cihuan')),'ch / c starts disabled');
+    await open();
+    await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).check();
+    assert(meal(await choices()),'a phrase may use two selected pairs');
+    await southwestern.check();
+    await close();
+    assert(meal(await fill('qihuan')),'Southwestern Mandarin phrase');
+    assert(meal(await fill("qi'huan")),'regional phrase with an explicit syllable break');
+    await open();
+    await southwestern.uncheck();
+    await close();
+    assert(!meal(await fill('qihuan')),'regional matches turn off independently');
+    assert(meal(await fill('chifan')),'Mandarin stays enabled');
+    await open();
+    await southwestern.check();
+    await mandarin.uncheck();
+    assert(await labials.isDisabled(),'fuzzy pairs depend on Mandarin');
+    await close();
+    assert(!meal(await fill('chifan')),'Mandarin matches turn off independently');
+    assert(meal(await fill('qihuan')),'regional matches stay enabled');
+    await open();
+    await southwestern.uncheck();
+    await close();
+    assert(!meal(await fill('qihuan')) && !meal(await fill('chifan')),'disabling both turns off Chinese reverse lookup');
+    await open();
+    await mandarin.check();
+    await southwestern.check();
+    await close();
+    await toggle.uncheck();
+    assert(!(await chineseSettings.isVisible()));
+    assert(!meal(await choices()),'Chinese lookup switch disables both varieties');
+    await toggle.check();
+    await page.reload();
+    await open();
+    assert(await mandarin.isChecked() && await southwestern.isChecked(),'both settings are saved');
+    assert(await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).isChecked(),'fuzzy switches are saved');
+    await close();
+    assert(meal(await fill('qihuan')),'saved regional setting applies after reload');
+    await choose('zǐ gá','吃饭');
+    assert.equal(await page.locator('#result').evaluate(e=>e.value),'zǐ gá');
+    await page.locator('#result').evaluate(e=>{e.value='';e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
+    await open();
+    await labials.uncheck();
+    await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).uncheck();
+    await page.keyboard.press('Escape');
+    assert(!(await dialog.isVisible()),'Escape closes the settings dialog');
     for(const [input,form,gloss] of [
       ['chile','gá-lie','吃了'],['yaochile','gá-hu','要吃了'],
       ['zhengzaichi','gá-la','正在吃'],['zaichi','gá-la','在吃'],

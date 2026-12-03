@@ -35,6 +35,10 @@ TJIChoices *tji_lookup_with_orthography(const TJIWords *words, const char *input
                                         int32_t mode, int32_t orthography);
 TJIChoices *tji_reverse_chinese(const TJIWords *words, const char *input, int32_t mode,
                                 int32_t orthography, const char *history, int32_t handwritten);
+/* Chinese reverse-typing rules use the ChineseInput bitmask; zero selects the existing lookup. */
+TJIChoices *tji_reverse_chinese_with_input(const TJIWords *words, const char *input, int32_t mode,
+                                           int32_t orthography, const char *history, int32_t handwritten,
+                                           uint32_t chinese_input);
 
 /* Strict lexical completions consume the supplied glyphs. Next-word suggestions consume zero.
    Context is the last one or two selected word IDs, separated by an ASCII space. */

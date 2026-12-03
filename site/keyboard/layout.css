@@ -239,18 +239,25 @@ body.keyboard-open #play {padding-bottom: 0}
 #menuOutputs .formChoice[aria-pressed=true] {border-color: #a9c7b4; background: #fff; color: var(--red)}
 #menuOutputs .formChoice[aria-pressed=true]::after {display: none}
 #wordOptions {display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; margin-top: 6px}
-#wordOptions .word-option {display: inline-flex; gap: 5px; align-items: center; min-height: 32px; font-size: .82rem}
-#wordOptions .word-option[hidden] {display:none}
-#wordOptions input {accent-color: var(--red); width: 16px; height: 16px; flex: none; margin: 0}
-#clearRememberedWords {margin-left: auto; min-height: 32px; padding: 2px 4px; font-size: .8rem; color: var(--quiet); text-decoration: underline; text-underline-offset: .18em}
-#rememberWordsHint {margin: 2px 0 0; color: var(--quiet); font: .75rem/1.4 var(--sans)}
-#inputSettings :is(button,input):focus-visible {outline: 2px solid var(--red); outline-offset: 2px}
+:is(#wordOptions,#chineseInputDialog) .word-option {display: inline-flex; gap: 5px; align-items: center; min-height: 32px; font-size: .82rem}
+#wordOptions .word-option-group {display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center}
+#wordOptions .remembered-word-controls {margin-inline-start: auto; justify-content: flex-end}
+:is(#wordOptions,#chineseInputDialog) input {accent-color: var(--red); width: 16px; height: 16px; flex: none; margin: 0}
+#clearRememberedWords {min-height: 32px; padding: 2px 4px; font-size: .8rem; color: var(--quiet); text-decoration: underline; text-underline-offset: .18em}
+#rememberWordsHint {margin: 2px 0 0; text-align: end; color: var(--quiet); font: .75rem/1.4 var(--sans)}
+#chineseInputSettings {min-height: 32px; padding: 2px 5px; font-size: .8rem; color: var(--red); text-decoration: underline; text-underline-offset: .18em}
+#chineseInputDialog .chinese-pronunciation {display: flex; gap: 8px; font-size: .95rem; font-weight: 600}
+.chinese-input-example {display: block; margin: 0 0 0 24px; color: var(--quiet); font-size: .82rem}
+.chinese-fuzzy-title {margin: 5px 0 2px 24px; color: var(--quiet); font-size: .82rem}
+.chinese-fuzzy-options {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; margin: 0 0 12px 24px}
+.chinese-input-actions {display: flex; justify-content: flex-end; margin-top: 14px}
+.chinese-input-actions button {min-height: 42px; padding-inline: 14px; border-radius: 6px; background: var(--red); color: white}
+:is(#inputSettings,#chineseInputDialog) :is(button,input,select):focus-visible {outline: 2px solid var(--red); outline-offset: 2px}
 #raw.raw-choice {align-self: center; height: 28px; min-height: 28px; padding-inline: 4px; font-size: .8rem; color: var(--quiet); white-space: nowrap}
 @media(max-width: 480px){
   #inputSettings {padding: 7px 7px 6px; margin-bottom: 8px}
   #wordOptions {column-gap: 8px}
   #wordOptions .word-option {font-size: .8rem}
-  #clearRememberedWords {margin-left: 0}
 }
 
 /* Physical-key hints stay inside the existing fixed-height candidate cards. */
