@@ -158,8 +158,12 @@ const chineseLabel=node('label','','word-option'),chineseToggle=document.createE
 chineseLabel.id='chineseLookupOption';
 chineseToggle.type='checkbox';chineseToggle.id='chineseLookup';chineseToggle.checked=chineseLookupEnabled;
 chineseLabel.append(chineseToggle,node('span','打汉语出土家语'));
-const pronunciationSettings=node('div','','chinese-pronunciation');
-const pronunciationLabel=node('label','','word-option'), pronunciationSelect=document.createElement('select');
+const chineseInputDialog=$('chineseInputDialog');
+const pronunciationButton=button('汉语输入设置',()=>chineseInputDialog.showModal());
+pronunciationButton.id='chineseInputSettings';
+pronunciationButton.setAttribute('aria-haspopup','dialog');
+pronunciationButton.setAttribute('aria-controls',chineseInputDialog.id);
+const pronunciationLabel=node('label','','word-option chinese-pronunciation'), pronunciationSelect=document.createElement('select');
 pronunciationSelect.id='chinesePronunciation';
 pronunciationLabel.append(node('span','汉语输入'),pronunciationSelect);
 for(const [value,label] of chineseInputModes){
@@ -179,9 +183,10 @@ for(const [index,pair] of chineseFuzzyPairs.entries()){
   };
   label.append(box,node('span',pair));fuzzyOptions.append(label);
 }
-pronunciationSettings.append(pronunciationLabel,regionalExample,fuzzyOptions);
+$('chineseInputOptions').append(pronunciationLabel,regionalExample,fuzzyOptions);
 function showChinesePronunciation(){
-  pronunciationSettings.hidden=mode>=2||!chineseLookupEnabled;
+  pronunciationButton.hidden=mode>=2||!chineseLookupEnabled;
+  if(pronunciationButton.hidden&&chineseInputDialog.open)chineseInputDialog.close();
   regionalExample.hidden=chinesePronunciation!=='southwestern';
   fuzzyOptions.hidden=chinesePronunciation!=='fuzzy';
 }
@@ -195,7 +200,11 @@ chineseToggle.onchange=()=>{
   try{localStorage.setItem('tujia-site-chinese-lookup',chineseLookupEnabled?'on':'off')}catch{}
   showChinesePronunciation();candidates();
 };
-learningControls.append(chineseLabel,learningLabel,clearLearned,pronunciationSettings);
+const chineseControls=node('div','','word-option-group');
+chineseControls.append(chineseLabel,pronunciationButton);
+const rememberedControls=node('div','','word-option-group remembered-word-controls');
+rememberedControls.append(learningLabel,clearLearned);
+learningControls.append(chineseControls,rememberedControls);
 function render(){
   const selected=mode;
   $('demoHand').setAttribute('aria-pressed',selected===2);

@@ -82,6 +82,9 @@ async function run(browser,mobile){
     const toggle=page.locator('#chineseLookup');
     assert(await toggle.isVisible());
     assert(await page.locator('#rememberWords').isVisible());
+    const wordSettingsRight=await page.locator('#wordOptions').evaluate(el=>
+      el.getBoundingClientRect().right-el.querySelector('#clearRememberedWords').getBoundingClientRect().right);
+    assert(Math.abs(wordSettingsRight)<1,'remembered word controls are right-aligned');
     assert.equal(await page.locator('#inputSettings').evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById('result').getBoundingClientRect().top),true);
     assert.equal(await page.locator('#menuMarked').getAttribute('aria-pressed'),'true');
     await page.locator('#menuSpell').click();
@@ -94,36 +97,53 @@ async function run(browser,mobile){
     assert.equal(await page.evaluate(()=>localStorage.getItem('tujia-site-learning')),'on');
     await toggle.uncheck();cs=await choices();assert(!cs.some(c=>c.form==='rè'));
     await toggle.check();
+    const chineseSettings=page.getByRole('button',{name:'汉语输入设置',exact:true});
+    const dialog=page.getByRole('dialog',{name:'汉语输入设置',exact:true});
     const pronunciation=page.locator('#chinesePronunciation');
+    const open=()=>chineseSettings.click();
+    const close=()=>dialog.getByRole('button',{name:'完成'}).click();
     const meal=(items)=>items.some(c=>c.source==='reverse'&&c.short==='吃饭'&&c.form==='zǐ gá');
-    assert.equal(await pronunciation.inputValue(),'mandarin');
+    assert(!(await dialog.isVisible()),'settings start closed');
     assert(meal(await fill('chifan')),'standard Mandarin phrase');
     assert(!meal(await fill('qihuan')),'regional phrase is opt-in');
+    await open();
+    assert.equal(await pronunciation.inputValue(),'mandarin');
     await pronunciation.selectOption('fuzzy');
+    await close();
+    assert.equal(await draft.inputValue(),'qihuan','opening and closing settings preserves the draft');
     assert(meal(await fill('chihuan')),'f / hu recognizes a full phrase');
-    const labials=page.getByRole('checkbox',{name:'f / hu',exact:true});
+    await open();
+    const labials=dialog.getByRole('checkbox',{name:'f / hu',exact:true});
     await labials.uncheck();
     assert(!meal(await choices()),'removing f / hu refreshes the current draft');
     await labials.check();
+    await close();
     assert(!meal(await fill('cihuan')),'ch / c starts disabled');
-    await page.getByRole('checkbox',{name:'ch / c',exact:true}).check();
+    await open();
+    await dialog.getByRole('checkbox',{name:'ch / c',exact:true}).check();
     assert(meal(await choices()),'a phrase may use two selected pairs');
     await pronunciation.selectOption('southwestern');
+    await close();
     assert(meal(await fill('qihuan')),'Southwestern Mandarin phrase');
     assert(meal(await fill("qi'huan")),'regional phrase with an explicit syllable break');
     await toggle.uncheck();
-    assert(!(await pronunciation.isVisible()));
+    assert(!(await chineseSettings.isVisible()));
     assert(!meal(await choices()),'Chinese lookup switch also disables regional matching');
     await toggle.check();
     await page.reload();
+    await open();
     assert.equal(await pronunciation.inputValue(),'southwestern','pronunciation mode is saved');
+    await close();
     assert(meal(await fill('qihuan')),'saved regional mode applies after reload');
     await choose('zǐ gá','吃饭');
     assert.equal(await page.locator('#result').evaluate(e=>e.value),'zǐ gá');
     await page.locator('#result').evaluate(e=>{e.value='';e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
+    await open();
     await pronunciation.selectOption('fuzzy');
-    assert(await page.getByRole('checkbox',{name:'ch / c',exact:true}).isChecked(),'fuzzy switches are saved');
+    assert(await dialog.getByRole('checkbox',{name:'ch / c',exact:true}).isChecked(),'fuzzy switches are saved');
     await pronunciation.selectOption('mandarin');
+    await page.keyboard.press('Escape');
+    assert(!(await dialog.isVisible()),'Escape closes the settings dialog');
     for(const [input,form,gloss] of [
       ['chile','gá-lie','吃了'],['yaochile','gá-hu','要吃了'],
       ['zhengzaichi','gá-la','正在吃'],['zaichi','gá-la','在吃'],
