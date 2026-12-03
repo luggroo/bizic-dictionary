@@ -109,8 +109,9 @@
     candidateItems=[];
     if(raw){
       const matching=lexicon.filter(e=>(e.mask&dialects) && e.normalized===prefix);
-      const push=(form,meaning)=>candidateItems.push({form,meaning,short:meaning,fullGloss:meaning,source:'ipa',kind:0,consumed:raw.length,commit:()=>submit(form)});
-      push(raw,[...new Set(matching.map(e=>e.meaning))].join('；'));
+      const push=(form,meaning,source='ipa')=>candidateItems.push({form,meaning,short:meaning,fullGloss:meaning,source,kind:0,consumed:draft.value.length,commit:()=>submit(form)});
+      const gloss=[...new Set(matching.map(e=>e.meaning))].join('；');
+      push(raw,gloss,gloss?'exact':'verbatim');
       candidateItems.push(...learnedChoices(draft.value).filter(x=>x.form!==raw));
       if(prefix.length<=64 && sounds.test(prefix) && dialects){
         const exact=pattern(prefix,false),relaxed=pattern(prefix,true),seen=new Set([prefix]),a=[],b=[];
