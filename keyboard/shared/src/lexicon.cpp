@@ -1811,9 +1811,11 @@ struct Lexicon::Impl {
             const auto key = untonedMandarin(q);
             if (key.empty()) return {};
             const int consumed = q.utf16At.back();
-            for (const auto id : bucket(chinesePronunciations.exact, key)) {
-                const auto& reading = chinesePronunciations.readings[id];
-                addGloss(*reading.gloss, consumed, reading.frequency);
+            if (!(chineseInput & ChineseNoMandarin)) {
+                for (const auto id : bucket(chinesePronunciations.exact, key)) {
+                    const auto& reading = chinesePronunciations.readings[id];
+                    addGloss(*reading.gloss, consumed, reading.frequency);
+                }
             }
             if (chineseInput) {
                 chinesePronunciations.fuzzy(untonedMandarin(q, true), chineseInput,
@@ -1832,9 +1834,11 @@ struct Lexicon::Impl {
             }
             // A documented loan can provide the Chinese source spelling even when the
             // ordinary Chinese vocabulary has no row for that word.
-            for (auto id : match(q, 0, q.scalars.size(), Mode::Han, style)) {
-                const auto& word = entries[id];
-                if (word.plainHanLoan) addGloss(word.han, q.utf16At.back(), 0);
+            if (!(chineseInput & ChineseNoMandarin)) {
+                for (auto id : match(q, 0, q.scalars.size(), Mode::Han, style)) {
+                    const auto& word = entries[id];
+                    if (word.plainHanLoan) addGloss(word.han, q.utf16At.back(), 0);
+                }
             }
         }
         if (matches.empty()) return {};

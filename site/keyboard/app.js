@@ -4,23 +4,27 @@ const wordById=new Map(allWords.map(w=>[w.id,w]));
 const core=openTujiaCore(tujiaCoreData);
 const webCandidatePolicy=createWebCandidatePolicy(tujiaCoreData.words,tujiaCoreData.glosses,mandarinAlternateReadings);
 function reverseTypingCandidates(value,outputMode,style,ids,handwritten){
-  const flags=chinesePronunciation==='southwestern'?512:chinesePronunciation==='fuzzy'?256|chineseFuzzyRules:0;
+  if(!handwritten&&!chineseMandarin&&!chineseSouthwestern)return [];
+  const flags=(chineseSouthwestern?512:0)|(chineseMandarin?256|chineseFuzzyRules:1024);
   const original=core.reverseChinese(value,outputMode,style,ids,handwritten,handwritten?0:flags);
-  return handwritten?original:webCandidatePolicy.reverse(value,outputMode,style,original);
+  return handwritten||!chineseMandarin?original:webCandidatePolicy.reverse(value,outputMode,style,original);
 }
 const verbEndings=createVerbEndings(tujiaCoreData.verbHosts);
 const endingFrequencyKey='tujia-site-ending-frequency-v1';
 let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
-const chineseInputModes=[['mandarin','普通话'],['fuzzy','模糊音'],['southwestern','西南官话']];
 // The order matches the ChineseInput flags in the shared engine.
 const chineseFuzzyPairs=['f / hu','zh / z','ch / c','sh / s','n / l','an / ang','en / eng','in / ing'];
 const chineseModeKey='tujia-site-chinese-pronunciation', chineseFuzzyKey='tujia-site-chinese-fuzzy-rules';
-let chinesePronunciation='mandarin', chineseFuzzyRules=1;
+const chineseMandarinKey='tujia-site-chinese-mandarin', chineseSouthwesternKey='tujia-site-chinese-southwestern';
+let chineseMandarin=true, chineseSouthwestern=true, chineseFuzzyRules=0;
 try {
   chineseLookupEnabled=localStorage.getItem('tujia-site-chinese-lookup')!=='off';
   const storedMode=localStorage.getItem(chineseModeKey);
-  if(chineseInputModes.some(([value])=>value===storedMode))chinesePronunciation=storedMode;
-  chineseFuzzyRules=Number(localStorage.getItem(chineseFuzzyKey)??1)&255;
+  chineseMandarin=localStorage.getItem(chineseMandarinKey)!=='off';
+  chineseSouthwestern=localStorage.getItem(chineseSouthwesternKey)!=='off';
+  const savedRules=localStorage.getItem(chineseFuzzyKey);
+  chineseFuzzyRules=savedRules!==null?Number(savedRules)&255:0;
+  if(storedMode && storedMode!=='fuzzy' && localStorage.getItem(chineseMandarinKey)===null)chineseFuzzyRules=0;
   endingFrequency=JSON.parse(localStorage.getItem(endingFrequencyKey)||'{}');
 } catch {}
 for(const row of tujiaCoreData.words.split('\n')){
@@ -163,19 +167,21 @@ const pronunciationButton=button('汉语输入设置',()=>chineseInputDialog.sho
 pronunciationButton.id='chineseInputSettings';
 pronunciationButton.setAttribute('aria-haspopup','dialog');
 pronunciationButton.setAttribute('aria-controls',chineseInputDialog.id);
-const pronunciationLabel=node('label','','word-option chinese-pronunciation'), pronunciationSelect=document.createElement('select');
-pronunciationSelect.id='chinesePronunciation';
-pronunciationLabel.append(node('span','汉语输入'),pronunciationSelect);
-for(const [value,label] of chineseInputModes){
-  const option=node('option',label);option.value=value;pronunciationSelect.append(option);
-}
-pronunciationSelect.value=chinesePronunciation;
+const pronunciationLabel=node('label','','word-option chinese-pronunciation');
+const mandarinToggle=document.createElement('input');
+mandarinToggle.type='checkbox';mandarinToggle.id='chineseMandarin';mandarinToggle.checked=chineseMandarin;
+pronunciationLabel.append(mandarinToggle,node('span','普通话'));
+const fuzzyTitle=node('div','模糊音','chinese-fuzzy-title');
+const southwesternLabel=node('label','','word-option chinese-pronunciation');
+const southwesternToggle=document.createElement('input');
+southwesternToggle.type='checkbox';southwesternToggle.id='chineseSouthwestern';southwesternToggle.checked=chineseSouthwestern;
+southwesternLabel.append(southwesternToggle,node('span','西南官话'));
 const regionalExample=node('span','例如 qihuan → 吃饭','chinese-input-example');
 const fuzzyOptions=node('div','','chinese-fuzzy-options');
 fuzzyOptions.setAttribute('role','group');fuzzyOptions.setAttribute('aria-label','模糊音');
 for(const [index,pair] of chineseFuzzyPairs.entries()){
   const label=node('label','','word-option'), box=document.createElement('input'), rule=1<<index;
-  box.type='checkbox';box.checked=!!(chineseFuzzyRules&rule);
+  box.type='checkbox';box.checked=!!(chineseFuzzyRules&rule);box.disabled=!chineseMandarin;
   box.onchange=()=>{
     chineseFuzzyRules^=rule;
     try{localStorage.setItem(chineseFuzzyKey,String(chineseFuzzyRules))}catch{}
@@ -183,17 +189,21 @@ for(const [index,pair] of chineseFuzzyPairs.entries()){
   };
   label.append(box,node('span',pair));fuzzyOptions.append(label);
 }
-$('chineseInputOptions').append(pronunciationLabel,regionalExample,fuzzyOptions);
+$('chineseInputOptions').append(pronunciationLabel,fuzzyTitle,fuzzyOptions,southwesternLabel,regionalExample);
 function showChinesePronunciation(){
   pronunciationButton.hidden=mode>=2||!chineseLookupEnabled;
   if(pronunciationButton.hidden&&chineseInputDialog.open)chineseInputDialog.close();
-  regionalExample.hidden=chinesePronunciation!=='southwestern';
-  fuzzyOptions.hidden=chinesePronunciation!=='fuzzy';
+  for(const input of fuzzyOptions.querySelectorAll('input'))input.disabled=!chineseMandarin;
 }
-pronunciationSelect.onchange=()=>{
-  chinesePronunciation=pronunciationSelect.value;
-  try{localStorage.setItem(chineseModeKey,chinesePronunciation)}catch{}
+mandarinToggle.onchange=()=>{
+  chineseMandarin=mandarinToggle.checked;
+  try{localStorage.setItem(chineseMandarinKey,chineseMandarin?'on':'off')}catch{}
   showChinesePronunciation();candidates();
+};
+southwesternToggle.onchange=()=>{
+  chineseSouthwestern=southwesternToggle.checked;
+  try{localStorage.setItem(chineseSouthwesternKey,chineseSouthwestern?'on':'off')}catch{}
+  candidates();
 };
 chineseToggle.onchange=()=>{
   chineseLookupEnabled=chineseToggle.checked;

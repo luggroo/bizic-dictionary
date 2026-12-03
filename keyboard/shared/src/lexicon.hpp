@@ -21,6 +21,7 @@ enum ChineseInput : uint32_t {
     ChineseInIng = 1 << 7,
     ChineseCustom = 1 << 8,
     ChineseSouthwestern = 1 << 9,
+    ChineseNoMandarin = 1 << 10,
 };
 
 enum class CandidateKind { Tujia = 0, Chinese = 1, Literal = 2, Punctuation = 3 };

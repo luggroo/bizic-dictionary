@@ -246,10 +246,10 @@ body.keyboard-open #play {padding-bottom: 0}
 #clearRememberedWords {min-height: 32px; padding: 2px 4px; font-size: .8rem; color: var(--quiet); text-decoration: underline; text-underline-offset: .18em}
 #rememberWordsHint {margin: 2px 0 0; text-align: end; color: var(--quiet); font: .75rem/1.4 var(--sans)}
 #chineseInputSettings {min-height: 32px; padding: 2px 5px; font-size: .8rem; color: var(--red); text-decoration: underline; text-underline-offset: .18em}
-#chineseInputDialog .chinese-pronunciation {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px}
-#chinesePronunciation {font: inherit; color: inherit; background: #fff; border: 1px solid var(--rule); border-radius: 6px; min-height: 34px; padding: 4px 8px}
-.chinese-input-example {display: block; margin-top: 10px; color: var(--quiet); font-size: .85rem}
-.chinese-fuzzy-options {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; margin-top: 12px}
+#chineseInputDialog .chinese-pronunciation {display: flex; gap: 8px; font-size: .95rem; font-weight: 600}
+.chinese-input-example {display: block; margin: 0 0 0 24px; color: var(--quiet); font-size: .82rem}
+.chinese-fuzzy-title {margin: 5px 0 2px 24px; color: var(--quiet); font-size: .82rem}
+.chinese-fuzzy-options {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; margin: 0 0 12px 24px}
 .chinese-input-actions {display: flex; justify-content: flex-end; margin-top: 14px}
 .chinese-input-actions button {min-height: 42px; padding-inline: 14px; border-radius: 6px; background: var(--red); color: white}
 :is(#inputSettings,#chineseInputDialog) :is(button,input,select):focus-visible {outline: 2px solid var(--red); outline-offset: 2px}
