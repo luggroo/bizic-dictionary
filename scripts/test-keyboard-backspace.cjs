@@ -212,6 +212,27 @@ async function exercise(browser, url, mobile) {
       await expectDraft('bizi');
       await expectNote('左边');
     }],
+    ['cursor controls edit inside pending spelling and committed text without losing it', async () => {
+      await seed('甲乙', 1);
+      await page.keyboard.type('go');
+      await expectDraft('go');
+      await click('.note-cursor[data-direction="-1"]');
+      assert.equal(await draft.evaluate(el => el.selectionStart), 1);
+      assert.equal(await preview.locator('.pending-caret').count(), 1);
+      await virtualLetter('a');
+      await expectDraft('gao');
+      await expectNote('甲乙', 1);
+      await click('.note-cursor[data-direction="1"]');
+      assert.equal(await draft.evaluate(el => el.selectionStart), 3);
+      await back();
+      await back();
+      await back();
+      await expectDraft('');
+      await click('.note-cursor[data-direction="-1"]');
+      await expectNote('甲乙', 0);
+      await click('.note-cursor[data-direction="1"]');
+      await expectNote('甲乙', 1);
+    }],
     ['physical Backspace still edits the draft after moving the note caret', async () => {
       await seed('甲乙');
       await page.keyboard.type('go');

@@ -183,7 +183,8 @@ function render(){
 function draftSlot(){return mode===3?2:mode===2?1:0}
 function change(value){
   if(value && mode===2)handSession=null;
-  draft.value=value;drafts[draftSlot()]=value;candidates();
+  if(draft.value!==value)draft.value=value;
+  drafts[draftSlot()]=value;candidates();
 }
 function wordButton(form, meaning, action, units){
   const el=button('',action,'word');
@@ -581,11 +582,31 @@ function paintPreedit(){
   }
   if(!started)range.collapse(false);
   range.deleteContents();
-  range.insertNode(node('span',value,'pending-text'));
+  const pending=node('span','','pending-text');
+  if(document.activeElement===draft || document.activeElement===output){
+    const rawOffset=document.activeElement===draft?draft.selectionEnd:0;
+    const prefix=draft.value.slice(0,rawOffset);
+    const at=Math.min(value.length,mode===3?(window.keyboardIPA?.fromDraft(prefix)??prefix).length:prefix.length);
+    const caret=node('span','','pending-caret');
+    caret.setAttribute('aria-hidden','true');
+    pending.append(document.createTextNode(value.slice(0,at)),caret,document.createTextNode(value.slice(at)));
+  }else pending.textContent=value;
+  range.insertNode(pending);
   preview.scrollTop=output.scrollTop;
 }
 output.addEventListener('scroll',()=>{$('preeditPreview').scrollTop=output.scrollTop},{passive:true});
-document.addEventListener('selectionchange',()=>{if(document.activeElement===output && draft.value)paintPreedit()});
+function refreshPreeditCaret(){
+  if(draft.value)paintPreedit();
+}
+document.addEventListener('selectionchange',()=>{
+  if(document.activeElement===output || document.activeElement===draft)refreshPreeditCaret();
+});
+for(const field of [draft,output]){
+  field.addEventListener('focus',refreshPreeditCaret);
+  field.addEventListener('blur',refreshPreeditCaret);
+}
+draft.addEventListener('select',refreshPreeditCaret);
+draft.addEventListener('keyup',refreshPreeditCaret);
 // Use the first displayed Chinese equivalent as the sense bucket. A reverse
 // lookup can display a secondary equivalent; rank it by its position in the
 // full ordered definition, not by the shortened card text alone.
@@ -832,6 +853,33 @@ function editKey(key){
 // Prevent mouse focus from leaving the editor without suppressing touch clicks in WebKit.
 $('noteBackspace').addEventListener('mousedown',event=>event.preventDefault());
 $('noteBackspace').onclick=deleteBackward;
+function moveEditorCaret(direction){
+  if(demoActive)takeOver();
+  const field=draft.value?draft:output;
+  const value=field.value,start=field.selectionStart,end=field.selectionEnd;
+  let at=direction<0?start:end;
+  if(start===end){
+    if(direction<0)at=previousGraphemeStart(value,start);
+    else if(end<value.length)at=end+(graphemes?.segment(value.slice(end)).containing(0)?.segment.length??Array.from(value.slice(end))[0].length);
+  }
+  field.focus({preventScroll:true});
+  field.setSelectionRange(at,at);
+  if(field===output){committedContext=null;verbState=null;handSession=null;candidates()}
+  else {candidates();refreshPreeditCaret()}
+}
+for(const [direction,label,name] of [[-1,'←','光标左移'],[1,'→','光标右移']]){
+  const key=button(label,()=>moveEditorCaret(direction),'note-cursor');
+  key.type='button';key.setAttribute('aria-label',name);
+  key.dataset.direction=String(direction);
+  key.addEventListener('mousedown',event=>event.preventDefault());
+  $('noteBackspace').before(key);
+}
+draft.addEventListener('keydown',event=>{
+  if(draft.value || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+  if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+  event.preventDefault();
+  moveEditorCaret(event.key==='ArrowLeft'?-1:1);
+});
 const pinyinTones=[['ˉ','\u0304'],['ˊ','\u0301'],['ˇ','\u030c'],['ˋ','\u0300']];
 function pinyinVowelRun(value,cursor){
   const before=value.slice(0,cursor);
