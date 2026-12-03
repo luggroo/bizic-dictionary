@@ -49,11 +49,17 @@ TJIWords *tji_words_open_with_glosses(const uint8_t *data, size_t length, const 
 
 TJIChoices *tji_reverse_chinese(const TJIWords *words, const char *input, int32_t mode,
                                 int32_t orthography, const char *history, int32_t handwritten) {
+    return tji_reverse_chinese_with_input(words, input, mode, orthography, history, handwritten, 0);
+}
+
+TJIChoices *tji_reverse_chinese_with_input(const TJIWords *words, const char *input, int32_t mode,
+                                          int32_t orthography, const char *history, int32_t handwritten,
+                                          uint32_t chinese_input) {
     if (!words || !input || !history || mode < TJI_PINYIN || mode > TJI_HANDWRITING ||
         orthography < TJI_YE || orthography > TJI_DIACRITIC) return nullptr;
     try { return new TJIChoices{words->model.reverseChinese(input, static_cast<tujia::Mode>(mode),
                                                             static_cast<tujia::Orthography>(orthography), history,
-                                                            handwritten != 0)}; }
+                                                            handwritten != 0, chinese_input)}; }
     catch (...) { return nullptr; }
 }
 void tji_words_close(TJIWords *words) { delete words; }

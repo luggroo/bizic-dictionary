@@ -254,18 +254,22 @@ std::vector<std::string> chineseGlosses(const std::string& meaning) {
     return glosses;
 }
 
-std::string untonedMandarin(const Query& query) {
+std::string untonedMandarin(const Query& query, bool keepBreaks = false) {
     constexpr std::u32string_view tones = U"āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ";
     constexpr std::string_view bases = "aaaaeeeeiiiioooouuuuvvvvnnnm";
     std::string key;
     for (char32_t ch : query.scalars) {
-        if (space(ch) || ch == U'\'' || ch == U'’') continue;
+        if (space(ch) || ch == U'\'' || ch == U'’') {
+            if (keepBreaks && !key.empty() && key.back() != '\'') key.push_back('\'');
+            continue;
+        }
         const auto tone = tones.find(ch);
         if (tone != tones.npos) key.push_back(bases[tone]);
         else if (ch == U'ü') key.push_back('v');
         else if (ch >= U'a' && ch <= U'z') key.push_back(static_cast<char>(ch));
         else return {};
     }
+    if (!key.empty() && key.back() == '\'') key.pop_back();
     return key;
 }
 
@@ -385,6 +389,164 @@ const WordIds& bucket(const WordIndex& index, const std::string& key) {
     auto it = index.find(key);
     return it == index.end() ? empty : it->second;
 }
+
+struct ChineseSpelling {
+    std::string text;
+    uint32_t rules;
+};
+
+using ChineseSyllable = std::vector<ChineseSpelling>;
+
+ChineseSyllable chineseFuzzySpellings(const std::string& standard) {
+    ChineseSyllable spellings{{standard, 0}};
+    constexpr std::pair<std::string_view, std::string_view> labialPairs[] = {
+        {"fa", "hua"}, {"fan", "huan"}, {"fang", "huang"}, {"fei", "hui"},
+        {"fen", "hun"}, {"fo", "huo"}, {"fu", "hu"}
+    };
+    for (const auto& [f, hu] : labialPairs) {
+        if (standard == f) spellings.push_back({std::string(hu), ChineseFHu});
+        if (standard == hu) spellings.push_back({std::string(f), ChineseFHu});
+    }
+    constexpr std::pair<char, uint32_t> retroflex[] = {{'z', ChineseZhZ}, {'c', ChineseChC}, {'s', ChineseShS}};
+    for (const auto& [initial, rule] : retroflex) {
+        // Syllabic i keeps its written i, as in chi/ci.
+        if (standard.size() <= 1 || standard.front() != initial) continue;
+        std::string other = standard;
+        if (other[1] == 'h') other.erase(1, 1);
+        else other.insert(1, 1, 'h');
+        spellings.push_back({std::move(other), rule});
+    }
+    if (standard.size() > 1 && (standard.front() == 'n' || standard.front() == 'l')) {
+        std::string other = standard;
+        other.front() = other.front() == 'n' ? 'l' : 'n';
+        spellings.push_back({std::move(other), ChineseNL});
+    }
+
+    constexpr std::pair<std::string_view, uint32_t> nasals[] = {
+        {"an", ChineseAnAng}, {"en", ChineseEnEng}, {"in", ChineseInIng}
+    };
+    const size_t onsetVariants = spellings.size();
+    for (size_t i = 0; i < onsetVariants; ++i) {
+        for (const auto& [final, rule] : nasals) {
+            auto other = spellings[i].text;
+            const bool velar = other.back() == 'g';
+            if (velar) other.pop_back();
+            if (other.size() < final.size() || other.compare(other.size() - final.size(), final.size(), final)) continue;
+            if (!velar) other.push_back('g');
+            spellings.push_back({std::move(other), spellings[i].rules | rule});
+        }
+    }
+    return spellings;
+}
+
+struct ChinesePronunciations {
+    struct Reading {
+        const std::string* gloss;
+        std::vector<size_t> syllables;
+        uint64_t frequency;
+    };
+    using LocalReadings = std::unordered_map<char32_t, std::vector<std::string>>;
+    std::vector<Reading> readings;
+    WordIndex exact;
+
+    void add(const std::string& pinyin, const std::string& gloss, uint64_t frequency,
+             const LocalReadings& local) {
+        if (pinyin.empty()) return;
+        const auto parts = split(pinyin, '\'');
+        if (std::any_of(parts.begin(), parts.end(), [](const auto& part) { return part.empty(); })) return;
+        const auto characters = dictionaryScalars(gloss);
+        std::string compact;
+        for (const auto& part : parts) compact += part;
+        auto& entries = exact[compact];
+        const auto existing = std::find_if(entries.begin(), entries.end(), [&](size_t id) {
+            return readings[id].gloss == &gloss;
+        });
+        size_t id;
+        if (existing == entries.end()) {
+            id = readings.size();
+            entries.push_back(id);
+            readings.push_back({&gloss, {}, frequency});
+        } else {
+            id = *existing;
+            readings[id].frequency = std::max(readings[id].frequency, frequency);
+        }
+        auto& syllables = readings[id].syllables;
+        if (syllables.empty() && parts.size() == characters.size()) {
+            std::unordered_set<std::string> firstKeys;
+            for (size_t i = 0; i < parts.size(); ++i) {
+                const auto& choices = syllable(parts[i], characters[i], local);
+                syllables.push_back(choices.first);
+                if (i != 0) continue;
+                for (const auto& choice : choices.second) {
+                    if (firstKeys.insert(choice.text).second) starts_[choice.text].push_back(id);
+                    maxFirst_ = std::max(maxFirst_, choice.text.size());
+                }
+            }
+        }
+    }
+
+    // Index only glosses the input method can actually convert. First-syllable
+    // buckets avoid scanning the vocabulary or expanding whole-phrase aliases.
+    template<typename Match>
+    void fuzzy(const std::string& input, uint32_t rules, Match match) const {
+        for (size_t length = 1; length <= std::min(input.size(), maxFirst_); ++length) {
+            if (input[length - 1] == '\'') break;
+            const auto found = starts_.find(input.substr(0, length));
+            if (found == starts_.end()) continue;
+            for (size_t id : found->second) {
+                const auto& reading = readings[id];
+                const int distance = matchCost(reading, input, rules, length);
+                if (distance > 0) match(reading, static_cast<unsigned>(distance));
+            }
+        }
+    }
+
+private:
+    using IndexedSyllable = std::pair<size_t, ChineseSyllable>;
+    std::unordered_map<std::string, IndexedSyllable> choices_;
+    std::vector<const ChineseSyllable*> byId_;
+    WordIndex starts_;
+    size_t maxFirst_ = 0;
+
+    const IndexedSyllable& syllable(const std::string& base, char32_t character, const LocalReadings& local) {
+        const auto regional = local.find(character);
+        std::string key = base;
+        if (regional != local.end()) appendUtf8(key, character);
+        auto [entry, fresh] = choices_.try_emplace(key);
+        if (fresh) {
+            auto& [id, choices] = entry->second;
+            id = byId_.size();
+            byId_.push_back(&choices);
+            choices = chineseFuzzySpellings(base);
+            if (regional != local.end()) {
+                for (const auto& reading : regional->second)
+                    if (reading != base) choices.push_back({reading, ChineseSouthwestern});
+            }
+        }
+        return entry->second;
+    }
+
+    int matchCost(const Reading& reading, const std::string& input, uint32_t rules, size_t firstLength) const {
+        constexpr int noMatch = INT_MAX - 1;
+        std::vector<int> current(input.size() + 1, noMatch), next(current);
+        current[0] = 0;
+        for (const auto id : reading.syllables) {
+            std::fill(next.begin(), next.end(), noMatch);
+            for (size_t start = 0; start < input.size(); ++start) {
+                if (current[start] == noMatch) continue;
+                for (const auto& choice : *byId_[id]) {
+                    if ((!start && choice.text.size() != firstLength) || (choice.rules & ~rules) ||
+                        input.compare(start, choice.text.size(), choice.text)) continue;
+                    size_t end = start + choice.text.size();
+                    if (end < input.size() && input[end] == '\'') ++end;
+                    next[end] = std::min(next[end], current[start] + (choice.rules != 0));
+                }
+            }
+            current.swap(next);
+        }
+        return current.back() == noMatch ? -1 : current.back();
+    }
+};
 
 void addUnique(WordIds& matches, size_t id) {
     if (std::find(matches.begin(), matches.end(), id) == matches.end()) matches.push_back(id);
@@ -723,7 +885,7 @@ struct Lexicon::Impl {
     std::unordered_set<std::string> verbIds;
     WordIndex glossEntries;
     std::unordered_set<std::string> glossPrefixes;
-    std::unordered_map<std::string, std::vector<std::string>> glossPinyin;
+    ChinesePronunciations chinesePronunciations;
     size_t maxGlossLength = 0;
     std::unordered_map<std::string, size_t> lexicalIds;
     struct Following { size_t id; uint64_t count; };
@@ -780,6 +942,8 @@ struct Lexicon::Impl {
         const size_t fieldCount = hasPresentation ? 15 : hasRomanAliases ? 14 : hasUnits ? 13 : tones ? 12 : ranked ? 10 : 7;
         Fields fields{};
         std::unordered_map<std::string, size_t> hanSenseGroups;
+        std::vector<std::pair<std::string, size_t>> mandarin;
+        ChinesePronunciations::LocalReadings southwestern;
         while (readLine(lines, line)) {
             readFields(line, fieldCount, fields);
             const bool phoneticOnly = ranked && fields[8] == "phonetic";
@@ -797,8 +961,18 @@ struct Lexicon::Impl {
                 addChineseReading(std::string(fields[1]), id, single);
                 if (!fields[2].empty() && fields[2] != fields[1])
                     addChineseReading(std::string(fields[2]), id, single);
+                mandarin.emplace_back(fields[1], id);
+                if (!fields[2].empty() && fields[2] != fields[1]) mandarin.emplace_back(fields[2], id);
                 if (hasRomanAliases && !fields[13].empty()) {
-                    for (const auto& reading : split(std::string(fields[13]), ' ')) addChineseReading(reading, id, single);
+                    for (const auto& reading : split(std::string(fields[13]), ' ')) {
+                        addChineseReading(reading, id, single);
+                        if (single && !reading.empty() &&
+                            std::all_of(reading.begin(), reading.end(), [](char c) { return c >= 'a' && c <= 'z'; })) {
+                            size_t at = 0;
+                            char32_t character;
+                            if (nextScalar(fields[4], at, character)) southwestern[character].push_back(reading);
+                        }
+                    }
                 }
                 chineseWords.push_back({std::string(fields[4]), frequency});
                 continue;
@@ -936,6 +1110,12 @@ struct Lexicon::Impl {
             maxGlossLength = std::max(maxGlossLength, gloss.scalars.size());
             for (size_t n = 1; n < gloss.scalars.size(); ++n) glossPrefixes.insert(gloss.slice(0, n));
         }
+        for (const auto& [reading, id] : mandarin) {
+            const auto& word = chineseWords[id];
+            const auto gloss = glossEntries.find(word.text);
+            if (gloss != glossEntries.end())
+                chinesePronunciations.add(reading, gloss->first, word.frequency, southwestern);
+        }
         if (!glossData.empty()) {
             std::string_view rows(glossData), row;
             if (!readLine(rows, row) || row != "han\tpinyin")
@@ -947,8 +1127,10 @@ struct Lexicon::Impl {
                     verbIds.emplace(fields[1]);
                     continue;
                 }
-                if (glossEntries.count(han) && !fields[1].empty())
-                    glossPinyin[std::string(fields[1])].push_back(std::move(han));
+                const auto gloss = glossEntries.find(han);
+                if (gloss == glossEntries.end() || fields[1].empty()) continue;
+                const std::string reading(fields[1]);
+                chinesePronunciations.add(reading, gloss->first, 0, southwestern);
             }
         }
         for (const auto& gloss : glossEntries) {
@@ -1597,20 +1779,22 @@ struct Lexicon::Impl {
         std::string_view gloss;
         int consumed;
         uint64_t sourceFrequency;
+        unsigned distance;
     };
 
     std::vector<Candidate> reverseExact(const std::string& input, Mode output, Orthography style,
-                                          const std::string& history, bool handwritten, bool verbsOnly = false) const {
+                                          const std::string& history, bool handwritten, uint32_t chineseInput,
+                                          bool verbsOnly = false) const {
         Query q;
         if (!q.read(input) || q.scalars.empty()) return {};
         std::vector<ReverseMatch> matches;
-        const auto addGloss = [&](const std::string& han, int consumed, uint64_t frequency) {
+        const auto addGloss = [&](const std::string& han, int consumed, uint64_t frequency, unsigned distance = 0) {
             const auto found = glossEntries.find(han);
             if (found == glossEntries.end()) return;
             for (auto id : found->second) {
                 if (verbsOnly && !verbIds.count(entries[id].id)) continue;
                 if (output == Mode::Han && entries[id].han.empty()) continue;
-                matches.push_back({{id}, found->first, consumed, frequency});
+                matches.push_back({{id}, found->first, consumed, frequency, distance});
             }
         };
         if (handwritten) {
@@ -1626,23 +1810,31 @@ struct Lexicon::Impl {
         } else {
             const auto key = untonedMandarin(q);
             if (key.empty()) return {};
-            auto readings = matchingChineseReadings(q, 0, q.scalars.size());
-            if (key != q.folded) {
-                for (auto id : bucket(chineseKeys, key)) addUnique(readings, id);
+            const int consumed = q.utf16At.back();
+            for (const auto id : bucket(chinesePronunciations.exact, key)) {
+                const auto& reading = chinesePronunciations.readings[id];
+                addGloss(*reading.gloss, consumed, reading.frequency);
             }
-            for (auto id : readings) {
-                const auto& word = chineseWords[id];
-                addGloss(word.text, q.utf16At.back(), word.frequency);
+            if (chineseInput) {
+                chinesePronunciations.fuzzy(untonedMandarin(q, true), chineseInput,
+                    [&](const auto& reading, unsigned distance) {
+                        addGloss(*reading.gloss, consumed, reading.frequency, distance);
+                    });
+            } else {
+                auto readings = matchingChineseReadings(q, 0, q.scalars.size());
+                if (key != q.folded) {
+                    for (auto id : bucket(chineseKeys, key)) addUnique(readings, id);
+                }
+                for (auto id : readings) {
+                    const auto& word = chineseWords[id];
+                    addGloss(word.text, consumed, word.frequency);
+                }
             }
             // A documented loan can provide the Chinese source spelling even when the
             // ordinary Chinese vocabulary has no row for that word.
             for (auto id : match(q, 0, q.scalars.size(), Mode::Han, style)) {
                 const auto& word = entries[id];
                 if (word.plainHanLoan) addGloss(word.han, q.utf16At.back(), 0);
-            }
-            const auto supplemental = glossPinyin.find(key);
-            if (supplemental != glossPinyin.end()) {
-                for (const auto& han : supplemental->second) addGloss(han, q.utf16At.back(), 0);
             }
         }
         if (matches.empty()) return {};
@@ -1654,6 +1846,7 @@ struct Lexicon::Impl {
             return std::make_tuple(order, entries[id].frequency, prior);
         };
         std::stable_sort(matches.begin(), matches.end(), [&](const ReverseMatch& a, const ReverseMatch& b) {
+            if (a.distance != b.distance) return a.distance < b.distance;
             const auto [orderA, frequencyA, priorA] = score(a.words.front());
             const auto [orderB, frequencyB, priorB] = score(b.words.front());
             if (orderA != orderB) return orderA < orderB;
@@ -1679,8 +1872,8 @@ struct Lexicon::Impl {
     }
 
     std::vector<Candidate> reverseChinese(const std::string& input, Mode output, Orthography style,
-                                          const std::string& history, bool handwritten) const {
-        auto result = reverseExact(input, output, style, history, handwritten);
+                                          const std::string& history, bool handwritten, uint32_t chineseInput) const {
+        auto result = reverseExact(input, output, style, history, handwritten, chineseInput);
         Query q;
         if (verbIds.empty() || !q.read(input) || q.scalars.empty()) return result;
         std::string key = handwritten ? input : untonedMandarin(q);
@@ -1702,7 +1895,7 @@ struct Lexicon::Impl {
                 auto stem = key.substr(pre.size(),key.size()-pre.size()-post.size());
                 Query stemQuery;
                 stemQuery.read(stem);
-                for (auto c : reverseExact(stem,output,style,history,handwritten,true)) {
+                for (auto c : reverseExact(stem,output,style,history,handwritten,chineseInput,true)) {
                     if (!verbIds.count(c.lexemeIds) || (handwritten && c.consumed != stemQuery.utf16At.back())) continue;
                     c.meaning = c.shortMeaning = pattern.before + (handwritten ? stem : c.shortMeaning)
                             + (pattern.glossAfter.empty() ? pattern.after : pattern.glossAfter);
@@ -2089,9 +2282,9 @@ std::vector<Candidate> Lexicon::lookup(const std::string& input, Mode mode, Orth
 }
 
 std::vector<Candidate> Lexicon::reverseChinese(const std::string& input, Mode output, Orthography style,
-                                              const std::string& history, bool handwritten) const {
+                                              const std::string& history, bool handwritten, uint32_t chineseInput) const {
     if (output < Mode::Pinyin || output > Mode::Handwriting || style < Orthography::Ye || style > Orthography::Diacritic) return {};
-    return impl_->reverseChinese(input, output, style, history, handwritten);
+    return impl_->reverseChinese(input, output, style, history, handwritten, chineseInput);
 }
 
 std::vector<Candidate> Lexicon::handwritingReadings(const std::string& han, Orthography style, const std::string& readings) const {

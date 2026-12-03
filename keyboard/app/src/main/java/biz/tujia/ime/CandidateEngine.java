@@ -17,6 +17,10 @@ import java.util.function.Function;
 
 /** Android adapter for the shared Tujia word and sentence engine. */
 public final class CandidateEngine implements AutoCloseable {
+    // Shared ChineseInput flags declared in lexicon.hpp.
+    public static final int CHINESE_FUZZY = 1 << 8;
+    public static final int CHINESE_SOUTHWESTERN = 1 << 9;
+
     static final int HANDWRITING_WINDOW = 4;
     static final int REVERSE_HANDWRITING_WINDOW = 12;
     public enum Mode { PINYIN, HAN, HANDWRITING }
@@ -201,12 +205,17 @@ public final class CandidateEngine implements AutoCloseable {
         return candidates(input, mode, orthography, 0);
     }
 
+    public List<Candidate> reverseChinese(String input, Mode mode, Orthography style,
+                                          String previousIds, boolean handwritten) {
+        return reverseChinese(input, mode, style, previousIds, handwritten, 0);
+    }
+
     public synchronized List<Candidate> reverseChinese(String input, Mode mode, Orthography style,
-                                                       String previousIds, boolean handwritten) {
+                                                       String previousIds, boolean handwritten, int chineseInput) {
         if (model == 0) throw new IllegalStateException("Dictionary closed");
         if (input == null || input.isEmpty() || mode == null || style == null) return Collections.emptyList();
         return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(style),
-                handwritten ? 11 : 10, NativeCore.encode(previousIds == null ? "" : previousIds)), mode, style);
+                handwritten ? 11 : 10, NativeCore.encode(previousIds == null ? "" : previousIds), chineseInput), mode, style);
     }
 
     public Candidate spellingOnSpace(String input, Orthography orthography) {
@@ -275,7 +284,7 @@ public final class CandidateEngine implements AutoCloseable {
         if (han == null || han.isEmpty() || style == null) return Collections.emptyList();
         HandTones tones = han.codePointCount(0, han.length()) == 1 ? handwritingTones.get(han.codePointAt(0)) : null;
         Candidate[] matches = NativeCore.lookup(model, NativeCore.encode(han), Mode.HANDWRITING.ordinal(),
-                nativeStyle(style), 9, NativeCore.encode(tones == null ? "" : tones.keys));
+                nativeStyle(style), 9, NativeCore.encode(tones == null ? "" : tones.keys), 0);
         if (tones == null || style == Orthography.YE) return results(matches, Mode.HANDWRITING, style);
         String[] forms = style == Orthography.IPA ? tones.ipa : tones.marked;
         List<Candidate> rendered = new ArrayList<>(matches.length);
@@ -305,7 +314,7 @@ public final class CandidateEngine implements AutoCloseable {
         if (model == 0) throw new IllegalStateException("Dictionary closed");
         if (prefix == null || prefix.isEmpty() || outputMode == null || style == null) return Collections.emptyList();
         return results(NativeCore.lookup(model, NativeCore.encode(prefix), outputMode.ordinal(), nativeStyle(style), 4,
-                NativeCore.encode(previousIds == null ? "" : previousIds)), outputMode, style);
+                NativeCore.encode(previousIds == null ? "" : previousIds), 0), outputMode, style);
     }
 
     public List<Candidate> nextWords(String previousIds, Mode outputMode, Orthography style) {
@@ -340,7 +349,7 @@ public final class CandidateEngine implements AutoCloseable {
     private synchronized List<Candidate> candidates(String input, Mode mode, Orthography orthography, int operation) {
         if (model == 0) throw new IllegalStateException("Dictionary closed");
         if (input == null || input.isEmpty() || mode == null || orthography == null) return Collections.emptyList();
-        return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(orthography), operation, null),
+        return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(orthography), operation, null, 0),
                 mode, orthography);
     }
 

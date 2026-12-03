@@ -270,6 +270,34 @@ public final class CandidateEngineTest {
                     .anyMatch(c -> c.text.equals("拓克以") && c.shortMeaning.equals("簸箕")
                             && Arrays.equals(c.joinedHanRanges, new int[]{1, 3})),
                     "A gloss outside the ordinary Mandarin vocabulary still has a Mandarin key and joined Han output");
+            int fuzzy = CandidateEngine.CHINESE_FUZZY;
+            int southwestern = CandidateEngine.CHINESE_SOUTHWESTERN;
+            for (String input : Arrays.asList("qihuan", "qi'huan", "QÍ HUÀN")) {
+                check(dictionary.reverseChinese(input, Mode.PINYIN, Orthography.DIACRITIC, "", false, southwestern).stream()
+                        .anyMatch(c -> c.shortMeaning.equals("吃饭") && c.text.equals("zǐ gá") &&
+                                c.consumed == input.length() && c.chineseReverse),
+                        "Regional character readings compose a complete gloss and consume its original spelling: " + input);
+            }
+            check(dictionary.reverseChinese("qihuan", Mode.PINYIN, Orthography.YE, "", false, fuzzy | 1).stream()
+                    .noneMatch(c -> c.shortMeaning.equals("吃饭")), "f/hu alone does not add the regional reading for 吃");
+            check(dictionary.reverseChinese("chihuan", Mode.HAN, Orthography.YE, "", false, fuzzy | 1).stream()
+                    .anyMatch(c -> c.shortMeaning.equals("吃饭") && c.text.equals("直尬")), "Enabled f/hu changes only the second syllable");
+            check(dictionary.reverseChinese("chihuan", Mode.HAN, Orthography.YE, "", false, fuzzy).stream()
+                    .noneMatch(c -> c.shortMeaning.equals("吃饭")), "Disabled f/hu contributes no extra matches");
+            check(dictionary.reverseChinese("cihuan", Mode.HAN, Orthography.YE, "", false, fuzzy | 1 | (1 << 2)).stream()
+                    .anyMatch(c -> c.shortMeaning.equals("吃饭")), "Two independent fuzzy pairs apply in the same phrase");
+            check(dictionary.reverseChinese("cihuan", Mode.HAN, Orthography.YE, "", false, fuzzy | (1 << 2)).stream()
+                    .noneMatch(c -> c.shortMeaning.equals("吃饭")), "All changes in a phrase must be enabled");
+            check(dictionary.reverseChinese("c'ihuan", Mode.HAN, Orthography.YE, "", false, fuzzy | 1 | (1 << 2)).stream()
+                    .noneMatch(c -> c.shortMeaning.equals("吃饭")), "An explicit syllable break cannot divide an onset and rime");
+            String[][] fuzzyExamples = {{"zidao", "知道"}, {"cihuan", "吃饭"}, {"hesui", "喝水"},
+                    {"langua", "南瓜"}, {"nanggua", "南瓜"}, {"penyou", "朋友"}, {"pinguo", "苹果"}};
+            for (int i = 0; i < fuzzyExamples.length; i++) {
+                String input = fuzzyExamples[i][0], gloss = fuzzyExamples[i][1];
+                int rules = (1 << (i + 1)) | (i == 1 ? 1 : 0);
+                check(dictionary.reverseChinese(input, Mode.PINYIN, Orthography.YE, "", false, fuzzy | rules).stream()
+                        .anyMatch(c -> c.shortMeaning.equals(gloss)), "Selectable fuzzy pair for " + gloss);
+            }
             List<Candidate> byHand = dictionary.reverseChinese("前。学校", Mode.HANDWRITING, Orthography.YE, "", true);
             check(!byHand.isEmpty() && byHand.stream().allMatch(c -> c.consumed == 2 && c.shortMeaning.equals("学校")),
                     "Handwriting consumes only the longest Chinese gloss ending at the caret");

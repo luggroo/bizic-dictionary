@@ -82,8 +82,10 @@ function openTujiaCore(data){
                      : api.tji_recognize(pen,a.addr,xy.length/2,b.addr,ends.length,8)).map(c=>c.form));
   }
   return {lookup:(...p)=>words('tji_lookup_with_orthography',...p),
-    reverseChinese:(input,mode,style,history,handwritten)=>withBuffers([input,history],([s,h])=>
-      choices(api.tji_reverse_chinese(dict,s.addr,mode,style,h.addr,handwritten?1:0))),
+    reverseChinese:(input,mode,style,history,handwritten,chineseInput=0)=>withBuffers([input,history],([s,h])=>
+      choices(chineseInput
+        ?api.tji_reverse_chinese_with_input(dict,s.addr,mode,style,h.addr,handwritten?1:0,chineseInput)
+        :api.tji_reverse_chinese(dict,s.addr,mode,style,h.addr,handwritten?1:0))),
     nextWords:(...p)=>words('tji_next_words',...p),
     nextSounds:(...p)=>words('tji_next_syllables_for_mode',...p),
     matchesPrefix:(input,ye,marked)=>withBuffers([input,ye||'',marked||''],([key,a,b])=>

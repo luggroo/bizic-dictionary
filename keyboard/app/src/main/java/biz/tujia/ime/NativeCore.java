@@ -28,7 +28,8 @@ final class NativeCore {
                                   byte[] readings, byte[] glossPinyin) throws IOException;
     static native int handwritingContextLength(long model);
     static native void freeLexicon(long model);
-    static native CandidateEngine.Candidate[] lookup(long model, byte[] input, int mode, int orthography, int operation, byte[] history);
+    static native CandidateEngine.Candidate[] lookup(long model, byte[] input, int mode, int orthography,
+                                                      int operation, byte[] history, int chineseInput);
     static native boolean matchesSpellingPrefix(byte[] input, byte[] ye, byte[] marked, boolean allowYe);
     static native int scoreHandwritingPrefix(long model, byte[] glyphs, boolean includeChineseGlosses);
     static native String suffix(byte[] draft, int consumedUTF16);

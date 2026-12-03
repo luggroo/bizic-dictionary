@@ -1,24 +1,28 @@
 {
   "schema": 1,
   "keyboardFiles": {
-    "shared/include/tujia_core.h": "4c9bfd0a5ef04be8e5d59c1a04f629383825080f8c8cb7d4fa7704f12fb06c29",
-    "shared/src/tujia_core.cpp": "30f371c06a444b18242d7f3139695d6abdd9242dc63679be49e0e3fa1fda0235",
-    "shared/src/lexicon.cpp": "99dae71292ecd984a352ac76ccd8fa7b27277ee4adb0ec569af4da20d5ace950",
+    "shared/include/tujia_core.h": "a8266de599c992278d79dd296b0c0bd35c57ace2852e4cd7de6b3566024a3cc1",
+    "shared/src/tujia_core.cpp": "ddd11576bee92981201077729d40183bc41c296d412b6af0ed4828ffaa8e9391",
+    "shared/src/lexicon.cpp": "81333d722bc8e05a1b3be596aa29c926a1b3ae6e771553f4225a15822de235af",
+    "shared/src/lexicon.hpp": "d3f1985e9333d9cca4f44d28b7cebba44ac97e6fa26ba8a51515a4b34eb274e8",
     "shared/src/strokes.cpp": "561cac006da164bc25bde5fa68bae491db32aa5198101801219cd85ea7f6959d",
     "shared/src/edit.cpp": "408911cc538bb7bbd44ba6ff15189be7d25d0d6e21c1a02fd4747d15aad449ad",
     "tools/web-demo/build-core.sh": "c074fdf7c914494661d0ed1cb2a0dea7efc28e4ab86c47ed17c9baa0778be68a",
     "tools/web-demo/embed-core.py": "ff56c8dcb5fd2b4294d18ade2134dc85a0b7dbc20c6c778d8dc80e4f24b396b9",
-    "tools/web-demo/ui/core-runtime.js": "72fc6f89cc2989574f7d70eb55f6390119bd8d8aac2c5aa17386c1230ff71e11",
-    "app/src/main/java/biz/tujia/ime/TujiaIme.java": "4cc85bfb2c6c9ff9859085c4dbaaf243e83619e16305def94a390ab41c9afae4",
+    "tools/web-demo/ui/core-runtime.js": "86216469a9df53c461ae237463acc243ea5592636596132ea5cc460b40e93f31",
+    "app/src/main/cpp/jni.cpp": "890852cb45cf6bed654decb5cbe1625cdc23ebc6605a984c84693b2082971635",
+    "app/src/main/java/biz/tujia/ime/NativeCore.java": "9b9118d2083ea64e98b6b1e4f14b22c9ce038769d654b3e3ba8f31a5549062d1",
+    "app/src/main/java/biz/tujia/ime/TujiaIme.java": "99b02a15aab47c143986135313cbc3dd4668ecc82ed1f1ebd11645956983fded",
+    "app/src/main/java/biz/tujia/ime/CandidateEngine.java": "54cca4b1c492b5f7acd56b41053b032a4fe83d14ed5e76513b35277c510171a0",
     "app/src/main/java/biz/tujia/ime/VerbEndings.java": "1c30050d0a3e0fcbfac5dfa8649be799c44d6394bd1fef2102a5d236e230da19",
-    "app/src/main/java/biz/tujia/ime/KeyboardSettings.java": "5c99705534d8341a98adc4e9b2b77f114e1b0fdf1df6ba127f68fec5030dacfc",
+    "app/src/main/java/biz/tujia/ime/KeyboardSettings.java": "332a00a72f4ce5b8a26bddf13a75d37cdf32fb7f872ab407f3f51861d8088cf9",
     "app/src/main/assets/ismantic/mobilenet-v2.onnx.0": "683a572c449b48c1475f4a4802271be76ddc3febdd508600234623b254417668",
     "app/src/main/assets/ismantic/mobilenet-v2.onnx.1": "a963f56a947c143d06c4e48dc8f3d9fed381e3bee22af2616b4bcdb6890e910c",
     "app/src/main/assets/ismantic/characters.txt": "a5dbfb39b249b5ddf615b4841087ca1c67d5a1694a503b85c5749aa1eea9ef9d",
     "app/src/main/assets/verb-hosts.tsv": "0e216ca543845f332895f1fe15d2e30ed35124e9466f9f453e1a54f1e6f7c00f",
     "shared/bundle/Assets/words.tsv": "18cdbcddaa96e6ee017e6549587bc11f72ac77bca7a4faae95b42a915c4a638d",
     "shared/bundle/Assets/northern-words.tsv": "40f019a3779ed1ca836814e20a24abc70c21feab097b256ac9f8a233a2ca2ad4",
-    "shared/bundle/Assets/gloss-pinyin.tsv": "8d698ea393555ba4aaebef20ddd6753543e7e8e3294b63799f6fec506d90fb5b",
+    "shared/bundle/Assets/gloss-pinyin.tsv": "ba5fc3bba8b203bb6d66967c18e6ed40fd3fd0bdfa9529994202f66c5c9a7007",
     "shared/bundle/Assets/ngrams.tsv": "ebf162ef3d314fe5268ab68105db404bd7e727eb50117551e15229e8ef8a95b9",
     "shared/bundle/Assets/syllable_bigrams.tsv": "be7c9bce576dcfda5fa2bb4c61440a929c0d0b7b0cdef8e7891682dbd594458e",
     "shared/bundle/Assets/syllable_senses.tsv": "bce836885e75c8bf49a932c01a6792858b7422d16f206b38690e98581489cdd2",
@@ -91,5 +95,5 @@
     "yubao-manifest.json": "cb29eed737f9a085840c1cb0507da8cf97402bbf2989bb5e92dd6d7b55dfbcc0",
     "yubao.js": "69a9ab93bf0f5ca7029df5eacead282469a089acbbdb0db0c37d93a2ec9d4392"
   },
-  "wasmSHA256": "ac1b5638b3cb403247ca3d1af1698c076faac31644b8269be4c371de4b890f92"
+  "wasmSHA256": "d0f1ad03301826a1b2fd7fefdc90c9b5e5d0cc75ae8f0a032e7bb5f64ccc8bed"
 }

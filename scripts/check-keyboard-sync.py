@@ -16,10 +16,11 @@ SITE = ROOT / 'site'
 MANIFEST = SITE / 'keyboard/sync-manifest.json'
 CONVERTER_FILES = ('engine.js', 'rules.js', 'ui.css', 'ui.js')
 KEYBOARD_FILES = (
-    'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp',
+    'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp', 'shared/src/lexicon.hpp',
     'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
     'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
-    'app/src/main/java/biz/tujia/ime/TujiaIme.java',
+    'app/src/main/cpp/jni.cpp', 'app/src/main/java/biz/tujia/ime/NativeCore.java',
+    'app/src/main/java/biz/tujia/ime/TujiaIme.java', 'app/src/main/java/biz/tujia/ime/CandidateEngine.java',
     'app/src/main/java/biz/tujia/ime/VerbEndings.java',
     'app/src/main/java/biz/tujia/ime/KeyboardSettings.java',
     'app/src/main/assets/ismantic/mobilenet-v2.onnx.0', 'app/src/main/assets/ismantic/mobilenet-v2.onnx.1',

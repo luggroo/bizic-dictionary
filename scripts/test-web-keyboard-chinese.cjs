@@ -94,6 +94,36 @@ async function run(browser,mobile){
     assert.equal(await page.evaluate(()=>localStorage.getItem('tujia-site-learning')),'on');
     await toggle.uncheck();cs=await choices();assert(!cs.some(c=>c.form==='rè'));
     await toggle.check();
+    const pronunciation=page.locator('#chinesePronunciation');
+    const meal=(items)=>items.some(c=>c.source==='reverse'&&c.short==='吃饭'&&c.form==='zǐ gá');
+    assert.equal(await pronunciation.inputValue(),'mandarin');
+    assert(meal(await fill('chifan')),'standard Mandarin phrase');
+    assert(!meal(await fill('qihuan')),'regional phrase is opt-in');
+    await pronunciation.selectOption('fuzzy');
+    assert(meal(await fill('chihuan')),'f / hu recognizes a full phrase');
+    const labials=page.getByRole('checkbox',{name:'f / hu',exact:true});
+    await labials.uncheck();
+    assert(!meal(await choices()),'removing f / hu refreshes the current draft');
+    await labials.check();
+    assert(!meal(await fill('cihuan')),'ch / c starts disabled');
+    await page.getByRole('checkbox',{name:'ch / c',exact:true}).check();
+    assert(meal(await choices()),'a phrase may use two selected pairs');
+    await pronunciation.selectOption('southwestern');
+    assert(meal(await fill('qihuan')),'Southwestern Mandarin phrase');
+    assert(meal(await fill("qi'huan")),'regional phrase with an explicit syllable break');
+    await toggle.uncheck();
+    assert(!(await pronunciation.isVisible()));
+    assert(!meal(await choices()),'Chinese lookup switch also disables regional matching');
+    await toggle.check();
+    await page.reload();
+    assert.equal(await pronunciation.inputValue(),'southwestern','pronunciation mode is saved');
+    assert(meal(await fill('qihuan')),'saved regional mode applies after reload');
+    await choose('zǐ gá','吃饭');
+    assert.equal(await page.locator('#result').evaluate(e=>e.value),'zǐ gá');
+    await page.locator('#result').evaluate(e=>{e.value='';e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
+    await pronunciation.selectOption('fuzzy');
+    assert(await page.getByRole('checkbox',{name:'ch / c',exact:true}).isChecked(),'fuzzy switches are saved');
+    await pronunciation.selectOption('mandarin');
     for(const [input,form,gloss] of [
       ['chile','gá-lie','吃了'],['yaochile','gá-hu','要吃了'],
       ['zhengzaichi','gá-la','正在吃'],['zaichi','gá-la','在吃'],
