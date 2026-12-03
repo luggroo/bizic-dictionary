@@ -505,7 +505,7 @@ function showCandidatePage(page,repaginate=page===0){
   const visible=candidateItems.slice(start,start+widths.length);
   box.style.gridTemplateColumns=widths.map(w=>'minmax(0,'+w+'fr)').join(' ');
 
-  box.replaceChildren(...visible.map(item=>{
+  box.replaceChildren(...visible.map((item,index)=>{
     const el=wordButton(item.form,item.short,item.commit,item.units);
     if((item.members||[item]).some(c=>c.source==='exact' && c.kind===0 && c.meaning && c.consumed===draft.value.length) || item.source==='hand-match')el.classList.add('dictionary-match');
     if(item.source==='hand-match' && item.roman){
@@ -524,6 +524,15 @@ function showCandidatePage(page,repaginate=page===0){
     el.title=explanation||'';
     if(explanation && explanation!==description)el.setAttribute('aria-description','汉义　'+explanation);
     allowReading(el,item);
+    const shortcut=String(index+1);
+    // IPA's :NN sequence has priority over candidate shortcuts 1–5.
+    const toneDigit=mode===3 && index<5 && window.keyboardIPA?.readingTone(draft.value,draft.selectionEnd);
+    if(!toneDigit){
+      const badge=node('span',shortcut,'candidate-number');
+      badge.setAttribute('aria-hidden','true');
+      el.append(badge);
+      el.setAttribute('aria-keyshortcuts',shortcut+' F2');
+    }
     if(item.id)el.dataset.wordId=item.id;
     if(item.source)el.dataset.source=item.source;el.dataset.consumed=String(item.consumed);
     return el;
@@ -836,13 +845,26 @@ function candidates(){
   showCandidatePage(0);
 }
 draft.oninput=()=>change(draft.value);
-// Physical number keys choose the current candidate page. An empty editor
-// keeps ordinary number entry; the focused keyboard can select predictions.
+// Physical shortcuts use the visible page, not absolute candidate ranks.
 document.addEventListener('keydown',event=>{
-  if(event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||
-     !/^[1-8]$/.test(event.key)||$('keyboardPanel').hidden||(!draft.value && event.target===output)||
-     !(event.target===draft||event.target===output||$('keyboardPanel').contains(event.target)))return;
-  if(mode===3 && window.keyboardIPA?.readingTone(draft.value,draft.selectionEnd))return;
+  const target=event.target;
+  if(event.defaultPrevented||event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||
+     $('keyboardPanel').hidden||reading.open||
+     !(target===draft||target===output||$('keyboardPanel').contains(target))||
+     (target!==draft && target!==output && target.closest?.('input,select,textarea,[contenteditable]')))return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    // Do not steal normal caret movement when there is no page to turn.
+    if(candidatePages.length<2)return;
+    const next=candidatePage+(event.key==='ArrowLeft'?-1:1);
+    if(next<0||next>=candidatePages.length)return;
+    event.preventDefault();
+    if(demoActive)takeOver();
+    showCandidatePage(next,false);
+    if(target!==draft && target!==output)draft.focus({preventScroll:true});
+    return;
+  }
+  if(!/^[1-8]$/.test(event.key))return;
+  if(mode===3 && /^[1-5]$/.test(event.key) && window.keyboardIPA?.readingTone(draft.value,draft.selectionEnd))return;
   const slot=Number(event.key)-1;
   if(slot>=candidatePages[candidatePage].widths.length)return;
   const candidate=candidateItems[candidatePages[candidatePage].start+slot];
