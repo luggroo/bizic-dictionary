@@ -27,7 +27,13 @@ const server=http.createServer((req,res)=>{
     await page.goto(base+prefix+'#'+tab);
     await page.waitForFunction(t=>window.fastReady&&navigationReady&&!SitePages.pending&&state.view===t&&!!document.querySelector('#main h1'),tab,{timeout:90000});
     await page.waitForFunction(l=>TujiaUI.language===l,lang);
-    const snapshot=await page.evaluate(()=>({main:document.querySelector('#main').innerHTML,title:document.title,heading:document.querySelector('#main h1').textContent,css:[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.href)}));
+    if(tab==='words')await page.evaluate(()=>SitePages.completeWords());
+    const snapshot=await page.evaluate(()=>{
+     const main=document.querySelector('#main').cloneNode(true);
+     // Static readers have no download in progress.
+     main.querySelector('#word-load')?.remove();
+     return {main:main.innerHTML,title:document.title,heading:main.querySelector('h1').textContent,css:[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.href)};
+    });
     assert(snapshot.main.length>200&&snapshot.heading.trim());
     const canonical='https://tujia.biz/'+prefix+tab+'.html';
     let html=source.replace(/<title>[\s\S]*?<\/title>/,'<title>'+escape(snapshot.title)+'</title>')

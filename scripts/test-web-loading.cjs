@@ -4,6 +4,8 @@ const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const preparedCore=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/core.json.gz'))));
 const wordCount=preparedCore.words.length;
+const batches=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/home.json.gz'))))._wordBatches;
+let restGate;
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html',file=path.resolve(root,name);
@@ -11,6 +13,10 @@ const server=http.createServer((req,res)=>{
  try{
   let body=fs.readFileSync(file);const ext=path.extname(file);res.setHeader('Content-Type',types[ext]||'application/octet-stream');
   if(['.html','.js','.css','.json','.svg'].includes(ext)&&req.headers['accept-encoding']?.includes('gzip')){body=zlib.gzipSync(body);res.setHeader('Content-Encoding','gzip');}
+  if(restGate&&name==='prepared/'+batches.rest.file+'.json.gz'){
+   res.writeHead(200);const split=Math.floor(body.length/2);
+   res.write(body.subarray(0,split));restGate.then(()=>res.end(body.subarray(split)));return;
+  }
   res.writeHead(200);res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(404).end()}
 });
@@ -32,14 +38,14 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.locator('[data-ui-tujia="home"]').first().textContent(),'ger laix xief','home spelling preferences work without reader scripts');
   await p.locator('#spelling-control [data-spelling-display="north"]').selectOption('accent');
   await p.locator('#ui-language').selectOption('en');assert((await p.locator('#main').innerText()).includes('Tujia Dictionary'));
-  await p.unroute('**/prepared/**');await p.route(/\/prepared\/(?:core|word-search|words-\d+)\.json\.gz/,route=>route.abort());
+  await p.unroute('**/prepared/**');await p.route(/\/prepared\/(?:core|word-search[^/]*|words-\d+)\.json\.gz/,route=>route.abort());
   await p.locator('aside [data-view="grammar"]').click();await p.waitForSelector('.grammar-reading-title');
   assert.equal(await p.evaluate(()=>D.words.length),0,'grammar opens without the dictionary index');
   await p.close();
 
   p=await page();requests=[];p.on('request',r=>requests.push(r.url()));
   let releaseIndex;const indexGate=new Promise(resolve=>{releaseIndex=resolve});
-  await p.route('**/prepared/word-search.json.gz*',async route=>{await indexGate;await route.continue()});
+  await p.route('**/prepared/word-search-first.*.json.gz*',async route=>{await indexGate;await route.continue()});
   await p.route(/\/(?:editorial-notes|lexical-reviews|word-merge|spelling-boundaries)\.js/,route=>route.abort());
   await p.route(/\/prepared\/(?:entries\/|words-\d+)/,route=>route.abort());
   await p.goto(base+'#words');await p.waitForSelector('#query');
@@ -82,12 +88,78 @@ const server=http.createServer((req,res)=>{
   await p.close();
 
   p=await page();let releaseDraft;const draftGate=new Promise(resolve=>{releaseDraft=resolve});
-  await p.route('**/prepared/word-search.json.gz*',async route=>{await draftGate;await route.continue()});
+  await p.route('**/prepared/word-search-first.*.json.gz*',async route=>{await draftGate;await route.continue()});
   await p.goto(base+'#words');await p.waitForSelector('#query');await p.locator('#query').fill('尚未提交的搜索');
   releaseDraft();await p.waitForSelector('.word-card');assert.equal(await p.inputValue('#query'),'尚未提交的搜索');await p.close();
 
+  // Interrupt the background tier, then stream half of its retry. Bytes in
+  // flight and parsed, searchable entries must remain distinct in the UI.
+  p=await page();requests=[];p.on('request',r=>requests.push(r.url()));
+  let attemptsRest=0,finishRest;restGate=new Promise(resolve=>{finishRest=resolve});
+  await p.route('**/prepared/word-search-rest.*.json.gz*',route=>++attemptsRest===1?route.fulfill({status:404,body:'unavailable'}):route.continue());
+  await p.goto(base+'?lang=en#words');await p.waitForSelector('[data-retry-words]:visible');
+  assert.equal(await p.evaluate(()=>D.words.length),batches.first.count);
+  assert.match(await p.locator('#word-load').innerText(),/Searchable entries/);
+  await p.locator('#query').fill('我');await p.locator('[data-search-language=zh]').click();
+  const common=await p.locator('.word-card-content').first().getAttribute('data-open');
+  await p.locator('.word-card-content').first().click();await p.waitForSelector('dialog[open] h1.word');
+  await p.evaluate(id=>window.priorityWord=W[id],common);
+  await p.locator('#close').click();await p.waitForSelector('dialog[open]',{state:'hidden'});
+  // Find a real gloss present only in the second tier, including spelling variants.
+  const readyIds=new Set(await p.evaluate(()=>D.words.map(w=>w.id)));
+  const readySenses=new Set(preparedCore.words.filter(w=>readyIds.has(w.id)).flatMap(w=>w._search.chinese));
+  const rare=preparedCore.words.find(w=>!readyIds.has(w.id)&&/^[\p{Script=Han}]{3,6}$/u.test(w.zh)&&!readySenses.has(w.zh));
+  assert(rare);
+  await p.locator('.filter-disclosure summary').click();await p.locator('#exact').check();
+  await p.locator('#query').fill(rare.zh);await p.locator('[data-search-language=zh]').click();
+  assert.match(await p.locator('.empty').innerText(),/entries loaded so far/);
+  assert(await p.locator('#export-words').isDisabled());
+  await p.locator('[data-retry-words]').click();await p.locator('#query').fill('unfinished input');
+  await p.locator('#query').evaluate(input=>{window.originalQuery=input;input.setSelectionRange(2,7)});
+  const percent=Math.floor(100*(batches.first.bytes+Math.floor(batches.rest.bytes/2))/(batches.first.bytes+batches.rest.bytes));
+  await p.waitForFunction(percent=>document.querySelector('#word-load progress').value===percent,percent);
+  assert.equal(await p.evaluate(()=>D.words.length),batches.first.count);
+  const historyLength=await p.evaluate(()=>history.length);
+  finishRest();restGate=null;
+  await p.waitForSelector('.word-card-content[data-open="'+rare.id+'"]');
+  await p.locator('#word-load').waitFor({state:'detached'});
+  assert.deepEqual(await p.evaluate(()=>[originalQuery===document.querySelector('#query'),originalQuery===document.activeElement,
+   originalQuery.value,originalQuery.selectionStart,originalQuery.selectionEnd,state.q,state.exact,state.searchLanguage,
+   document.querySelector('.filter-disclosure').open,history.length]),[true,true,'unfinished input',2,7,rare.zh,true,'zh',true,historyLength]);
+  assert.equal(await p.evaluate(id=>W[id]===priorityWord&&!!W[id].attestations,common),true);
+  assert.deepEqual(await p.evaluate(()=>D.words.map(w=>w.id)),preparedCore.words.map(w=>w.id));
+  assert(await p.locator('#export-words').isEnabled());
+  assert.equal(attemptsRest,2);
+  assert(!requests.some(url=>/word-search\.json/.test(url)),'the full legacy index is never fetched as a third download');
+  assert.equal(requests.filter(url=>url.includes(batches.first.file)).length,1);
+  await p.locator('[data-search-language=zh]').click();
+  assert.equal(await p.locator('#word-load').count(),0,'searching again after completion keeps the progress indicator off');
+  await p.close();
+
+  p=await page();let finishGlobal;const globalGate=new Promise(resolve=>{finishGlobal=resolve});
+  await p.route('**/prepared/word-search-rest.*.json.gz*',async route=>{await globalGate;await route.continue()});
+  await p.route('**/prepared/source-*.json.gz*',route=>route.fulfill({status:404,body:'unavailable'}));
+  await p.goto(base+'#home?q='+encodeURIComponent(rare.zh));
+  await p.waitForSelector('#global-words .empty');
+  assert.equal(await p.evaluate(()=>D.words.length),batches.first.count);
+  assert.match(await p.locator('#global-summary').innerText(),/词汇 0\+/);
+  assert(await p.locator('#word-load progress').isVisible());
+  finishGlobal();await p.waitForSelector('#global-words .word-card');
+  await p.locator('#word-load').waitFor({state:'detached'});
+  assert(!((await p.locator('#global-summary').innerText()).includes('0+')));
+  await p.locator('#global-words [data-results=words]').click();
+  await p.waitForSelector('#word-results .word-card');
+  assert.equal(await p.locator('#word-load').count(),0,'returning to the fully loaded dictionary keeps the progress indicator off');
+  await p.close();
+
+  // Cold links using a pre-merge ID from the second tier resolve canonically.
+  const old=Object.keys(preparedCore.wordAliases).find(id=>!readyIds.has(preparedCore.wordAliases[id]));
+  p=await page();await p.goto(base+'?id='+encodeURIComponent(old)+'#words');
+  await p.waitForSelector('dialog[open] h1.word');
+  assert.equal(await p.evaluate(()=>currentDetail),preparedCore.wordAliases[old]);await p.close();
+
   p=await page();let invalidIndexCalls=0;
-  await p.route('**/prepared/word-search.json.gz*',route=>++invalidIndexCalls===1?route.fulfill({status:200,contentType:'application/json',body:'{"format":2,"columns":[]}'}):route.continue());
+  await p.route('**/prepared/word-search-first.*.json.gz*',route=>++invalidIndexCalls===1?route.fulfill({status:200,contentType:'application/json',body:'{"format":2,"columns":[]}'}):route.continue());
   await p.goto(base+'#words');await p.waitForSelector('#retry-page');
   assert.equal(await p.evaluate(()=>D.words.length),0,'invalid data leaves the existing word registry intact');
   await p.locator('#retry-page').click();await p.waitForSelector('.word-card');assert.equal(invalidIndexCalls,2,'invalid index data is evicted before manual retry');await p.close();
@@ -161,9 +233,9 @@ const server=http.createServer((req,res)=>{
   await p.goto(base+'#history');await p.waitForSelector('.table-wrap');
   await p.locator('.table-wrap [data-open]').first().click();await p.waitForSelector('dialog[open] h1');
   assert.equal(await p.evaluate(()=>D.words.length),0,'a comparison opens without the dictionary index');
-  assert(!requests.some(url=>/word-search\.json|brassett-grammar\.js|grammar-data\.js|grammar-dialects\.js|ui-translations\.js/.test(url)),'Chinese comparison browsing avoids dictionary and grammar payloads');
+  assert(!requests.some(url=>/word-search|brassett-grammar\.js|grammar-data\.js|grammar-dialects\.js|ui-translations\.js/.test(url)),'Chinese comparison browsing avoids dictionary and grammar payloads');
   await p.locator('[data-comparison-words]').click();await p.waitForFunction(count=>D.words.length===count,wordCount);await p.waitForSelector('dialog[open] h1');
-  assert.equal(requests.filter(url=>/word-search\.json/.test(url)).length,1,'related dictionary links load only on request');await p.close();
+  assert.equal(requests.filter(url=>/word-search-(?:first|rest)\./.test(url)).length,2,'related dictionary links load only on request');await p.close();
 
   p=await page();requests=[];p.on('request',r=>requests.push(r.url()));let proseAttempts=0;
   await p.route('**/grammar-reviewed-i18n.js*',route=>++proseAttempts===1?route.fulfill({status:503,body:'busy'}):route.continue());
@@ -191,7 +263,7 @@ const server=http.createServer((req,res)=>{
   await p.goto(base+'#corpus');await p.waitForSelector('#retry-page');assert.equal(attempts,3);
   await p.locator('#retry-page').click();await p.waitForSelector('.corpus-collection-card,.corpus-card');assert.equal(attempts,4,'manual retry clears failed dataset promises');await p.close();
 
-  p=await page();await p.route('**/prepared/word-search.json.gz*',async route=>{await new Promise(done=>setTimeout(done,500));await route.continue();});
+  p=await page();await p.route('**/prepared/word-search-first.*.json.gz*',async route=>{await new Promise(done=>setTimeout(done,500));await route.continue();});
   await p.goto(base);await p.waitForFunction(()=>window.fastReady);
   await p.locator('aside [data-view="words"]').click();await p.locator('aside [data-view="grammar"]').click();await p.waitForSelector('.grammar-reading-title');
   await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>state.view),'grammar');assert.equal(await p.locator('.word-grid').count(),0,'an old load cannot replace the current page');await p.close();

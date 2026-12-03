@@ -10,6 +10,74 @@ function fastChunk(name){
  }
  return fastChunks.get(name);
 }
+// Only the web edition streams the two search indexes. The offline edition
+// has a single native-readable index and can open it without a network request.
+const wordBatches=(()=>{
+ let positions=null,failed=false,frame=0;
+ const received={first:0,rest:0};
+ const manifest=()=>document.documentElement?.dataset?.edition!=='offline'&&D?._wordBatches;
+ const complete=()=>D.words.length===D._counts.words;
+ function percent(){
+  const {first,rest}=manifest();
+  return Math.floor(100*(received.first+received.rest)/(first.bytes+rest.bytes));
+ }
+ function paint(){
+  const el=document.getElementById('word-load');if(!el)return;
+  if(complete()){el.remove();return;}
+  const value=percent();
+  const bar=el.querySelector('progress'),label=el.querySelector('[data-word-percent]').firstChild;
+  const ready=el.querySelector('[data-word-ready]').firstChild,count=D.words.length.toLocaleString();
+  if(bar.value!==value)bar.value=value;
+  if(label.data!==value+'%')label.data=value+'%';
+  if(ready.data!==count)ready.data=count;
+  el.querySelector('[data-word-failure]').hidden=!failed;
+ }
+ function progress(tier,bytes){
+  received[tier]=Math.min(bytes,manifest()[tier].bytes);
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});
+ }
+ function status(){
+  if(!manifest()||complete())return '';
+  const value=percent();
+  return `<div id="word-load" class="word-load"><label><span>词典下载</span> <span data-word-percent>${value}%</span> <progress max="100" value="${value}"></progress></label><span role="status"><span>可查词条</span> <span data-word-ready>${D.words.length.toLocaleString()}</span> / ${D._counts.words.toLocaleString()}</span><span data-word-failure${failed?'':' hidden'}><span>剩余词条未能载入。</span> <button type="button" data-retry-words>重试</button></span></div>`;
+ }
+ async function load(tier,modules){
+  const batch=manifest()[tier];
+  failed=false;progress(tier,0);
+  try{
+   const request=SiteRequest.read('prepared/'+batch.file+'.json.gz',response=>{
+    progress(tier,0);
+    return preparedJSON(response,bytes=>progress(tier,bytes));
+   },{timeoutMs:45000});
+   const [payload]=await Promise.all([request,modules]);
+   const {words,wordAliases}=WordIndex.unpack(payload);
+   const ids=new Set(words.map(w=>w.id));
+   if(words.length!==batch.count||ids.size!==words.length||words.some(w=>!w.id||W[w.id])||
+      !wordAliases||Object.values(wordAliases).some(id=>!ids.has(id)))throw Error('Invalid word batch '+tier);
+   if(tier==='first'){
+    const slots=payload.positions,total=D._counts.words;
+    if(!Array.isArray(slots)||slots.length!==words.length||slots.some((n,i)=>!Number.isInteger(n)||n<0||n>=total||(i&&n<=slots[i-1]))||
+       batch.count+manifest().rest.count!==total)throw Error('Invalid dictionary positions');
+    positions=slots;D.words=words;
+    D._classCounts=payload.classCounts;D._wordSourceFilters=payload.sourceFilters;
+   }else{
+    // Restore the original order, retaining hydrated priority word objects.
+    const first=D.words;let a=0,b=0;
+    D.words=Array.from({length:D._counts.words},(_,i)=>positions[a]===i?first[a++]:words[b++]);
+   }
+   for(const w of words)W[w.id]=w;
+   for(const [alias,id] of Object.entries(wordAliases))W[alias]=W[id];
+   Object.assign(D.wordAliases,wordAliases);
+   progress(tier,batch.bytes);
+  }catch(error){
+   failed=tier==='rest';progress(tier,0);throw error;
+  }
+ }
+ return {load,status,get enabled(){return !!manifest();},get partial(){return !!manifest()&&!complete();},get failed(){return failed;}};
+})();
+document.addEventListener('click',event=>{
+ if(event.target.closest('[data-retry-words]'))SitePages.completeWords().catch(()=>{});
+});
 let fullTextReady=false,fullTextPromise=null,sourceSearchFailed=false;
 async function loadSourceText(source){
  if(!source?._textChunk)return;
@@ -34,7 +102,11 @@ async function loadWordEvidence(word){
  // Keep object identity so history, dialect filters and WeakMap caches remain valid.
  Object.assign(word,original);delete word._chunk;delete word._entry;return word;
 }
-async function loadAllWordEvidence(words=D.words){
+async function loadAllWordEvidence(words){
+ if(!words){
+  if(window.SitePages)await SitePages.completeWords();
+  words=D.words;
+ }
  if(window.SitePages)await SitePages.group('dictionary');
  const chunks=[...new Set(words.filter(w=>w._chunk!==undefined).map(w=>w._chunk))];
  for(const n of chunks){
@@ -114,7 +186,7 @@ document.addEventListener('click',async e=>{
  const button=e.target.closest('[data-comparison-words]');if(!button)return;
  const id=button.dataset.comparisonWords;button.disabled=true;
  try{
-  await SitePages.prepare({...DEFAULT_STATE,view:'words'});
+  await Promise.all([SitePages.prepare({...DEFAULT_STATE,view:'words'}),SitePages.completeWords()]);
   if(currentDetail===id&&$('#detail').open){const top=$('#detail').scrollTop;openDetail(id);$('#detail').scrollTop=top;}
  }catch{button.disabled=false;button.textContent='相关词条未能载入，请重试。';window.TujiaUI?.refresh();}
 });

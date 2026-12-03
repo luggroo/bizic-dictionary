@@ -24,6 +24,42 @@ function context(data,compact=false){
  ctx.initializeSemanticCategories(data.words);return ctx;
 }
 const baseline=context({...core,words:fullWords}),fast=context(core),compact=context({...core,words:[]},true);
+// Compare every decoded row and alias after restoring original tie order.
+{
+ const batches=read('home')._wordBatches;
+ const joined=new Array(core.words.length);const aliases={};
+ const unpack=vm.runInContext('WordIndex.unpack',compact);
+ let next=0;
+ for(const [tier,batch] of Object.entries(batches)){
+  const payload=read(batch.file),decoded=unpack(payload);
+  assert.equal(fs.statSync(path.join(root,'prepared',batch.file+'.json.gz')).size,batch.bytes);
+  assert.equal(decoded.words.length,batch.count);
+  for(const [i,word] of decoded.words.entries()){
+   while(joined[next])next++;
+   const slot=tier==='first'?payload.positions[i]:next;
+   assert.equal(joined[slot],undefined);
+   joined[slot]=word;
+  }
+  for(const [alias,id] of Object.entries(decoded.wordAliases)){
+   assert(!Object.hasOwn(aliases,alias));aliases[alias]=id;
+  }
+ }
+ assert.deepEqual(aliases,core.wordAliases);
+ for(const [i,w] of joined.entries()){
+  assert.deepEqual(w,compact.data.words[i]);
+  assert.deepEqual([...w._search.englishWords],[...compact.data.words[i]._search.englishWords]);
+ }
+}
+{
+ const {priorityPositions}=require('./word-search-batches.cjs');
+ const entry=(form,gloss,dialect='北部')=>({zh:gloss,dialects:[dialect],_ipa:[],_display:{ye:[{text:form}]},_search:{chinese:[gloss]}});
+ const words=[entry('gaf','甲'),entry('gaf','乙'),entry('gaf','乙'),entry('gaf','甲','南部'),entry('bax','家'),entry('nor','家'),entry('xor','国家'),entry('tix','家门外')];
+ const corpus=[{dialect:'北部',blocks:[{glosses:[{ye:'Gaf',zh:'甲'},{ye:'gaf',zh:'乙'},{ye:'ga',zh:'甲'}]}]}];
+ const chinese=new Map([['家',700],['国家',600]]);
+ assert.deepEqual(priorityPositions(words,corpus,chinese,2),[0,4]);
+ assert.deepEqual(priorityPositions(words,corpus,chinese,3),[0,4,6]);
+ assert.deepEqual(priorityPositions(words,corpus,chinese,30),[0,4,5,6],'only unique attested senses and exact Mandarin words qualify');
+}
 if(process.argv.includes('--check-offline')){
  const bundled=JSON.parse(zlib.gunzipSync(fs.readFileSync(0)));
  const classes=vm.runInContext('WordClasses',compact),parents=new Map(),totals=new Map();
