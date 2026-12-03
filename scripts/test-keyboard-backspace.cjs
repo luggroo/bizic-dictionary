@@ -151,6 +151,47 @@ async function exercise(browser, url, mobile) {
         await page.setViewportSize(original);
       }
     }],
+    ['candidate content and raw spelling never shift the keyboard vertically', async () => {
+      await seed('');
+      await click('#typeMode');
+      const stable = async (selector, expected) => {
+        const actual = await page.locator(selector).evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+        assert.ok(Math.abs(actual - expected) <= 1, selector + ' moved from ' + expected + ' to ' + actual);
+      };
+      const top = selector => page.locator(selector).evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+      const key = '#keys [data-letter="a"]';
+      const base = await top(key);
+      await virtualLetter('a');
+      await stable(key, base);
+      await virtualLetter('b');
+      await stable(key, base);
+      await back();
+      await back();
+      await stable(key, base);
+      const fixture = async items => page.evaluate(items => {
+        candidateItems = items.map(item => ({...item, kind:0, consumed:1, commit:()=>{}}));
+        showCandidatePage(0);
+      }, items);
+      await fixture([{form:'a', short:'一'}]);
+      await stable(key, base);
+      await fixture(Array.from({length:16}, (_,i)=>({form:'tujia'.repeat(8)+i, short:'长释义'.repeat(12), shortParts:['第一释义'.repeat(4),'第二释义'.repeat(4)]})));
+      await stable(key, base);
+      await click('#nextCandidates');
+      await stable(key, base);
+      await fixture([]);
+      await stable(key, base);
+      await click('#ipaMode');
+      const ipaKey = '#ipaKeys [data-symbol="ɤ"]';
+      const ipaBase = await top(ipaKey);
+      await sound('ɤ');
+      await stable(ipaKey, ipaBase);
+      await back();
+      await stable(ipaKey, ipaBase);
+      await fixture([{form:'tʰa⁵⁵'.repeat(10),short:'长释义'.repeat(10)}]);
+      await stable(ipaKey, ipaBase);
+      await fixture([]);
+      await stable(ipaKey, ipaBase);
+    }],
     ['the writing pad is square and pen coordinates match after resizing', async () => {
       await activate(note);
       await click('#handMode');

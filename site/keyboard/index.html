@@ -304,7 +304,7 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
 #keys .tone-hint.down{bottom:0}
 #toneKeys .tone-key,.ipa-popup button{border:1px solid #d6bda5}
 @media(max-width:800px){body.keyboard-open #inputDock{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-height:none!important}.workspace{padding:0!important}.paper{height:190px}.kb{height:340px}}
-</style><link rel="stylesheet" href="layout.css?v=inline-settings-1"></head>
+</style><link rel="stylesheet" href="layout.css?v=stable-candidates-1"></head>
 <body>
 <header class="mast">
   <a class="brand" href="#play"><span class="brand-mark" aria-hidden="true"></span>土家语输入法</a>
@@ -342,12 +342,11 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
         <p id="rememberWordsHint">同一词选用两次后优先推荐，仅保存在本浏览器。</p>
       </section>
       <div class="panelhead"><h2 id="note-heading">记事本</h2><button id="copyNote" type="button">复制</button></div>
-      <div id="inputDock"><div class="paper"><span id="notebook-title">输入</span><div class="note-body"><div id="result" role="textbox" contenteditable="true" aria-multiline="true" tabindex="0" aria-label="记事本正文" aria-describedby="notebook-title" data-placeholder="在这里输入土家语…"></div><div id="preeditPreview" aria-hidden="true" hidden></div></div><div class="editorFoot"><small id="count">0 字符</small><button id="noteBackspace" type="button" aria-label="退格">⌫</button></div></div><div class="kb" id="keyboardPanel" hidden><div class="kbhead">
+      <div id="inputDock"><div class="paper"><span id="notebook-title">输入</span><div class="note-body"><div id="result" role="textbox" contenteditable="true" aria-multiline="true" tabindex="0" aria-label="记事本正文" aria-describedby="notebook-title" data-placeholder="在这里输入土家语…"></div><div id="preeditPreview" aria-hidden="true" hidden></div></div><div class="editorFoot"><button id="raw" class="raw-choice" type="button" hidden>用原拼写</button><small id="count">0 字符</small><button id="noteBackspace" type="button" aria-label="退格">⌫</button></div></div><div class="kb" id="keyboardPanel" hidden><div class="kbhead">
           <div class="inputModes" role="group" aria-label="输入方式"><button id="typeMode" type="button" aria-label="拼音"><span class="toolbar-icon" aria-hidden="true">Aa</span>拼音</button><button id="handMode" type="button" aria-label="手写"><span class="toolbar-icon" aria-hidden="true">✎</span>手写</button><button id="ipaMode" type="button" aria-label="音标"><span class="toolbar-icon" aria-hidden="true">ɤ³⁵</span>音标</button></div>
           <div class="liveDraft" id="draftBar"><input id="draft" aria-label="输入草稿" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" dir="auto"></div>
           <button id="hideKeyboard" type="button" aria-label="收起土家语键盘"><span class="buttonLabel">收起</span></button>
         </div>
-        <button id="raw" class="raw-choice" type="button" hidden>用原拼写</button>
         <div id="typing"><div class="candidateBar"><button id="previousCandidates" aria-label="上一页候选">‹</button><div class="candidates" id="candidates" aria-live="polite"></div><button id="nextCandidates" aria-label="下一页候选">›</button></div><div id="keys"><div id="toneKeys" role="group" aria-label="声调" hidden></div></div><div id="ipaKeys" hidden></div><div id="hand" hidden><div class="pad"><canvas id="canvas" aria-label="手写区域"></canvas></div><div class="tools"><button id="moreForms">关联词</button><button id="undo">撤一笔</button><button id="reset">重写</button></div><div id="han" class="candidates" role="group" aria-label="选择手写示例字"></div></div></div></div></div>
       <section id="voicePanel" aria-labelledby="voiceTitle"><h2 id="voiceTitle">北部土家语语音输入</h2><p>录音或上传短音频，识别为国际音标。</p><p class="voice-notice">开始识别时，音频会发送至 TujiaNLP 的在线服务。</p>
         <div class="voice-recorder">
