@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const selected=require('../research/baojing-example-selection.json');
-const count=selected.subjectObjectRows.length+selected.otherSentenceRows.length+selected.aspectRows.length;
+const count=selected.subjectObjectRows.length+selected.otherSentenceRows.length+selected.aspectRows.length+selected.otherInflectedRows.length;
 const source='1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
 let server;

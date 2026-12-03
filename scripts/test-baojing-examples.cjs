@@ -8,7 +8,7 @@ const site = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, '
 const read = name => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(site, name + '.json.gz'))));
 const source = '1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ';
 const selection = JSON.parse(fs.readFileSync(path.join(root, 'research/baojing-example-selection.json')));
-const selected = [...selection.subjectObjectRows, ...selection.otherSentenceRows, ...selection.aspectRows];
+const selected = [...selection.subjectObjectRows, ...selection.otherSentenceRows, ...selection.aspectRows, ...selection.otherInflectedRows];
 assert.equal(new Set(selected).size, selected.length);
 const dictionary = read('dictionary');
 const data = read('data');
@@ -29,7 +29,9 @@ for (const line of selected) {
   if (c.annotation) assert.equal(c.spellings.length, 0, c.id + ' has an unreviewed spelling');
 }
 for (const [id, meaning] of [['baojing-shilu-2856','站'],['baojing-shilu-2876','放'],
-                             ['baojing-shilu-2961','哭'],['baojing-shilu-1739','卖猪']]) {
+                             ['baojing-shilu-2961','哭'],['baojing-shilu-1739','卖猪'],
+                             ['baojing-shilu-2860','躲'],['baojing-shilu-2866','伸'],
+                             ['baojing-shilu-2984','捡'],['baojing-shilu-3145','刨']]) {
   assert.equal(dictionary.words.find(w => w.id === id)?.zh, meaning);
 }
 assert.equal(corpus.get(4002).annotation, '原表标音待核');

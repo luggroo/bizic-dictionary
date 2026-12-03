@@ -10,7 +10,7 @@ const site = path.join(root, 'site');
 const source = '1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ';
 const collection = '保靖县土家语实录';
 const selection = JSON.parse(fs.readFileSync(path.join(root, 'research/baojing-example-selection.json'), 'utf8'));
-const selectedRows = [...selection.subjectObjectRows, ...selection.otherSentenceRows, ...selection.aspectRows];
+const selectedRows = [...selection.subjectObjectRows, ...selection.otherSentenceRows, ...selection.aspectRows, ...selection.otherInflectedRows];
 const sentenceRows = new Set(selectedRows);
 if (sentenceRows.size !== selectedRows.length) throw Error('Repeated Baojing example row');
 const context = vm.createContext({localStorage:{getItem:()=>null},window:{},document:{addEventListener(){}}});
