@@ -179,14 +179,28 @@ body.keyboard-open #play {padding-bottom: 0}
 .ipa-utilities .key {width: auto; min-width: 27px}
 #ipaKeys .ipa-action {width: auto; padding-inline: 5px; font-size: .75rem}
 .ipa-status:empty {display: none}
-#voicePanel {padding: clamp(12px, 3vw, 20px); border-color: var(--rule); background: #fbfdfb}
-.voice-recorder {margin-top: 12px; padding: 14px 10px 10px; border: 1px solid #d2e1d4; border-radius: 10px; background: #edf5ee; text-align: center}
-#voiceRecord {display: inline-grid; justify-items: center; gap: 7px; min-width: 132px; padding: 2px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-weight: 700; touch-action: none; user-select: none; -webkit-touch-callout: none}
-.voice-mic {display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #286249; color: #fff; box-shadow: 0 0 0 4px #d7e9da}
-.voice-mic svg {width: 27px; height: 27px}
-#voiceRecord[data-state="recording"] .voice-mic {background: #a13932; box-shadow: 0 0 0 5px #f2d8d4}
-#voiceRecord[data-state="waiting"] .voice-mic, #voiceRecord:disabled .voice-mic {background: #547768}
-.voice-recorder #voiceStatus {min-height: 1.4em; margin: 4px 0 0; color: var(--quiet)}
+#voicePanel {padding:0 12px 10px;margin:8px 0;background:#fff;border-color:var(--rule)}
+.voice-bar,.voice-line,#voiceSave {display:flex;align-items:center;gap:8px}
+.voice-bar {padding:4px 0;border-bottom:1px solid var(--rule)}
+#voicePanel .voice-bar button {flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;background:transparent;color:var(--active);border:0;border-radius:9px;padding:4px;font-weight:650}
+.voice-bar:before {content:"";height:22px;width:1px;background:var(--rule);order:1}
+#voiceSpeak {order:2}
+#voiceRecord {touch-action:none;user-select:none;-webkit-touch-callout:none}
+.voice-mic {display:flex}
+.voice-bar svg {width:22px;height:22px}
+#voicePanel #voiceRecord[data-state="recording"] {background:#fff0ef;color:#ac3639}
+#voicePanel #voiceRecord[data-state="recording"] svg {display:none}
+#voiceRecord[data-state="recording"] .voice-mic {width:14px;height:14px;border-radius:2px;background:currentColor}
+.voice-line {min-height:34px;justify-content:space-between}
+.voice-line button {padding:6px 9px;color:var(--active)}
+#voiceNotice,#voiceMore,#voiceStatus {font-size:.84rem;color:var(--quiet);margin:4px 0}
+#voiceMore summary {cursor:pointer;color:var(--active);padding:5px 0}
+#voicePanel .voice-credits {font-size:.78rem;margin:6px 0}
+#voiceSave {justify-content:space-between;color:var(--active);padding:10px 0}
+#speechName {overflow-wrap:anywhere}
+#voiceSave b {flex:none}
+#voicePanel audio {max-width:100%;width:100%}
+#voicePanel [hidden] {display:none!important}
 .voice-upload:focus-within {outline: 2px solid var(--active); outline-offset: 2px}
 .voice-upload:has(input:disabled) {opacity: .55; cursor: default}
 .voice-credits {margin: 14px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: .85rem; overflow-wrap: anywhere}

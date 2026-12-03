@@ -300,7 +300,7 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
 #keys .tone-hint.down{bottom:0}
 #toneKeys .tone-key,.ipa-popup button{border:1px solid #d6bda5}
 @media(max-width:800px){body.keyboard-open #inputDock{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-height:none!important}.workspace{padding:0!important}.paper{height:190px}.kb{height:340px}}
-</style><link rel="stylesheet" href="layout.css?v=loading-2"></head>
+</style><link rel="stylesheet" href="layout.css?v=voice-4"></head>
 <body>
 <header class="mast">
   <a class="brand" href="#play"><span class="brand-mark" aria-hidden="true"></span>土家语输入法</a>
@@ -349,20 +349,37 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
           <button id="hideKeyboard" type="button" aria-label="收起土家语键盘"><span class="buttonLabel">收起</span></button>
         </div>
         <div id="typing"><div class="candidateBar"><button id="previousCandidates" aria-label="上一页候选" aria-keyshortcuts="ArrowLeft">‹</button><div class="candidates" id="candidates" aria-live="polite"></div><button id="nextCandidates" aria-label="下一页候选" aria-keyshortcuts="ArrowRight">›</button></div><div id="keys"><div id="toneKeys" role="group" aria-label="声调" hidden></div></div><div id="ipaKeys" hidden></div><div id="hand" hidden><div class="pad"><canvas id="canvas" aria-label="手写区域"></canvas></div><div class="tools"><button id="moreForms">关联词</button><button id="undo">撤一笔</button><button id="reset">重写</button></div><div id="han" class="candidates" role="group" aria-label="选择手写示例字"></div></div></div></div></div>
-      <section id="voicePanel" inert data-wait-engine aria-labelledby="voiceTitle"><h2 id="voiceTitle">北部土家语语音输入</h2><p>录音或上传短音频，识别为国际音标。</p><p class="voice-notice">开始识别时，音频会发送至 TujiaNLP 的在线服务。</p>
-        <div class="voice-recorder">
-          <button id="voiceRecord" type="button" data-state="idle" aria-describedby="voiceStatus">
+      <section id="voicePanel" inert data-wait-engine aria-label="北部土家语语音输入">
+        <div class="voice-bar">
+          <button id="voiceRecord" type="button" data-state="idle" aria-describedby="voiceNotice">
             <span class="voice-mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10v1.5a6.5 6.5 0 0 0 13 0V10M12 18v3.5M8.5 21.5h7"/></svg></span>
-            <span id="voiceRecordLabel">按住说话</span>
+            <span id="voiceRecordLabel">语音输入</span>
           </button>
-          <p id="voiceStatus" role="status">松手后自动识别，最长录音 30 秒。</p>
+          <button id="voiceSpeak" type="button" aria-describedby="voiceNotice">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 010 8M19 5a10 10 0 010 14"/></svg>
+            <span id="speechLabel">朗读全文</span>
+          </button>
         </div>
+        <div class="voice-line"><span id="voiceStatus" role="status">轻点或按住说话，最长 30 秒。</span>
+          <button id="voiceUndo" hidden>撤销</button><button id="voiceCancel" hidden>取消</button>
+          <button id="voiceRetry" hidden>重试</button>
+        </div>
+        <p id="voiceNotice">录音或朗读时，音频或文字将发送至 TujiaNLP。</p>
+        <details id="voiceMore"><summary>上传音频与识别详情</summary>
         <div class="voice-actions"><label class="voice-upload">上传音频<input id="voiceFile" type="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.ogg,.amr"></label><button id="voiceRun" type="button" hidden disabled>开始识别</button></div>
-        <audio id="voiceAudio" controls hidden></audio><div class="voice-speech"><h3>语音合成</h3><p class="voice-notice">将记事本中的拼音或音标发送至 TujiaNLP，生成语音。</p><button id="voiceSpeak" type="button">朗读记事本</button><audio id="voiceSpeechAudio" controls hidden></audio><p id="voiceSpeechStatus" role="status"></p></div><div id="voiceResult" hidden><h3>识别结果</h3><p id="voiceRaw"></p><button id="voiceInsert" type="button">输入原始结果</button><h3>词库推荐</h3><div id="voiceMatches"></div></div>
+        <audio id="voiceAudio" controls hidden></audio><div id="voiceResult" hidden><h3>识别结果</h3><p id="voiceRaw"></p><button id="voiceInsert" type="button">输入原始结果</button><h3>词库推荐</h3><div id="voiceMatches"></div></div>
+        </details>
         <dl class="voice-credits">
+          <div><dt>语音合成来源</dt><dd><a href="https://modelscope.cn/studios/TujiaNLP/tujia-tts-demo" target="_blank" rel="noopener noreferrer">TujiaNLP / tujia-tts-demo</a></dd></div>
+          <div><dt>拼音转换</dt><dd><a href="https://pypi.org/project/tujia-nlp/0.4.0/" target="_blank" rel="noopener noreferrer">BaiBing / tujia-nlp</a></dd></div>
+
           <div><dt>语音识别来源</dt><dd><a href="https://modelscope.cn/studios/TujiaNLP/tujia-asr-demo" target="_blank" rel="noopener noreferrer">TujiaNLP / tujia-asr-demo</a></dd></div>
           <div><dt>土家语模型项目</dt><dd><a href="https://github.com/ibaibing/tujia-llm" target="_blank" rel="noopener noreferrer">ibaibing / tujia-llm</a></dd></div>
         </dl>
+        <div id="speechFile" hidden>
+          <a id="voiceSave" download><span id="speechName"></span><b>下载</b></a>
+          <audio id="voiceSpeechAudio" controls></audio>
+        </div>
       </section><div id="formLookup" hidden></div>
       <div class="practice" inert data-wait-engine role="group" aria-label="试选候选词"><button id="showScene">试输整句</button><button id="tryPrefix">试选前三字</button><button id="tryNext">试点下个音节</button></div>
     </section>
@@ -395,4 +412,4 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
   <h2 id="readForm"></h2><div id="readMeaning"></div><div id="readEdits"></div>
   <div id="readOutputs" class="outputMenu" role="group" aria-label="将这个词写成" hidden></div>
   <div class="readActions"><button id="readBack" type="button">返回候选</button><button id="readChoose" type="button">输入这个词</button></div>
-</dialog><script src="syllables.js?v=1"></script><script src="words.js"></script><script src="story-words.js"></script><script src="core-runtime.js?v=chinese-input-3"></script><script src="notepad.js?v=backspace-1"></script><script src="verb-endings.js"></script><script src="mandarin-readings.js?v=1"></script><script src="candidate-ranking.js?v=1"></script><script src="app.js?v=loading-2"></script><script src="ipa.js?v=candidate-colors-1"></script><script src="voice.js?v=phonology-3"></script><script src="i18n.js?v=loading-2"></script></body></html>
+</dialog><script src="syllables.js?v=2"></script><script src="words.js"></script><script src="story-words.js"></script><script src="core-runtime.js?v=chinese-input-3"></script><script src="notepad.js?v=backspace-1"></script><script src="verb-endings.js"></script><script src="mandarin-readings.js?v=1"></script><script src="candidate-ranking.js?v=1"></script><script src="app.js?v=voice-4"></script><script src="ipa.js?v=candidate-colors-1"></script><script src="voice.js?v=voice-models-4"></script><script src="i18n.js?v=voice-4"></script></body></html>

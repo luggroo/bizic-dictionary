@@ -38,6 +38,11 @@ async function run(browser,mobile){
     assert.deepEqual((await forms()).slice(0,5),['ga','gax','gaf','gar','gav']);
     await early.press('3');
     assert.equal(await page.locator('#result').evaluate(e=>e.value),'gá gaf');
+    await page.locator('#menuHan').click();
+    await early.fill('ga');
+    assert.equal((await forms())[1],'架');
+    assert.deepEqual(await positions(),before);
+    await page.locator('#menuSpell').click();
     await early.fill('zzzz');
     assert.deepEqual(await forms(),['zzzz']);
     await page.locator('#menuMarked').click();
@@ -54,6 +59,41 @@ async function run(browser,mobile){
     assert(await page.evaluate(()=>candidateItems.some(c=>c.short?.includes('吃'))));
     await early.fill('');
     await page.locator('#result').evaluate(e=>{e.value='';e.dispatchEvent(new Event('input'))});
+    const calls=[];
+    await page.route('https://tujianlp-*.ms.show/**',async route=>{
+      const req=route.request(),url=req.url();
+      const headers={'Access-Control-Allow-Origin':'*'};
+      if(req.method()==='POST'){
+        calls.push([url.split('/').at(-1),req.postDataJSON().data]);
+        return route.fulfill({headers,json:{event_id:'test'}});
+      }
+      if(url.endsWith('/test')){
+        const result=url.includes('/transcribe/')?[JSON.stringify({ok:true,text_sup:'pi³⁵ tsi⁵⁵ kʰa²¹'})]:
+          [{url:'https://tujianlp-tujia-tts-demo.ms.show/gradio_api/file=sample.wav'}];
+        return route.fulfill({headers,contentType:'text/event-stream',body:'event: complete\ndata: '+JSON.stringify(result)+'\n\n'});
+      }
+      return route.fulfill({headers,contentType:'audio/wav',body:'RIFF0000WAVE'});
+    });
+    await page.locator('#voiceMore summary').click();
+    for(const [id,expected] of [['menuSpell','bifzixkar'],['menuHan','秘兹佧'],['menuMarked','bízīkǎ']]){
+      await page.locator('#'+id).click();
+      await page.setInputFiles('#voiceFile',{name:'test.wav',mimeType:'audio/wav',buffer:Buffer.from('test')});
+      await page.locator('#voiceRun').click();
+      await page.locator('#voiceUndo').waitFor();
+      assert.equal(calls.at(-1)[0],'transcribe');
+      assert.deepEqual(calls.at(-1)[1].slice(1),[0,true,30,'v0.4']);
+      assert.equal(await page.evaluate(()=>output.value),expected);
+      await page.locator('#voiceUndo').click();
+      assert.equal(await page.evaluate(()=>output.value),'');
+    }
+    await page.evaluate(()=>{output.value='húnī dàhǎ niè cái kā '.repeat(4).trim();output.oninput()});
+    await page.locator('#voiceSpeak').click();
+    await page.locator('#voiceSave').waitFor();
+    assert.deepEqual(calls.at(-1),['synthesize',['hufnix davhar niev caif kax '.repeat(4).trim(),'auto',1,'v0.5']]);
+    const name=await page.locator('#voiceSave').getAttribute('download');
+    assert(name.startsWith('生成语音-húnī dàhǎ')&&name.endsWith('.wav')&&Buffer.byteLength(name)<=60);
+    assert.equal(await page.locator('.voice-credits a[href*="TujiaNLP"]').count(),2);
+    await page.evaluate(()=>{output.value='';output.oninput()});
     await page.locator('#result').click();
     const draft=page.locator('#draft');
     const choices=()=>page.evaluate(()=>candidateItems.map(c=>({form:c.form,short:c.short,source:c.source})));
