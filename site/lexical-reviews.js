@@ -13,11 +13,17 @@ function lexicalReviewFor(w){
 }
 function applyLexicalGlossReviews(data){
  for(const w of data.words){
-  const r=LEXICAL_REVIEWS.glosses[w.id];if(!r)continue;
+  const reviewId=w.lexicalOriginalId||w.id;
+  const r=LEXICAL_REVIEWS.glosses[reviewId];if(!r)continue;
+  const readings=w.attestationReadings?.[reviewId];
+  const scopedIPA=readings&&new Set(readings.map(term=>normalizeIPA(term)));
+  const heads=(r.formHeadwords||[]).filter(form=>!scopedIPA||scopedIPA.has(normalizeIPA(form.ipa)));
+  const formNames=new Set((r.formHeadwords||[]).map(form=>form.zh));
+  const aliases=(r.zhAliases||[]).filter(alias=>!formNames.has(alias)||heads.some(form=>form.zh===alias));
   if(!w.lexicalGlossReview)w.lexicalGlossReview={method:'editorial-review',date:r.reviewedAt||LEXICAL_REVIEWS.date,previousZh:w.zh,previousEn:w.en};
   if(r.semanticGloss)w.lexicalGlossReview.semanticGloss=r.semanticGloss;
-  w.zh=r.zh;w.en=r.en;w.zhVariants=[...new Set([r.zh,...r.zhAliases||[]])];w.glosses=[...new Set([r.en,...r.enAliases||[]])];
-  if(r.formHeadwords)w.formHeadwords=r.formHeadwords.map(form=>({...form}));
+  w.zh=r.zh;w.en=r.en;w.zhVariants=[...new Set([r.zh,...aliases])];w.glosses=[...new Set([r.en,...r.enAliases||[]])];
+  if(r.formHeadwords)w.formHeadwords=heads.map(form=>({...form}));
   if(w.senses&&!r.keepSharedGloss)w.senses=w.senses.map(s=>({...s,zhBeforeReview:s.zhBeforeReview??s.zh,enBeforeReview:s.enBeforeReview??s.en,zh:r.zh,en:r.en}));
  }
 }
