@@ -45,6 +45,7 @@ jobs:
       - name: Verify merged dictionary IPA and notation rules
         run: |
           node scripts/test-word-merges.cjs
+          node scripts/test-baojing-examples.cjs
           node scripts/test-southern-notation.cjs
           node scripts/test-southern-source-rimes.cjs
           node scripts/test-notation-pairs.cjs
@@ -81,7 +82,7 @@ jobs:
           node - <<'JSCODE'
           const {spawnSync}=require('node:child_process');
           let failed=false;
-          for(const test of ['test-localized-home','test-readable-dictionary','test-web-loading','test-word-export-browser','test-language-recovery-browser','test-corpus-timing-browser','test-mobile-navigation','test-keyboard-backspace','test-spelling-converter-copy','test-web-keyboard-chinese','test-reviewed-grammar','test-grammar-scroll-playwright']){
+          for(const test of ['test-localized-home','test-readable-dictionary','test-web-loading','test-word-export-browser','test-language-recovery-browser','test-corpus-timing-browser','test-baojing-examples-browser','test-mobile-navigation','test-keyboard-backspace','test-spelling-converter-copy','test-web-keyboard-chinese','test-reviewed-grammar','test-grammar-scroll-playwright']){
             const result=spawnSync(process.execPath,['scripts/'+test+'.cjs'],{encoding:'utf8',maxBuffer:16*1024*1024});
             process.stdout.write(result.stdout||'');process.stderr.write(result.stderr||'');
             if(result.status!==0){

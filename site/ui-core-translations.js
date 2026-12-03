@@ -492,3 +492,4 @@ var UI_TRANSLATIONS={
  "相关词条未能载入，请重试。": "Related entries could not be loaded. Please try again.",
  "正在准备词汇检索…": "Preparing word search…"
 };
+Object.assign(UI_TRANSLATIONS,{'《保靖县土家语实录》':'Baojing Tujia Records','{count} 条例句':'{count} examples','{count} 条例句 · 查看篇目 →':'{count} examples · View examples →','原表标音':'Source transcription','原表记音汉字':'Source characters','原表标音待核':'Source transcription needs checking','原表标音待核。':'The source transcription needs checking.','查看原书 ↗':'View source page ↗'});
