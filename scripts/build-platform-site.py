@@ -10,6 +10,11 @@ from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources
 
 
 def finish(root):
+    # Fetch streams report decoded bytes, even when Pages sends gzip.
+    keyboard = root / 'keyboard'
+    engine = keyboard / 'engine-data.js'
+    frame = keyboard / 'index.html'
+    frame.write_text(re.sub(r'data-bytes="[0-9]+"', f'data-bytes="{engine.stat().st_size}"', frame.read_text()))
     page = root / 'index.html'
     def version(match):
         name = match.group(2)

@@ -1,15 +1,13 @@
 const $ = id => document.getElementById(id);
 const allWords=[...entries,...storyEntries];
 const wordById=new Map(allWords.map(w=>[w.id,w]));
-const core=openTujiaCore(tujiaCoreData);
-const webCandidatePolicy=createWebCandidatePolicy(tujiaCoreData.words,tujiaCoreData.glosses,mandarinAlternateReadings);
+let core, webCandidatePolicy, verbEndings;
 function reverseTypingCandidates(value,outputMode,style,ids,handwritten){
   if(!handwritten&&!chineseMandarin&&!chineseSouthwestern)return [];
   const flags=(chineseSouthwestern?512:0)|(chineseMandarin?256|chineseFuzzyRules:1024);
   const original=core.reverseChinese(value,outputMode,style,ids,handwritten,handwritten?0:flags);
   return handwritten||!chineseMandarin?original:webCandidatePolicy.reverse(value,outputMode,style,original);
 }
-const verbEndings=createVerbEndings(tujiaCoreData.verbHosts);
 const endingFrequencyKey='tujia-site-ending-frequency-v1';
 let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
 // The order matches the ChineseInput flags in the shared engine.
@@ -28,13 +26,6 @@ try {
   if(chineseFuzzyRules&14)chineseFuzzyRules|=14;
   endingFrequency=JSON.parse(localStorage.getItem(endingFrequencyKey)||'{}');
 } catch {}
-for(const row of tujiaCoreData.words.split('\n')){
-  const end=row.indexOf('\t'),entry=wordById.get(row.slice(0,end));
-  if(!entry)continue;
-  const [,word,key,meaning,recommended,aliases,,frequency,,shortGloss,plain,diacritic,units,roman,presentation]=row.split('\t');
-  Object.assign(entry,{word,key,meaning,recommended,frequency:Number(frequency),shortGloss,plain,diacritic,
-    hanUnits:units.split('|'),aliases:aliases?aliases.split(' '):[],romanAliases:roman?roman.split(' '):[],presentation});
-}
 let orthography='diacritic', demoSpelling=null, tonePlayback=false;
 let handHan=true, handSession=null, handTimer=0, inkRevision=0;
 let mode=0, typingMode=0, drafts=['','',''], strokes=[], drawingPointer=null;
@@ -146,6 +137,7 @@ function learnedChoices(value){
 $('typeMode').onclick=()=>choose(typingMode);
 $('handMode').onclick=()=>choose(2);
 addOutputChoices($('menuOutputs'),selectOutput);
+$('menuHan').disabled=true;
 const learningControls=$('wordOptions'),learningLabel=node('label','','word-option'),learningToggle=document.createElement('input');
 learningToggle.type='checkbox';learningToggle.id='rememberWords';learningToggle.checked=learningEnabled;
 learningToggle.setAttribute('aria-describedby','rememberWordsHint');
@@ -217,6 +209,7 @@ const rememberedControls=node('div','','word-option-group remembered-word-contro
 rememberedControls.append(learningLabel,clearLearned);
 learningControls.append(chineseControls,rememberedControls);
 function render(){
+  $('inputDock').inert=!core && mode===1;
   const selected=mode;
   $('demoHand').setAttribute('aria-pressed',selected===2);
   $('demoHan').setAttribute('aria-pressed',selected===1);
@@ -331,7 +324,9 @@ function submit(value,remainder='',units,choice,previous=editorContext()){
   rememberWord(draft.value,value);
   handSession=null;
   const old=output.value;
-  const formatted=bracketHanUnits(core.space(value,old.charCodeAt(start-1)||0,old.charCodeAt(end)||0),units);
+  const spacedValue=core?core.space(value,old.charCodeAt(start-1)||0,old.charCodeAt(end)||0)
+    :spaceEarlySpelling(value,old[start-1],old[end]);
+  const formatted=bracketHanUnits(spacedValue,units);
   const spaced=formatted.text;
   if(!demoActive && !remainder)output.focus({preventScroll:true});
   output.setRangeText(spaced,start,end,'end',formatted.units);
@@ -404,7 +399,8 @@ function paginateCandidates(){
   // The strip can be hidden while switching modes; lay out a usable provisional
   // page, then measure its actual width as soon as it becomes visible.
   const available=width||font*minCardWidthEm*4;
-  const minimum=Math.max(font*minCardWidthEm,available/maxCardsPerPage);
+  // Short syllables have no gloss. Fit the raw spelling and four tones together when possible.
+  const minimum=Math.max(font*(core?minCardWidthEm:2.8),available/maxCardsPerPage);
   const pages=[{start:0,widths:[]}];
   let used=0;
   candidateItems.forEach((item,index)=>{
@@ -715,6 +711,31 @@ function diversifyCandidateMeanings(items){
   slots.forEach((slot,i)=>{result[slot]=ordered[i]});
   return result;
 }
+// Match the Latin word boundaries in shared/src/edit.cpp until WASM is ready.
+function spaceEarlySpelling(value,before,after){
+  const letter=c=>c && /[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02af\u0300-\u036f\u1e00-\u1eff]/u.test(c);
+  return (letter(before)&&letter(value[0])?' ':'')+value+(letter(value.at(-1))&&letter(after)?' ':'');
+}
+function suggestSyllables(value,style){
+  const key=value.toLowerCase().normalize('NFC');
+  if(!key || mode!==0)return;
+  const seen=new Set();
+  function add(form,source){
+    if(seen.has(form))return;
+    seen.add(form);
+    candidateItems.push({form,short:'',meaning:'',source,kind:0,syllable:true,consumed:value.length,commit:()=>submit(form)});
+  }
+  add(value,'verbatim');
+  const completions=[];
+  for(const [plain,...tones] of earlySyllables){
+    for(const [i,marked] of tones.entries()){
+      const ye=plain+'xfrv'[i],form=style===1?marked:ye;
+      if(key===plain||key===ye||key===marked)add(form,'exact');
+      else if(plain.startsWith(key)||marked.startsWith(key))completions.push(form);
+    }
+  }
+  for(const form of completions)add(form,'completion');
+}
 function candidates(){
   paintPreedit();
   if(mode===3 && window.ipaCandidates){window.ipaCandidates();return;}
@@ -728,6 +749,11 @@ function candidates(){
   $('raw').textContent=mode?'用原字':'用原拼写';
   $('raw').setAttribute('aria-label',mode&&val?'输入原字 '+val:$('raw').textContent);
   candidateItems=[];
+  if(!core){
+    suggestSyllables(value,style);
+    showCandidatePage(0);
+    return;
+  }
   const seen=new Set(),forms=new Set(),hanSenses=new Map();
   function offer(c,source){
     const consumed=source==='exact'||source==='reverse'?c.length:value.length;
@@ -1211,21 +1237,92 @@ $('wordSearch').oninput=()=>{libraryPage=0;renderLibrary()};
 $('prevWords').onclick=()=>{libraryPage--;renderLibrary()};
 $('nextWords').onclick=()=>{libraryPage++;renderLibrary()};
 $('findWords').onclick=()=>{keyboardOpen(false);$('wordSearch').focus();$('library').scrollIntoView({block:'start'})};
-renderLibrary();
-const trialWord=window.location && new URLSearchParams(window.location.search).get('try');
-if(trialWord && allWords.some(e=>e.word===trialWord || e.plain===trialWord || e.diacritic===trialWord)){
-  choose(1,true);
-  change(trialWord);
-  updateTransport('点选符合词义的字','播放演示');
-}else if(window.location?.hash==='#tone-input'){
-  switchPlayback(false,true);
-}else if(window.location?.hash==='#spelling'){
-  switchPlayback(false);
-}else{
-  choose(typingMode); keyboardOpen(true);
+// Paint the controls at their final size while the dictionary is in flight.
+choose(typingMode);
+keyboardOpen(true);
+const loading=$('engineLoad'), meter=loading.querySelector('progress');
+async function readEngine(){
+  const response=await fetch(loading.dataset.src,{priority:'high'});
+  if(!response.ok)throw Error('Keyboard data: '+response.status);
+  const total=Number(loading.dataset.bytes) ||
+    (!response.headers.get('content-encoding') && Number(response.headers.get('content-length')));
+  let source='';
+  if(total && response.body?.getReader){
+    const reader=response.body.getReader(), decoder=new TextDecoder();
+    let received=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      source+=decoder.decode(value,{stream:true});
+      received+=value.byteLength;
+      const percent=Math.min(99,Math.floor(100*received/total));
+      if(meter.value!==percent){
+        meter.value=percent;
+        loading.dataset.percent=percent+'%';
+      }
+    }
+    source+=decoder.decode();
+  }else source=await response.text();
+  // The checked-in bundle is a single assignment containing JSON.
+  const prefix='globalThis.tujiaCoreData=';
+  source=source.trimEnd();
+  if(!source.startsWith(prefix)||!source.endsWith(';'))throw Error('Invalid keyboard data');
+  return JSON.parse(source.slice(prefix.length,-1));
 }
+async function startKeyboard(){
+  $('retryEngine').hidden=true;
+  meter.hidden=false;
+  meter.removeAttribute('value');
+  $('engineStatus').textContent='加载词库中';
+  const data=await readEngine();
+  delete loading.dataset.percent;
+  meter.removeAttribute('value');
+  $('engineStatus').textContent='正在准备输入法';
+  // Give the browser a paint before synchronous WASM indexing.
+  await new Promise(resolve=>setTimeout(resolve,32));
+  const engine=openTujiaCore(data);
+  webCandidatePolicy=createWebCandidatePolicy(data.words,data.glosses,mandarinAlternateReadings);
+  verbEndings=createVerbEndings(data.verbHosts);
+  for(const row of data.words.split('\n')){
+    const end=row.indexOf('\t'),entry=wordById.get(row.slice(0,end));
+    if(!entry)continue;
+    const [,word,key,meaning,recommended,aliases,,frequency,,shortGloss,plain,diacritic,units,roman,presentation]=row.split('\t');
+    Object.assign(entry,{word,key,meaning,recommended,frequency:Number(frequency),shortGloss,plain,diacritic,
+      hanUnits:units.split('|'),aliases:aliases?aliases.split(' '):[],romanAliases:roman?roman.split(' '):[],presentation});
+  }
+  renderLibrary();
+  core=engine;
+  $('menuHan').disabled=false;
+  $('inputDock').inert=false;
+  const trialWord=window.location && new URLSearchParams(window.location.search).get('try');
+  if(trialWord && allWords.some(e=>e.word===trialWord || e.plain===trialWord || e.diacritic===trialWord)){
+    choose(1,true);
+    change(trialWord);
+    updateTransport('点选符合词义的字','播放演示');
+  }else if(window.location?.hash==='#tone-input'){
+    switchPlayback(false,true);
+  }else if(window.location?.hash==='#spelling'){
+    switchPlayback(false);
+  }else{
+    // Preserve the user's draft, selection and collapsed/expanded state.
+    candidates();
+  }
 
-window.addEventListener('hashchange',()=>{
-  if(window.location.hash==='#tone-input')switchPlayback(false,true);
-  else if(window.location.hash==='#spelling')switchPlayback(false);
-});
+  window.addEventListener('hashchange',()=>{
+    if(window.location.hash==='#tone-input')switchPlayback(false,true);
+    else if(window.location.hash==='#spelling')switchPlayback(false);
+  });
+  for(const el of document.querySelectorAll('[data-wait-engine]')){
+    el.removeAttribute('inert');el.removeAttribute('data-wait-engine');
+  }
+  loading.hidden=true;
+}
+function engineFailed(error){
+  console.error(error);
+  delete loading.dataset.percent;
+  meter.hidden=true;
+  $('engineStatus').textContent='词库加载失败';
+  $('retryEngine').hidden=false;
+  $('retryEngine').onclick=()=>startKeyboard().catch(engineFailed);
+}
+startKeyboard().catch(engineFailed);
