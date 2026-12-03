@@ -23,6 +23,7 @@ const wordBatches=(()=>{
  }
  function paint(){
   const el=document.getElementById('word-load');if(!el)return;
+  if(complete()){el.remove();return;}
   const value=percent();
   const bar=el.querySelector('progress'),label=el.querySelector('[data-word-percent]').firstChild;
   const ready=el.querySelector('[data-word-ready]').firstChild,count=D.words.length.toLocaleString();
@@ -36,7 +37,7 @@ const wordBatches=(()=>{
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});
  }
  function status(){
-  if(!manifest())return '';
+  if(!manifest()||complete())return '';
   const value=percent();
   return `<div id="word-load" class="word-load"><label><span>词典下载</span> <span data-word-percent>${value}%</span> <progress max="100" value="${value}"></progress></label><span role="status"><span>可查词条</span> <span data-word-ready>${D.words.length.toLocaleString()}</span> / ${D._counts.words.toLocaleString()}</span><span data-word-failure${failed?'':' hidden'}><span>剩余词条未能载入。</span> <button type="button" data-retry-words>重试</button></span></div>`;
  }

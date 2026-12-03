@@ -122,7 +122,7 @@ const server=http.createServer((req,res)=>{
   const historyLength=await p.evaluate(()=>history.length);
   finishRest();restGate=null;
   await p.waitForSelector('.word-card-content[data-open="'+rare.id+'"]');
-  await p.waitForFunction(()=>document.querySelector('#word-load progress').value===100);
+  await p.locator('#word-load').waitFor({state:'detached'});
   assert.deepEqual(await p.evaluate(()=>[originalQuery===document.querySelector('#query'),originalQuery===document.activeElement,
    originalQuery.value,originalQuery.selectionStart,originalQuery.selectionEnd,state.q,state.exact,state.searchLanguage,
    document.querySelector('.filter-disclosure').open,history.length]),[true,true,'unfinished input',2,7,rare.zh,true,'zh',true,historyLength]);
@@ -132,6 +132,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(attemptsRest,2);
   assert(!requests.some(url=>/word-search\.json/.test(url)),'the full legacy index is never fetched as a third download');
   assert.equal(requests.filter(url=>url.includes(batches.first.file)).length,1);
+  await p.locator('[data-search-language=zh]').click();
+  assert.equal(await p.locator('#word-load').count(),0,'searching again after completion keeps the progress indicator off');
   await p.close();
 
   p=await page();let finishGlobal;const globalGate=new Promise(resolve=>{finishGlobal=resolve});
@@ -141,8 +143,13 @@ const server=http.createServer((req,res)=>{
   await p.waitForSelector('#global-words .empty');
   assert.equal(await p.evaluate(()=>D.words.length),batches.first.count);
   assert.match(await p.locator('#global-summary').innerText(),/词汇 0\+/);
+  assert(await p.locator('#word-load progress').isVisible());
   finishGlobal();await p.waitForSelector('#global-words .word-card');
+  await p.locator('#word-load').waitFor({state:'detached'});
   assert(!((await p.locator('#global-summary').innerText()).includes('0+')));
+  await p.locator('#global-words [data-results=words]').click();
+  await p.waitForSelector('#word-results .word-card');
+  assert.equal(await p.locator('#word-load').count(),0,'returning to the fully loaded dictionary keeps the progress indicator off');
   await p.close();
 
   // Cold links using a pre-merge ID from the second tier resolve canonically.
