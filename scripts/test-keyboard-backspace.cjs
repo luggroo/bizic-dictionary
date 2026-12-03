@@ -151,6 +151,27 @@ async function exercise(browser, url, mobile) {
         await page.setViewportSize(original);
       }
     }],
+    ['red follows the original input across pages in spelling and IPA modes', async () => {
+      await seed('');
+      const red = 'rgb(145, 49, 31)', green = 'rgb(36, 104, 62)';
+      const colors = () => candidates.locator('strong').evaluateAll(nodes => nodes.map(n => getComputedStyle(n).color));
+      for (const mode of ['#typeMode', '#ipaMode']) {
+        await click(mode);
+        await draft.fill('k');
+        await page.locator('#nextCandidates:enabled').waitFor();
+        assert.equal(await candidates.first().locator('strong').textContent(), 'k');
+        const first = await colors();
+        assert.equal(first[0], red);
+        assert.ok(!first.slice(1).includes(red));
+        await click('#nextCandidates');
+        assert.ok(!(await colors()).includes(red), mode + ' page two has no original input');
+        await click('#previousCandidates');
+        assert.equal((await colors())[0], red);
+        await draft.fill('');
+      }
+      await draft.fill('kʰo⁵⁵pa⁵⁵');
+      assert.equal((await colors())[0], green, 'a dictionary match keeps its own highlight');
+    }],
     ['desktop candidate numbers match physical shortcuts and arrows turn pages', async () => {
       await seed('');
       await click('#typeMode');
