@@ -4124,3 +4124,10 @@ Object.assign(UI_TRANSLATIONS, {
   "「戏」部分（第 1 音节）可能借自汉语。": "The 戏 component (syllable 1) may be borrowed from Chinese."
 });
 Object.assign(UI_TRANSLATIONS,{'《保靖县土家语实录》':'Baojing Tujia Records','{count} 条例句':'{count} examples','{count} 条例句 · 查看篇目 →':'{count} examples · View examples →','原表标音':'Source transcription','原表记音汉字':'Source characters','原表标音待核':'Source transcription needs checking','原表标音待核。':'The source transcription needs checking.','查看原书 ↗':'View source page ↗'});
+
+Object.assign(UI_TRANSLATIONS,{
+ "词典下载":"Dictionary download",
+ "可查词条":"Searchable entries",
+ "剩余词条未能载入。":"The remaining entries could not be loaded.",
+ "已载入的词条中暂无匹配。":"No matches among the entries loaded so far."
+});

@@ -54,7 +54,7 @@ let server,base=process.env.BASE_URL;
    const proseGate=new Promise(resolve=>{releaseProse=resolve}),proseSeen=new Promise(resolve=>{seenProse=resolve});
    const wordsGate=new Promise(resolve=>{releaseWords=resolve}),wordsSeen=new Promise(resolve=>{seenWords=resolve});
    await p.route('**/grammar-reviewed-i18n.js*',async route=>{seenProse();await proseGate;await route.continue();});
-   await p.route('**/prepared/word-search.json.gz*',async route=>{seenWords();await wordsGate;await route.continue();});
+   await p.route('**/prepared/word-search-first.*.json.gz*',async route=>{seenWords();await wordsGate;await route.continue();});
    await p.goto(base+'?lang=en#grammar');await proseSeen;
    await p.locator('aside [data-view="words"]').click();await wordsSeen;await p.waitForSelector('#query');
    await p.locator('#query').fill('unfinished query');await p.locator('#query').evaluate(el=>el.setSelectionRange(2,7));
