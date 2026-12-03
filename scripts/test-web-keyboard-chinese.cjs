@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
   if(!file.startsWith(root+path.sep))return res.writeHead(403).end();
   try {
     const data=fs.existsSync(file)?fs.readFileSync(file):zlib.gunzipSync(fs.readFileSync(file+'.gz'));
-    res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':'application/octet-stream'}).end(data);
+    res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':'application/octet-stream'}).end(data);
   }catch{return res.writeHead(404).end();}
 });
 async function run(browser,mobile){
@@ -84,7 +84,7 @@ async function run(browser,mobile){
     assert(await page.locator('#rememberWords').isVisible());
     const wordSettingsRight=await page.locator('#wordOptions').evaluate(el=>
       el.getBoundingClientRect().right-el.querySelector('#clearRememberedWords').getBoundingClientRect().right);
-    assert(Math.abs(wordSettingsRight)<1,'remembered word controls are right-aligned');
+    assert(Math.abs(wordSettingsRight)<1,'remembered word controls are right-aligned: '+wordSettingsRight);
     assert.equal(await page.locator('#inputSettings').evaluate(el=>el.getBoundingClientRect().bottom<=document.getElementById('result').getBoundingClientRect().top),true);
     assert.equal(await page.locator('#menuMarked').getAttribute('aria-pressed'),'true');
     await page.locator('#menuSpell').click();
