@@ -2,6 +2,11 @@ const $ = id => document.getElementById(id);
 const allWords=[...entries,...storyEntries];
 const wordById=new Map(allWords.map(w=>[w.id,w]));
 const core=openTujiaCore(tujiaCoreData);
+const webCandidatePolicy=createWebCandidatePolicy(tujiaCoreData.words,tujiaCoreData.glosses,mandarinAlternateReadings);
+function reverseTypingCandidates(value,outputMode,style,ids,handwritten){
+  const original=core.reverseChinese(value,outputMode,style,ids,handwritten);
+  return handwritten?original:webCandidatePolicy.reverse(value,outputMode,style,original);
+}
 const verbEndings=createVerbEndings(tujiaCoreData.verbHosts);
 const endingFrequencyKey='tujia-site-ending-frequency-v1';
 let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
@@ -654,7 +659,7 @@ function candidates(){
     const visible=c.form+'\0'+consumed;
     const hanOutput=mode===1 && /\p{Script=Han}/u.test(c.form);
     const key=hanOutput?[visible,c.kind,c.ids,c.sound,c.meaning].join('\0')
-      :visible+'\0'+(c.syllable||c.loan?'':c.meaning);
+      :visible+'\0'+(c.syllable||c.loan?'':source==='reverse'?c.short:c.meaning);
     const fallback=source==='exact' && c.kind!==0;
     if(!hanOutput && !fallback && (source==='sound'?forms.has(visible):seen.has(key)))return;
     if(hanOutput && seen.has(key))return;
@@ -677,22 +682,23 @@ function candidates(){
     }
     const readerLines=outputMode===1 && (c.kind!==0 || c.loan || fullGloss===c.form)?[]:undefined;
     candidateItems.push({form:c.form,meaning:c.meaning,short,fullGloss,readerLines,id:c.ids,units,source,consumed,kind:c.kind,
-      sound:c.sound,loan:c.loan,syllable:c.syllable,hasMeaning:!!gloss,commitWith,commit:()=>commitWith(c)});
+      sound:c.sound,loan:c.loan,rankingLoan:c.rankingLoan||webCandidatePolicy.choiceLoan(c),syllable:c.syllable,hasMeaning:!!gloss,commitWith,commit:()=>commitWith(c)});
 
   }
   const {ids,sound}=editorContext();
   if(value && !(mode===2 && handHan && !draft.value)){
     const exact=core.lookup(value,outputMode,style).filter(c=>!hand || (c.length===value.length && c.kind===0));
+    if(!hand)exact.push(...webCandidatePolicy.alternateHan(value,exact));
     let reverseOffered=false;
     for(const c of exact)if(c.kind===0&&!c.syllable&&c.length===value.length){
       offer(c,'exact');
       if(!reverseOffered && chineseLookupEnabled){
-        for(const candidate of core.reverseChinese(value,outputMode,style,ids,!!hand))offer({...candidate,reverseChinese:true},'reverse');
+        for(const candidate of reverseTypingCandidates(value,outputMode,style,ids,!!hand))offer({...candidate,reverseChinese:true},'reverse');
         reverseOffered=true;
       }
     }
     if(!reverseOffered && chineseLookupEnabled)
-      for(const candidate of core.reverseChinese(value,outputMode,style,ids,!!hand))offer({...candidate,reverseChinese:true},'reverse');
+      for(const candidate of reverseTypingCandidates(value,outputMode,style,ids,!!hand))offer({...candidate,reverseChinese:true},'reverse');
     if(mode!==2)for(const c of core.spellingCompletions(value,ids,outputMode,style))offer(c,'completion');
     if(mode===2){
       for(const form of personalForms.filter(x=>x.form===value)){
@@ -714,7 +720,7 @@ function candidates(){
       const cursor=output.selectionStart, revision=editRevision;
       const reverse=core.reverseChinese(before,0,style,ids,true).filter(c=>c.length>0&&c.length<=cursor);
       candidateItems.unshift(...reverse.map(c=>({form:c.form,short:c.short,meaning:c.meaning,fullGloss:c.meaning,
-        source:'reverse',kind:0,id:c.ids,consumed:c.length,commit:()=>{
+        source:'reverse',kind:0,id:c.ids,consumed:c.length,rankingLoan:webCandidatePolicy.choiceLoan(c),commit:()=>{
           if(revision!==editRevision || output.selectionStart!==cursor || output.selectionEnd!==cursor)return;
           const original=before.slice(-c.length);
           rememberWord(original,c.form);
@@ -733,8 +739,10 @@ function candidates(){
     for(const c of words)if(!prefix||core.matchesPrefix(prefix,yeWords.get(c.ids),markedWords.get(c.ids)))offer(c,'word');
     for(const c of sounds)if(!prefix||core.matchesPrefix(prefix,c.sound,markedSounds.get(c.sound)))offer(c,'sound');
   }
+  if(val){candidateItems=webCandidatePolicy.sort(candidateItems,value.length,undefined,value);}
   if(mode===1)candidateItems=groupHanCards(candidateItems,value);
-  if(val || (mode===2 && handHan))candidateItems=diversifyCandidateMeanings(candidateItems);
+  if(val){candidateItems=webCandidatePolicy.sort(candidateItems,value.length,diversifyCandidateMeanings,value);}
+  else if(mode===2 && handHan)candidateItems=diversifyCandidateMeanings(candidateItems);
   if(val){const personal=learnedChoices(value),forms=new Set(personal.map(x=>x.form));candidateItems=personal.concat(candidateItems.filter(x=>!forms.has(x.form)));}
   if(mode===0 && val){candidateItems.unshift({form:value,short:'',meaning:'',source:'verbatim',kind:0,consumed:value.length,commit:()=>submit(value)});}
   if(verbState && output.selectionStart===verbState.at && output.selectionEnd===verbState.at &&

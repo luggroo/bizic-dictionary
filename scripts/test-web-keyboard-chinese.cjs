@@ -57,6 +57,27 @@ async function run(browser,mobile){
     assert.deepEqual(diversity.exact,['exact','D','weak']);
     assert.deepEqual(diversity.qualified,['clothes','hole','again']);
     assert.deepEqual(diversity.parts,['走','跑(奔跑、逃跑)','逃']);
+    for(const query of ['yiqi','chang','quan','hang','yue','chong']){
+      const ranked=await fill(query);
+      console.log('RANK '+(mobile?'mobile':'desktop')+' '+query+' '+JSON.stringify(ranked.slice(0,12)));
+      if(query==='yiqi'){
+        const reverse=ranked.filter(c=>c.source==='reverse');
+        assert(reverse.some(c=>['dàhǎ','dāhǎ','dáhā'].includes(c.form)&&c.short==='一起'),'daha is available');
+        assert(['dàhǎ','dāhǎ','dáhā'].includes(reverse.find(c=>c.short==='一起')?.form),'daha leads 一起');
+      }
+      if(query==='chang'){
+        assert(ranked.some(c=>c.form==='长'),'polyphonic fallback 长');
+        assert(ranked.some(c=>c.source==='reverse'&&c.short==='长'),'polyphonic reverse 长');
+      }
+    }
+    const rankingCheck=await page.evaluate(()=>{
+      const native={form:'甲',source:'reverse',kind:0,consumed:4,short:'圈',meaning:'圈'};
+      const loan={form:'权',source:'reverse',kind:0,consumed:4,short:'权',rankingLoan:true};
+      const rare={form:'龘',source:'exact',kind:1,consumed:4};
+      const common={form:'全',source:'exact',kind:1,consumed:4};
+      return webCandidatePolicy.sort([loan,rare,common,native],4).map(c=>c.form);
+    });
+    assert.deepEqual(rankingCheck,['甲','全','权','龘']);
     let cs=await fill('keai');assert(cs.some(c=>c.form==='rè'),'可爱');
     const toggle=page.locator('#chineseLookup');
     assert(await toggle.isVisible());
