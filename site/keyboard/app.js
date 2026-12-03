@@ -13,7 +13,7 @@ const verbEndings=createVerbEndings(tujiaCoreData.verbHosts);
 const endingFrequencyKey='tujia-site-ending-frequency-v1';
 let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
 // The order matches the ChineseInput flags in the shared engine.
-const chineseFuzzyPairs=['f / hu','zh / z','ch / c','sh / s','n / l','an / ang','en / eng','in / ing'];
+const chineseFuzzyPairs=[['f / hu',1],['z / c / s = zh / ch / sh',14],['n / l',16],['an / ang',32],['en / eng',64],['in / ing',128]];
 const chineseModeKey='tujia-site-chinese-pronunciation', chineseFuzzyKey='tujia-site-chinese-fuzzy-rules';
 const chineseMandarinKey='tujia-site-chinese-mandarin', chineseSouthwesternKey='tujia-site-chinese-southwestern';
 let chineseMandarin=true, chineseSouthwestern=true, chineseFuzzyRules=0;
@@ -25,6 +25,7 @@ try {
   const savedRules=localStorage.getItem(chineseFuzzyKey);
   chineseFuzzyRules=savedRules!==null?Number(savedRules)&255:0;
   if(storedMode && storedMode!=='fuzzy' && localStorage.getItem(chineseMandarinKey)===null)chineseFuzzyRules=0;
+  if(chineseFuzzyRules&14)chineseFuzzyRules|=14;
   endingFrequency=JSON.parse(localStorage.getItem(endingFrequencyKey)||'{}');
 } catch {}
 for(const row of tujiaCoreData.words.split('\n')){
@@ -179,11 +180,11 @@ southwesternLabel.append(southwesternToggle,node('span','西南官话'));
 const regionalExample=node('span','例如 qihuan → 吃饭','chinese-input-example');
 const fuzzyOptions=node('div','','chinese-fuzzy-options');
 fuzzyOptions.setAttribute('role','group');fuzzyOptions.setAttribute('aria-label','模糊音');
-for(const [index,pair] of chineseFuzzyPairs.entries()){
-  const label=node('label','','word-option'), box=document.createElement('input'), rule=1<<index;
+for(const [pair,rule] of chineseFuzzyPairs){
+  const label=node('label','','word-option'), box=document.createElement('input');
   box.type='checkbox';box.checked=!!(chineseFuzzyRules&rule);box.disabled=!chineseMandarin;
   box.onchange=()=>{
-    chineseFuzzyRules^=rule;
+    chineseFuzzyRules=box.checked?chineseFuzzyRules|rule:chineseFuzzyRules&~rule;
     try{localStorage.setItem(chineseFuzzyKey,String(chineseFuzzyRules))}catch{}
     candidates();
   };
