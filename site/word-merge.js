@@ -48,13 +48,30 @@ function applyYubaoGlossReview(data){
 function mergeDictionaryWords(data){
  splitCrossDialectWords(data);
  applyYubaoGlossReview(data);
+ if(typeof splitReviewedLexicalForms==='function')splitReviewedLexicalForms(data);
  const byId=new Map(data.words.map(w=>[w.id,w])),removed=new Set(),aliases={...(data.wordAliases||{})};
  const unique=a=>[...new Set(a.filter(v=>v!==undefined&&v!==null&&v!==''))];
  function mergeGroup(ids,reviewedVariant=false){
   const ws=ids.filter(id=>!removed.has(id)).map(id=>byId.get(id)).filter(Boolean);if(ws.length<2)return;
+  const families=new Set(ws.map(w=>w.lexicalFamily).filter(Boolean));
+  if(families.size>1){
+   // Older grouping tables may still contain a parallel source as a bridge.
+   // Merge each reviewed family independently; unassigned words do not choose
+   // between conflicting families just because they share a Chinese gloss.
+   const parts=new Map();
+   for(const word of ws){const key=word.lexicalFamily||'';if(!parts.has(key))parts.set(key,[]);parts.get(key).push(word.id);}
+   for(const part of parts.values())mergeGroup(part,reviewedVariant);
+   return;
+  }
   const kind=wordVarietyInfo(ws[0]).kind;
   if(!reviewedVariant&&(!['longshan','south'].includes(kind)||ws.some(w=>wordVarietyInfo(w).kind!==kind)))return;
   const base=ws[0],out={...base};
+  if(families.size)out.lexicalFamily=[...families][0];
+  const scopes={};
+  for(const word of ws)for(const [id,terms] of Object.entries(word.attestationReadings||{}))scopes[id]=unique([...(scopes[id]||[]),...terms]);
+  if(Object.keys(scopes).length)out.attestationReadings=scopes;
+  const exclusions=ws.flatMap(word=>word.notationExclusions||[]);
+  if(exclusions.length)out.notationExclusions=[...new Map(exclusions.map(value=>[JSON.stringify(value),value])).values()];
   if(reviewedVariant)out.lexicalPrimaryVariety=wordVarietyInfo(base);
   out.senses=ws.flatMap(w=>w.senses||[{zh:w.zh||'',en:w.en||'',wordIds:[w.id],attestationIds:(w.attestations||[]).map(a=>a.id)}]);
   out.zh=dictionaryGlosses(ws.map(w=>w.zh),'zh').join('; ');out.en=dictionaryGlosses(ws.map(w=>w.en),'en').join('; ');
@@ -101,6 +118,20 @@ function mergeDictionaryWords(data){
  data.words=activeWords();
  for(const w of data.words){normalizeIPAWord(w);w.zh=dictionaryGlosses([w.zh],'zh').join('; ');w.en=dictionaryGlosses([w.en],'en').join('; ')}
  if(typeof applyLexicalGlossReviews==='function')applyLexicalGlossReviews(data);
+ if(typeof LEXICAL_FORM_REVIEWS!=='undefined'){
+  const resolve=id=>{const seen=new Set();while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id];}return id;};
+  for(const review of LEXICAL_FORM_REVIEWS)for(const group of review.groups){
+   mergeGroup(unique(group.members.map(resolve)),true);
+  }
+  for(const families of LEXICAL_SHARED_FAMILIES){
+   const members=families.flatMap(key=>{
+    const [number,label]=key.split(':');
+    return LEXICAL_FORM_REVIEWS.find(review=>review.number===Number(number)).groups.find(group=>group.key===label).members;
+   });
+   mergeGroup(unique(members.map(resolve)),true);
+  }
+  data.words=activeWords();
+ }
  // Apply newer source groups after older editorial glosses and sense reviews.
  if(typeof HAN_TUJIA_CROSS_SOURCE_GROUPS!=='undefined'){
   for(const ids of HAN_TUJIA_CROSS_SOURCE_GROUPS){
@@ -194,6 +225,30 @@ function mergeDictionaryWords(data){
  // Resolve old aliases directly, so saved words and existing links survive.
  for(const old of Object.keys(aliases)){let id=aliases[old],seen=new Set([old]);while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id]}aliases[old]=id}
  data.wordAliases=aliases;
+ if(typeof LEXICAL_FORM_REVIEWS!=='undefined'){
+  const spellingKey=form=>form.replace(/[\s'’\-]/gu,'');
+  for(const word of data.words)if(word.lexicalFamily)normalizeIPAWord(word);
+  for(const review of LEXICAL_FORM_REVIEWS){
+   for(const group of review.groups){
+    const word=byId.get(aliases[group.id]||group.id);if(!word||removed.has(word.id))continue;
+    const allowed=new Set([...group.forms,...notationValues(word,'ye').map(v=>v.text)].map(spellingKey));
+    const sourceIds=unique([review.id,...group.members]);
+    const inherited=[word.lexicalToneVariants||{},...sourceIds.map(id=>typeof LEXICAL_TONE_VARIANTS==='undefined'?{}:LEXICAL_TONE_VARIANTS[id]||{})];
+    const recorded=sourceIds.flatMap(id=>typeof LONGSHAN_RECORDED_TONES==='undefined'?[]:LONGSHAN_RECORDED_TONES[id]||[]);
+    inherited.push({recorded});
+    const roles={};
+    for(const role of ['underlying','surface','recorded']){
+     const forms=unique(inherited.flatMap(variants=>variants[role]||[])).filter(form=>allowed.has(spellingKey(form)));
+     if(forms.length)roles[role]=forms;
+    }
+    if(roles.recorded){roles.recorded=roles.recorded.filter(form=>!roles.underlying?.includes(form)&&!roles.surface?.includes(form));if(!roles.recorded.length)delete roles.recorded;}
+    if(Object.keys(roles).length)word.lexicalToneVariants=roles;else delete word.lexicalToneVariants;
+   }
+   const ids=unique(review.groups.map(group=>aliases[group.id]||group.id)).filter(id=>byId.has(id)&&!removed.has(id));
+   if(ids.length<2)continue;
+   for(const id of ids)byId.get(id).lexicalRelatedIds=unique([...(byId.get(id).lexicalRelatedIds||[]),...ids]).filter(other=>other!==id);
+  }
+ }
  for(const w of data.words){
   if(w.homophoneIds)w.homophoneIds=unique(w.homophoneIds.map(id=>aliases[id]||id)).filter(id=>id!==w.id&&byId.has(id)&&!removed.has(id));
  }

@@ -24,7 +24,8 @@ DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 DICTIONARY_INPUTS = (
     "annotated-books.json", "longshan-texts.json", "data.json.gz", "dictionary.json.gz",
     "ipa-normalize.js", "notation-profiles.js", "notation-ui.js", "southern-notation.js",
-    "yubao.js", "grammar-notation.js", "lexical-reviews.js", "spelling-boundaries.js", "longshan-texts.js",
+    "yubao.js", "grammar-notation.js", "lexical-reviews.js", "lexical-form-reviews.js",
+    "spelling-boundaries.js", "longshan-texts.js",
 )
 
 

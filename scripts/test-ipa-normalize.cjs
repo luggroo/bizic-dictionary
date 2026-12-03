@@ -35,7 +35,7 @@ const loader=vm.createContext({window:{},document:{getElementById:id=>id==='main
 vm.runInContext(read('page-loader.js'),loader);
 const notation=Array.from(vm.runInContext('SitePages.definitions.notation.files',loader));
 assert(notation.includes('ipa-normalize.js'),'notation loads the IPA standardizer');
-for(const f of ['notation-ui.js','word-merge.js','yubao.js','southern-notation.js','notation-pairs.js','longshan-texts.js']){
+for(const f of ['notation-ui.js','lexical-form-reviews.js','word-merge.js','yubao.js','southern-notation.js','notation-pairs.js','longshan-texts.js']){
  assert(read(f).includes(f==='word-merge.js'?'normalizeIPAWord(':'normalizeIPAAspiration(')||read(f).includes('normalizeIPA('),f+' is not wired to standardizer');
  if(notation.includes(f))assert(notation.indexOf('ipa-normalize.js')<notation.indexOf(f),'standardizer loads before '+f);
 }

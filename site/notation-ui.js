@@ -14,7 +14,8 @@ function sourceNotationValues(w){
   const p=NOTATION_CONFIG.profiles.find(p=>p.id===pid);
   if(!p?.mappingMode||p.conversionEnabled===false||p.kind!=='ipa')continue;
   // An unresolved alternate must not hide another fully transcribed alternate.
-  for(const term of p.mappingMode==='tian-north'?a.term.split(/[~～]/):[a.term]){
+  const terms=w.attestationReadings?.[a.id]||(p.mappingMode==='tian-north'?a.term.split(/[~～]/):[a.term]);
+  for(const term of terms){
   const r=convertNotation(term,p.id);if(r.error)continue;
   for(const row of r.rows)for(const kind of ['ye','brassett']){
    const text=row[kind];if(!text)continue;
@@ -36,7 +37,16 @@ function sourceNotationValues(w){
  }
  sourceNotationCache.set(w,values);return values;
 }
-function notationValues(w,kind){const values=[...(w.notations?.[kind]||[]),...sourceNotationValues(w)[kind].filter(v=>!(w.notations?.[kind]||[]).some(x=>x.text===v.text))];return kind==='ipa'?mergeIPANotations(values,w):kind==='ye'?values.map(v=>{const b=(w.notations?.brassett||[]).find(b=>standardBrassettToYe(normalizedBrassettText(b.text))===v.text);return {...v,text:b?displayBrassettYe(normalizedBrassettText(b.text)):normalizeYeInitials(v.text,v.ipaForms?.length===1?v.ipaForms[0]:'')};}):values}
+function notationValues(w,kind){
+ let values=[...(w.notations?.[kind]||[]),...sourceNotationValues(w)[kind].filter(v=>!(w.notations?.[kind]||[]).some(x=>x.text===v.text))];
+ const exclusions=(w.notationExclusions||[]).filter(v=>v.kind===kind);
+ if(exclusions.length)values=values.flatMap(value=>{
+  const blocked=new Set(exclusions.filter(v=>normalizeIPA(v.text)===normalizeIPA(value.text)).map(v=>v.attestationId));
+  const ids=(value.attestationIds||[]).filter(id=>!blocked.has(id));
+  return blocked.size&&value.attestationIds?.length?(ids.length?[{...value,attestationIds:ids}]:[]):[value];
+ });
+ return kind==='ipa'?mergeIPANotations(values,w):kind==='ye'?values.map(v=>{const b=(w.notations?.brassett||[]).find(b=>standardBrassettToYe(normalizedBrassettText(b.text))===v.text);return {...v,text:b?displayBrassettYe(normalizedBrassettText(b.text)):normalizeYeInitials(v.text,v.ipaForms?.length===1?v.ipaForms[0]:'')};}):values;
+}
 let spellingDisplay='accent';try{if(localStorage.getItem('tujia-north-spelling-v2')==='ye')spellingDisplay='ye'}catch{}
 const TONE_MARKS={1:'\u0304',2:'\u0301',3:'\u030c',4:'\u0300'};
 // Apply to one decoded syllable, never to source IPA or tone-letter strings.

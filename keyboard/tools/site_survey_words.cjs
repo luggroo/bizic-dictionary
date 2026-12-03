@@ -10,15 +10,18 @@ const context = vm.createContext({
   SiteRequest: {json: async file => JSON.parse(fs.readFileSync(path.join(site, file), 'utf8'))}
 });
 for (const file of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','southern-notation.js',
-                    'yubao.js','grammar-notation.js','lexical-reviews.js','spelling-boundaries.js','longshan-texts.js'])
+                    'yubao.js','grammar-notation.js','lexical-reviews.js','lexical-form-reviews.js',
+                    'spelling-boundaries.js','longshan-texts.js'])
   vm.runInContext(fs.readFileSync(path.join(site, file), 'utf8'), context, {filename: file});
 const plainTones = vm.runInContext("plainTones", context);
 (async () => {
   const data = {sources: [], words: [], wordAliases: {}, corpus: []};
   await context.loadYubao(data);
+  context.splitReviewedLexicalForms(data);
   const selected = new Set(['yubao-60756', 'yubao-60757', 'yubao-60823']);
   const records = data.words.filter(w => selected.has(w.source)).map(w => ({
     id: w.id, source: w.source, zh: w.zh, term: w.term,
+    lexicalFamily: w.lexicalFamily,
     forms: w.notations.ye.map((v, i) => {
       const point = w.source.slice(-5);
       const ipa = (v.ipaForms || [w.notations.ipa[i].text])[0];

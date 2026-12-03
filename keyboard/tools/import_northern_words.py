@@ -65,8 +65,11 @@ def build(site, assets=ASSETS):
                               for k, vs in w["notations"].items()}
             w["dialect"], w["dialects"] = "北部", ["北部"]
     run = subprocess.run(["node", ROOT / "tools/site_spellings.cjs", site], check=True,
-                         input=json.dumps(dict(entries=words, includeAlternatives=True)), capture_output=True, text=True)
-    displays = json.loads(run.stdout)["display"]
+                         input=json.dumps(dict(entries=words, includeAlternatives=True, splitLexicalForms=True)),
+                         capture_output=True, text=True)
+    converted = json.loads(run.stdout)
+    words, displays = converted["entries"], converted["display"]
+    source_displays = converted["sourceDisplay"]
     with (assets / "words.tsv").open() as stream:
         reader = csv.DictReader(stream, delimiter="\t")
         fields = reader.fieldnames
@@ -76,10 +79,12 @@ def build(site, assets=ASSETS):
                             check=True, capture_output=True, text=True)
     survey_words = json.loads(survey.stdout)
     added = []
+    origins, reviewed, reviewed_core = {}, {}, {}
     with (assets / "northern-words.tsv").open("w") as stream:
         writer = csv.DictWriter(stream, fields, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, quotechar=None)
         for w in words:
             ident = w["id"]
+            source_id = w.get("lexicalOriginalId", ident)
             forms = displays[ident]
             ye, accent = forms["ye"], forms["accent"]
             if len(ye) != len(accent):
@@ -88,19 +93,33 @@ def build(site, assets=ASSETS):
             for i, (word, marked) in enumerate(zip(ye, accent)):
                 compact = re.sub(r"[\s’'-]", "", word.lower())
                 if base and compact == re.sub(r"[\s’'-]", "", base["word"].lower()):
+                    if w.get("lexicalFamily"):
+                        reviewed_core[ident] = dict(entryId=ident, sourceId=source_id,
+                            sourceMeaning=w.get("zh") or w.get("en") or "",
+                            sourceShortGloss=w.get("zh") or w.get("en") or "")
                     continue
                 units = han_units(compact, orthography)
                 gloss = " ".join((w.get("zh") or w.get("en") or "").split())
                 plain = unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", marked.lower())
                                                             if c not in "\u0304\u0301\u030c\u0300"))
                 row_id = ident if i == 0 and not base else f"{ident}@{i+1}"
-                loan = loans.get((row_id, word.lower()))
+                # The reviewed lexical split changes the article ID, but a Han
+                # form or frequency still belongs to the same exact source
+                # spelling. Never transfer a review by its old ordinal alone.
+                original_forms = source_displays[source_id]["ye"]
+                matches = [n for n, value in enumerate(original_forms) if value == word]
+                if len(matches) != 1:
+                    raise ValueError(f"Cannot trace source spelling for {row_id}: {word}")
+                original_number = matches[0]
+                original_id = source_id if original_number == 0 and source_id not in existing else f"{source_id}@{original_number+1}"
+                origins[row_id] = original_id
+                loan = loans.get((original_id, word.lower()))
                 if loan and loan['meaning'] != normalize_meaning(gloss):
                     raise ValueError(f"Loan sense no longer aligns: {row_id}")
                 old = ''.join(units)
                 if loan:
                     units = list(loan['han'])
-                aliases = legacy.get((row_id, word.lower()), [])[:]
+                aliases = legacy.get((original_id, word.lower()), [])[:]
                 if loan and old != ''.join(units):
                     aliases.append(old)
                 row = update_row(dict(id=row_id, word=word.lower(),
@@ -110,6 +129,9 @@ def build(site, assets=ASSETS):
                                      aliases=' '.join(dict.fromkeys(aliases)),
                                      presentation='plainHanLoan' if loan else ''))
                 writer.writerow(row)
+                if w.get("lexicalFamily"):
+                    reviewed[row_id] = dict(entryId=ident, sourceId=source_id,
+                                            sourceMeaning=row["meaning"], sourceShortGloss=row["shortGloss"])
                 added.extend(ethnonym_variants(row))
         for w in survey_words:
             for i, form in enumerate(w['forms']):
@@ -166,10 +188,14 @@ def build(site, assets=ASSETS):
                         if row['recommended'] != original:
                             row['aliases'] = ' '.join(dict.fromkeys([*row['aliases'].split(), original]))
                 writer.writerow(row)
+                if w.get('lexicalFamily'):
+                    reviewed[row_id] = dict(entryId=w['id'], sourceId=w['id'],
+                                            sourceMeaning=row['meaning'], sourceShortGloss=row['shortGloss'])
                 added.extend(ethnonym_variants(row))
         for row in existing.values():
             added.extend(ethnonym_variants(row))
         writer.writerows(added)
+    return dict(candidateOrigins=origins, reviewedCandidates=reviewed, reviewedCore=reviewed_core)
 
 
 if __name__ == "__main__":
