@@ -80,6 +80,77 @@ async function exercise(browser, url, mobile) {
   };
 
   const cases = [
+    ['candidate pages fit the available width, preserve order on resize, and support keys 1–8', async () => {
+      const original = page.viewportSize();
+      try {
+        await seed('');
+        await draft.focus();
+        await page.evaluate(() => {
+          draft.value = 'x';
+          window.pickedCandidateFixture = null;
+          candidateItems = Array.from({length: 19}, (_, i) => ({
+            form: String.fromCharCode(97 + i), short: '词', kind: 0, consumed: 1,
+            commit: () => { window.pickedCandidateFixture = i; }
+          }));
+          showCandidatePage(0);
+        });
+        const snapshot = () => page.evaluate(() => ({
+          width: $('candidates').clientWidth, font: candidateLayoutFont,
+          page: candidatePage, pages: candidatePages.map(p => ({start: p.start, widths: p.widths})),
+          visible: $('candidates').querySelectorAll('.word').length
+        }));
+        const resized = async width => {
+          await page.setViewportSize({...original, width});
+          await page.waitForFunction(() => {
+            const width = $('candidates').clientWidth;
+            return width > 0 && candidateLayoutWidth === width;
+          });
+          return snapshot();
+        };
+        const verify = state => {
+          let offset = 0;
+          for (const p of state.pages) {
+            assert.equal(p.start, offset, 'candidate indices remain contiguous');
+            assert.ok(p.widths.length >= 1 && p.widths.length <= 8);
+            assert.ok(p.widths.reduce((sum, width) => sum + width, 0) <= state.width + .011);
+            offset += p.widths.length;
+          }
+          assert.equal(offset, 19);
+          assert.equal(state.visible, state.pages[state.page].widths.length);
+        };
+        const narrow = await resized(320);
+        verify(narrow);
+        assert.ok(narrow.pages[0].widths.length < 8);
+        const wide = await resized(1280);
+        verify(wide);
+        assert.equal(wide.pages[0].widths.length, 8);
+        await page.locator('#nextCandidates').click();
+        await draft.focus();
+        await page.keyboard.press('8');
+        assert.equal(await page.evaluate(() => window.pickedCandidateFixture), 15);
+        const anchored = await resized(320);
+        verify(anchored);
+        const p = anchored.pages[anchored.page];
+        assert.ok(p.start <= 8 && 8 < p.start + p.widths.length, 'old first item remains visible');
+        const outOfRange = await page.evaluate(() => {
+          window.pickedCandidateFixture = null;
+          return draft.dispatchEvent(new KeyboardEvent('keydown', {key:'8', bubbles:true, cancelable:true}));
+        });
+        assert.equal(outOfRange, true, 'an unavailable shortcut is not intercepted');
+        assert.equal(await page.evaluate(() => window.pickedCandidateFixture), null);
+        await page.evaluate(() => {
+          candidateItems[0].form = 'a'.repeat(80);
+          showCandidatePage(0);
+        });
+        const long = await snapshot();
+        verify(long);
+        assert.equal(long.pages[0].widths.length, 1, 'long forms may occupy the full strip');
+        assert.equal(await page.locator('#previousCandidates').isDisabled(), true);
+        assert.equal(await page.locator('#nextCandidates').isEnabled(), true);
+      } finally {
+        await page.setViewportSize(original);
+      }
+    }],
     ['the writing pad is square and pen coordinates match after resizing', async () => {
       await activate(note);
       await click('#handMode');

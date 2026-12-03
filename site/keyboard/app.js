@@ -330,17 +330,25 @@ function unitsFromRanges(text,ranges){
   }
   return [...units,...Array.from(text.slice(from))];
 }
-const cardsPerPage=4;
+const maxCardsPerPage=8;
+const minCardWidthEm=4.5;
 let candidateItems=[],candidatePage=0,candidatePages=[{start:0,widths:[]}];
+let candidateLayoutWidth=0,candidateLayoutFont=0;
 function paginateCandidates(){
   const width=$('candidates').clientWidth;
+  const font=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+  candidateLayoutWidth=width;candidateLayoutFont=font;
+  // The strip can be hidden while switching modes; lay out a usable provisional
+  // page, then measure its actual width as soon as it becomes visible.
+  const available=width||font*minCardWidthEm*4;
+  const minimum=Math.max(font*minCardWidthEm,available/maxCardsPerPage);
   const pages=[{start:0,widths:[]}];
   let used=0;
-  const font=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
   candidateItems.forEach((item,index)=>{
     const em=Array.from(item.form).reduce((sum,ch)=>sum+(/\p{Script=Han}/u.test(ch)?1:.62),0);
-    const preferred=width?Math.min(width,Math.max(width/cardsPerPage,em*font*1.2+8)):1;
-    if(pages.at(-1).widths.length && used+preferred>(width||cardsPerPage)+.01){
+    const preferred=Math.min(available,Math.max(minimum,em*font*1.2+8));
+    const page=pages.at(-1);
+    if(page.widths.length && (page.widths.length>=maxCardsPerPage || used+preferred>available+.01)){
       pages.push({start:index,widths:[]});used=0;
     }
     pages.at(-1).widths.push(preferred);used+=preferred;
@@ -410,13 +418,26 @@ function fitGlossPairs(){
     }
   }
 }
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitGlossPairs).observe($('candidates'));
-document.fonts?.ready.then(fitGlossPairs);
-window.addEventListener('resize',()=>showCandidatePage(0));
-function showCandidatePage(page){
+function refreshCandidateLayout(){
+  const width=$('candidates').clientWidth;
+  const font=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+  if(!width || (width===candidateLayoutWidth && font===candidateLayoutFont)){
+    fitGlossPairs();return;
+  }
+  // Resizing the viewport or an embedding panel must not lose the user's
+  // place in the ranked results. Keep the old page's first item in view.
+  const anchor=candidatePages[candidatePage]?.start||0;
+  paginateCandidates();
+  const page=candidatePages.findIndex(p=>anchor>=p.start && anchor<p.start+p.widths.length);
+  showCandidatePage(Math.max(0,page),false);
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(refreshCandidateLayout).observe($('candidates'));
+document.fonts?.ready.then(refreshCandidateLayout);
+window.addEventListener('resize',()=>requestAnimationFrame(refreshCandidateLayout));
+function showCandidatePage(page,repaginate=page===0){
   const box=$('candidates');
-  if(page===0)paginateCandidates();
-  candidatePage=Math.min(page,candidatePages.length-1);
+  if(repaginate)paginateCandidates();
+  candidatePage=Math.max(0,Math.min(page,candidatePages.length-1));
   const {start,widths}=candidatePages[candidatePage];
   const visible=candidateItems.slice(start,start+widths.length);
   box.style.gridTemplateColumns=widths.map(w=>'minmax(0,'+w+'fr)').join(' ');
@@ -445,7 +466,7 @@ function showCandidatePage(page){
     return el;
   }));
   if(!visible.length && draft.value)box.append(node('span','可继续输入','hint'));
-  $('previousCandidates').disabled=page===0;
+  $('previousCandidates').disabled=candidatePage===0;
   $('nextCandidates').disabled=candidatePage+1>=candidatePages.length;
   firstCommit=(mode===0 && visible[0]?.source==='verbatim' && visible[1] ? visible[1] : visible[0])?.commit || null;
   fitGlossPairs();
@@ -698,7 +719,7 @@ draft.oninput=()=>change(draft.value);
 // keeps ordinary number entry; the focused keyboard can select predictions.
 document.addEventListener('keydown',event=>{
   if(event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||
-     !/^[1-4]$/.test(event.key)||$('keyboardPanel').hidden||(!draft.value && event.target===output)||
+     !/^[1-8]$/.test(event.key)||$('keyboardPanel').hidden||(!draft.value && event.target===output)||
      !(event.target===draft||event.target===output||$('keyboardPanel').contains(event.target)))return;
   if(mode===3 && window.keyboardIPA?.readingTone(draft.value,draft.selectionEnd))return;
   const slot=Number(event.key)-1;
