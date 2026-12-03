@@ -220,7 +220,21 @@ body.keyboard-open #play {padding-bottom: 0}
 }
 
 /* Reader settings stay in normal document flow, above the notepad. */
+#engineLoad:not([hidden]) {
+  position: absolute; inset: 10px 10px auto auto;
+  display: flex; align-items: center; gap: 7px;
+  width: min(58%, 248px); height: 17px; justify-content: end;
+  font: 500 .75rem/1.2 var(--sans); color: var(--quiet); white-space: nowrap;
+}
+#engineLoad progress {flex: 1; min-width: 0; height: 7px; accent-color: var(--active)}
+#engineLoad[data-percent]::after {content: attr(data-percent); min-width: 3ch; text-align: end; font-variant-numeric: tabular-nums}
+#retryEngine {font: inherit; color: var(--red); text-decoration: underline; min-height: 24px; padding: 0 4px}
+/* Avoid competing with the dictionary for the two bold fonts. */
+#play:has(#engineLoad:not([hidden])) {--spelling: Georgia, serif; --phonetic: Georgia, serif}
+[data-wait-engine], #inputDock[inert], #menuHan:disabled {opacity: .62; pointer-events: none}
+@media(max-width:480px){#engineLoad:not([hidden]) {top: 7px; right: 7px; gap: 4px}}
 #inputSettings {
+  position: relative;
   margin: 0 0 12px;
   padding: 10px 10px 8px;
   border: 1px solid var(--rule);

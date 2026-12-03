@@ -571,6 +571,7 @@ async function exercise(browser, url, mobile) {
     for (const [name, run] of cases) {
       await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
       await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('#engineLoad').waitFor({state:'hidden',timeout:30000});
       try {
         await run();
         console.log(`PASS [${mobile ? 'touch' : 'desktop'}] ${name}`);

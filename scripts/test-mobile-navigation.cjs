@@ -290,6 +290,7 @@ async function main(){
   assert.match(keyboardTitle,/^(cīcī hǎ-niěxī|cixcix har-nierxix)$/u);
   const frame=page.frameLocator('.keyboard-frame');
   const voicePanel=frame.locator('#voicePanel');
+  await frame.locator('#engineLoad').waitFor({state:'hidden'});
   await voicePanel.waitFor({state:'visible'});
   assert.equal(await frame.locator('#voiceMode').count(),0);
   assert.equal(await voicePanel.locator('#voiceRecord').isEnabled(),true);
