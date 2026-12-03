@@ -53,14 +53,17 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  const summaries=coreWords.map((w,i)=>({...w,_classReview:w._classReview||null,
   _display:Object.fromEntries(Object.entries(w._display).map(([mode,values])=>[mode,values.map(v=>({...v,...(v.ipaForms?{ipaForms:v.ipaForms.map(ipa=>ctx.displayReviewedIPA(data.words[i],ipa))}:{})}))]))
  }));
- const wordIndex=vm.runInContext('WordIndex.pack',ctx)(summaries,core.wordAliases);
+ const pack=vm.runInContext('WordIndex.pack',ctx),wordIndex=pack(summaries,core.wordAliases);
+ const classes=vm.runInContext('WordClasses',ctx);
+ const classCounts=classes.initialize(summaries);
+ const sourceFilters=[...new Set(summaries.flatMap(ctx.wordSources))];
+ const wordBatches=require('./word-search-batches.cjs').writeWordBatches({words:summaries,aliases:core.wordAliases,corpus:core.corpus,pack,classCounts,sourceFilters,compiled});
  if(process.argv.includes('--offline-reader')){
   // An old system WebView can parse prepared records natively. Expand the exact
   // public search index here, once, retaining reviewed POS and display forms.
   const reader=vm.runInContext('WordIndex.unpack',ctx)(wordIndex);
-  const classes=vm.runInContext('WordClasses',ctx);
-  reader.classCounts=classes.initialize(reader.words);
-  reader.sourceFilters=[...new Set(reader.words.flatMap(ctx.wordSources))];
+  reader.classCounts=classCounts;
+  reader.sourceFilters=sourceFilters;
   for(const word of reader.words){
    word._classIds=classes.ids(word);
    word._search.englishWords=[...word._search.englishWords];
@@ -79,7 +82,7 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
   entryHash.update(JSON.stringify(payload));write('entries/'+w.id,payload);
  });
  const sourceWordCounts={};for(const w of coreWords)for(const id of w.sourceIds||[w.source])sourceWordCounts[id]=(sourceWordCounts[id]||0)+1;
- const home={...core,words:[],wordAliases:{},sources:core.sources.map(({id,title,url})=>({id,title,url})),sourceVariants:core.sourceVariants.map(({id,title,url})=>({id,title,url})),corpus:core.corpus.map(({id})=>({id})),reconstructions:core.reconstructions.map(({id})=>({id})),_counts:{words:coreWords.length,sources:core.sources.length,corpus:core.corpus.length},_sourceWordCounts:sourceWordCounts};
+ const home={...core,_wordBatches:wordBatches,words:[],wordAliases:{},sources:core.sources.map(({id,title,url})=>({id,title,url})),sourceVariants:core.sourceVariants.map(({id,title,url})=>({id,title,url})),corpus:core.corpus.map(({id})=>({id})),reconstructions:core.reconstructions.map(({id})=>({id})),_counts:{words:coreWords.length,sources:core.sources.length,corpus:core.corpus.length},_sourceWordCounts:sourceWordCounts};
  write('home',home);
  write('words-index',{words:coreWords,wordAliases:core.wordAliases});
  write('word-search',wordIndex);
@@ -98,7 +101,7 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  ctx.data=data;vm.runInContext('D=data;',ctx);
  // Loan scopes and precomputed spellings live in coreWords, not data.words.
  // Include them so returning readers request the refreshed prepared payload.
- const version=crypto.createHash('sha256').update(JSON.stringify(core)).update(JSON.stringify(data)).update(JSON.stringify(wordIndex)).update(JSON.stringify(corpusIndex)).update(JSON.stringify(corpusSearch)).update(entryHash.digest()).digest('hex').slice(0,16);
+ const version=crypto.createHash('sha256').update(JSON.stringify(core)).update(JSON.stringify(data)).update(JSON.stringify(wordIndex)).update(JSON.stringify(wordBatches)).update(JSON.stringify(corpusIndex)).update(JSON.stringify(corpusSearch)).update(entryHash.digest()).digest('hex').slice(0,16);
  const index=path.join(root,'index.html');
  let html=fs.readFileSync(index,'utf8').replace(/<main id="main">[\s\S]*?<\/main>/,'<main id="main">'+ctx.overview()+'</main>');
  html=html.replace(/<meta name="prepared-data-version"[^>]*>/g,'').replace(/<link[^>]*data-prepared-preload[^>]*>/g,'');

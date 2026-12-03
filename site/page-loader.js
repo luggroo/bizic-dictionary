@@ -73,15 +73,34 @@ const SitePages=(()=>{
   return groups.get(name);
  }
  function part(name){
-  const dependency={'word-search':'word-list','corpus-index':'corpus','corpus-search':'corpus',history:'history'}[name];
-  if(!data.has(name))data.set(name,Promise.all([fastChunk(name),dependency?group(dependency):Promise.resolve(),name==='corpus-search'?part('corpus-index'):Promise.resolve()]).then(([payload])=>{applyPreparedPart(name,payload);readyData.add(name);}).catch(error=>{data.delete(name);fastChunks.delete(name);throw error}));
+  if(!data.has(name)){
+   let request;
+   if(name==='word-search-first')request=wordBatches.load('first',group('word-list'));
+   else if(name==='word-search'&&wordBatches.enabled)request=part('word-search-first').then(()=>wordBatches.load('rest'));
+   else{
+    const dependency={'word-search':'word-list','corpus-index':'corpus','corpus-search':'corpus',history:'history'}[name];
+    request=Promise.all([fastChunk(name),dependency?group(dependency):null,name==='corpus-search'?part('corpus-index'):null])
+     .then(([payload])=>applyPreparedPart(name,payload));
+   }
+   data.set(name,request.then(()=>{
+    readyData.add(name);
+    if(name==='word-search'&&wordBatches.enabled)refreshWordResults();
+   }).catch(error=>{data.delete(name);fastChunks.delete(name);throw error;}));
+  }
   return data.get(name);
  }
+ const completeWords=()=>part('word-search');
+
  function needs(next,id,language=window.TujiaUI?.language||'zh'){
   const modules=new Set(),parts=new Set();
   const add=view=>{
    if(view==='keyboard')modules.add('keyboard');
-   if(view==='words'){modules.add('word-list');parts.add('word-search');}
+   if(view==='words'){
+    modules.add('word-list');
+    const lookup=next.view==='words'||(next.view==='home'&&next.q);
+    const first=wordBatches.enabled&&lookup&&(next.page||1)===1&&(!id||W?.[id]);
+    parts.add(first?'word-search-first':'word-search');
+   }
    if(view==='grammar')modules.add('grammar');
    if(view==='notation'){modules.add('dictionary');modules.add('catalogue');parts.add('word-search');parts.add('history');}
    if(view==='sources'){modules.add('catalogue');parts.add('catalogue');}
@@ -109,7 +128,7 @@ const SitePages=(()=>{
  }
  function isReady(next,id){const n=needs(next,id);return n.modules.every(x=>readyGroups.has(x))&&n.parts.every(x=>readyData.has(x));}
  function initializeReadyData(){
-  if(readyData.has('word-search')&&!window.preparedClassesReady){WordClasses.initialize(D.words,D._classCounts);window.preparedClassesReady=true;}
+  if((readyData.has('word-search')||readyData.has('word-search-first'))&&!window.preparedClassesReady){WordClasses.initialize(D.words,D._classCounts);window.preparedClassesReady=true;}
  }
  async function prepare(next,id){
   const n=needs(next,id);await Promise.all([...n.modules.map(group),...n.parts.map(part)]);
@@ -145,7 +164,7 @@ const SitePages=(()=>{
   waiting=true;
   const main=document.getElementById('main');
   const wordSearch=next.view==='words';
-  main.innerHTML=wordSearch?pageHeader('words')+search()+languageSearchButtons()+'<p role="status">正在准备词汇检索…</p>':'<p role="status">正在载入页面…</p>';
+  main.innerHTML=wordSearch?pageHeader('words')+search()+languageSearchButtons()+(wordBatches.status()||'<p role="status">正在准备词汇检索…</p>'):'<p role="status">正在载入页面…</p>';
   if(wordSearch)bindMain();
   restoreQuery(preservedQuery);
   document.getElementById('crumb').textContent=titles[next.view]||titles.home;
@@ -181,6 +200,6 @@ const SitePages=(()=>{
    modules=current;
   }
  }
- return {defer,prepare,isReady,prepareLanguage,resumePending,captureQuery,preservePendingQuery,definitions,group,get pending(){return waiting;}};
+ return {defer,prepare,isReady,prepareLanguage,resumePending,captureQuery,preservePendingQuery,definitions,group,completeWords,get pending(){return waiting;}};
 })();
 window.SitePages=SitePages;
