@@ -589,6 +589,60 @@ function paintPreedit(){
 }
 output.addEventListener('scroll',()=>{$('preeditPreview').scrollTop=output.scrollTop},{passive:true});
 document.addEventListener('selectionchange',()=>{if(document.activeElement===output && draft.value)paintPreedit()});
+// Use the first displayed Chinese equivalent as the sense bucket. A reverse
+// lookup can display a secondary equivalent; rank it by its position in the
+// full ordered definition, not by the shortened card text alone.
+function candidateGlossParts(value){
+  const parts=[],seen=new Set();
+  let part='',depth=0;
+  const flush=()=>{const label=part.trim();if(label&&!seen.has(label)){seen.add(label);parts.push(label)}part=''};
+  for(const ch of String(value||'').normalize('NFKC')){
+    if(ch==='('||ch==='['||ch==='【'){depth++;part+=ch}
+    else if(ch===')'||ch===']'||ch==='】'){depth=Math.max(0,depth-1);part+=ch}
+    else if(!depth && /[、，,；;／/]/u.test(ch))flush();
+    else part+=ch;
+  }
+  flush();return parts;
+}
+function diversifyCandidateMeanings(items){
+  const groups=new Map(),slots=[];
+  const strengths={exact:3,reverse:3,'hand-match':3,completion:2,word:1,sound:1};
+  for(let i=0;i<items.length;i++){
+    const item=items[i],strength=strengths[item.source];
+    if(!strength||item.kind!==0||item.loan||item.syllable||/\s/.test(item.id||''))continue;
+    const gloss=candidateGlossParts(item.shortParts?.[0]||item.short)[0];
+    if(!gloss||!/\p{Script=Han}/u.test(gloss))continue;
+    const full=candidateGlossParts(item.meaning||item.fullGloss||item.short);
+    const entry=wordById.get(item.id);
+    const reviewed=candidateGlossParts(entry?.shortGloss);
+    // Only use a reviewed alias when this is the actual lexeme definition,
+    // not an inflected reverse-lookup phrase with a synthesized gloss.
+    const position=full.includes(gloss)?full.indexOf(gloss):
+      item.meaning===entry?.meaning?reviewed.indexOf(gloss):-1;
+    const rank=position===0?(full.length>1?3:2):position>0?1:0;
+    if(!groups.has(gloss))groups.set(gloss,[]);
+    groups.get(gloss).push({item,index:i,strength,rank});
+    slots.push(i);
+  }
+  if(![...groups.values()].some(group=>group.length>1))return items;
+  // Match quality and consumed input take precedence within a sense. Among
+  // comparable matches, prefer a primary sense of a polysemous word, then
+  // a single-sense word, then a secondary sense. Preserve engine order for
+  // ties (it already includes contextual and corpus frequency ranking).
+  for(const group of groups.values())group.sort((a,b)=>
+    b.strength-a.strength || (b.item.consumed||0)-(a.item.consumed||0) ||
+    b.rank-a.rank || a.index-b.index);
+  // Round robin by the first occurrence of each sense. No candidate is
+  // removed, and nonlexical/raw choices stay in their original slots.
+  const ordered=[];
+  const queues=[...groups.values()];
+  for(let round=0;ordered.length<slots.length;round++){
+    for(const queue of queues)if(queue[round])ordered.push(queue[round].item);
+  }
+  const result=items.slice();
+  slots.forEach((slot,i)=>{result[slot]=ordered[i]});
+  return result;
+}
 function candidates(){
   paintPreedit();
   if(mode===3 && window.ipaCandidates){window.ipaCandidates();return;}
@@ -688,6 +742,7 @@ function candidates(){
     for(const c of sounds)if(!prefix||core.matchesPrefix(prefix,c.sound,markedSounds.get(c.sound)))offer(c,'sound');
   }
   if(mode===1)candidateItems=groupHanCards(candidateItems,value);
+  if(val || (mode===2 && handHan))candidateItems=diversifyCandidateMeanings(candidateItems);
   if(val){const personal=learnedChoices(value),forms=new Set(personal.map(x=>x.form));candidateItems=personal.concat(candidateItems.filter(x=>!forms.has(x.form)));}
   if(mode===0 && val){candidateItems.unshift({form:value,short:'',meaning:'',source:'verbatim',kind:0,consumed:value.length,commit:()=>submit(value)});}
   if(verbState && output.selectionStart===verbState.at && output.selectionEnd===verbState.at &&
