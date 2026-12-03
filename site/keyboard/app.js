@@ -137,7 +137,7 @@ function learnedChoices(value){
 $('typeMode').onclick=()=>choose(typingMode);
 $('handMode').onclick=()=>choose(2);
 addOutputChoices($('menuOutputs'),selectOutput);
-$('menuHan').disabled=true;
+
 const learningControls=$('wordOptions'),learningLabel=node('label','','word-option'),learningToggle=document.createElement('input');
 learningToggle.type='checkbox';learningToggle.id='rememberWords';learningToggle.checked=learningEnabled;
 learningToggle.setAttribute('aria-describedby','rememberWordsHint');
@@ -209,7 +209,6 @@ const rememberedControls=node('div','','word-option-group remembered-word-contro
 rememberedControls.append(learningLabel,clearLearned);
 learningControls.append(chineseControls,rememberedControls);
 function render(){
-  $('inputDock').inert=!core && mode===1;
   const selected=mode;
   $('demoHand').setAttribute('aria-pressed',selected===2);
   $('demoHan').setAttribute('aria-pressed',selected===1);
@@ -718,14 +717,28 @@ function spaceEarlySpelling(value,before,after){
 }
 function suggestSyllables(value,style){
   const key=value.toLowerCase().normalize('NFC');
-  if(!key || mode!==0)return;
+  if(!key || mode>1)return;
   const seen=new Set();
-  function add(form,source){
-    if(seen.has(form))return;
+  function add(form,source,gloss=''){
+    if(!form||seen.has(form))return;
     seen.add(form);
-    candidateItems.push({form,short:'',meaning:'',source,kind:0,syllable:true,consumed:value.length,commit:()=>submit(form)});
+    candidateItems.push({form,short:gloss,meaning:gloss,source,kind:0,syllable:true,consumed:value.length,commit:()=>submit(form)});
   }
   add(value,'verbatim');
+  if(mode===1){
+    const matches=[];
+    for(const [plain,...tones] of earlySyllables){
+      for(const [i,marked] of tones.entries()){
+        const ye=plain+'xfrv'[i];
+        if(key===plain||key===ye||key===marked)matches.push(earlyHan[ye]);
+      }
+    }
+    for(const [,frequency,han,gloss] of [...matches].sort((a,b)=>(b[1]??-1)-(a[1]??-1))){
+      if(frequency!==undefined)add(han,'exact',gloss);
+    }
+    for(const [han] of matches)add(han,'exact');
+    return;
+  }
   const completions=[];
   for(const [plain,...tones] of earlySyllables){
     for(const [i,marked] of tones.entries()){
@@ -1292,8 +1305,6 @@ async function startKeyboard(){
   }
   renderLibrary();
   core=engine;
-  $('menuHan').disabled=false;
-  $('inputDock').inert=false;
   const trialWord=window.location && new URLSearchParams(window.location.search).get('try');
   if(trialWord && allWords.some(e=>e.word===trialWord || e.plain===trialWord || e.diacritic===trialWord)){
     choose(1,true);

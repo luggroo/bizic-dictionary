@@ -424,8 +424,10 @@ async function main(){
    });
    assert.equal(held.state,'recording',JSON.stringify(held));
    assert.equal(held.requests,0);
+   await page.waitForTimeout(350);
    await mic.evaluate(element=>element.dispatchEvent(new PointerEvent('pointerup',{pointerId:1,pointerType:'touch',isPrimary:true,button:0})));
-   await voicePanel.locator('#voiceRaw').waitFor({state:'visible'});
+   await voicePanel.locator('#voiceRaw').waitFor({state:'attached'});
+   await voicePanel.locator('#voiceRecord[data-state=idle]').waitFor();
    assert.equal(await voicePanel.locator('#voiceRaw').textContent(),'a⁵⁵');
    assert.equal(await mic.evaluate(element=>element.ownerDocument.defaultView.voiceTestRequests),1);
    assert.equal(await voicePanel.locator('#voiceRun').isVisible(),false);

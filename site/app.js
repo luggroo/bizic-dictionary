@@ -471,7 +471,7 @@ function bindKeyboardTools(){
   converter.hidden=tool!=='converter';
   buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.keyboardTool===tool)));
   if(tool==='typing'&&!typing.firstElementChild){
-   typing.innerHTML='<iframe class="keyboard-frame" title="输入法" src="keyboard/index.html?v=loading-2"></iframe>';
+   typing.innerHTML='<iframe class="keyboard-frame" title="输入法" src="keyboard/index.html?v=voice-4"></iframe>';
   }
  }
  buttons.forEach(button=>button.onclick=()=>{
