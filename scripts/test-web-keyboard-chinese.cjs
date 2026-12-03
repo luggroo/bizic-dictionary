@@ -29,6 +29,34 @@ async function run(browser,mobile){
       }
       throw Error('Candidate unavailable: '+form+' / '+gloss);
     };
+    // A primary meaning of a multi-sense word outranks a single-sense word
+    // for the same displayed gloss. Distinct glosses get one representative
+    // before any gloss gets a second one.
+    const diversity=await page.evaluate(()=>{
+      const card=(form,short,meaning,source='reverse',consumed=2)=>({form,short,meaning,source,consumed,kind:0});
+      const raw={form:'raw',source:'verbatim',kind:0};
+      const a=card('A','走','走'), b=card('B','走','走；离开；出发');
+      const c=card('C','走','跑；走；逃'), d=card('D','吃','吃'), e=card('E','看','看');
+      const f=card('F','走','走');
+      const list=[raw,a,c,b,f,d,e];
+      const ordered=diversifyCandidateMeanings(list);
+      return {
+        first:ordered.map(x=>x.form),
+        unchanged: list.map(x=>x.form),
+        exact:diversifyCandidateMeanings([
+          card('exact','走','走','exact'),card('weak','走','走；离开','completion'),d
+        ]).map(x=>x.form),
+        qualified:diversifyCandidateMeanings([
+          card('clothes','穿（衣服）','穿（衣服）'),card('hole','穿（孔）','穿（孔）'),card('again','穿（衣服）','穿（衣服）')
+        ]).map(x=>x.form),
+        parts:candidateGlossParts('走；跑（奔跑、逃跑）；走；逃')
+      };
+    });
+    assert.deepEqual(diversity.first,['raw','B','D','E','A','F','C']);
+    assert.deepEqual(diversity.unchanged,['raw','A','C','B','F','D','E']);
+    assert.deepEqual(diversity.exact,['exact','D','weak']);
+    assert.deepEqual(diversity.qualified,['clothes','hole','again']);
+    assert.deepEqual(diversity.parts,['走','跑(奔跑、逃跑)','逃']);
     let cs=await fill('keai');assert(cs.some(c=>c.form==='rè'),'可爱');
     await page.locator('#kbMore').click();
     const toggle=page.locator('label').filter({hasText:'打汉语出土家语'}).locator('input');
