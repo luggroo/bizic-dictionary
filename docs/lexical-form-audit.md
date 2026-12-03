@@ -1,6 +1,6 @@
 # 词型分组审查记录
 
-135 个候选合并条目中，128 案拆分词型，7 案保留同族。137 条含跨词型并列记音的源记录形成 279 个限定读音范围的视图；原始记音、释义、来源标识和见证记录保持原样。全量词条由 **28,294** 个调整为 **28,386** 个，净增 **92** 个。
+135 个候选合并条目中，128 案拆分词型，7 案保留同族。137 条含跨词型并列记音的源记录形成 279 个限定读音范围的视图；原始记音、释义、来源标识和见证记录保持原样。全量词条由 **28,294** 个调整为 **28,307** 个，净增 **13** 个。
 
 逐案决定对应 [lexical-form-reviews.js](../site/lexical-form-reviews.js) 中的 `LEXICAL_FORM_REVIEWS`，两对共享词族对应 `LEXICAL_SHARED_FAMILIES`。原始证据来自 [dictionary.json.gz](../site/dictionary.json.gz) 的词条与 `attestations`，以及 [语保分片清单](../site/yubao-manifest.json) 所列调查记录。下列 ID 均可在这些源数据或来源见证中核对。`Tian 86`、`Sun H 91 ZMYY`、`Huang and Dai 92 TBL` 沿用 STEDT 的来源标识。
 
@@ -10,16 +10,29 @@
 | 拆分／保留 | 128／7；保留案为 36、83、84、85、86、97、116 |
 | 案内词族 | 272 组；两对跨案共享后为 270 个独立审查族 |
 | 跨词型源记录 | 137 条，形成 279 个限定读音视图 |
-| 同型近义补并 | 43 个既有 canonical 组，合计 174 个原始词条单元 |
+| 原同型近义补并批次 | 43 个既有 canonical 组，合计 174 个原始词条单元 |
+| 非唇音 ie/e 补并批次 | 4 个既有 canonical 组，合计 22 个原始词条单元 |
+| 追加拼写变体与同义条目核对 | 去重后 76 个词义组，155 个既有 canonical 合为 76 个，减少 79 个词条 |
 | 保持独立的额外调查点候选 | 64 个原始词条单元 |
 | 撤回的拼写／IPA 冲突候选 | 6 个原始词条单元 |
 | 未确定的跨案亲属同形关系 | 9 对，保持分立 |
 
-数量核对：272 个案内组替换 135 个原组增加 137 个条目；两对共享族减少 2 个条目；43 个既有同型近义组补并减少 43 个条目，合计净增 92 个。
+数量核对：272 个案内组替换 135 个原组增加 137 个条目；两对共享族减少 2 个条目；43 个既有同型近义组补并减少 43 个条目；追加拼写变体与同义条目核对再减少 79 个条目，合计净增 13 个。追加部分的四个审查族与 73 个语义子组存在一处共享关系，去重后为 76 个词义组。73 个语义子组对应 `LEXICAL_SPELLING_VARIANT_GROUPS`。
 
 ## 分组依据与来源边界
 
-不同完整词根、不同构词成分以及带新增成分的长短形式分别成族。同一完整词形的来源转写、声调对应和有具体证据的音韵变体保留在族内，原调值逐条保存。词义相近用于核对词形归属；相同汉译本身不决定合并。鼻化、鼻尾、`x/v`、`ie/e` 等对应均限于表中有据的词项，不构成全词库的无条件折叠规则。
+不同完整词根、不同构词成分以及带新增成分的长短形式分别成族。同一完整词形的来源转写、声调对应和有具体证据的音韵变体保留在族内，原调值逐条保存。词义和调查点与完整词形一起决定归属；同形异义词继续分立。
+
+词型比较以完整音节为单位，采用以下两项等价关系。等价关系用于比较和归组，来源拼写、IPA 和原调值仍逐条展示。
+
+| 比较项目 | 适用范围 | 可核对的词例 |
+| --- | --- | --- |
+| 调尾 `x/v` | 音节末的调号字母 `x`、`v` 视为变体；声母 `x` 和 `hx` 保持原样，其他调号分别比较。 | 第 1 案 `rix/riv`；第 91 案 `sixhxer/sivhxer`。 |
+| 非唇音声母后的 `ie/e` | 有声母且该声母不属于 `b/p/m/f/w` 时，完整韵母 `ie` 与 `e` 视为变体；声母、音节数和其他成分照常比较。 | 第 43 案 `ger/gier`；第 58 案 `hxer/hxier`、`hxerbar/hxierbar`；第 91 案 `sivhxer/sivhxier`。 |
+
+`b/p/m/w` 的音值见[北部声母表](reference-grammar.md#north-2-1)；转换器另识别 `f`，本站 IPA 约定中对应唇部擦音。`hx` 对应软腭擦音 /ɣ/，属于 `ie/e` 等价关系的适用声母。音节分析保留声母、韵母、调尾三个字段，避免把词中的字母 `x` 一律替换；实现入口见[词型比较函数](../site/word-merge.js)和[词型审查表](../site/lexical-form-reviews.js)。
+
+唇音后的 `ie/e`、鼻化／鼻尾以及其他元音、声调对应依各词项的具体来源判断。既有个案所支持的变体保留在相应词族内，其余词项仍需独立证据。
 
 源记录中的 `~` 继续保存在完整原始见证内。读音视图通过 `attestationReadings` 指定属于该词族的完整读音，拼写、IPA 展示和搜索使用该范围。第二个及后续视图使用 `--form-N` ID；这些 ID 标识展示与索引范围，不是新增文献见证。旧 ID、来源 ID 和原始出处继续可追溯。
 
@@ -77,7 +90,7 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 040 · 一半； 半<br>`han-tujia-20-e686a24ee25755` | 拆分 | A：`zav` / `zax`<br>B：`tixkoxlox` / `tivkuovluov` | 高 | zax/zav 为 tsa 单音节；tixkoxlox/tivkuovluov 为 thi-kho-lo 三音节，且两组各有独立来源。不得因同译“半/段”而作同词异读。 | `stedt-rn-289332`<br>`han-tujia-20-e686a24ee25755`<br>`w2262` |
 | 041 · 抓； 捉<br>`han-tujia-47-e18af65cfdb70b` | 拆分 | A：`ziuv` / `ziux`<br>B：`zof` / `zuof` | 高 | 汉土“捕”同页分列 ①zuof /tsuo³⁵/ 与 ②ziuv /tsiu⁵³/，还分别给“捕鼠”和“捕猪”例句；该证据支持独立词形及用法。A 的 iu 与 B 的 uo/o 和升调不按通用韵母相似度合并。 | `stedt-rn-288956`<br>`han-tujia-47-e18af65cfdb70b`<br>`w2759` |
 | 042 · 跑； 逃跑<br>`han-tujia-409-8bb7cc3e974e5c` | 拆分 | A：`huvcar` / `huxcar` / `huxcax`<br>B：`xivcar` / `xixcar` | 中 | huvcar/huxcar 与 xivcar/xixcar 分别有 Brassett w879 hu4ca3 与 w2433 xi4ca3、各自编号对应的叶式词条，以及 STEDT 并列源读音。相同 -car 不证明前部 xu/ɸu 与 ɕi 为纯记音差；按独立词型分开，族内 ɸ/x 与高降调保留。 | `stedt-rn-288977`<br>`han-tujia-409-8bb7cc3e974e5c`<br>`w2433` |
-| 043 · 这； 这个<br>`han-tujia-711-833015706a18a3` | 拆分 | A：`env` / `enx`<br>B：`gaif`<br>C：`ger`<br>D：`wongx` / `wongv` | 高 | enx、gaif、ger、wongx 为四个完整指示形式，不能因同译“这”合成一个读音组。STEDT 原文的四读依次归入 B、D、A、C。 | `stedt-rn-289362`<br>`han-tujia-711-833015706a18a3`<br>`w3590`<br>`w733`<br>`han-tujia-509-100b6d812b43c0` |
+| 043 · 这； 这个<br>`han-tujia-711-833015706a18a3` | 拆分 | A：`env` / `enx`<br>B：`gaif`<br>C：`ger` / `gier`<br>D：`wongx` / `wongv` | 高 | en、gai、ge、wong 为四套完整指示形式。STEDT 四读依次归 B、D、A、C；汉土第 711 页 gier /kie²¹/“这里”与 Brassett ger“这”同属近指形式，g 后 ie/e 归于 C，原义项分别保存。 | `stedt-rn-289362`<br>`han-tujia-711-833015706a18a3`<br>`w3590`<br>`w733`<br>`han-tujia-711-088c79b348bf0f`<br>`han-tujia-509-100b6d812b43c0` |
 | 044 · 孙子； 外孙<br>`han-tujia-517-36cea2dc7a5cd4` | 拆分 | A：`rev` / `rex`<br>B：`revbif` / `rexbif` | 高 | rev/rex 与 revbif/rexbif 分别是 ze 和 ze-pi，后者增加完整 pi 成分。短长亲属形式分开，源词义保持不改。 | `stedt-rn-288726`<br>`han-tujia-517-36cea2dc7a5cd4`<br>`w1907` |
 | 045 · 白； 皓<br>`w149` | 拆分 | A：`arsir`<br>B：`arsirkuxlix` / `arsirkuvliv` | 高 | arsir 与 arsirkuxlix 相差 khu-li 两个完整音节，Brassett 分别有短式与长式记录。按不同词型分开，A 内 i/ɿ 记音差别保留。 | `stedt-rn-289245`<br>`w149`<br>`w2971` |
 
@@ -97,7 +110,7 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 055 · 奶奶； 祖母<br>`han-tujia-386-5a1b02e2dcfb14` | 拆分 | A：`avmav` / `axmax`<br>B：`muxsixarniex` / `muvsivarniev` | 高 | a-ma 与 mu-si-a-ne 两个词型相差词干结构；Tian 86 rn288695 明确记录。 B 与第 77 案 B 共享词族。 | `stedt-rn-288695`<br>`han-tujia-386-5a1b02e2dcfb14`<br>`han-tujia-420-336ab21899c504` |
 | 056 · 剁； 剁肉<br>`yubao-60757-v-0824` | 拆分 | A：`dov` / `duov` / `dox`<br>B：`gax` / `gav` | 高 | to/tuo 与 ka 不同词干；Tian 86 rn289041 明录二读。do/duo 仍保留为第一族来源记法。 | `stedt-rn-289041`<br>`yubao-60757-v-0824`<br>`stedt-rn-289008` |
 | 057 · 来； 来！（祈使）<br>`w683` | 拆分 | A：`enrzir`<br>B：`enrqief` / `enr qief` | 高 | en-tsi 与 en-tɕʰe 的末成分和使用条件不同；汉土家 p319 的来源例句分别为一般来与催促来，Brassett/STEDT 也标后者祈使。作为不同形式分立，保留其语法关系，不声称必为无关词源。 | `stedt-rn-289145`<br>`w683`<br>`w680` |
-| 058 · 长； 长的<br>`w938` | 拆分 | A：`hxer`<br>B：`hxerbar` | 高 | ɣe 单式与 ɣe-pa 长式相差 pa；Tian 86 rn289214 与 Brassett w938/w940 均有独立记录。 | `stedt-rn-289214`<br>`w938`<br>`w940` |
+| 058 · 长； 长的<br>`w938` | 拆分 | A：`hxer` / `hxier`<br>B：`hxerbar` / `hxierbar` | 高 | 短式与带 pa 的长式分别由 Tian 86、Brassett 和汉土支持。汉土第 72 页分列 hxier /ɣ ie²¹/ 与 hxier bar /ɣ ie²¹ pa²¹/；非唇音 hx 后 ie/e 分别在 A、B 内归为变体，完整 -bar 成分仍区分长短词型。 | `stedt-rn-289214`<br>`w938`<br>`w940`<br>`han-tujia-72-d7b632d5f6133d`<br>`han-tujia-72-a5647f5196b1c7` |
 | 059 · 姓； 家<br>`w1077` | 拆分 | A：`kar`<br>B：`jiavkar` / `jiarkar` / `jiaxkax` / `jiaxkar` | 高 | kʰa 与 tɕia-kʰa 相差首音节；Tian 86 rn288907 及 Brassett w1077/w992 明录。家、姓和姓氏用例按各来源保留。 | `stedt-rn-288907`<br>`w1077`<br>`han-tujia-609-28bd35deeffb7f` |
 | 060 · 女婿； 姑爷<br>`w1458` | 拆分 | A：`maf`<br>B：`axrexnif` | 高 | ma 与 a-ze-ni 为不同音节结构；Tian 86 rn288723 并列的同义表达应分别展示。 | `stedt-rn-288723`<br>`w1458` |
 | 061 · 扬谷； 簸<br>`stedt-rn-289049` | 拆分 | A：`haf`<br>B：`pief` | 高 | xa 与 pʰe 为不同词干；Tian 86 rn288998 的排水/放水见证须分别归到两个词型，不能将所有 haf 的扬谷义机械复制给 pief。 | `stedt-rn-288998`<br>`stedt-rn-289049` |
@@ -135,7 +148,7 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 
 | 案号／原 ID | 决定 | 审后词型 | 置信 | 依据 | 关键原始见证 ID |
 | --- | --- | --- | --- | --- | --- |
-| 091 · 问； 询问<br>`stedt-rn-289096` | 拆分 | A：`sivhxer` / `sixhxer`<br>B：`sixlier` | 中 | si- 后分别为 ɣɨe/ɣɤ 与 le/liɛ；Brassett 各有独立条目 w2087、w2106，Tian 86 并列两式。按不同实词成分分族，各族内部调值及元音记法保留。 | `stedt-rn-289096`<br>`w2087`<br>`w2106` |
+| 091 · 问； 询问<br>`stedt-rn-289096` | 拆分 | A：`sivhxer` / `sixhxer` / `sivhxier`<br>B：`sixlier` | 中 | si- 后分别为 ɣɨe/ɣɤ/ɣie 与 le/liɛ，Brassett w2087、w2106 独立收词，Tian 86 并列两式。汉土发问、问、询问等完整词形 siv hxier /si⁵³ ɣie²¹/ 归 A；hx 后 ie/e 与调尾 x/v 在 A 内视为变体，A、B 的第二音节声母仍有区别。 | `stedt-rn-289096`<br>`w2087`<br>`w2106`<br>`han-tujia-155-8d27abccbcbf08`<br>`han-tujia-564-512208d9b50194` |
 | 092 · 刮风； 风吹<br>`stedt-rn-412841` | 拆分 | A：`refsuv` / `refsux`<br>B：`refsuxsux` / `refsuv suv` | 高 | Tian 86 并列 ze³⁵su⁵⁵ 与 ze³⁵su⁵⁵ su⁵⁵，后一式新增完整 su 音节；汉土 p98 分词审查为 refsuv suv 名词—动词结构。两音节词与三音节构式分列。 | `stedt-rn-289159`<br>`stedt-rn-412841`<br>`stedt-rn-218406` |
 | 093 · 茶； 茶水<br>`han-tujia-66-89159c39b4f874` | 拆分 | A：`afcev` / `afcex` / `arcex`<br>B：`roxbux` | 高 | Tian 86 a³⁵tsʰe⁵⁵ 与 zo⁵⁵pu⁵⁵ 音段结构不同；汉土、Brassett 对 a-ce 族有独立佐证。分开同义词，保留 a-ce 族内部首音节调值/元音差异。 | `stedt-rn-288779`<br>`han-tujia-66-89159c39b4f874` |
 | 094 · 低； 矮<br>`w575` | 拆分 | A：`dix`<br>B：`dixgaxcar` | 高 | ti⁵⁵ 与 ti⁵⁵ka⁵⁵tsʰa²¹ 相差两个完整追加音节，不是单音节音值变化；与 草 sir/sirkarcar 同类，按短式/扩展式分列。 | `stedt-rn-289208`<br>`w575` |
@@ -209,9 +222,9 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 77:B ↔ 55:B | `han-tujia-551-4eb75ff439b5cd` | `mu⁵⁵si⁵⁵a²¹ne⁵⁵` 在两条 Tian 86 记录中完全一致；汉土同一 muvsivarniev 词条同时释外婆、外祖母、祖母。各来源的亲属范围分别保存。 | `stedt-rn-288711`<br>`stedt-rn-288695`<br>`han-tujia-551-4eb75ff439b5cd` |
 | 10:A ↔ 29:A | `w617` | `te³⁵kha³⁵la³⁵` 在 Tian 86 的 bad 与 drawback 两条中完全一致；汉土劣、拙劣与坏、差对应同一三音节构形。10:B 和 29:B 保持独立。 | `stedt-rn-289261`<br>`stedt-rn-288933`<br>`han-tujia-339-3c609da67ca79e`<br>`han-tujia-746-763d3072627cff` |
 
-## 43 个既有组的同型近义补并
+## 原补并批次：43 个既有组、174 个原始单元
 
-下表是实际纳入范围：43 个既有 canonical 组、174 个原始词条单元。`raw word ID` 指运行合并前的词条单元；其内部已有的来源见证和编号对应继续保留。表中的全量 ID 与 `LEXICAL_FORM_REVIEWS` 的最终成员表一致。
+下表记录原补并批次的 43 个既有 canonical 组、174 个原始词条单元。`raw word ID` 指运行合并前的词条单元；其内部已有的来源见证和编号对应继续保留。表中 ID 均为 `LEXICAL_FORM_REVIEWS` 的成员；非唇音 ie/e 对应的另 22 个单元列于下一节。
 
 | 目标案／族 | 完整词形 | raw 数 | 实际补入的 raw word IDs | 同型近义依据 |
 | --- | --- | --- | --- | --- |
@@ -259,7 +272,77 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 132:B | `xirtaif` / `-xirtaif` | 8 | `w76`<br>`stedt-rn-455076`<br>`stedt-rn-230901`<br>`han-tujia-164-74c3756938dab8`<br>`han-tujia-259-b2407ec7b47a0a`<br>`han-tujia-260-c92124d73d7d6d`<br>`han-tujia-379-29c35f5ff528f8`<br>`han-tujia-626-9211c574e422f9` | xirtaif/-xirtaif 的很/非常/最高程度助词与 B 完整长式直接同型同义；不把短式 xir 重新并回。 |
 | 134:B | `youxdianx` | 1 | `w2608` | youxdianx 的优点与 B 好处/益处/优势同型近义。 |
 
-补并候选的原始读音逐条复核覆盖 244 个 raw 单元，其中 204 个来自词库、40 个来自语保原分片。每个单元均只有一个完整 IPA 记音；未发现通过 `~`、斜线或其他并列分隔符夹带第二词型的情况。最终范围扣除 64 个独立调查点候选及下述 6 个拼写／IPA 冲突候选，得到 174 个单元。
+原补并批次的读音复核覆盖 244 个 raw 单元，其中 204 个来自词库、40 个来自语保原分片。每个单元均只有一个完整 IPA 记音；未发现通过 `~`、斜线或其他并列分隔符夹带第二词型的情况。该批次扣除 64 个独立调查点候选及下述 6 个拼写／IPA 冲突候选，纳入 174 个单元。
+
+## 非唇音 ie/e 补并：4 个既有组、22 个原始单元
+
+以下四组与目标词族的声母、音节数、调尾及其他成分对应，差别涉及非唇音声母后的 `ie/e`，义项为同义或有来源支持的近义。22 个单元均来自《汉土家语词典》，与原 174 个单元没有重复；调查点范围沿用其“北部·福石”归属。每个单元的完整读音均已核对，没有通过并列记音夹带其他词干。
+
+| 目标案／族与 canonical ID | 同族叶式 | 补入的既有 canonical ID | raw 数 | 语义及独立见证 |
+| --- | --- | --- | --- | --- |
+| 43:C · `w733` | `ger` / `gier` | `han-tujia-711-088c79b348bf0f` | 1 | Brassett ger 释“这”，汉土 gier 释“这里”；两者均为近指形式，拼写差别为 g 后 e/ie。 |
+| 58:A · `w938` | `hxer` / `hxier` | `han-tujia-72-d7b632d5f6133d` | 5 | Brassett hxer 释“长、远”；汉土 hxier 释“长、高、缅、遐、远”，并有“路远”例句。hx 为软腭擦音 /ɣ/。 |
+| 58:B · `w940` | `hxerbar` / `hxierbar` | `han-tujia-72-a5647f5196b1c7` | 3 | Brassett hxerbar 释“长的”；汉土 hxierbar 释“长、长久、修长”。完整 -bar 成分与 A 族短式区分。 |
+| 91:A · `w2087` | `sivhxer` / `sixhxer` / `sivhxier` | `han-tujia-155-8d27abccbcbf08` | 13 | Brassett sivhxer 释“问”；汉土 sivhxier 有“问、询问、发问”及相关动词用法，例句包括“不懂就问”“讯问病情”。 |
+
+### 22 个单元的完整来源表
+
+原叶式和原 IPA 栏保留词典记录中的空格与记音；规范化显示不覆盖这些原文。页码为《汉土家语词典》印刷页码。
+
+| 目标案／族 | raw word ID | 原叶式 | 原 IPA | 原释义 | 页码 |
+| --- | --- | --- | --- | --- | --- |
+| 43:C | `han-tujia-711-088c79b348bf0f` | `gier` | `kie²¹` | 这里 | 711 |
+| 58:A | `han-tujia-72-d7b632d5f6133d` | `hxier` | `ɣ ie²¹` | 长 | 72 |
+| 58:A | `han-tujia-187-3d629b1d966efd` | `hxier` | `ɣie²¹` | 高 | 187 |
+| 58:A | `han-tujia-372-71c880ea653576` | `hxier` | `ɣie²¹` | 缅 | 372 |
+| 58:A | `han-tujia-580-ee41814b50ef6b` | `hxier` | `ɣie²¹` | 遐 | 580 |
+| 58:A | `han-tujia-682-264e361306cb21` | `hxier` | `ɣie²¹` | 远 | 682 |
+| 58:B | `han-tujia-72-a5647f5196b1c7` | `hxier bar` | `ɣ ie²¹ pa²¹` | 长 | 72 |
+| 58:B | `han-tujia-72-aff329c51a07ba` | `hxier bar` | `ɣie²¹ pa²¹` | 长久 | 72 |
+| 58:B | `han-tujia-612-8419ea9c6a8406` | `hxier bar` | `ɣie²¹ pa²¹` | 修长 | 612 |
+| 91:A | `han-tujia-155-8d27abccbcbf08` | `siv hxier` | `si⁵³ ɣie²¹` | 发问 | 155 |
+| 91:A | `han-tujia-219-2bb489857bf52c` | `siv hxier` | `si⁵³ ɣie²¹` | 过问 | 219 |
+| 91:A | `han-tujia-564-512208d9b50194` | `siv hxier` | `si⁵³ ɣie²¹` | 问 | 564 |
+| 91:A | `han-tujia-619-ac2b9d67d3bfee` | `siv hxier` | `si⁵³ ɣie²¹` | 询问 | 619 |
+| 91:A | `han-tujia-620-42205663b9a15f` | `siv hxier` | `si⁵³ ɣ ie²¹` | 讯 | 620 |
+| 91:A | `han-tujia-620-040d5daccbdef9` | `siv hxier` | `si⁵³ ɣie²¹` | 讯问 | 620 |
+| 91:A | `han-tujia-748-c959d915e259ea` | `siv hxier` | `si⁵³ ɣ ie²¹` | 咨 | 748 |
+| 91:A | `han-tujia-66-82cb374d326377` | `siv hxier` | `si⁵³ ɣie²¹` | 查 | 66 |
+| 91:A | `han-tujia-133-bbe33575c6c403` | `siv hxier` | `si⁵³ ɣie²¹` | 调查 | 133 |
+| 91:A | `han-tujia-161-2ac78aa0149b45` | `siv hxier` | `si⁵³ ɣie²¹` | 访 | 161 |
+| 91:A | `han-tujia-293-b6a8167b53305e` | `siv hxier` | `si⁵³ ɣie²¹` | 咎 | 293 |
+| 91:A | `han-tujia-523-de35853981568c` | `siv hxier` | `si⁵³ ɣie²¹` | 探 | 523 |
+| 91:A | `han-tujia-525-df64e1d55c68c0` | `siv hxie r` | `si⁵³ ɣ ie²¹` | 讨 | 525 |
+
+### 第 51 案的两组送气冲突
+
+下列两个既有 canonical 各自包含一条原叶式与 IPA 送气不一致的见证。全部成员均维持原组：A 候选 4 个单元、B 候选 3 个单元，共 7 个。`k/kʰ` 的差别超出 `ie/e` 和调尾 `x/v` 的比较范围，影响整组的跨词族归属。原记音和 `sic` 标记继续保存。
+
+| 目标案／族 | 保持独立的 canonical ID | 完整 raw word IDs | 词形与原义 | 冲突见证 |
+| --- | --- | --- | --- | --- |
+| 51:A | `han-tujia-109-ffc6e1b8fd7c45` | `han-tujia-109-ffc6e1b8fd7c45`<br>`han-tujia-215-5b05b32b353c51`<br>`han-tujia-503-36b071518e36d1`<br>`han-tujia-689-71c4567fd8bf2d` | `tivkiev`；挫折; 滚; 摔跤; 栽 | `han-tujia-689-71c4567fd8bf2d`：原叶式 `tiv kiev`；原 IPA `thi⁵³ kie⁵³`；第 689 页，`sic`。 |
+| 51:B | `han-tujia-133-cfb99ac74de888` | `han-tujia-133-cfb99ac74de888`<br>`han-tujia-521-39d298448340e2`<br>`han-tujia-689-157e56cf139ff8` | `genvgiev`；跌倒; 坍; 栽 | `han-tujia-689-157e56cf139ff8`：原叶式 `genv giev`；原 IPA `ken⁵³ khie⁵³`；第 689 页，`sic`。 |
+
+### 同形异义与尚待核实的语义关系
+
+以下候选通过音形比较，但同词关系未成立。语义明确不同者分立；可能的多义联系保留待核，来源释义不被改写。
+
+| 关联案／族 | 候选 canonical ID | 同型叶式与原义 | 处理依据 |
+| --- | --- | --- | --- |
+| 33:A | `han-tujia-119-e728819f0acbcc` | `yivdev`；单纯 | “单纯”有“思想单纯”原例，与“容易、便当、简便”的多义联系尚未得到独立用例支持，保持分立。 |
+| 33:A | `han-tujia-675-abaff5b20180f5` | `yivdev`；与其 | 与其为比较取舍连词，原例与其跪着生，毋宁站着死；与容易义不同。 |
+| 51:A | `han-tujia-144-2a1490aa9155ec` | `tivkiev`；墩; 头; 团; 坨; 坨子; 砖 | 墩、头、团、坨、坨子、砖为物体/量词用法；本案 A 为倒塌动作，当前证据不支持同词。 |
+| 58:A | `han-tujia-683-f439af4501060d` | `hxier`；哕 | 哕为呕吐声的象声词，原条明示象声词，与长/远异义。 |
+| 99:B | `han-tujia-29-856bfa1cb1811d` | `tavniev` / `taxniex` / `taxnex`；后面; 背后; 背部; 背面; 向后; 返回方向; 反面; 背; 后; 后头; 退步; 尾; 最后 | 空间“后面、背后”与时间“后来、以后”同形；现有上下文不足以确定同一词兼有这两类用法，保持分立。 |
+| 123:B | `han-tujia-36-a283e5f5006384` | `derkarlaf`；敝 | 原例敝衣为破旧，STEDT B 释 error；同音形式明确但语义同一待证，不自动合并。 |
+
+另有三条同型候选来自独立调查点，保持原归属：
+
+| 关联案／族 | 原始 ID | 来源／调查点 | 叶式与 IPA | 原义 |
+| --- | --- | --- | --- | --- |
+| 10:A | `yubao-60823-v-1012` | 北部·保靖碗米坡 | `diefkaxlax`；`tie¹³kʰa⁵⁵la⁵⁵` | 旧 |
+| 10:A | `yubao-60823-v-1020` | 北部·保靖碗米坡 | `diefkaxlax`；`tie¹³kʰa⁵⁵la⁵⁵` | 破 |
+| 36:A | `baojing-shilu-2118` | 保靖实录 | `zaoxguvdiev`；`tsau⁵⁵ku⁵³tie⁵³` | 早晨 |
 
 ## 保持独立的候选与撤回记录
 
@@ -317,3 +400,129 @@ node scripts/test-reader-copy.cjs
 ```
 
 `make test` 已包含专用词型回归入口。`make check-sync` 是同步验收命令；上面的命令清单不代替对应构建日志的验收结果。词型审查表中的计数、源 ID 和分族决定可与 [运行审查表](../site/lexical-form-reviews.js) 及 [专用回归脚本](../scripts/test-lexical-form-reviews.cjs) 逐项核对。
+
+## 全量同型近义补并：73 个语义子组
+
+全量比较以原 135 案修正后的 28,386 个词条为基线，其中 24,607 条有北部叶式拼写。按现有调查点分类比较完整音节后，83 个语义强匹配桶分出 86 个语义子组；下表接受 73 组，另 13 组暂缓。接受表共列 149 个基线 canonical 节点，其中 21 组需要调尾 `x/v` 或非唇音后 `ie/e` 对应，52 组已经共享完整拼写。
+
+词型比较同时核对各 canonical 的全部完整拼写及来源调查点。主调查点标签与原见证范围不一致的条目列入暂缓表。同音桶中不同义项分别列行，例如“鸡／酉”“野兽／肉”“老鼠／子”，各行只包含对应语义子组。
+
+来源仍为 [原始词条与见证](../site/dictionary.json.gz) 和 [语保调查分片](../site/yubao-manifest.json)。语保的英语释义为站内编辑译文；相同英文译词只提供检索线索，接受依据还包括原汉语词目、调查提示和完整词形。表中 `P` 编号对应全量比较的匹配桶，不是原 135 案的案号。各栏的①②③依 canonical ID 顺序对应；叶式列使用检索拼写，原记音列直接引用各节点的代表见证，保留原数字、空格和送气记号。
+
+P057 与前述 22 个原始单元补组相接：`w733`、`han-tujia-711-088c79b348bf0f` 与 `stedt-rn-393618` 形成三节点族，归入第 43 案 C 的 `w733`。STEDT 节点含 `stedt-rn-393618`、`stedt-rn-230085` 两条独立见证，均释 here。前述 22 单元表只列汉土 `gier` 的追加记录；这两条 STEDT 见证由本表补入。“这／这些”与“这里”的来源义项分别保存。
+
+### 接受的完整语义子组
+
+| 编号 | 基线 canonical IDs | 叶式与代表原记音 | 原汉语词目 | 调查点 | 接受依据 |
+| --- | --- | --- | --- | --- | --- |
+| P057 | ① `w733`<br>② `stedt-rn-393618`<br>③ `han-tujia-711-088c79b348bf0f` | ① Ye `ger`；Brassett `ge3`；Tian 对应读音 `kɨe²¹`<br>② Ye `ger`；原 IPA `kɯe²¹`（rn393618、rn230085）<br>③ 原 Ye `gier`；原 IPA `k ie²¹`（汉土第 711 页） | ① 这; 这些; 这个<br>② 这里<br>③ 这里 | 北部·福石（龙山） | 第 43 案 C 的三节点指示族；两条 STEDT 的 here 见证随 rn393618 加入 w733，保留“这”与“这里”的原义。 |
+| P377 | ① `baojing-shilu-0135`<br>② `yubao-60823-v-1239` | ① Ye `sirkiex`；原记音 `si²¹kʻie⁵⁵`<br>② Ye `sirkex`；原记音 `sɿ33khɤe55` | ① 田<br>② 田 | 北部·沙沙（碗米坡） | 原词目相同；非唇音后 ie/e 对应，未新增或删除构词成分。 |
+| P378 | ① `baojing-shilu-0162`<br>② `yubao-60823-v-0062` | ① Ye `cer`；原记音 `tsʻe²¹`<br>② Ye `cer`；原记音 `tshɤe33` | ① 水<br>② 水 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P383 | ① `baojing-shilu-0297`<br>② `yubao-60823-v-0588` | ① Ye `jiefrixmar`；原记音 `tɕie³⁵zi⁵⁵ma²¹`<br>② Ye `jiefriv-mar`；原记音 `tɕie13zɿ53ma33` | ① 农民<br>② 农民 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P384 | ① `baojing-shilu-0327`<br>② `baojing-shilu-2019` | ① Ye `tafpav`；原记音 `tʻa³⁵pʻa⁵³`<br>② Ye `tafpax`；原记音 `tʻa³⁵pʻa⁵⁵` | ① 皮子<br>② 皮子 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P385 | ① `baojing-shilu-0328`<br>② `yubao-60823-v-2082`<br>③ `baojing-shilu-1522` | ① Ye `luxgar`；原记音 `lu⁵⁵ka²¹`<br>② Ye `luvgar`；原记音 `lu53ka33`<br>③ Ye `luxgar`；原记音 `lu⁵⁵ka²¹` | ① 骨头<br>② 骨头<br>③ 骨头 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P386 | ① `baojing-shilu-0334`<br>② `yubao-60823-v-0459` | ① Ye `lofbuxxifgav`；原记音 `lo³⁵pu⁵⁵ɕi³⁵ka⁵³`<br>② Ye `lofbuxxifgax`；原记音 `lo13pu55ɕi13ka55` | ① 眉毛<br>② 眉毛 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P390 | ① `baojing-shilu-0423`<br>② `yubao-60823-v-2101` | ① Ye `biflaxqixbar`；原记音 `pi³⁵la⁵⁵tɕʻi⁵⁵pa²¹`<br>② Ye `biflaxqivbar`；原记音 `pi13la55tɕhi53pa33` | ① 大肠<br>② 大肠 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P391 | ① `baojing-shilu-0458`<br>② `yubao-60823-v-1691` | ① Ye `rofaxbar`；原记音 `zo³⁵a⁵⁵pa²¹`<br>② Ye `rofavbar`；原记音 `zo13a53pa33` | ① 公羊<br>② 公羊 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P392-1 | ① `baojing-shilu-0499`<br>② `yubao-60823-v-0282` | ① Ye `rar`；原记音 `za²¹`<br>② Ye `rar`；原记音 `za33` | ① 鸡<br>② 鸡 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P392-2 | ① `baojing-shilu-2186`<br>② `yubao-60823-v-2501` | ① Ye `rar`；原记音 `za²¹`<br>② Ye `rar`；原记音 `za33` | ① 酉<br>② 酉 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P393-1 | ① `baojing-shilu-0534`<br>② `yubao-60823-v-1543` | ① Ye `sir`；原记音 `si²¹`<br>② Ye `sir`；原记音 `sɿ33` | ① 野兽<br>② 野兽 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P393-2 | ① `baojing-shilu-1598`<br>② `yubao-60823-v-2004` | ① Ye `sir`；原记音 `si²¹`<br>② Ye `sir`；原记音 `sɿ33` | ① 肉<br>② 肉 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P394-1 | ① `baojing-shilu-0555`<br>② `yubao-60823-v-0224` | ① Ye `rer`；原记音 `ze²¹`<br>② Ye `rer`；原记音 `zɤe33` | ① 老鼠<br>② 老鼠 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P394-2 | ① `baojing-shilu-2177`<br>② `yubao-60823-v-2492` | ① Ye `rer`；原记音 `ze²¹`<br>② Ye `rer`；原记音 `zɤe33` | ① 子<br>② 子 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P395 | ① `baojing-shilu-0579`<br>② `yubao-60823-v-1607` | ① Ye `wuxguir`；原记音 `wu⁵⁵kuei²¹`<br>② Ye `wuxguir`；原记音 `u55kui33` | ① 壁虎<br>② 壁虎 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P396 | ① `baojing-shilu-0594`<br>② `yubao-60823-v-0229` | ① Ye `gar`；原记音 `ka²¹`<br>② Ye `gar`；原记音 `ka33` | ① 乌鸦<br>② 乌鸦 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P397 | ① `baojing-shilu-0614`<br>② `yubao-60823-v-1575` | ① Ye `purtux`；原记音 `pʻu²¹tʻu⁵⁵`<br>② Ye `purtux`；原记音 `phu33thu55` | ① 斑鸠<br>② 斑鸠 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P399 | ① `baojing-shilu-1389`<br>② `yubao-60823-v-0344` | ① Ye `muxzir`；原记音 `mu⁵⁵tsi²¹`<br>② Ye `muvzir`；原记音 `mu53tsɿ33` | ① 筷子<br>② 筷子 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P400 | ① `baojing-shilu-0747`<br>② `yubao-60823-v-0210` | ① Ye `laxbier`；原记音 `la⁵⁵pie²¹`<br>② Ye `laxbier`；原记音 `la55pie33` | ① 萝卜<br>② 萝卜 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P401 | ① `baojing-shilu-0771`<br>② `baojing-shilu-1615` | ① Ye `qiefbuxsirsir`；原记音 `tɕʻie³⁵pu⁵⁵si²¹si²¹`<br>② Ye `qiefbuxsirsir`；原记音 `tɕʻie³⁵pu⁵⁵si²¹si²¹` | ① 豆油<br>② 豆油 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P402 | ① `baojing-shilu-0774`<br>② `yubao-60823-v-0146` | ① Ye `sarkavmux`；原记音 `sa²¹kʻa⁵³mu⁵⁵`<br>② Ye `sarkaxmux`；原记音 `sa31kha55mu55` | ① 杉树<br>② 杉树 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P403 | ① `baojing-shilu-0844`<br>② `yubao-60823-v-0171` | ① Ye `kertaox`；原记音 `kʻe²¹tʻau⁵⁵`<br>② Ye `kertaox`；原记音 `khɤe33thau55` | ① 核桃<br>② 核桃 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P404 | ① `baojing-shilu-0907`<br>② `baojing-shilu-0940` | ① Ye `arburhxeflax`；原记音 `a²¹pu²¹ɣe³⁵la⁵⁵`<br>② Ye `arburhxeflax`；原记音 `a²¹pu²¹ɣe³⁵la⁵⁵` | ① 葛藤<br>② 葛藤 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P407 | ① `baojing-shilu-1119`<br>② `yubao-60823-v-0337` | ① Ye `xinxqier`；原记音 `ɕĩ⁵⁵tɕʻie²¹`<br>② Ye `xinxqier`；原记音 `ɕĩ55tɕhie33` | ① 菜刀<br>② 菜刀 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P409 | ① `baojing-shilu-1157`<br>② `baojing-shilu-3397` | ① Ye `xiexbongrwongrgar`；原记音 `ɕie⁵⁵pug²¹wug²¹ka²¹`<br>② Ye `xiexbongrwongrgar`；原记音 `ɕie⁵⁵pug²¹wug²¹ka²¹` | ① 空鼎罐<br>② 空鼎罐 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P411 | ① `baojing-shilu-1203`<br>② `yubao-60823-v-0343` | ① Ye `qierbif`；原记音 `tɕʻie²¹pi³⁵`<br>② Ye `qierbif`；原记音 `tɕhie33pi13` | ① 碗<br>② 碗 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P412 | ① `baojing-shilu-1424`<br>② `yubao-60823-v-0363` | ① Ye `xixbar`；原记音 `ɕi⁵⁵pa²¹`<br>② Ye `xivbar`；原记音 `ɕi53pa33` | ① 衣服<br>② 衣服 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P413 | ① `baojing-shilu-1432`<br>② `yubao-60823-v-0373` | ① Ye `kur`；原记音 `kʻu²¹`<br>② Ye `kur`；原记音 `khu33` | ① 裤子<br>② 裤子 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P414 | ① `baojing-shilu-1514`<br>② `yubao-60823-v-2537`<br>③ `baojing-shilu-2729` | ① Ye `her`；原记音 `xe²¹`<br>② Ye `her`；原记音 `xɤe33`<br>③ Ye `her`；原记音 `xe²¹` | ① 鼓<br>② 鼓<br>③ 鼓 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P415 | ① `baojing-shilu-1519`<br>② `baojing-shilu-1525` | ① Ye `luxgaraxngar`；原记音 `lu⁵⁵ka²¹a⁵⁵ŋa²¹`<br>② Ye `luxgaravngar`；原记音 `lu⁵⁵ka²¹a⁵³ŋa²¹` | ① 骨针<br>② 骨针 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P416 | ① `baojing-shilu-1608`<br>② `yubao-60823-v-0407` | ① Ye `dievher`；原记音 `tie⁵³xe²¹`<br>② Ye `diexher`；原记音 `tie55xɤe33` | ① 豆腐<br>② 豆腐 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P418 | ① `baojing-shilu-1660`<br>② `baojing-shilu-1916` | ① Ye `cerkev`；原记音 `tsʻe²¹kʻe⁵³`<br>② Ye `cerkiex`；原记音 `tsʻe²¹kʻie⁵⁵` | ① 挑水<br>② 挑水 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v、非唇音后 ie/e 对应，未新增或删除构词成分。 |
+| P419 | ① `baojing-shilu-1661`<br>② `baojing-shilu-1895` | ① Ye `cerwox`；原记音 `tsʻe²¹wo⁵⁵`<br>② Ye `cerwox`；原记音 `tsʻe²¹wo⁵⁵` | ① 背水<br>② 背水 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P421 | ① `baojing-shilu-1703`<br>② `baojing-shilu-1922` | ① Ye `arbarkex`；原记音 `a²¹pa²¹kʻe⁵⁵`<br>② Ye `arbarkev`；原记音 `a²¹pa²¹kʻe⁵³` | ① 挑岩<br>② 挑岩 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P423 | ① `baojing-shilu-1751`<br>② `baojing-shilu-2916` | ① Ye `zifxixpiex`；原记音 `tsi³⁵ɕi⁵⁵pʻie⁵⁵`<br>② Ye `zifxivpiex`；原记音 `tsi³⁵ɕi⁵³pʻie⁵⁵` | ① 扯猪草<br>② 扯猪草 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P430 | ① `baojing-shilu-2046`<br>② `yubao-60823-v-2467` | ① Ye `lur`；原记音 `lu²¹`<br>② Ye `lur`；原记音 `lu33` | ① 卖<br>② 卖 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P431 | ① `baojing-shilu-2185`<br>② `yubao-60823-v-2500` | ① Ye `hxev`；原记音 `ɣe⁵³`<br>② Ye `hxex`；原记音 `ɣɤe55` | ① 申<br>② 申 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P433 | ① `baojing-shilu-2351`<br>② `yubao-60823-v-1080` | ① Ye `niexjir`；原记音 `ȵie⁵⁵tɕi²¹`<br>② Ye `niexjir`；原记音 `nie55tɕi33` | ① 二两<br>② 二两 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P435 | ① `baojing-shilu-2824`<br>② `baojing-shilu-2865` | ① Ye `axrur`；原记音 `a⁵⁵zu²¹`<br>② Ye `axrur`；原记音 `a⁵⁵zu²¹` | ① 翻<br>② 翻 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P437 | ① `baojing-shilu-2893`<br>② `yubao-60823-v-2585` | ① Ye `dir`；原记音 `ti²¹、ka⁵⁵`<br>② Ye `dir`；原记音 `ti33` | ① 挖<br>② 挖 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P438 | ① `baojing-shilu-2861`<br>② `yubao-60823-v-0440` | ① Ye `hur`；原记音 `xu²¹`<br>② Ye `hur`；原记音 `xu33` | ① 喝<br>② 喝 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P444 | ① `baojing-shilu-2882`<br>② `yubao-60823-v-2678` | ① Ye `piflav`；原记音 `pʻi³⁵la⁵³`<br>② Ye `piflax`；原记音 `phi13la55` | ① 抓<br>② 抓 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P447 | ① `baojing-shilu-2921`<br>② `baojing-shilu-3561` | ① Ye `lifax`；原记音 `li³⁵a⁵⁵`<br>② Ye `lifav`；原记音 `li³⁵a⁵³` | ① 饿<br>② 饿 | 北部·沙沙（碗米坡） | 原词目相同；调尾 x/v 对应，未新增或删除构词成分。 |
+| P449 | ① `baojing-shilu-2941`<br>② `yubao-60823-v-0755` | ① Ye `rur`；原记音 `zu²¹`<br>② Ye `rur`；原记音 `zu33` | ① 听<br>② 听 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P450 | ① `baojing-shilu-2963`<br>② `yubao-60823-v-2683` | ① Ye `tir`；原记音 `tʻi²¹`<br>② Ye `tir`；原记音 `thi33` | ① 踢<br>② 踢 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P451 | ① `baojing-shilu-2974`<br>② `yubao-60823-v-0432` | ① Ye `qir`；原记音 `tɕʻi²¹`<br>② Ye `qir`；原记音 `tɕhi33` | ① 炸<br>② 炸 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P458 | ① `baojing-shilu-3255`<br>② `baojing-shilu-3306` | ① Ye `sarsargaif`；原记音 `sa²¹sa²¹kai³⁵`<br>② Ye `sarsargaif`；原记音 `sa²¹sa²¹kai³⁵` | ① 薄薄的<br>② 薄薄的 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P459 | ① `baojing-shilu-3347`<br>② `baojing-shilu-3493` | ① Ye `sefjifhongfjif`；原记音 `se³⁵tɕi³⁵xug³⁵tɕi³⁵`<br>② Ye `sefjifhongfjif`；原记音 `se³⁵tɕi³⁵xug³⁵tɕi³⁵` | ① 哭死哭活<br>② 哭死哭活 | 北部·沙沙（碗米坡） | 原词目相同；完整拼写一致，未新增或删除构词成分。 |
+| P465 | ① `yubao-60756-v-0063`<br>② `yubao-60756-v-2064` | ① Ye `cevwurqirqix`；原记音 `tshə53u33tɕhi33tɕhi55`<br>② Ye `cevwurqirqix`；原记音 `tshə53u33tɕhi33tɕhi55` | ① 凉水<br>② 冷水 | 北部·厦（阳朝） | 凉水、冷水为近义词目，完整拼写一致。 |
+| P466 | ① `yubao-60756-v-0113`<br>② `yubao-60756-v-1149` | ① Ye `kairnaxkox`；原记音 `khɛ33na55khɔ55`<br>② Ye `kairnaxkox`；原记音 `khɛ33na55khɔ55` | ① 什么地方<br>② 哪里 | 北部·厦（阳朝） | 均为处所疑问词；1149 的原提示为“你到～去？”。 |
+| P467 | ① `yubao-60756-v-0117`<br>② `yubao-60756-v-0131` | ① Ye `garhaf`；原记音 `ka33xa35`<br>② Ye `garhaf`；原记音 `ka33xa35` | ① 上面<br>② 上 | 北部·厦（阳朝） | 均表上方位置；原提示分别为“从～滚下来”和“碗在桌子～”。 |
+| P472 | ① `yubao-60756-v-0165`<br>② `yubao-60756-v-1425` | ① Ye `ganxzir`；原记音 `kaŋ55tsɿ33`<br>② Ye `ganxzir`；原记音 `kaŋ55tsɿ33` | ① 橘子<br>② 柑子 | 北部·厦（阳朝） | 柑橘类果实名称近义；保留橘子、柑子两个原词目。 |
+| P473 | ① `yubao-60756-v-0189`<br>② `yubao-60756-v-1449` | ① Ye `taixyanxhuax`；原记音 `thɛ55ʑaŋ55xua55`<br>② Ye `taixyanxhuax`；原记音 `thɛ55ʑaŋ55xua55` | ① 向日葵<br>② 葵花 | 北部·厦（阳朝） | 向日葵条原提示“指植物”，与葵花的植物名称对应。 |
+| P474 | ① `yubao-60756-v-0197`<br>② `yubao-60756-v-1529` | ① Ye `liangrhuarbeix`；原记音 `liaŋ33xua33pe55`<br>② Ye `liangrhuarbeix`；原记音 `liaŋ33xua33pe55` | ① 包心菜<br>② 卷心菜 | 北部·厦（阳朝） | 包心菜条原提示直接列“卷心菜，圆白菜，球形的”；卷心菜条保留其统称说明。 |
+| P478 | ① `yubao-60756-v-0392`<br>② `yubao-60756-v-1289` | ① Ye `arpir`；原记音 `a33phi33`<br>② Ye `arpir`；原记音 `a33phi33` | ① 面儿<br>② 粉末 | 北部·厦（阳朝） | 面儿条原例为“玉米～，辣椒～”，支持与粉末共有的细粉义。 |
+| P480 | ① `yubao-60756-v-0403`<br>② `yubao-60756-v-2023` | ① Ye `bavbar`；原记音 `pa53pa33`<br>② Ye `baxbar`；原记音 `pa55pa33` | ① 年糕<br>② 粑粑 | 北部·厦（阳朝） | 年糕条指“用黏性大的米或米粉做的”；与粑粑为近义米食名称，调尾 x/v 对应。 |
+| P481 | ① `yubao-60756-v-0416`<br>② `yubao-60756-v-2050` | ① Ye `xianxyux`；原记音 `ɕaŋ55ʑu55`<br>② Ye `xianxyux`；原记音 `ɕaŋ55ʑu55` | ① 香油<br>② 芝麻油 | 北部·厦（阳朝） | 香油、芝麻油为同义油料名称，完整拼写一致。 |
+| P491 | ① `yubao-60756-v-0904`<br>② `yubao-60756-v-0910` | ① Ye `haflaxxix`；原记音 `xa35la55ɕi55`<br>② Ye `haflaxxix`；原记音 `xa35la55ɕi55` | ① 知道<br>② 认识 | 北部·厦（阳朝） | 认知动词近义；分别保留“我～这件事”和“我～他”的原提示及宾语差别。 |
+| P492 | ① `yubao-60756-v-0955`<br>② `yubao-60756-v-2860` | ① Ye `niongr`；原记音 `ȵɔŋ33`<br>② Ye `niongr`；原记音 `ȵɔŋ33` | ① 浑<br>② 浊 | 北部·厦（阳朝） | 浑条原提示为“水～”，与浊的水质描述对应。 |
+| P495 | ① `yubao-60756-v-1405`<br>② `yubao-60756-v-1409` | ① Ye `qiurqiur`；原记音 `tɕhu33tɕhu33`<br>② Ye `qiurqiur`；原记音 `tɕhu33tɕhu33` | ① 松球<br>② 松包 | 北部·厦（阳朝） | 松包条原提示“松树枝头上的果实”，与松球对应。 |
+| P501 | ① `yubao-60756-v-2418`<br>② `yubao-60756-v-2724` | ① Ye `cex jiaor`；原记音 `tshə55tɕau33`<br>② Ye `cev jiaor`；原记音 `tshə53tɕau33` | ① 浇水<br>② 洒水 | 北部·厦（阳朝） | 浇水、洒水为近义施水动作；仅首音节调尾 x/v 不同。 |
+| P507 | ① `yubao-60756-v-2973`<br>② `yubao-60756-v-2992` | ① Ye `daordir`；原记音 `tau33ti33`<br>② Ye `daordir`；原记音 `tau33ti33` | ① 到底<br>② 究竟 | 北部·厦（阳朝） | 到底、究竟为近义词目，完整拼写一致。 |
+| P511 | ① `yubao-60823-v-0117`<br>② `yubao-60823-v-0131` | ① Ye `garhaf`；原记音 `ka31xa13`<br>② Ye `garhaf`；原记音 `ka33xa13` | ① 上面<br>② 上 | 北部·沙沙（碗米坡） | 均表上方位置；原提示分别为“从～滚下来”和“碗在桌子～”。 |
+| P512 | ① `yubao-60823-v-0143`<br>② `yubao-60823-v-1745` | ① Ye `tongrtongx`；原记音 `thũ33thũ55`<br>② Ye `tongrtongx`；原记音 `thũ33thũ55` | ① 木头<br>② 圆木 | 北部·沙沙（碗米坡） | 木头、圆木为近义木材名称；原词目的宽窄差别分别保存。 |
+| P513 | ① `yubao-60823-v-0165`<br>② `yubao-60823-v-1425` | ① Ye `qiexxix`；原记音 `tɕhie55ɕi55`<br>② Ye `qiexxix`；原记音 `tɕhie55ɕi55` | ① 橘子<br>② 柑子 | 北部·沙沙（碗米坡） | 柑橘类果实名称近义；保留橘子、柑子两个原词目。 |
+| P517 | ① `yubao-60823-v-0636`<br>② `yubao-60823-v-2366` | ① Ye `qianxgar`；原记音 `tɕhiã55ka33`<br>② Ye `qianxgar`；原记音 `tɕhiã55ka33` | ① 弟兄<br>② 兄弟 | 北部·沙沙（碗米坡） | 弟兄条原提示“合称”，与兄弟同义。 |
+| P518 | ① `yubao-60823-v-0637`<br>② `yubao-60823-v-2367` | ① Ye `jinxgar`；原记音 `tɕĩ55ka33`<br>② Ye `jinxgar`；原记音 `tɕĩ55ka33` | ① 姊妹<br>② 姐妹 | 北部·沙沙（碗米坡） | 姊妹、姐妹为同义词目；“注明是否可包括男性”的调查提示仍按原文保存。 |
+| P519 | ① `yubao-60823-v-0910`<br>② `yubao-60823-v-2823` | ① Ye `renrduaix`；原记音 `zɤ̃31tuai55`<br>② Ye `renrduaix`；原记音 `zɤ̃33tuai55` | ① 认识<br>② 认得 | 北部·沙沙（碗米坡） | 认识、认得为同义词目；认识条原例为“我～他”。 |
+| P520 | ① `yubao-60823-v-2973`<br>② `yubao-60823-v-2992` | ① Ye `cornax`；原记音 `tsho33na55`<br>② Ye `cornax`；原记音 `tsho33na55` | ① 到底<br>② 究竟 | 北部·沙沙（碗米坡） | 到底、究竟为近义词目，完整拼写一致。 |
+| P522 | ① `yubao-60823-v-1405`<br>② `yubao-60823-v-1409` | ① Ye `congrgorbuflix`；原记音 `tshũ33ko33pu13li55`<br>② Ye `congrgorbuflix`；原记音 `tshũ33ko33pu13li55` | ① 松球<br>② 松包 | 北部·沙沙（碗米坡） | 松包条原提示“松树枝头上的果实”，与松球对应。 |
+| P523 | ① `yubao-60823-v-1665`<br>② `yubao-60823-v-2078` | ① Ye `taxpax`；原记音 `tha55pha55`<br>② Ye `taxpax`；原记音 `tha55pha55` | ① 皮子<br>② 皮肤 | 北部·沙沙（碗米坡） | 皮子条注明“总称”，与皮肤共有皮的义项；原词目分别保留。 |
+| P527 | ① `yubao-60823-v-2429`<br>② `yubao-60823-v-2430` | ① Ye `canxzir`；原记音 `tshã55tsɿ33`<br>② Ye `canxzir`；原记音 `tshã55tsɿ33` | ① 铁锹<br>② 铲子 | 北部·沙沙（碗米坡） | 铁锹、铲子为近义工具名称，完整拼写一致；保留两个原词目。 |
+
+### 13 个暂缓子组
+
+3 组现存条目的见证已跨调查点，10 组仍需语义证据。下列组保持现有条目范围；其原始见证继续可检索。P500 与 P508 的源词性、原英文均为空，razor、thunder 来自站内编辑译义；分别按器物指称差别和天象名词／事件表达的同一标准暂缓。
+
+| 编号 | 基线 canonical IDs | 叶式与代表原记音 | 原汉语词目 | 原主调查点 | 暂缓原因 |
+| --- | --- | --- | --- | --- | --- |
+| P124 | ① `stedt-rn-289025`<br>② `yubao-60757-v-0714` | ① Ye `qix` / `qiv`；原记音 `tɕhi⁵⁵`<br>② Ye `qiv` / `qix`；原记音 `tɕhi53` | ① 秤; 杆秤; 戥子; 磅<br>② 称; 称出; 称量; 称食物重量 | 北部·福石（龙山） | 现存 canonical 的来源实际跨调查点：stedt-rn-289025 [longshan, yangchao, wanmipo]；yubao-60757-v-0714 [longshan, yangchao, wanmipo]。不得通过主调查点标签将整条带入追加归并。 |
+| P432 | ① `yubao-60823-v-1079`<br>② `yubao-60823-v-2977` | ① Ye `zivger`；原记音 `tsɿ53kɤe33`<br>② Ye `zixger`；原记音 `tsɿ55kɤe33` | ① 第一<br>② 先 | 北部·沙沙（碗米坡） | “第一”与“先”分别可能是序数与时间/顺序副词；英文 first 同译尚不能确定同一义项。 |
+| P462 | ① `yubao-60756-v-0008`<br>② `yubao-60756-v-1213`<br>③ `yubao-60756-v-1212` | ① Ye `moxongx`；原记音 `mɔ55ɔŋ55`<br>② Ye `moxongx`；原记音 `mɔ55ɔŋ55`<br>③ Ye `mox ongx`；原记音 `mɔ55ɔŋ55` | ① 雷<br>② 响雷<br>③ 打雷 | 北部·厦（阳朝） | “雷”与“打雷／响雷”包含天象名称和事件表达；英文 thunder 同译，名动关系仍需语法证据。 |
+| P463 | ① `yubao-60756-v-0009`<br>② `yubao-60756-v-0010` | ① Ye `moxzex`；原记音 `mɔ55tsə55`<br>② Ye `mox zex`；原记音 `mɔ55tsə55` | ① 雨<br>② 下雨 | 北部·厦（阳朝） | “雨”与“下雨”包含天象名称和事件表达；英文 rain 同译，名动关系仍需语法证据。 |
+| P469 | ① `yubao-60756-v-0126`<br>② `yubao-60756-v-1381` | ① Ye `zivger` / `zixger`；原记音 `tsɿ53kə33`<br>② Ye `zivger`；原记音 `tsɿ53kə33` | ① 面前<br>② 在……前 | 北部·厦（阳朝） | 现存 canonical 的来源实际跨调查点：yubao-60756-v-0126 [yangchao, wanmipo]。不得通过主调查点标签将整条带入追加归并。 |
+| P470 | ① `yubao-60756-v-0123`<br>② `yubao-60756-v-1380` | ① Ye `tavnier` / `taxnier`；原记音 `tha53ȵe33`<br>② Ye `tavnier` / `taxnier`；原记音 `tha53ȵe33` | ① 后面; 背后<br>② 在……后 | 北部·厦（阳朝） | 现存 canonical 的来源实际跨调查点：yubao-60756-v-0123 [yangchao, wanmipo]；yubao-60756-v-1380 [yangchao, wanmipo]。不得通过主调查点标签将整条带入追加归并。 |
+| P477 | ① `yubao-60756-v-1848`<br>② `yubao-60756-v-2702` | ① Ye `kour`；原记音 `khəu33`<br>② Ye `kour`；原记音 `khəu33` | ① 锯子<br>② 锯 | 北部·厦（阳朝） | “锯子”与“锯”可能分别指工具和动作；英文 saw 同形，尚不足以确定同一义项。 |
+| P497 | ① `yubao-60756-v-1783`<br>② `yubao-60756-v-1888` | ① Ye `lenrzir`；原记音 `leŋ33tsɿ33`<br>② Ye `lenrzir`；原记音 `leŋ33tsɿ33` | ① 钟<br>② 铃 | 北部·厦（阳朝） | “钟”与“铃”可指不同器物；英文 bell 的覆盖范围较宽，保留语义待核。 |
+| P499 | ① `yubao-60756-v-1862`<br>② `yubao-60756-v-1863` | ① Ye `huxpoxbuxlaix`；原记音 `xu55phɔ55pu55lɛ55`<br>② Ye `huxpoxbuxlaix`；原记音 `xu55phɔ55pu55lɛ55` | ① 子弹<br>② 子弹头 | 北部·厦（阳朝） | “子弹”与“子弹头”分别可能指整体和部件；英文 bullet 同译不能取消这一区别。 |
+| P500 | ① `yubao-60756-v-1919`<br>② `yubao-60756-v-1920` | ① Ye `tenftaiv`；原记音 `theŋ35thɛ53`<br>② Ye `tenftaiv`；原记音 `theŋ35thɛ53` | ① 剃头刀<br>② 剃须刀 | 北部·厦（阳朝） | “剃头刀”与“剃须刀”分别标明用途。两条源词性和原英文均空，razor 是本站编辑译义；同一译词不足以确认两种器物名称属于同一义项。 |
+| P508 | ① `yubao-60823-v-0008`<br>② `yubao-60823-v-1212` | ① Ye `merwongx`；原记音 `mɤe33ũ55`<br>② Ye `mer wongx`；原记音 `mɤe33ũ55` | ① 雷<br>② 打雷 | 北部·沙沙（碗米坡） | “雷”与“打雷”包含天象名称和事件表达。两条源词性和原英文均空，thunder 是本站编辑译义；与第462桶采用相同的名动关系待核标准。 |
+| P510 | ① `yubao-60823-v-0090`<br>② `yubao-60823-v-0091` | ① Ye `zaoxgurdier`；原记音 `tsau55ku33tie33`<br>② Ye `zaoxgurdier`；原记音 `tsau55ku33tie33` | ① 早晨<br>② 上午 | 北部·沙沙（碗米坡） | “早晨”与“上午”的时间范围不同；英文 morning 同译，保留语义待核。 |
+| P524 | ① `yubao-60823-v-1848`<br>② `yubao-60823-v-2702` | ① Ye `kef`；原记音 `khɤe13`<br>② Ye `kef`；原记音 `khɤe13` | ① 锯子<br>② 锯 | 北部·沙沙（碗米坡） | “锯子”与“锯”可能分别指工具和动作；英文 saw 同形，尚不足以确定同一义项。 |
+
+### 42 个部分匹配复核桶
+
+另有 42 个匹配桶只出现部分汉语义项交集，或涉及现存条目的其他完整形式、音节分界歧义。这些桶不构成 42 个额外接受组：同一对记录可能落入两个不同的解析桶，例如 P424／P425、P426／P427。
+
+| 复核原因 | 桶数 | 桶编号 |
+| --- | --- | --- |
+| 现存条目另含其他完整形式 | 14 | P023、P039、P050、P076、P081、P094、P103、P123、P135、P185、P267、P268、P269、P373 |
+| 仅部分汉义相交或义项／词性仍需核对 | 23 | P043、P058、P067、P073、P074、P075、P077、P078、P082、P091、P116、P141、P160、P175、P183、P186、P205、P210、P248、P270、P299、P358、P442 |
+| 完整音节的分界不唯一 | 5 | P424、P425、P426、P427、P428 |
+
+其中 P074、P075、P141 分别对应第 58 案 A、58 案 B、第 91 案 A 的非唇音 `ie/e` 补组，已由前述 22 个原始单元表的逐源证据确定。其余 39 个桶仍是候选；桶内的其他同音词不会随这一跨表关系加入。
+
+出现其他完整形式时，匹配一个拼写不代表整条都可归入同族。例如 P023 的 `w284` 还含 `bixtiex/bivtev`，P076 的 `w941` 还含 `hxexcer`；这些形式需要已有词族证据分别支持。P103 的 `w1280` 涉及 `lanr/nanr` 及原 IPA 的差别，按前述第 122 案撤回记录继续分立。
+
+分节核对同时使用原 IPA 的调号位置。`w2779` 的原拼写 `-axie2` 和 IPA `-aɕiɛ²⁴` 含无调 `a` 前缀，`x` 为后续声母；按字母位置拆成 `ax + ief` 会误认调尾。此类解析不能作为调尾 `x/v` 比较的依据。
+
+第 51 案的 `han-tujia-109-ffc6e1b8fd7c45`、`han-tujia-133-cfb99ac74de888` 继续受原 Ye／IPA 送气冲突限制；全部成员保持原组，原文 `sic` 与原调值保留。其余 402 个没有精确义项交集的同音桶未进入本批接受表。

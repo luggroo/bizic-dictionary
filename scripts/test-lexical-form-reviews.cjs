@@ -28,6 +28,7 @@ const appEnd = app.indexOf("window.addEventListener('popstate'");
 assert(appEnd > 0, 'application has a non-DOM initialization prefix');
 vm.runInContext(app.slice(0, appEnd), ctx, { filename: 'app.js' });
 const reviews = vm.runInContext('LEXICAL_FORM_REVIEWS', ctx);
+const spellingVariantReviews = vm.runInContext('LEXICAL_SPELLING_VARIANT_GROUPS', ctx);
 const searchNormalize = vm.runInContext('searchNormalize', ctx);
 const expectedKeep = new Set([36, 83, 84, 85, 86, 97, 116]);
 const failures = [];
@@ -144,6 +145,40 @@ function resolve(id, aliases, report = true) {
   for (const [old, target] of Object.entries(data.wordAliases)) {
     check(old !== target && words.has(resolve(old, data.wordAliases)), 'output alias has a live target: ' + old);
   }
+
+  for (const review of spellingVariantReviews) {
+    const target = get(review.ids[0]);
+    check(!!target, review.id + ' spelling family has a live target');
+    if (!target) continue;
+    check(ctx.wordVarietyInfo(target).kind === review.variety, review.id + ' keeps its survey variety');
+    const sources = new Map((target.attestations || []).map(value => [value.id, value]));
+    for (const id of review.ids) {
+      check(get(id)?.id === target.id, review.id + ' member ' + id + ' joins the reviewed same-sense family');
+      for (const source of originalWord(id)?.attestations || []) {
+        check(sources.has(source.id) && sourceJSON(sources.get(source.id)) === sourceJSON(source),
+          review.id + ' retains every original field of ' + source.id);
+      }
+    }
+    const forms = displayedYe(target);
+    for (const form of review.forms) check(forms.has(spellingKey(form)), review.id + ' retains original spelling ' + form);
+  }
+  for (const [left, right] of [
+    ['w733', 'stedt-rn-393618'],
+    ['w938', 'han-tujia-72-d7b632d5f6133d'],
+    ['w940', 'han-tujia-72-a5647f5196b1c7'],
+    ['w2087', 'han-tujia-155-8d27abccbcbf08'],
+    ['baojing-shilu-0135', 'yubao-60823-v-1239'],
+    ['baojing-shilu-0327', 'baojing-shilu-2019'],
+  ]) check(get(left)?.id === get(right)?.id, left + ' retains the reviewed x/v or nonlabial ie/e variant ' + right);
+  for (const [left, right] of [
+    ['han-tujia-313-550835432035b6', 'han-tujia-109-ffc6e1b8fd7c45'],
+    ['han-tujia-503-d7ba983e866ea3', 'han-tujia-133-cfb99ac74de888'],
+    ['stedt-rn-289025', 'yubao-60757-v-0714'],
+    ['yubao-60756-v-1919', 'yubao-60756-v-1920'],
+    ['yubao-60823-v-0008', 'yubao-60823-v-1212'],
+    ['yubao-60823-v-0282', 'yubao-60823-v-2501'],
+    ['yubao-60823-v-1543', 'yubao-60823-v-2004'],
+  ]) check(get(left)?.id !== get(right)?.id, left + ' remains separate from unresolved or different sense ' + right);
 
   let sourceReadings = 0;
   for (const review of reviews) {
@@ -298,6 +333,6 @@ function resolve(id, aliases, report = true) {
     if (failures.length > 100) console.error('... ' + (failures.length - 100) + ' additional failures');
     throw Error(failures.length + ' failures in ' + checks + ' lexical-form checks');
   }
-  console.log('PASS: ' + checks + ' checks; ' + reviews.length + ' reviewed cases; ' + sourceReadings +
+  console.log('PASS: ' + checks + ' checks; ' + reviews.length + ' reviewed cases; ' + spellingVariantReviews.length + ' supplementary spelling groups; ' + sourceReadings +
     ' scoped source readings; all families, original evidence, legacy aliases, IPA, spelling and search separation.');
 })().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

@@ -23,6 +23,8 @@ test:
 	python3 -m unittest discover -s keyboard/qa -p 'test_*.py'
 	node scripts/test-spelling-converter.cjs
 	node scripts/test-lexical-reviews.cjs
+	node scripts/test-lexical-form-keys.cjs
+	python3 scripts/test-lexical-form-keys.py
 	node scripts/test-lexical-form-reviews.cjs
 	node scripts/test-baojing-examples.cjs
 

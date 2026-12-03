@@ -12,10 +12,17 @@ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');vm.runInContext(app.s
  const bookAliases=Object.entries(data.wordAliases).filter(([id])=>id.startsWith('baojing-shilu-'));
  assert(bookAliases.length>0);
  const merged=new Map(data.words.map(w=>[w.id,w]));
+ const spellingReviews=vm.runInContext('LEXICAL_SPELLING_VARIANT_GROUPS',ctx);
+ const sameBookReviews=spellingReviews.filter(group=>group.variety==='wanmipo'&&group.ids.every(id=>id.startsWith('baojing-shilu-')));
  for(const [id,target] of bookAliases){
   const w=merged.get(target);
-  assert(target.startsWith('yubao-60823-v-'));
-  assert.deepEqual([...w.sourceIds].sort(),['1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ','yubao-60823']);
+  if(target.startsWith('baojing-shilu-')){
+   assert(sameBookReviews.some(group=>group.ids.includes(id)&&group.ids.includes(target)),id+' has an explicit same-book variant review');
+   assert.deepEqual([...w.sourceIds],['1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ']);
+  }else{
+   assert(target.startsWith('yubao-60823-v-'));
+   assert.deepEqual([...w.sourceIds].sort(),['1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ','yubao-60823']);
+  }
   assert(w.attestations.some(a=>a.id===id));
  }
  // Reviewed lexical families can add entries while synonymous source records

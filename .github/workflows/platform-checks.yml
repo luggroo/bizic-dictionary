@@ -52,6 +52,10 @@ jobs:
         with:
           version: 11.25.0
       - run: make check-sync
+      - name: Verify shared lexical comparison rules
+        run: |
+          node scripts/test-lexical-form-keys.cjs
+          python3 scripts/test-lexical-form-keys.py
       - run: node scripts/test-lexical-form-reviews.cjs
       - run: python3 scripts/test-offline-parity.py build/data keyboard/build/platform-reader/learning.zip
       - run: node scripts/test-skill-contract.cjs build/data

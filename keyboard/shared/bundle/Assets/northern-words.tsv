@@ -649,7 +649,7 @@ w729	gaof		这里	告			0	tujia	这里	gao	gáo	告
 w730	gaoxlar		在；存在；在场	搞辣			0	tujia	在	gaola	gāolǎ	搞|辣		
 w731	gex		九	隔			0	tujia	九	ge	gē	隔		
 w732	gef		隔	革			0	tujia	隔	ge	gé	革		
-w733	ger		这；这些；这个	格			0	tujia	这	ge	gě	格		
+w733	ger		这；这些；这个；这里	格			0	tujia	这	ge	gě	格		
 w734	ger		马	格			0	tujia	马	ge	gě	格		
 w735	gev		害怕；怕	隔			0	tujia	害怕	ge	gè	隔		
 w736	gercif		玩；玩儿；玩耍；玩得开心	格次			0	tujia	玩	geci	gěcí	格|次		
@@ -837,9 +837,9 @@ w934	hoxsax		荒地	喝沙			0	tujia	荒地	hosa	hōsā	喝|沙
 w935	hoxyaor		火药	喝摇			0	tujia	火药	hoyao	hōyǎo	喝|摇		
 w936	horzev		或者	和者			0	tujia	或者	hoze	hǒzè	和|者		
 w937	hxef		偷	轭			0	tujia	偷	hxe	hxé	轭		
-w938	hxer		长；远；遥远	额			0	tujia	长	hxe	hxě	额		
+w938	hxer		长；远；遥远；高；缅；遐	额			0	tujia	长	hxe	hxě	额		
 w939	hxev		猴子	呃			0	tujia	猴子	hxe	hxè	呃		
-w940	hxerbar		长；长的	额八			0	tujia	长的	hxeba	hxěbǎ	额|八		
+w940	hxerbar		长；长的；长久；修长	额八			0	tujia	长的	hxeba	hxěbǎ	额|八		
 w941	hxexcex		尿	呃车			0	tujia	尿	hxece	hxēcē	呃|车		
 w942	hxexcex bor		撒尿	呃车博			0	tujia	撒尿	hxece bo	hxēcē bǒ	呃|车|博		
 w943	hxexcerper		膀胱	呃策迫			0	tujia	膀胱	hxecepe	hxēcěpě	呃|策|迫		
@@ -1824,7 +1824,7 @@ w2083	sirhour		时候	时候	石喉		0	tujia	时候	sihou	sǐhǒu	时|候		plain
 w2084	sixhux		师傅	使呼			0	tujia	师傅	sihu	sīhū	使|呼		
 w2085	sifhuax		实话	是花			0	tujia	实话	sihua	síhuā	是|花		
 w2086	sifhuix		石灰	是灰			0	tujia	石灰	sihui	síhuī	是|灰		
-w2087	sivhxer		问；询问	使额			0	tujia	问	sihxe	sìhxě	使|额		
+w2087	sivhxer		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使额			0	tujia	问	sihxe	sìhxě	使|额		
 w2088	sirjianx		时间	时间	石尖		0	tujia	时间	sijian	sǐjiān	时|间		plainHanLoan
 w2090	sir jiev		打猎；狩猎	石姐			0	tujia	打猎	si jie	sǐ jiè	石|姐		
 w2091	sir jiev-max		猎人	石姐马			0	tujia	猎人	si jie-ma	sǐ jiè-mā	石|姐|马		
@@ -2625,7 +2625,7 @@ w3760	heixhox		加油	黑诶喝			0	tujia	加油	heiho	hēihō	黑诶|喝
 w3761	hen		感叹词				0	phonetic	感叹词	heng	heng			
 w3765	henv		厉害	很			0	tujia	厉害	hen	hèn	很		
 w3769	hxexsex		脏	呃舍			0	tujia	脏	hxese	hxēsē	呃|舍		
-w3773	hxer		长；远；遥远	额			0	tujia	长	hxe	hxě	额		
+w3773	hxer		长；远；遥远；高；缅；遐	额			0	tujia	长	hxe	hxě	额		
 w3779	hxifdax		没走	诶打			0	tujia	没走	hxida	hxídā	诶|打		
 w3784	hixhix		每个	黑以黑以			0	tujia	每个	hihi	hīhī	黑以|黑以		
 w3789	hivlier		每个	黑以列			0	tujia	每个	hilie	hìliě	黑以|列		
@@ -3351,7 +3351,7 @@ stedt-rn-454028	gargix		喔喔喔（公鸡叫声）	夹格以			0	tujia	喔喔�
 stedt-rn-455004	garhaf		顶部	夹下	夹吓		0	tujia	顶部	gaha	gǎhá	夹|下		
 stedt-rn-454087	gav		刨	尕			0	tujia	刨	ga	gà	尕		
 stedt-rn-455083	gav		多少；一些；几个	尕			0	tujia	多少	ga	gà	尕		
-stedt-rn-455177	ger		这；这些；这个	格			0	tujia	这	ge	gě	格		
+stedt-rn-455177	ger		这；这些；这个；这里	格			0	tujia	这	ge	gě	格		
 stedt-rn-454701	gercif		玩；玩儿；玩耍；玩得开心	格次			0	tujia	玩	geci	gěcí	格|次		
 stedt-rn-455176	gerdix		这个；这；这些	格低			0	tujia	这个	gedi	gědī	格|低		
 stedt-rn-455232	gerhov		这么；这样；如此	格喝			0	tujia	这么	geho	gěhò	格|喝		
@@ -3384,7 +3384,7 @@ stedt-rn-455042	hen		感叹助词				0	phonetic	感叹助词	heng	heng
 stedt-rn-455240	hefkuix		这么小的一个	核亏			0	tujia	这么小的一个	hekui	hékuī	核|亏		
 stedt-rn-455239	hexhex		每个；每一个	嘿嘿			0	tujia	每个	hehe	hēhē	嘿|嘿		
 stedt-rn-454216	hxeflax		串	轭拉			0	tujia	串	hxela	hxélā	轭|拉		
-stedt-rn-454884	hxer		长；远；遥远	额			0	tujia	长	hxe	hxě	额		
+stedt-rn-454884	hxer		长；远；遥远；高；缅；遐	额			0	tujia	长	hxe	hxě	额		
 stedt-rn-455043	hxex		情态小词	呃			0	tujia	情态小词	hxe	hxē	呃		
 stedt-rn-453702	hxexcer		尿	呃策			0	tujia	尿	hxece	hxēcě	呃|策		
 stedt-rn-455119	hxir		人的量词	诶			0	tujia	人的量词	hxi	hxǐ	诶		
@@ -3535,7 +3535,7 @@ stedt-rn-289363--form-2	wongxdux		这里；就此				0	phonetic	这里	wongdu	w�
 stedt-rn-289362	gaif		这；这个；这些	盖			0	tujia	这	gai	gái	盖		
 stedt-rn-289362--form-2	wongx		这；这个；斯				0	phonetic	这	wong	wōng			
 stedt-rn-289362--form-3	enx		这；此；该；这个	嗯			0	tujia	这	en	ēn	嗯		
-stedt-rn-289362--form-4	ger		这；这些；这个	格			0	tujia	这	ge	gě	格		
+stedt-rn-289362--form-4	ger		这；这些；这个；这里	格			0	tujia	这	ge	gě	格		
 stedt-rn-289030	gaix		改正；改变；更换	改			0	tujia	改正	gai	gāi	改		
 stedt-rn-394361	gaix		多少；几多	改			0	tujia	多少	gai	gāi	改		
 stedt-rn-230442	gaix		多少；几多	改			0	tujia	多少	gai	gāi	改		
@@ -3841,7 +3841,7 @@ stedt-rn-289319	gex		九	隔			0	tujia	九	ge	gē	隔
 stedt-rn-289282	gir		热；燃；暖	格移			0	tujia	热	gi	gǐ	格移		
 stedt-rn-288526	gifnix		前天	格意你			0	tujia	前天	gini	gínī	格意|你		
 stedt-rn-289359	gixzex		他们	格以者			0	tujia	他们	gize	gīzē	格以|者		
-stedt-rn-393618	ger		这里	格			0	tujia	这里	ge	gě	格		
+stedt-rn-393618	ger		这；这些；这个；这里	格			0	tujia	这里	ge	gě	格		
 stedt-rn-393565	gerdixdiex		这些	格低爹			0	tujia	这些	gedidie	gědīdiē	格|低|爹		
 stedt-rn-429064	gercif		玩；玩儿；玩耍；玩得开心	格次			0	tujia	玩	geci	gěcí	格|次		
 stedt-rn-214683	gercif		玩；玩儿；玩耍；玩得开心	格次			0	tujia	玩	geci	gěcí	格|次		
@@ -5218,7 +5218,7 @@ stedt-rn-288874	sixkax		利息；兴趣；利息（原义未细分）	使卡			0
 stedt-rn-199638	sixlanx		被子	使朗			0	tujia	被子	silan	sīlān	使|朗		
 stedt-rn-199638@2	sixlangx		被子	使朗			0	tujia	被子	silang	sīlāng	使|朗		
 stedt-rn-289096	sixlier		问；询问；提问	使列			0	tujia	问	silie	sīliě	使|列		
-stedt-rn-289096--form-2	sixhxer		问；询问	使额			0	tujia	问	sihxe	sīhxě	使|额		
+stedt-rn-289096--form-2	sixhxer		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使额			0	tujia	问	sihxe	sīhxě	使|额		
 stedt-rn-429302	sixlier		问；询问；提问	使列			0	tujia	问	silie	sīliě	使|列		
 stedt-rn-215193	sixlier		问；询问；提问	使列			0	tujia	问	silie	sīliě	使|列		
 stedt-rn-185052	sixlufrir		每月十六日	使路日			0	tujia	每月十六日	siluri	sīlúrǐ	使|路|日		
@@ -6665,9 +6665,9 @@ stedt-rn-388874	hxox		一块地				0	phonetic	一块地	hxo	hxō
 stedt-rn-43475	hxongf		树皮；吠叫（原义未细分）	呃瓮			0	tujia	树皮；吠叫	hxong	hxóng	呃瓮		
 stedt-rn-43467	hxongf		长大；生长	呃瓮			0	tujia	长大	hxong	hxóng	呃瓮		
 stedt-rn-289099	hxongx		借东西	呃翁			0	tujia	借东西	hxong	hxōng	呃翁		
-stedt-rn-289222	hxer		长；远；遥远	额			0	tujia	远	hxe	hxě	额		
-stedt-rn-289214	hxer		长；远；遥远	额			0	tujia	长	hxe	hxě	额		
-stedt-rn-289214--form-2	hxerbar		长；长的	额八			0	tujia	长	hxeba	hxěbǎ	额|八		
+stedt-rn-289222	hxer		长；远；遥远；高；缅；遐	额			0	tujia	远	hxe	hxě	额		
+stedt-rn-289214	hxer		长；远；遥远；高；缅；遐	额			0	tujia	长	hxe	hxě	额		
+stedt-rn-289214--form-2	hxerbar		长；长的；长久；修长	额八			0	tujia	长	hxeba	hxěbǎ	额|八		
 stedt-rn-289124	hxef		偷	轭			0	tujia	偷	hxe	hxé	轭		
 stedt-rn-288805	hxeflaf		绳子；绳；线绳；藤；藤条	轭腊			0	tujia	绳子	hxela	hxélá	轭|腊		
 stedt-rn-288553	hxex		猴子	呃			0	tujia	猴子	hxe	hxē	呃		
@@ -6680,9 +6680,9 @@ stedt-rn-288618--form-2	wuxsox		小米	乌所			0	tujia	小米	wuso	wūsō	乌|�
 stedt-rn-288976	hxif		走；行走；去；离开	诶			0	tujia	走	hxi	hxí	诶		
 stedt-rn-289146	hxif		走；行走；去；离开	诶			0	tujia	走	hxi	hxí	诶		
 stedt-rn-289339	hxix		张；张（一张纸）；薄平物体量词；片状物量词	诶			0	tujia	张	hxi	hxī	诶		
-stedt-rn-395225	hxer		长；远；遥远	额			0	tujia	远	hxe	hxě	额		
-stedt-rn-221670	hxer		长；远；遥远	额			0	tujia	远	hxe	hxě	额		
-stedt-rn-395122	hxerbar		长；长的	额八			0	tujia	长	hxeba	hxěbǎ	额|八		
+stedt-rn-395225	hxer		长；远；遥远；高；缅；遐	额			0	tujia	远	hxe	hxě	额		
+stedt-rn-221670	hxer		长；远；遥远；高；缅；遐	额			0	tujia	远	hxe	hxě	额		
+stedt-rn-395122	hxerbar		长；长的；长久；修长	额八			0	tujia	长	hxeba	hxěbǎ	额|八		
 stedt-rn-428258	hxef		偷	轭			0	tujia	偷	hxe	hxé	轭		
 stedt-rn-365010	hxeflax		绳子；绳；线绳；藤；藤条	轭拉			0	tujia	绳子	hxela	hxélā	轭|拉		
 stedt-rn-376822	hxeflax		绳子；绳；线绳；藤；藤条	轭拉			0	tujia	绳子	hxela	hxélā	轭|拉		
@@ -20544,18 +20544,18 @@ han-tujia-652-be89be5d6adf83	niv		移	你			0	tujia	移	ni	nì	你
 han-tujia-709-6e91511cb28eb0	niv		招	你			0	tujia	招	ni	nì	你		
 han-tujia-719-d7be25ced29e3d	niv		挣	你			0	tujia	挣	ni	nì	你		
 han-tujia-760-e49477941aeefe	niv		作	你			0	tujia	作	ni	nì	你		
-han-tujia-66-82cb374d326377	sivhxier		查	使呃叶			0	tujia	查	sihxie	sìhxiě	使|呃叶		
-han-tujia-133-bbe33575c6c403	sivhxier		调查	使呃叶			0	tujia	调查	sihxie	sìhxiě	使|呃叶		
-han-tujia-155-8d27abccbcbf08	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
-han-tujia-161-2ac78aa0149b45	sivhxier		访	使呃叶			0	tujia	访	sihxie	sìhxiě	使|呃叶		
-han-tujia-219-2bb489857bf52c	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
-han-tujia-293-b6a8167b53305e	sivhxier		咎	使呃叶			0	tujia	咎	sihxie	sìhxiě	使|呃叶		
-han-tujia-523-de35853981568c	sivhxier		探	使呃叶			0	tujia	探	sihxie	sìhxiě	使|呃叶		
-han-tujia-564-512208d9b50194	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
-han-tujia-619-ac2b9d67d3bfee	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
-han-tujia-620-42205663b9a15f	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
-han-tujia-620-040d5daccbdef9	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
-han-tujia-748-c959d915e259ea	sivhxier		问；询问；发问；过问；讯问；咨；讯	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
+han-tujia-66-82cb374d326377	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	查	sihxie	sìhxiě	使|呃叶		
+han-tujia-133-bbe33575c6c403	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	调查	sihxie	sìhxiě	使|呃叶		
+han-tujia-155-8d27abccbcbf08	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	发问	sihxie	sìhxiě	使|呃叶		
+han-tujia-161-2ac78aa0149b45	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	访	sihxie	sìhxiě	使|呃叶		
+han-tujia-219-2bb489857bf52c	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	过问	sihxie	sìhxiě	使|呃叶		
+han-tujia-293-b6a8167b53305e	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	咎	sihxie	sìhxiě	使|呃叶		
+han-tujia-523-de35853981568c	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	探	sihxie	sìhxiě	使|呃叶		
+han-tujia-564-512208d9b50194	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	问	sihxie	sìhxiě	使|呃叶		
+han-tujia-619-ac2b9d67d3bfee	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	询问	sihxie	sìhxiě	使|呃叶		
+han-tujia-620-42205663b9a15f	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	讯	sihxie	sìhxiě	使|呃叶		
+han-tujia-620-040d5daccbdef9	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	讯问	sihxie	sìhxiě	使|呃叶		
+han-tujia-748-c959d915e259ea	sivhxier		问；询问；发问；过问；讯问；咨；讯；查；调查；访；咎；探；讨	使呃叶			0	tujia	咨	sihxie	sìhxiě	使|呃叶		
 han-tujia-66-bf1d47e946a4c4	liv		查	里			0	tujia	查	li	lì	里		
 han-tujia-95-a04520117fa519	liv		穿	里			0	tujia	穿	li	lì	里		
 han-tujia-129-a7d41959aad0ba	liv		地；土地；地面	里			0	tujia	地	li	lì	里		
@@ -20857,15 +20857,15 @@ han-tujia-72-aef6db9d96ccfd	afrevrifriv		颤音	啊惹日日			0	tujia	颤音	ar
 han-tujia-72-f249a51fd71040	denvduiv		昌	灯堆			0	tujia	昌	dendui	dènduì	灯|堆		
 han-tujia-72-0cd6950b616024	zuormordenvduiv		昌明				0	phonetic	昌明	zuomodendui	zuǒmǒdènduì			
 han-tujia-72-a20e3d48637210	cafmordenvduiv		昌盛	岔莫灯堆			0	tujia	昌盛	camodendui	cámǒdènduì	岔|莫|灯|堆		
-han-tujia-72-d7b632d5f6133d	hxier		长	呃叶			0	tujia	长	hxie	hxiě	呃叶		
-han-tujia-187-3d629b1d966efd	hxier		高	呃叶			0	tujia	高	hxie	hxiě	呃叶		
-han-tujia-372-71c880ea653576	hxier		缅	呃叶			0	tujia	缅	hxie	hxiě	呃叶		
-han-tujia-580-ee41814b50ef6b	hxier		遐	呃叶			0	tujia	遐	hxie	hxiě	呃叶		
-han-tujia-682-264e361306cb21	hxier		远	呃叶			0	tujia	远	hxie	hxiě	呃叶		
+han-tujia-72-d7b632d5f6133d	hxier		长；远；遥远；高；缅；遐	呃叶			0	tujia	长	hxie	hxiě	呃叶		
+han-tujia-187-3d629b1d966efd	hxier		长；远；遥远；高；缅；遐	呃叶			0	tujia	高	hxie	hxiě	呃叶		
+han-tujia-372-71c880ea653576	hxier		长；远；遥远；高；缅；遐	呃叶			0	tujia	缅	hxie	hxiě	呃叶		
+han-tujia-580-ee41814b50ef6b	hxier		长；远；遥远；高；缅；遐	呃叶			0	tujia	遐	hxie	hxiě	呃叶		
+han-tujia-682-264e361306cb21	hxier		长；远；遥远；高；缅；遐	呃叶			0	tujia	远	hxie	hxiě	呃叶		
 han-tujia-683-f439af4501060d	hxier		哕	呃叶			0	tujia	哕	hxie	hxiě	呃叶		
-han-tujia-72-a5647f5196b1c7	hxierbar		长	呃叶八			0	tujia	长	hxieba	hxiěbǎ	呃叶|八		
-han-tujia-72-aff329c51a07ba	hxierbar		长久	呃叶八			0	tujia	长久	hxieba	hxiěbǎ	呃叶|八		
-han-tujia-612-8419ea9c6a8406	hxierbar		修长	呃叶八			0	tujia	修长	hxieba	hxiěbǎ	呃叶|八		
+han-tujia-72-a5647f5196b1c7	hxierbar		长；长的；长久；修长	呃叶八			0	tujia	长	hxieba	hxiěbǎ	呃叶|八		
+han-tujia-72-aff329c51a07ba	hxierbar		长；长的；长久；修长	呃叶八			0	tujia	长久	hxieba	hxiěbǎ	呃叶|八		
+han-tujia-612-8419ea9c6a8406	hxierbar		长；长的；长久；修长	呃叶八			0	tujia	修长	hxieba	hxiěbǎ	呃叶|八		
 han-tujia-72-e6ad25954286ff	caif		长处	菜			0	tujia	长处	cai	cái	菜		
 han-tujia-177-b6074025c5950f	caif		福	菜			0	tujia	福	cai	cái	菜		
 han-tujia-225-41c05fce7083d6	caif		好	菜			0	tujia	好	cai	cái	菜		
@@ -35960,7 +35960,7 @@ han-tujia-748-c25e03a4e8b1ed	envdiv		兹	嗯低			0	tujia	兹	endi	èndì	嗯|�
 han-tujia-711-8acd3b6799389b	envxiv		这个	嗯希			0	tujia	这	enxi	ènxì	嗯|希		
 han-tujia-711-759ff0a6f4c35b	gaifsirjier		这会儿	盖石节			0	tujia	这会儿	gaisijie	gáisǐjiě	盖|石|节		
 han-tujia-711-9fcc0647f6255b	envhuofzuf		这会儿				0	phonetic	这会儿	enhuozu	ènhuózú			
-han-tujia-711-088c79b348bf0f	gier		这里	格叶			0	tujia	这里	gie	giě	格叶		
+han-tujia-711-088c79b348bf0f	gier		这；这些；这个；这里	格叶			0	tujia	这里	gie	giě	格叶		
 han-tujia-712-105665e3c63114	hiefnav		这么些	黑夜哪			0	tujia	这么些	hiena	hiénà	黑夜|哪		
 han-tujia-712-aa86d18d9e0198	hivmor		这么样	黑以莫			0	tujia	这么样	himo	hìmǒ	黑以|莫		
 han-tujia-712-00efa1159ebf43	huofnierriv		这么着				0	phonetic	这么着	huonieri	huóniěrì			

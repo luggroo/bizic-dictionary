@@ -222,6 +222,11 @@ function mergeDictionaryWords(data){
   }
   data.words=activeWords();
  }
+ if(typeof mergeReviewedSpellingVariants==='function'){
+  data.words=activeWords();
+  mergeReviewedSpellingVariants(data,mergeGroup,activeWords,aliases);
+  data.words=activeWords();
+ }
  // Resolve old aliases directly, so saved words and existing links survive.
  for(const old of Object.keys(aliases)){let id=aliases[old],seen=new Set([old]);while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id]}aliases[old]=id}
  data.wordAliases=aliases;
@@ -253,13 +258,56 @@ function mergeDictionaryWords(data){
   if(w.homophoneIds)w.homophoneIds=unique(w.homophoneIds.map(id=>aliases[id]||id)).filter(id=>id!==w.id&&byId.has(id)&&!removed.has(id));
  }
 }
-// Groups Longshan words by normalized Ye spelling (tone letter included; hyphens
-// and spaces ignored), whatever their IPA. A word that only has IPA
-// joins the single group with that IPA, if there is exactly one.
+// Comparison only: preserve the source spelling and its actual tone letters.
+function northernLexicalForm(text,sourceForms=[]){
+ const value=String(text||'').normalize('NFC').toLowerCase();
+ const boundaries=/[\s'’\-◦｜|·]/u;
+ const literal={key:'literal:'+value.replace(/[\s'’\-◦｜|·]/gu,''),syllables:[]};
+ if(!value||/[^a-züê\s'’\-◦｜|·]/u.test(value))return literal;
+ const onsets=['hx','ng','zh','ch','sh','b','p','m','f','d','t','n','l','z','c','s','r','j','q','x','y','g','k','h','w'];
+ const labials=new Set(['b','p','m','f','w']);
+ // A linked source can confirm how many syllables actually bear a tone. This
+ // distinguishes an untoned prefix in -axief from an invented ax + ief.
+ const counts=new Set(sourceForms.flatMap(form=>String(form).split(/[~～]/u)).map(form=>
+  (form.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/gu,char=>String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(char))).match(/[0-9]+/g)||[]).length));
+ const expected=counts.size===1?[...counts][0]:null,memo=new Map();
+ function parse(start,remaining){
+  if(remaining!==null&&remaining<0)return [];
+  const key=start+':'+remaining;if(memo.has(key))return memo.get(key);
+  let at=start;while(at<value.length&&boundaries.test(value[at]))at++;
+  if(at===value.length)return remaining===null||remaining===0?[[]]:[];
+  let limit=at;while(limit<value.length&&!boundaries.test(value[limit]))limit++;
+  const choices=[],boundary=value.slice(start,at);
+  const add=(core,onset,rime,tone,next)=>{
+   for(const rest of parse(next,remaining===null?null:remaining-(tone?1:0))){
+    choices.push([{boundary,core,onset,rime,tone},...rest]);
+    if(choices.length>1)break;
+   }
+  };
+  for(let end=at+1;end<=limit&&choices.length<2;end++){
+   const core=value.slice(at,end),onset=onsets.find(on=>core.startsWith(on))||'',rime=core.slice(onset.length);
+   if(!/^[aeiouüê]+(?:ng|n|r)?$/u.test(rime))continue;
+   if(end<limit&&'xfrv'.includes(value[end]))add(core,onset,rime,value[end],end+1);
+   // Consider an untoned prefix before a consonant too. If both readings fit,
+   // keep the original comparison key until source evidence resolves them.
+   if(choices.length<2&&end<limit&&onsets.some(on=>value.startsWith(on,end)))add(core,onset,rime,'',end);
+  }
+  memo.set(key,choices);return choices;
+ }
+ const choices=parse(0,expected);
+ if(choices.length!==1||!choices[0].length||choices[0].some(part=>!part.tone))return literal;
+ const syllables=choices[0].map(part=>({...part,segment:part.onset+(part.rime==='ie'&&part.onset&&!labials.has(part.onset)?'e':part.rime)}));
+ return {key:'syllables:'+JSON.stringify(syllables.map(part=>[part.segment,part.tone==='x'?'v':part.tone])),syllables};
+}
+function lexicalFormSourceForms(word,notation){
+ if(notation.ipaForms?.length)return notation.ipaForms;
+ const ids=new Set(notation.attestationIds||[]);
+ return ['ipa','brassett'].flatMap(kind=>(word.notations?.[kind]||[])
+  .filter(value=>value.attestationIds?.some(id=>ids.has(id))).map(value=>value.text));
+}
+// Groups Longshan words by equivalent Ye syllables, ignoring written boundaries.
+// A word that only has IPA joins its single matching group, if there is one.
 function longshanSpellingGroups(words){
- // Tone letters x (55) and v (53/51) alternate, so they count as one tone. A tone
- // letter follows a vowel, n or g; an initial x follows a tone letter, h or nothing.
- const spelling=text=>String(text||'').normalize('NFC').toLowerCase().replace(/[\s\-◦｜|·]/g,'').replace(/([aeiouüyw\u0300-\u036fng])x/g,'$1v');
  const sound=text=>ipaIdentity(String(text||'')).replace(/[\s\-◦｜|·]/g,'');
  const parent=new Map(words.map(w=>[w.id,w.id]));
  const find=id=>{while(parent.get(id)!==id){parent.set(id,parent.get(parent.get(id)));id=parent.get(id)}return id};
@@ -272,7 +320,7 @@ function longshanSpellingGroups(words){
   if(!ye.length){soundless.push([w,ipa]);continue;}
   // The spelling alone identifies the form; IPA variants of one spelling belong together.
   for(const spell of ye){
-   const key=spelling(spell.text);
+   const key=northernLexicalForm(spell.text,lexicalFormSourceForms(w,spell)).key;
    if(owner.has(key))join(owner.get(key),w.id);else owner.set(key,w.id);
   }
   for(const form of ipa){if(!bySound.has(form))bySound.set(form,new Set());bySound.get(form).add(w.id);}
