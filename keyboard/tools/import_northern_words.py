@@ -39,6 +39,16 @@ def han_units(word, orthography):
     return orthography.units(parts[0], [""] * len(parts[0])) if len(parts) == 1 else []
 
 
+def source_candidate_id(source_id, spelling, source_displays, core_ids):
+    """Locate the old candidate by its exact spelling in the same source."""
+    original_forms = source_displays[source_id]["ye"]
+    matches = [number for number, value in enumerate(original_forms) if value == spelling]
+    if len(matches) != 1:
+        raise ValueError(f"Cannot trace source spelling for {source_id}: {spelling}")
+    number = matches[0]
+    return source_id if number == 0 and source_id not in core_ids else f"{source_id}@{number+1}"
+
+
 def build(site, assets=ASSETS):
     with LOANS.open(encoding="utf-8") as stream:
         loans = {(r['id'], r['ye']): r for r in csv.DictReader(stream, delimiter='\t')}
@@ -106,12 +116,7 @@ def build(site, assets=ASSETS):
                 # The reviewed lexical split changes the article ID, but a Han
                 # form or frequency still belongs to the same exact source
                 # spelling. Never transfer a review by its old ordinal alone.
-                original_forms = source_displays[source_id]["ye"]
-                matches = [n for n, value in enumerate(original_forms) if value == word]
-                if len(matches) != 1:
-                    raise ValueError(f"Cannot trace source spelling for {row_id}: {word}")
-                original_number = matches[0]
-                original_id = source_id if original_number == 0 and source_id not in existing else f"{source_id}@{original_number+1}"
+                original_id = source_candidate_id(source_id, word, source_displays, existing)
                 origins[row_id] = original_id
                 loan = loans.get((original_id, word.lower()))
                 if loan and loan['meaning'] != normalize_meaning(gloss):

@@ -47,7 +47,28 @@ const devices = [
 ];
 const unique = values => [...new Set(values.map(value => value.normalize('NFC')))].sort();
 const checks = [], screenshots = [], errors = [];
+const optionalMediaProbes = [], optionalMediaProbeURLs = new Set();
 let server, browser, activePage, activeDevice;
+
+function collectHTTPFailure(response, device, base) {
+  const status = response.status();
+  if (status < 400) return;
+  const url = response.url(), method = response.request().method();
+  const address = new URL(url), media = new URL('media/', base);
+  const failure = { device, type: 'response', method, status, url };
+  // mediaAvailable() probes optional recordings with HEAD and hides absent media.
+  // Keep GET failures and every non-probe HTTP error as independent failures.
+  if (status === 404 && method === 'HEAD' && address.origin === media.origin && address.pathname.startsWith(media.pathname)) {
+    optionalMediaProbes.push(failure);
+    optionalMediaProbeURLs.add(device + '\n' + url);
+  } else errors.push(failure);
+}
+
+function unexpectedBrowserErrors() {
+  return errors.filter(error => !(error.type === 'console' &&
+    error.message === 'Failed to load resource: the server responded with a status of 404 (Not Found)' &&
+    optionalMediaProbeURLs.has(error.device + '\n' + error.location?.url)));
+}
 
 async function serve() {
   assert(fs.existsSync(path.join(root, 'index.html')), 'site directory contains index.html: ' + root);
@@ -159,6 +180,7 @@ async function main() {
     page.on('console', message => {
       if (message.type() === 'error') errors.push({ device: device.name, type: 'console', message: message.text(), location: message.location() });
     });
+    page.on('response', response => collectHTTPFailure(response, device.name, base));
     for (const entry of entries) {
       await page.goto(base + '?id=' + entry.id + '#words?q=' + encodeURIComponent(entry.query));
       await ready(page, entry.canonical);
@@ -181,9 +203,10 @@ async function main() {
     activePage = null;
     console.log('PASS: ' + device.name + ' lexical-family titles, IPA, display modes, related links, alias reload and English labels');
   }
-  assert.deepEqual(errors, [], 'no browser console errors or uncaught exceptions');
-  const summary = { root, checks: checks.length, errors, screenshots };
+  const unexpected = unexpectedBrowserErrors();
+  const summary = { root, checks: checks.length, errors: unexpected, optionalMediaProbes, screenshots };
   fs.writeFileSync(path.join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  assert.deepEqual(unexpected, [], 'no unexpected HTTP failures, browser console errors or uncaught exceptions');
   console.log('PASS: ' + checks.length + ' browser entry checks; ' + screenshots.length + ' screenshots in ' + output);
 }
 
@@ -192,7 +215,8 @@ main().catch(async error => {
     try { await activePage.screenshot({ path: path.join(output, 'failure-' + activeDevice + '.png'), fullPage: false }); } catch {}
   }
   console.error(error);
-  if (errors.length) console.error(JSON.stringify(errors, null, 2));
+  const unexpected = unexpectedBrowserErrors();
+  if (unexpected.length) console.error(JSON.stringify(unexpected, null, 2));
   process.exitCode = 1;
 }).finally(async () => {
   if (browser) await browser.close();

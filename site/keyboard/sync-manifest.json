@@ -32,7 +32,7 @@
     "tools/data/northern-legacy-forms.tsv": "903c0a9a2b16bcee271f4c32f45b73ee3e42096c1ffbbb4937323615f036a18c",
     "tools/data/survey-loan-forms.tsv": "6c09d6131c69330588ec46508b2075cae9e7ff1a8656dd7d04efc231008f23ed",
     "tools/data/survey-loan-components.tsv": "80d35180799f06864927a83504cb66f8070988056d96c5b94e6b252da7276181",
-    "tools/import_northern_words.py": "bc09960c7fef95da244b94fb1607bbb4265aadfec16ed882e3906584cff8edf8",
+    "tools/import_northern_words.py": "d956212973c7e528c4f61bd2e51b8061089cd3de9925f4a8d961ea17ea33fb56",
     "tools/sync_display_glosses.py": "b97ab76b0ff7605ae23f25f9afbc714118bc0b4574297684cccbba6a1fe278e5",
     "tools/keyboard_gloss.py": "6a561aa18c3f89ff17d617bf24e28f9b659ebdb875e26753c065d38b51ded26e",
     "tools/ime_dictionary_index.py": "a30c2abb053a9a06d4db4eb337d38a780bf69f362d088b263bc613a647a276a3",

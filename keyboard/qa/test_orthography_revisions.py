@@ -1,12 +1,36 @@
 """Check the reviewed defaults and actual bundled word forms."""
 import csv
+import gzip
+import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from han_orthography import Orthography
-from import_northern_words import han_units
+from import_northern_words import han_units, source_candidate_id
+
+
+def candidate_origins(records, core_ids):
+    """Resolve split views using the same recorded spellings as the importer."""
+    def source_id(ident):
+        return re.sub(r'--form-[1-9][0-9]*$', '', ident.split('@', 1)[0])
+
+    split_sources = {source_id(row['id']) for row in records if '--form-' in row['id']}
+    if not split_sources:
+        return {}
+    site = ROOT.parent / 'site'
+    with gzip.open(site / 'dictionary.json.gz', 'rt') as stream:
+        entries = [word for word in json.load(stream)['words'] if word['id'] in split_sources]
+    assert {word['id'] for word in entries} == split_sources, 'Missing original split source'
+    result = subprocess.run(['node', str(ROOT / 'tools/site_spellings.cjs'), str(site)],
+        input=json.dumps(dict(entries=entries, includeAlternatives=True)),
+        text=True, capture_output=True, check=True)
+    displays = json.loads(result.stdout)['display']
+    return {row['id']: source_candidate_id(source_id(row['id']), row['word'], displays, core_ids)
+            for row in records if source_id(row['id']) in split_sources}
 
 
 def main():
@@ -47,29 +71,31 @@ def main():
         loans.update({(r['id'], r['ye']): r for r in csv.DictReader(f, delimiter='\t')})
     seen_loans = set()
     with (ROOT / 'shared/bundle/Assets/northern-words.tsv').open() as f:
-        for record in csv.DictReader(f, delimiter='\t', fieldnames=fields):
-            if record['kind'] != 'tujia':
-                continue
-            compact = ''.join(c for c in record['word'] if c not in " -'’")
-            expected = han_units(compact, table)
-            loan = loans.get((record['id'], record['word']))
-            if loan and record['id'].startswith('yubao-'):
-                seen_loans.add((record['id'], record['word']))
-                assert record['presentation'] == 'plainHanLoan' and record['recommended'] == loan['han'], record['id']
-            if record['id'].startswith(('yubao-', 'ethnonym-')) or (record['word'] == 'bifzixkar' and '土家族' in record['meaning'].split('；')):
-                assert record['recommended'] == ''.join(record['hanUnits'].split('|')), record['id']
-                continue
-            if (record['word'], record['meaning'].split('；', 1)[0]) in (('nif', '你'), ('gof', '他')):
-                expected = ['伲' if record['word'] == 'nif' else '个']
-            loan = loans.get((record['id'], record['word']))
-            if loan:
-                seen_loans.add((record['id'], record['word']))
-                assert set(loan['meaning'].split('；')) <= set(record['meaning'].split('；')), record['id']
-                expected = list(loan['han'])
-                assert record['presentation'] == 'plainHanLoan', record['id']
-            assert expected and record['hanUnits'] == '|'.join(expected), record['id']
-            assert record['recommended'] == ''.join(expected), record['id']
-            count += 1
+        northern = list(csv.DictReader(f, delimiter='\t', fieldnames=fields))
+    origins = candidate_origins(northern, by_id)
+    for record in northern:
+        if record['kind'] != 'tujia':
+            continue
+        compact = ''.join(c for c in record['word'] if c not in " -'’")
+        expected = han_units(compact, table)
+        loan_key = (origins.get(record['id'], record['id']), record['word'])
+        loan = loans.get(loan_key)
+        if loan and record['id'].startswith('yubao-'):
+            seen_loans.add(loan_key)
+            assert record['presentation'] == 'plainHanLoan' and record['recommended'] == loan['han'], record['id']
+        if record['id'].startswith(('yubao-', 'ethnonym-')) or (record['word'] == 'bifzixkar' and '土家族' in record['meaning'].split('；')):
+            assert record['recommended'] == ''.join(record['hanUnits'].split('|')), record['id']
+            continue
+        if (record['word'], record['meaning'].split('；', 1)[0]) in (('nif', '你'), ('gof', '他')):
+            expected = ['伲' if record['word'] == 'nif' else '个']
+        if loan:
+            seen_loans.add(loan_key)
+            assert set(loan['meaning'].split('；')) <= set(record['meaning'].split('；')), record['id']
+            expected = list(loan['han'])
+            assert record['presentation'] == 'plainHanLoan', record['id']
+        assert expected and record['hanUnits'] == '|'.join(expected), record['id']
+        assert record['recommended'] == ''.join(expected), record['id']
+        count += 1
     assert seen_loans == set(loans), 'Supplementary loan forms must match existing entries'
     for ident in ('w810', 'w3682', 'w3695', 'stedt-rn-288910', 'stedt-rn-206778'):
         assert any(key[0] == ident and row['han'] == '国家' for key, row in loans.items()), ident

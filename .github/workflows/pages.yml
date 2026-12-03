@@ -68,6 +68,10 @@ jobs:
       - name: Verify keyboard and dictionary synchronization
         run: |
           python3 scripts/check-keyboard-sync.py
+      - name: Install Chinese fonts for browser screenshots
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
       - name: Install mobile browser QA driver
         run: |
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-grammar-qa --no-save --ignore-scripts --silent playwright@1.58.2
