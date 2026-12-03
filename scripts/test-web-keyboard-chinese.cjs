@@ -123,7 +123,7 @@ async function run(browser,mobile){
     await close();
     assert(!meal(await fill('cihuan')),'ch / c starts disabled');
     await open();
-    await dialog.getByRole('checkbox',{name:'ch / c',exact:true}).check();
+    await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).check();
     assert(meal(await choices()),'a phrase may use two selected pairs');
     await southwestern.check();
     await close();
@@ -156,7 +156,7 @@ async function run(browser,mobile){
     await page.reload();
     await open();
     assert(await mandarin.isChecked() && await southwestern.isChecked(),'both settings are saved');
-    assert(await dialog.getByRole('checkbox',{name:'ch / c',exact:true}).isChecked(),'fuzzy switches are saved');
+    assert(await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).isChecked(),'fuzzy switches are saved');
     await close();
     assert(meal(await fill('qihuan')),'saved regional setting applies after reload');
     await choose('zǐ gá','吃饭');
@@ -164,7 +164,7 @@ async function run(browser,mobile){
     await page.locator('#result').evaluate(e=>{e.value='';e.setSelectionRange(0,0);e.dispatchEvent(new Event('input',{bubbles:true}))});
     await open();
     await labials.uncheck();
-    await dialog.getByRole('checkbox',{name:'ch / c',exact:true}).uncheck();
+    await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).uncheck();
     await page.keyboard.press('Escape');
     assert(!(await dialog.isVisible()),'Escape closes the settings dialog');
     for(const [input,form,gloss] of [
