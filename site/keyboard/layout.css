@@ -252,3 +252,11 @@ body.keyboard-open #play {padding-bottom: 0}
   #wordOptions .word-option {font-size: .8rem}
   #clearRememberedWords {margin-left: 0}
 }
+
+/* Physical-key hints stay inside the existing fixed-height candidate cards. */
+#candidates .candidate-number {display:none}
+@media (hover:hover) and (pointer:fine) {
+  #candidates .word {position:relative; padding-bottom:.9rem}
+  #candidates .candidate-number {display:block; position:absolute; left:4px; bottom:2px; font:500 .625rem/1 var(--sans); color:var(--quiet); pointer-events:none; user-select:none}
+  #candidates .word:active .candidate-number, #candidates .word.lit .candidate-number {color:white}
+}

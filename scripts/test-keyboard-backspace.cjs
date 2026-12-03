@@ -151,6 +151,49 @@ async function exercise(browser, url, mobile) {
         await page.setViewportSize(original);
       }
     }],
+    ['desktop candidate numbers match physical shortcuts and arrows turn pages', async () => {
+      await seed('');
+      await click('#typeMode');
+      await draft.focus();
+      await page.evaluate(() => {
+        draft.value='x';
+        window.shortcutChoice=null;
+        candidateItems=Array.from({length:24},(_,i)=>({
+          form:String.fromCharCode(97+i),short:'词',kind:0,consumed:1,
+          commit:()=>{window.shortcutChoice=i;}
+        }));
+        showCandidatePage(0);
+      });
+      const snapshot = () => page.evaluate(()=>({
+        page:candidatePage,start:candidatePages[candidatePage].start,
+        count:candidatePages[candidatePage].widths.length,
+        labels:[...$('candidates').querySelectorAll('.candidate-number')].map(el=>el.textContent)
+      }));
+      const verify = async () => {
+        const s=await snapshot();
+        assert.deepEqual(s.labels,Array.from({length:s.count},(_,i)=>String(i+1)));
+        const visible=await candidates.first().locator('.candidate-number').isVisible();
+        assert.equal(visible,!mobile);
+        return s;
+      };
+      const first=await verify();
+      assert.equal(first.page,0);
+      await page.keyboard.press('ArrowRight');
+      const second=await verify();
+      assert.equal(second.page,1);
+      await page.keyboard.press(String(second.count));
+      assert.equal(await page.evaluate(()=>window.shortcutChoice),second.start+second.count-1);
+      await page.keyboard.press('ArrowLeft');
+      assert.equal((await verify()).page,0);
+      await page.keyboard.press('1');
+      assert.equal(await page.evaluate(()=>window.shortcutChoice),0);
+      await page.keyboard.press('Shift+ArrowRight');
+      assert.equal((await snapshot()).page,0);
+      await page.evaluate(()=>{candidateItems=[];showCandidatePage(0);});
+      await place(draft,1);
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await draft.evaluate(el=>el.selectionStart),0);
+    }],
     ['candidate content and raw spelling never shift the keyboard vertically', async () => {
       await seed('');
       await click('#typeMode');
