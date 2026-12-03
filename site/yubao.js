@@ -19,7 +19,7 @@ function surveyIPA(raw,point){
 }
 function dialectSelector(includeComparison=false){
  const option=(value,label)=>`<option value="${E(value)}" ${state.dialect===value?'selected':''}>${E(label)}</option>`;
- return `<select data-filter="dialect" aria-label="方言">${option('','全部方言')}${option('北部','北部（毕兹 密基）')}${option('龙山','　北部·福石')}${option('保靖碗米坡','　北部·沙沙')}${option('保靖阳朝','　北部·厦')}${option('南部','南部 · 泸溪潭溪')}${includeComparison?option('南北比较','南北比较'):''}${option('未标明','未标明')}</select>`;
+ return `<select data-filter="dialect" aria-label="方言">${option('','全部方言')}${option('北部','北部（毕兹 密基）')}${option('龙山','　北部•龙山福石')}${option('保靖碗米坡','　北部•保靖沙沙')}${option('保靖阳朝','　北部•保靖厦')}${option('南部','南部 · 泸溪潭溪')}${includeComparison?option('南北比较','南北比较'):''}${option('未标明','未标明')}</select>`;
 }
 const dialectCache=new WeakMap();
 function dialectTags(item){
@@ -39,7 +39,7 @@ function dialectTags(item){
  dialectCache.set(item,tags);return tags;
 }
 function dialectMatches(item){return !state.dialect||dialectTags(item).has(state.dialect)}
-function wordVarietyInfo(w){if(w.lexicalPrimaryVariety)return w.lexicalPrimaryVariety;const tags=dialectTags(w),loc=String(w.location||'').trim();if(tags.has('保靖阳朝'))return {label:'北部·厦',kind:'yangchao'};if(tags.has('保靖碗米坡'))return {label:'北部·沙沙',kind:'wanmipo'};if(tags.has('保靖'))return {label:loc||'保靖',kind:'baojing'};if(tags.has('龙山')||tags.has('北部'))return {label:'北部·福石',kind:'longshan'};if(tags.has('南部'))return {label:'南部 · 泸溪潭溪',kind:'south'};return {label:loc||w.dialect||'未标明',kind:'other'}}
+function wordVarietyInfo(w){if(w.lexicalPrimaryVariety)return w.lexicalPrimaryVariety;const tags=dialectTags(w),loc=String(w.location||'').trim();if(tags.has('保靖阳朝'))return {label:'北部•保靖厦',kind:'yangchao'};if(tags.has('保靖碗米坡'))return {label:'北部•保靖沙沙',kind:'wanmipo'};if(tags.has('保靖'))return {label:loc||'保靖',kind:'baojing'};if(tags.has('龙山')||tags.has('北部'))return {label:'北部•龙山福石',kind:'longshan'};if(tags.has('南部'))return {label:'南部 · 泸溪潭溪',kind:'south'};return {label:loc||w.dialect||'未标明',kind:'other'}}
 function wordVarietyPill(w){const v=wordVarietyInfo(w);return `<span class="pill variety-pill variety-${v.kind}">${E(v.label)}</span>`}
 function corpusCitation(c){if(c.bookSentence){const url=(S[c.source]?.url||'').split('#')[0]+'#page='+c.page;return [c.title,`/${c.originalIPA}/`,c.annotation,'《保靖县土家语实录》，第 '+c.printedPage+' 页',url].filter(Boolean).join('；')}return [c.title,S[c.source]?.title,'编号 '+c.code,c.page?'PDF 第 '+c.page+' 页':'',S[c.source]?.url,S[c.audio]?.url?'录音：'+S[c.audio].url:''].filter(Boolean).join('；')}
 // Parallel lexical alternatives recorded together; spaces elsewhere retain their phrase meaning.
