@@ -82,7 +82,7 @@ function spellingLoanRanges(w,value,mode=isSouthernWord(w)?southernDisplay:spell
  let cache=spellingLoanRangeCache.get(w);if(!cache){cache=new Map();spellingLoanRangeCache.set(w,cache);}
  const cacheKey=mode+'\0'+text+'\0'+JSON.stringify(value.ipaForms||[]);if(cache.has(cacheKey))return cache.get(cacheKey);
  const finish=ranges=>{cache.set(cacheKey,ranges);return ranges;};
- const notes=editorialNotesFor(w).filter(n=>n.id?.startsWith('chinese-loan-')||n.borrowingPeriod);
+ const notes=editorialNotesFor(w).filter(n=>n.borrowingPeriod!=='early'&&(n.id?.startsWith('chinese-loan-')||n.borrowingPeriod));
  if(!notes.length)return finish([]);
  const key=s=>normalizeIPA(s).replace(/[\s|｜◦]/gu,'').normalize('NFC');
  const forms=wordIPA(w).map(ipa=>({ipa,key:key(ipa),units:ipa.match(/[^⁰¹²³⁴⁵⁶⁷⁸⁹]+[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu)||[],borrowed:new Set(),whole:false}));
@@ -181,9 +181,15 @@ function pairedNotationForms(w){
  return pairs.every(v=>v.ipa.length)&&ipa.every(p=>pairs.some(v=>v.ipa.includes(p)))?pairs:null;
 }
 function wordCardNotation(w){
- const pairs=pairedNotationForms(w);
- const row=(value,ipa)=>`<span class="word word-card-title">${value?loanSpellingHTML(w,value):notationHeadHTML(w)}</span>${ipa.length?`<span class="word-ipa">${ipa.map(v=>ipaReadingHTML(v)+formHeadwordHTML(w,v)).join(' · ')}</span>`:''}`;
- return pairs?pairs.map(v=>row(v,v.ipa)).join(''):row(completeSpellings(w)[0],completeSpellings(w).length?wordIPA(w):[]);
+ const values=completeSpellings(w),head=values[0];
+ const title=`<span class="word word-card-title">${head?loanSpellingHTML(w,head):notationHeadHTML(w)}</span>`;
+ if(!head)return title;
+ // Prefer the same regional reading as the detail heading. Source records
+ // without a convertible spelling keep a single attested pronunciation.
+ const main=(typeof entryPronunciation==='function'&&typeof ENTRY_PHONES!=='undefined'&&entryPronunciation(w,values))||wordIPA(w)[0];
+ if(!main)return title;
+ const ipa=main.split(/[~～/／]/u).find(p=>p.trim());
+ return ipa?title+`<span class="word-ipa" data-script="ipa">${ipaReadingHTML(ipa)}${formHeadwordHTML(w,ipa)}</span>`:title;
 }
 function notationCells(w,compact=false){
  const values=completeSpellings(w),ipa=wordIPA(w),shown=compact?values.slice(1,3):values.slice(1),pairs=pairedNotationForms(w);

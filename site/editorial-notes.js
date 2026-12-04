@@ -73560,6 +73560,18 @@ EDITORIAL_NOTES.push(...[
  {"id":"chinese-loan-yubao-60823-v-0740","wordIds":["yubao-60823-v-0740"],"kind":"借词来源","text":"「戏」部分（第 1 音节）可能借自汉语。","donor":"戏","donorVariety":"汉语（方言待核）","scope":"component","reviewedForms":[{"ipa":"ɕi¹³ tsʰã¹³","span":[1,1]}],"reviewBatch":"tone-relaxed-2026-11-24"}
 ]);
 
+EDITORIAL_NOTES.push({
+ id:'chinese-loan-han-tujia-140-179401aabf4e39',wordIds:['han-tujia-140-179401aabf4e39'],kind:'借词来源',
+ text:'可能借自西南官话或湘语。',donorVariety:'西南官话或湘语',scope:'whole',borrowingPeriod:'modern',
+ reviewedForms:[{ipa:'lau³⁵',span:[1,1]}]
+});
+
+EDITORIAL_NOTES.push({
+ id:'chinese-loan-w1054',wordIds:['w1054'],kind:'借词来源',
+ text:'可能借自湘语或西南官话「尽倒」。',donor:'尽倒',donorVariety:'湘语或西南官话',scope:'whole',
+ reviewedForms:['tɕiŋ⁵⁵tuɔ⁵⁵','tɕin⁵⁵to²¹','tɕĩ⁵⁵to⁵⁵','tɕin⁵³tuo⁵³'].map(ipa=>({ipa,span:[1,2]}))
+});
+
 const editorialNotesByWordId=new Map();
 for(const note of EDITORIAL_NOTES)for(const id of note.wordIds||[]){
  if(!editorialNotesByWordId.has(id))editorialNotesByWordId.set(id,[]);

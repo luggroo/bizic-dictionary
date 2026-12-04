@@ -37,6 +37,18 @@ const server=http.createServer((req,res)=>{
  try{
   for(const width of [390,1280]){
    const p=await page();await p.setViewportSize({width,height:844});
+   await p.goto(base+'#words?q='+encodeURIComponent('白'));
+   const cards=p.locator('#word-results .word-card');
+   await cards.first().waitFor();
+   const white=cards.filter({hasText:'ǎsǐ'}).first();
+   await white.waitFor();
+   assert.equal(await cards.locator('.word-card-heading').evaluateAll(rows=>rows.every(row=>row.querySelectorAll('.ipa-reading').length<=1)),true);
+   const main=await white.locator('.ipa-reading').innerText();
+   await white.locator('button').click();
+   await p.waitForSelector('dialog[open] .entry-main-ipa');
+   assert.equal(await p.locator('.entry-main-ipa .ipa-reading').innerText(),main);
+   assert(await p.locator('.entry-readings .ipa-reading').count()>1);
+   await p.locator('#close').click();
    await p.goto(base+'?id=w2181#words?q='+encodeURIComponent('三'));
    await p.waitForSelector('dialog[open] .sense-link');
    await p.locator('dialog[open] .sense-link').first().click();
@@ -81,7 +93,7 @@ const server=http.createServer((req,res)=>{
    }
    // A high-frequency loan-only class follows non-loan classes, even at a
    // higher Mandarin frequency. Check partial and variant flags separately.
-   for(const [token,scope] of [['n:han-tujia-47-a66b06cb4e9dce','whole'],['n:w528','component'],['n:w16','mixed'],['n:w684','whole']]){
+   for(const [token,scope] of [['n:han-tujia-47-a66b06cb4e9dce','whole'],['n:w528','component'],['n:w437','mixed'],['n:w684','whole']]){
     await p.goto(base+'#words?senses='+encodeURIComponent(token));
     await p.waitForFunction(t=>state.senses===t&&!!document.querySelector('.sense-block'),token);
     const blocks=p.locator('.sense-block');

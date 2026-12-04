@@ -65,7 +65,10 @@ const plain=x=>JSON.parse(JSON.stringify(x));
    assert.equal(score(nativeBright,'光明'),0,d.id+' no inherited Chinese alias');
   }
   // Loan scope is judged by form, so absorbing a same-form homophone can widen it.
-  if(!merged)assert.equal(c.modernChineseLoanInfo(w).scope,d.originalLoanScope,d.id+' borrowing scope');
+  if(d.id==='stedt-rn-288498'){
+   assert.equal(c.modernChineseLoanInfo(w).scope,'whole','only sirjief has the 時節 loan note');
+   assert.equal(c.modernChineseLoanInfo(by.get(d.id+'--form-2')).scope,'','sirgaf remains unmarked');
+  }else if(!merged)assert.equal(c.modernChineseLoanInfo(w).scope,d.originalLoanScope,d.id+' borrowing scope');
   for(const alias of r.zhAliases){
    const namedForms=(r.formHeadwords||[]).filter(form=>form.zh===alias);
    for(const entry of entries||[w]){
@@ -100,7 +103,9 @@ const plain=x=>JSON.parse(JSON.stringify(x));
   const w=by.get(id);assert(w.en.includes('lunar month'));assert.equal(score(w,old,'en'),0,id+' excludes Gregorian sense');assert(w.attestations.some(a=>a.en===old),id+' original English retained');
  }
  for(const [id,name,ipa] of [['stedt-rn-288932','优点','jiu⁵⁵tiã⁵⁵'],['stedt-rn-289301','光明','kuã⁵⁵mĩ²¹']]){
-  const w=splitEntries.get(id)?.find(entry=>c.wordIPA(entry).includes(ipa))||by.get(data.wordAliases[id]||id);assert(c.notationCells(w).includes('〔'+name+'〕'),id+' '+JSON.stringify({ipa:c.wordIPA(w),head:w.formHeadwords,notation:c.notationCells(w)}));assert(c.wordCardNotation(w).includes('〔'+name+'〕'));assert(c.formHeadwordHTML(w,ipa));
+  const w=splitEntries.get(id)?.find(entry=>c.wordIPA(entry).includes(ipa))||by.get(data.wordAliases[id]||id);assert(c.notationCells(w).includes('〔'+name+'〕'),id+' '+JSON.stringify({ipa:c.wordIPA(w),head:w.formHeadwords,notation:c.notationCells(w)}));const card=c.wordCardNotation(w);
+  assert.equal((card.match(/class="ipa-reading"/g)||[]).length,1);
+  assert.equal(card.includes('〔'+name+'〕'),card.includes('/'+ipa+'/'),id+' only label the displayed pronunciation');assert(c.formHeadwordHTML(w,ipa));
  }
  for(const item of batch.retained){
   const w=by.get(data.wordAliases[item.id]||item.id);

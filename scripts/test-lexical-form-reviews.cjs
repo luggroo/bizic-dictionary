@@ -30,7 +30,7 @@ vm.runInContext(app.slice(0, appEnd), ctx, { filename: 'app.js' });
 const reviews = vm.runInContext('LEXICAL_FORM_REVIEWS', ctx);
 const spellingVariantReviews = vm.runInContext('LEXICAL_SPELLING_VARIANT_GROUPS', ctx);
 const searchNormalize = vm.runInContext('searchNormalize', ctx);
-const expectedKeep = new Set([36, 83, 84, 85, 86, 97, 116]);
+const expectedKeep = new Set([36, 83, 84, 85, 97, 116]);
 const failures = [];
 let checks = 0;
 function check(condition, message) {
