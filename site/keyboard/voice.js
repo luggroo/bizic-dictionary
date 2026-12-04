@@ -334,7 +334,7 @@
         $('speechFile').hidden=false;
       }
       tell('语音已生成。');
-      try{await el.play()}catch{tell(part?'无法播放':'播放失败，请使用下方播放器。')}
+      try{await el.play()}catch{tell(part?'无法播放':'自动播放失败，请点播放器上的播放按钮。')}
     }catch(e){tell(e.message||'语音生成失败，请重试。')}
     finally{busy=false;syncActions();speechState()}
   };

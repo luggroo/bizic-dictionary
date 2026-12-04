@@ -86,9 +86,14 @@ async function run(browser,mobile){
       await page.locator('#voiceUndo').click();
       assert.equal(await page.evaluate(()=>output.value),'');
     }
+    await page.locator('#voiceMore summary').click();
+    assert(!(await page.locator('#speechFile').isVisible()));
     await page.evaluate(()=>{output.value='húnī dàhǎ niè cái kā '.repeat(4).trim();output.oninput()});
     await page.locator('#voiceSpeak').click();
     await page.locator('#voiceSave').waitFor();
+    assert(await page.locator('#voiceSpeechAudio').isVisible());
+    assert(await page.locator('.voice-bar + #speechFile + #voiceMore:not([open])').isVisible(),
+      'generated speech is directly below the speech controls and visible with upload details closed');
     assert.deepEqual(calls.at(-1),['synthesize',['hufnix davhar niev caif kax '.repeat(4).trim(),'auto',1,'v0.5']]);
     const name=await page.locator('#voiceSave').getAttribute('download');
     assert(name.startsWith('生成语音-húnī dàhǎ')&&name.endsWith('.wav')&&Buffer.byteLength(name)<=60);
