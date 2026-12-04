@@ -200,10 +200,19 @@ function rankedWords(items,language=state.searchLanguage){return items.map(w=>({
 
 function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&dialectMatches(w)&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
-function pager(n){const pages=Math.max(1,Math.ceil(n/40));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
+function pager(n,pageSize=40){const pages=Math.max(1,Math.ceil(n/pageSize));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
 function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w)}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E((w.zh||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）',''))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${WordClasses.inline(w)?WordClasses.inline(w)+' ':''}${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
 
+const WORD_PAGE_SIZE=16;
+const DISCOVERY_SIZE=12;
+function shuffleWords(words){
+ for(let i=words.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [words[i],words[j]]=[words[j],words[i]];
+ }
+ return words;
+}
 let randomWordSelection={key:'',ids:[]};
 function randomWordItems(items,refresh=false){
  const key=JSON.stringify([state.dialect,state.pos,state.category,state.sourceFilter,state.scheme,state.hideWholeLoans]);
@@ -215,10 +224,26 @@ function randomWordItems(items,refresh=false){
   const k=normalize(notationHead(w))+'|'+normalize(w.zh||w.en)+'|'+w.dialect;
   if(seen.has(k))return false;seen.add(k);return true;
  });
- let pool=refresh?eligible.filter(w=>!previous.has(w.id)):eligible;
- if(pool.length<Math.min(12,eligible.length))pool=eligible;
- pool=[...pool];for(let i=0;i<Math.min(12,pool.length);i++){const j=i+Math.floor(Math.random()*(pool.length-i));[pool[i],pool[j]]=[pool[j],pool[i]]}
- const chosen=pool.slice(0,12);randomWordSelection={key,ids:chosen.map(w=>w.id)};return chosen;
+ // Prefer new cards, reusing scarce varieties only when necessary.
+ shuffleWords(eligible);
+ const pool=refresh?eligible.filter(w=>!previous.has(w.id)).concat(eligible.filter(w=>previous.has(w.id))):eligible;
+ const chosen=new Set();
+ // Count each card once, even when it carries multiple variety badges.
+ const remaining=new Map([['longshan',2],['yangchao',2],['wanmipo',2]]);
+ for(const w of pool){
+  const kind=wordVarietyInfo(w).kind,needed=remaining.get(kind);
+  if(!needed)continue;
+  chosen.add(w);
+  if(needed===1)remaining.delete(kind);else remaining.set(kind,needed-1);
+  if(!remaining.size)break;
+ }
+ for(const w of pool){
+  if(chosen.size===DISCOVERY_SIZE)break;
+  chosen.add(w);
+ }
+ const cards=shuffleWords([...chosen]);
+ randomWordSelection={key,ids:cards.map(w=>w.id)};
+ return cards;
 }
 function wordView(){
  if(state.senses&&typeof Homophones!=='undefined'){
@@ -238,8 +263,9 @@ function wordResults(){
  const discovery=!state.q.trim()&&!state.browseWords;
  if(discovery){const chosen=randomWordItems(items);return `<div class="section-head"><h2>遇见几个土家语词</h2><button id="shuffle-words">换一组</button></div>`+(chosen.length?wordTable(chosen):wordEmpty())+`<div class="detail-actions"><button id="browse-all-words">浏览全部词汇 →</button></div>`}
  if(state.browseWords&&!state.q.trim()){const collator=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});items=items.map(w=>({w,key:notationHead(w)})).sort((a,b)=>collator.compare(a.key,b.key)).map(x=>x.w)}
- const pg=pager(items.length);
- return (typeof Homophones==='undefined'?'':Homophones.search())+`<div class="result-head"><div class="result-summary"><span>${items.length.toLocaleString()} 个词条</span>${state.q.trim()?`<small class="search-scope" role="status">${searchScopeLabel()}</small>`:''}</div><button id="export-words"${wordExportPending?' disabled aria-busy="true"':wordIndexPartial()?' disabled':''}>${wordExportPending?'正在准备导出…':'导出当前检索 JSON'}</button></div>`+(items.length?wordTable(items.slice((state.page-1)*40,state.page*40)):wordEmpty())+pg+`<div class="detail-actions"><button id="discover-words">随机看词</button></div>`;
+ const pg=pager(items.length,WORD_PAGE_SIZE);
+ const start=(state.page-1)*WORD_PAGE_SIZE;
+ return (typeof Homophones==='undefined'?'':Homophones.search())+`<div class="result-head"><div class="result-summary"><span>${items.length.toLocaleString()} 个词条</span>${state.q.trim()?`<small class="search-scope" role="status">${searchScopeLabel()}</small>`:''}</div><button id="export-words"${wordExportPending?' disabled aria-busy="true"':wordIndexPartial()?' disabled':''}>${wordExportPending?'正在准备导出…':'导出当前检索 JSON'}</button></div>`+(items.length?wordTable(items.slice(start,start+WORD_PAGE_SIZE)):wordEmpty())+pg+`<div class="detail-actions"><button id="discover-words">随机看词</button></div>`;
 }
 function refreshWordResults(){
  // Update only the results, so a draft, an IME composition, an open filter
