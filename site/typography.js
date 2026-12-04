@@ -49,10 +49,6 @@
     });
     const word = typeof currentDetail !== 'undefined' ? W?.[currentDetail] : null;
     if (word) set(document.querySelector('#detail-body h1.word'), headKind(word));
-    document.querySelectorAll('.source-word-record .word').forEach(el => {
-      const id = el.closest('article')?.querySelector('[data-open]')?.dataset.open;
-      set(el, sourceKind(id));
-    });
     document.querySelectorAll('.word[data-open]').forEach(el => {
       const id = el.dataset.open;
       if (R?.[id]) set(el, 'ipa'); else if (W?.[id]) set(el, headKind(W[id]));

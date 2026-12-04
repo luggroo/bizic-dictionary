@@ -32,12 +32,12 @@ const entries = [
     id: 'w617', canonical: 'w617', query: '坏', related: badId,
     accent: ['diékālā', 'dékálà', 'dékàlà', 'dékálá', 'diékálá'],
     ye: ['diefkaxlax', 'defkaflav', 'defkavlav', 'defkaflaf', 'diefkaflaf'],
-    ipa: ['tiɛ²⁴kʰa⁵⁵la⁵⁵', 'tie³⁵kʰa⁵⁵la⁵⁵', 'te³⁵kʰa³⁵la⁵³', 'te³⁵kʰa³⁵la³⁵', 'te³⁵kʰa⁵³la⁵³']
+    ipa: ['tiɛ²⁴kʰa²⁴la²⁴', 'tɤ²⁴kʰa²⁴la²⁴', 'tɤ²⁴kʰa²⁴la⁵¹', 'tɤ²⁴kʰa⁵¹la⁵¹', 'tiɛ²⁴kʰa⁵⁵la⁵⁵', 'tie³⁵kʰa⁵⁵la⁵⁵', 'te³⁵kʰa³⁵la⁵³', 'te³⁵kʰa³⁵la³⁵', 'te³⁵kʰa⁵³la⁵³']
   },
   {
     id: 'w369', canonical: badId, query: '坏', related: 'w617',
     accent: ['càhuò', 'cāhò', 'cāhō'], ye: ['cavhuov', 'caxhov', 'caxhox'],
-    ipa: ['tsʰa⁵³xo⁵³', 'tsʰa⁵⁵ɸuɔ⁵¹', 'tsʰa³³xuo⁵³', 'tsʰa⁵⁵xo⁵⁵']
+    ipa: ['tsʰa⁵¹ɸuɔ⁵¹', 'tsʰa⁵⁵ɸuɔ⁵⁵', 'tsʰa⁵³xo⁵³', 'tsʰa⁵⁵ɸuɔ⁵¹', 'tsʰa³³xuo⁵³', 'tsʰa⁵⁵xo⁵⁵']
   }
 ];
 const byCanonical = new Map(entries.map(entry => [entry.canonical, entry]));

@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>(
 const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const searchNormalize=s=>normalize(s).normalize('NFD').replace(/[\u0300\u0301\u0302\u0304\u030c\u0331]/g,'').replace(/a\u0308/g,'a').normalize('NFC').replace(/v/g,'ü').replace(/ı/g,'i').replace(/[ʔ‘’ʼʻʹ′]/g,"'");
 const contains=(s,q)=>searchNormalize(s).includes(searchNormalize(q));
-const DEFAULT_STATE={view:'home',keyboardTool:'typing',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,corpusCollection:''};
+const DEFAULT_STATE={view:'home',keyboardTool:'typing',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,senses:'',senseOrigin:'',corpusCollection:''};
 let state={...DEFAULT_STATE}, currentDetail=null,currentOverlay=null;
 let wordExportPending=false;
 const titles={keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
@@ -66,18 +66,76 @@ function wordForms(w){return [...(typeof reviewedSpelling==='function'?notationV
 function wordSearchText(w){return [...wordForms(w),w.zh,...(w.glosses||[w.en]),w.alt].join(' ')}
 function wordSourceGroups(w){
  const groups=new Map();
+ // Sheets supply fallback evidence per entry and canonical source. Filter
+ // before grouping so their locators do not leak into a surviving record.
+ const fromSheet=a=>/^Sheet\d+!/i.test(a.locator||'');
+ const primary=new Set(w.attestations.filter(a=>!fromSheet(a)&&a.term?.trim()).map(a=>canonicalSource(a.source)));
  for(const a of w.attestations){
   const id=canonicalSource(a.source);
+  if(fromSheet(a)&&primary.has(id))continue;
   if(!groups.has(id))groups.set(id,{id,records:new Map()});
-  const key=JSON.stringify([plainTones(a.term).normalize('NFKC').replace(/\s+/g,'').toLowerCase(),(a.en||'').trim()]);
+  const ipa=a.scheme==='IPA'||a.scheme==='STEDT 原始记音';
+  // Never pair an edited reading with an IPA form from a different witness.
+  const originalIPA=a.dictionarySource&&a.scheme==='叶式拼音'?a.originalIPA||'':'';
+  const key=JSON.stringify([ipa,originalIPA,plainTones(a.term).normalize('NFKC').replace(/\s+/g,'').toLowerCase(),(a.en||'').trim()]);
   const records=groups.get(id).records;
-  if(!records.has(key))records.set(key,{term:a.term,en:a.en,translations:new Set(),locations:new Set(),notes:new Set()});
+  if(!records.has(key))records.set(key,{term:a.term,ipa,originalIPA,en:a.en,translations:new Set(),locations:new Set(),notes:new Set()});
   const r=records.get(key);if(a.zh)r.translations.add(a.zh);if(a.locator)r.locations.add(a.locator);if(a.toneReview)r.notes.add(a.toneReview);if(a.parserCorrection)r.notes.add(a.parserCorrection);
  }
  return [...groups.values()].map(g=>({...g,records:[...g.records.values()]}));
 }
-function dictionaryProvenance(w){return wordSourceGroups(w).map(g=>`<article class="card" style="margin:10px 0"><button class="card-title" data-open="${g.id}">${E(S[g.id].title)}</button>${g.records.map(r=>`<div class="source-word-record"><b class="word">${E(phon(r.term))}</b><p data-ui-content>${[...r.translations].map(E).join('；')}<br><span class="tiny">${E(r.en)}</span></p>${r.locations.size?`<details><summary>文献定位</summary><p class="tiny">${[...r.locations].map(E).join('<br>')}</p></details>`:''}${[...r.notes].map(n=>`<p class="notice warn">${E(n)}</p>`).join('')}</div>`).join('')}${sourceLink(g.id)}</article>`).join('')}
-
+// The 1992 title uses the catalogue credit (CiNii BN11319054). Keep the STEDT
+// identifiers intact, including the two unpublished Chen questionnaires.
+const entryCitations={
+ 'brassett-2004':['Brassett 等（2004）','Brassett & Brassett (2004)','Philip & Cecilia Brassett · Tujia Wordlist'],
+ 'brassett-2006':['Brassett 等（2006）','Brassett et al. (2006)','Philip Brassett, Cecilia Brassett & Lu Meiyan · The Tujia Language'],
+ 'stedt-cb523fc3dc':['田德生等（1986）','Tian et al. (1986)','《土家语简志》'],
+ 'stedt-610ab69a37':['黄布凡主编（1992）','Huang, ed. (1992)','《藏缅语族语言词汇》'],
+ 'stedt-7fd6565400':['孙宏开等（1991）','Sun et al. (1991)','《藏缅语语音和词汇》'],
+ 'stedt-24cc5bbb03':['陈康（1986a）','Chen (1986a)','Body Parts Questionnaire (Tujia A) · Chen 86 TuBQ'],
+ 'stedt-4fdbdbf516':['陈康（1986b）','Chen (1986b)','Body Parts Questionnaire (Tujia B) · Chen 86 TuMQ'],
+ 'stedt-7d44caef06':['Matisoff（1994）','Matisoff (1994)','James A. Matisoff · Personal communication'],
+ '129i49OLgzuSONFwWnK20mUjMJ5vH86FF':['田禹顺、田辉（2021）','Tian & Tian (2021)','《汉土家语词典》'],
+ '1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ':['向魁益等（2012）','Xiang et al. (2012)','《保靖县土家语实录》'],
+ 'yubao-60756':['中国语保（保靖阳朝）','Yubao (Baojing Yangchao)','中国语言资源保护工程 · 保靖阳朝'],
+ 'yubao-60757':['中国语保（龙山）','Yubao (Longshan)','中国语言资源保护工程 · 龙山'],
+ 'yubao-60823':['中国语保（保靖碗米坡）','Yubao (Baojing Wanmipo)','中国语言资源保护工程 · 保靖碗米坡'],
+ 'yubao-60824':['中国语保（泸溪潭溪）','Yubao (Luxi Tanxi)','中国语言资源保护工程 · 泸溪潭溪']
+};
+function dictionaryProvenance(w){
+ const groups=wordSourceGroups(w);
+ if(!groups.length)return '';
+ const bySource=typeof exampleSources==='function'?exampleSources(w):new Map();
+ const sources=groups.map(({id,records})=>{
+  const examples=bySource.get(id)||[];
+  const count=examples.length?`<small class="citation-example-count" data-ui-english="${examples.length} ${examples.length===1?'example':'examples'}">${examples.length} 条例句</small>`:'';
+  const [zh,en,title]=entryCitations[id]||[S[id].title,S[id].title,''];
+  const terms=[...new Map(records.map(r=>[JSON.stringify([r.ipa,r.originalIPA,phon(r.term)]),r])).values()];
+  const long=terms.some(r=>r.term.length+(r.originalIPA?.length||0)>14)||terms.map(r=>r.term).join(' · ').length>24;
+  const form=r=>{
+   const text=phon(r.term);
+   if(!r.originalIPA)return `<span class="word" data-script="${r.ipa?'ipa':'transliteration'}" data-ui-content>${r.ipa?ipaReadingHTML(text):E(text)}</span>`;
+   const ye=text.split('、'),sounds=r.originalIPA.split('、');
+   const pairs=ye.length===sounds.length?ye.map((y,i)=>[y,sounds[i]]):[[text,r.originalIPA]];
+   return pairs.map(([y,sound])=>`<span class="citation-pair" data-ui-content><span class="word" data-script="transliteration">${E(y)}</span> <span class="citation-ipa" data-script="ipa">${ipaReadingHTML(sound)}</span></span>`).join('');
+  };
+  const lines=records.map(r=>{
+   const meanings=[[...r.translations].join('；'),r.en].filter(Boolean);
+   const locations=[...r.locations];
+   const locator=locations.every(s=>/^第 *\d+ *页$/.test(s))&&locations.length>1
+    ?'第 '+locations.map(s=>s.match(/\d+/)[0]).join('、')+' 页':locations.join(' · ');
+   return `<div class="citation-record">${terms.length>1?form(r):''}
+    <span data-ui-content>${meanings.map(E).join(' · ')}</span>
+    ${locator?`<div class="citation-location" data-ui-content>${E(locator)}</div>`:''}
+    ${[...r.notes].map(n=>`<p class="notice warn">${E(n)}</p>`).join('')}</div>`;
+  }).join('');
+  return `<details class="source-word-record" data-source-id="${E(id)}">
+   <summary><span class="citation-line${long?' citation-long':''}"><span class="citation-name" data-ui-english="${E(en)}">${E(zh)}</span><span class="citation-forms">${terms.map(form).join(long?'':' · ')}${count}</span></span></summary>
+   <div class="citation-body">${title?`<div class="citation-title" data-ui-content>${E(title)}</div>`:''}${lines}${examples.length?citationExamplesHTML(examples):''}</div>
+  </details>`;
+ }).join('');
+ return `<details class="entry-sources"><summary><span>出处与原记音</span><span class="citation-count">${groups.length}</span></summary>${sources}</details>`;
+}
 
 // Separate indices prevent short spelling queries from matching inside English words.
 const wordSearchIndex=new WeakMap();
@@ -111,6 +169,7 @@ function wordQuery(){
 }
 function wordSearchScore(w,language=state.searchLanguage){
  const {raw,q,normal,compact,compactQuery,quoted,tokens}=wordQuery();if(!raw)return 1;
+ if(w.zh==='肠硬阻'&&(!language||language==='zh')&&normal==='肠梗阻')return 100;
  const index=indexedWord(w),lang=language||'';let score=0;
  // A bare apostrophe searches the recorded consonant, not spelling separators or English punctuation.
  if(q==="'")return !state.exact&&(!lang||lang==='tujia')&&index.hasGlottal?80:0;
@@ -142,7 +201,7 @@ function rankedWords(items,language=state.searchLanguage){return items.map(w=>({
 function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&dialectMatches(w)&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
 function pager(n){const pages=Math.max(1,Math.ceil(n/40));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
-function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w)}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E(w.zh||'')}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${WordClasses.inline(w)?WordClasses.inline(w)+' ':''}${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${wordVarietyPill(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
+function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w)}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E((w.zh||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）',''))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${WordClasses.inline(w)?WordClasses.inline(w)+' ':''}${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
 
 let randomWordSelection={key:'',ids:[]};
@@ -162,6 +221,10 @@ function randomWordItems(items,refresh=false){
  const chosen=pool.slice(0,12);randomWordSelection={key,ids:chosen.map(w=>w.id)};return chosen;
 }
 function wordView(){
+ if(state.senses&&typeof Homophones!=='undefined'){
+  const page=Homophones.overview(state.senses,state.senseOrigin);
+  if(page)return pageHeader('words')+search()+page;
+ }
  const activeFilters=[state.pos,state.dialect,state.category,state.sourceFilter,state.exact,state.hideWholeLoans].filter(Boolean).length;
  const filters=`<details class="filter-disclosure" ${activeFilters?'open':''}><summary>筛选 ${activeFilters?`<span class="filter-count">${activeFilters}</span>`:''}</summary><div class="filters">${WordClasses.selector(state.pos)}${dialectSelector()}${select('category',SEMANTIC_GROUP_ORDER,'全部语义分类')}<select data-filter="sourceFilter" aria-label="文献来源"><option value="">全部文献</option>${(D._wordSourceFilters||[...new Set(D.words.flatMap(wordSources))]).map(id=>`<option value="${id}" ${state.sourceFilter===id?'selected':''}>${E(S[id].title)}</option>`).join('')}</select><label><input type="checkbox" id="exact" ${state.exact?'checked':''}>完整词形／义项匹配</label><label class="loan-filter" title="保留半借及含其他词形的词条"><input type="checkbox" id="hide-whole-loans" ${state.hideWholeLoans?'checked':''}>隐藏整词新借</label><button id="reset">清除筛选</button></div><p class="loan-key">虚线词性为本站借助 AI 推测，可能有误；点按词条中的词性可查看依据。</p><p class="loan-key">新借：整词可能借自汉语；半借：部分可能借自汉语。</p></details>`;
  const progress=typeof wordBatches==='undefined'?'':wordBatches.status();
@@ -176,7 +239,7 @@ function wordResults(){
  if(discovery){const chosen=randomWordItems(items);return `<div class="section-head"><h2>遇见几个土家语词</h2><button id="shuffle-words">换一组</button></div>`+(chosen.length?wordTable(chosen):wordEmpty())+`<div class="detail-actions"><button id="browse-all-words">浏览全部词汇 →</button></div>`}
  if(state.browseWords&&!state.q.trim()){const collator=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});items=items.map(w=>({w,key:notationHead(w)})).sort((a,b)=>collator.compare(a.key,b.key)).map(x=>x.w)}
  const pg=pager(items.length);
- return `<div class="result-head"><div class="result-summary"><span>${items.length.toLocaleString()} 个词条</span>${state.q.trim()?`<small class="search-scope" role="status">${searchScopeLabel()}</small>`:''}</div><button id="export-words"${wordExportPending?' disabled aria-busy="true"':wordIndexPartial()?' disabled':''}>${wordExportPending?'正在准备导出…':'导出当前检索 JSON'}</button></div>`+(items.length?wordTable(items.slice((state.page-1)*40,state.page*40)):wordEmpty())+pg+`<div class="detail-actions"><button id="discover-words">随机看词</button></div>`;
+ return (typeof Homophones==='undefined'?'':Homophones.search())+`<div class="result-head"><div class="result-summary"><span>${items.length.toLocaleString()} 个词条</span>${state.q.trim()?`<small class="search-scope" role="status">${searchScopeLabel()}</small>`:''}</div><button id="export-words"${wordExportPending?' disabled aria-busy="true"':wordIndexPartial()?' disabled':''}>${wordExportPending?'正在准备导出…':'导出当前检索 JSON'}</button></div>`+(items.length?wordTable(items.slice((state.page-1)*40,state.page*40)):wordEmpty())+pg+`<div class="detail-actions"><button id="discover-words">随机看词</button></div>`;
 }
 function refreshWordResults(){
  // Update only the results, so a draft, an IME composition, an open filter
@@ -231,14 +294,14 @@ function globalSummary(count,others){
 }
 function globalWordResults(words){
  const action=wordIndexPartial()?'检索词汇 →':`查看全部 ${words.length} 条 →`;
- return `<div class="section-head"><h2>词汇</h2><button data-results="words">${action}</button></div>`+(words.length?wordTable(words.slice(0,8)):wordEmpty());
+ return `<div class="section-head"><h2>词汇</h2><button data-results="words">${action}</button></div>`+(typeof Homophones==='undefined'?'':Homophones.search())+(words.length?wordTable(words.slice(0,8)):wordEmpty());
 }
 function globalView(){const chapters=Object.values(DIALECT_GRAMMARS).flat().filter(g=>contains(g.title+' '+g.sections.map(s=>s.title+' '+s.query).join(' '),state.q));const recon=D.reconstructions.filter(r=>!r.componentOf&&reconstructionMatches(r));const words=rankedWords(D.words,'');const sources=D.sources.filter(s=>contains(s.title+' '+s.text+' '+s.path,state.q));const corpus=D.corpus.filter(c=>contains(c.title+' '+(c._titleEnglish||UI_TRANSLATIONS[c.title]||'')+' '+(c._searchText??c.text),state.q));const others=[fullTextReady?sources.length:'…',corpus.length,chapters.length,recon.length];return `<div class="eyebrow"><span class="tujia-ui" data-ui-tujia="brand" lang="tji"></span> / <span class="tujia-ui" data-ui-tujia="search" lang="tji"></span></div><h1>检索整个知识库</h1>${search('词形、释义、文献正文与语料…')}${typeof wordBatches==='undefined'?'':wordBatches.status()}<p class="sub" id="global-summary" data-counts="${others.join(',')}">${E(globalSummary(words.length,others))}</p>${chapters.length?`<div class="section-head"><h2>参考语法</h2></div><div class="chips">${chapters.map(g=>`<button data-chapter="${g.id}" data-grammar-dialect="${g.dialect}">${GRAMMAR_LABELS[g.dialect]} · §${g.id} ${E(g.title)}</button>`).join('')}</div>`:''}${recon.length?`<div class="section-head"><h2>历史比较</h2><button data-results="history">查看全部 ${recon.length} 条 →</button></div>${reconstructionTable(recon.slice(0,6))}`:''}<div id="global-words">${globalWordResults(words)}</div><div class="section-head"><h2>文献与正文</h2>${fullTextReady?`<button data-results="sources">查看全部 ${sources.length} 份 →</button>`:''}</div>${!fullTextReady?(sourceSearchFailed?'<p role="status">文献全文未能载入，词汇检索仍可使用。</p><button data-retry-source-search>重试文献全文检索</button>':'<p role="status">正在检索文献全文…</p>'):(sources.length?sourceRows(sources,5):empty())}<div class="section-head"><h2>语料</h2><button data-results="corpus">查看全部 ${corpus.length} 段 →</button></div>${corpus.length?corpusCards(corpus.slice(0,3)):empty()}`}
 // The URL records the selected page and its controls. History also keeps the
 // scroll position and the single detail overlay, so Back works on phones.
 const ROUTE_FIELDS={
  home:['q'],
- words:['q','scheme','pos','dialect','category','sourceFilter','page','exact','hideWholeLoans','searchLanguage','browseWords'],
+ words:['q','senses','senseOrigin','scheme','pos','dialect','category','sourceFilter','page','exact','hideWholeLoans','searchLanguage','browseWords'],
  sources:['q','topic','dialect','kind','status','priority','batch','grammarSourceScope','page'],
  corpus:['q','dialect','genre','corpusCollection','page'],
  history:['q','page'],
@@ -530,7 +593,7 @@ function setView(v,keep=false,patch={}){
  if(jumpToChapter&&grammarJumpToReadingTitle())grammarQueueReadingTitleScroll();
  else window.scrollTo({top:0,behavior:'instant'});
 }
-function bindMain(){document.querySelectorAll('[data-corpus-collection]').forEach(b=>b.onclick=()=>{state.corpusCollection=b.dataset.corpusCollection;state.page=1;state.genre="";render();window.scrollTo({top:0,behavior:"smooth"})});if($('#shuffle-words'))$('#shuffle-words').onclick=()=>{randomWordItems(D.words.filter(wordMatches),true);render()};if($('#browse-all-words'))$('#browse-all-words').onclick=()=>{state.browseWords=true;state.page=1;render()};if($('#discover-words'))$('#discover-words').onclick=()=>{state.browseWords=false;state.q='';state.page=1;render()};const form=$('#search-form');if(form){const search=language=>{state.q=$('#query').value.trim();state.searchLanguage=state.view==='words'?language:'';state.page=1;if(state.view==='grammar'&&state.q&&typeof grammarTocMobileViewport==='function'&&grammarTocMobileViewport())grammarSetMobileTocExpanded(false);render()};form.onsubmit=e=>{e.preventDefault();search(e.submitter?.dataset.searchLanguage||'')};form.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='query'&&!e.isComposing){e.preventDefault();search('')}};document.querySelectorAll('#search-form button,[data-search-language]').forEach(button=>button.onclick=e=>{e.preventDefault();search(button.dataset.searchLanguage||'')})};document.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{state[el.dataset.filter]=el.value;state.page=1;render()});if($('#hide-whole-loans'))$('#hide-whole-loans').onchange=e=>{state.hideWholeLoans=e.target.checked;state.page=1;render()};if($('#exact'))$('#exact').onchange=e=>{state.exact=e.target.checked;state.page=1;render()};if($('#reset'))$('#reset').onclick=()=>{if(state.view==='corpus'){state.q='';state.genre='';state.dialect='';state.page=1;render()}else setView(state.view)};if($('#export-words'))$('#export-words').onclick=e=>exportWords(e.currentTarget);if($('#export-sources'))$('#export-sources').onclick=()=>download('tujia-catalogue.json',D.sources.filter(sourceMatches).map(({text,...s})=>s));if($('#export-reconstructions'))$('#export-reconstructions').onclick=()=>download('proto-bizic-comparison.json',D.reconstructions.filter(reconstructionMatches));}
+function bindMain(){document.querySelectorAll('[data-corpus-collection]').forEach(b=>b.onclick=()=>{state.corpusCollection=b.dataset.corpusCollection;state.page=1;state.genre="";render();window.scrollTo({top:0,behavior:"smooth"})});if($('#shuffle-words'))$('#shuffle-words').onclick=()=>{randomWordItems(D.words.filter(wordMatches),true);render()};if($('#browse-all-words'))$('#browse-all-words').onclick=()=>{state.browseWords=true;state.page=1;render()};if($('#discover-words'))$('#discover-words').onclick=()=>{state.browseWords=false;state.q='';state.page=1;render()};const form=$('#search-form');if(form){const search=language=>{state.senses=state.senseOrigin='';state.q=$('#query').value.trim();state.searchLanguage=state.view==='words'?language:'';state.page=1;if(state.view==='grammar'&&state.q&&typeof grammarTocMobileViewport==='function'&&grammarTocMobileViewport())grammarSetMobileTocExpanded(false);render()};form.onsubmit=e=>{e.preventDefault();search(e.submitter?.dataset.searchLanguage||'')};form.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='query'&&!e.isComposing){e.preventDefault();search('')}};document.querySelectorAll('#search-form button,[data-search-language]').forEach(button=>button.onclick=e=>{e.preventDefault();search(button.dataset.searchLanguage||'')})};document.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{state[el.dataset.filter]=el.value;state.page=1;render()});if($('#hide-whole-loans'))$('#hide-whole-loans').onchange=e=>{state.hideWholeLoans=e.target.checked;state.page=1;render()};if($('#exact'))$('#exact').onchange=e=>{state.exact=e.target.checked;state.page=1;render()};if($('#reset'))$('#reset').onclick=()=>{if(state.view==='corpus'){state.q='';state.genre='';state.dialect='';state.page=1;render()}else setView(state.view)};if($('#export-words'))$('#export-words').onclick=e=>exportWords(e.currentTarget);if($('#export-sources'))$('#export-sources').onclick=()=>download('tujia-catalogue.json',D.sources.filter(sourceMatches).map(({text,...s})=>s));if($('#export-reconstructions'))$('#export-reconstructions').onclick=()=>download('proto-bizic-comparison.json',D.reconstructions.filter(reconstructionMatches));}
 function updateWordExportButton(button){
  for(const control of new Set([button,$('#export-words')]))if(control){
   control.disabled=wordExportPending||wordIndexPartial();control.setAttribute('aria-busy',String(wordExportPending));
@@ -559,20 +622,35 @@ function sourceLink(id,label){
 }
 function wordRelations(w){
  if(wordIndexPartial())return '';
- const homophones=(w.homophoneIds||[]).map(id=>W[id]).filter(Boolean);
+ const homophones=typeof Homophones!=='undefined'&&Homophones.links(w)?[]:(w.homophoneIds||[]).map(id=>W[id]).filter(Boolean);
  const lexicalRelations=(w.lexicalRelatedIds||[]).map(id=>W[id]).filter(Boolean);
  const otherSounds=new Set([...(w.homophoneIds||[]),...(w.lexicalRelatedIds||[])]);
  const related=D.words.filter(x=>x.id!==w.id&&!otherSounds.has(x.id)&&((w.zh&&normalize(x.zh)===normalize(w.zh))||(w.en&&normalize(x.en)===normalize(w.en)))).slice(0,10);
  const entryLinks=items=>`<div class="stack">${items.map(x=>`<button data-open="${x.id}">${notationHeadHTML(x)} · ${E(wordVarietyInfo(x).label)} · ${E(x.zh||x.en)}</button>`).join('')}</div>`;
- return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<h3>同义词条</h3>${entryLinks(related)}`:''}`;
+ return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<details><summary>同义词条</summary>${entryLinks(related)}</details>`:''}`;
 }
 function wordDetail(w){
  const metadata=WordClasses.badges(w)+wordLoanBadge(w);
+ const glosses=w.zh?w.zh.replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','').split(/; +/).filter(Boolean):[w.en];
+ const shown=glosses.length>6?4:glosses.length,more=glosses.length-shown;
+ const roles=typeof wordEntryVariants==='function'?wordEntryVariants(w):new Map();
+ const readings=typeof entryReadingGroups==='function'?entryReadingGroups(w,completeSpellings(w),isSouthernWord(w)?southernDisplay:spellingDisplay):null;
+ const role=roles.get(notationHead(w).normalize('NFC'));
+ const analysis=role==='underlying'?'底层词形':role==='surface'?'表层变体':'';
  return `<div class="word-entry-summary">
- <div class="word-entry-form"><div class="chips">${wordVarietyPill(w)}</div><h1 class="word">${notationHeadHTML(w)}</h1>${notationCells(w)}${typeof wordEntryToneVariantsHTML==='function'?wordEntryToneVariantsHTML(w):''}</div>
- <div class="word-entry-definition"><h2 data-ui-content>${E(w.zh||w.en)}</h2>${w.en?`<p class="sub word-detail-english" lang="en" data-ui-content>${E(w.en)}</p>`:''}${metadata?`<div class="word-metadata">${metadata}</div>`:''}${w.zhReviewEvidence?`<details class="gloss-evidence"><summary>释义说明</summary><p>${E(w.zhReviewEvidence)}</p></details>`:''}</div>
- <div class="detail-actions"><button data-copy="${w.id}">复制引用</button><button data-word-search="${E(w.en||w.zh)}">查找同义词</button></div>
- </div>${typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):''}<details><summary>出处与原记音</summary>${dictionaryProvenance(w)}</details>${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
+ <div class="word-entry-form">
+  <div class="entry-heading"><h1 class="word">${notationHeadHTML(w)}</h1>${readings?entryHeadIPA(w,readings):''}${analysis?`<span class="tiny">${analysis}</span>`:''}${wordVarietyPill(w)}</div>
+  <div class="word-entry-definition">
+   <div class="entry-gloss"><h2 data-ui-content>${E(glosses.slice(0,shown).join('、'))}</h2>${metadata?`<div class="word-metadata">${metadata}</div>`:''}</div>
+   ${w.zh&&w.en&&w.en!==w.zh?`<p class="sub word-detail-english" lang="en" data-ui-content>${E(w.en)}</p>`:''}
+   ${more?`<details class="extended"><summary data-ui-english="${more} more meanings">其余 ${more} 项释义</summary><p data-ui-content>${E(glosses.slice(shown).join('、'))}</p></details>`:''}
+   ${w.zhReviewEvidence?`<details class="gloss-evidence"><summary>释义说明</summary><p>${E(w.zhReviewEvidence)}</p></details>`:''}
+  </div>
+  ${typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w)}
+ </div>
+ </div>${typeof Homophones==='undefined'?'':Homophones.links(w)}${typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):''}
+ <div class="detail-actions entry-actions"><button data-copy="${w.id}" data-ui-english="Copy entry">复制词条</button></div>
+ ${dictionaryProvenance(w)}${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
 }
 
 function sourceVariantPanel(s){if(s.canonicalSource)return `<div class="notice">本文件属于 <button data-open="${s.canonicalSource}">${E(S[s.canonicalSource].title)}</button>。</div>`;if(!s.variantIds)return '';return `<h3>原著与文件版本</h3><p>${E(s.originalTitle)}</p>${s.variantIds.map(id=>{const v=S[id];return `<article class="card"><button data-open="${id}">${E(v.title)}</button>${sourceLink(id)}</article>`}).join('')}`}
@@ -677,14 +755,15 @@ document.addEventListener('click',async e=>{
  if(b.dataset.results){setView(b.dataset.results,true);return}
  if(b.dataset.query){state.q=b.dataset.query;state.page=1;render();return}
  if(b.dataset.topic){setView('sources',false,{topic:b.dataset.topic});return}
+ if(b.dataset.senses){setView('words',true,{senses:b.dataset.senses,senseOrigin:b.dataset.origin||''});return}
+ if(b.dataset.senseBack){setView('words',true);return}
  if(b.dataset.open){openDetail(b.dataset.open);return}
  if(b.dataset.page){state.page=Number(b.dataset.page);render();window.scrollTo({top:200,behavior:'instant'});return}
- if(b.dataset.wordSearch){setView('words',false,{q:b.dataset.wordSearch});return}
  if(b.dataset.sourceWords){setView('words',false,{sourceFilter:b.dataset.sourceWords});return}
  if(b.dataset.copy){
   const id=b.dataset.copy,w=W[id],c=C[id],s=S[id];
-  const str=w?`${phon(w.term)} — ${w.zh||w.en} (${w.scheme}); ${w.attestations.map(a=>`${phon(a.term)} [${a.scheme}] ${S[a.source].title}, ${a.locator}. ${S[a.source].url}`).join('; ')}`:c?corpusCitation(c):`${s.title}. ${s.url}`;
-  try{await navigator.clipboard.writeText(str);toast('引用已复制')}catch{toast('复制不可用，请从原件链接获取出处')}
+  const str=w?wordEntryCopy(w):c?corpusCitation(c):`${s.title}. ${s.url}`;
+  try{await navigator.clipboard.writeText(str);toast(w?'词条已复制':'引用已复制')}catch{toast(w?'复制失败，请手动复制':'复制不可用，请从原件链接获取出处')}
  }
 });
 $('#close').onclick=closeDetail;
