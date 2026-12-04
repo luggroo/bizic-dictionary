@@ -34,6 +34,7 @@ const Homophones=(()=>{
   const token=routes.has(base)?base+':'+g[0][1][0][0]:base;
   keys.set(g,token);routes.set(token,g);
  }
+ for(const [old,token] of Object.entries(HOMOPHONE_REDIRECTS))routes.set(old,routes.get(token));
  const key=g=>keys.get(g);
  const size=g=>g.reduce((n,b)=>n+b[2].length,0);
  function link(g,id='',q=''){

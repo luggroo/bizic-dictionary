@@ -91,6 +91,21 @@ const server=http.createServer((req,res)=>{
     assert(ids.includes(shared)&&!ids.includes(excluded),query);
     if(query==='gǎ')assert(!/àgǎ|āgǎ/.test(await p.locator('.sense-overview').innerText()));
    }
+   let family;
+   for(const q of ['hxela','hxélá','hxélā','hxeflaf','hxeflax','hxieflav']){
+    await p.locator('#query').fill(q);await p.locator('#query').press('Enter');
+    const north=links.filter({hasText:'北部'}).filter({hasNotText:'hxēlā'});
+    if(q==='hxela')assert.equal(await links.filter({hasText:'hxēlā'}).count(),1,'x-x remains separate');
+    assert.equal(await north.count(),1,q);
+    family??=await north.getAttribute('data-senses');
+    assert.equal(await north.getAttribute('data-senses'),family,q);
+   }
+   await links.filter({hasText:'北部'}).click();await p.waitForSelector('.sense-overview');
+   const merged=p.locator('.sense-block');
+   assert.equal(await merged.count(),2);
+   assert.equal(await merged.nth(0).locator('.sense-row').count(),2);
+   assert.equal(await merged.nth(1).locator('.sense-row').count(),3);
+   for(const form of ['hxélá','hxélā','hxiélà'])assert((await merged.first().innerText()).includes(form));
    // A high-frequency loan-only class follows non-loan classes, even at a
    // higher Mandarin frequency. Check partial and variant flags separately.
    for(const [token,scope] of [['n:han-tujia-47-a66b06cb4e9dce','whole'],['n:w528','component'],['n:w437','mixed'],['n:w684','whole']]){
