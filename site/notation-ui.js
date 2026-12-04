@@ -180,9 +180,9 @@ function pairedNotationForms(w){
  const pairs=values.map(v=>({...v,ipa:(v.ipaForms||[]).map(normalizeIPA).map(p=>typeof displayReviewedIPA==='function'?displayReviewedIPA(w,p):p).filter(p=>ipa.includes(p))}));
  return pairs.every(v=>v.ipa.length)&&ipa.every(p=>pairs.some(v=>v.ipa.includes(p)))?pairs:null;
 }
-function wordCardNotation(w){
+function wordCardNotation(w,pos=''){
  const values=completeSpellings(w),head=values[0];
- const title=`<span class="word word-card-title">${head?loanSpellingHTML(w,head):notationHeadHTML(w)}</span>`;
+ const title=`<span class="word word-card-title">${head?loanSpellingHTML(w,head):notationHeadHTML(w)}</span>`+(pos?' '+pos:'');
  if(!head)return title;
  // Prefer the same regional reading as the detail heading. Source records
  // without a convertible spelling keep a single attested pronunciation.

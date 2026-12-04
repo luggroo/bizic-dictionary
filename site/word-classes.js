@@ -51,7 +51,7 @@ const WordClasses=(()=>{
     {id:'phrase.verb',zh:'动词短语',en:'Verb phrase'},
     {id:'phrase.subject_predicate',zh:'主谓短语',en:'Subject–predicate phrase'},
     {id:'phrase.quantity',zh:'不定量表达',en:'Indefinite quantity expression'}]},
-   {id:'property',zh:'性质词（动／形待定）',en:'Property word (verb/adjective undetermined)'},
+   {id:'property',zh:'性质词（动／形待定）',en:'Property word (verb/adjective undetermined)',shortZh:'性质词',shortEn:'Property word'},
    {id:'unclassified',zh:'词性未定',en:'Unclassified'}]}
  ];
  const byId=new Map(),parent=new Map(),order=new Map();
@@ -217,7 +217,7 @@ const WordClasses=(()=>{
    let result='<select data-filter="pos" aria-label="词性 / Part of speech"><option value="">全部词性 / All parts of speech</option>';
    function option(n,depth){
      if(!count(n.id))return '';
-     const title=(depth?'　↳ ':'')+n.zh+' / '+n.en;
+     const title=(depth?'　↳ ':'')+(n.shortZh||n.zh)+' / '+(n.shortEn||n.en);
      let out='<option value="'+escape(n.id)+'"'+(chosen===n.id?' selected':'')+'>'+escape(title)+'</option>';
      for(const child of n.children||[])out+=option(child,depth+1);
      return out;

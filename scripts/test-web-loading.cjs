@@ -43,7 +43,7 @@ const server=http.createServer((req,res)=>{
    const ids=()=>cards.evaluateAll(rows=>rows.map(row=>row.dataset.open));
    const checkDiscovery=async()=>{
     assert.equal(new Set(await ids()).size,12);
-    for(const kind of ['longshan','yangchao','wanmipo']){
+    for(const kind of ['longshan','yangchao','wanmipo','south']){
      assert(await cards.locator('.variety-'+kind).count()>=2,'discovery quota for '+kind);
     }
    };
@@ -75,10 +75,26 @@ const server=http.createServer((req,res)=>{
    await cards.first().waitFor();
    const white=cards.filter({hasText:'ǎsǐ'}).first();
    await white.waitFor();
+   const property=white.locator('[data-pos-inline="property"]');
+   assert.equal(await property.innerText(),'性质词');
+   assert.equal(await p.locator('select[data-filter="pos"] option[value="property"]').textContent(),'性质词 / Property word');
+   const [headBaseline,posBaseline]=await property.evaluate(label=>{
+    const head=label.closest('.word-card-heading').querySelector('.word-card-title');
+    return [head,label].map(node=>{
+     const marker=document.createElement('span');
+     marker.style.cssText='display:inline-block;width:0;height:0';
+     node.append(marker);
+     const baseline=marker.getBoundingClientRect().bottom;
+     marker.remove();
+     return baseline;
+    });
+   });
+   assert.equal(headBaseline,posBaseline);
    assert.equal(await cards.locator('.word-card-heading').evaluateAll(rows=>rows.every(row=>row.querySelectorAll('.ipa-reading').length<=1)),true);
    const main=await white.locator('.ipa-reading').innerText();
    await white.locator('button').click();
    await p.waitForSelector('dialog[open] .entry-main-ipa');
+   assert.equal(await p.locator('dialog[open] [data-pos-class="property"]').innerText(),'性质词（动／形待定）');
    assert.equal(await p.locator('.entry-main-ipa .ipa-reading').innerText(),main);
    assert(await p.locator('.entry-readings .ipa-reading').count()>1);
    await p.locator('#close').click();
