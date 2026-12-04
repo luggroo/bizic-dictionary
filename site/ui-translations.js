@@ -3555,6 +3555,8 @@ Object.assign(UI_TRANSLATIONS,{
  "借自汉语「呱呱」，具体方言来源待核。": "Borrowed from Chinese 呱呱; the specific donor variety remains to be established.",
  "「瓜」部分（第 2 音节）借自汉语，具体方言来源待核。": "The 瓜 component (syllable 2) is borrowed from Chinese; the specific donor variety remains to be established.",
  "借自汉语「垮」，具体方言来源待核。": "Borrowed from Chinese 垮; the specific donor variety remains to be established.",
+ "可能借自湘语或西南官话「尽倒」。": "Possibly borrowed from Xiang or Southwestern Mandarin 尽倒.",
+ "可能借自西南官话或湘语。": "Possibly borrowed from Southwestern Mandarin or Xiang.",
  "借自汉语「官」，属早期借词。": "An early Chinese loan from 官.",
  "借自汉语「瓜」，具体方言来源待核。": "Borrowed from Chinese 瓜; the specific donor variety remains to be established.",
  "借自汉语「耍」，具体方言来源待核。": "Borrowed from Chinese 耍; the specific donor variety remains to be established.",

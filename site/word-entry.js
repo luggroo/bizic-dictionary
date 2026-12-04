@@ -92,7 +92,7 @@ function entryPronunciation(w,groups){
  const accent=w._display?.accent||(!isSouthernWord(w)?groups.map(g=>({text:spellingDisplay==='ye'?yeToAccent(g.text):g.text})):groups);
  const point=entryPoint(wordVarietyInfo(w).label);
  const main=entryRepresentative(accent[0]?.text,point);
- return main||groups[0]?.ipa[0]||'';
+ return main||groups[0]?.ipa?.[0]||'';
 }
 function entryHeadIPA(w,groups){
  const p=entryPronunciation(w,groups);

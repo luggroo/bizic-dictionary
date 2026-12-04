@@ -3,6 +3,22 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const read=n=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared',n+'.json.gz'))));
 const core=read('core');
+// The two rising transcriptions of dú share a headword. The low tone dǔ has its own sources.
+for(const [id,ye,ipa] of [['w639','duf',['tu²⁴','tu³⁵']],['stedt-rn-206013','dur',['tu²¹']]]){
+ const word=core.words.find(w=>w.id===id);
+ assert.deepEqual(word._display.ye.map(v=>v.text),[ye],id);
+ assert.deepEqual(word._ipa,ipa,id);
+}
+// A shared gloss must not collapse Ye f and r in any syllable.
+for(const word of core.words){
+ const seen=new Map();
+ for(const {text} of word._display.ye||[]){
+  const form=text.replace(/[ ’'-]/gu,'');
+  const key=form.replace(/[fr]/g,'#');
+  if(seen.has(key))assert.equal(form,seen.get(key),word.id+' has conflicting f/r readings');
+  seen.set(key,form);
+ }
+}
 const salt=read('entries/stedt-rn-288774');
 assert.equal(core.wordAliases['stedt-rn-348156'],salt.id,'Longshan salt variants resolve to one entry');
 const saltIPA=core.words.find(w=>w.id===salt.id)._ipa;

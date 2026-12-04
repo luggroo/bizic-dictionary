@@ -192,7 +192,14 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  for(const {note} of chiPeriod.decisions)for(const id of note.wordIds)if(!acceptedLater.has(id))assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' other 尺 tones are undated');
  // Check actual spelling boundaries in each regional display system. The
  // source text and IPA stay plain; only the rendered loan spans get markup.
+ const laoId='han-tujia-140-179401aabf4e39';
+ assert.equal(c.modernChineseLoanInfo(get(laoId)).scope,'whole');
  const shading=[
+  ['w4124','accent',['kuá'],[[]]],
+  ['w4124','ye',['kuaf'],[[]]],
+  ['yubao-60757-v-2317','ye',['kuaf kuaftix'],[[]]],
+  [laoId,'accent',['láo'],[['láo']]],
+  [laoId,'ye',['laof'],[['laof']]],
   ['w2611','accent',['yǔn'],[['yǔn']]],
   ['w2611','ye',['yunr'],[['yunr']]],
   ['yubao-60756-v-2525','accent',['bíniē'],[['bíniē']]],
@@ -252,7 +259,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   c.toneNote=n.text;assert(vm.runInContext('UI_TRANSLATIONS[toneNote]',c),decision.id+' English note');
  }
  for(const id of ['yubao-60756-v-2732','yubao-60823-v-2732','yubao-60824-v-2732'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'',id+' poison remains unlabelled');
- const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2996+3+3+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-componentReview.decisions.filter(d=>d.decision==='unclassified').length-chiPeriod.reclassifiedModernNoteIds.length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
+ const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2996+3+3+2+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-componentReview.decisions.filter(d=>d.decision==='unclassified').length-chiPeriod.reclassifiedModernNoteIds.length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
  const componentsFollowup=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-components-followup-2026-10-23.json'),'utf8'));
  for(const {note} of componentsFollowup.decisions){
   const w=get(note.wordIds[0]),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
@@ -287,6 +294,10 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  vm.runInContext("state.q='';state.searchLanguage=''",c);
  const unspecifiedNorthernDonors=new Set(['w1329','w5728','w61','yubao-60756-v-0521','yubao-60756-v-0740','yubao-60756-v-1857','yubao-60823-v-0425',...screening.decisions.filter(d=>d.note.donorVariety==='汉语（方言待核）').flatMap(d=>d.note.wordIds)]);
  const reviewedDonorVarieties=new Map([...rimeFollowup.decisions,...rimeFollowup.corrections,...hotcell.decisions,...hotcell.corrections,...unFollowup.decisions,...tableReview.decisions.filter(d=>d.note),...componentReview.decisions.filter(d=>d.note),...toneReview.decisions].filter(d=>d.note.id.startsWith('chinese-loan-')).map(d=>[d.note.id,d.note.donorVariety]));
+ reviewedDonorVarieties.set('chinese-loan-w1054','湘语或西南官话');
+ assert.equal(c.modernChineseLoanInfo(get('w1054')).scope,'whole');
+ assert.equal(c.editorialNotesFor(get('w1054')).find(n=>n.id==='chinese-loan-w1054').donor,'尽倒');
+ reviewedDonorVarieties.set('chinese-loan-'+laoId,'西南官话或湘语');
  for(const n of allNotes){c.note=n.text;assert(vm.runInContext('UI_TRANSLATIONS[note]',c),'English translation missing: '+n.id);assert(n.wordIds.every(id=>get(id)),n.id+' dangling word');for(const id of n.wordIds)if(c.wordVarietyInfo(get(id)).kind!=='south')assert.equal(n.donorVariety,reviewedDonorVarieties.get(n.id)||(unspecifiedNorthernDonors.has(id)?'汉语（方言待核）':'西南官话'),id+' northern donor variety');}
  for(const id of ['yubao-60824-v-2438','yubao-60824-v-0200','stedt-rn-289703'])assert(c.editorialNotesFor(get(id)).some(n=>n.donorVariety==='湘语'),id+' Xiang donor');
  // Exact Southern forms and source aliases receive the accepted donor; native

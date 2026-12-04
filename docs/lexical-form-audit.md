@@ -1,6 +1,6 @@
 # 词型分组审查记录
 
-135 个候选合并条目中，128 案拆分词型，7 案保留同族。137 条含跨词型并列记音的源记录形成 279 个限定读音范围的视图；原始记音、释义、来源标识和见证记录保持原样。全量词条由 **28,294** 个调整为 **28,307** 个，净增 **13** 个。
+初审时，135 个候选合并条目中，128 案拆分词型，7 案保留同族。137 条含跨词型并列记音的源记录形成 279 个限定读音范围的视图；原始记音、释义、来源标识和见证记录保持原样。全量词条由 **28,294** 个调整为 **28,307** 个，净增 **13** 个。
 
 逐案决定对应 [lexical-form-reviews.js](../site/lexical-form-reviews.js) 中的 `LEXICAL_FORM_REVIEWS`，两对共享词族对应 `LEXICAL_SHARED_FAMILIES`。原始证据来自 [dictionary.json.gz](../site/dictionary.json.gz) 的词条与 `attestations`，以及 [语保分片清单](../site/yubao-manifest.json) 所列调查记录。下列 ID 均可在这些源数据或来源见证中核对。`Tian 86`、`Sun H 91 ZMYY`、`Huang and Dai 92 TBL` 沿用 STEDT 的来源标识。
 
@@ -18,6 +18,10 @@
 | 未确定的跨案亲属同形关系 | 9 对，保持分立 |
 
 数量核对：272 个案内组替换 135 个原组增加 137 个条目；两对共享族减少 2 个条目；43 个既有同型近义组补并减少 43 个条目；追加拼写变体与同义条目核对再减少 79 个条目，合计净增 13 个。追加部分的四个审查族与 73 个语义子组存在一处共享关系，去重后为 76 个词义组。73 个语义子组对应 `LEXICAL_SPELLING_VARIANT_GROUPS`。
+
+## 2026 年 12 月 4 日复核
+
+龙山福石的叶氏拼音 f、r 分列。duf「毒」的 /tu²⁴/ 和 /tu³⁵/ 同属 f 调，dur /tu²¹/ 另列。初审统计保留在上表。下表第 34、86、93、100、108 案按本次复核更新，原 135 案中现有 129 案拆分，6 案保留同族。
 
 ## 分组依据与来源边界
 
@@ -81,7 +85,7 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 031 · 女儿； 女孩<br>`w302` | 拆分 | A：`biuf`<br>B：`axrexnif` | 高 | biuf 的 piu 与 axrexnif 的 a-ze-ni 分别有独立 Brassett 条目，前者单音节、后者三个成分，作为不同完整形式展示。 | `stedt-rn-288722`<br>`w302`<br>`w145` |
 | 032 · 小； 小的<br>`w2173` | 拆分 | A：`suanv` / `suanx`<br>B：`bifkuiv` / `bifkuix` | 高 | suanx/suanv 的 suan 与 bifkuix/bifkuiv 的 pi-khui 分别是单、双音节词形，两个独立 Brassett 条目及汉土词条支持分开。 | `stedt-rn-289206`<br>`w2173`<br>`han-tujia-595-6a2cd4e5d79f54` |
 | 033 · 容易； 易<br>`w2578` | 拆分 | A：`yifdiex` / `yifdef` / `yixdiex`<br>B：`songxhox` / `songvhuov` | 高 | yifdiex/yifdef/yixdiex 的 ji-te 与 songxhox/songvhuov 的 sũ-xo 分别有独立词条。保留各族内部调型差异，不能因“容易/轻松”释义近而合并。 | `stedt-rn-289278`<br>`w2578`<br>`w2142` |
-| 034 · 时间； 时候<br>`stedt-rn-383001` | 拆分 | A：`sirjier` / `sirjief`<br>B：`sirgar` / `sirgaf` | 中 | sirjier/sirjief 和 sirgar/sirgaf 共享 si，但第二成分分别 tɕie 与 ka。Brassett 独立记录 w2089“时节/period of time”和 w2079“时候/time”；不凭潜在腭化猜测合并。 | `stedt-rn-288498`<br>`stedt-rn-383001`<br>`w2079` |
+| 034 · 时间； 时候<br>`stedt-rn-383001` | 拆分 | A：`sirjier`<br>B：`sirgar`<br>C：`sirjief`<br>D：`sirgaf` | 中 | 按第二音节的声母和声调分列。原记录中的两读各归入相应的 f 调词条。 | `stedt-rn-288498`<br>`stedt-rn-383001`<br>`w2079` |
 | 035 · 禁止； 禁止助词<br>`stedt-rn-289387` | 拆分 | A：`tav` / `tax`<br>B：`taxdor` / `tavduor` | 高 | tax/tav 与 taxdor 分别是 tha 与 tha-to，STEDT 原文的长短两式应独立展示。原调值及禁止义保持原样。 | `stedt-rn-289387`<br>`stedt-rn-455073`<br>`han-tujia-33-2a4e06705c0c9d` |
 | 036 · 早上； 早晨<br>`stedt-rn-288533` | 保留同族 | A：`zaovguxdiex` / `zaoxguxdiex` / `zaovguvdev` / `zaoxgongxdiex` | 高 | STEDT 同条两读 tsau⁵⁵ku⁵⁵te⁵⁵ 与 tsau⁵⁵kũ⁵⁵te⁵⁵ 仅第二音节鼻化有别；B 的 koŋ 另有独立来源。音节数、成分顺序和语义一致，属于鼻化/鼻尾变体，原 A、B 合为一组。 | `stedt-rn-288533`<br>`w2643` |
 | 037 · 亲戚； 亲属<br>`stedt-rn-357718` | 拆分 | A：`zoxnir` / `zovnir` / `zuovnir` / `zofnir`<br>B：`zoxnirmuxnir` / `zuovnirmuvnir` | 高 | zoxnirmuxnir 在 tso-ni 后增加 mu-ni 两音节，与 zofnir/zoxnir 的短式构形不同；Brassett 另有长式词条，分开展示。短式内部声调差异保留。 | `stedt-rn-288728`<br>`stedt-rn-357718`<br>`w2769` |
@@ -138,7 +142,7 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 083 · 搅； 搅拌<br>`han-tujia-278-c928910bf8893c` | 保留同族 | AB：`afhxaf` / `afaf` / `afax` | 高 | 保留同族，有直接同一来源内部证据：汉土家 p21 拌的词头为 af af /a³⁵a³⁵/，同条例句拌菜却写 hav cev af hxaf；p278 搅/搅拌为 af hxaf，两式同为两音节。此处 ɣ 的有无不足以建立不同词型，更不是长短词或异根同义词。 | `han-tujia-278-c928910bf8893c` |
 | 084 · 萝卜； 芜菁<br>`han-tujia-353-f4719eb83cc7a8` | 保留同族 | AB：`lavbev` / `laxbex` / `laxbaix` | 中 | 保留同族（审慎）。Tian 86 rn288629 的 la-pai/la-pɨe 同为 la+p 的双音节结构，其余材料分别记 la-pe/la-pɘ/la-pɤ/la-pɯe，未见增删语素或词义对立证据。芜菁/萝卜的来源释义差异必须保留；不据此宣称二者植物学同一。 | `stedt-rn-288629`<br>`han-tujia-353-f4719eb83cc7a8` |
 | 085 · 平； 平坦（地形）<br>`w284` | 保留同族 | AB：`bixtiaox` / `bixtiex` / `bivtev` | 中 | 保留 bixtiaox/bixtiex/bivtev 为同族。Tian 86 rn289230 两式同为 pi-tʰV 双音节、同义；Brassett、语保与汉土家 p419 分别支持该韵母变体。没有增删成分。 | `stedt-rn-289230`<br>`w284` |
-| 086 · 蚯蚓； 曲蟮<br>`w1192` | 保留同族 | AB：`kuaixqixlax` / `kuaifqirlaf` / `kuaifqirlax` / `kuaifqixlax` / `kofqixlar` / `kuaifqirlar` | 中 | 保留同族（审慎）。Tian 86 rn288598 的 kʰuai-tɕʰi-la 与 kʰo-tɕʰi-la 都为三个相同辅音槽的音节，差异集中于首韵母与声调；其他来源均录对应长式，未见构词或意义对立。保留两读，不仅凭编辑距离另立词。 | `stedt-rn-288598`<br>`w1192` |
+| 086 · 蚯蚓； 曲蟮<br>`w1192` | 拆分 | AB：`kuaixqixlax` / `kuaifqirlaf` / `kuaifqirlax` / `kuaifqixlax` / `kofqixlar`<br>C：`kuaifqirlar` | 中 | 单列 stedt-rn-363610 所记的末音节 r 调读法。保留 stedt-rn-288598 的两种原读。 | `stedt-rn-288598`<br>`w1192` |
 | 087 · 懒； 怠惰<br>`w1290` | 拆分 | A：`langxpex` / `lanvper` / `langxper`<br>B：`langxpergaf` | 高 | lan-pʰe 与 lan-pʰe-ka 为短、长式；Tian 86 rn289297 明录实际额外 ka 音节。 | `stedt-rn-289297`<br>`w1290` |
 | 088 · 草； 饲草<br>`w2060` | 拆分 | A：`sir`<br>B：`sirkarcar` | 高 | sir 与 sir-kar-car 分为基本式及带 kar-car 的长式。Brassett w2060/w2092、STEDT rn453670 和Tian 86 rn288642 支持两个词型；si/sɿ 只在各自词型内部保留为来源发音记法。 | `stedt-rn-288642`<br>`w2060`<br>`w2092` |
 | 089 · 小米； 谷<br>`w2415` | 拆分 | A：`wuxsox`<br>B：`hxir` | 高 | ɣi 与 wu-so 为不同词干和音节结构；Tian 86 rn288618 同义并列不能据此当同词变体。 | `stedt-rn-288618`<br>`w2415`<br>`w951` |
@@ -150,14 +154,14 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | --- | --- | --- | --- | --- | --- |
 | 091 · 问； 询问<br>`stedt-rn-289096` | 拆分 | A：`sivhxer` / `sixhxer` / `sivhxier`<br>B：`sixlier` | 中 | si- 后分别为 ɣɨe/ɣɤ/ɣie 与 le/liɛ，Brassett w2087、w2106 独立收词，Tian 86 并列两式。汉土发问、问、询问等完整词形 siv hxier /si⁵³ ɣie²¹/ 归 A；hx 后 ie/e 与调尾 x/v 在 A 内视为变体，A、B 的第二音节声母仍有区别。 | `stedt-rn-289096`<br>`w2087`<br>`w2106`<br>`han-tujia-155-8d27abccbcbf08`<br>`han-tujia-564-512208d9b50194` |
 | 092 · 刮风； 风吹<br>`stedt-rn-412841` | 拆分 | A：`refsuv` / `refsux`<br>B：`refsuxsux` / `refsuv suv` | 高 | Tian 86 并列 ze³⁵su⁵⁵ 与 ze³⁵su⁵⁵ su⁵⁵，后一式新增完整 su 音节；汉土 p98 分词审查为 refsuv suv 名词—动词结构。两音节词与三音节构式分列。 | `stedt-rn-289159`<br>`stedt-rn-412841`<br>`stedt-rn-218406` |
-| 093 · 茶； 茶水<br>`han-tujia-66-89159c39b4f874` | 拆分 | A：`afcev` / `afcex` / `arcex`<br>B：`roxbux` | 高 | Tian 86 a³⁵tsʰe⁵⁵ 与 zo⁵⁵pu⁵⁵ 音段结构不同；汉土、Brassett 对 a-ce 族有独立佐证。分开同义词，保留 a-ce 族内部首音节调值/元音差异。 | `stedt-rn-288779`<br>`han-tujia-66-89159c39b4f874` |
+| 093 · 茶； 茶水<br>`han-tujia-66-89159c39b4f874` | 拆分 | A：`afcev` / `afcex`<br>B：`roxbux`<br>C：`arcex` | 高 | 首音节 af、ar 分列。afcev 与 afcex 保留 x/v 对应。roxbux 另列。 | `stedt-rn-288779`<br>`han-tujia-66-89159c39b4f874` |
 | 094 · 低； 矮<br>`w575` | 拆分 | A：`dix`<br>B：`dixgaxcar` | 高 | ti⁵⁵ 与 ti⁵⁵ka⁵⁵tsʰa²¹ 相差两个完整追加音节，不是单音节音值变化；与 草 sir/sirkarcar 同类，按短式/扩展式分列。 | `stedt-rn-289208`<br>`w575` |
 | 095 · 伯伯； 岳父<br>`w1099` | 拆分 | A：`karkir`<br>B：`nixkoxarbax` / `nifkuovarbav` | 高 | kʰa²¹kʰɨ²¹ 与 ni⁵⁵kʰo⁵⁵a²¹pa⁵⁵ 是不同称谓。岳父、姑父、伯伯须保留各来源实际释义，不据汉语词目互相转写两个词族的用义。 | `stedt-rn-288708`<br>`stedt-rn-288702`<br>`w1099`<br>`stedt-rn-453926` |
 | 096 · 蜻蜓； 蚂螂<br>`w1950` | 拆分 | A：`ruanxguxlixmarmax`<br>B：`ruanfbuflif` / `ruanfbuxlix` / `ruanfbufliv` | 高 | zuã⁵⁵ku⁵⁵li⁵⁵ma²¹ma⁵⁵ 与 zuã³⁵pu³⁵li³⁵ 的构成和音节数不同；第一式末有 ma-ma，第二式为三音节。共同义及共同首音节不足以视为同词异读。 | `stedt-rn-288581`<br>`w1950`<br>`han-tujia-441-563a78a039b01b` |
 | 097 · 针； 缝衣针<br>`stedt-rn-374728` | 保留同族 | AB：`anxngax` / `anvngav` / `angxngax` / `axngaix` | 中 | Tian 86 ã⁵⁵ŋa⁵⁵ 与 a⁵⁵ŋai⁵⁵ 保持同一双音节 a-ŋa 骨架，仅首元音鼻化和末元音单/双元音有别；Huang and Dai 92、Sun H 91、汉土和语保分别佐证两端。未发现新增构词成分或独立根证据，不据拼式距离拆词。 | `stedt-rn-288803`<br>`stedt-rn-374728` |
 | 098 · 斗笠； 斗篷<br>`stedt-rn-288752` | 拆分 | A：`nievtiv` / `niertif`<br>B：`dongxpongr` | 高 | ne²¹tʰi³⁵ 与 tũ⁵⁵pʰũ²¹ 是不同完整词形。斗笠/斗篷/披风/笠的中文释义按各证据保留，中文检索词重合不是同词依据。 | `stedt-rn-288752`<br>`han-tujia-138-d5e26dfbe34da5` |
 | 099 · 以后； 今后<br>`stedt-rn-455273` | 拆分 | A：`qirnief`<br>B：`taxniex` | 高 | tʰa⁵⁵ne⁵⁵ 与 tɕʰi²¹ne³⁵ 虽共享第二音节段音，第一音节实词部分不同；独立列 taxniex 与 qirnief，后者既有时间/空间用义保留。 | `stedt-rn-289373`<br>`stedt-rn-455273` |
-| 100 · 星星； 星<br>`stedt-rn-180207` | 拆分 | A：`sivrir` / `sixrir`<br>B：`sixrirburlir` / `sixrirbuflif` / `sixrixburlir` / `sivrirbuflif` | 高 | si⁵⁵zi²¹ 与 si⁵⁵zi²¹pu³⁵li³⁵ 是短式及含完整 pu-li 成分的扩展式；原 canonical 主记录是长式，原 ID 应继续指长式。 | `stedt-rn-288452`<br>`han-tujia-606-17260f0001fe31`<br>`stedt-rn-180207` |
+| 100 · 星星； 星<br>`stedt-rn-180207` | 拆分 | A：`sivrir` / `sixrir`<br>B：`sixrirburlir` / `sixrixburlir`<br>C：`sixrirbuflif` / `sivrirbuflif` | 高 | si⁵⁵zi²¹ 与 si⁵⁵zi²¹pu³⁵li³⁵ 是短式及含完整 pu-li 成分的扩展式；原 canonical 主记录是长式，原 ID 应继续指长式。 | `stedt-rn-288452`<br>`han-tujia-606-17260f0001fe31`<br>`stedt-rn-180207` |
 | 101 · 梨； 梨子<br>`han-tujia-329-bbab0af14ad976` | 拆分 | A：`bevlievsiv` / `bexliexsix`<br>B：`bexsix` | 高 | Tian 86 明列 pɨe⁵⁵le⁵⁵si⁵⁵ 与 pɨe⁵⁵si⁵⁵；完整 le 音节的有无应分列，无需猜测 le 具体语素义，保留长短式相关关系。 | `stedt-rn-288637`<br>`han-tujia-329-bbab0af14ad976` |
 | 102 · 李子； 李<br>`han-tujia-330-6415b7f9657b99` | 拆分 | A：`savlievsiv` / `saxliexsix`<br>B：`saxsix` | 高 | Tian 86 明列 sa⁵⁵le⁵⁵si⁵⁵ 与 sa⁵⁵si⁵⁵，汉土 p330、Brassett、语保佐证长式。完整 le 音节有无属于两种构词形式。 | `stedt-rn-288636`<br>`han-tujia-330-6415b7f9657b99` |
 | 103 · 青蛙； 蛙<br>`han-tujia-440-42fd5cb839f527` | 拆分 | A：`kavqierbar` / `kaxqierbar`<br>B：`kerqiexmar` | 中 | Tian 86 并列 kʰa⁵⁵tɕʰe²¹pa²¹ 与 kʰɨe²¹tɕʰe⁵⁵ma²¹；末段 pa/ma 和前两音节组合不同。无证据把 pa/ma 当同环境常规变音，分别保存两种形式。汉土四条 kavqierbar 同族。 | `stedt-rn-288571`<br>`han-tujia-440-42fd5cb839f527` |
@@ -165,7 +169,7 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 105 · 甜<br>`w2271` | 拆分 | A：`tianr`<br>B：`tianrcaxcax` | 高 | tʰiã²¹ 与 tʰiã²¹tsʰa⁵⁵tsʰa⁵⁵ 相差两个完整叠音成分，相关但不是同一裸词的读音变体。 | `stedt-rn-289287`<br>`w2271` |
 | 106 · 老人； 老头儿<br>`w4767` | 拆分 | A：`porpax`<br>B：`porpaxcix` | 高 | Brassett w4767 porpax 与 w4769 porpaxcix 独立记录；Tian 86 并列，长式多 tsʰi⁵⁵，按有无构词成分拆分。 | `stedt-rn-288658`<br>`w4767`<br>`w4769` |
 | 107 · 白天； 昼<br>`w5290` | 拆分 | A：`taixnier` / `taivnier`<br>B：`taixnierkuf` | 高 | tʰai⁵⁵ne²¹ 与 tʰai⁵⁵ne²¹kʰu³⁵ 有无完整 kʰu³⁵ 音节；保留同义关系及各地元音/调值，不把追加成分当音值变体。 | `stedt-rn-288532`<br>`w5290` |
-| 108 · 木匠<br>`stedt-rn-288666` | 拆分 | A：`mufjianx` / `mufjianf` / `murjianf`<br>B：`karzof` / `karzor` | 高 | kʰa²¹tso²¹ 与 mu³⁵tɕiã³⁵ 是两种 木匠 称谓；后者 Brassett、Sun H 91 佐证，前者语保佐证，按不同词干分列。 | `stedt-rn-288666`<br>`w1579`<br>`yubao-60757-v-0592` |
+| 108 · 木匠<br>`stedt-rn-288666` | 拆分 | A：`mufjianx` / `mufjianf`<br>B：`karzor`<br>C：`murjianf`<br>D：`karzof` | 高 | 按词干和 f、r 调分列。mufjianf 与 mufjianx 保留已审订的本调和变调关系。 | `stedt-rn-288666`<br>`w1579`<br>`yubao-60757-v-0592` |
 | 109 · 谷壳； 剥壳（原义未细分）<br>`stedt-rn-288782` | 拆分 | A：`kuovcuov` / `koxcox`<br>B：`pextaxkoxcox` | 高 | kʰo⁵⁵tsʰo⁵⁵ 与 pʰɨe⁵⁵tʰa⁵⁵kʰo⁵⁵tsʰo⁵⁵ 相差完整双音节限定成分；谷壳/糠/外稃等义保留来源范围，分开基本词与限定复合词。 | `stedt-rn-288782`<br>`han-tujia-174-acf221a8547b79` |
 | 110 · 第五<br>`stedt-rn-228198` | 拆分 | A：`difwux` / `difwuv`<br>B：`ongxdixguix` / `wongxdixguix` | 高 | ti³⁵wu⁵⁵ 与 ũ⁵⁵ti⁵⁵kuei⁵⁵ 是不同序数构式，音节数及成分次序不同；后者 ong/wong、元音鼻化等记法同族保留。 | `stedt-rn-289331`<br>`stedt-rn-228198`<br>`w1662` |
 | 111 · 爬； 匍匐<br>`han-tujia-423-9f698276877624` | 拆分 | A：`pivpav` / `pixpax`<br>B：`sixpix` | 高 | si⁵⁵pʰi⁵⁵ 与 pʰi⁵⁵pʰa⁵⁵ 是不同音节组合；汉土、Brassett 佐证 pʰi-pʰa，Tian 86 另列 si-pʰi，共有一个音节不足以合并。 | `stedt-rn-288982`<br>`han-tujia-423-9f698276877624` |
