@@ -53,6 +53,17 @@ const server=http.createServer((req,res)=>{
    await p.waitForSelector('.word-card-content[data-open="w2181"]');
    assert.equal(await p.locator('.word-card-content[data-open="w2181"] .variety-pill').count(),3);
    assert.equal(await p.locator('#word-results .sense-link').count(),0);
+   await p.locator('#query').fill('Ga');await p.locator('#query').press('Enter');
+   const links=p.locator('#word-results .sense-link');
+   await links.first().waitFor();
+   assert.equal(await links.count(),4);
+   assert.equal(await links.filter({hasText:'北部'}).count(),3);
+   const readings=(await links.allTextContents()).join(' ');
+   for(const form of ['gā','gá','gǎ','gà','ga /ka³³/'])assert(readings.includes(form),form);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   await p.locator('#query').fill('gá');await p.locator('#query').press('Enter');
+   assert.equal(await links.count(),1);
+   assert.match(await links.innerText(),/gá/);
    // A high-frequency loan-only class follows non-loan classes, even at a
    // higher Mandarin frequency. Check partial and variant flags separately.
    for(const [token,scope] of [['n:han-tujia-47-a66b06cb4e9dce','whole'],['n:w528','component'],['n:w16','mixed'],['n:w684','whole']]){
