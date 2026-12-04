@@ -360,15 +360,19 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
             <span id="speechLabel">朗读全文</span>
           </button>
         </div>
+        <div id="speechFile" hidden>
+          <a id="voiceSave" download><span id="speechName"></span><b>下载</b></a>
+          <audio id="voiceSpeechAudio" controls></audio>
+        </div>
+        <details id="voiceMore"><summary>上传音频与识别详情</summary>
+        <div class="voice-actions"><label class="voice-upload">上传音频<input id="voiceFile" type="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.ogg,.amr"></label><button id="voiceRun" type="button" hidden disabled>开始识别</button></div>
+        <audio id="voiceAudio" controls hidden></audio><div id="voiceResult" hidden><h3>识别结果</h3><p id="voiceRaw"></p><button id="voiceInsert" type="button">输入原始结果</button><h3>词库推荐</h3><div id="voiceMatches"></div></div>
+        </details>
         <div class="voice-line"><span id="voiceStatus" role="status">轻点或按住说话，最长 30 秒。</span>
           <button id="voiceUndo" hidden>撤销</button><button id="voiceCancel" hidden>取消</button>
           <button id="voiceRetry" hidden>重试</button>
         </div>
         <p id="voiceNotice">录音或朗读时，音频或文字将发送至 TujiaNLP。</p>
-        <details id="voiceMore"><summary>上传音频与识别详情</summary>
-        <div class="voice-actions"><label class="voice-upload">上传音频<input id="voiceFile" type="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.ogg,.amr"></label><button id="voiceRun" type="button" hidden disabled>开始识别</button></div>
-        <audio id="voiceAudio" controls hidden></audio><div id="voiceResult" hidden><h3>识别结果</h3><p id="voiceRaw"></p><button id="voiceInsert" type="button">输入原始结果</button><h3>词库推荐</h3><div id="voiceMatches"></div></div>
-        </details>
         <dl class="voice-credits">
           <div><dt>语音合成来源</dt><dd><a href="https://modelscope.cn/studios/TujiaNLP/tujia-tts-demo" target="_blank" rel="noopener noreferrer">TujiaNLP / tujia-tts-demo</a></dd></div>
           <div><dt>拼音转换</dt><dd><a href="https://pypi.org/project/tujia-nlp/0.4.0/" target="_blank" rel="noopener noreferrer">BaiBing / tujia-nlp</a></dd></div>
@@ -376,10 +380,6 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
           <div><dt>语音识别来源</dt><dd><a href="https://modelscope.cn/studios/TujiaNLP/tujia-asr-demo" target="_blank" rel="noopener noreferrer">TujiaNLP / tujia-asr-demo</a></dd></div>
           <div><dt>土家语模型项目</dt><dd><a href="https://github.com/ibaibing/tujia-llm" target="_blank" rel="noopener noreferrer">ibaibing / tujia-llm</a></dd></div>
         </dl>
-        <div id="speechFile" hidden>
-          <a id="voiceSave" download><span id="speechName"></span><b>下载</b></a>
-          <audio id="voiceSpeechAudio" controls></audio>
-        </div>
       </section><div id="formLookup" hidden></div>
       <div class="practice" inert data-wait-engine role="group" aria-label="试选候选词"><button id="showScene">试输整句</button><button id="tryPrefix">试选前三字</button><button id="tryNext">试点下个音节</button></div>
     </section>
@@ -412,4 +412,4 @@ body{background:transparent} main{padding:0!important}.workspace{display:block!i
   <h2 id="readForm"></h2><div id="readMeaning"></div><div id="readEdits"></div>
   <div id="readOutputs" class="outputMenu" role="group" aria-label="将这个词写成" hidden></div>
   <div class="readActions"><button id="readBack" type="button">返回候选</button><button id="readChoose" type="button">输入这个词</button></div>
-</dialog><script src="syllables.js?v=2"></script><script src="words.js"></script><script src="story-words.js"></script><script src="core-runtime.js?v=chinese-input-3"></script><script src="notepad.js?v=backspace-1"></script><script src="verb-endings.js"></script><script src="mandarin-readings.js?v=1"></script><script src="candidate-ranking.js?v=1"></script><script src="app.js?v=voice-4"></script><script src="ipa.js?v=candidate-colors-1"></script><script src="voice.js?v=voice-models-4"></script><script src="i18n.js?v=voice-4"></script></body></html>
+</dialog><script src="syllables.js?v=2"></script><script src="words.js"></script><script src="story-words.js"></script><script src="core-runtime.js?v=chinese-input-3"></script><script src="notepad.js?v=backspace-1"></script><script src="verb-endings.js"></script><script src="mandarin-readings.js?v=1"></script><script src="candidate-ranking.js?v=1"></script><script src="app.js?v=voice-4"></script><script src="ipa.js?v=candidate-colors-1"></script><script src="voice.js?v=voice-models-5"></script><script src="i18n.js?v=voice-5"></script></body></html>
