@@ -157,7 +157,7 @@ def build_reader(root, output):
         copy(name, REPO / 'offline' / name)
     copy('mobile-optional.js', SITE / 'mobile-optional.js')
 
-    for name in ('home', 'catalogue', 'history', 'corpus', 'corpus-search', 'corpus-index'):
+    for name in ('home', 'catalogue', 'history', 'notation-pairs', 'corpus', 'corpus-search', 'corpus-index'):
         copy('prepared/' + name + '.json.gz')
     copy('prepared/word-search.json.gz', root / 'prepared/offline-word-search.json.gz')
     for path in (root / 'prepared').glob('source-*.json.gz'):

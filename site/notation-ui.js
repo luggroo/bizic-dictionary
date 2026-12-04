@@ -384,7 +384,7 @@ function notationSourceTables(profile){
   html+=notationGuideTable('韵母',['原记音','本站拼写','条件／核对状态'],grouped.some(x=>x.kind==='韵母')?grouped.filter(x=>x.kind==='韵母').map(x=>[x.raw,x.target,x.condition||x.status||'']):Object.entries(rimes).map(([s,variants])=>[s,(variants||[]).join(' / '),'按本来源整音节验证']));
  }
  if(profile.kind==='brassett'||profile.kind==='ye'){
-  html+=notationGuideTable('声调',['原材料调类','Brassett 调类','叶式','调号'],Object.entries(profile.toneMap||{}).map(([s,d])=>[s,d.join('/'),d.map(x=>({1:'x',2:'f',3:'r',4:'v'}[x]||'待核')).join('/'),d.map(x=>({1:'ā',2:'á',3:'ǎ',4:'à'}[x]||'待核')).join('/')]));
+  html+=notationGuideTable('声调',['原材料调类','Brassett 调类','IPA','叶式','调号'],Object.entries(profile.toneMap||{}).map(([s,d])=>[s,d.join('/'),d.map(x=>NOTATION_CONFIG.tones[x]?.pitch||'待核').join('/'),d.map(x=>({1:'x',2:'f',3:'r',4:'v'}[x]||'待核')).join('/'),d.map(x=>({1:'ā',2:'á',3:'ǎ',4:'à'}[x]||'待核')).join('/')]));
  }else{
   html+=notationGuideTable('声调',['原材料调值','叶式','调号'],Object.entries(profile.toneMap||{}).map(([s,d])=>[s,d.map(x=>({1:'x',2:'f',3:'r',4:'v'}[x]||'待核')).join('/'),d.map(x=>({1:'ā',2:'á',3:'ǎ',4:'à'}[x]||'待核')).join('/')]));
  }
@@ -404,10 +404,12 @@ function notationGuide(){
  <details class="panel notation-section"><summary><h2>拼音与调查点</h2></summary><p>按调查点查看各份材料的声母、韵母和声调对应。龙山提供叶式拼音和调号拼音；保靖各点及泸溪分别列出各自的规则。原始 IPA 可在词条出处查看。</p><p>各调查点的调号拼音和叶式拼音都用 y 表示音节起首的 /j/、/ʑ/，以及元音起首的 /i/、/i…/。例如 /i/ → yi、/ie/ → ye、/ia/ → ya；yi、yin 保留 i。白话字沿用自己的拼写规则。</p><p>${W_INITIAL_RULES}</p></details>
  <details class="panel notation-section"><summary><h2>龙山</h2></summary><p>Brassett 2004、2006 共用一列拼音。各来源的原记音分别对照叶式与调号拼音。</p>
  <details><summary>Brassett 拼音与 IPA</summary>${notationSourceTables(get('1EkBQ1pph-C7zHYTg9wuraMsM7cgCwnfE'))}</details>
+ <p>《汉土家语词典》一列采用原书并列的叶式拼音和 IPA，主要反映坡脚话。原表标记存疑或无法对齐的读音见「数据核对」。</p>
+ <p><a href="/xu-ipa-site-mapping.md">《土家语语法标注文本》记音规则</a></p>
  ${notationMatrix('longshan')}</details>
  <details class="panel notation-section"><summary><h2>保靖 · 阳朝（仙仁）</h2></summary><p>仙仁：戴庆厦、田静（2005），经 Zhou 2020 引用；另列中国语保阳朝。</p>
  ${notationMatrix('yangchao')}</details>
- <details class="panel notation-section"><summary><h2>保靖 · 碗米坡</h2></summary><p>独立按照调查点的表层声调转写。33 与 31 在叶式中都写 r，但调号拼音中分别为不标调和 ǎ。</p>
+ <details class="panel notation-section"><summary><h2>保靖 · 碗米坡</h2></summary><p>《保靖县土家语实录》与中国语保碗米坡分别列出。语保调值 33 与 31 在叶式中都写 r，调号拼音分别为不标调和 ǎ。</p>
  ${notationSurveyTables('60823')}</details>
  <details class="panel notation-section"><summary><h2>泸溪 · 潭溪（南部）</h2></summary><p>南部独立使用调号拼音与白话字；保留浊音对立及原始 IPA。白话字用连字符分音节，c/ch、j、s 的字母合并并不证明语音互补分布。</p>
  ${notationGuideTable('声母',['来源 IPA','调号拼音','白话字'],Object.entries(SOUTH_ONSETS).filter(([k])=>k).sort((a,b)=>southernOnsetOrder(a)-southernOnsetOrder(b)||a[0].localeCompare(b[0],'en')).map(([k,v])=>[k,...v]))}
