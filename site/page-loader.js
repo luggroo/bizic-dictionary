@@ -102,7 +102,7 @@ const SitePages=(()=>{
     parts.add(first?'word-search-first':'word-search');
    }
    if(view==='grammar')modules.add('grammar');
-   if(view==='notation'){modules.add('dictionary');modules.add('catalogue');parts.add('word-search');parts.add('history');}
+   if(view==='notation'){modules.add('catalogue');parts.add('notation-pairs');}
    if(view==='sources'){modules.add('catalogue');parts.add('catalogue');}
    if(view==='corpus'){modules.add('corpus');parts.add('corpus-index');if(next.q&&['home','corpus'].includes(next.view))parts.add('corpus-search');}
    if(view==='history'){modules.add('history');parts.add('history');}

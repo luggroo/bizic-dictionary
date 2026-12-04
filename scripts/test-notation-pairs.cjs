@@ -27,6 +27,21 @@ for(const f of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','sout
  assert.equal(report['yubao-60823'].records,2990);
  assert.equal(report['zhou-fx'].records,370);
  assert.equal(report['zhou-xr'].records,342);
+ const tianNorth=report['stedt-cb523fc3dc:north'];
+ const pojiao=report['129i49OLgzuSONFwWnK20mUjMJ5vH86FF'];
+ const shilu=report['1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ'];
+ assert.equal(tianNorth.records,1089);
+ assert.deepEqual(tianNorth.tones['r|ǎ'],['21']);
+ assert.equal(pojiao.records,22627);
+ assert(pojiao.stored>50000);
+ assert.deepEqual(pojiao.tones['f|á'],['35']);
+ assert.deepEqual(pojiao.tones['r|ǎ'],['21']);
+ assert.deepEqual(new Set(pojiao.tones['v|à']),new Set(['53','55']));
+ assert(pojiao.unresolved.some(row=>row.reason==='原词表标记存疑'));
+ assert.equal(shilu.records,3200);
+ assert(shilu.stored>10000);
+ assert.deepEqual(shilu.tones['r|ǎ'],['21']);
+ assert.deepEqual(report['yubao-60823'].tones['r|a'],['33']);
  assert.deepEqual(report['zhou-xr'].tones['r|ǎ'],['33']);
  assert.deepEqual(report['zhou-xr'].tones['v|à'],['54']);
  assert.deepEqual(report['yubao-60757'].tones['v|à'],['53']);
@@ -50,6 +65,12 @@ for(const f of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','sout
  assert.equal((yangHtml.match(/class="np-split-host"/g)||[]).length,2);
  assert.equal((wanHtml.match(/class="np-split-host"/g)||[]).length,2);
  assert(!longHtml.includes('class="np-split-host"'));
+ // The deployed route has no raw word attestations or unmerged comparison rows.
+ // Its own prepared payload must preserve all source columns and their examples.
+ context.prepared={notationPairs:JSON.parse(vm.runInContext('JSON.stringify(packNotationPairs(D))',context))};
+ assert.equal(vm.runInContext("notationPairTables('longshan',prepared)",context),longHtml);
+ assert.equal(vm.runInContext("notationPairTables('wanmipo',prepared)",context),wanHtml);
+ assert(vm.runInContext("npCell('129i49OLgzuSONFwWnK20mUjMJ5vH86FF','tone','v|à',prepared).some(cell=>cell.examples.some(e=>e.raw&&e.locator))",context));
  assert(vm.runInContext("notationGuide()",context).includes('np-guide-split'));
 
  assert.equal(vm.runInContext("npIPASyllables('ȵie55')[0].onset",context),'ȵ');

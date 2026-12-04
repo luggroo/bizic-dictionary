@@ -10,14 +10,30 @@ const NOTATION_PAIR_SOURCES = {
  'stedt-7fd6565400':{title:'Sun 1991'},
  'stedt-610ab69a37':{title:'Huang & Dai 1992'},
  'stedt-24cc5bbb03':{title:'Chen 1986'},
+ 'stedt-cb523fc3dc:north':{title:'田德生等 1986（北部）',source:'stedt-cb523fc3dc',dialect:'北部'},
  'yubao-60757':{title:'中国语保\n龙山'},
+ '129i49OLgzuSONFwWnK20mUjMJ5vH86FF':{title:'田禹顺、田辉 2021（坡脚）',printedSpelling:true},
  'yubao-60756':{title:'中国语保\n阳朝'},
- 'yubao-60823':{title:'中国语保\n碗米坡'}
+ 'yubao-60823':{title:'中国语保\n碗米坡'},
+ '1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ':{title:'《保靖县土家语实录》',storedProfile:'baojing-shilu'}
 };
 const NP_ORDER=['b','p','m','f','w','d','t','n','l','z','c','s','r','j','q','x','y','g','k','h','hx','ng',''];
-const NP_IPA_ONSETS=['tɕʰ','tsʰ','pʰ','tʰ','kʰ','dʑ','dz','tɕ','ts','ȵ','ɲ̟','ɲ','ŋ','ʑ','ɣ','ɸ','p','t','k','m','n','l','s','z','ɕ','x','j','w','b','d','g','ʔ','h'];
+const NP_IPA_ONSETS=['tɕʰ','tsʰ','pʰ','tʰ','kʰ','dʑ','dz','tɕ','ts','ȵ','ɲ̟','ɲ','ŋ','ʑ','ɣ','ɸ','p','t','k','m','n','l','s','z','ɕ','x','j','w','b','d','g','ʔ','h','f'];
 const NP_SPELLING_ONSETS=['hx','ng','zh','ch','sh','b','p','m','f','d','t','n','l','z','c','s','r','j','q','x','y','g','k','h','w'];
 const NP_TONE_LETTERS={x:'1',f:'2',r:'3',v:'4'};
+const NP_BOOK_TONES={55:'xv',53:'vx',35:'f',21:'r'};
+const NP_SHILU_TONES={55:'x',53:'v',35:'f',21:'r'};
+function npBookPair(unit,out){
+ // The book uses n and l in both columns. It also has some vowel-initial
+ // IPA where the spelling supplies a glide. Keep the printed notation.
+ const onset=out.onset==='hx'?'hh':out.onset;
+ if(!/^[aeiouə]+[nŋ]?$/u.test(unit.rime))return false;
+ if(onset==='n'||onset==='l')return unit.onset==='n'||unit.onset==='l';
+ if(!unit.onset&&onset==='y')return unit.rime.startsWith('i');
+ if(!unit.onset&&onset==='w')return unit.rime.startsWith('u');
+ return NOTATION_CONFIG.onsets[onset]===unit.onset;
+}
+const NP_KINDS=['onset','rime','tone'];
 const NP_CACHE=new WeakMap();
 // Explicit source-table supplements. They are labelled separately from word pairs.
 // These entries do not draw from the converter's generic accepted-input dictionary.
@@ -77,7 +93,7 @@ function npCanonicalPair(out,pid){
   accent:accentSyllable(core,NP_TONE_LETTERS[out.tone]),sourceSpelling:out.text};
 }
 function npNormalize(raw){
- return normalizeIPAAspiration(plainTones(raw).normalize('NFC').replaceAll('ɡ','g').replaceAll('ɑ','a')
+ return normalizeIPAAspiration(plainTones(raw).normalize('NFC').replaceAll('ʻ','ʰ').replaceAll('ɡ','g').replaceAll('ɑ','a')
  .replaceAll('ʦ','ts').replaceAll('ʨ','tɕ').replaceAll('ʣ','dz').replaceAll('ʥ','dʑ')
  .replaceAll('t͡s','ts').replaceAll('t͡ɕ','tɕ')
  .replaceAll('d͡z','dz').replaceAll('d͡ʑ','dʑ'));
@@ -88,28 +104,30 @@ function npIPASyllables(raw){
   return {text:m[0],core:m[1],onset,rime:m[1].slice(onset.length),tone:m[2]};
  });
 }
-function npSpellingSyllables(text){
+function npSpellingSyllables(text,tones){
  if(/[⟦⟧□]/.test(text))return [];
  const result=[];
  // Parse to the end of each chunk: final r in er/ier/uer is not a tone letter.
  for(const chunk of String(text).toLowerCase().match(/[a-züê]+/g)||[]){
   const memo=new Map();
-  function parse(start){
-   if(start===chunk.length)return [[]];if(memo.has(start))return memo.get(start);
+  function parse(start,position){
+   if(start===chunk.length)return [[]];
+   const key=start+'|'+(tones?position:0);
+   if(memo.has(key))return memo.get(key);
    const alternatives=[];
    for(let end=start+1;end<chunk.length;end++){
-    const tone=chunk[end];if(!Object.hasOwn(NP_TONE_LETTERS,tone))continue;
+    const tone=chunk[end];if(!Object.hasOwn(NP_TONE_LETTERS,tone)||(tones&&!tones[position]?.includes(tone)))continue;
     const core=chunk.slice(start,end),onset=NP_SPELLING_ONSETS.find(o=>core.startsWith(o))||'',rime=core.slice(onset.length);
     if(!/^[aeiouüê]+(?:ng|n|r)?$/.test(rime))continue;
-    for(const rest of parse(end+1)){
+    for(const rest of parse(end+1,position+1)){
      alternatives.push([{text:core+tone,core,onset,rime,tone},...rest]);
      if(alternatives.length>1)break;
     }
     if(alternatives.length>1)break;
    }
-   memo.set(start,alternatives);return alternatives;
+   memo.set(key,alternatives);return alternatives;
   }
-  const parsed=parse(0);if(parsed.length!==1)return [];result.push(...parsed[0]);
+  const parsed=parse(0,result.length);if(parsed.length!==1)return [];result.push(...parsed[0]);
  }
  return result;
 }
@@ -122,17 +140,21 @@ function npRecords(data,pid){
   for(const row of originals){
    if(row.dataset!=='原始比较表 · all syllables'||!row.reflexes?.[source.point])continue;
    const id=row.id+':'+source.point;if(seen.has(id))continue;seen.add(id);
-   records.push({id,raw:String(row.reflexes[source.point]),gloss:row.zh||row.en||'',locator:row.locator+' · '+source.point,source:row.source,stored:[],linked:[]});
+   records.push({id,raw:String(row.reflexes[source.point]),gloss:row.zh||row.en||'',locator:row.locator+' · '+source.point,stored:[],linked:[]});
   }
   return records;
  }
  for(const word of data.words||[]){
   for(const a of word.attestations||[]){
-   if(a.source!==pid||a.dialect==='南部'||seen.has(a.id))continue;seen.add(a.id);
+   if(a.source!==(source.source||pid)||(source.dialect?a.dialect!==source.dialect:a.dialect==='南部')||seen.has(a.id))continue;
    // Only pairs attached to this same observation are eligible.
-   const stored=(word.notations?.ye||[]).filter(v=>v.attestationIds?.includes(a.id)&&(!v.profile||v.profile===pid));
+   const stored=source.printedSpelling?[{text:a.term.replace(/(?<=[aeiouüê])\s+(?=[xfrv](?![a-z]))/gi,''),method:'source'}]:
+    (word.notations?.ye||[]).filter(v=>v.attestationIds?.includes(a.id)&&(!v.profile||v.profile===(source.storedProfile||pid)));
+   if(source.storedProfile&&!stored.length)continue;
+   seen.add(a.id);
    const linked=(word.notations?.ye||[]).filter(v=>!stored.includes(v)&&['source','source-normalized','user-reviewed','derived'].includes(v.method));
-   records.push({id:a.id,wordId:word.id,raw:a.term,gloss:a.zh||word.zh||a.en||'',locator:a.locator||'',source:a.source,stored,linked});
+   records.push({id:a.id,raw:source.printedSpelling?a.originalIPA||'':a.term,gloss:a.zh||word.zh||a.en||'',
+    locator:a.locator||'',uncertain:source.printedSpelling&&a.dictionarySource?.hasSic,stored,linked});
   }
  }
  return records;
@@ -147,38 +169,53 @@ function npConvertUnit(unit,pid){
  return {outputs,reason:r.partial?'部分转写':''};
 }
 function npIndexSource(data,pid){
+ const source=NOTATION_PAIR_SOURCES[pid];
  const records=npRecords(data,pid),index={pid,records:records.length,syllables:0,paired:0,stored:0,linked:0,generated:0,onset:new Map(),rime:new Map(),tone:new Map(),unresolved:[]};
- function add(kind,key,value,unit,out,record,position){
+ function add(kind,key,value,unit,out,record){
   if(!index[kind].has(key))index[kind].set(key,new Map());
   const cells=index[kind].get(key);value=npSymbol(value);
   if(!cells.has(value))cells.set(value,{value,count:0,onsets:new Set(),examples:[],basis:'pairs'});
   const cell=cells.get(value);cell.count++;cell.onsets.add(npSymbol(unit.onset));
-  if(cell.examples.length<8)cell.examples.push({recordId:record.id,wordId:record.wordId,raw:record.raw,gloss:record.gloss,locator:record.locator,source:record.source,ipa:phon(unit.text),spelling:out.text,accent:out.accent||accentSyllable(out.core,NP_TONE_LETTERS[out.tone]),method:out.method,position});
+  if(cell.examples.length<8)cell.examples.push({recordId:record.id,raw:record.raw,gloss:record.gloss,locator:record.locator,ipa:phon(unit.text),spelling:out.text,accent:out.accent||accentSyllable(out.core,NP_TONE_LETTERS[out.tone]),method:out.method});
  }
  for(const record of records){
-  const units=npIPASyllables(pid==='yubao-60823'?surveyIPA(record.raw,'60823'):record.raw);index.syllables+=units.length;
-  const stored=record.stored.map(v=>({parts:npSpellingSyllables(v.text),method:v.method})).filter(v=>v.parts.length===units.length);
+  // The 2021 dictionary occasionally spaces the onset from its rime (e.g. ɣ ie²¹).
+  const raw=source.printedSpelling?record.raw.replace(/(?<=[\p{L}\p{M}])\s+(?=[\p{L}0-9¹²³⁴⁵])/gu,''):record.raw;
+  const units=npIPASyllables(pid==='yubao-60823'?surveyIPA(raw,'60823'):raw);index.syllables+=units.length;
+  const tones=source.printedSpelling?NP_BOOK_TONES:source.storedProfile?NP_SHILU_TONES:null;
+  const expected=tones&&units.map(unit=>tones[unit.tone]);
+  const stored=record.uncertain?[]:record.stored.map(v=>({
+   parts:npSpellingSyllables(v.text,expected),method:v.method
+  })).filter(v=>v.parts.length===units.length);
   const linked=(record.linked||[]).map(v=>({parts:npSpellingSyllables(v.text),profile:v.profile})).filter(v=>v.parts.length===units.length);
+  const unresolved=(unit,candidates,reason)=>index.unresolved.push({id:record.id,raw:record.raw,gloss:record.gloss,locator:record.locator,
+   syllable:unit?phon(unit.text):'',candidates,reason});
+  if(!units.length)unresolved(null,[],'原记音与拼写无法逐音节对应');
   units.forEach((unit,position)=>{
    let outputs,reason='';
    if(stored.length)outputs=stored.map(v=>({...v.parts[position],method:'stored:'+v.method}));
    else {
-    const converted=npConvertUnit(unit,pid);outputs=converted.outputs;reason=converted.reason;
+    const converted=source.printedSpelling||source.storedProfile?
+     {outputs:[],reason:record.uncertain?'原词表标记存疑':'原记音与拼写无法逐音节对应'}:npConvertUnit(unit,pid);
+    outputs=converted.outputs;reason=converted.reason;
     // A pre-existing same-entry spelling may select one compatible candidate.
     // It may not create a new sound correspondence or override a conflicting tone.
     const supported=linked.map(v=>({...v.parts[position],method:'entry-linked:'+v.profile})).filter(v=>outputs.some(o=>o.text===v.text));
     if(new Set(supported.map(v=>v.text)).size===1)outputs=[supported[0]];
    }
    outputs=outputs.map(out=>npCanonicalPair(out,pid));
+   if(source.printedSpelling&&outputs.length&&!npBookPair(unit,outputs[0])){
+    unresolved(unit,[],'原记音与拼写无法逐音节对应');return;
+   }
    const cores=[...new Set(outputs.map(o=>o.core))];
-   if(cores.length!==1){index.unresolved.push({id:record.id,raw:record.raw,gloss:record.gloss,syllable:phon(unit.text),candidates:[...new Set(outputs.map(o=>o.text))],reason:reason||'多种拼写'});return;}
+   if(cores.length!==1){unresolved(unit,[...new Set(outputs.map(o=>o.text))],reason||'多种拼写');return;}
    const out=outputs[0];index.paired++;if(out.method.startsWith('stored:'))index.stored++;else if(out.method.startsWith('entry-linked:'))index.linked++;else index.generated++;
-   add('onset',out.onset,unit.onset,unit,out,record,position);
-   add('rime',out.rime,unit.rime,unit,out,record,position);
+   add('onset',out.onset,unit.onset,unit,out,record);
+   add('rime',out.rime,unit.rime,unit,out,record);
    if(new Set(outputs.map(o=>o.tone)).size===1){
         const unmarked=pid==='yubao-60823'&&unit.tone==='33';
     const key=out.tone+'|'+(unmarked?'a':accentSyllable('a',NP_TONE_LETTERS[out.tone]));
-    add('tone',key,unit.tone,unit,out,record,position);
+    add('tone',key,unit.tone,unit,out,record);
    }
   });
  }
@@ -186,8 +223,17 @@ function npIndexSource(data,pid){
 }
 function notationPairAudit(data=D){
  if(NP_CACHE.has(data))return NP_CACHE.get(data);
- const sources=new Map(Object.keys(NOTATION_PAIR_SOURCES).map(pid=>[pid,npIndexSource(data,pid)]));
+ const sources=new Map(data.notationPairs?data.notationPairs.map(([pid,index])=>[pid,{
+  ...index,...Object.fromEntries(NP_KINDS.map(kind=>[kind,new Map(index[kind].map(([key,cells])=>[key,new Map(cells.map(cell=>[cell.value,cell]))]))]))
+ }]):Object.keys(NOTATION_PAIR_SOURCES).map(pid=>[pid,npIndexSource(data,pid)]));
  const result={sources};NP_CACHE.set(data,result);return result;
+}
+function packNotationPairs(data){
+ return [...notationPairAudit(data).sources].map(([pid,index])=>[pid,{
+  ...index,...Object.fromEntries(NP_KINDS.map(kind=>[kind,[...index[kind]].map(([key,cells])=>[key,
+   [...cells.values()].map(cell=>({...cell,onsets:[...cell.onsets]}))
+  ])]))
+ }]);
 }
 function npCell(pid,kind,key,data=D){
  const index=notationPairAudit(data).sources.get(pid);
@@ -244,7 +290,8 @@ function npTable(title,ids,kind,data,brassett){
 }
 function notationPairTables(place,data=D){
  const isYang=place==='yangchao',isWan=place==='wanmipo';
- const ids=isWan?['yubao-60823']:isYang?['zhou-xr','yubao-60756']:['zhou-ts','zhou-fx','stedt-7fd6565400','stedt-610ab69a37','stedt-24cc5bbb03','yubao-60757'];
+ const ids=isWan?['1oNGfCaarlgK3SAIf0Ga16fdluFNoawBZ','yubao-60823']:isYang?['zhou-xr','yubao-60756']:
+  ['zhou-ts','zhou-fx','stedt-7fd6565400','stedt-610ab69a37','stedt-24cc5bbb03','stedt-cb523fc3dc:north','yubao-60757','129i49OLgzuSONFwWnK20mUjMJ5vH86FF'];
  const notes=isWan?'<p>33 写 r，调号不标；31 也写 r，调号写 ǎ。</p>':isYang?
  '<p>¹ 仙仁 e、ɯe、ɯɛ、ɯə、ə，以及 ie、iɛ 的分布见 Zhou 2020 表1-10～1-12；表内保留实际配对的记号。² 仙仁 i 的条件读音包括软腭音后的 ɯ、齿音后的 ɿ。³ 语保阳朝 e 一般转 ei；腭音后的 e／ɛ 按整音节写 jie、qie、xie、ye。仙仁 33→r、54→v、55→x。</p>':
  '<p>¹ Zhang 的 i 行为 i／ei。软腭音后的 ei 转 i；零声母 ei 按整音节写 hxi。² Zhang 的 e 在 t、tʰ、l 及腭音后转 ie，其他环境转 e；原文 ie 保留。³ 未发现前后鼻音对立的资料统一写 an；龙山语保有 lan⁵⁵（现在）与 laŋ⁵⁵（火种），分别写 an 与 ang。Brassett 原书的 ang 记号保留在原拼音列。⁴ TS 列保留来源记音。本站 Brassett 拼音转 IPA 时，c/g/h/hh/k/r/s/z 后的独立韵母 i 写 ɨ。</p>';
@@ -265,12 +312,12 @@ function npShowEvidence(pid,kind,key){
  saveNavigationPosition();
  let body='';
  if(kind==='unresolved'){
-  body=mappingTable('多解／未解析',['原词形','音节','释义','候选／原因'],index.unresolved.map(r=>[r.raw,r.syllable,r.gloss,r.candidates.join(' / ')||r.reason]));
+  body=mappingTable('多解／未解析',['原词形','音节','释义','候选／原因','记录／出处'],index.unresolved.map(r=>[r.raw,r.syllable,r.gloss,r.candidates.join(' / ')||r.reason,[r.id,r.locator].filter(Boolean).join(' · ')]));
  }else{
   const cells=npCell(pid,kind,key);
   body=`<h2>${E(key.replace('|',' · ')||'∅')}</h2>`+cells.map(cell=>{
    if(cell.basis==='source-table')return `<h3>${E(cell.value)}</h3><p>${E(cell.reference)}</p><p class="tiny">音系表项目；当前词条未提供实例。</p>`;
-   return `<h3>${E(cell.value||'∅')} <small>· ${cell.count} 个音节</small></h3><p class="tiny">声母环境：${E([...cell.onsets].map(x=>x||'∅').join('、'))}</p>`+mappingTable('例词',['原记音','叶式拼音','调号拼音','词义','记录／出处'],cell.examples.map(e=>[e.ipa,e.spelling,e.accent,e.gloss,e.recordId+' · '+e.locator]))+`<p class="tiny">${cell.examples.some(e=>e.method.startsWith('stored:'))?'记音与拼写来自同一条来源记录。':cell.examples.some(e=>e.method.startsWith('entry-linked:'))?'拼写参照同一词条的其他记录。':'拼音由本站转写。'}原记音见上表。</p>`;
+   return `<h3>${E(cell.value||'∅')} <small>· ${cell.count} 个音节</small></h3><p class="tiny">声母环境：${E([...cell.onsets].map(x=>x||'∅').join('、'))}</p>`+mappingTable('例词',['原词形','音节','叶式拼音','调号拼音','词义','记录／出处'],cell.examples.map(e=>[e.raw,e.ipa,e.spelling,e.accent,e.gloss,e.recordId+' · '+e.locator]))+`<p class="tiny">${cell.examples.every(e=>e.method==='stored:source')?'记音与拼写来自同一条来源记录。':cell.examples.some(e=>e.method.startsWith('entry-linked:'))?'拼写参照同一词条的其他记录。':'拼音由本站转写。'}</p>`;
   }).join('');
  }
  document.querySelector('#detail-label').textContent=label.replace(/\n/g,' · ');

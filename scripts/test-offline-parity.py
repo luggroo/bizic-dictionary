@@ -58,7 +58,7 @@ def check(site, archive):
 
         # Assert full dataset and field equality, including verbatim attestations,
         # loan scopes, glosses, location data, citations and both language editions' notes.
-        for name in ('home','history','catalogue','corpus-index','corpus-search','corpus'):
+        for name in ('home','history','notation-pairs','catalogue','corpus-index','corpus-search','corpus'):
             expected = production(name)
             if android and name == 'catalogue':
                 for row in [*expected['sources'], *expected['sourceVariants']]:

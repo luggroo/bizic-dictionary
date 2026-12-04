@@ -98,10 +98,12 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  fs.rmSync(path.join(compiled,'corpus-entries'),{recursive:true,force:true});fs.mkdirSync(path.join(compiled,'corpus-entries'));
  for(const c of core.corpus){if(!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(c.id))throw Error('Invalid corpus ID: '+c.id);write('corpus-entries/'+c.id,c);}
  write('history',{reconstructions:core.reconstructions});
+ const notationPairs=ctx.packNotationPairs(data);
+ write('notation-pairs',notationPairs);
  ctx.data=data;vm.runInContext('D=data;',ctx);
  // Loan scopes and precomputed spellings live in coreWords, not data.words.
  // Include them so returning readers request the refreshed prepared payload.
- const version=crypto.createHash('sha256').update(JSON.stringify(core)).update(JSON.stringify(data)).update(JSON.stringify(wordIndex)).update(JSON.stringify(wordBatches)).update(JSON.stringify(corpusIndex)).update(JSON.stringify(corpusSearch)).update(entryHash.digest()).digest('hex').slice(0,16);
+ const version=crypto.createHash('sha256').update(JSON.stringify(core)).update(JSON.stringify(data)).update(JSON.stringify(wordIndex)).update(JSON.stringify(wordBatches)).update(JSON.stringify(corpusIndex)).update(JSON.stringify(corpusSearch)).update(JSON.stringify(notationPairs)).update(entryHash.digest()).digest('hex').slice(0,16);
  const index=path.join(root,'index.html');
  let html=fs.readFileSync(index,'utf8').replace(/<main id="main">[\s\S]*?<\/main>/,'<main id="main">'+ctx.overview()+'</main>');
  html=html.replace(/<meta name="prepared-data-version"[^>]*>/g,'').replace(/<link[^>]*data-prepared-preload[^>]*>/g,'');
