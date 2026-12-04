@@ -1,6 +1,6 @@
 id	word	key	meaning	recommended	aliases	variants	frequency	kind	shortGloss	plain	diacritic	hanUnits	romanAliases	presentation
 w684	gaf	ga	吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺	架	嘎 噶 嫁 尬	嫁架稼夹蟹家甲加	39	tujia	吃	ga	gá	架		
-w687	gar	ga	干；干燥；枯；枯萎；凋；晞；渴	夹	嘎 噶 尬	夹甲嫁蟹家架加稼	2	tujia	干	ga	gǎ	夹		
+w687	gar	ga	干；干燥；渴；枯；枯萎；凋；晞	夹	嘎 噶 尬	夹甲嫁蟹家架加稼	2	tujia	干	ga	gǎ	夹		
 w1476	mangxmangx	mangmang	饭	满满	忙忙 芒芒	满忙芒盲茫莽慢 满忙芒盲茫莽慢	5	tujia	饭	mangmang	māngmāng	满|满		
 w1585	ngaf	e	我；俺；我（第一人称单数）；在下；吾	牙	俄 压	压牙哑芽衙	105	tujia	我	nga	ngá	牙		
 w2548	yer	ye	饭；食物；食；喂；庄稼；粮食；粮；青；米饭；饲料	叶	月 耶	叶耶	10	tujia	饭	ye	yě	叶		
@@ -116,7 +116,7 @@ w1932	rix	ri	做；工作；劳动；干；制作；作；办；种；种植；�
 w134	axnier	anie	母亲	阿业	阿业 啊列	阿啊还 业列孽捏	22	tujia	母亲	anie	āniě	阿|业		
 w1468	marmardiex	mamadie	女人；妇女；女性；雌性	麻麻爹	麻麻得 麻麻碟	麻抹嘛马骂蚂马码 麻抹嘛马骂蚂马码 得碟	0	tujia	女人	mamadie	mǎmǎdiē	麻|麻|爹		
 w2694	ziv	zi	猪	子	子 紫	子指纸紫只脂趾止址直织治字知侄制资寺这自植枝蜘翅殖之支志汁置芝值至巳掷肢致质兹咨姿峙执智柠滋炙痔稚窒职蛰	13	tujia	猪	zi	zì	子		
-w110	axgar	aga	干；干燥；枯；枯萎；凋；晞；渴	阿夹	阿夹 啊夹	阿啊还 夹甲嫁蟹家架加稼	1	tujia	干	aga	āgǎ	阿|夹		
+w110	axgar	aga	干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹	阿夹 啊夹	阿啊还 夹甲嫁蟹家架加稼	1	tujia	干	aga	āgǎ	阿|夹		
 w2159	suf	su	熟	熟	树 素	树数竖诉术述素庶戍漱书鼠叔熟属输缩宿索赎梳续舒速酥俗枢殊淑疏粟肃苏	0	tujia	熟	su	sú	熟		plainHanLoan
 w217	barzif	bazi	土；泥；大地；土壤	八致	八治 八字	八爸把巴坝疤罢芭霸靶 治字制寺这自翅志至巳致峙智柠炙痔稚窒子指直织纸知侄资紫植枝只蜘脂殖之支趾汁置芝值止址掷肢质兹咨姿执滋职蛰	0	tujia	土	bazi	bǎzí	八|致		
 w2116	sixsix	sisi	牙齿；齿；牙	使使	师师 丝丝	师丝撕思尸斯司施私嘶狮诗十时石事四食实失使死柿世市式试是什屎释匙湿适士始识饲似厕侍拾示视史嗜室氏矢肆蚀誓逝饰驶 师丝撕思尸斯司施私嘶狮诗十时石事四食实失使死柿世市式试是什屎释匙湿适士始识饲似厕侍拾示视史嗜室氏矢肆蚀誓逝饰驶	0	tujia	牙齿	sisi	sīsī	使|使		

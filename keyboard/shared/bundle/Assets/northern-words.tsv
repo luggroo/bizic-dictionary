@@ -3156,10 +3156,10 @@ stedt-rn-127264	angxngax		肝；肝脏	安桠			0	tujia	肝	angnga	āngngā	安|
 stedt-rn-379424	axyer		鬼；灵；魔鬼	阿叶			0	tujia	鬼	aye	āyě	阿|叶		
 stedt-rn-289122	axyir		抢；抢夺；夺；夺取；抢劫；掠夺；劫夺；掳掠；剽掠；侵夺；劫；掠	阿移			0	tujia	抢	ayi	āyǐ	阿|移		
 stedt-rn-422763	axyir		抢；抢夺；夺；夺取；抢劫；掠夺；劫夺；掳掠；剽掠；侵夺；劫；掠	阿移			0	tujia	抢	ayi	āyǐ	阿|移		
-stedt-rn-397991	axgar		干；干燥；枯；枯萎；凋；晞；渴	阿夹			0	tujia	干	aga	āgǎ	阿|夹		
-stedt-rn-411945	axgar		干；干燥；枯；枯萎；凋；晞；渴	阿夹			0	tujia	干	aga	āgǎ	阿|夹		
-stedt-rn-289264	axgar		干；干燥；枯；枯萎；凋；晞；渴	阿夹			0	tujia	干	aga	āgǎ	阿|夹		
-stedt-rn-289264@2	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+stedt-rn-397991	axgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干	aga	āgǎ	阿|夹		
+stedt-rn-411945	axgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干燥	aga	āgǎ	阿|夹		
+stedt-rn-289264	axgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干	aga	āgǎ	阿|夹		
+stedt-rn-289264--form-2	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	干	ga	gǎ	夹		
 stedt-rn-289043	angxkax		剪；修剪	安卡			0	tujia	剪	angka	āngkā	安|卡		
 stedt-rn-381893	axkiux		拐角；角				0	phonetic	拐角	akiu	ākiū			
 stedt-rn-127281	axlex		蛋；卵；动物的卵				0	phonetic	蛋	ale	ālē			
@@ -3345,7 +3345,7 @@ stedt-rn-454308	gaox		做	搞			0	tujia	做	gao	gāo	搞
 stedt-rn-454305	gaf		吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺	尬			0	tujia	吃	ga	gá	尬		
 stedt-rn-454756	gaf		发怒；变得生气	尬			0	tujia	发怒	ga	gá	尬		
 stedt-rn-454809	gaflixgaflix		慢吞吞地；懒洋洋地	尬里尬里			0	tujia	慢吞吞地	galigali	gálīgálī	尬|里|尬|里		
-stedt-rn-454874	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+stedt-rn-454874	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	干	ga	gǎ	夹		
 stedt-rn-455005	gar		上面；顶部	夹			0	tujia	上面	ga	gǎ	夹		
 stedt-rn-454028	gargix		喔喔喔（公鸡叫声）	夹格以			0	tujia	喔喔喔（公鸡叫声）	gagi	gǎgī	夹|格以		
 stedt-rn-455004	garhaf		顶部	夹下	夹吓		0	tujia	顶部	gaha	gǎhá	夹|下		
@@ -3562,8 +3562,8 @@ stedt-rn-289207	gaox		高；高大	搞			0	tujia	高	gao	gāo	搞
 stedt-rn-289207--form-2	gaoxgaxcar		高；卓	搞尕查			0	tujia	高	gaogaca	gāogācǎ	搞|尕|查		
 stedt-rn-402264	gaoxxinf		高兴；兴奋	高兴	搞信		0	tujia	高兴	gaoxin	gāoxín	高|兴		plainHanLoan
 stedt-rn-226311	gaoxxinf		高兴；兴奋	搞信			0	tujia	高兴	gaoxin	gāoxín	搞|信		
-stedt-rn-127181	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
-stedt-rn-289182	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+stedt-rn-127181	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	渴	ga	gǎ	夹		
+stedt-rn-289182	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	枯萎	ga	gǎ	夹		
 stedt-rn-127190	garbar		哑；不能说话	夹八			0	tujia	哑	gaba	gǎbǎ	夹|八		
 stedt-rn-43420	garbar		不能说话的人	夹八			0	tujia	不能说话的人	gaba	gǎbǎ	夹|八		
 stedt-rn-289227	gangrguxdier		弯；弯曲；歪	干古碟			0	tujia	弯	ganggudie	gǎnggūdiě	干|古|碟		
@@ -7569,7 +7569,7 @@ yubao-60757-v-0990	gir		热；燃；暖	格移			0	tujia	热	gi	gǐ	格移
 yubao-60757-v-0991	loxhor		暖和	啰和			0	tujia	暖和	loho	lōhǒ	啰|和		
 yubao-60757-v-0992	wux		凉	乌			0	tujia	凉	wu	wū	乌		
 yubao-60757-v-0993	sax		冷；寒冷；寒	沙			0	tujia	冷	sa	sā	沙		
-yubao-60757-v-0996	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+yubao-60757-v-0996	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	干	ga	gǎ	夹		
 yubao-60757-v-0997	kaxbiex		湿	卡憋			0	tujia	湿	kabie	kābiē	卡|憋		
 yubao-60757-v-0998	soflix		干净；清洁；洁；净；纯；利落；卫生；清；清白；洗	唆里			0	tujia	干净	soli	sólī	唆|里		
 yubao-60757-v-0999	paiflaix exsex		脏	派莱婀舍			0	tujia	脏	pailai ese	páilāi ēsē	派|莱|婀|舍		
@@ -8729,7 +8729,7 @@ yubao-60757-v-2871	sof		缩	唆			0	tujia	缩	so	só	唆
 yubao-60757-v-2873	bir		扁；平；浅；瘪	必			0	tujia	扁	bi	bǐ	必		
 yubao-60757-v-2874	huxgox		倒	呼哥			0	tujia	倒	hugo	hūgō	呼|哥		
 yubao-60757-v-2875	hoxhuix		纯	喝灰			0	tujia	纯	hohui	hōhuī	喝|灰		
-yubao-60757-v-2876	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+yubao-60757-v-2876	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	枯	ga	gǎ	夹		
 yubao-60757-v-2879	tafsix		弱	拓使			0	tujia	弱	tasi	tásī	拓|使		
 yubao-60757-v-2880	gir		焦	格移			0	tujia	焦	gi	gǐ	格移		
 yubao-60757-v-2886	ngax		涩	桠			0	tujia	涩	nga	ngā	桠		
@@ -9770,7 +9770,7 @@ yubao-60756-v-0991	lofcav		暖和	箩差			0	tujia	暖和	loca	lócà	箩|差
 yubao-60756-v-0992	liangr		凉	凉	连		0	tujia	凉	liang	liǎng	凉		plainHanLoan
 yubao-60756-v-0993	sav		冷；寒冷；寒	沙			0	tujia	冷	sa	sà	沙		
 yubao-60756-v-0994	arsarger		热	吖刹格			0	tujia	热	asage	ǎsǎgě	吖|刹|格		
-yubao-60756-v-0996	avgar		干；干燥；枯；枯萎；凋；晞；渴	阿夹			0	tujia	干	aga	àgǎ	阿|夹		
+yubao-60756-v-0996	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干	aga	àgǎ	阿|夹		
 yubao-60756-v-0997	kavbirleir		湿	卡必勒			0	tujia	湿	kabilei	kàbǐlěi	卡|必|勒		
 yubao-60756-v-0998	soflix		干净；清洁；洁；净；纯；利落；卫生；清；清白；洗	唆里			0	tujia	干净	soli	sólī	唆|里		
 yubao-60756-v-0999	pairlair		脏	牌来			0	tujia	脏	pailai	pǎilǎi	牌|来		
@@ -14934,11 +14934,11 @@ han-tujia-3-4ab1207d4c0c3b	gar		呆板	夹			0	tujia	呆板	ga	gǎ	夹
 han-tujia-60-d75feb0a01d450	gar		餐	夹			0	tujia	餐	ga	gǎ	夹		
 han-tujia-85-a3f852261a53f3	gar		痴	夹			0	tujia	痴	ga	gǎ	夹		
 han-tujia-117-959829d751e212	gar		呆	夹			0	tujia	呆	ga	gǎ	夹		
-han-tujia-132-14a088a7e7d425	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+han-tujia-132-14a088a7e7d425	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	凋	ga	gǎ	夹		
 han-tujia-150-394366c19c6dc1	gar		愕	夹			0	tujia	愕	ga	gǎ	夹		
 han-tujia-155-490b6faa8b210a	gar		发愣；愣	夹			0	tujia	发愣	ga	gǎ	夹		
 han-tujia-177-943b97bb114ca3	gar		脯	夹			0	tujia	脯	ga	gǎ	夹		
-han-tujia-181-74aa557f92c198	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+han-tujia-181-74aa557f92c198	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	干	ga	gǎ	夹		
 han-tujia-206-c1c0c9e0553e40	gar		固执；犟；强	夹			0	tujia	固执	ga	gǎ	夹		
 han-tujia-222-2a0f064f18bb06	gar		憨	夹			0	tujia	憨	ga	gǎ	夹		
 han-tujia-274-199defd3295683	gar		固执；犟；强	夹			0	tujia	固执	ga	gǎ	夹		
@@ -14952,7 +14952,7 @@ han-tujia-469-b5884898b96fad	gar		傻	夹			0	tujia	傻	ga	gǎ	夹
 han-tujia-475-ba67ecaccf0a2c	gar		上	夹			0	tujia	上	ga	gǎ	夹		
 han-tujia-567-c0f7e133b8e19a	gar		乌鸦；老鸦；老鸹；鸦；乌	夹			0	tujia	乌鸦	ga	gǎ	夹		
 han-tujia-567-dd37367a229e88	gar		乌鸦；老鸦；老鸹；鸦；乌	夹			0	tujia	乌鸦	ga	gǎ	夹		
-han-tujia-576-b31b763d40db92	gar		干；干燥；枯；枯萎；凋；晞；渴	夹			0	tujia	干	ga	gǎ	夹		
+han-tujia-576-b31b763d40db92	gar		干；干燥；渴；枯；枯萎；凋；晞	夹			0	tujia	晞	ga	gǎ	夹		
 han-tujia-621-d48bedb8fc5a2e	gar		乌鸦；老鸦；老鸹；鸦；乌	夹			0	tujia	乌鸦	ga	gǎ	夹		
 han-tujia-3-bd8b08f0340563	garluoftiv		呆板				0	phonetic	呆板	galuoti	gǎluótì			
 han-tujia-180-98f2c2948e8e3a	garluoftiv		生				0	phonetic	生	galuoti	gǎluótì			
@@ -25786,18 +25786,18 @@ han-tujia-177-10e2d89c7bb802	hufqif		福	互气			0	tujia	福	huqi	húqí	互|�
 han-tujia-177-381bb0c229da43	evkiv		斧	婀克以			0	tujia	斧	eki	èkì	婀|克以		
 han-tujia-177-620f0f15b5157d	bardarmorliaof		俯冲	八达莫料			0	tujia	俯冲	badamoliao	bǎdǎmǒliáo	八|达|莫|料		
 han-tujia-177-c08b7dfc0f5f39	kavtaovlievbartirbav		俯视	卡滔咧八提巴			0	tujia	俯视	kataoliebatiba	kàtàolièbǎtǐbà	卡|滔|咧|八|提|巴		
-han-tujia-177-19bf588baf03d4	avgar		脯	阿夹			0	tujia	脯	aga	àgǎ	阿|夹		
-han-tujia-181-e925cb6aaefec4	avgar		干；干燥；枯；枯萎；凋；晞；渴	阿夹			0	tujia	干	aga	àgǎ	阿|夹		
-han-tujia-182-385755ed3a25d7	avgar		干巴	阿夹			0	tujia	干巴	aga	àgǎ	阿|夹		
-han-tujia-182-adf627a168622a	avgar		干巴巴	阿夹			0	tujia	干巴巴	aga	àgǎ	阿|夹		
-han-tujia-182-43f6f62c44d450	avgar		干涸	阿夹			0	tujia	干涸	aga	àgǎ	阿|夹		
-han-tujia-222-396f8763768dc5	avgar		憨	阿夹			0	tujia	憨	aga	àgǎ	阿|夹		
-han-tujia-308-44c14c4a1116c6	avgar		空	阿夹			0	tujia	空	aga	àgǎ	阿|夹		
-han-tujia-311-3b6d2590ccd4d5	avgar		枯	阿夹			0	tujia	枯	aga	àgǎ	阿|夹		
-han-tujia-312-efca7f884bce39	avgar		苦	阿夹			0	tujia	苦	aga	àgǎ	阿|夹		
-han-tujia-349-838c87564ce36f	avgar		陆	阿夹			0	tujia	陆	aga	àgǎ	阿|夹		
-han-tujia-541-340c046a133556	avgar		徒劳	阿夹			0	tujia	徒劳	aga	àgǎ	阿|夹		
-han-tujia-696-7dadda266a6157	avgar		燥	阿夹			0	tujia	燥	aga	àgǎ	阿|夹		
+han-tujia-177-19bf588baf03d4	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	脯	aga	àgǎ	阿|夹		
+han-tujia-181-e925cb6aaefec4	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干	aga	àgǎ	阿|夹		
+han-tujia-182-385755ed3a25d7	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干巴	aga	àgǎ	阿|夹		
+han-tujia-182-adf627a168622a	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干巴巴	aga	àgǎ	阿|夹		
+han-tujia-182-43f6f62c44d450	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	干涸	aga	àgǎ	阿|夹		
+han-tujia-222-396f8763768dc5	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	憨	aga	àgǎ	阿|夹		
+han-tujia-308-44c14c4a1116c6	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	空	aga	àgǎ	阿|夹		
+han-tujia-311-3b6d2590ccd4d5	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	枯	aga	àgǎ	阿|夹		
+han-tujia-312-efca7f884bce39	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	苦	aga	àgǎ	阿|夹		
+han-tujia-349-838c87564ce36f	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	陆	aga	àgǎ	阿|夹		
+han-tujia-541-340c046a133556	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	徒劳	aga	àgǎ	阿|夹		
+han-tujia-696-7dadda266a6157	avgar		干；干燥；枯；干巴；干涸；燥；脯；干巴巴；憨；空；苦；陆；徒劳	阿夹			0	tujia	燥	aga	àgǎ	阿|夹		
 han-tujia-177-45779e643ae596	nongvpergaf		腐败；腐朽	浓迫尬			0	tujia	腐败	nongpega	nòngpěgá	浓|迫|尬		
 han-tujia-177-4f036398824070	zirpergaf		腐朽	直迫尬			0	tujia	腐朽	zipega	zǐpěgá	直|迫|尬		
 han-tujia-409-279ef507f0731f	zirpergaf		泡	直迫尬			0	tujia	泡	zipega	zǐpěgá	直|迫|尬		
