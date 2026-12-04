@@ -35,6 +35,37 @@ const server=http.createServer((req,res)=>{
  const failures=[],textRequests=[];
  const page=async()=>{const p=await browser.newPage({viewport:{width:390,height:844}});p.setDefaultTimeout(30000);p.on('pageerror',e=>failures.push(e.message));p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/text/'))textRequests.push(r.url())});return p;};
  try{
+  {
+   const phone=await page();
+   await phone.goto(base+'#words');
+   const cards=phone.locator('#word-results .word-card-content');
+   await cards.first().waitFor();
+   const ids=()=>cards.evaluateAll(rows=>rows.map(row=>row.dataset.open));
+   const checkDiscovery=async()=>{
+    assert.equal(new Set(await ids()).size,12);
+    for(const kind of ['longshan','yangchao','wanmipo']){
+     assert(await cards.locator('.variety-'+kind).count()>=2,'discovery quota for '+kind);
+    }
+   };
+   await checkDiscovery();
+   await phone.waitForFunction(n=>D.words.length===n,wordCount);
+   const first=await ids();
+   await phone.locator('#shuffle-words').click();
+   await checkDiscovery();
+   assert((await ids()).every(id=>!first.includes(id)));
+   await phone.locator('#query').fill('水');await phone.locator('#query').press('Enter');
+   const expected=await phone.evaluate(()=>rankedWords(D.words.filter(wordMatches)).map(w=>w.id));
+   assert.deepEqual(await ids(),expected.slice(0,16));
+   assert.equal(await phone.locator('.pager span').innerText(),'1 / '+Math.ceil(expected.length/16));
+   const sizes=()=>cards.first().evaluate(row=>['.word-card-title','.word-ipa','.word-card-meaning','.variety-pill'].map(sel=>parseFloat(getComputedStyle(row.querySelector(sel)).fontSize)));
+   const normal=await sizes();
+   await phone.addStyleTag({content:'html{font-size:150%}'});
+   assert((await sizes()).every((size,i)=>size>normal[i]));
+   assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await phone.locator('.pager button').last().click();
+   assert.deepEqual(await ids(),expected.slice(16,32));
+   await phone.close();
+  }
   for(const width of [390,1280]){
    const p=await page();await p.setViewportSize({width,height:844});
    await p.goto(base+'#words?q='+encodeURIComponent('白'));
