@@ -85,7 +85,7 @@ const LEXICAL_VARIANT_GROUPS = [
  ["han-tujia-18-3b81375fd10c7b", "stedt-rn-288968", "w250", "yubao-60823-v-2691"],
  ["han-tujia-18-40787b3bce44c7", "w1771"],
  ["han-tujia-180-fd683f07424c04", "stedt-rn-127213"],
- ["han-tujia-181-e925cb6aaefec4", "w110", "w687", "yubao-60756-v-0996"],
+ ["han-tujia-181-e925cb6aaefec4", "w110", "yubao-60756-v-0996"],
  ["han-tujia-183-5b4105b34a7846", "w1845"],
  ["han-tujia-183-ea5fb1bb0d4f4f", "stedt-rn-127264"],
  ["han-tujia-184-9cd67cce5d323d", "yubao-60823-v-2782"],

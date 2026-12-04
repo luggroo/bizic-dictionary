@@ -5,6 +5,13 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const preparedCore=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/core.json.gz'))));
 const wordCount=preparedCore.words.length;
 const batches=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/home.json.gz'))))._wordBatches;
+// A shared source records both forms, but the two articles own different examples.
+const dryForms=['w687','han-tujia-181-e925cb6aaefec4'].map(id=>
+ JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/entries',id+'.json.gz')))));
+assert.deepEqual(dryForms.map(w=>w.notations.ipa.map(r=>r.text)),[['ka²¹'],['a⁵³ka²¹','a⁵⁵ka²¹','a⁵³ka³³']]);
+assert(dryForms[0].examples.some(e=>e.zh==='口干'));
+assert(dryForms[1].examples.some(e=>e.zh==='干柴'));
+assert(!dryForms[0].examples.some(e=>dryForms[1].examples.some(other=>other.zh===e.zh)));
 let restGate;
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
@@ -64,7 +71,7 @@ const server=http.createServer((req,res)=>{
    await p.locator('#query').fill('gá');await p.locator('#query').press('Enter');
    assert.equal(await links.count(),1);
    assert.match(await links.innerText(),/gá/);
-   for(const [query,shared,excluded] of [['lie21','stedt-rn-289377','w51'],['liě','stedt-rn-289377','w51'],['liē','stedt-rn-289377','w52'],['qié','w1827','yubao-60757-v-1121'],['qiē','w1827','stedt-rn-288969'],['gǎ','han-tujia-181-e925cb6aaefec4',''],['àgǎ','han-tujia-181-e925cb6aaefec4','w686']]){
+   for(const [query,shared,excluded] of [['lie21','stedt-rn-289377','w51'],['liě','stedt-rn-289377','w51'],['liē','stedt-rn-289377','w52'],['qié','w1827','yubao-60757-v-1121'],['qiē','w1827','stedt-rn-288969'],['gǎ','w687','han-tujia-181-e925cb6aaefec4'],['àgǎ','han-tujia-181-e925cb6aaefec4','w687']]){
     await p.locator('#query').fill(query);await p.locator('#query').press('Enter');
     await links.filter({hasText:'北部'}).first().click();
     await p.waitForSelector('.sense-overview');
