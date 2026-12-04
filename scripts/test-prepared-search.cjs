@@ -3,6 +3,11 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const read=n=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared',n+'.json.gz'))));
 const core=read('core');
+const wheelHead=core.words.find(w=>w.id==='baojing-shilu-1482');
+assert.equal(wheelHead._display.accent[0].text,'cākōbǎ');
+assert.equal(wheelHead._display.ye[0].text,'caxkoxbar');
+assert.deepEqual(wheelHead._ipa,['tsʰa⁵⁵kʰo⁵⁵pa²¹']);
+assert.equal(read('entries/'+wheelHead.id).attestations[0].term,'tʻa⁵⁵kʻo⁵⁵pa²¹');
 const typhoon=core.words.find(w=>w.id==='baojing-shilu-0108');
 assert.equal(typhoon._display.accent[0].text,'résītié gǎ');
 assert.equal(typhoon._display.ye[0].text,'refsixtief gar');
