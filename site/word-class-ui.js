@@ -39,7 +39,7 @@
    const word=typeof W==='object'?W[label.dataset.posWord]:null;if(!word)return;
    const pos=classes.get(label.dataset.posInline);
    if(!label.dataset.abbr)label.dataset.abbr=label.textContent;
-   const shown=lang==='en'?label.dataset.abbr:pos?'〈'+pos.zh+'〉':label.dataset.abbr;
+   const shown=lang==='en'?label.dataset.abbr:pos?pos.zh:label.dataset.abbr;
    if(label.textContent!==shown)label.textContent=shown;
    const text=WordClasses.explanation(word,label.dataset.posInline,lang);if(label.title!==text)label.title=text;
   });

@@ -250,6 +250,10 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 .sense-gloss .loan-badge{margin-inline-start:.35em;font-size:12px;vertical-align:baseline}
 @media(max-width:420px){.sense-gloss .loan-badge{white-space:normal;overflow-wrap:anywhere}}
 
+.word-card-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px}
+.word-card-heading .word-class-abbr{font-size:12px;line-height:1.5;font-style:normal;color:var(--muted);max-width:100%}
+.word-card-heading .word-ipa{order:1;flex-basis:100%;min-width:0}
+
 /* Keep the word list compact while respecting browser text size and iOS Dynamic Type. */
 @media(max-width:600px){
  main:has(#word-results){padding-top:10px}
@@ -260,16 +264,17 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
  main:has(#word-results) .filter-disclosure{margin-bottom:0!important}
  #word-results>.section-head{margin:6px 0}
  #word-results>.result-head{margin-top:0;padding:6px 0}
- #word-results .word-card-content{font-size:1rem;min-height:56px;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:10px;padding:6px 2px}
+ #word-results .word-card-content{font-size:1rem;min-height:76px;grid-template-columns:minmax(0,44%) minmax(0,1fr);column-gap:16px;padding:11px 3px}
  @supports(font:-apple-system-body){
   #word-results .word-card-content{font:-apple-system-body;font-family:inherit}
  }
- #word-results .word-card-title{font-size:1.25em;line-height:1.3}
+ #word-results .word-card-title{font-size:1.3125em;line-height:1.35}
+ #word-results .word-class-abbr{font-size:.75em}
  #word-results .word-ipa{font-size:.8125em;line-height:1.45;margin:0}
- #word-results .word-card-definition{gap:3px}
- #word-results .word-card-meaning{font-size:.9375em;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
- #word-results .word-card-english.tiny{display:inline;margin:0 0 0 .5em;font-size:.8em}
- #word-results .word-card-dialect{gap:3px}
+ #word-results .word-card-definition{gap:6px}
+ #word-results .word-card-meaning{font-size:.9375em;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #word-results .word-card-english.tiny{display:inline;margin:0 0 0 .6em;font-size:.85em}
+ #word-results .word-card-dialect{gap:4px}
  #word-results .word-card-dialect .pill,#word-results .word-card-dialect .tiny{font-size:.6875em;line-height:1.4;max-width:100%;white-space:normal}
  #word-results .word-card-dialect .pill{padding:1px 4px}
 }

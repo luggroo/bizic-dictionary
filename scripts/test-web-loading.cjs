@@ -57,6 +57,8 @@ const server=http.createServer((req,res)=>{
    const expected=await phone.evaluate(()=>rankedWords(D.words.filter(wordMatches)).map(w=>w.id));
    assert.deepEqual(await ids(),expected.slice(0,16));
    assert.equal(await phone.locator('.pager span').innerText(),'1 / '+Math.ceil(expected.length/16));
+   await cards.locator('.word-card-heading .word-class-abbr').first().waitFor();
+   assert.equal(await cards.locator('.word-card-meaning .word-class-abbr').count(),0);
    const sizes=()=>cards.first().evaluate(row=>['.word-card-title','.word-ipa','.word-card-meaning','.variety-pill'].map(sel=>parseFloat(getComputedStyle(row.querySelector(sel)).fontSize)));
    const normal=await sizes();
    await phone.addStyleTag({content:'html{font-size:150%}'});
