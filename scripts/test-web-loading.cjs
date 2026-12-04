@@ -28,6 +28,33 @@ const server=http.createServer((req,res)=>{
  const failures=[],textRequests=[];
  const page=async()=>{const p=await browser.newPage({viewport:{width:390,height:844}});p.setDefaultTimeout(30000);p.on('pageerror',e=>failures.push(e.message));p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/text/'))textRequests.push(r.url())});return p;};
  try{
+  for(const width of [390,1280]){
+   const p=await page();await p.setViewportSize({width,height:844});
+   await p.goto(base+'?id=w2181#words?q='+encodeURIComponent('三'));
+   await p.waitForSelector('dialog[open] .sense-link');
+   await p.locator('dialog[open] .sense-link').first().click();
+   await p.waitForSelector('.sense-overview');
+   assert.deepEqual(await p.locator('.sense-block h3').allTextContents(),['龙山福石','保靖沙沙','保靖厦']);
+   assert.equal(await p.locator('.sense-block .sense-current').count(),3);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   assert.equal(await p.locator('.sense-row').count(),15);
+   await p.reload();await p.waitForSelector('.sense-overview');
+   await p.locator('.sense-row').filter({hasText:'峡谷'}).click();await p.waitForSelector('dialog[open] .entry-gloss');
+   assert.match(await p.locator('.entry-gloss').innerText(),/峡谷/);
+   await p.goBack();await p.waitForSelector('dialog[open]',{state:'hidden'});
+   for(const q of ['so55','suo53','sō']){
+    await p.locator('#query').fill(q);await p.locator('#query').press('Enter');
+    await p.waitForSelector('#word-results .sense-link');
+    assert.match(await p.locator('#word-results .sense-link').first().innerText(),/北部/);
+    await p.locator('#word-results .sense-link').first().click();await p.waitForSelector('.sense-block');
+    assert.equal(await p.locator('.sense-row').count(),15);
+   }
+   await p.locator('#query').fill('三');await p.locator('#query').press('Enter');
+   await p.waitForSelector('.word-card-content[data-open="w2181"]');
+   assert.equal(await p.locator('.word-card-content[data-open="w2181"] .variety-pill').count(),3);
+   assert.equal(await p.locator('#word-results .sense-link').count(),0);
+   await p.close();
+  }
   let p=await page(),requests=[],attempts=0;p.on('request',r=>requests.push(r.url()));
   await p.route('**/prepared/**',route=>route.abort());
   await p.goto(base);await p.waitForFunction(()=>window.fastReady);
@@ -182,8 +209,10 @@ const server=http.createServer((req,res)=>{
   await p.waitForSelector('.word-card');assert.equal(await p.locator('[data-filter="sourceFilter"]').inputValue(),bookId);
   await p.goto(base+'?id=han-tujia-1-147110326e87a8#words');
   await p.locator('dialog[open]').getByText('出处与原记音',{exact:true}).click();
-  await p.locator('dialog[open] [data-open="'+bookId+'"]').click();
-  await p.locator('dialog[open]').getByRole('heading',{name:/汉土家语词典/}).waitFor();
+  const citation=p.locator('dialog[open] .entry-sources [data-source-id="'+bookId+'"]');
+  await citation.locator('summary').click();
+  assert.match(await citation.locator('.citation-title').innerText(),/汉土家语词典/);
+  assert.equal(await p.locator('dialog[open] .entry-sources a').count(),0);
   await p.close();
 
   p=await page();requests=[];p.on('request',r=>requests.push(r.url()));

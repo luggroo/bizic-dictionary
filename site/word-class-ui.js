@@ -1,6 +1,9 @@
 /* Compact, keyboard- and touch-accessible explanations of POS provenance. */
 'use strict';
 (() => {
+ const classes=new Map();
+ function collect(nodes){for(const node of nodes){classes.set(node.id,node);if(node.children)collect(node.children)}}
+ collect(WordClasses.tree);
  let active=null,popup=null,pinned=false,timer=0;
  function close(){
   clearTimeout(timer);
@@ -34,6 +37,10 @@
   });
   document.querySelectorAll('[data-pos-inline]').forEach(label=>{
    const word=typeof W==='object'?W[label.dataset.posWord]:null;if(!word)return;
+   const pos=classes.get(label.dataset.posInline);
+   if(!label.dataset.abbr)label.dataset.abbr=label.textContent;
+   const shown=lang==='en'?label.dataset.abbr:pos?'〈'+pos.zh+'〉':label.dataset.abbr;
+   if(label.textContent!==shown)label.textContent=shown;
    const text=WordClasses.explanation(word,label.dataset.posInline,lang);if(label.title!==text)label.title=text;
   });
   if(active&&popup){const word=W[active.dataset.posWord];popup.lang=lang;const text=WordClasses.explanation(word,active.dataset.posClass,lang);if(popup.textContent!==text)popup.textContent=text;}

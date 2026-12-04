@@ -1,0 +1,60 @@
+/* Presentation index. Word data and source records stay attached to their original IDs. */
+'use strict';
+const Homophones=(()=>{
+ const points=['龙山福石','保靖沙沙','保靖厦','泸溪潭溪'],english=['Longshan Fushi','Baojing Shasha','Baojing Xia','Luxi Tanxi'];
+ const kinds=['longshan','wanmipo','yangchao','south'];
+ const dialect=['龙山','保靖碗米坡','保靖阳朝','南部'];
+ const byId=new Map(),bySound=new Map();
+ const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·/'’\-]/g,'');
+ function add(map,key,g){
+  if(!key)return;
+  if(!map.has(key))map.set(key,new Set());
+  map.get(key).add(g);
+ }
+ for(const g of HOMOPHONE_GROUPS)for(const [,forms,items] of g){
+  for(const row of forms)for(const name of row)add(bySound,clean(name),g);
+  for(const [ids] of items)for(const id of ids)add(byId,id,g);
+ }
+ for(const alias of ['suo53','suɔ53','suo55'])for(const g of byId.get('w2181')||[])if(g[0][0]!==3)add(bySound,alias,g);
+ const name=(row,p)=>(p===3?southernDisplay:spellingDisplay)==='ye'?row[2]:row[1];
+ const label=(zh,en)=>`<span data-ui-english="${E(en)}">${E(zh)}</span>`;
+ const key=g=>(g[0][0]===3?'s':'n')+':'+g[0][2][0][0][0];
+ const size=g=>g.reduce((n,b)=>n+b[2].length,0);
+ function link(g,id=''){
+  const south=g[0][0]===3,pt=g[0][0],first=g[0][1][0];
+  const total=size(g)-g.filter(b=>b[2].some(x=>x[0].includes(id))).length;
+  const text=id?label('其他同音义项','Other senses'):label('同音总览','Homophones');
+  return `<button class="sense-link" data-senses="${E(key(g))}" data-origin="${E(id)}">${text}<span class="sense-reading" data-ui-content>${E(name(first,pt))} /${E(first[0])}/</span><small>${label(south?'南部':'北部',south?'South':'North')} · ${total}</small> →</button>`;
+ }
+ function search(){
+  if(!state.q||['en','zh'].includes(state.searchLanguage)||state.page!==1)return '';
+  const hits=bySound.get(clean(state.q));
+  if(!hits)return '';
+  return [...hits].filter(g=>!state.dialect||g.some(([p])=>state.dialect===dialect[p]||(state.dialect==='北部'&&p!==3))).map(g=>link(g)).join('');
+ }
+ function links(w){return [...(byId.get(w.id)||[])].map(g=>link(g,w.id)).join('')}
+ function badges(w){
+  const pts=ENTRY_VARIETIES[w.id];
+  return pts?pts.map(p=>`<span class="pill variety-pill variety-${kinds[p]}" data-ui-english="${english[p]}">${points[p]}</span>`).join(''):wordVarietyPill(w);
+ }
+ function overview(token,origin){
+  const g=[...(byId.get(token.slice(2))||[])].find(x=>key(x)===token);
+  if(!g)return '';
+  const current=origin&&byId.get(origin)?.has(g)?origin:'';
+  const blocks=g.map(([pt,forms,items])=>{
+   const sounds=forms.map(row=>`<span class="sense-reading" data-ui-content>${E(name(row,pt))} <span data-script="ipa">/${E(row[0])}/</span></span>`).join('');
+   let last='';
+   const body=items.map(([ids,pos,tentative])=>{
+    const words=ids.map(id=>W[id]).filter(Boolean);if(!words.length)return '';
+    const w=words[0],gloss=[...new Set(words.flatMap(v=>(v.zh||v.en||'').split(/; +|；/)).map(t=>t.replaceAll('（原英文截断）','').trim()).filter(Boolean))].slice(0,3).join('、');
+    const selected=ids.includes(current),start=pos!==last;last=pos;
+    const abbr=WordClasses.abbreviation(w)||'–';
+    return `<button class="sense-row${start?' sense-start':''}${selected?' sense-current':''}" data-open="${E(selected?current:w.id)}"><span class="sense-class${tentative?' tentative':''}" data-ui-english="${E(abbr)}">${E(pos.replace('（动／形待定）',''))}</span><span data-ui-content>${E(gloss)}</span>${selected?label('当前词条','Current'):''}</button>`;
+   }).join('');
+   return `<section class="sense-block"><header><h3>${label(points[pt],english[pt])}</h3>${sounds}<small>${label(items.length+' 义',items.length+' senses')}</small></header>${body}</section>`;
+  }).join('');
+  const back=current?`<button data-open="${E(current)}">← ${label('返回词条','Back to entry')}</button>`:`<button data-sense-back="1">← ${label('返回查词','Back to search')}</button>`;
+  return `<div class="sense-overview">${back}<h2>${label('同音总览','Homophones')} <small>${label(g[0][0]===3?'南部':'北部',g[0][0]===3?'South':'North')} · ${size(g)}</small></h2>${blocks}<p class="tiny">${label('点释义查看词条。虚线表示词性为推定。','Select a sense to view its entry. Dotted underlining marks a tentative word class.')}</p></div>`;
+ }
+ return {links,search,badges,overview};
+})();

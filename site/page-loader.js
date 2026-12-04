@@ -11,8 +11,8 @@ const SitePages=(()=>{
   interface:{files:['ui-translations.js']},
   'corpus-en':{requires:['interface'],files:['content-translations.js']},
   'grammar-en':{requires:['interface'],files:['content-translations.js','grammar-reviewed-i18n.js']},
-  'word-list':{requires:['notation'],files:['semantic-categories.js','word-classes.js','word-index.js','word-class-ui.js']},
-  'word-detail':{requires:['word-list'],files:['word-entry.js']},
+  'word-list':{requires:['notation'],files:['semantic-categories.js','word-classes.js','word-index.js','word-class-ui.js','homophone-groups.js','homophones.js']},
+  'word-detail':{requires:['word-list'],files:['entry-pronunciations.js','word-entry.js']},
   dictionary:{requires:['word-list'],files:['word-merge-groups.js','lexical-reviews.js','han-tujia-cross-source-groups.js','lexical-variant-groups.js', 'semantic-gloss-reviews.js','longshan-sense-groups.js','lexical-form-reviews.js','word-merge.js','editorial-notes.js','spelling-boundaries.js','ui-translations.js']},
   grammar:{requires:['grammar-base','notation'],files:['south-zhou-phonology.js','grammar-integrated.js','grammar-evidence.js','grammar-notation.js','grammar-reviewed-data.js','grammar-xiaren-data.js','grammar-glosses.js','grammar-reviewed.js','grammar-pages.js'],css:['grammar-integrated.css','grammar-reviewed.css']},
   corpus:{requires:['notation'],files:['longshan-texts.js','corpus-player.js','corpus-search.js']},
@@ -98,7 +98,7 @@ const SitePages=(()=>{
    if(view==='words'){
     modules.add('word-list');
     const lookup=next.view==='words'||(next.view==='home'&&next.q);
-    const first=wordBatches.enabled&&lookup&&(next.page||1)===1&&(!id||W?.[id]);
+    const first=wordBatches.enabled&&!next.senses&&lookup&&(next.page||1)===1&&(!id||W?.[id]);
     parts.add(first?'word-search-first':'word-search');
    }
    if(view==='grammar')modules.add('grammar');

@@ -90,31 +90,43 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 
 .grammar-question-forms td:first-child,.grammar-question-forms th:first-child{width:30%;min-width:6em}.grammar-question-forms td{vertical-align:top}.grammar-question-forms .grammar-pair{margin:.18em .15em}
 
-/* Word entries: form, definition, then actions. */
-.word-entry-summary{display:grid;gap:16px}
+/* Word entries */
+.word-entry-summary{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere}
 .word-card .word-ipa+.word-card-title{margin-top:8px}
-.word-entry-form>.notation-alternative{margin-top:8px}
-#detail-body .word-entry-form h1.word{font-size:32px;line-height:1.4;margin:8px 0 0;overflow-wrap:anywhere}
-#detail-body .word-entry-form .word-ipa{font-size:17px;line-height:1.6;margin:0}
-#detail-body .word-entry-form .notation-form{margin:0;font-size:17px;line-height:1.6}
-#detail-body .word-entry-definition h2{margin:0;font-size:22px;line-height:1.45}
-#detail-body .word-entry-definition .word-detail-english{margin:3px 0 0;font-size:14px;line-height:1.6}
-#detail-body .word-entry-definition .word-metadata{margin:6px 0 0;gap:4px 8px}
-#detail-body .word-entry-summary .detail-actions{margin:0;gap:8px}
-#detail-body .word-entry-summary .detail-actions button{min-height:36px;padding:7px 12px}
-#detail-body>.word-entry-summary+details,#detail-body>.word-entry-examples+details{margin:20px 0 18px;padding:14px 0}
-.word-entry-examples{margin-top:24px}
-.word-entry-examples h3{margin:0 0 6px}
+.entry-heading,.entry-gloss{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+#detail-body .entry-heading .entry-main-ipa{display:inline;margin:0;font-size:20px;color:var(--muted);font-weight:400;overflow-wrap:anywhere;min-width:0}
+.entry-heading .variety-pill{margin-left:auto;border:0;font-size:11px;padding:3px 8px}
+#detail-body .word-entry-form h1.word{font-size:36px;line-height:1.3;margin:0;min-width:0;overflow-wrap:anywhere}
+.word-entry-definition{margin-top:6px}
+#detail-body .word-entry-definition h2{margin:0;font-size:21px;line-height:1.5}
+#detail-body .word-entry-definition .word-detail-english{margin:1px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+#detail-body .word-entry-definition .word-metadata{margin:0;gap:4px 8px}
+.entry-readings{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:fit-content(35%) minmax(0,1fr);gap:5px 16px;align-items:baseline}
+.entry-readings dt{font-size:12px;line-height:1.5;font-weight:500}
+.entry-readings dd{font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+#detail-body .entry-readings .word-ipa,#detail-body .entry-readings .notation-form{display:inline;margin:0;font-weight:400;font-size:17px;line-height:1.55;color:var(--ink)}
+#detail-body .entry-readings .notation-form{font-size:18px;color:var(--green)}
+.entry-pair .notation-form{margin-right:8px!important}
+.word-entry-form>.tiny{display:block;margin-top:8px}
+#detail-body .entry-actions{margin:12px 0 16px}
+#detail-body .entry-actions button{min-height:38px;padding:7px 14px}
+#detail-body>.entry-sources,#detail-body [data-word-relations]>details{border:0;border-top:1px solid var(--line);margin:0;padding:0}
+#detail-body>.entry-sources>summary,#detail-body [data-word-relations]>details>summary{font-size:14px;font-weight:550;cursor:pointer;padding:14px 0}
+#detail-body .extended{border:0;margin:6px 0 0;padding:0}
+#detail-body .extended summary{color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;padding:5px 0}
+.word-entry-definition .extended p{line-height:1.7;margin:4px 0;font-size:15px}
+.word-entry-examples{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.word-entry-examples h3{font-size:14px;margin:0 0 4px}
+.word-entry-examples li:last-child{border:0}
+.word-entry-examples li p[lang=tji]{font-size:19px;line-height:1.5;color:var(--green)}
 .word-entry-examples ul{list-style:none;padding:0;margin:0}
 .word-entry-examples li{border-bottom:1px solid var(--line);padding:10px 0}
 .word-entry-examples li p{margin:0}
 .word-entry-examples .word-example-meaning{color:var(--muted);font-size:14px;margin-top:3px}
-.word-entry-examples .word-example-original{border:0;margin:4px 0 0;padding:0;font-size:13px}
-.word-entry-examples .word-example-original summary{cursor:pointer}
 .word-entry-definition>.gloss-evidence{margin:10px 0 0;padding:0;border:0;font-size:12px}
 .word-entry-definition>.gloss-evidence>summary{cursor:pointer;font-weight:600}
 .word-entry-definition>.gloss-evidence p{margin:8px 0 0;font-size:13px}
-@media(max-width:600px){#detail-body .word-entry-summary .detail-actions button{min-height:44px}}
+@media(max-width:600px){#detail-body .entry-actions button{min-height:44px}}
 
 /* Accessible mobile chapter picker. Desktop keeps its persistent reading rail. */
 .grammar-toc-toggle{display:none}
@@ -178,3 +190,60 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 .site-languages{display:flex;align-items:center;gap:12px}.site-languages [aria-current="true"]{font-weight:600}
 
 .hero h1{text-wrap:balance}
+
+/* One expandable line per source, with its original notation always visible. */
+.entry-sources .citation-count{margin-left:8px;font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+#detail-body .entry-sources>.source-word-record{margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+#detail-body .entry-sources>.source-word-record>summary{list-style:none;display:flex;align-items:center;cursor:pointer;min-height:43px;padding:6px 0;line-height:1.45;font-weight:400}
+.source-word-record>summary::-webkit-details-marker{display:none}
+.citation-line{display:grid;grid-template-columns:minmax(0,51fr) minmax(0,49fr);align-items:baseline;column-gap:8px;flex:1;min-width:0;overflow-wrap:anywhere}
+.source-word-record>summary::after{content:"";width:6px;height:6px;flex:none;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin:0 5px 0 10px}
+.source-word-record[open]>summary::after{transform:rotate(45deg)}
+.citation-name{font-size:13px;color:var(--ink)}
+.citation-forms{font-size:13px;color:var(--muted)}
+#detail-body .source-word-record .word{font-size:17px;line-height:1.35;font-weight:400;color:var(--green);overflow-wrap:anywhere}
+.citation-body{padding:9px 12px;margin:0 0 10px;background:var(--surface);border-radius:5px;font-size:13px;overflow-wrap:anywhere;line-height:1.55}
+.citation-title{font-weight:550;margin-bottom:5px}
+.citation-location{color:var(--muted);font-size:12px;line-height:1.55}
+.citation-record+.citation-record{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.citation-record .word{margin-right:6px}
+@media(max-width:360px){.citation-name{font-size:12px}.citation-line{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}}
+
+.citation-line.citation-long{display:block}
+.citation-long .citation-forms,.citation-long .citation-forms>.word{display:block}
+.citation-long .citation-forms{margin-top:2px}
+.citation-example-count{display:inline-block;font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin-left:9px;white-space:nowrap}
+.citation-long .citation-example-count{margin:3px 0 0}
+.citation-examples{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+.citation-examples strong{font-size:12px;font-weight:600}
+.citation-examples ol{list-style:none;padding:0;margin:0}
+.citation-examples li{padding:6px 0 0;margin:0}
+.citation-examples li+li{margin-top:6px;border-top:1px solid var(--line)}
+.citation-example-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.citation-example-label small{font-size:12px;white-space:nowrap;color:var(--muted)}
+.citation-original{font-size:17px;line-height:1.4;color:var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+
+.ipa-reading{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:baseline}
+
+.citation-pair{display:block;overflow-wrap:anywhere}
+.citation-ipa{font-size:16px;line-height:1.4;color:var(--muted)}
+.citation-long .citation-pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:8px;align-items:baseline}
+.citation-forms .citation-pair+.citation-example-count{margin:2px 0 0}
+.citation-record .citation-pair{margin-bottom:2px}
+
+/* Homophones use the dictionary's full reading column, including on phones. */
+.sense-link{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;width:100%;background:var(--surface);color:var(--green);padding:12px 14px;margin:12px 0;text-align:left;font-weight:600;line-height:1.45}
+.sense-link small,.sense-block small{margin-left:auto;color:var(--muted);font-weight:400}
+.sense-reading{font:normal 1.1em/1.45 'Gentium Plus',Georgia,serif;overflow-wrap:anywhere}
+.sense-overview{max-width:780px;margin:16px auto 40px}
+.sense-overview h2{font-size:23px;margin:22px 0 15px}.sense-overview h2 small{font-size:14px;color:var(--muted);font-weight:400}
+.sense-block{margin:0 0 22px}
+.sense-block>header{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;padding:10px 12px;color:var(--green);background:var(--surface);border-bottom:1px solid var(--line)}
+.sense-block h3{font-size:16px;margin:0}.sense-block .sense-reading span{color:var(--muted)}
+.sense-row{display:grid;width:100%;grid-template-columns:minmax(4.8em,19%) minmax(0,1fr) auto;gap:10px;align-items:baseline;min-height:40px;padding:8px 12px;border:0;border-radius:0;text-align:left;line-height:1.55;font-size:16px;overflow-wrap:anywhere}
+.sense-row.sense-start:not(:first-of-type){border-top:1px solid var(--line);margin-top:3px}
+.sense-row.sense-current{background:#eff5ef;color:var(--green)}.sense-class,.sense-row>span:nth-child(3){font-size:13px;color:var(--muted);font-weight:400}
+.sense-class.tentative{text-decoration:underline dotted;text-underline-offset:4px}
+.word-card-dialect:has(.variety-pill+.variety-pill){display:flex;gap:3px;flex-wrap:wrap;max-width:100%}
+.word-card-dialect .variety-pill{white-space:nowrap}
+@media(max-width:600px){.sense-link{gap:5px 8px;padding:10px;font-size:14px}.sense-row{padding:9px 6px;gap:7px;min-height:44px}.sense-block>header{gap:4px 9px;padding:8px}.sense-row>span:nth-child(3){font-size:11px}}

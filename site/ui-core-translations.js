@@ -300,6 +300,8 @@ var UI_TRANSLATIONS={
  "文献详情": "Source details",
  "请输入有效的文件页码": "Enter a valid file page number.",
  "没有找到关键词": "Keyword not found",
+ "词条已复制": "Entry copied",
+ "复制失败，请手动复制": "Could not copy. Select the text to copy it manually.",
  "引用已复制": "Citation copied",
  "复制不可用，请从原件链接获取出处": "Copying is unavailable. Use the original source link for citation details.",
  "编号": "ID",
