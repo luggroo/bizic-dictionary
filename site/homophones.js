@@ -13,29 +13,41 @@ const Homophones=(()=>{
   if(!map.has(key))map.set(key,new Set());
   map.get(key).add(g);
  }
+ function numbered(row){
+  const tones=clean(row[0]).match(/\d+/g);
+  return tones?.length===1&&row[1]?untoned(row[1])+tones[0]:'';
+ }
  for(const g of HOMOPHONE_GROUPS)for(const [,forms,items] of g){
   for(const row of forms){
    for(const value of row)add(bySound,clean(value),g);
-   add(bySound,untoned(row[1]),g);
+   add(bySound,untoned(row[1]),g);add(bySound,numbered(row),g);
   }
   for(const [ids] of items)for(const id of ids)add(byId,id,g);
  }
  for(const alias of ['suo53','suɔ53','suo55'])for(const g of byId.get('w2181')||[])if(g[0][0]!==3)add(bySound,alias,g);
  const name=(row,p)=>(p===3?southernDisplay:spellingDisplay)==='ye'?row[2]:row[1];
  const label=(zh,en)=>`<span data-ui-english="${E(en)}">${E(zh)}</span>`;
- const key=g=>(g[0][0]===3?'s':'n')+':'+g[0][2][0][0][0];
+ // A polyphonic entry can anchor more than one independent group.
+ const keys=new Map(),routes=new Map();
+ for(const g of HOMOPHONE_GROUPS){
+  const base=(g[0][0]===3?'s':'n')+':'+g[0][2][0][0][0];
+  const token=routes.has(base)?base+':'+g[0][1][0][0]:base;
+  keys.set(g,token);routes.set(token,g);
+ }
+ const key=g=>keys.get(g);
  const size=g=>g.reduce((n,b)=>n+b[2].length,0);
  function link(g,id='',q=''){
   const south=g[0][0]===3,pt=g[0][0],first=g[0][1][0];
   const matches=new Map();
   if(q)for(const [p,forms] of g)for(const row of forms){
-   if(!row.some(s=>clean(s)===q)&&untoned(row[1])!==q)continue;
+   if(!row.some(s=>clean(s)===q)&&untoned(row[1])!==q&&numbered(row)!==q)continue;
    const k=untoned(row[1])===q?clean(row[1]):q;
    if(!matches.has(k))matches.set(k,[row,p]);
   }
   const displayed=matches.size?[...matches.values()]:[[first,pt]];
   const reading=displayed.map(([row,p])=>E(name(row,p))+' /'+E(row[0])+'/').join(' · ');
   const total=size(g)-g.filter(b=>b[2].some(x=>x[0].includes(id))).length;
+  if(id&&!total)return byId.get(id)?.size>1?link(g):'';
   const text=id?label('其他同音义项','Other senses'):label('同音总览','Homophones');
   return `<button class="sense-link" data-senses="${E(key(g))}" data-origin="${E(id)}">${text}<span class="sense-reading" data-ui-content>${reading}</span><small>${label(south?'南部':'北部',south?'South':'North')} · ${total}</small> →</button>`;
  }
@@ -66,7 +78,7 @@ const Homophones=(()=>{
    .flatMap(([plain,loans])=>plain.concat(loans));
  }
  function overview(token,origin){
-  const g=[...(byId.get(token.slice(2))||[])].find(x=>key(x)===token);
+  const g=routes.get(token);
   if(!g)return '';
   const current=origin&&byId.get(origin)?.has(g)?origin:'';
   const blocks=g.map(([pt,forms,items])=>{
