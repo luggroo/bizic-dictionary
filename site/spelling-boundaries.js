@@ -58,6 +58,9 @@ SPELLING_BOUNDARY_REVIEWS.push(...[
  }
 ]);
 SPELLING_BOUNDARY_REVIEWS.push({"wordIds": ["yubao-60823-v-2897"], "key": "danziso", "parts": ["danzi", "so"], "separator": " ", "kind": "phrase", "gloss": "胆小", "sourceForm": "tã55tsɿ33so55"});
+// 《保靖县土家语实录》p. 5, item 108. Keep the source spacing in the attestation.
+SPELLING_BOUNDARY_REVIEWS.push({wordIds:['baojing-shilu-0108'],key:'resitiega',parts:['resitiega'],separator:'',kind:'word',gloss:'台风'});
+if(typeof LEXICAL_IPA_BOUNDARIES!=='undefined')LEXICAL_IPA_BOUNDARIES['baojing-shilu-0108']={'ze³⁵si⁵⁵tʰie³⁵ka²¹':'ze³⁵si⁵⁵tʰie³⁵ka²¹'};
 function boundaryPlain(text){return String(text).normalize('NFD').replace(/[\u0300\u0301\u0302\u0304\u030c\u0331]/g,'').normalize('NFC').toLowerCase().replace(/ı/g,'i')}
 function initializeSpellingBoundaries(data){
  const extra=typeof LEXICAL_BOUNDARY_REVIEWS!=='undefined'?LEXICAL_BOUNDARY_REVIEWS:[];

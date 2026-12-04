@@ -3,6 +3,12 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const read=n=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared',n+'.json.gz'))));
 const core=read('core');
+const typhoon=core.words.find(w=>w.id==='baojing-shilu-0108');
+assert.equal(typhoon._display.accent[0].text,'résītiégǎ');
+assert.equal(typhoon._display.ye[0].text,'refsixtiefgar');
+assert.deepEqual(typhoon._ipa,['ze³⁵si⁵⁵tʰie³⁵ka²¹']);
+assert.equal(read('entries/'+typhoon.id).dictionarySource.ipa,'ze³⁵si⁵⁵tʻie³⁵ ka²¹');
+assert.equal(core.words.find(w=>w.id==='baojing-shilu-0105')._display.accent[0].text,'résīdī dǐ');
 // The two rising transcriptions of dú share a headword. The low tone dǔ has its own sources.
 for(const [id,ye,ipa] of [['w639','duf',['tu²⁴','tu³⁵']],['stedt-rn-206013','dur',['tu²¹']]]){
  const word=core.words.find(w=>w.id===id);
@@ -40,6 +46,7 @@ function context(data,compact=false){
  ctx.initializeSemanticCategories(data.words);return ctx;
 }
 const baseline=context({...core,words:fullWords}),fast=context(core),compact=context({...core,words:[]},true);
+assert(vm.runInContext("WordClasses.matches(D.words.find(w=>w.id==='baojing-shilu-0108'),'noun')",compact));
 // Compare every decoded row and alias after restoring original tie order.
 {
  const batches=read('home')._wordBatches;

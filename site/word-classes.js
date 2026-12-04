@@ -125,7 +125,7 @@ const WordClasses=(()=>{
    return [...new Set([...(Array.isArray(w?.positions)?w.positions:[]),w?.pos,...(w?.attestations||[]).map(a=>a.pos)]
      .filter(x=>x!==null&&x!==undefined&&String(x).trim()).map(x=>String(x).trim()))];
  }
- const reviewedClasses=new Map([['yubao-60823-v-2790',['phrase.verb']],['yubao-60756-v-2550',['phrase.verb']],['yubao-60823-v-2550',['phrase.verb']],['yubao-60824-v-2550',['phrase.verb']]]);
+ const reviewedClasses=new Map([['baojing-shilu-0108',['noun']],['yubao-60823-v-2790',['phrase.verb']],['yubao-60756-v-2550',['phrase.verb']],['yubao-60823-v-2550',['phrase.verb']],['yubao-60824-v-2550',['phrase.verb']]]);
  function review(w){return w&&Object.hasOwn(w,'_classReview')?w._classReview:typeof lexicalReviewFor==='function'?lexicalReviewFor(w):null;}
  function reviewedIds(w){
    if(review(w))return review(w).classes;

@@ -35,7 +35,7 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
   ctx.currentWord=w;
   for(const mode of (ctx.isSouthernWord(w)?['accent','poj']:['accent','ye'])){
    ctx.mode=mode;vm.runInContext('spellingDisplay=mode;southernDisplay=mode;',ctx);
-   mini._display[mode]=ctx.completeSpellings(w).map(v=>({text:v.text,loanRanges:ctx.spellingLoanRanges(w,v,mode),...(v.ambiguous?{ambiguous:true}:{}),...(v.ipaForms?{ipaForms:v.ipaForms}:{})}));
+   mini._display[mode]=ctx.completeSpellings(w).map(v=>({text:v.text,loanRanges:ctx.spellingLoanRanges(w,v,mode),...(v.ambiguous?{ambiguous:true}:{}),...(v.ipaForms?{ipaForms:v.ipaForms.map(ipa=>ctx.displayReviewedIPA(w,ipa))}:{})}));
   }
   mini._chunk=Math.floor(i/chunkSize);coreWords.push(mini);
  }
@@ -50,9 +50,7 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  write('core',core);
  // The reading index contains no original attestations or entry notes. Its
  // normalized search forms refer to displayed strings instead of repeating them.
- const summaries=coreWords.map((w,i)=>({...w,_classReview:w._classReview||null,
-  _display:Object.fromEntries(Object.entries(w._display).map(([mode,values])=>[mode,values.map(v=>({...v,...(v.ipaForms?{ipaForms:v.ipaForms.map(ipa=>ctx.displayReviewedIPA(data.words[i],ipa))}:{})}))]))
- }));
+ const summaries=coreWords.map(w=>({...w,_classReview:w._classReview||null}));
  const pack=vm.runInContext('WordIndex.pack',ctx),wordIndex=pack(summaries,core.wordAliases);
  const classes=vm.runInContext('WordClasses',ctx);
  const classCounts=classes.initialize(summaries);
