@@ -37,6 +37,21 @@ const Homophones=(()=>{
   const pts=ENTRY_VARIETIES[w.id];
   return pts?pts.map(p=>`<span class="pill variety-pill variety-${kinds[p]}" data-ui-english="${english[p]}">${points[p]}</span>`).join(''):wordVarietyPill(w);
  }
+ // A block already follows class and gloss frequency. Stable partitions
+ // preserve both tie orders and never move a sense outside its variety.
+ function ranked(items){
+  const classes=new Map();
+  for(const [ids,pos,tentative] of items){
+   const words=ids.map(id=>W[id]).filter(Boolean);if(!words.length)continue;
+   const scopes=new Set(words.map(w=>wordLoanInfo(w).scope||''));
+   const scope=scopes.size===1?[...scopes][0]:'mixed';
+   if(!classes.has(pos))classes.set(pos,[[],[]]);
+   classes.get(pos)[scope?1:0].push({ids,pos,tentative,words,scope});
+  }
+  const buckets=[...classes.values()];
+  return buckets.filter(([plain])=>plain.length).concat(buckets.filter(([plain])=>!plain.length))
+   .flatMap(([plain,loans])=>plain.concat(loans));
+ }
  function overview(token,origin){
   const g=[...(byId.get(token.slice(2))||[])].find(x=>key(x)===token);
   if(!g)return '';
@@ -44,17 +59,17 @@ const Homophones=(()=>{
   const blocks=g.map(([pt,forms,items])=>{
    const sounds=forms.map(row=>`<span class="sense-reading" data-ui-content>${E(name(row,pt))} <span data-script="ipa">/${E(row[0])}/</span></span>`).join('');
    let last='';
-   const body=items.map(([ids,pos,tentative])=>{
-    const words=ids.map(id=>W[id]).filter(Boolean);if(!words.length)return '';
+   const body=ranked(items).map(({ids,pos,tentative,words,scope})=>{
+    const badge=scope?wordLoanBadge({_loan:{scope}}):'';
     const w=words[0],gloss=[...new Set(words.flatMap(v=>(v.zh||v.en||'').split(/; +|；/)).map(t=>t.replaceAll('（原英文截断）','').trim()).filter(Boolean))].slice(0,3).join('、');
     const selected=ids.includes(current),start=pos!==last;last=pos;
     const abbr=WordClasses.abbreviation(w)||'–';
-    return `<button class="sense-row${start?' sense-start':''}${selected?' sense-current':''}" data-open="${E(selected?current:w.id)}"><span class="sense-class${tentative?' tentative':''}" data-ui-english="${E(abbr)}">${E(pos.replace('（动／形待定）',''))}</span><span data-ui-content>${E(gloss)}</span>${selected?label('当前词条','Current'):''}</button>`;
+    return `<button class="sense-row${start?' sense-start':''}${selected?' sense-current':''}" data-open="${E(selected?current:w.id)}"><span class="sense-class${tentative?' tentative':''}" data-ui-english="${E(abbr)}">${E(pos.replace('（动／形待定）',''))}</span><span class="sense-gloss"><span data-ui-content>${E(gloss)}</span>${badge}</span>${selected?label('当前词条','Current'):''}</button>`;
    }).join('');
    return `<section class="sense-block"><header><h3>${label(points[pt],english[pt])}</h3>${sounds}<small>${label(items.length+' 义',items.length+' senses')}</small></header>${body}</section>`;
   }).join('');
   const back=current?`<button data-open="${E(current)}">← ${label('返回词条','Back to entry')}</button>`:`<button data-sense-back="1">← ${label('返回查词','Back to search')}</button>`;
-  return `<div class="sense-overview">${back}<h2>${label('同音总览','Homophones')} <small>${label(g[0][0]===3?'南部':'北部',g[0][0]===3?'South':'North')} · ${size(g)}</small></h2>${blocks}<p class="tiny">${label('点释义查看词条。虚线表示词性为推定。','Select a sense to view its entry. Dotted underlining marks a tentative word class.')}</p></div>`;
+  return `<div class="sense-overview">${back}<h2>${label('同音总览','Homophones')} <small>${label(g[0][0]===3?'南部':'北部',g[0][0]===3?'South':'North')} · ${size(g)}</small></h2>${blocks}<p class="tiny">${label('点释义查看词条。虚线表示词性为推定。新借、半借分别表示整词或部分可能借自汉语。','Select a sense to view its entry. Dotted underlining marks a tentative word class. Loan and Pt. loan indicate possible whole or partial borrowing from Chinese.')}</p></div>`;
  }
  return {links,search,badges,overview};
 })();
