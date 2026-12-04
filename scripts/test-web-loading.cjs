@@ -53,6 +53,21 @@ const server=http.createServer((req,res)=>{
    await p.waitForSelector('.word-card-content[data-open="w2181"]');
    assert.equal(await p.locator('.word-card-content[data-open="w2181"] .variety-pill').count(),3);
    assert.equal(await p.locator('#word-results .sense-link').count(),0);
+   // A high-frequency loan-only class follows non-loan classes, even at a
+   // higher Mandarin frequency. Check partial and variant flags separately.
+   for(const [token,scope] of [['n:han-tujia-47-a66b06cb4e9dce','whole'],['n:w528','component'],['n:w16','mixed'],['n:w684','whole']]){
+    await p.goto(base+'#words?senses='+encodeURIComponent(token));
+    await p.waitForFunction(t=>state.senses===t&&!!document.querySelector('.sense-block'),token);
+    const blocks=p.locator('.sense-block');
+    await p.locator('.sense-row [data-loan-scope="'+scope+'"]').first().waitFor();
+    if(token==='n:han-tujia-47-a66b06cb4e9dce')assert.match(await blocks.first().locator('.sense-row').last().innerText(),/它.*新借/);
+    if(token==='n:w684'){
+     const verbs=blocks.nth(1).locator('.sense-row').filter({hasText:/^动词/});
+     assert.match(await verbs.last().innerText(),/夹.*新借/);
+     assert.equal(await verbs.first().locator('.loan-badge').count(),0);
+    }
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   }
    await p.close();
   }
   let p=await page(),requests=[],attempts=0;p.on('request',r=>requests.push(r.url()));
