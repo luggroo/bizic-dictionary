@@ -64,6 +64,14 @@ const server=http.createServer((req,res)=>{
    await p.locator('#query').fill('gá');await p.locator('#query').press('Enter');
    assert.equal(await links.count(),1);
    assert.match(await links.innerText(),/gá/);
+   for(const [query,shared,excluded] of [['lie21','stedt-rn-289377','w51'],['liě','stedt-rn-289377','w51'],['liē','stedt-rn-289377','w52'],['qié','w1827','yubao-60757-v-1121'],['qiē','w1827','stedt-rn-288969'],['gǎ','han-tujia-181-e925cb6aaefec4',''],['àgǎ','han-tujia-181-e925cb6aaefec4','w686']]){
+    await p.locator('#query').fill(query);await p.locator('#query').press('Enter');
+    await links.filter({hasText:'北部'}).first().click();
+    await p.waitForSelector('.sense-overview');
+    const ids=await p.locator('.sense-row').evaluateAll(rows=>rows.map(el=>el.dataset.open));
+    assert(ids.includes(shared)&&!ids.includes(excluded),query);
+    if(query==='gǎ')assert(!/àgǎ|āgǎ/.test(await p.locator('.sense-overview').innerText()));
+   }
    // A high-frequency loan-only class follows non-loan classes, even at a
    // higher Mandarin frequency. Check partial and variant flags separately.
    for(const [token,scope] of [['n:han-tujia-47-a66b06cb4e9dce','whole'],['n:w528','component'],['n:w16','mixed'],['n:w684','whole']]){
