@@ -201,7 +201,7 @@ function rankedWords(items,language=state.searchLanguage){return items.map(w=>({
 function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&dialectMatches(w)&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
 function pager(n,pageSize=40){const pages=Math.max(1,Math.ceil(n/pageSize));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
-function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w)}${WordClasses.inline(w)}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E((w.zh||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）',''))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
+function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E((w.zh||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）',''))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
 
 const WORD_PAGE_SIZE=16;
@@ -229,7 +229,7 @@ function randomWordItems(items,refresh=false){
  const pool=refresh?eligible.filter(w=>!previous.has(w.id)).concat(eligible.filter(w=>previous.has(w.id))):eligible;
  const chosen=new Set();
  // Count each card once, even when it carries multiple variety badges.
- const remaining=new Map([['longshan',2],['yangchao',2],['wanmipo',2]]);
+ const remaining=new Map([['longshan',2],['yangchao',2],['wanmipo',2],['south',2]]);
  for(const w of pool){
   const kind=wordVarietyInfo(w).kind,needed=remaining.get(kind);
   if(!needed)continue;

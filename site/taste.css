@@ -250,9 +250,8 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 .sense-gloss .loan-badge{margin-inline-start:.35em;font-size:12px;vertical-align:baseline}
 @media(max-width:420px){.sense-gloss .loan-badge{white-space:normal;overflow-wrap:anywhere}}
 
-.word-card-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px}
-.word-card-heading .word-class-abbr{font-size:12px;line-height:1.5;font-style:normal;color:var(--muted);max-width:100%}
-.word-card-heading .word-ipa{order:1;flex-basis:100%;min-width:0}
+.word-card .word-card-title{display:inline}
+.word-card-heading .word-class-abbr{font-size:12px;line-height:1.5;font-style:normal;color:var(--muted)}
 
 /* Keep the word list compact while respecting browser text size and iOS Dynamic Type. */
 @media(max-width:600px){
