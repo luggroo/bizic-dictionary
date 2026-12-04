@@ -6,13 +6,18 @@ const Homophones=(()=>{
  const dialect=['龙山','保靖碗米坡','保靖阳朝','南部'];
  const byId=new Map(),bySound=new Map();
  const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·/'’\-]/g,'');
+ // Fold pitch marks only. Preserve vowel quality (ü, ɨ, etc.) and Ye finals.
+ const untoned=s=>clean(s).normalize('NFD').replace(/[\u0300\u0301\u0302\u0304\u030c\u0331]/g,'').normalize('NFC');
  function add(map,key,g){
   if(!key)return;
   if(!map.has(key))map.set(key,new Set());
   map.get(key).add(g);
  }
  for(const g of HOMOPHONE_GROUPS)for(const [,forms,items] of g){
-  for(const row of forms)for(const name of row)add(bySound,clean(name),g);
+  for(const row of forms){
+   for(const value of row)add(bySound,clean(value),g);
+   add(bySound,untoned(row[1]),g);
+  }
   for(const [ids] of items)for(const id of ids)add(byId,id,g);
  }
  for(const alias of ['suo53','suɔ53','suo55'])for(const g of byId.get('w2181')||[])if(g[0][0]!==3)add(bySound,alias,g);
@@ -20,17 +25,25 @@ const Homophones=(()=>{
  const label=(zh,en)=>`<span data-ui-english="${E(en)}">${E(zh)}</span>`;
  const key=g=>(g[0][0]===3?'s':'n')+':'+g[0][2][0][0][0];
  const size=g=>g.reduce((n,b)=>n+b[2].length,0);
- function link(g,id=''){
+ function link(g,id='',q=''){
   const south=g[0][0]===3,pt=g[0][0],first=g[0][1][0];
+  const matches=new Map();
+  if(q)for(const [p,forms] of g)for(const row of forms){
+   if(!row.some(s=>clean(s)===q)&&untoned(row[1])!==q)continue;
+   const k=untoned(row[1])===q?clean(row[1]):q;
+   if(!matches.has(k))matches.set(k,[row,p]);
+  }
+  const displayed=matches.size?[...matches.values()]:[[first,pt]];
+  const reading=displayed.map(([row,p])=>E(name(row,p))+' /'+E(row[0])+'/').join(' · ');
   const total=size(g)-g.filter(b=>b[2].some(x=>x[0].includes(id))).length;
   const text=id?label('其他同音义项','Other senses'):label('同音总览','Homophones');
-  return `<button class="sense-link" data-senses="${E(key(g))}" data-origin="${E(id)}">${text}<span class="sense-reading" data-ui-content>${E(name(first,pt))} /${E(first[0])}/</span><small>${label(south?'南部':'北部',south?'South':'North')} · ${total}</small> →</button>`;
+  return `<button class="sense-link" data-senses="${E(key(g))}" data-origin="${E(id)}">${text}<span class="sense-reading" data-ui-content>${reading}</span><small>${label(south?'南部':'北部',south?'South':'North')} · ${total}</small> →</button>`;
  }
  function search(){
   if(!state.q||['en','zh'].includes(state.searchLanguage)||state.page!==1)return '';
-  const hits=bySound.get(clean(state.q));
+  const q=clean(state.q),hits=bySound.get(q);
   if(!hits)return '';
-  return [...hits].filter(g=>!state.dialect||g.some(([p])=>state.dialect===dialect[p]||(state.dialect==='北部'&&p!==3))).map(g=>link(g)).join('');
+  return [...hits].filter(g=>!state.dialect||g.some(([p])=>state.dialect===dialect[p]||(state.dialect==='北部'&&p!==3))).map(g=>link(g,'',q)).join('');
  }
  function links(w){return [...(byId.get(w.id)||[])].map(g=>link(g,w.id)).join('')}
  function badges(w){
