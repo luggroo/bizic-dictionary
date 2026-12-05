@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download v0.4.7 -R luggroo/bizic-keyboard -p '*.apk' -p SHA256SUMS -D old
-          (cd old && grep '\.apk --strict --check)
+          (cd old && sha256sum --strict --check --ignore-missing SHA256SUMS)
           (cd signed && sha256sum --strict --check SHA256SUMS)
           tools/build-apk.sh --device-test fixture.apk
           cat > diagnose-upgrade.sh <<'EOF'
@@ -59,43 +59,6 @@ jobs:
           for attempt in 1 2 3; do
             echo "Upgrade matrix attempt $attempt"
             bash qa/verify-release-upgrade.sh || echo "Matrix failed on attempt $attempt"
-          done
-          EOF
-      - name: Enable hardware acceleration
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api }}
-          target: google_apis
-          arch: x86_64
-          disable-animations: true
-          script: cd keyboard && bash -e -o pipefail diagnose-upgrade.sh
- SHA256SUMS | sha256sum --strict --check)
-          (cd signed && sha256sum --strict --check SHA256SUMS)
-          tools/build-apk.sh --device-test fixture.apk
-          cat > diagnose-upgrade.sh <<'EOF'
-          pkg=biz.tujia.ime
-          old=old/bizic-cipu-0.4.7-keyboard-typing.apk
-          candidate=signed/bizic-cipu-0.4.8-academy-typing.apk
-          adb shell input keyevent KEYCODE_WAKEUP
-          adb shell wm dismiss-keyguard
-          for attempt in 1 2 3; do
-            adb uninstall "$pkg" || true
-            adb install "$old"
-            adb shell ime enable "$pkg/.TujiaIme"
-            adb shell ime set "$pkg/.TujiaIme"
-            TUJIA_E2E_SUITE=upgrade-seed device-test/run.sh "$old" fixture.apk || true
-            echo "Stored fixture before upgrade, attempt $attempt"
-            adb exec-out su 0 cat "/data/user/0/$pkg/shared_prefs/user_dictionary.xml" | xxd
-            adb install -r "$candidate"
-            echo "Stored fixture immediately after upgrade, attempt $attempt"
-            adb exec-out su 0 cat "/data/user/0/$pkg/shared_prefs/user_dictionary.xml" | xxd
-            TUJIA_E2E_SUITE=upgrade-read device-test/run.sh "$candidate" fixture.apk || true
-            echo "Stored fixture after candidate lookup, attempt $attempt"
-            adb exec-out su 0 cat "/data/user/0/$pkg/shared_prefs/user_dictionary.xml" | xxd
           done
           EOF
       - name: Enable hardware acceleration
