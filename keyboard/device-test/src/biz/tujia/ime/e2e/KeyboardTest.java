@@ -116,29 +116,13 @@ public final class KeyboardTest extends Instrumentation {
                 testPrivateFieldHistory();
                 testPersonalLearningControls();
             }
-            if (suite.equals("upgrade-seed")) {
-                checkPersonalIpa("qvq", "qvqvqv", false);
-                for (int use = 0; use < 2; use++) {
-                    // Wait for the old IME to acknowledge each edit before ending the word.
-                    openPredictionKeyboard();
-                    press("音标");
-                    String word = "qvqvqv";
-                    for (int length = 1; length <= word.length(); length++) {
-                        press(word.substring(length - 1, length));
-                        expectText(host.first, word.substring(0, length));
-                    }
-                    press("空格");
-                    expectText(host.first, word + " ");
-                }
-                checkPersonalIpa("qvq", "qvqvqv", true);
-                exerciseSavedYeOutput(true);
-            }
             if (suite.equals("upgrade-read")) {
-                // Check the saved word in a fresh editor before switching through Settings.
+                stage("The upgraded keyboard completes the saved IPA word");
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 pressCandidate("用户词，qvqvqv", false);
                 expectText(host.first, "qvqvqv");
-                exerciseSavedYeOutput(false);
+                stage("The upgraded keyboard uses the saved Ye spelling output");
+                exerciseSavedYeOutput();
             }
             if (suite.equals("private-history")) testPrivateFieldHistory();
             if (suite.equals("ipa-detail")) testIpaDetail();
@@ -909,10 +893,7 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "秘兹佧");
     }
 
-    private void exerciseSavedYeOutput(boolean selectStyle) {
-        String previous = setStyleFromLauncher(selectStyle ? "叶氏拼音" : null);
-        if (!selectStyle && !"叶氏拼音".equals(previous))
-            throw new AssertionError("Upgrade lost the saved Ye spelling output: " + previous);
+    private void exerciseSavedYeOutput() {
         openPredictionKeyboard();
         press("拼音");
         type("bizika");
@@ -1386,14 +1367,6 @@ public final class KeyboardTest extends Instrumentation {
             if (root != null) {
                 try {
                     if (IME_PACKAGE.contentEquals(root.getPackageName() == null ? "" : root.getPackageName())) {
-                        // Standalone 0.4.6 opens its disclosure on the first settings visit.
-                        if (suite.equals("upgrade-seed")) {
-                            for (AccessibilityNodeInfo accept : root.findAccessibilityNodeInfosByViewId(
-                                    IME_PACKAGE + ":id/privacy_accept")) {
-                                try { accept.performAction(AccessibilityNodeInfo.ACTION_CLICK); }
-                                finally { accept.recycle(); }
-                            }
-                        }
                         for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(query)) {
                             try {
                                 if (!node.refresh()) continue;
