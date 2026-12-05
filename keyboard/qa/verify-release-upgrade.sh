@@ -15,7 +15,9 @@ adb shell wm dismiss-keyguard
 seed_upgrade_preferences() {
     # The old APK is freshly installed and its IME has not been selected yet.
     # Give the synthetic files the same owner and SELinux label as its data directory.
-    adb shell -T "su 0 sh -s -- '$pkg'" <<'ANDROID_SHELL'
+    local command
+    # Send the script as an argument so legacy adbd does not need to forward stdin.
+    command=$(cat <<'ANDROID_SHELL'
 set -eu
 data="/data/user/0/$1"
 prefs="$data/shared_prefs"
@@ -24,14 +26,14 @@ context=$(ls -Zd "$data")
 context=${context%% *}
 umask 077
 mkdir "$prefs"
-cat > "$prefs/user_dictionary.xml" <<'XML'
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+cat > "$prefs/user_dictionary.xml" <<XML
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <map>
     <int name="IPA&#9;qvqvqv" value="2" />
 </map>
 XML
-cat > "$prefs/keyboard.xml" <<'XML'
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+cat > "$prefs/keyboard.xml" <<XML
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <map>
     <boolean name="spelling_tone_marks" value="false" />
 </map>
@@ -39,6 +41,8 @@ XML
 chown -R "$owner" "$prefs"
 chcon -R "$context" "$prefs"
 ANDROID_SHELL
+)
+    timeout 30s adb shell -n -T "su 0 sh -c '$command' seed '$pkg'"
 }
 
 verify_saved_personal_word() {
