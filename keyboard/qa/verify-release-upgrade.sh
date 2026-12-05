@@ -11,6 +11,27 @@ if [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" != 1 &&
 fi
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+
+verify_saved_personal_word() {
+    local stage="$1"
+    # Only read the synthetic word written by upgrade-seed on the disposable emulator.
+    adb exec-out su 0 cat "/data/user/0/$pkg/shared_prefs/user_dictionary.xml" |
+        python3 -c '
+import sys
+from xml.etree import ElementTree
+
+stage = sys.argv[1]
+try:
+    root = ElementTree.parse(sys.stdin).getroot()
+except ElementTree.ParseError as error:
+    sys.exit(f"{stage}: cannot read the personal dictionary XML: {error}")
+word = next((node for node in root.findall("int") if node.get("name") == "IPA\tqvqvqv"), None)
+if word is None or int(word.get("value", "0")) < 2:
+    sys.exit(f"{stage}: the learned IPA fixture is missing from storage")
+print(f"{stage}: the learned IPA fixture is present in storage")
+' "$stage"
+}
+
 verify_pair() {
     local old_apk="$1" new_apk="$2" check_user_state="$3"
     local i current enabled package_info
@@ -25,6 +46,7 @@ verify_pair() {
     adb shell ime set "$ime"
     if "$check_user_state"; then
       TUJIA_E2E_SUITE=upgrade-seed device-test/run.sh "$old_apk" fixture.apk
+      verify_saved_personal_word "Before upgrade"
     fi
     adb install -r "$new_apk"
     for ((i=0; i<30; i++)); do
@@ -40,7 +62,12 @@ verify_pair() {
       exit 1
     fi
     if "$check_user_state"; then
-      TUJIA_E2E_SUITE=upgrade-read device-test/run.sh "$new_apk" fixture.apk
+      verify_saved_personal_word "After upgrade"
+      if ! TUJIA_E2E_SUITE=upgrade-read device-test/run.sh "$new_apk" fixture.apk; then
+        verify_saved_personal_word "After candidate lookup failed" || return 1
+        echo "The learned IPA fixture survived, but the updated IME did not complete the UI check." >&2
+        return 1
+      fi
     fi
     package_info=$(adb shell dumpsys package "$pkg")
     grep -Fq "versionCode=$VERSION_CODE " <<< "$package_info"

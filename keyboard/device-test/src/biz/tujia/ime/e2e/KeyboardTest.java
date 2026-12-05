@@ -128,10 +128,11 @@ public final class KeyboardTest extends Instrumentation {
                 exerciseSavedYeOutput(true);
             }
             if (suite.equals("upgrade-read")) {
-                exerciseSavedYeOutput(false);
+                // Check the saved word in a fresh editor before switching through Settings.
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 pressCandidate("用户词，qvqvqv", false);
                 expectText(host.first, "qvqvqv");
+                exerciseSavedYeOutput(false);
             }
             if (suite.equals("private-history")) testPrivateFieldHistory();
             if (suite.equals("ipa-detail")) testIpaDetail();
@@ -391,6 +392,7 @@ public final class KeyboardTest extends Instrumentation {
     private void changeIpaDictionaries(String expected, String... toggles) {
         awaitKeyboardAtRest();
         press("设置");
+        if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
         press("更多设置");
         boolean english = englishSettings();
         String prefix = english ? "IPA completion · " : "音标补全 · ";
@@ -905,9 +907,7 @@ public final class KeyboardTest extends Instrumentation {
         String previous = setStyleFromLauncher(selectStyle ? "叶氏拼音" : null);
         if (!selectStyle && !"叶氏拼音".equals(previous))
             throw new AssertionError("Upgrade lost the saved Ye spelling output: " + previous);
-        newPredictionEditor();
-        runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
-                .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
+        openPredictionKeyboard();
         press("拼音");
         type("bizika");
         Card choice = card("土家族，bifzixkar", 90_000);
@@ -978,8 +978,28 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "ngaf yer pif pav pifpaqq bízīkǎ ");
     }
 
-    private void checkPersonalIpa(String prefix, String word, boolean available) {
+    private void openPredictionKeyboard() {
         newPredictionEditor();
+        // A focus change can hide the IME after the new field has already been served.
+        // Keep requesting the window until its controls are visible, before sending any input.
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        do {
+            if (findNode("隐藏键盘", false) != null) return;
+            runOnMainSync(() -> {
+                EditText field = host.first;
+                if (android.os.Build.VERSION.SDK_INT >= 30 && field.getWindowInsetsController() != null) {
+                    field.getWindowInsetsController().show(android.view.WindowInsets.Type.ime());
+                } else {
+                    host.getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(field, 0);
+                }
+            });
+            SystemClock.sleep(250);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("IME did not become visible for the prediction editor: " + visibleControls());
+    }
+
+    private void checkPersonalIpa(String prefix, String word, boolean available) {
+        openPredictionKeyboard();
         press("音标");
         for (char letter : prefix.toCharArray()) press(String.valueOf(letter));
         expectText(host.first, prefix);
