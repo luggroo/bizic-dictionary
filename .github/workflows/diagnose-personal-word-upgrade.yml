@@ -33,7 +33,6 @@ jobs:
           (cd signed && sha256sum --strict --check SHA256SUMS)
           tools/build-apk.sh --device-test fixture.apk
           cat > diagnose-upgrade.sh <<'EOF'
-          cd keyboard
           pkg=biz.tujia.ime
           old=old/bizic-cipu-0.4.7-keyboard-typing.apk
           candidate=signed/bizic-cipu-0.4.8-academy-typing.apk
