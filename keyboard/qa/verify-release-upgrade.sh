@@ -12,9 +12,37 @@ fi
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 
+seed_upgrade_preferences() {
+    # The old APK is freshly installed and its IME has not been selected yet.
+    # Give the synthetic files the same owner and SELinux label as its data directory.
+    adb shell -T "su 0 sh -s -- '$pkg'" <<'ANDROID_SHELL'
+set -eu
+data="/data/user/0/$1"
+prefs="$data/shared_prefs"
+owner=$(stat -c %u:%g "$data")
+context=$(ls -Zd "$data")
+context=${context%% *}
+umask 077
+mkdir "$prefs"
+cat > "$prefs/user_dictionary.xml" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="IPA&#9;qvqvqv" value="2" />
+</map>
+XML
+cat > "$prefs/keyboard.xml" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="spelling_tone_marks" value="false" />
+</map>
+XML
+chown -R "$owner" "$prefs"
+chcon -R "$context" "$prefs"
+ANDROID_SHELL
+}
+
 verify_saved_personal_word() {
     local stage="$1"
-    # Only read the synthetic word written by upgrade-seed on the disposable emulator.
     adb exec-out su 0 cat "/data/user/0/$pkg/shared_prefs/user_dictionary.xml" |
         python3 -c '
 import sys
@@ -38,16 +66,16 @@ verify_pair() {
     echo "Testing $old_apk -> $new_apk"
     adb uninstall "$pkg" >/dev/null 2>&1 || true
     adb install "$old_apk"
+    if "$check_user_state"; then
+      seed_upgrade_preferences
+      verify_saved_personal_word "Before upgrade"
+    fi
     for ((i=0; i<30; i++)); do
       adb shell ime list -a -s | tr -d '\r' | grep -Fq "$pkg/" && break
       sleep 1
     done
     adb shell ime enable "$ime"
     adb shell ime set "$ime"
-    if "$check_user_state"; then
-      TUJIA_E2E_SUITE=upgrade-seed device-test/run.sh "$old_apk" fixture.apk
-      verify_saved_personal_word "Before upgrade"
-    fi
     adb install -r "$new_apk"
     for ((i=0; i<30; i++)); do
       current=$(adb shell settings get secure default_input_method | tr -d '\r')
