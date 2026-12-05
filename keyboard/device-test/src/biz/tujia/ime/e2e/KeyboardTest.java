@@ -392,6 +392,7 @@ public final class KeyboardTest extends Instrumentation {
     private void changeIpaDictionaries(String expected, String... toggles) {
         awaitKeyboardAtRest();
         press("设置");
+        if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
         press("更多设置");
         boolean english = englishSettings();
         String prefix = english ? "IPA completion · " : "音标补全 · ";
