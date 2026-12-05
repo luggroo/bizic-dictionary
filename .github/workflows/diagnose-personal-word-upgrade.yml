@@ -28,8 +28,52 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.4.7 -R luggroo/bizic-keyboard -p '*keyboard-typing.apk' -p SHA256SUMS -D old
-          (cd old && grep 'keyboard-typing.apk$' SHA256SUMS | sha256sum --strict --check)
+          gh release download v0.4.7 -R luggroo/bizic-keyboard -p '*.apk' -p SHA256SUMS -D old
+          (cd old && grep '\.apk --strict --check)
+          (cd signed && sha256sum --strict --check SHA256SUMS)
+          tools/build-apk.sh --device-test fixture.apk
+          cat > diagnose-upgrade.sh <<'EOF'
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('qa/verify-release-upgrade.sh')
+          source = path.read_text()
+          source = source.replace('    adb install -r "$new_apk"', '''    if "$check_user_state"; then
+                echo 'Stored fixture before upgrade'
+                adb exec-out su 0 cat /data/user/0/biz.tujia.ime/shared_prefs/user_dictionary.xml
+              fi
+              adb install -r "$new_apk"
+              if "$check_user_state"; then
+                echo 'Stored fixture immediately after upgrade'
+                adb exec-out su 0 cat /data/user/0/biz.tujia.ime/shared_prefs/user_dictionary.xml
+              fi''')
+          line = '      TUJIA_E2E_SUITE=upgrade-read device-test/run.sh "$new_apk" fixture.apk'
+          source = source.replace(line, line + ''' || {
+                  echo 'Stored fixture after candidate lookup failed'
+                  adb exec-out su 0 cat /data/user/0/biz.tujia.ime/shared_prefs/user_dictionary.xml
+                  return 1
+                }''')
+          path.write_text(source)
+          PY
+          export PREVIOUS_VERSION=0.4.7 VERSION=0.4.8
+          export VERSION_CODE=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging signed/bizic-cipu-0.4.8-academy-typing.apk | sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p")
+          for attempt in 1 2 3; do
+            echo "Upgrade matrix attempt $attempt"
+            bash qa/verify-release-upgrade.sh || echo "Matrix failed on attempt $attempt"
+          done
+          EOF
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: cd keyboard && bash -e -o pipefail diagnose-upgrade.sh
+ SHA256SUMS | sha256sum --strict --check)
           (cd signed && sha256sum --strict --check SHA256SUMS)
           tools/build-apk.sh --device-test fixture.apk
           cat > diagnose-upgrade.sh <<'EOF'
