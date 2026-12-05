@@ -979,10 +979,22 @@ public final class KeyboardTest extends Instrumentation {
 
     private void openPredictionKeyboard() {
         newPredictionEditor();
-        // Being the served input field does not imply the IME window is visible.
-        runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
-                .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
-        waitForNode("隐藏键盘", false);
+        // A focus change can hide the IME after the new field has already been served.
+        // Keep requesting the window until its controls are visible, before sending any input.
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        do {
+            if (findNode("隐藏键盘", false) != null) return;
+            runOnMainSync(() -> {
+                EditText field = host.first;
+                if (android.os.Build.VERSION.SDK_INT >= 30 && field.getWindowInsetsController() != null) {
+                    field.getWindowInsetsController().show(android.view.WindowInsets.Type.ime());
+                } else {
+                    host.getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(field, 0);
+                }
+            });
+            SystemClock.sleep(250);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("IME did not become visible for the prediction editor: " + visibleControls());
     }
 
     private void checkPersonalIpa(String prefix, String word, boolean available) {
