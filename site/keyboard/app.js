@@ -346,7 +346,12 @@ function submit(value,remainder='',units,choice,previous=editorContext()){
   count();change(remainder); saveSiteNote();
   if(!demoActive && remainder)draft.focus({preventScroll:true});
 }
-function count(){$('count').textContent=Array.from(output.value).length+' 字符'}
+const clearNote=$('clearNote'), clearNoteDialog=$('clearNoteDialog');
+function updateClearNote(){clearNote.disabled=!output.value && !drafts.some(Boolean)}
+function count(){
+  $('count').textContent=Array.from(output.value).length+' 字符';
+  updateClearNote();
+}
 function saveSiteNote(){try{sessionStorage.setItem('tujia-site-note',output.value)}catch{}}
 try{output.value=sessionStorage.getItem('tujia-site-note')||''}catch{}
 count();
@@ -373,6 +378,24 @@ copyNote.onclick=async()=>{
   clearTimeout(copyNoteTimer);
   copyNoteTimer=setTimeout(()=>copyNote.textContent='复制',1500);
 };
+clearNote.onclick=()=>{
+  clearNoteDialog.returnValue='';
+  clearNoteDialog.showModal();
+};
+clearNoteDialog.addEventListener('close',()=>{
+  if(clearNoteDialog.returnValue!=='clear')return;
+  if(demoActive)takeOver();
+  clearTimeout(handTimer);
+  inkRevision++;
+  strokes=[];
+  glyphButtons();
+  paint();
+  drafts.fill('');
+  draft.value='';
+  output.value='';
+  output.oninput();
+  copyNote.focus({preventScroll:true});
+});
 output.oninput=()=>{saveSiteNote();editRevision++;committedContext=null;verbState=null;handSession=null;count();candidates()};
 document.addEventListener('selectionchange',()=>{
   if(document.activeElement!==output||!committedContext)return;
@@ -632,6 +655,7 @@ function preeditText(){
   return mode===3?(window.keyboardIPA?.fromDraft(draft.value)??draft.value):draft.value;
 }
 function paintPreedit(){
+  updateClearNote();
   const preview=$('preeditPreview');
   const value=preeditText();
   preview.hidden=!value;
@@ -1195,7 +1219,7 @@ $('pause').onclick=()=>{
 };
 $('take').onclick=()=>{takeOver();choose(typingMode);keyboardOpen(true);draft.focus()};
 function handleManual(e){
-  if(!demoActive || e.target.closest('.transport,.demo-select'))return;
+  if(!demoActive || e.target.closest('.transport,.demo-select,#clearNote,#clearNoteDialog'))return;
   takeOver();
 }
 document.addEventListener('pointerdown',handleManual,true);

@@ -6,6 +6,7 @@
   '记住我的常用词':'Remember my words','清除用词记录':'Clear word history','同一词选用两次后优先推荐，仅保存在本浏览器。':'Prioritize words selected twice. Saved only in this browser.','输入设置':'Input settings','选词设置':'Word suggestions','记事本':'Notepad','输出设置':'Output settings','拼音':'Pinyin','音标':'IPA','设置':'Settings',
   '输入法 · 毕兹学堂':'Keyboard · Bizic Academy','显示组合键':'Show key sequences','音标补全词库':'IPA suggestion dictionary','声母':'Initials','元音图':'Vowel chart','前':'Front','央':'Central','后':'Back','声调':'Tones','舌尖':'Apical vowel','成节鼻音':'Syllabic nasals','送气':'Aspirate','鼻化':'Nasalize','分隔组合':'Separate sequences','唇音':'Labial','舌尖音':'Coronal','齿龈音':'Alveolar','龈腭音':'Alveolo-palatal','软腭音':'Velar','喉音':'Glottal',
   '上一页候选':'Previous candidates','下一页候选':'Next candidates','输入草稿':'Composition','记事本正文':'Notepad',
+  '清空':'Clear','清空记事本？':'Clear the notepad?','记事本里的文字和当前输入将被删除。':'This deletes the note and any unfinished input.','确认清空':'Clear text',
   '叶氏拼音':'Ye romanization','带调号拼音':'Tone-marked spelling','汉字谐音':'Chinese characters',
   '输出形式':'Output form','更多设置':'More settings','返回拼音':'Back to typing','完成':'Done','打汉语出土家语':'Type Chinese for Tujia',
   '汉语输入设置':'Chinese input settings','汉语输入':'Chinese pronunciation','普通话':'Mandarin','模糊音':'Fuzzy pinyin','西南官话':'Southwestern Mandarin','例如 qihuan → 吃饭':'Example: qihuan → 吃饭 (eat a meal)',

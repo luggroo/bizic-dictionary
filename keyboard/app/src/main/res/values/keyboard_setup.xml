@@ -9,6 +9,11 @@
   <string name="setup_trial_title">试打</string>
   <string name="setup_trial_instructions">点键盘上的「设置」，选「谐音字」。输入 bizika，点“土家族”下面的「秘兹佧」。</string>
   <string name="setup_trial_hint">点这里，打开键盘</string>
+  <string name="setup_trial_copy">复制</string>
+  <string name="setup_trial_copied">已复制</string>
+  <string name="setup_trial_clear">清空</string>
+  <string name="setup_trial_clear_title">清空试打内容？</string>
+  <string name="setup_trial_clear_confirm">确认清空</string>
   <string name="setup_personal_title">个人词库</string>
   <string name="setup_personal_switch">学习并使用个人词语</string>
   <string name="setup_personal_hint">个人词语保存在本机，关闭后不会学习或显示个人词语。</string>
