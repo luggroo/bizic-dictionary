@@ -21,7 +21,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.PersistableBundle;
 import android.provider.Settings;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.util.JsonReader;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -158,8 +160,6 @@ public final class SetupActivity extends Activity {
         addSpaced(card, select, 8);
 
         LinearLayout editor = section(body, 24);
-        editor.addView(label(strings.getString(R.string.setup_trial_title), 18, INK, true));
-        addSpaced(editor, label(strings.getString(R.string.setup_trial_instructions), 14, MUTED, false), 6);
         EditText trial = new EditText(this);
         trial.setId(R.id.trial_editor);
         trial.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
@@ -173,6 +173,8 @@ public final class SetupActivity extends Activity {
         trial.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         trial.setBackground(shape(fieldSurface, fieldBorder, 10));
         trial.setPadding(dp(12), dp(10), dp(12), dp(10));
+        editor.addView(trialHeader(trial));
+        addSpaced(editor, label(strings.getString(R.string.setup_trial_instructions), 14, MUTED, false), 6);
         addSpaced(editor, trial, 12);
         spelling = action("", false, v -> chooseSpelling());
         addSpaced(body, spelling, 16);
@@ -244,6 +246,57 @@ public final class SetupActivity extends Activity {
                 .setPositiveButton(strings.getString(R.string.setup_copy), null).show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> copyCrash(report));
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v -> emailCrash(report));
+    }
+
+    private LinearLayout trialHeader(EditText trial) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = label(strings.getString(R.string.setup_trial_title), 18, INK, true);
+        title.setLabelFor(trial.getId());
+        row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        Button copy = action(strings.getString(R.string.setup_trial_copy), false, v -> {
+            ClipboardManager clipboard = getSystemService(ClipboardManager.class);
+            if (clipboard == null || trial.length() == 0) return;
+            clipboard.setPrimaryClip(ClipData.newPlainText(title.getText(), trial.getText().toString()));
+            if (Build.VERSION.SDK_INT < 33) {
+                Toast.makeText(this, strings.getString(R.string.setup_trial_copied), Toast.LENGTH_SHORT).show();
+            }
+        });
+        Button clear = action(strings.getString(R.string.setup_trial_clear), false, v -> {
+            AlertDialog dialog = new AlertDialog.Builder(this)
+                    .setTitle(strings.getString(R.string.setup_trial_clear_title))
+                    .setNegativeButton(strings.getString(R.string.setup_cancel), null)
+                    .setPositiveButton(strings.getString(R.string.setup_trial_clear_confirm), (d, which) -> {
+                        trial.getText().clear();
+                        keyboard.restartInput(trial);
+                    }).show();
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(RED);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
+        });
+        ColorStateList actionColor = new ColorStateList(
+                new int[][]{{android.R.attr.state_enabled}, {}},
+                new int[]{MUTED, (MUTED & 0x00ffffff) | 0x80000000});
+        for (Button button : new Button[]{copy, clear}) {
+            button.setGravity(Gravity.CENTER);
+            button.setMinWidth(dp(48));
+            button.setMinimumWidth(dp(48));
+            button.setPadding(dp(8), dp(4), dp(8), dp(4));
+            button.setTextColor(actionColor);
+            button.setEnabled(false);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+            params.setMarginStart(dp(8));
+            row.addView(button, params);
+        }
+        trial.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable text) {
+                boolean hasText = text.length() > 0;
+                copy.setEnabled(hasText);
+                clear.setEnabled(hasText);
+            }
+        });
+        return row;
     }
 
     private void copyCrash(String report) {

@@ -9,6 +9,11 @@
   <string name="setup_trial_title">Try typing</string>
   <string name="setup_trial_instructions">Open keyboard settings and choose Chinese characters. Type bizika and select 秘兹佧 under 土家族.</string>
   <string name="setup_trial_hint">Tap here to open the keyboard</string>
+  <string name="setup_trial_copy">Copy</string>
+  <string name="setup_trial_copied">Copied</string>
+  <string name="setup_trial_clear">Clear</string>
+  <string name="setup_trial_clear_title">Clear the text you typed?</string>
+  <string name="setup_trial_clear_confirm">Clear text</string>
   <string name="setup_personal_title">Personal dictionary</string>
   <string name="setup_personal_switch">Learn and use personal words</string>
   <string name="setup_personal_hint">Personal words stay on this device. Turn this off to stop learning and showing them.</string>
