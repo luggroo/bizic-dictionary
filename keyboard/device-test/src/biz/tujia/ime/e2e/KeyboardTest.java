@@ -118,11 +118,17 @@ public final class KeyboardTest extends Instrumentation {
             }
             if (suite.equals("upgrade-seed")) {
                 checkPersonalIpa("qvq", "qvqvqv", false);
-                newPredictionEditor();
-                press("音标");
                 for (int use = 0; use < 2; use++) {
-                    for (char letter : "qvqvqv".toCharArray()) press(String.valueOf(letter));
+                    // Wait for the old IME to acknowledge each edit before ending the word.
+                    openPredictionKeyboard();
+                    press("音标");
+                    String word = "qvqvqv";
+                    for (int length = 1; length <= word.length(); length++) {
+                        press(word.substring(length - 1, length));
+                        expectText(host.first, word.substring(0, length));
+                    }
                     press("空格");
+                    expectText(host.first, word + " ");
                 }
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 exerciseSavedYeOutput(true);
