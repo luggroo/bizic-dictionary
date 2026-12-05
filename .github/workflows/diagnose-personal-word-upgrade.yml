@@ -33,33 +33,14 @@ jobs:
           (cd signed && sha256sum --strict --check SHA256SUMS)
           tools/build-apk.sh --device-test fixture.apk
           cat > diagnose-upgrade.sh <<'EOF'
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path('qa/verify-release-upgrade.sh')
-          source = path.read_text()
-          source = source.replace('    adb install -r "$new_apk"', '''    if "$check_user_state"; then
-                echo 'Stored fixture before upgrade'
-                adb exec-out su 0 cat /data/user/0/biz.tujia.ime/shared_prefs/user_dictionary.xml
-              fi
-              adb install -r "$new_apk"
-              if "$check_user_state"; then
-                echo 'Stored fixture immediately after upgrade'
-                adb exec-out su 0 cat /data/user/0/biz.tujia.ime/shared_prefs/user_dictionary.xml
-              fi''')
-          line = '      TUJIA_E2E_SUITE=upgrade-read device-test/run.sh "$new_apk" fixture.apk'
-          source = source.replace(line, line + ''' || {
-                  echo 'Stored fixture after candidate lookup failed'
-                  adb exec-out su 0 cat /data/user/0/biz.tujia.ime/shared_prefs/user_dictionary.xml
-                  return 1
-                }''')
-          path.write_text(source)
-          PY
           export PREVIOUS_VERSION=0.4.7 VERSION=0.4.8
           export VERSION_CODE=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging signed/bizic-cipu-0.4.8-academy-typing.apk | sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p")
+          failed=0
           for attempt in 1 2 3; do
             echo "Upgrade matrix attempt $attempt"
-            bash qa/verify-release-upgrade.sh || echo "Matrix failed on attempt $attempt"
+            bash qa/verify-release-upgrade.sh || failed=1
           done
+          exit "$failed"
           EOF
       - name: Enable hardware acceleration
         run: |

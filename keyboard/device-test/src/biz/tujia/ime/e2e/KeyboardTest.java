@@ -128,10 +128,11 @@ public final class KeyboardTest extends Instrumentation {
                 exerciseSavedYeOutput(true);
             }
             if (suite.equals("upgrade-read")) {
-                exerciseSavedYeOutput(false);
+                // Check the saved word in a fresh editor before switching through Settings.
                 checkPersonalIpa("qvq", "qvqvqv", true);
                 pressCandidate("用户词，qvqvqv", false);
                 expectText(host.first, "qvqvqv");
+                exerciseSavedYeOutput(false);
             }
             if (suite.equals("private-history")) testPrivateFieldHistory();
             if (suite.equals("ipa-detail")) testIpaDetail();
@@ -905,9 +906,7 @@ public final class KeyboardTest extends Instrumentation {
         String previous = setStyleFromLauncher(selectStyle ? "叶氏拼音" : null);
         if (!selectStyle && !"叶氏拼音".equals(previous))
             throw new AssertionError("Upgrade lost the saved Ye spelling output: " + previous);
-        newPredictionEditor();
-        runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
-                .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
+        openPredictionKeyboard();
         press("拼音");
         type("bizika");
         Card choice = card("土家族，bifzixkar", 90_000);
@@ -978,8 +977,16 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "ngaf yer pif pav pifpaqq bízīkǎ ");
     }
 
-    private void checkPersonalIpa(String prefix, String word, boolean available) {
+    private void openPredictionKeyboard() {
         newPredictionEditor();
+        // Being the served input field does not imply the IME window is visible.
+        runOnMainSync(() -> host.getSystemService(android.view.inputmethod.InputMethodManager.class)
+                .showSoftInput(host.first, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT));
+        waitForNode("隐藏键盘", false);
+    }
+
+    private void checkPersonalIpa(String prefix, String word, boolean available) {
+        openPredictionKeyboard();
         press("音标");
         for (char letter : prefix.toCharArray()) press(String.valueOf(letter));
         expectText(host.first, prefix);
