@@ -73,17 +73,23 @@ function entryRepresentative(spelling,point){
  if(typeof ENTRY_PHONES==='undefined'||!spelling)return '';
  const table=ENTRY_PHONES[point];
  const read=word=>{
-  const best=Array(word.length+1).fill(null);best[word.length]=[];
+  const best=Array(word.length+1).fill(null);
+  best[word.length]={syllables:[],unmarkedBoundaries:0};
   for(let i=word.length-1;i>=0;i--){
+   // Pinyin marks internal vowel onsets and the n + g boundary with an apostrophe.
+   const initial=word[i].normalize('NFD')[0];
+   const unmarkedBoundary=i>0&&(/[aeiouüıê]/u.test(initial)||(word[i-1]==='n'&&initial==='g'))?1:0;
    for(let j=Math.min(word.length,i+12);j>i;j--){
-    const syllable=table[word.slice(i,j)];
-    if(typeof syllable!=='string'||!best[j])continue;
+    const syllable=table[word.slice(i,j)],rest=best[j];
+    if(typeof syllable!=='string'||!rest)continue;
     if(point==='longshan'&&(i||j<word.length)&&!/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(syllable))continue;
-    const candidate=[syllable,...best[j]];
-    if(!best[i]||candidate.length<best[i].length)best[i]=candidate;
+    const candidate={syllables:[syllable,...rest.syllables],unmarkedBoundaries:unmarkedBoundary+rest.unmarkedBoundaries};
+    const current=best[i];
+    if(!current||candidate.syllables.length<current.syllables.length||
+       (candidate.syllables.length===current.syllables.length&&candidate.unmarkedBoundaries<current.unmarkedBoundaries))best[i]=candidate;
    }
   }
-  return best[0]?.join('')||'';
+  return best[0]?.syllables.join('')||'';
  };
  const units=spelling.normalize('NFC').toLowerCase().split(/[-\s'’·]+/).filter(Boolean).map(read);
  return units.every(Boolean)?units.join(''):'';
