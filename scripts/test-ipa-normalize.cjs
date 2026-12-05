@@ -64,3 +64,12 @@ assert.equal(tian.words[0].notations.ipa[0].text,'ħa²¹');
 assert.deepEqual(tian.words[0].notations.ipa[0].originalTexts,['h̄a²¹']);
 const other={words:[{source:'stedt-cb523fc3dc',dialect:'北部',term:'h̄a²¹',attestations:[{id:'b',source:'stedt-cb523fc3dc',dialect:'北部',term:'h̄a²¹'}],notations:{ipa:[{text:'h̄a²¹',attestationIds:['b']}]}}]};
 normalizeIPAData(other);assert.equal(other.words[0].attestations[0].term,'h̄a²¹');assert.equal(other.words[0].notations.ipa[0].text,'h̄a²¹');
+
+const entry=vm.createContext({});
+for(const file of ['entry-pronunciations.js','word-entry.js'])vm.runInContext(read(file),entry);
+assert.equal(entry.entryRepresentative('sīnǐgǎ','longshan'),'sɿ⁵⁵ȵi²¹ka²¹');
+assert.equal(entry.entryRepresentative("sīn'ǐgǎ",'longshan'),'siŋ⁵⁵i²¹ka²¹');
+assert.equal(entry.entryRepresentative('āngāi','longshan'),'a⁵⁵ŋai⁵⁵');
+assert.equal(entry.entryRepresentative("ān'gāi",'longshan'),'ɛn⁵⁵kai⁵⁵');
+assert.equal(entry.entryRepresentative('cóngáo','60823'),'tsʰo¹³ŋau¹³');
+assert.equal(entry.entryRepresentative('nǎnede','60824'),'na¹³ne³³te³³');
