@@ -387,12 +387,8 @@ public final class KeyboardTest extends Instrumentation {
         if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
         press("更多设置");
         boolean english = englishSettings();
-        String prefix = english ? "IPA completion · " : "音标补全 · ";
-        String setting = launcherControl(prefix, true, false);
-        launcherControl(setting, false, true);
+        launcherControl(english ? "IPA completion dictionaries" : "音标补全词库", false, false);
         for (String label : toggles) launcherControl(english ? englishIpaChoice(label) : label, false, true);
-        launcherControl(english ? "OK" : "确定", false, true);
-        launcherControl(prefix + (english ? englishIpaChoice(expected) : expected), false, false);
         returnFromKeyboardSettings();
         tapField(host.second);
         waitSelectedControl("拼音");
@@ -1300,6 +1296,7 @@ public final class KeyboardTest extends Instrumentation {
         setup.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         getTargetContext().startActivity(setup);
         launcherControl("使用教程", false, false);
+        SystemClock.sleep(600);
         captureFrame("setup-top.png");
         launcherControl("模糊音设置", false, false);
         captureFrame("setup-options.png");

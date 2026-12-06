@@ -75,7 +75,8 @@ public final class SetupActivity extends Activity {
         if (key == null || key.startsWith("chinese_")) lookup.post(this::refreshLookup);
     };
 
-    private Button ipaCompletion;
+    private android.widget.Switch ipaNorth, ipaSouth;
+    private boolean refreshingIpa;
     private static final int FIRST_DISCLOSURE = 1;
     private boolean waitingForDisclosure;
 
@@ -210,8 +211,12 @@ public final class SetupActivity extends Activity {
         if (Handwriting.ENABLED) addOutputRow(body, true);
         lookup = section(body, 12);
         refreshLookup();
-        ipaCompletion = action("", false, v -> chooseIpaCompletion());
-        addSpaced(body, ipaCompletion, 8);
+        LinearLayout ipaSection = section(body, 18);
+        ipaSection.addView(label(strings.getString(R.string.setup_ipa_dictionary), 18, INK, true));
+        LinearLayout ipaOptions = section(ipaSection, 4);
+        ipaOptions.setPaddingRelative(dp(16), 0, 0, 0);
+        ipaNorth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_north), IpaKeyboard.NORTH);
+        ipaSouth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_south), IpaKeyboard.SOUTH);
 
         LinearLayout personal = section(body, 24);
         personal.addView(label(strings.getString(R.string.setup_personal_title), 18, INK, true));
@@ -365,9 +370,12 @@ public final class SetupActivity extends Activity {
         outputSummary(spelling, false);
         if (handwriting != null) outputSummary(handwriting, true);
         int dialects = KeyboardSettings.ipaDialects(this);
-        String ipaSummary = dialects == IpaKeyboard.ALL_DIALECTS ? strings.getString(R.string.setup_north_south)
-                : dialects == IpaKeyboard.NORTH ? strings.getString(R.string.setup_north) : dialects == IpaKeyboard.SOUTH ? strings.getString(R.string.setup_south) : strings.getString(R.string.setup_disabled);
-        ipaCompletion.setText(strings.getString(R.string.setup_ipa_completion) + " · " + ipaSummary);
+        if (ipaNorth != null) {
+            refreshingIpa = true;
+            ipaNorth.setChecked((dialects & IpaKeyboard.NORTH) != 0);
+            ipaSouth.setChecked((dialects & IpaKeyboard.SOUTH) != 0);
+            refreshingIpa = false;
+        }
     }
 
     private void refreshLookup() {
@@ -514,28 +522,17 @@ public final class SetupActivity extends Activity {
         super.onDestroy();
     }
 
-    private void chooseIpaCompletion() {
-        int dialects = KeyboardSettings.ipaDialects(this);
-        LinearLayout options = new LinearLayout(this);
-        options.setOrientation(LinearLayout.VERTICAL);
-        options.setPadding(dp(24), dp(8), dp(24), 0);
-        CheckBox north = ipaDialectOption(options, strings.getString(R.string.setup_north), (dialects & IpaKeyboard.NORTH) != 0);
-        CheckBox south = ipaDialectOption(options, strings.getString(R.string.setup_south), (dialects & IpaKeyboard.SOUTH) != 0);
-        new AlertDialog.Builder(this).setTitle(strings.getString(R.string.setup_ipa_dictionary))
-                .setView(options)
-                .setNegativeButton(strings.getString(R.string.setup_cancel), null)
-                .setPositiveButton(strings.getString(R.string.setup_confirm), (dialog, choice) -> {
-                    int selected = (north.isChecked() ? IpaKeyboard.NORTH : 0) | (south.isChecked() ? IpaKeyboard.SOUTH : 0);
-                    KeyboardSettings.setIpaDialects(this, selected);
-                    refresh();
-                }).show();
-    }
-
-    private CheckBox ipaDialectOption(LinearLayout parent, String label, boolean checked) {
-        CheckBox option = new CheckBox(this);
+    private android.widget.Switch ipaDialectOption(LinearLayout parent, String label, int flag) {
+        android.widget.Switch option = new android.widget.Switch(this);
         option.setMinHeight(dp(48));
         option.setText(label);
-        option.setChecked(checked);
+        option.setTextColor(INK);
+        option.setChecked((KeyboardSettings.ipaDialects(this) & flag) != 0);
+        option.setOnCheckedChangeListener((button, checked) -> {
+            if (refreshingIpa) return;
+            int current = KeyboardSettings.ipaDialects(this);
+            KeyboardSettings.setIpaDialects(this, checked ? current | flag : current & ~flag);
+        });
         parent.addView(option, new LinearLayout.LayoutParams(-1, -2));
         return option;
     }

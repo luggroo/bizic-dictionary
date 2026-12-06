@@ -663,7 +663,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (mode == HAND) {
             menuCaption("手写模式　⟶　" + handFormat.name);
             LinearLayout outputs = null;
-            int columns = menuColumns(4);
+            int columns = 4;
             int index = 0;
             for (OutputForm format : OutputForm.values()) {
                 if (index++ % columns == 0) outputs = menuRow(true);
@@ -676,7 +676,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             ipaDialectChoice(dialects, "南部", IpaKeyboard.SOUTH);
         } else {
             menuCaption("拼音模式　⟶　" + KeyboardSettings.typingOutput(this).name);
-            int columns = menuColumns(4);
+            int columns = 4;
             LinearLayout outputs = null;
             int index = 0;
             for (OutputForm form : OutputForm.values()) {
@@ -740,13 +740,20 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private void ipaDialectChoice(LinearLayout row, String name, int flag) {
         int selected = KeyboardSettings.ipaDialects(this);
         boolean checked = (selected & flag) != 0;
-        key(row, (checked ? "☑ " : "☐ ") + name, name, 1, KeyLook.TAB, checked, () -> {
-            recordAction(checked ? "关闭音标补全词库" : "开启音标补全词库", name);
-            KeyboardSettings.setIpaDialects(this, KeyboardSettings.ipaDialects(this) ^ flag);
-            closeMore();
+        android.widget.Switch choice = new android.widget.Switch(this);
+        choice.setText(name);
+        choice.setTextColor(INK);
+        choice.setChecked(checked);
+        choice.setSelected(checked);
+        choice.setContentDescription(name);
+        choice.setOnCheckedChangeListener((button, enabled) -> {
+            recordAction(enabled ? "开启音标补全词库" : "关闭音标补全词库", name);
+            int current = KeyboardSettings.ipaDialects(this);
+            KeyboardSettings.setIpaDialects(this, enabled ? current | flag : current & ~flag);
+            choice.setSelected(enabled);
             showIpaCandidates();
-            toggleMore();
         });
+        row.addView(choice, weighted(1));
     }
 
     private LinearLayout menuRow(boolean twoLines) {
@@ -756,12 +763,6 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         return r;
     }
 
-    private int menuColumns(int maximum) {
-        int width = keyboardFrame.getWidth();
-        if (width <= 0) width = getResources().getDisplayMetrics().widthPixels;
-        float minimum = sp(TAB_SP) * 5.5f + dp(12);
-        return Math.max(1, Math.min(maximum, (int) (width / minimum)));
-    }
 
     private CandidateEngine.Orthography handStyle() {
         return handAsHan() ? CandidateEngine.Orthography.YE : handFormat.spelling;

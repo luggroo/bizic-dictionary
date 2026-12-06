@@ -147,6 +147,9 @@ final class KeyboardGuide {
             trial.requestRectangleOnScreen(new Rect(0, 0, trial.getWidth(), trial.getHeight()));
             keyboard.showSoftInput(trial, InputMethodManager.SHOW_IMPLICIT);
             send(step.name());
+            trial.postDelayed(() -> {
+                if (index == position) send(step.name());
+            }, 600);
         });
         if (step == Step.TRIAL) pulse(trial);
     }
