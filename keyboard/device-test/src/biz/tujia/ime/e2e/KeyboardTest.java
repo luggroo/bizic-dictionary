@@ -1303,6 +1303,10 @@ public final class KeyboardTest extends Instrumentation {
         for (int step = 1; step <= 11; step++) {
             launcherControl(step + "/11", true, false);
             switch (step) {
+                case 3:
+                    waitForNode("隐藏键盘", false);
+                    awaitKeyboardAtRest();
+                    break;
                 case 4: waitSelectedControl("拼音"); break;
                 case 5: waitForNode("打汉语出土家语", false); break;
                 case 6:
@@ -1334,8 +1338,9 @@ public final class KeyboardTest extends Instrumentation {
         launcherControl("使用教程", false, true);
         launcherControl("跳过", false, true);
         launcherControl("拼音互转", false, true);
-        launcherControl("转换", false, false);
-        launcherControl("复制结果", false, false);
+        waitForReaderText("输入格式");
+        waitForReaderText("转换结果");
+        waitForReaderText("复制结果");
         captureFrame("guide-converter.png");
     }
 
