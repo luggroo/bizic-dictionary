@@ -5,7 +5,7 @@ enum OutputForm {
     YE("叶氏拼音", "bifzixkar", CandidateEngine.Orthography.YE),
     MARKED("调号拼音", "bízīkǎ", CandidateEngine.Orthography.DIACRITIC),
     HAN("汉字谐音", "秘兹佧", null),
-    IPA("IPA", "pi²⁴tsɿ⁵⁵kʰa²¹", CandidateEngine.Orthography.IPA);
+    IPA("音标", "pi²⁴tsɿ⁵⁵kʰa²¹", CandidateEngine.Orthography.IPA);
 
     final String name, example;
     final CandidateEngine.Orthography spelling;

@@ -727,7 +727,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private void menuChoice(LinearLayout row, String name, String example, boolean selected, Runnable action) {
         SpannableStringBuilder caption = new SpannableStringBuilder(name + "\n" + example);
         caption.setSpan(new RelativeSizeSpan(.85f), name.length() + 1, caption.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        TextView choice = key(row, "", name, 1, KeyLook.TAB, selected, action);
+        TextView choice = key(row, "", name.equals("音标") ? "输出音标" : name, 1, KeyLook.TAB, selected, action);
         choice.setText(caption);
         choice.setSingleLine(false);
         choice.setMaxLines(2);
@@ -2450,8 +2450,6 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             HanChoice group = hanChoices.get(c);
             int glossLimit = mode == HAND ? 2 : Integer.MAX_VALUE;
             String shortText = candidateGlossText(c);
-            if (mode == SPELL && !c.markedSpelling.isEmpty())
-                shortText = shortText.isEmpty() ? c.markedSpelling : c.markedSpelling + " · " + shortText;
             String fullText = group != null ? (group.primary.meanings.isEmpty() ? "" : group.primary.fullMeanings()) : hasMeaning(c) ? c.meaning : "";
             boolean mixed = c.handPrefixLength > 0;
             if (hasCompletedHandMeaning(c)) fullText = c.meaning;

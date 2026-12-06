@@ -112,4 +112,5 @@
   <string name="personal_uses">%1$d uses</string>
   <string name="personal_no_match">No matching words.</string>
   <string name="converter_retry">Try again</string>
+  <string name="setup_ipa_output">IPA</string>
 </resources>

@@ -19,7 +19,6 @@ def preview_assets(files, dictionary):
                if line and not line.startswith('#'))
     shards = defaultdict(dict)
     by_entry = {}
-    marked = {}
     written_forms = defaultdict(dict)
     with REVIEWED_LINKS.open(encoding='utf-8') as links:
         reviewed = {(r['candidateId'], r['spelling']): r['dictionaryId']
@@ -41,8 +40,6 @@ def preview_assets(files, dictionary):
             parent = key.split('@')[0] if table is northern else key
             source = reviewed.get((parent, item['word']), parent)
             canonical = aliases.get(source, source)
-            if item['diacritic']:
-                marked.setdefault(item['word'], item['diacritic'])
             entry = entries.get(canonical)
             record = [canonical if entry else '', item['diacritic'], item['word'],
                       ipa.get(item['word'], ''), item['recommended'], item['meaning']]
@@ -85,8 +82,5 @@ def preview_assets(files, dictionary):
         record = list(by_entry.get(key, [key, '', '', '', '', entries[key].get('zh', '')]))
         record[3] = form
         put(lookup, record)
-    files['handwriting-ipa.tsv'] = ''.join(
-        line + (('\t' + marked.get(line.split('\t', 1)[0], '')) if line and not line.startswith('#') else '') + '\n'
-        for line in files['handwriting-ipa.tsv'].decode().splitlines()).encode()
     return {f'candidate-previews/{bucket}.json': json.dumps(shard, sort_keys=True, ensure_ascii=False,
             separators=(',', ':')).encode() for bucket, shard in shards.items()}

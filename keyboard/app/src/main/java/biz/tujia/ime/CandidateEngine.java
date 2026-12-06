@@ -35,7 +35,6 @@ public final class CandidateEngine implements AutoCloseable {
         public final String text;
         public final String meaning;
         public final String shortMeaning;
-        String markedSpelling = "";
         String sourceSpelling = "";
         public final Kind kind;
         public final int consumed;
@@ -105,7 +104,6 @@ public final class CandidateEngine implements AutoCloseable {
 
     private long model;
     private final Map<String, String> handwritingIpa;
-    private final Map<String, String> markedSpellings = new HashMap<>();
     private final Map<Integer, HandTones> handwritingTones;
 
     private static final class HandTones {
@@ -184,7 +182,6 @@ public final class CandidateEngine implements AutoCloseable {
                 if (tab <= 0 || tab == row.length() - 1) throw new IOException("Invalid handwriting IPA row");
                 String[] columns = row.split("\t", -1);
                 forms.put(columns[0], ipaWord(columns[1]));
-                if (columns.length > 2 && !columns[2].isEmpty()) markedSpellings.put(columns[0], columns[2]);
             }
         }
         return forms;
@@ -401,7 +398,6 @@ public final class CandidateEngine implements AutoCloseable {
             if (ipa != null) {
                 Candidate reading = candidate.withReading(ipa);
                 reading.sourceSpelling = candidate.text;
-                reading.markedSpelling = markedSpellings.getOrDefault(key, "");
                 converted.add(reading);
             }
         }

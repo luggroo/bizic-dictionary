@@ -478,9 +478,9 @@ public final class KeyboardTest extends Instrumentation {
         press("设置");
         waitForNode("返回键盘", false);
         waitSelectedControl("汉字谐音");
-        for (String format : new String[]{"叶氏拼音", "调号拼音", "IPA"}) waitForNode(format, false);
+        for (String format : new String[]{"叶氏拼音", "调号拼音", "输出音标"}) waitForNode(format, false);
         captureFrame("handwriting-options.png");
-        tapControl("IPA");
+        tapControl("音标");
         awaitKeyboardAtRest();
         pad = waitForNode("汉字手写区", false);
         drawBo(pad);
@@ -589,7 +589,7 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "sir");
 
         tapField(host.second);
-        setHandwritingOutput("IPA");
+        setHandwritingOutput("音标");
         pad = waitForNode("汉字手写区", false);
         drawStroke(pad, .41f,.36f, .46f,.37f, .81f,.30f, .87f,.31f);
         drawStroke(pad, .65f,.11f, .69f,.16f, .70f,.64f, .68f,.71f, .54f,.66f);
@@ -1313,9 +1313,9 @@ public final class KeyboardTest extends Instrumentation {
                 case 4: waitSelectedControl("拼音"); break;
                 case 5: waitForNode("打汉语出土家语", false); break;
                 case 6:
-                    waitForNode("IPA", false);
+                    waitForNode("输出音标", false);
                     captureFrame("guide-output.png");
-                    press("IPA");
+                    tapControl("输出音标");
                     break;
                 case 7:
                     launcherControl("模糊音设置", false, false);
@@ -1423,7 +1423,7 @@ public final class KeyboardTest extends Instrumentation {
         String prefix = english ? "Pinyin → " : "拼音模式 → ";
         String label = launcherControl(prefix, true, false);
         String shown = label.substring(prefix.length());
-        String[] styles = {"调号拼音", "叶氏拼音", "汉字谐音", "IPA"};
+        String[] styles = {"调号拼音", "叶氏拼音", "汉字谐音", "音标"};
         String[] names = english ? new String[]{"Tone-marked spelling", "Ye spelling", "Phonetic Han characters", "IPA"} : styles;
         String[] examples = {"bízīkǎ", "bifzixkar", "秘兹佧", "pi²⁴tsɿ⁵⁵kʰa²¹"};
         int current = java.util.Arrays.asList(names).indexOf(shown);
@@ -1848,8 +1848,9 @@ public final class KeyboardTest extends Instrumentation {
     private void setHandwritingOutput(String wanted) {
         tapControl("设置");
         waitForNode("返回键盘", false);
-        scrollKeyboardTo(wanted, 1);
-        tapControl(wanted);
+        String control = "音标".equals(wanted) ? "输出音标" : wanted;
+        scrollKeyboardTo(control, 1);
+        tapControl(control);
         waitAbsent("返回键盘");
     }
 

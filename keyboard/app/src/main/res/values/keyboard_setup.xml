@@ -88,7 +88,7 @@
     <item>点试打框，键盘会从下方打开。</item>
     <item>在拼音键盘输入 bizika，点一个候选上屏。</item>
     <item>在面板开启「打汉语出土家语」，再试 chifan。</item>
-    <item>在拼音面板选择 IPA，再输入 bizika 并点候选。</item>
+    <item>在拼音面板选择音标，再输入 bizika 并点候选。</item>
     <item>在更多设置中打开「打汉语出土家语」和「普通话」，再选择模糊音。</item>
     <item>在手写区写汉字，点候选。点「设置」可更改手写输出。</item>
     <item>在音标键盘点符号，长按带变体的键可选其他符号。</item>
@@ -101,7 +101,7 @@
     <item>点击试打框|键盘 ↑</item>
     <item>bi|bizi|bizika</item>
     <item>chi|chifan|zir gaf</item>
-    <item>bizika|→ IPA</item>
+    <item>bizika|→ 音标</item>
     <item>更多设置|普通话 ✓|n ↔ l</item>
     <item>一|十|木</item>
     <item>p|pi|pi²⁴</item>
@@ -112,4 +112,5 @@
   <string name="personal_uses">%1$d 次</string>
   <string name="personal_no_match">没有匹配的词。</string>
   <string name="converter_retry">重试</string>
+  <string name="setup_ipa_output">音标</string>
 </resources>

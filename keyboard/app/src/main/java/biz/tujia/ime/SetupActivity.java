@@ -390,7 +390,7 @@ public final class SetupActivity extends Activity {
             case YE: return strings.getString(R.string.setup_ye);
             case MARKED: return strings.getString(R.string.setup_marked);
             case HAN: return strings.getString(R.string.setup_han);
-            default: return "IPA";
+            default: return strings.getString(R.string.setup_ipa_output);
         }
     }
 
@@ -464,7 +464,7 @@ public final class SetupActivity extends Activity {
                     row.setGravity(Gravity.CENTER_VERTICAL);
                     row.setPadding(dp(16), dp(4), dp(8), dp(4));
                     String kind = key.substring(0, key.indexOf('\t'));
-                    String format = "IPA".equals(kind) ? "IPA" : strings.getString(
+                    String format = "IPA".equals(kind) ? strings.getString(R.string.setup_ipa_output) : strings.getString(
                             "YE".equals(kind) ? R.string.setup_ye : R.string.setup_marked);
                     TextView text = label(word + "\n" + format + " · " + strings.getString(R.string.personal_uses,
                             words.getInt(key, 0)), 16, INK, false);
