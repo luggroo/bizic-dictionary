@@ -1,0 +1,26 @@
+name: Dispatch signed Android 0.4.9 release
+on:
+  push:
+    branches: [release/dispatch-android-049]
+    paths: [.github/workflows/dispatch-android-049.yml]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: dispatch-android-049
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: github.repository_id == '1228189660'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Dispatch the checked main commit with publishing enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_SHA: d680c28997a83b82ad4f4f83ed7a4fefa5ed1968
+        run: |
+          set -euo pipefail
+          actual=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          [[ "$actual" == "$EXPECTED_SHA" ]]
+          gh workflow run sign-android.yml --ref main -f publish=true
