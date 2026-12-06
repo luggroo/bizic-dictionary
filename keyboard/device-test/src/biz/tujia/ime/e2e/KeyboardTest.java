@@ -1321,7 +1321,7 @@ public final class KeyboardTest extends Instrumentation {
                     press("IPA");
                     break;
                 case 7:
-                    waitForNode("模糊音设置", false);
+                    launcherControl("模糊音设置", false, false);
                     captureFrame("guide-fuzzy.png");
                     break;
                 case 8: waitSelectedControl("手写"); break;

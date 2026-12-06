@@ -31,11 +31,12 @@ final class ChineseLookupControls extends LinearLayout {
         TextView example = new TextView(context);
         example.setText("吃饭  →  zir gaf");
         example.setTextColor(muted);
-        addView(example);
+        if (!compact) addView(example);
         LinearLayout children = new LinearLayout(context);
         children.setOrientation(VERTICAL);
         children.setPaddingRelative(dp(16), 0, 0, 0);
         addView(children);
+        if (compact) children.setVisibility(GONE);
         ChineseInputOptions saved = KeyboardSettings.chineseInputOptions(context);
         southwestern = toggle(children, strings.getString(R.string.setup_southwestern), ink, saved.southwestern,
                 v -> { KeyboardSettings.setChineseInputOptions(context, KeyboardSettings.chineseInputOptions(context).withSouthwestern(v)); changed.run(); });

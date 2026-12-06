@@ -334,7 +334,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 : step == KeyboardGuide.Step.HAND && Handwriting.ENABLED ? HAND : typingMode;
         if (mode != target) switchMode(target);
         boolean panel = step == KeyboardGuide.Step.LOOKUP || step == KeyboardGuide.Step.OUTPUT
-                || step == KeyboardGuide.Step.FUZZY || step == KeyboardGuide.Step.DIALECTS;
+                || step == KeyboardGuide.Step.DIALECTS;
         int cue = ++guideCue;
         if (panel && morePanel == null) {
             KeyboardGuide.pulse(moreButton);
@@ -663,7 +663,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (mode == HAND) {
             menuCaption("手写模式　⟶　" + handFormat.name);
             LinearLayout outputs = null;
-            int columns = menuColumns(2);
+            int columns = menuColumns(4);
             int index = 0;
             for (OutputForm format : OutputForm.values()) {
                 if (index++ % columns == 0) outputs = menuRow(true);
@@ -690,13 +690,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 updateCandidates();
             }));
         }
-        if (!draft.isEmpty() && mode != HAND && mode != IPA)
-            key(menuRow(false), "按原文输入", "输入原拼写", 1, KeyLook.PLAIN, false, () -> { closeMore(); commitRaw(); });
         moreFooter = row();
         moreFooter.setBackgroundColor(PAPER);
         // Each footer action has a 1 dp margin above and below its touch target.
         body.addView(moreFooter, lineWithMinimum(50, compact ? 14 : 16));
         LinearLayout tools = moreFooter;
+        if (!draft.isEmpty() && mode != HAND && mode != IPA)
+            key(tools, "原文", "输入原拼写", 1, KeyLook.PLAIN, false, () -> { closeMore(); commitRaw(); });
         key(tools, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, this::openSetup);
         key(tools, "↩ 返回键盘", "返回键盘", 1.4f, KeyLook.PRIMARY, false, this::closeMore);
     }

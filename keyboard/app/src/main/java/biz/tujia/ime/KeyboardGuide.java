@@ -20,17 +20,19 @@ final class KeyboardGuide {
     private final View enable, select;
     private final EditText trial;
     private final InputMethodManager keyboard;
+    private final Runnable showFuzzy;
     private final TextView instruction, demo;
     private final Button next;
     private int index = -1;
 
     KeyboardGuide(LinearLayout root, Context strings, EditText trial, View enable, View select,
-                  InputMethodManager keyboard, boolean dark) {
+                  InputMethodManager keyboard, boolean dark, Runnable showFuzzy) {
         this.strings = strings;
         this.trial = trial;
         this.enable = enable;
         this.select = select;
         this.keyboard = keyboard;
+        this.showFuzzy = showFuzzy;
         Context context = root.getContext();
         bar = new LinearLayout(context);
         bar.setOrientation(LinearLayout.VERTICAL);
@@ -131,6 +133,12 @@ final class KeyboardGuide {
         }
         if (step == Step.ENABLE || step == Step.SELECT) {
             pulse(step == Step.ENABLE && enable.isShown() ? enable : select);
+            return;
+        }
+        if (step == Step.FUZZY) {
+            send("");
+            keyboard.hideSoftInputFromWindow(trial.getWindowToken(), 0);
+            showFuzzy.run();
             return;
         }
         trial.requestFocus();

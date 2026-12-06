@@ -196,7 +196,15 @@ public final class SetupActivity extends Activity {
         addSpaced(editor, trial, 12);
         Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
         body.addView(startGuide, body.indexOfChild(editor));
-        guide = new KeyboardGuide(root, strings, trial, enable, select, keyboard, dark);
+        guide = new KeyboardGuide(root, strings, trial, enable, select, keyboard, dark, () -> {
+            lookup.post(() -> {
+                View fuzzy = lookup.findViewWithTag("guide-fuzzy");
+                if (fuzzy != null) {
+                    fuzzy.requestRectangleOnScreen(new android.graphics.Rect(0, 0, fuzzy.getWidth(), fuzzy.getHeight()), true);
+                    KeyboardGuide.pulse(fuzzy);
+                }
+            });
+        });
         addSpaced(body, label(strings.getString(R.string.output_hint), 14, MUTED, false), 18);
         addOutputRow(body, false);
         if (Handwriting.ENABLED) addOutputRow(body, true);

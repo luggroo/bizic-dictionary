@@ -87,9 +87,9 @@
     <item>Tap Switch keyboards at the top and select Tujia.</item>
     <item>Tap the trial field to open the keyboard.</item>
     <item>Type bizika on the Pinyin keyboard, then tap a candidate.</item>
-    <item>Enable Chinese to Tujia and Mandarin in the panel. Try chifan.</item>
+    <item>Enable Chinese to Tujia in the panel. Try chifan.</item>
     <item>Select IPA in the Pinyin panel, type bizika, then select a candidate.</item>
-    <item>Enable Chinese to Tujia and Mandarin. Expand fuzzy sounds here and select a pair.</item>
+    <item>In More settings, enable Chinese to Tujia and Mandarin, then select fuzzy sounds.</item>
     <item>Draw a character and select a candidate. Use Settings on the keyboard to choose handwriting output.</item>
     <item>Tap IPA symbols. Hold a key with alternatives to choose a variant.</item>
     <item>Choose Northern or Southern completions in the IPA panel. You can enable both.</item>
@@ -102,7 +102,7 @@
     <item>bi|bizi|bizika</item>
     <item>chi|chifan|zir gaf</item>
     <item>bizika|→ IPA</item>
-    <item>Mandarin ✓|Fuzzy ▾|n ↔ l</item>
+    <item>More settings|Mandarin ✓|n ↔ l</item>
     <item>一|十|木</item>
     <item>p|pi|pi²⁴</item>
     <item>North ✓|South ✓</item>
