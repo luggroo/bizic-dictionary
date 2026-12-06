@@ -146,7 +146,7 @@ for(let i=0;i<fullWords.length;i++){
  for(const [zh,en]of Object.entries(_translations)){
   baseline.translationKey=zh;equal(vm.runInContext('UI_TRANSLATIONS[translationKey]',baseline),en,a.id+' annotation English translation');
  }
- for(const key of ['forms','chinese','english'])equal([...new Set(b._search[key])].sort(),[...new Set(c._search[key])].sort(),a.id+' compact search '+key);
+ for(const key of ['forms','toneForms','chinese','english'])equal([...new Set(b._search[key])].sort(),[...new Set(c._search[key])].sort(),a.id+' compact search '+key);
  equal([...b._search.englishWords].sort(),[...compact.indexedWord(c).englishWords].sort(),a.id+' compact English tokens');
  equal(b._search.hasGlottal,c._search.hasGlottal,a.id+' compact glottal search');
  compact.posWord=c;
@@ -166,11 +166,23 @@ for(let i=0;i<fullWords.length;i++){
   equal(baseline.notationCells(a),fast.notationCells(b),a.id+' '+mode+' alternative loan shading');
  }
 }
-const searches=[['水',''],['water','en'],["'",'tujia'],['’','tujia'],['ce','tujia'],['here','en'],['there','en'],['否定','zh'],['ıi','tujia'],['','']];
+const searches=[['水',''],['water','en'],["'",'tujia'],['’','tujia'],['ce','tujia'],['here','en'],['there','en'],['否定','zh'],['ıi','tujia'],['lò',''],['lǒ','tujia'],['lo\u0301','tujia'],['','']];
 for(const [q,searchLanguage]of searches)for(const exact of [false,true])for(const hideWholeLoans of [false,true]){
  for(const c of [baseline,fast,compact]){c.patch={q,searchLanguage,exact,hideWholeLoans};vm.runInContext('state={...DEFAULT_STATE,...patch}',c);}
  equal(baseline.data.words.filter(baseline.wordMatches).map(w=>w.id),fast.data.words.filter(fast.wordMatches).map(w=>w.id),'search '+JSON.stringify({q,searchLanguage,exact,hideWholeLoans}));
  equal(baseline.data.words.filter(baseline.wordMatches).map(w=>w.id),compact.data.words.filter(compact.wordMatches).map(w=>w.id),'compact search '+JSON.stringify({q,searchLanguage,exact,hideWholeLoans}));
+}
+for(const q of ['lò','lǒ','ló','lo\u0300','mòba']){
+ for(const c of [baseline,fast,compact]){c.query=q;vm.runInContext("state={...DEFAULT_STATE,q:query}",c);}
+ equal(baseline.rankedWords(baseline.data.words).map(w=>w.id),fast.rankedWords(fast.data.words).map(w=>w.id),'prepared tone ranking '+q);
+ equal(baseline.rankedWords(baseline.data.words).map(w=>w.id),compact.rankedWords(compact.data.words).map(w=>w.id),'compact tone ranking '+q);
+}
+for(const [q,preferred,other] of [['lò','w1421','w1419'],['ló','w1419','w1420'],['lǒ','w1420','w1419']]){
+ for(const c of [baseline,fast,compact]){
+  c.query=q;vm.runInContext("state={...DEFAULT_STATE,q:query}",c);
+  const ids=c.rankedWords(c.data.words).map(w=>w.id);
+  assert(ids.includes(preferred)&&ids.includes(other)&&ids.indexOf(preferred)<ids.indexOf(other),q+' ranks the matching tone first');
+ }
 }
 for(const pos of ['lexical','noun','verb','verb.transitive','pronoun','function','particle','morphology','affix.suffix','other']){
  for(const c of [baseline,fast,compact]){c.pos=pos;vm.runInContext('state={...DEFAULT_STATE,pos}',c);}
@@ -185,4 +197,4 @@ if(process.env.PREPARED_REFERENCE){
   equal(mini._textChunk?read(mini._textChunk).text:mini.text,s.text||'',s.id+' full text');
  }
 }
-console.log('PASS: '+assertions+' checks; '+fullWords.length+' words; every IPA, spelling, loan marker and semantic label; 40 query/filter combinations and 10 POS groups.');
+console.log('PASS: '+assertions+' checks; '+fullWords.length+' words; every IPA, spelling, loan marker and semantic label; '+(searches.length*4)+' query/filter combinations and 10 POS groups.');

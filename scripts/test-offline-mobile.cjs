@@ -264,6 +264,17 @@ async function checkEntryJourney(page, capture, report, simulateIme) {
   report('One-page launch, drawer, IME state, dictionary and whole-site search, upper-left Back and history');
 }
 
+async function checkTonedSearch(page) {
+  await page.goto(start + '#words');
+  await ready(page, 'words');
+  for (const [query, expected] of [['lò', 'w1421'], ['ló', 'w1419'], ['lǒ', 'w1420'], ['lo', 'w1419']]) {
+    await page.locator('#query').fill(query);
+    await page.locator('#query').press('Enter');
+    await page.waitForFunction(([q, id]) => state.q === q &&
+      document.querySelector('.word-card-content')?.dataset.open === id, [query, expected]);
+  }
+}
+
 async function exerciseLearningUI(page, {capture = async () => {}, report = console.log, simulateIme} = {}) {
   const visit = async (route, view) => {
     await page.goto(start + route);
@@ -279,6 +290,8 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
     await page.locator('#detail[open]').waitFor({state: 'hidden'});
   };
   const firstWord = page.locator('.word-card-content').first();
+  await checkTonedSearch(page);
+  report('Toned Tujia searches put the matching pronunciation first');
   await checkEntryJourney(page, capture, report, simulateIme);
 
   await page.locator('#query').fill('here');
@@ -803,5 +816,5 @@ async function main() {
   } finally { await browser.close(); }
 }
 
-module.exports = {exerciseLearningUI};
+module.exports = {exerciseLearningUI, serveSnapshot, checkTonedSearch};
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

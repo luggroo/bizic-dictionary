@@ -53,6 +53,10 @@ const server=http.createServer((req,res)=>{
    await phone.locator('#shuffle-words').click();
    await checkDiscovery();
    assert((await ids()).every(id=>!first.includes(id)));
+   for(const [query,expected] of [['lò','w1421'],['ló','w1419'],['lǒ','w1420'],['lo','w1419']]){
+    await phone.locator('#query').fill(query);await phone.locator('#query').press('Enter');
+    await phone.waitForFunction(([q,id])=>state.q===q&&document.querySelector('.word-card-content')?.dataset.open===id,[query,expected]);
+   }
    await phone.locator('#query').fill('水');await phone.locator('#query').press('Enter');
    const expected=await phone.evaluate(()=>rankedWords(D.words.filter(wordMatches)).map(w=>w.id));
    assert.deepEqual(await ids(),expected.slice(0,16));
