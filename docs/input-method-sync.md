@@ -17,6 +17,8 @@
 
 网站构建使用 Node、Python、Playwright 及 Chromium。可将 Playwright 1.58.2 安装在单独目录，将其 `node_modules` 加入 `NODE_PATH`。Android 使用 JDK 17、SDK 35、NDK 28.2.13676358、CMake 3.22.1。读本转译依赖由 pnpm 按 `scripts/mobile-compat/pnpm-lock.yaml` 安装。Gentium Plus 6.200 的下载和本地归档使用同一摘要校验；`scripts/export-offline.py --font-archive` 可指定缓存文件。
 
+汉语输入的模糊音分类及默认选项统一写在 `site/keyboard/chinese-input-settings.js`。网页直接加载，Android 的资产任务把同一文件打包到各 APK；选项改动需重建并发布对应平台，已保存的个人设置继续保留。
+
 ## 数据责任
 
 保留 `keyboard/shared/bundle/Assets/words.tsv`、声调、字频、手写、汉读和 `keyboard/app/src/main/assets/ipa-completions.tsv` 中现有的键盘专用审订。北部词表从来源词条生成。同一辞谱条目可含多个文献义项；候选卡片沿用各自的汉字、释义及顺序。`keyboard/tools/data/northern-candidate-reviews.json` 保存已发行候选与生成值的逐字段差异。来源字段变更时，生成器报告冲突的词条和字段，供复核。

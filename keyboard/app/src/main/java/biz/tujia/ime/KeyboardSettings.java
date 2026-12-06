@@ -10,14 +10,8 @@ final class KeyboardSettings {
     private static final String CHINESE_REVERSE = "chinese_reverse_lookup";
     private static final String CHINESE_PRONUNCIATION = "chinese_pronunciation";
     private static final String CHINESE_FUZZY_RULES = "chinese_fuzzy_rules";
-
-    enum ChinesePronunciation {
-        MANDARIN("普通话"), FUZZY("模糊音"), SOUTHWESTERN("西南官话");
-
-        final String label;
-
-        ChinesePronunciation(String label) { this.label = label; }
-    }
+    private static final String CHINESE_MANDARIN = "chinese_mandarin";
+    private static final String CHINESE_SOUTHWESTERN = "chinese_southwestern";
 
     private static final String CRASH_RECORDING = "attach_keyboard_actions";
 
@@ -49,34 +43,22 @@ final class KeyboardSettings {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(CHINESE_REVERSE, enabled).apply();
     }
 
-    static ChinesePronunciation chinesePronunciation(Context context) {
-        String value = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
-                .getString(CHINESE_PRONUNCIATION, ChinesePronunciation.MANDARIN.name());
-        for (ChinesePronunciation choice : ChinesePronunciation.values()) {
-            if (choice.name().equals(value)) return choice;
+    static ChineseInputOptions chineseInputOptions(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        ChineseInputConfig config = ChineseInputConfig.get(context);
+        if (prefs.contains(CHINESE_MANDARIN) && prefs.contains(CHINESE_SOUTHWESTERN)) {
+            return new ChineseInputOptions(prefs.getBoolean(CHINESE_MANDARIN, true),
+                    prefs.getBoolean(CHINESE_SOUTHWESTERN, true), prefs.getInt(CHINESE_FUZZY_RULES, 0), config.masks);
         }
-        return ChinesePronunciation.MANDARIN;
+        return ChineseInputOptions.fromLegacy(prefs.getString(CHINESE_PRONUNCIATION, null),
+                prefs.getInt(CHINESE_FUZZY_RULES, 1), config.defaults);
     }
 
-    static void setChinesePronunciation(Context context, ChinesePronunciation pronunciation) {
+    static void setChineseInputOptions(Context context, ChineseInputOptions options) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
-                .putString(CHINESE_PRONUNCIATION, pronunciation.name()).apply();
-    }
-
-    static int chineseFuzzyRules(Context context) {
-        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getInt(CHINESE_FUZZY_RULES, 1) & 255;
-    }
-
-    static void setChineseFuzzyRules(Context context, int mask) {
-        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putInt(CHINESE_FUZZY_RULES, mask).apply();
-    }
-
-    static int chineseInputFlags(Context context) {
-        switch (chinesePronunciation(context)) {
-            case FUZZY: return CandidateEngine.CHINESE_FUZZY | chineseFuzzyRules(context);
-            case SOUTHWESTERN: return CandidateEngine.CHINESE_SOUTHWESTERN;
-            default: return 0;
-        }
+                .putBoolean(CHINESE_MANDARIN, options.mandarin)
+                .putBoolean(CHINESE_SOUTHWESTERN, options.southwestern)
+                .putInt(CHINESE_FUZZY_RULES, options.fuzzyRules).apply();
     }
 
     private KeyboardSettings() { }

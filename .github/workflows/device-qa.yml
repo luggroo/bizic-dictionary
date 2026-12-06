@@ -34,7 +34,7 @@ on:
         description: 'Device suite'
         type: choice
         default: all
-        options: [all, core, han-live, reader, host, trial, web, window, sounds, compact, long-word, typography, han-senses, regional, hand-layout, hand-landscape, hand-words, hand-ux, ipa, ipa-detail, ipa-150, ui-layout, outputs]
+        options: [all, core, han-live, reader, host, trial, web, window, sounds, compact, long-word, typography, han-senses, regional, hand-layout, hand-landscape, hand-words, hand-ux, ipa, ipa-detail, ipa-150, ui-layout, outputs, chinese-input]
       release_tag:
         description: 'Optional release tag (for example v0.3.0). Leave blank to build this commit.'
         type: string
@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(github.event_name == 'pull_request'
-        && '{"include":[{"api-level":28,"suite":"ipa"},{"api-level":35,"suite":"ipa"}]}'
+        && '{"include":[{"api-level":28,"suite":"ipa"},{"api-level":35,"suite":"ipa"},{"api-level":35,"suite":"chinese-input"}]}'
         || format('{{"include":[{{"api-level":{0},"suite":"{1}"}}]}}', inputs.api_level || '35', inputs.suite || 'all')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35

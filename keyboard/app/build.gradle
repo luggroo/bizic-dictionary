@@ -17,8 +17,8 @@ android {
         minSdk 24
         targetSdk 35
         buildConfigField 'boolean', 'KEYBOARD_ONLY', keyboardOnly.toString()
-        versionCode 23
-        versionName '0.4.8'
+        versionCode 24
+        versionName '0.4.9'
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
@@ -56,7 +56,7 @@ androidComponents {
         def typingOnly = variant.productFlavors.any { it.second == 'typingOnly' }
         def task = tasks.register("prepare${variant.name.capitalize()}KeyboardAssets", PrepareKeyboardAssets) {
             script.set(rootProject.layout.projectDirectory.file('tools/prepare_keyboard_assets.py'))
-            sourceFiles.from(rootProject.file('../site/spelling-converter'), rootProject.file('shared/bundle/Assets'), file('src/main/assets'), file('src/handwriting/assets'))
+            sourceFiles.from(rootProject.file('../site/spelling-converter'), rootProject.file('../site/keyboard/chinese-input-settings.js'), rootProject.file('shared/bundle/Assets'), file('src/main/assets'), file('src/handwriting/assets'))
             typing.set(typingOnly)
         }
         variant.sources.assets.addGeneratedSourceDirectory(task, { it.outputDirectory })

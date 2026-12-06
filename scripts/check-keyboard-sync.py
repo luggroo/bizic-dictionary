@@ -21,6 +21,10 @@ KEYBOARD_FILES = (
     'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
     'app/src/main/cpp/jni.cpp', 'app/src/main/java/biz/tujia/ime/NativeCore.java',
     'app/src/main/java/biz/tujia/ime/TujiaIme.java', 'app/src/main/java/biz/tujia/ime/CandidateEngine.java',
+    'app/src/main/java/biz/tujia/ime/ChineseInputConfig.java',
+    'app/src/main/java/biz/tujia/ime/ChineseInputOptions.java',
+    'app/src/main/java/biz/tujia/ime/SetupActivity.java',
+    'app/build.gradle', 'tools/prepare_keyboard_assets.py',
     'app/src/main/java/biz/tujia/ime/VerbEndings.java',
     'app/src/main/java/biz/tujia/ime/KeyboardSettings.java',
     'app/src/main/assets/ismantic/mobilenet-v2.onnx.0', 'app/src/main/assets/ismantic/mobilenet-v2.onnx.1',
@@ -40,6 +44,7 @@ KEYBOARD_FILES = (
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
+    'keyboard/chinese-input-settings.js',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
     'editorial-notes.js', 'semantic-gloss-reviews.js', 'lexical-reviews.js', 'spelling-boundaries.js', 'lexical-form-reviews.js','word-merge.js',

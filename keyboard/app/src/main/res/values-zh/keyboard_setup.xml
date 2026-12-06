@@ -44,6 +44,12 @@
   <string name="setup_status_disabled">先在系统设置中启用键盘</string>
   <string name="setup_switch_keyboard">切换系统键盘</string>
   <string name="setup_spelling">拼音输出</string>
+  <string name="setup_chinese_input">汉语输入设置</string>
+  <string name="setup_mandarin">普通话</string>
+  <string name="setup_fuzzy">模糊音</string>
+  <string name="setup_southwestern">西南官话</string>
+  <string name="setup_southwestern_example">例如 qihuan → 吃饭</string>
+  <string name="setup_done">完成</string>
   <string name="setup_ipa_completion">音标补全</string>
   <string name="setup_north_south">北部、南部</string>
   <string name="setup_north">北部</string>

@@ -45,6 +45,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public final class SetupActivity extends Activity {
@@ -178,6 +180,8 @@ public final class SetupActivity extends Activity {
         addSpaced(editor, trial, 12);
         spelling = action("", false, v -> chooseSpelling());
         addSpaced(body, spelling, 16);
+        addSpaced(body, action(strings.getString(R.string.setup_chinese_input), false,
+                v -> chooseChineseInput()), 8);
         ipaCompletion = action("", false, v -> chooseIpaCompletion());
         addSpaced(body, ipaCompletion, 8);
 
@@ -392,6 +396,60 @@ public final class SetupActivity extends Activity {
                     int selected = (north.isChecked() ? IpaKeyboard.NORTH : 0) | (south.isChecked() ? IpaKeyboard.SOUTH : 0);
                     KeyboardSettings.setIpaDialects(this, selected);
                     refresh();
+                }).show();
+    }
+
+    private void chooseChineseInput() {
+        ChineseInputOptions saved = KeyboardSettings.chineseInputOptions(this);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout options = new LinearLayout(this);
+        options.setOrientation(LinearLayout.VERTICAL);
+        options.setPadding(dp(24), dp(8), dp(24), dp(8));
+        scroll.addView(options);
+
+        CheckBox mandarin = ipaDialectOption(options, strings.getString(R.string.setup_mandarin), saved.mandarin);
+        TextView fuzzyTitle = label(strings.getString(R.string.setup_fuzzy), 14, MUTED, false);
+        fuzzyTitle.setPadding(dp(26), dp(4), 0, dp(4));
+        options.addView(fuzzyTitle);
+
+        ChineseInputConfig config = ChineseInputConfig.get(this);
+        String[] labels = config.labels;
+        int[] rules = config.masks;
+        List<CheckBox> fuzzy = new ArrayList<>();
+        int columns = getResources().getConfiguration().screenWidthDp >= 320
+                && getResources().getConfiguration().fontScale <= 1.2f ? 2 : 1;
+        LinearLayout row = null;
+        for (int i = 0; i < labels.length; i++) {
+            if (i % columns == 0) {
+                row = new LinearLayout(this);
+                row.setPadding(dp(22), 0, 0, 0);
+                options.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            }
+            CheckBox box = new CheckBox(this);
+            box.setText(labels[i]);
+            box.setSingleLine(false);
+            box.setMinHeight(dp(48));
+            box.setChecked((saved.fuzzyRules & rules[i]) != 0);
+            box.setEnabled(saved.mandarin);
+            row.addView(box, new LinearLayout.LayoutParams(0, -2, 1));
+            fuzzy.add(box);
+        }
+        mandarin.setOnCheckedChangeListener((button, checked) -> {
+            for (CheckBox box : fuzzy) box.setEnabled(checked);
+        });
+        CheckBox southwestern = ipaDialectOption(options, strings.getString(R.string.setup_southwestern), saved.southwestern);
+        TextView example = label(strings.getString(R.string.setup_southwestern_example), 14, MUTED, false);
+        example.setPadding(dp(26), 0, 0, dp(4));
+        options.addView(example);
+
+        new AlertDialog.Builder(this).setTitle(strings.getString(R.string.setup_chinese_input))
+                .setView(scroll)
+                .setNegativeButton(strings.getString(R.string.setup_cancel), null)
+                .setPositiveButton(strings.getString(R.string.setup_done), (dialog, which) -> {
+                    int selected = 0;
+                    for (int i = 0; i < rules.length; i++) if (fuzzy.get(i).isChecked()) selected |= rules[i];
+                    KeyboardSettings.setChineseInputOptions(this,
+                            new ChineseInputOptions(mandarin.isChecked(), southwestern.isChecked(), selected, rules));
                 }).show();
     }
 
