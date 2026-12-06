@@ -7,7 +7,7 @@
   <string name="setup_enable_hint">请打开系统设置，在键盘管理中启用土家语输入法。</string>
   <string name="setup_select_keyboard">选择土家语键盘</string>
   <string name="setup_trial_title">试打</string>
-  <string name="setup_trial_instructions">点键盘上的「设置」，选「谐音字」。输入 bizika，点“土家族”下面的「秘兹佧」。</string>
+  <string name="setup_trial_instructions">输入 bizika，点候选上屏，长按可看释义。</string>
   <string name="setup_trial_hint">点这里，打开键盘</string>
   <string name="setup_trial_copy">复制</string>
   <string name="setup_trial_copied">已复制</string>
@@ -16,7 +16,7 @@
   <string name="setup_trial_clear_confirm">确认清空</string>
   <string name="setup_personal_title">个人词库</string>
   <string name="setup_personal_switch">学习并使用个人词语</string>
-  <string name="setup_personal_hint">个人词语保存在本机，关闭后不会学习或显示个人词语。</string>
+  <string name="setup_personal_hint">开启学习后，同一种写法的生词确认两次就会存入本机词库，供下次输入时补全。</string>
   <string name="setup_personal_clear">清除个人词库</string>
   <string name="setup_personal_confirm">清除个人词库？</string>
   <string name="setup_personal_warning">已学习的个人词语将从本机删除。</string>
@@ -67,7 +67,45 @@
   <string name="setup_license_error">无法读取授权文件。</string>
   <string name="setup_ye">叶氏拼音</string>
   <string name="setup_marked">调号拼音</string>
-  <string name="setup_han">谐音字</string>
+  <string name="setup_han">汉字谐音</string>
   <string name="setup_spelling_converter">拼音互转</string>
   <string name="setup_converter_unavailable">暂时无法打开拼音互转。</string>
+  <string name="lookup_title">打汉语出土家语</string>
+  <string name="lookup_fuzzy">模糊音设置</string>
+  <string name="guide_start">使用教程</string>
+  <string name="personal_view">查看个人词库</string>
+  <string name="personal_empty">还没有学会的词。</string>
+  <string name="mode_hand">手写模式</string>
+  <string name="mode_pinyin">拼音模式</string>
+  <string name="output_arrow">输出</string>
+  <string name="output_hint">拼音和手写模式都可以选择输出写法，也可以开启「打汉语出土家语」。</string>
+  <string name="guide_skip">跳过</string>
+  <string name="guide_next">下一步</string>
+
+  <string-array name="keyboard_guide">
+    <item>在系统键盘管理里启用土家语输入法。</item>
+    <item>点顶部的「切换系统键盘」，选择土家语。</item>
+    <item>点试打框，键盘会从下方打开。</item>
+    <item>在拼音键盘输入 bizika，点一个候选上屏。</item>
+    <item>在面板开启「打汉语出土家语」，选普通话，再试 chifan。</item>
+    <item>在拼音面板选择 IPA，再输入 bizika 并点候选。</item>
+    <item>打开「打汉语出土家语」和「普通话」，在面板展开模糊音设置，勾选一组发音。</item>
+    <item>在手写区写汉字，点候选。点「设置」可更改手写输出。</item>
+    <item>在音标键盘点符号，长按带变体的键可选其他符号。</item>
+    <item>在音标面板选择北部或南部词库，可同时开启。</item>
+    <item>输入 bizika，按住一个词条候选查看读音和释义。</item>
+  </string-array>
+  <string-array name="keyboard_guide_motion">
+    <item>系统设置|键盘管理|启用</item>
+    <item>切换键盘|土家语 ✓</item>
+    <item>点击试打框|键盘 ↑</item>
+    <item>bi|bizi|bizika</item>
+    <item>chi|chifan|zir gaf</item>
+    <item>bizika|→ IPA</item>
+    <item>普通话 ✓|模糊音 ▾|n ↔ l</item>
+    <item>一|十|木</item>
+    <item>p|pi|pi²⁴</item>
+    <item>北部 ✓|南部 ✓</item>
+    <item>bizika|长按候选|释义</item>
+  </string-array>
 </resources>

@@ -64,6 +64,8 @@ final class KeyboardSettings {
     private KeyboardSettings() { }
 
     static CandidateEngine.Orthography spelling(Context context) {
+        if (context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean("typing_ipa", false))
+            return CandidateEngine.Orthography.IPA;
         boolean marked = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
                 .getBoolean(TONE_MARKS, true);
         return marked ? CandidateEngine.Orthography.DIACRITIC : CandidateEngine.Orthography.YE;
@@ -82,9 +84,24 @@ final class KeyboardSettings {
     static void setTypingOutput(Context context, OutputForm form) {
         int typing = form == OutputForm.HAN ? TujiaIme.HAN : TujiaIme.SPELL;
         SharedPreferences.Editor edit = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
-                .putInt("typing_mode", typing);
-        if (form.spelling != null) edit.putBoolean(TONE_MARKS, form == OutputForm.MARKED);
+                .putInt("typing_mode", typing).putBoolean("typing_ipa", form == OutputForm.IPA);
+        if (form == OutputForm.YE || form == OutputForm.MARKED) edit.putBoolean(TONE_MARKS, form == OutputForm.MARKED);
         edit.apply();
+    }
+
+    // Legacy hand_output values are shared by both installed editions.
+    private static final OutputForm[] HAND_OUTPUT = {OutputForm.HAN, OutputForm.YE, OutputForm.MARKED, OutputForm.IPA};
+
+    static OutputForm handOutput(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        int previous = prefs.getBoolean("hand_as_han", true) ? 0 : prefs.getBoolean(TONE_MARKS, true) ? 2 : 1;
+        int index = prefs.getInt("hand_output", previous);
+        return HAND_OUTPUT[index >= 0 && index < HAND_OUTPUT.length ? index : previous];
+    }
+
+    static void setHandOutput(Context context, OutputForm form) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+                .putInt("hand_output", java.util.Arrays.asList(HAND_OUTPUT).indexOf(form)).apply();
     }
 
     static int ipaDialects(Context context) {

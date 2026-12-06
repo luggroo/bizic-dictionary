@@ -1,0 +1,66 @@
+"""Build small, ID-addressed Android candidate previews from this dictionary revision."""
+import csv
+import gzip
+import io
+import json
+from collections import defaultdict
+from zlib import crc32
+
+from tag_ipa_completions import glosses, ipa_key
+
+
+def preview_assets(files, dictionary):
+    with gzip.open(dictionary, 'rt', encoding='utf-8') as source:
+        database = json.load(source)
+    entries = {row['id']: row for row in database['words']}
+    aliases = database['wordAliases']
+    ipa = dict(line.split('\t', 1) for line in files['handwriting-ipa.tsv'].decode().splitlines()
+               if line and not line.startswith('#'))
+    shards = defaultdict(dict)
+    by_entry = {}
+
+    def put(key, row):
+        shards[crc32(key.encode()) % 64][key] = row
+
+    def rows(name):
+        return io.StringIO(files[name].decode())
+
+    words = csv.DictReader(rows('words.tsv'), delimiter='\t')
+    northern = csv.DictReader(rows('northern-words.tsv'), delimiter='\t', fieldnames=words.fieldnames)
+    for table in (words, northern):
+        for item in table:
+            if item['kind'] != 'tujia':
+                continue
+            key = item['id']
+            canonical = aliases.get(key, key)
+            entry = entries.get(canonical)
+            record = [canonical if entry else '', item['diacritic'], item['word'],
+                      ipa.get(item['word'], ''), item['recommended'], item['meaning']]
+            put(key, record)
+            if entry and (canonical not in by_entry or key == canonical):
+                by_entry[canonical] = record
+
+    # IPA completions have a surface and gloss but no source ID. Attach only a unique match.
+    shortlist = defaultdict(list)
+    for line in rows('ipa-completions.tsv'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        _, form, gloss = line.rstrip('\n').split('\t', 2)
+        shortlist[ipa_key(form), gloss].append('ipa:' + form + ':' + gloss)
+    matches = defaultdict(set)
+    for key, entry in entries.items():
+        for form in entry.get('notations', {}).get('ipa', []):
+            surface = ipa_key(form['text'])
+            for meaning in glosses(entry.get('zh', '')):
+                for lookup in shortlist.get((surface, meaning), []):
+                    matches[lookup].add(key)
+    for lookup, ids in matches.items():
+        if len(ids) != 1:
+            continue
+        key, = ids
+        form = lookup.split(':', 2)[1]
+        record = list(by_entry.get(key, [key, '', '', '', '', entries[key].get('zh', '')]))
+        record[3] = form
+        put(lookup, record)
+    return {f'candidate-previews/{bucket}.json': json.dumps(shard, ensure_ascii=False,
+            separators=(',', ':')).encode() for bucket, shard in shards.items()}

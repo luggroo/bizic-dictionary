@@ -7,7 +7,7 @@
   <string name="setup_enable_hint">Open Android keyboard settings and enable the Tujia keyboard.</string>
   <string name="setup_select_keyboard">Select Tujia keyboard</string>
   <string name="setup_trial_title">Try typing</string>
-  <string name="setup_trial_instructions">Open keyboard settings and choose Chinese characters. Type bizika and select 秘兹佧 under 土家族.</string>
+  <string name="setup_trial_instructions">Type bizika and select a candidate. Hold a candidate to see its meaning.</string>
   <string name="setup_trial_hint">Tap here to open the keyboard</string>
   <string name="setup_trial_copy">Copy</string>
   <string name="setup_trial_copied">Copied</string>
@@ -16,7 +16,7 @@
   <string name="setup_trial_clear_confirm">Clear text</string>
   <string name="setup_personal_title">Personal dictionary</string>
   <string name="setup_personal_switch">Learn and use personal words</string>
-  <string name="setup_personal_hint">Personal words stay on this device. Turn this off to stop learning and showing them.</string>
+  <string name="setup_personal_hint">Words you confirm twice in the same spelling format are saved on this device for future suggestions.</string>
   <string name="setup_personal_clear">Clear personal dictionary</string>
   <string name="setup_personal_confirm">Clear personal dictionary?</string>
   <string name="setup_personal_warning">Learned personal words will be removed from this device.</string>
@@ -67,7 +67,45 @@
   <string name="setup_license_error">The licence file could not be opened.</string>
   <string name="setup_ye">Ye spelling</string>
   <string name="setup_marked">Tone-marked spelling</string>
-  <string name="setup_han">Chinese characters</string>
+  <string name="setup_han">Phonetic Han characters</string>
   <string name="setup_spelling_converter">Spelling converter</string>
   <string name="setup_converter_unavailable">The spelling converter could not open.</string>
+  <string name="lookup_title">Chinese to Tujia</string>
+  <string name="lookup_fuzzy">Fuzzy Mandarin sounds</string>
+  <string name="guide_start">Keyboard walkthrough</string>
+  <string name="personal_view">View personal dictionary</string>
+  <string name="personal_empty">No learned words yet.</string>
+  <string name="mode_hand">Handwriting</string>
+  <string name="mode_pinyin">Pinyin</string>
+  <string name="output_arrow">output</string>
+  <string name="output_hint">Choose an output format or look up Tujia words from Chinese in Pinyin and Handwriting modes.</string>
+  <string name="guide_skip">Skip</string>
+  <string name="guide_next">Next</string>
+
+  <string-array name="keyboard_guide">
+    <item>Enable the Tujia keyboard in system keyboard settings.</item>
+    <item>Tap Switch keyboards at the top and select Tujia.</item>
+    <item>Tap the trial field to open the keyboard.</item>
+    <item>Type bizika on the Pinyin keyboard, then tap a candidate.</item>
+    <item>Enable Chinese to Tujia and Mandarin in the panel. Try chifan.</item>
+    <item>Select IPA in the Pinyin panel, type bizika, then select a candidate.</item>
+    <item>Enable Chinese to Tujia and Mandarin. Expand fuzzy sounds here and select a pair.</item>
+    <item>Draw a character and select a candidate. Use Settings on the keyboard to choose handwriting output.</item>
+    <item>Tap IPA symbols. Hold a key with alternatives to choose a variant.</item>
+    <item>Choose Northern or Southern completions in the IPA panel. You can enable both.</item>
+    <item>Type bizika and hold a dictionary candidate for its readings and definition.</item>
+  </string-array>
+  <string-array name="keyboard_guide_motion">
+    <item>Settings|Keyboards|Enable</item>
+    <item>Switch|Tujia ✓</item>
+    <item>Tap field|Keyboard ↑</item>
+    <item>bi|bizi|bizika</item>
+    <item>chi|chifan|zir gaf</item>
+    <item>bizika|→ IPA</item>
+    <item>Mandarin ✓|Fuzzy ▾|n ↔ l</item>
+    <item>一|十|木</item>
+    <item>p|pi|pi²⁴</item>
+    <item>North ✓|South ✓</item>
+    <item>bizika|Hold|Meaning</item>
+  </string-array>
 </resources>

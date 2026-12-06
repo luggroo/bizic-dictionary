@@ -40,7 +40,7 @@ final class HostCompatibility {
     }
 
     private void commitEating() {
-        keys.press("谐音字");
+        keys.press("汉字谐音");
         keys.type("ga");
         keys.pressCandidate("吃、咬，架", false);
     }
@@ -154,7 +154,7 @@ final class HostCompatibility {
         expectDom("word", "架ga");
         tapDom("note");
         keys.waitAbsent("待选拼写 ga");
-        keys.press("谐音字");
+        keys.press("汉字谐音");
         keys.type("bangricai");
         keys.pressCandidate("中午，半日猜", false);
         expectDom("note", "半日猜");

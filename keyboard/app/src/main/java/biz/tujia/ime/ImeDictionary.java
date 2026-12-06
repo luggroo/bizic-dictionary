@@ -35,6 +35,26 @@ final class ImeDictionary {
     static final int SOURCE_GRAY = 0xff67615e;
     private final AssetManager assets;
     private JSONObject sourceTitles;
+    private int previewBucket = -1;
+    private JSONObject previews;
+
+    JSONArray preview(String key) throws IOException, JSONException {
+        CRC32 hash = new CRC32();
+        hash.update(key.getBytes(StandardCharsets.UTF_8));
+        int bucket = (int) (hash.getValue() % 64);
+        if (previews == null || previewBucket != bucket) {
+            try (InputStream stream = assets.open("candidate-previews/" + bucket + ".json");
+                 ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = stream.read(buffer)) != -1) bytes.write(buffer, 0, count);
+                previews = new JSONObject(bytes.toString("UTF-8"));
+                previewBucket = bucket;
+            }
+        }
+        return previews.optJSONArray(key);
+    }
+
 
     ImeDictionary(AssetManager assets) {
         this.assets = assets;

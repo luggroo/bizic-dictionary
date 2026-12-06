@@ -177,7 +177,7 @@ final class SystemTypography {
         test.press("拼音");
         test.press("设置");
         int twoLineHeight = Math.round(sp(15, host.getResources().getDisplayMetrics()) * 2.1f);
-        for (String option : new String[]{"叶氏拼音", "调号拼音", "谐音字"})
+        for (String option : new String[]{"叶氏拼音", "调号拼音", "汉字谐音"})
             test.scrollKeyboardTo(option, twoLineHeight);
         test.scrollKeyboardTo("更多设置", Math.round(46 * host.getResources().getDisplayMetrics().density));
         test.captureFrame("settings-largest-scrolled.png");
@@ -247,7 +247,7 @@ final class SystemTypography {
     private int measure(String name, float scale, int density) throws Exception {
         setConfiguration(scale, density);
         test.newPredictionEditor();
-        test.press("谐音字");
+        test.press("汉字谐音");
         test.runOnMainSync(() -> { host.first.setText("正文"); host.first.setSelection(2); });
         test.type(name.equals("largest-dense") ? "gaha" : "ga");
         List<KeyboardTest.Card> cards = test.fourCards();
@@ -320,7 +320,7 @@ final class SystemTypography {
 
     private void checkNarrowNumberedWord() {
         test.newPredictionEditor();
-        test.press("谐音字");
+        test.press("汉字谐音");
         test.type("nga");
         KeyboardTest.Card word = test.visibleForm("牙");
         test.assertNumberedCard(word, "¹我²压", "牙");
@@ -345,7 +345,7 @@ final class SystemTypography {
     private void activeInputChanges(int baseline, int narrow) throws Exception {
         setConfiguration(1f, baseline);
         test.newPredictionEditor();
-        test.press("谐音字");
+        test.press("汉字谐音");
         test.runOnMainSync(() -> { host.first.setText("正文"); host.first.setSelection(2); });
         test.type("marmardi");
         setConfiguration(1.6f, baseline);

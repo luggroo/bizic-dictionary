@@ -64,7 +64,17 @@ public final class SetupActivity extends Activity {
     private TextView status;
     private Button enable;
     private Button select;
-    private Button spelling;
+    private TextView spelling, handwriting;
+    private TextView spellingExample, handExample;
+    private LinearLayout root, lookup;
+    private EditText trial;
+    private KeyboardGuide guide;
+    private final android.content.SharedPreferences.OnSharedPreferenceChangeListener settingsListener = (prefs, key) -> {
+        if (lookup == null) return;
+        refresh();
+        if (key == null || key.startsWith("chinese_")) lookup.post(this::refreshLookup);
+    };
+
     private Button ipaCompletion;
     private static final int FIRST_DISCLOSURE = 1;
     private boolean waitingForDisclosure;
@@ -97,6 +107,9 @@ public final class SetupActivity extends Activity {
         cardSurface = dark ? 0xff3b2725 : 0xfffae9df;
         fieldSurface = dark ? 0xff302a29 : 0xfffff1e8;
         fieldBorder = dark ? 0xff806661 : 0xffddc5b7;
+        root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(surface);
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(surface);
         getWindow().setStatusBarColor(surface);
@@ -109,7 +122,7 @@ public final class SetupActivity extends Activity {
         scroll.setFillViewport(true);
         if (Build.VERSION.SDK_INT >= 35) {
             getWindow().setDecorFitsSystemWindows(false);
-            scroll.setOnApplyWindowInsetsListener((v, insets) -> {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets sides = insets.getInsets(WindowInsets.Type.systemBars()
                         | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 // Resize the viewport so ScrollView keeps the focused editor above the IME.
@@ -128,7 +141,8 @@ public final class SetupActivity extends Activity {
         // The system keyboard opens when the reader explicitly taps the trial editor.
         body.setFocusableInTouchMode(true);
         scroll.addView(body);
-        setContentView(scroll);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        setContentView(root);
 
         Button back = action(strings.getString(R.string.setup_back_button), false, v -> finish());
         back.setContentDescription(strings.getString(R.string.setup_back));
@@ -144,12 +158,14 @@ public final class SetupActivity extends Activity {
         converter.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30aa412d),
                 shape(fieldSurface, fieldBorder, 10), shape(Color.WHITE, Color.TRANSPARENT, 10)));
         addSpaced(body, converter, 14);
-        LinearLayout card = section(body, 24);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        root.addView(card, 0);
         card.setBackground(shape(cardSurface, Color.TRANSPARENT, 16));
-        card.setPadding(dp(16), dp(18), dp(16), dp(12));
+        card.setPadding(dp(16), dp(2), dp(16), dp(2));
         status = label("", 16, INK, true);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        card.addView(status);
+        body.addView(status);
         enable = action(strings.getString(R.string.setup_enable_system), true, v -> {
             try {
                 startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
@@ -157,12 +173,12 @@ public final class SetupActivity extends Activity {
                 status.setText(strings.getString(R.string.setup_enable_hint));
             }
         });
-        addSpaced(card, enable, 12);
+        card.addView(enable);
         select = action(strings.getString(R.string.setup_select_keyboard), false, v -> keyboard.showInputMethodPicker());
-        addSpaced(card, select, 8);
+        card.addView(select, 0);
 
         LinearLayout editor = section(body, 24);
-        EditText trial = new EditText(this);
+        trial = new EditText(this);
         trial.setId(R.id.trial_editor);
         trial.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         trial.setTextColor(INK);
@@ -178,10 +194,14 @@ public final class SetupActivity extends Activity {
         editor.addView(trialHeader(trial));
         addSpaced(editor, label(strings.getString(R.string.setup_trial_instructions), 14, MUTED, false), 6);
         addSpaced(editor, trial, 12);
-        spelling = action("", false, v -> chooseSpelling());
-        addSpaced(body, spelling, 16);
-        addSpaced(body, action(strings.getString(R.string.setup_chinese_input), false,
-                v -> chooseChineseInput()), 8);
+        Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
+        body.addView(startGuide, body.indexOfChild(editor));
+        guide = new KeyboardGuide(root, strings, trial, enable, select, keyboard, dark);
+        addSpaced(body, label(strings.getString(R.string.output_hint), 14, MUTED, false), 18);
+        addOutputRow(body, false);
+        if (Handwriting.ENABLED) addOutputRow(body, true);
+        lookup = section(body, 12);
+        refreshLookup();
         ipaCompletion = action("", false, v -> chooseIpaCompletion());
         addSpaced(body, ipaCompletion, 8);
 
@@ -196,17 +216,7 @@ public final class SetupActivity extends Activity {
                 KeyboardSettings.setPersonalLearning(this, checked));
         addSpaced(personal, learn, 8);
         addSpaced(personal, label(strings.getString(R.string.setup_personal_hint), 14, MUTED, false), 4);
-        addSpaced(personal, action(strings.getString(R.string.setup_personal_clear), false, v ->
-                new AlertDialog.Builder(this).setTitle(strings.getString(R.string.setup_personal_confirm))
-                        .setMessage(strings.getString(R.string.setup_personal_warning))
-                        .setNegativeButton(strings.getString(R.string.setup_cancel), null)
-                        .setPositiveButton(strings.getString(R.string.setup_clear), (dialog, which) -> {
-                            android.content.SharedPreferences words = getSharedPreferences("user_dictionary", MODE_PRIVATE);
-                            android.content.SharedPreferences.Editor wordEditor = words.edit();
-                            for (String key : words.getAll().keySet()) wordEditor.remove(key);
-                            wordEditor.apply();
-                            Toast.makeText(this, strings.getString(R.string.setup_personal_cleared), Toast.LENGTH_SHORT).show();
-                        }).show()), 4);
+        addSpaced(personal, action(strings.getString(R.string.personal_view), false, v -> showPersonal()), 4);
 
         LinearLayout diagnostics = section(body, 24);
         diagnostics.addView(label(strings.getString(R.string.setup_diagnostics_title), 18, INK, true));
@@ -235,6 +245,8 @@ public final class SetupActivity extends Activity {
         Button info = action(Handwriting.ENABLED ? strings.getString(R.string.setup_version_sources_hand) : strings.getString(R.string.setup_version_sources), false, v -> showSources());
         addSpaced(body, info, 20);
         if (state == null) body.requestFocus();
+        else guide.restore(state.getInt("guide_step", -1));
+        getSharedPreferences("keyboard", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(settingsListener);
     }
 
     private void showCrash() {
@@ -341,45 +353,133 @@ public final class SetupActivity extends Activity {
         boolean selected = current != null && getPackageName().equals(current.getPackageName());
         status.setText(selected ? strings.getString(R.string.setup_status_selected) : enabled ? strings.getString(R.string.setup_status_enabled) : strings.getString(R.string.setup_status_disabled));
         enable.setVisibility(enabled ? View.GONE : View.VISIBLE);
-        select.setEnabled(enabled);
-        select.setAlpha(enabled ? 1f : .55f);
-        select.setText(selected ? strings.getString(R.string.setup_switch_keyboard) : strings.getString(R.string.setup_select_keyboard));
-        spelling.setText(strings.getString(R.string.setup_spelling) + " · " + outputName(KeyboardSettings.typingOutput(this)));
+        select.setText(strings.getText(R.string.setup_switch_keyboard));
+        outputSummary(spelling, false);
+        if (handwriting != null) outputSummary(handwriting, true);
         int dialects = KeyboardSettings.ipaDialects(this);
         String ipaSummary = dialects == IpaKeyboard.ALL_DIALECTS ? strings.getString(R.string.setup_north_south)
                 : dialects == IpaKeyboard.NORTH ? strings.getString(R.string.setup_north) : dialects == IpaKeyboard.SOUTH ? strings.getString(R.string.setup_south) : strings.getString(R.string.setup_disabled);
         ipaCompletion.setText(strings.getString(R.string.setup_ipa_completion) + " · " + ipaSummary);
     }
 
-    private String outputName(OutputForm form) {
-        if (form == OutputForm.YE) return strings.getString(R.string.setup_ye);
-        if (form == OutputForm.MARKED) return strings.getString(R.string.setup_marked);
-        return strings.getString(R.string.setup_han);
+    private void refreshLookup() {
+        if (lookup.getChildCount() == 0) lookup.addView(new ChineseLookupControls(this, strings, INK, MUTED, false, () -> {}));
+        else ((ChineseLookupControls) lookup.getChildAt(0)).refresh();
     }
 
-    private void chooseSpelling() {
-        LinearLayout row = new LinearLayout(this);
-        row.setPadding(dp(10), dp(8), dp(10), dp(6));
-        int textHeight = (int)Math.ceil(android.util.TypedValue.applyDimension(
-                android.util.TypedValue.COMPLEX_UNIT_SP, 16, getResources().getDisplayMetrics()) * 2.8f);
-        row.setMinimumHeight(Math.max(dp(72), textHeight + dp(14)));
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(strings.getString(R.string.setup_spelling)).setView(row)
-                .setNegativeButton(strings.getString(R.string.setup_cancel), null).create();
-        OutputForm selected = KeyboardSettings.typingOutput(this);
-        for (OutputForm form : OutputForm.values()) {
-            form.addButton(row, form == selected, false, () -> {
-                KeyboardSettings.setTypingOutput(this, form);
-                refresh();
-                dialog.dismiss();
-            });
-            if (dark || strings.getResources().getConfiguration().locale.getLanguage().equals("en")) {
-                Button option = (Button) row.getChildAt(row.getChildCount() - 1);
-                option.setText(form.example + "\n" + outputName(form));
-                option.setContentDescription(outputName(form) + ", " + form.example);
-                if (dark) option.setTextColor(form == selected ? 0xffffafa0 : 0xfff8eeeb);
-            }
+    private String outputName(OutputForm form) {
+        switch (form) {
+            case YE: return strings.getString(R.string.setup_ye);
+            case MARKED: return strings.getString(R.string.setup_marked);
+            case HAN: return strings.getString(R.string.setup_han);
+            default: return "IPA";
         }
-        dialog.show();
+    }
+
+    private void addOutputRow(LinearLayout parent, boolean hand) {
+        LinearLayout card = section(parent, 8);
+        card.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30aa412d),
+                shape(cardSurface, Color.TRANSPARENT, 12), null));
+        card.setPadding(dp(14), dp(9), dp(14), dp(9));
+        card.setOnClickListener(v -> chooseSpelling(hand));
+        card.setFocusable(true);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        card.addView(row);
+        TextView source = label(strings.getString(hand ? R.string.mode_hand : R.string.mode_pinyin), 16, INK, true);
+        row.addView(source, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout arrow = new LinearLayout(this);
+        arrow.setOrientation(LinearLayout.VERTICAL);
+        arrow.setGravity(Gravity.CENTER);
+        TextView over = label(strings.getString(R.string.output_arrow), 12, MUTED, false);
+        TextView line = label("⟶", 20, MUTED, false);
+        line.setIncludeFontPadding(false);
+        arrow.addView(over); arrow.addView(line);
+        row.addView(arrow, new LinearLayout.LayoutParams(-2, -2));
+        TextView target = label("", 16, RED, true);
+        target.setGravity(Gravity.END);
+        row.addView(target, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView example = label("", 14, MUTED, false);
+        card.addView(example);
+        if (hand) { handwriting = target; handExample = example; }
+        else { spelling = target; spellingExample = example; }
+        card.setTag(hand ? "hand-output" : "pinyin-output");
+    }
+
+    private void outputSummary(TextView target, boolean hand) {
+        OutputForm form = hand ? KeyboardSettings.handOutput(this) : KeyboardSettings.typingOutput(this);
+        String name = outputName(form);
+        String example = (hand ? "秘兹卡" : "bizika") + "  →  " + form.example;
+        target.setText(name + " ▾");
+        (hand ? handExample : spellingExample).setText(example);
+        ((View) target.getParent().getParent()).setContentDescription(
+                strings.getString(hand ? R.string.mode_hand : R.string.mode_pinyin) + " → " + name);
+    }
+
+    private void chooseSpelling(boolean hand) {
+        OutputForm[] forms = OutputForm.values();
+        String[] choices = new String[forms.length];
+        for (int i = 0; i < forms.length; i++) choices[i] = outputName(forms[i]) + "　" + forms[i].example;
+        OutputForm current = hand ? KeyboardSettings.handOutput(this) : KeyboardSettings.typingOutput(this);
+        new AlertDialog.Builder(this).setTitle(strings.getString(hand ? R.string.mode_hand : R.string.mode_pinyin))
+                .setSingleChoiceItems(choices, current.ordinal(), (dialog, which) -> {
+                    if (hand) KeyboardSettings.setHandOutput(this, forms[which]);
+                    else KeyboardSettings.setTypingOutput(this, forms[which]);
+                    dialog.dismiss();
+                }).setNegativeButton(strings.getText(R.string.setup_cancel), null).show();
+    }
+
+    private void showPersonal() {
+        android.content.SharedPreferences words = getSharedPreferences("user_dictionary", MODE_PRIVATE);
+        java.util.List<String> keys = UserDictionary.visibleKeys(words);
+        AlertDialog.Builder list = new AlertDialog.Builder(this).setTitle(strings.getText(R.string.setup_personal_title))
+                .setNegativeButton(strings.getText(R.string.setup_close), null);
+        if (keys.isEmpty()) list.setMessage(strings.getText(R.string.personal_empty));
+        else {
+            android.widget.ListView entries = new android.widget.ListView(this);
+            android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<String>(
+                    this, android.R.layout.simple_list_item_1, keys) {
+                @Override public View getView(int position, View recycled, ViewGroup parent) {
+                    String key = getItem(position);
+                    String word = key.substring(key.indexOf('\t') + 1);
+                    LinearLayout row = new LinearLayout(SetupActivity.this);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setPadding(dp(16), dp(4), dp(8), dp(4));
+                    TextView text = label(word, 16, INK, false);
+                    row.addView(text, new LinearLayout.LayoutParams(0, -2, 1));
+                    Button delete = action(strings.getString(R.string.setup_delete), false, v ->
+                            new AlertDialog.Builder(SetupActivity.this).setTitle(word)
+                                    .setNegativeButton(strings.getText(R.string.setup_cancel), null)
+                                    .setPositiveButton(strings.getText(R.string.setup_delete), (dialog, which) -> {
+                                        words.edit().remove(key).apply();
+                                        remove(key);
+                                    }).show());
+                    delete.setContentDescription(strings.getString(R.string.setup_delete) + " " + word);
+                    row.addView(delete);
+                    return row;
+                }
+            };
+            LinearLayout items = new LinearLayout(this);
+            items.setOrientation(LinearLayout.VERTICAL);
+            TextView empty = label(strings.getString(R.string.personal_empty), 16, INK, false);
+            empty.setPadding(dp(16), dp(16), dp(16), dp(16));
+            items.addView(empty);
+            items.addView(entries);
+            entries.setEmptyView(empty);
+            entries.setAdapter(adapter);
+            list.setView(items);
+        }
+        list.show();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (guide != null) out.putInt("guide_step", guide.step());
+    }
+
+    @Override protected void onDestroy() {
+        getSharedPreferences("keyboard", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(settingsListener);
+        super.onDestroy();
     }
 
     private void chooseIpaCompletion() {
@@ -396,60 +496,6 @@ public final class SetupActivity extends Activity {
                     int selected = (north.isChecked() ? IpaKeyboard.NORTH : 0) | (south.isChecked() ? IpaKeyboard.SOUTH : 0);
                     KeyboardSettings.setIpaDialects(this, selected);
                     refresh();
-                }).show();
-    }
-
-    private void chooseChineseInput() {
-        ChineseInputOptions saved = KeyboardSettings.chineseInputOptions(this);
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout options = new LinearLayout(this);
-        options.setOrientation(LinearLayout.VERTICAL);
-        options.setPadding(dp(24), dp(8), dp(24), dp(8));
-        scroll.addView(options);
-
-        CheckBox mandarin = ipaDialectOption(options, strings.getString(R.string.setup_mandarin), saved.mandarin);
-        TextView fuzzyTitle = label(strings.getString(R.string.setup_fuzzy), 14, MUTED, false);
-        fuzzyTitle.setPadding(dp(26), dp(4), 0, dp(4));
-        options.addView(fuzzyTitle);
-
-        ChineseInputConfig config = ChineseInputConfig.get(this);
-        String[] labels = config.labels;
-        int[] rules = config.masks;
-        List<CheckBox> fuzzy = new ArrayList<>();
-        int columns = getResources().getConfiguration().screenWidthDp >= 320
-                && getResources().getConfiguration().fontScale <= 1.2f ? 2 : 1;
-        LinearLayout row = null;
-        for (int i = 0; i < labels.length; i++) {
-            if (i % columns == 0) {
-                row = new LinearLayout(this);
-                row.setPadding(dp(22), 0, 0, 0);
-                options.addView(row, new LinearLayout.LayoutParams(-1, -2));
-            }
-            CheckBox box = new CheckBox(this);
-            box.setText(labels[i]);
-            box.setSingleLine(false);
-            box.setMinHeight(dp(48));
-            box.setChecked((saved.fuzzyRules & rules[i]) != 0);
-            box.setEnabled(saved.mandarin);
-            row.addView(box, new LinearLayout.LayoutParams(0, -2, 1));
-            fuzzy.add(box);
-        }
-        mandarin.setOnCheckedChangeListener((button, checked) -> {
-            for (CheckBox box : fuzzy) box.setEnabled(checked);
-        });
-        CheckBox southwestern = ipaDialectOption(options, strings.getString(R.string.setup_southwestern), saved.southwestern);
-        TextView example = label(strings.getString(R.string.setup_southwestern_example), 14, MUTED, false);
-        example.setPadding(dp(26), 0, 0, dp(4));
-        options.addView(example);
-
-        new AlertDialog.Builder(this).setTitle(strings.getString(R.string.setup_chinese_input))
-                .setView(scroll)
-                .setNegativeButton(strings.getString(R.string.setup_cancel), null)
-                .setPositiveButton(strings.getString(R.string.setup_done), (dialog, which) -> {
-                    int selected = 0;
-                    for (int i = 0; i < rules.length; i++) if (fuzzy.get(i).isChecked()) selected |= rules[i];
-                    KeyboardSettings.setChineseInputOptions(this,
-                            new ChineseInputOptions(mandarin.isChecked(), southwestern.isChecked(), selected, rules));
                 }).show();
     }
 
