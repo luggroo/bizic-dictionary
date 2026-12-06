@@ -117,7 +117,7 @@ async function checkLanguageHistory(browser, browserOffline, root, log) {
       await verify(lang, 'settings');
       await showPreviousPage(page, 'home');
       await verify(lang, 'home');
-      assert.equal(await page.locator('.academy-destinations [data-view="words"]').innerText(), label);
+      assert.equal(await page.locator('.academy-destinations [data-view="words"] [data-ui-source]').innerText(), label);
     }
     await page.goForward();
     await verify('zh', 'settings');
@@ -132,7 +132,7 @@ async function checkLanguageHistory(browser, browserOffline, root, log) {
   } finally { await context.close(); }
 }
 
-async function checkHomeActions(page, {firstPaint = false} = {}) {
+async function checkHomeActions(page, {firstPaint = false, android = false} = {}) {
   const home = page.locator('#academy-home');
   await home.waitFor();
   const bird = page.locator('.academy-toolbar-logo');
@@ -143,12 +143,14 @@ async function checkHomeActions(page, {firstPaint = false} = {}) {
   assert(await keyboardMark.evaluate(img => img.complete && img.naturalWidth > 0));
   const shortcuts = home.locator('.academy-destinations > *');
   const actions = await shortcuts.evaluateAll(items => items.map(item => item.dataset.view || 'translation'));
-  assert.deepEqual(actions, ['words', 'corpus', 'translation', 'knowledge']);
+  assert.deepEqual(actions, android ? ['words', 'corpus', 'knowledge'] : ['words', 'corpus', 'translation', 'knowledge']);
   const english = (await page.locator('html').getAttribute('lang')).startsWith('en');
-  assert.deepEqual(await shortcuts.allTextContents(), english
-    ? ['Dictionary lookup', 'Example corpus', 'Translation tools', 'Language reference']
-    : ['词典查询', '例句语料', '翻译工具', '语言知识']);
-  assert(await home.locator('.academy-destinations a[data-academy-translation]').isVisible());
+  const labels = english ? ['Dictionary lookup', 'Example corpus', 'Translation tools', 'Language reference']
+    : ['词典查询', '例句语料', '翻译工具', '语言知识'];
+  assert.deepEqual(await shortcuts.locator('[data-ui-source]').allTextContents(), android ? labels.filter((_, i) => i !== 2) : labels);
+  const translation = home.locator('.academy-destinations a[data-academy-translation]');
+  assert.equal(await translation.count(), android ? 0 : 1);
+  if (!android) assert(await translation.isVisible());
   assert(await home.locator('.academy-ime-manage[href="/_app/keyboard"]').isVisible());
   const status = home.locator('#academy-ime-status');
   if (firstPaint) assert.equal(await status.count(), 1);
@@ -157,16 +159,16 @@ async function checkHomeActions(page, {firstPaint = false} = {}) {
   return home;
 }
 
-async function checkEntryJourney(page, capture, report, simulateIme) {
+async function checkEntryJourney(page, capture, report, simulateIme, android) {
   await page.goto(start);
   await ready(page, 'home');
   assert.equal(await page.locator('html').getAttribute('data-edition'), 'offline');
-  const home = await checkHomeActions(page);
+  const home = await checkHomeActions(page, {android});
   assert((await home.innerText()).includes('逻土话，学土话，用土话'));
   const scopes = home.locator('input[name="academy-scope"]');
   assert.equal(await scopes.count(), 2);
-  assert(await home.getByRole('radio', {name: '搜词典'}).isChecked());
-  assert(await home.getByRole('radio', {name: '搜全站'}).isVisible());
+  assert(await home.getByRole('radio', {name: android ? /逻词典/ : /搜词典/}).isChecked());
+  assert(await home.getByRole('radio', {name: android ? /逻全站/ : /搜全站/}).isVisible());
   if (simulateIme) {
     const readState = () => home.locator('#academy-ime-status').innerText();
     const link = home.locator('#academy-ime-action');
@@ -190,7 +192,8 @@ async function checkEntryJourney(page, capture, report, simulateIme) {
   assert.equal(await drawer.locator('[data-view="sources"]').count(), 0);
   assert.deepEqual(await drawer.locator('nav > *').evaluateAll(items => items.map(item =>
     item.dataset.view || (item.hasAttribute('data-academy-translation') ? 'translation' : 'ime'))),
-    ['home', 'words', 'corpus', 'translation', 'knowledge', 'ime', 'settings']);
+    android ? ['home', 'words', 'corpus', 'knowledge', 'ime', 'settings']
+      : ['home', 'words', 'corpus', 'translation', 'knowledge', 'ime', 'settings']);
   assert(await drawer.locator('[data-view="settings"]').isVisible());
   assert.equal(await drawer.getAttribute('aria-hidden'), 'false');
   assert(await drawer.locator('.academy-drawer-close').evaluate(el => el === document.activeElement));
@@ -219,7 +222,7 @@ async function checkEntryJourney(page, capture, report, simulateIme) {
   await ready(page, 'knowledge');
   const knowledge = page.locator('#academy-knowledge');
   assert.equal(await knowledge.locator('h1').innerText(), '语言知识');
-  assert.deepEqual(await knowledge.locator('button strong').allTextContents(), ['语法', '记音', '历史比较']);
+  assert.deepEqual(await knowledge.locator('button strong [data-ui-source]').allTextContents(), ['语法', '记音', '历史比较']);
   await capture('knowledge');
   for (const view of ['grammar', 'notation', 'history']) {
     await knowledge.locator('[data-view="' + view + '"]').click();
@@ -237,8 +240,9 @@ async function checkEntryJourney(page, capture, report, simulateIme) {
   assert.equal(await page.locator('#query').inputValue(), 'water');
   await capture('home-dictionary-search');
   await showPreviousPage(page, 'home');
-  await home.locator('label').filter({has: page.getByRole('radio', {name: '搜全站'})}).click();
-  assert(await home.getByRole('radio', {name: '搜全站'}).isChecked());
+  const globalScope = page.getByRole('radio', {name: android ? /逻全站/ : /搜全站/});
+  await home.locator('label').filter({has: globalScope}).click();
+  assert(await globalScope.isChecked());
   await home.locator('#query').fill('water');
   await home.locator('#query').press('Enter');
   await ready(page, 'home');
@@ -250,21 +254,34 @@ async function checkEntryJourney(page, capture, report, simulateIme) {
   assert.equal(await page.locator('#query').inputValue(), 'water');
   await page.goBack();
   await home.waitFor();
-  await home.locator('a[data-academy-translation]').click();
-  await page.waitForURL(url => url.pathname.endsWith('/translation.html'));
-  const guideBack = page.locator('.academy-guide-back');
-  const guideBox = await guideBack.boundingBox();
-  assert(guideBox && guideBox.x < 90 && guideBox.y < 80, 'Translation Back must be at upper left');
-  await capture('translation');
-  await guideBack.click();
-  await home.waitFor();
+  if (!android) {
+    await home.locator('a[data-academy-translation]').click();
+    await page.waitForURL(url => url.pathname.endsWith('/translation.html'));
+    const guideBack = page.locator('.academy-guide-back');
+    const guideBox = await guideBack.boundingBox();
+    assert(guideBox && guideBox.x < 90 && guideBox.y < 80, 'Translation Back must be at upper left');
+    await capture('translation');
+    await guideBack.click();
+    await home.waitFor();
+  }
   await home.locator('.academy-destinations [data-view="words"]').click();
   await ready(page, 'words');
   await capture('dictionary');
   report('One-page launch, drawer, IME state, dictionary and whole-site search, upper-left Back and history');
 }
 
-async function exerciseLearningUI(page, {capture = async () => {}, report = console.log, simulateIme} = {}) {
+async function checkTonedSearch(page) {
+  await page.goto(start + '#words');
+  await ready(page, 'words');
+  for (const [query, expected] of [['lò', 'w1421'], ['ló', 'w1419'], ['lǒ', 'w1420'], ['lo', 'w1419']]) {
+    await page.locator('#query').fill(query);
+    await page.locator('#query').press('Enter');
+    await page.waitForFunction(([q, id]) => state.q === q &&
+      document.querySelector('.word-card-content')?.dataset.open === id, [query, expected]);
+  }
+}
+
+async function exerciseLearningUI(page, {capture = async () => {}, report = console.log, simulateIme, android = false} = {}) {
   const visit = async (route, view) => {
     await page.goto(start + route);
     await ready(page, view);
@@ -279,7 +296,9 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
     await page.locator('#detail[open]').waitFor({state: 'hidden'});
   };
   const firstWord = page.locator('.word-card-content').first();
-  await checkEntryJourney(page, capture, report, simulateIme);
+  await checkTonedSearch(page);
+  report('Toned Tujia searches put the matching pronunciation first');
+  await checkEntryJourney(page, capture, report, simulateIme, android);
 
   await page.locator('#query').fill('here');
   await page.locator('[data-search-language="en"]').click();
@@ -407,7 +426,7 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
   await page.keyboard.press('Escape');
   await capture('english-dark');
   await navigateFromDrawer(page, 'home');
-  await checkHomeActions(page);
+  await checkHomeActions(page, {android});
   dark.home = await checkHomeContrast(page);
   await capture('home-en-dark');
   await navigateFromDrawer(page, 'settings');
@@ -419,7 +438,7 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
   const light = await checkTujiaLabelContrast(page, 'light');
   await page.keyboard.press('Escape');
   await navigateFromDrawer(page, 'home');
-  await checkHomeActions(page);
+  await checkHomeActions(page, {android});
   light.home = await checkHomeContrast(page);
   // A reader opening the standalone English landing page can change the
   // language and return to the original captions after loading grammar prose.
@@ -438,11 +457,13 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
   await page.waitForFunction(() => document.documentElement.lang === 'en');
   await navigateFromDrawer(page, 'home');
   assert.match(await wordShortcut.innerText(), /Dictionary/);
-  assert.equal(await page.locator('.academy-destinations [data-view="corpus"]').innerText(), 'Example corpus');
-  await page.locator('.academy-destinations a[data-academy-translation]').click();
-  await page.waitForURL(url => url.pathname.endsWith('/translation-en.html'));
-  await page.locator('.academy-guide-back').click();
-  await page.locator('#academy-home').waitFor();
+  assert.equal(await page.locator('.academy-destinations [data-view="corpus"] [data-ui-source]').innerText(), 'Example corpus');
+  if (!android) {
+    await page.locator('.academy-destinations a[data-academy-translation]').click();
+    await page.waitForURL(url => url.pathname.endsWith('/translation-en.html'));
+    await page.locator('.academy-guide-back').click();
+    await page.locator('#academy-home').waitFor();
+  }
   await navigateFromDrawer(page, 'settings');
   await select('#academy-theme', 'system');
   await select('#ui-language', 'zh');
@@ -651,7 +672,7 @@ async function checkTextReflow(page, capture) {
   return rows;
 }
 
-async function checkFirstPaint(browser, browserOffline, root, log, out) {
+async function checkFirstPaint(browser, browserOffline, root, log, out, android) {
   const context = await browser.newContext({viewport: {width: 320, height: 800},
     isMobile: true, javaScriptEnabled: false, offline: browserOffline, serviceWorkers: 'block'});
   try {
@@ -660,7 +681,7 @@ async function checkFirstPaint(browser, browserOffline, root, log, out) {
     const ratios = {};
     for (const [lang, url, name] of [['zh', start, '搜索'], ['en', origin + '/en/', 'Search']]) {
       await page.goto(url);
-      await checkHomeActions(page, {firstPaint: true});
+      await checkHomeActions(page, {firstPaint: true, android});
       const submit = page.locator('#academy-home-search').getByRole('button', {name, exact: true});
       assert(await submit.isVisible());
       const contrast = await contrastOn(submit, 'button');
@@ -672,7 +693,7 @@ async function checkFirstPaint(browser, browserOffline, root, log, out) {
   } finally { await context.close(); }
 }
 
-async function checkLargeText(chromium, root, out, log) {
+async function checkLargeText(chromium, root, out, log, android) {
   // Desktop Chromium's simulated OS preference does not enlarge every fixed-px
   // site label. A real browser minimum exercises glyph widths and line wrapping.
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_EXECUTABLE || undefined,
@@ -684,7 +705,7 @@ async function checkLargeText(chromium, root, out, log) {
     const page = await context.newPage();
     await page.goto(start + '?lang=en#home');
     await ready(page, 'home');
-    await checkHomeActions(page);
+    await checkHomeActions(page, {android});
     const geometry = await checkHomeGeometry(page);
     const textHeight = await page.locator('.academy-destinations [data-view="words"]').evaluate(item => {
       const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
@@ -715,6 +736,8 @@ async function main() {
   const engine = process.env.BROWSER || 'chromium';
   assert(['chromium', 'webkit'].includes(engine));
   const root = path.resolve(process.argv[2]);
+  const manifest = JSON.parse(await fs.readFile(path.join(root, 'offline-manifest.json'), 'utf8'));
+  const android = manifest.profile === 'android-offline-v1';
   const out = process.argv[3] && path.resolve(process.argv[3]);
   if (out) await fs.mkdir(out, {recursive: true});
   const browser = await (engine === 'chromium' ? chromium : webkit).launch(engine === 'chromium' ? {
@@ -756,7 +779,7 @@ async function main() {
       log.imeStatus = state;
       await page.evaluate(() => window.dispatchEvent(new Event('bizic-ime-status-change')));
     };
-    const tujiaLabelContrast = await exerciseLearningUI(page, {capture, simulateIme,
+    const tujiaLabelContrast = await exerciseLearningUI(page, {capture, simulateIme, android,
       report: name => { checks.push(name); console.log('PASS', name); }});
     // First action after opening a section from outside the app has no reader
     // history. The local Back control must still go somewhere useful.
@@ -787,10 +810,10 @@ async function main() {
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
     await page.emulateMedia({colorScheme: 'light'});
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
-    const firstPaintContrast = await checkFirstPaint(browser, browserOffline, root, log, out);
+    const firstPaintContrast = await checkFirstPaint(browser, browserOffline, root, log, out, android);
     const sizes = await checkDisplaySizes(page, engine, capture);
     const textReflow = await checkTextReflow(page, capture);
-    const largeTextNavigation = engine === 'chromium' ? await checkLargeText(chromium, root, out, log) : undefined;
+    const largeTextNavigation = engine === 'chromium' ? await checkLargeText(chromium, root, out, log, android) : undefined;
     assert.deepEqual([...log.foreign], [], 'Unexpected external requests');
     assert.deepEqual([...log.missing], [], 'Requests for files outside the base snapshot');
     assert.deepEqual(errors, [], 'Unhandled JavaScript exceptions');
@@ -803,5 +826,5 @@ async function main() {
   } finally { await browser.close(); }
 }
 
-module.exports = {exerciseLearningUI};
+module.exports = {exerciseLearningUI, serveSnapshot, checkTonedSearch};
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

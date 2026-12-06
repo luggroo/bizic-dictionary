@@ -115,7 +115,10 @@ def main():
     for word in reader['words']:
         current = words[word['id']]
         fields = ('term', 'zh', 'en', 'pos', 'dialect', 'dialects', '_ipa', '_loan', '_semantic', '_display')
-        if any(word.get(name) != current.get(name) for name in fields) or word['_search']['forms'] != current['_search']['forms']:
+        search_fields = ('forms', 'toneForms')
+        if any(word.get(name) != current.get(name) for name in fields) or any(
+            word['_search'].get(name) != current['_search'].get(name) for name in search_fields
+        ):
             raise ValueError('Offline learning entry differs from website: ' + word['id'])
     def normalize(form):
         form = re.sub(r"[\s’'()\-◦]+", '', form.lower())

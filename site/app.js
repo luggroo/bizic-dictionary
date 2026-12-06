@@ -139,6 +139,36 @@ function dictionaryProvenance(w){
 
 // Separate indices prevent short spelling queries from matching inside English words.
 const wordSearchIndex=new WeakMap();
+const wordToneIndex=new WeakMap();
+// Keep vowel distinctions and the existing spelling aliases while retaining
+// the tone marks that ordinary search deliberately ignores.
+function toneSearchParts(value,quoted=false){
+ const text=normalize(value).normalize('NFD').replace(/a\u0308/g,'a').replace(/\u0302/g,'')
+  .replace(/v/g,'u\u0308').replace(/ı/g,'i').replace(/[ʔ‘’ʼʻʹ′]/g,"'");
+ const parts=[];
+ for(const c of text){
+  if(/[\u0300\u0301\u0304\u030c\u0331]/.test(c)){if(parts.length)parts[parts.length-1].tone+=c;}
+  else if(/\p{M}/u.test(c)){if(parts.length)parts[parts.length-1].base+=c;}
+  else if(!(quoted?/[\s-]/:/[\s'-]/).test(c))parts.push({base:c,tone:''});
+ }
+ return parts;
+}
+function wordToneMatches(w,index,query,quoted){
+ let cached=wordToneIndex.get(w);if(!cached){cached={};wordToneIndex.set(w,cached);}
+ const key=quoted?'quoted':'unquoted';
+ if(!cached[key]){
+  // Old cached indexes have no toneForms; their displayed spellings still
+  // allow correct ranking until the updated search index is loaded.
+  const forms=index.toneForms||[w.term,...(w.forms||[]),...Object.values(w._display||{}).flatMap(values=>values.map(v=>v.text))].filter(Boolean);
+  cached[key]=forms.map(form=>toneSearchParts(form,quoted));
+ }
+ return cached[key].some(form=>{
+  for(let start=0;start+query.length<=form.length;start++){
+   if(query.every((part,i)=>part.base===form[start+i].base&&(!part.tone||part.tone===form[start+i].tone)))return true;
+  }
+  return false;
+ });
+}
 const englishTokens=s=>normalize(s).match(/[a-z]+(?:'[a-z]+)?/g)||[];
 function searchableEnglish(value){
  const text=String(value),noteStart=/^\(\s*(?:note\s*:|the\s+source\s+word\s+['"‘“]|(?:(?:original(?:\s+stedt)?|source|the)\s+)?english\s+['"‘“])/i;
@@ -157,15 +187,23 @@ function indexedWord(w){
  if(wordSearchIndex.has(w))return wordSearchIndex.get(w);
  const rawForms=wordForms(w).filter(Boolean);
  const forms=[...new Set(rawForms.map(searchNormalize))];
+ const explicitSouthern=[];
+ if(typeof southernSpelling==='function')for(const a of w.attestations||[]){
+  if(a.dialect!=='南部')continue;
+  const spelling=southernSpelling(a.correctedTerm||a.term,a.source,true);
+  if(spelling)explicitSouthern.push(spelling.accent,spelling.poj);
+ }
+ const toneForms=[...new Set([...rawForms,...explicitSouthern].map(normalize).filter(f=>/[\u0300\u0301\u0304\u030c\u0331]/.test(f.normalize('NFD'))))];
  const chinese=[w.zh,...(w.zhVariants||[])].filter(Boolean).flatMap(s=>s.split(/[;；/／]/)).map(normalize);
  const english=[w.en,...(w.glosses||[])].filter(Boolean).flatMap(s=>searchableEnglish(s).split(/[;；/／]/)).map(normalize);
- const index={forms,hasGlottal:rawForms.some(f=>f.includes('ʔ')),chinese,english,englishWords:new Set(english.flatMap(englishTokens))};wordSearchIndex.set(w,index);return index;
+ const index={forms,toneForms,hasGlottal:rawForms.some(f=>f.includes('ʔ')),chinese,english,englishWords:new Set(english.flatMap(englishTokens))};wordSearchIndex.set(w,index);return index;
 }
 let wordQueryCache;
 function wordQuery(){
  const raw=state.q.trim();if(wordQueryCache?.raw===raw)return wordQueryCache;
  const q=searchNormalize(raw),quoted=q.includes("'"),compact=t=>t.replace(quoted?/[\s\-]/g:/[\s'\-]/g,'');
- return wordQueryCache={raw,q,normal:normalize(raw),compact,compactQuery:compact(q),quoted,tokens:englishTokens(raw)};
+ const toneParts=toneSearchParts(raw,quoted),hasTone=toneParts.some(part=>part.tone);
+ return wordQueryCache={raw,q,normal:normalize(raw),compact,compactQuery:compact(q),quoted,tokens:englishTokens(raw),toneParts,hasTone};
 }
 function wordSearchScore(w,language=state.searchLanguage){
  const {raw,q,normal,compact,compactQuery,quoted,tokens}=wordQuery();if(!raw)return 1;
@@ -196,7 +234,13 @@ function searchIcon(){return '<svg class="search-language-icon" viewBox="0 0 24 
 // These separate actions submit the current input within a single language.
 function languageSearchButtons(){return `<div class="search-languages" role="group" aria-label="搜索语言">${[['tujia','只逻土话','searchTujia'],['zh','只逻客话','searchZh'],['en','只逻英语','searchEn']].map(([v,t,key])=>`<button type="submit" form="search-form" data-search-language="${v}">${searchIcon()}<span class="search-language-label"><span>${t}</span><small class="tujia-ui" data-ui-tujia="${key}" lang="tji"></small></span></button>`).join('')}</div>`}
 function searchScopeLabel(){return {tujia:'搜索范围：土话',zh:'搜索范围：客话',en:'搜索范围：英语'}[state.searchLanguage]||'搜索范围：土话、客话、英语'}
-function rankedWords(items,language=state.searchLanguage){return items.map(w=>({w,score:wordSearchScore(w,language)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.w)}
+function rankedWords(items,language=state.searchLanguage){
+ const {hasTone,toneParts,quoted}=wordQuery(),preferTone=hasTone&&(!language||language==='tujia');
+ return items.map(w=>{
+  const score=wordSearchScore(w,language);
+  return {w,score,tone:score>0&&preferTone&&wordToneMatches(w,indexedWord(w),toneParts,quoted)};
+ }).filter(x=>x.score>0).sort((a,b)=>Number(b.tone)-Number(a.tone)||b.score-a.score).map(x=>x.w);
+}
 
 function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&dialectMatches(w)&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
