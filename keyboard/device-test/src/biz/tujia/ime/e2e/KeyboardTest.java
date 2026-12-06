@@ -2306,11 +2306,18 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private AccessibilityNodeInfo rowBesidePager() {
-        waitForNode("隐藏键盘", false);
-        for (AccessibilityNodeInfo row : imeRoot.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/candidate_row")) {
-            if (row.refresh() && row.isVisibleToUser()) return row;
-            row.recycle();
-        }
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        do {
+            // A font-size change or page turn can replace the IME's entire view.
+            // Refresh the root before looking up its current candidate row.
+            findNode("隐藏键盘", false);
+            if (imeRoot != null) for (AccessibilityNodeInfo row :
+                    imeRoot.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/candidate_row")) {
+                if (row.refresh() && row.isVisibleToUser()) return row;
+                row.recycle();
+            }
+            SystemClock.sleep(60);
+        } while (SystemClock.uptimeMillis() < deadline);
         throw new AssertionError("No candidate row beside its paging controls: " + visibleControls());
     }
 
@@ -2344,18 +2351,29 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private List<Card> rowCards(AccessibilityNodeInfo row) {
-        List<Card> cards = new ArrayList<>();
-        if (!row.refresh()) throw new AssertionError("Candidate row is no longer attached");
-        for (int i = 0; i < row.getChildCount(); i++) {
-            AccessibilityNodeInfo child = row.getChild(i);
-            if (child != null) {
-                try {
-                    Card item = readCard(child);
-                    if (item != null) cards.add(item);
-                } finally { child.recycle(); }
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        do {
+            AccessibilityNodeInfo current = row;
+            if (!current.refresh() || !current.isVisibleToUser()) current = rowBesidePager();
+            try {
+                if (!current.refresh() || !current.isVisibleToUser()) continue;
+                List<Card> cards = new ArrayList<>();
+                for (int i = 0; i < current.getChildCount(); i++) {
+                    AccessibilityNodeInfo child = current.getChild(i);
+                    if (child != null) {
+                        try {
+                            Card item = readCard(child);
+                            if (item != null) cards.add(item);
+                        } finally { child.recycle(); }
+                    }
+                }
+                if (current.refresh() && current.isVisibleToUser()) return cards;
+            } finally {
+                if (current != row) current.recycle();
             }
-        }
-        return cards;
+            SystemClock.sleep(60);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("Candidate row did not stabilize: " + visibleControls());
     }
 
     private List<String> pageForms(AccessibilityNodeInfo row) {
