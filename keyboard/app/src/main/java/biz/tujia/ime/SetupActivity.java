@@ -142,7 +142,9 @@ public final class SetupActivity extends Activity {
         // The system keyboard opens when the reader explicitly taps the trial editor.
         body.setFocusableInTouchMode(true);
         scroll.addView(body);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        android.widget.FrameLayout contentFrame = new android.widget.FrameLayout(this);
+        contentFrame.addView(scroll, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        root.addView(contentFrame, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
 
         Button back = action(strings.getString(R.string.setup_back_button), false, v -> finish());
@@ -197,7 +199,7 @@ public final class SetupActivity extends Activity {
         addSpaced(editor, trial, 12);
         Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
         body.addView(startGuide, body.indexOfChild(editor));
-        guide = new KeyboardGuide(root, strings, trial, enable, select, keyboard, dark, () -> {
+        guide = new KeyboardGuide(contentFrame, strings, trial, enable, select, keyboard, dark, () -> {
             lookup.post(() -> {
                 View fuzzy = lookup.findViewWithTag("guide-fuzzy");
                 if (fuzzy != null) {

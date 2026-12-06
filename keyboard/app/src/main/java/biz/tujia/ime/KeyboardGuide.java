@@ -25,7 +25,7 @@ final class KeyboardGuide {
     private final Button next;
     private int index = -1;
 
-    KeyboardGuide(LinearLayout root, Context strings, EditText trial, View enable, View select,
+    KeyboardGuide(android.widget.FrameLayout root, Context strings, EditText trial, View enable, View select,
                   InputMethodManager keyboard, boolean dark, Runnable showFuzzy) {
         this.strings = strings;
         this.trial = trial;
@@ -37,25 +37,34 @@ final class KeyboardGuide {
         bar = new LinearLayout(context);
         bar.setOrientation(LinearLayout.VERTICAL);
         int pad = (int) (12 * root.getResources().getDisplayMetrics().density);
-        bar.setPadding(pad, pad / 2, pad, 0);
-        bar.setBackgroundColor(dark ? 0xff3b2725 : 0xfffae9df);
+        bar.setPadding(pad, pad, pad, pad / 2);
+        android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
+        background.setColor(dark ? 0xff263e61 : 0xffe6efff);
+        background.setCornerRadius(16 * root.getResources().getDisplayMetrics().density);
+        bar.setBackground(background);
+        bar.setElevation(12 * root.getResources().getDisplayMetrics().density);
         bar.setVisibility(View.GONE);
-        root.addView(bar);
+        android.widget.FrameLayout.LayoutParams placement = new android.widget.FrameLayout.LayoutParams(
+                -1, -2, Gravity.BOTTOM);
+        placement.setMargins(pad, pad, pad, pad);
+        root.addView(bar, placement);
         instruction = new TextView(context);
-        instruction.setTextColor(dark ? 0xfff8eeeb : 0xff392b27);
+        instruction.setTextColor(dark ? 0xffffffff : 0xff18345c);
         instruction.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         bar.addView(instruction);
         LinearLayout controls = new LinearLayout(context);
         controls.setGravity(Gravity.CENTER_VERTICAL);
         bar.addView(controls);
         demo = new TextView(context);
-        demo.setTextColor(dark ? 0xffffafa0 : 0xff993522);
+        demo.setTextColor(dark ? 0xffbcd6ff : 0xff245a9b);
         demo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         controls.addView(demo, new LinearLayout.LayoutParams(0, -2, 1));
         Button skip = button(context, strings.getString(R.string.guide_skip));
+        skip.setTextColor(dark ? 0xffd7e6ff : 0xff174a88);
         skip.setOnClickListener(v -> restore(-1));
         controls.addView(skip);
         next = button(context, strings.getString(R.string.guide_next));
+        next.setTextColor(dark ? 0xffd7e6ff : 0xff174a88);
         next.setOnClickListener(v -> {
             int following = index + 1;
             if (!Handwriting.ENABLED && following == Step.HAND.ordinal()) following++;
