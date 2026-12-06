@@ -20,6 +20,7 @@ def preview_assets(files, dictionary):
     shards = defaultdict(dict)
     by_entry = {}
     marked = {}
+    written_forms = defaultdict(dict)
     with REVIEWED_LINKS.open(encoding='utf-8') as links:
         reviewed = {(r['candidateId'], r['spelling']): r['dictionaryId']
                     for r in csv.DictReader(links, delimiter='\t')}
@@ -46,8 +47,16 @@ def preview_assets(files, dictionary):
             record = [canonical if entry else '', item['diacritic'], item['word'],
                       ipa.get(item['word'], ''), item['recommended'], item['meaning']]
             put(key, record)
+            for written in {item['word'], item['diacritic']} - {''}:
+                written_forms[written][tuple(record)] = record
             if entry and (canonical not in by_entry or key == canonical):
                 by_entry[canonical] = record
+
+    # The engine merges senses with the same written form and intentionally clears
+    # their prediction ID. Retain their individual records for long press.
+    for written, options in written_forms.items():
+        if len({record[5] for record in options}) > 1:
+            put('form:' + written, list(options.values()))
 
     # IPA completions have a surface and gloss but no source ID. Attach only a unique match.
     shortlist = defaultdict(list)

@@ -36,6 +36,7 @@ public final class CandidateEngine implements AutoCloseable {
         public final String meaning;
         public final String shortMeaning;
         String markedSpelling = "";
+        String sourceSpelling = "";
         public final Kind kind;
         public final int consumed;
         public final boolean syllableOnly;
@@ -399,6 +400,7 @@ public final class CandidateEngine implements AutoCloseable {
             }
             if (ipa != null) {
                 Candidate reading = candidate.withReading(ipa);
+                reading.sourceSpelling = candidate.text;
                 reading.markedSpelling = markedSpellings.getOrDefault(key, "");
                 converted.add(reading);
             }

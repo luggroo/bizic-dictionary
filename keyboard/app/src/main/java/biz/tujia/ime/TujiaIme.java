@@ -2115,7 +2115,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         keyboardFrame.removeView(surface);
         keyboardFrame.addView(readingPanel, new FrameLayout.LayoutParams(-1, panelHeight));
         if (entry.dialects != 0 && !entry.gloss.isEmpty())
-            showCandidatePreview(Collections.singleton("ipa:" + entry.ipa + ":" + entry.gloss), reading, heading, previous, next, () -> {});
+            showCandidatePreview(Collections.singleton("ipa:" + entry.ipa + ":" + entry.gloss), entry.gloss, reading, heading, previous, next, () -> {});
     }
 
     private void completeIpa(InputConnection editor, String prefix, String replacement) {
@@ -2787,11 +2787,16 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         Map<String, String> articles = new LinkedHashMap<>();
         if (group == null) addDictionaryWord(articles, candidate);
         else for (HanChoice.Action action : group.actions) action.articles(articles);
-        if (!articles.isEmpty()) showCandidatePreview(articles.keySet(), reading, heading, previous, next,
+        Set<String> previewKeys = new java.util.LinkedHashSet<>(articles.keySet());
+        if (previewKeys.isEmpty() && candidate.kind == CandidateEngine.Kind.TUJIA && !candidate.meaning.isEmpty()) {
+            String written = candidate.sourceSpelling.isEmpty() ? candidate.text : candidate.sourceSpelling;
+            previewKeys.add("form:" + written);
+        }
+        if (!previewKeys.isEmpty()) showCandidatePreview(previewKeys, candidate.meaning, reading, heading, previous, next,
                 () -> attachDictionary(readingPanel, titleBar, articles, () -> choose(candidate)));
     }
 
-    private void showCandidatePreview(Set<String> ids, ReadingPage original, TextView heading,
+    private void showCandidatePreview(Set<String> ids, String meaning, ReadingPage original, TextView heading,
                                       View previous, View next, Runnable attachSources) {
         LinearLayout panel = readingPanel;
         readDictionary(panel, store -> {
@@ -2800,7 +2805,15 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             for (String id : ids) {
                 if (Thread.currentThread().isInterrupted()) return entries;
                 org.json.JSONArray entry = store.preview(id);
-                if (entry != null && seen.add(entry.toString())) entries.add(entry);
+                if (entry == null) continue;
+                if (id.startsWith("form:")) {
+                    Set<String> senses = new HashSet<>(java.util.Arrays.asList(meaning.split("[；;]")));
+                    for (int i = 0; i < entry.length(); i++) {
+                        org.json.JSONArray option = entry.optJSONArray(i);
+                        if (option != null && senses.containsAll(java.util.Arrays.asList(option.optString(5).split("[；;]")))
+                                && seen.add(option.toString())) entries.add(option);
+                    }
+                } else if (seen.add(entry.toString())) entries.add(entry);
             }
             return entries;
         }, entries -> {
