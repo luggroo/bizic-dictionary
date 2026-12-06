@@ -1306,8 +1306,8 @@ public final class KeyboardTest extends Instrumentation {
         String title = english ? "Chinese input settings" : "汉语输入设置";
         String mandarin = english ? "Mandarin" : "普通话";
         String southwest = english ? "Southwestern Mandarin" : "西南官话";
-        String done = english ? "Done" : "完成";
-        String cancel = english ? "Cancel" : "取消";
+        String done = english ? "DONE" : "完成";
+        String cancel = english ? "CANCEL" : "取消";
         launcherControl(title, false, true);
         assertSettingChecked(mandarin, true);
         assertSettingChecked(southwest, true);
