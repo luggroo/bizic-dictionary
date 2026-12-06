@@ -205,6 +205,7 @@ public final class SetupActivity extends Activity {
                 if (fuzzy != null) {
                     fuzzy.requestRectangleOnScreen(new android.graphics.Rect(
                             0, 0, fuzzy.getWidth(), fuzzy.getHeight() + dp(240)), true);
+                    scroll.scrollBy(0, dp(220));
                     KeyboardGuide.pulse(fuzzy);
                 }
             });
