@@ -1299,8 +1299,10 @@ public final class KeyboardTest extends Instrumentation {
         SystemClock.sleep(600);
         captureFrame("setup-top.png");
         launcherControl("模糊音设置", false, false);
+        SystemClock.sleep(600);
         captureFrame("setup-options.png");
         launcherControl("查看个人词库", false, false);
+        SystemClock.sleep(600);
         captureFrame("setup-personal.png");
         launcherControl("使用教程", false, true);
         for (int step = 1; step <= 11; step++) {
@@ -1319,6 +1321,7 @@ public final class KeyboardTest extends Instrumentation {
                     break;
                 case 7:
                     launcherControl("模糊音设置", false, false);
+                    SystemClock.sleep(600);
                     captureFrame("guide-fuzzy.png");
                     break;
                 case 8: waitSelectedControl("手写"); break;

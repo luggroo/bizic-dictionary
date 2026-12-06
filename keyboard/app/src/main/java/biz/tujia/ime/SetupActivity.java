@@ -203,7 +203,8 @@ public final class SetupActivity extends Activity {
             lookup.post(() -> {
                 View fuzzy = lookup.findViewWithTag("guide-fuzzy");
                 if (fuzzy != null) {
-                    fuzzy.requestRectangleOnScreen(new android.graphics.Rect(0, 0, fuzzy.getWidth(), fuzzy.getHeight()), true);
+                    fuzzy.requestRectangleOnScreen(new android.graphics.Rect(
+                            0, 0, fuzzy.getWidth(), fuzzy.getHeight() + dp(240)), true);
                     KeyboardGuide.pulse(fuzzy);
                 }
             });
