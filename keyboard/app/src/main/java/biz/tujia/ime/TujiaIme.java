@@ -694,7 +694,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             key(menuRow(false), "按原文输入", "输入原拼写", 1, KeyLook.PLAIN, false, () -> { closeMore(); commitRaw(); });
         moreFooter = row();
         moreFooter.setBackgroundColor(PAPER);
-        body.addView(moreFooter, lineWithMinimum(compact ? 38 : 46, compact ? 14 : 16));
+        // Each footer action has a 1 dp margin above and below its touch target.
+        body.addView(moreFooter, lineWithMinimum(50, compact ? 14 : 16));
         LinearLayout tools = moreFooter;
         key(tools, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, this::openSetup);
         key(tools, "↩ 返回键盘", "返回键盘", 1.4f, KeyLook.PRIMARY, false, this::closeMore);
