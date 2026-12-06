@@ -494,7 +494,7 @@ public final class KeyboardTest extends Instrumentation {
         setHandwritingOutput(true);
         press("拼音");
         press("设置");
-        waitForNode("拼音输出 · 选择候选上屏后的写法", false);
+        waitForNode("返回键盘", false);
         press("设置");
         captureFrame("backspace-pinyin.png");
         press("音标");
@@ -1321,6 +1321,9 @@ public final class KeyboardTest extends Instrumentation {
                     waitSelectedControl("拼音");
                     type("bizika");
                     openReader(visibleForm("pi²⁴tsɿ⁵⁵kʰa²¹"));
+                    waitForReaderText("释义");
+                    waitForReaderText("bifzixkar");
+                    waitForNode("查看学堂词条", false);
                     captureFrame("guide-definition.png");
                     break;
                 default: break;
@@ -1335,6 +1338,7 @@ public final class KeyboardTest extends Instrumentation {
     private void testChineseInputSettings() {
         stage("The app shows pronunciation options inline with gated Mandarin fuzzy sounds");
         testFirstInput();
+        press("调号拼音");
         openKeyboardSettings();
         boolean english = englishSettings();
         String mandarin = english ? "Mandarin" : "普通话";

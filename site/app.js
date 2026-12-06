@@ -719,7 +719,7 @@ function wordDetail(w){
   ${typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w)}
  </div>
  </div>${typeof Homophones==='undefined'?'':Homophones.links(w)}${typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):''}
- <div class="detail-actions entry-actions"><button data-copy="${w.id}" data-ui-english="Copy entry">复制词条</button></div>
+ <div class="detail-actions entry-actions"><button data-copy="${w.id}" data-ui-english="Copy entry">复制词条</button>${document.documentElement?.dataset?.edition==='offline'?'':`<a href="entry/?id=${encodeURIComponent(w.id)}" data-share-entry data-ui-english="Share entry">分享词条</a>`}</div>
  ${dictionaryProvenance(w)}${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
 }
 
@@ -830,6 +830,15 @@ document.addEventListener('click',async e=>{
  if(b.dataset.open){openDetail(b.dataset.open);return}
  if(b.dataset.page){state.page=Number(b.dataset.page);render();window.scrollTo({top:200,behavior:'instant'});return}
  if(b.dataset.sourceWords){setView('words',false,{sourceFilter:b.dataset.sourceWords});return}
+ if(b.hasAttribute('data-share-entry')){
+  e.preventDefault();
+  const url=b.href;
+  try{
+   if(navigator.share)await navigator.share({url});
+   else {await navigator.clipboard.writeText(url);toast('词条链接已复制');}
+  }catch(error){if(error.name!=='AbortError')location.assign(b.href);}
+  return;
+ }
  if(b.dataset.copy){
   const id=b.dataset.copy,w=W[id],c=C[id],s=S[id];
   const str=w?wordEntryCopy(w):c?corpusCitation(c):`${s.title}. ${s.url}`;

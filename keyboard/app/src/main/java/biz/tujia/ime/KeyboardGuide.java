@@ -71,8 +71,34 @@ final class KeyboardGuide {
         return button;
     }
 
-    void start() { restore(0); }
-    int step() { return index; }
+    private String originalText;
+    private int originalStart, originalEnd;
+
+    void start() {
+        if (index < 0) {
+            KeyboardSettings.startPractice(trial.getContext());
+            originalText = trial.getText().toString();
+            originalStart = trial.getSelectionStart();
+            originalEnd = trial.getSelectionEnd();
+            trial.setText("");
+        }
+        restore(0);
+        keyboard.restartInput(trial);
+    }
+
+    void save(Bundle out) {
+        out.putInt("guide_step", index);
+        out.putString("guide_original", originalText);
+        out.putInt("guide_start", originalStart);
+        out.putInt("guide_end", originalEnd);
+    }
+
+    void resume(Bundle state) {
+        originalText = state.getString("guide_original");
+        originalStart = state.getInt("guide_start");
+        originalEnd = state.getInt("guide_end");
+        if (state.getInt("guide_step", -1) >= 0) restore(state.getInt("guide_step"));
+    }
 
     void restore(int position) {
         index = position >= 0 && position < Step.values().length ? position : -1;
@@ -80,6 +106,12 @@ final class KeyboardGuide {
         if (index < 0) {
             bar.setVisibility(View.GONE);
             send("");
+            if (originalText != null) {
+                trial.setText(originalText);
+                trial.setSelection(Math.max(0, originalStart), Math.max(0, originalEnd));
+                originalText = null;
+                keyboard.restartInput(trial);
+            }
             return;
         }
         Step step = Step.values()[index];

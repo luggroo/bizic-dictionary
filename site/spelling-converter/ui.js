@@ -7,6 +7,7 @@ globalThis.BizicConverter = (() => {
   };
   const examples = { ye: 'bifzixkax', accent: 'bízīkā', ipa: 'pi²⁴tsɿ⁵⁵kʰa⁵⁵', brassett: 'bi2zi1ka1' };
   const copy = {
+    manualDescription: ['选择格式，输入原文后点「转换」。', 'Choose the formats, enter the source text, then tap Convert.'],
     convert: ['转换', 'Convert'],
     heading: ['拼音互转', 'Spelling converter'],
     description: ['按 Brassett 的龙山土家语记音实时转换。', 'Live conversion using Brassett’s Longshan Tujia notation.'],
@@ -65,6 +66,7 @@ globalThis.BizicConverter = (() => {
       <section class="spl-review" hidden><h3 data-label="check"></h3><div data-issues></div></section>
       <details class="spl-about"><summary data-label="about"></summary><p data-label="details"></p><p data-label="tones"></p></details>`;
     const find = selector => root.querySelector(selector);
+    if (manual) find('[data-label="description"]').dataset.label = 'manualDescription';
     const input = find('#spl-input'), output = find('.spl-output'), status = find('.spl-feedback');
     const from = find('[data-from]'), to = find('[data-to]');
     const swap = find('[data-swap]'), copyButton = find('[data-copy]'), clear = find('[data-clear]');

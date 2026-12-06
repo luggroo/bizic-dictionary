@@ -72,6 +72,14 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  }
  fs.rmSync(path.join(compiled,'entries'),{recursive:true,force:true});
  fs.mkdirSync(path.join(compiled,'entries'),{recursive:true});
+ // Shared links survive dictionary merges without loading the search index.
+ const aliasBuckets=Array.from({length:64},()=>({}));
+ for(const [alias,id] of Object.entries(core.wordAliases)){
+  let bucket=0;
+  for(const character of alias)bucket=(bucket*31+character.charCodeAt(0))%64;
+  aliasBuckets[bucket][alias]=id;
+ }
+ aliasBuckets.forEach((bucket,i)=>write('entry-aliases-'+i,bucket));
  const translations=canonicalUI;
  const entryHash=crypto.createHash('sha256');
  data.words.forEach(w=>{

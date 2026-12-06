@@ -69,7 +69,7 @@
   <string name="setup_marked">Tone-marked spelling</string>
   <string name="setup_han">Phonetic Han characters</string>
   <string name="setup_spelling_converter">Spelling converter</string>
-  <string name="setup_converter_unavailable">The spelling converter could not open.</string>
+  <string name="setup_converter_unavailable">Check that Android System WebView is enabled, then try again.</string>
   <string name="lookup_title">Chinese to Tujia</string>
   <string name="lookup_fuzzy">Fuzzy Mandarin sounds</string>
   <string name="guide_start">Keyboard walkthrough</string>
@@ -108,4 +108,8 @@
     <item>North ✓|South ✓</item>
     <item>bizika|Hold|Meaning</item>
   </string-array>
+  <string name="personal_search">Search words</string>
+  <string name="personal_uses">%1$d uses</string>
+  <string name="personal_no_match">No matching words.</string>
+  <string name="converter_retry">Try again</string>
 </resources>

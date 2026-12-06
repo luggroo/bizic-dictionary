@@ -6,6 +6,7 @@ import json
 from collections import defaultdict
 from zlib import crc32
 
+from ime_dictionary_index import REVIEWED_LINKS
 from tag_ipa_completions import glosses, ipa_key
 
 
@@ -18,6 +19,10 @@ def preview_assets(files, dictionary):
                if line and not line.startswith('#'))
     shards = defaultdict(dict)
     by_entry = {}
+    marked = {}
+    with REVIEWED_LINKS.open(encoding='utf-8') as links:
+        reviewed = {(r['candidateId'], r['spelling']): r['dictionaryId']
+                    for r in csv.DictReader(links, delimiter='\t')}
 
     def put(key, row):
         shards[crc32(key.encode()) % 64][key] = row
@@ -32,7 +37,11 @@ def preview_assets(files, dictionary):
             if item['kind'] != 'tujia':
                 continue
             key = item['id']
-            canonical = aliases.get(key, key)
+            parent = key.split('@')[0] if table is northern else key
+            source = reviewed.get((parent, item['word']), parent)
+            canonical = aliases.get(source, source)
+            if item['diacritic']:
+                marked.setdefault(item['word'], item['diacritic'])
             entry = entries.get(canonical)
             record = [canonical if entry else '', item['diacritic'], item['word'],
                       ipa.get(item['word'], ''), item['recommended'], item['meaning']]
@@ -62,5 +71,8 @@ def preview_assets(files, dictionary):
         record = list(by_entry.get(key, [key, '', '', '', '', entries[key].get('zh', '')]))
         record[3] = form
         put(lookup, record)
-    return {f'candidate-previews/{bucket}.json': json.dumps(shard, ensure_ascii=False,
+    files['handwriting-ipa.tsv'] = ''.join(
+        line + (('\t' + marked.get(line.split('\t', 1)[0], '')) if line and not line.startswith('#') else '') + '\n'
+        for line in files['handwriting-ipa.tsv'].decode().splitlines()).encode()
+    return {f'candidate-previews/{bucket}.json': json.dumps(shard, sort_keys=True, ensure_ascii=False,
             separators=(',', ':')).encode() for bucket, shard in shards.items()}

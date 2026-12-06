@@ -245,7 +245,7 @@ public final class SetupActivity extends Activity {
         Button info = action(Handwriting.ENABLED ? strings.getString(R.string.setup_version_sources_hand) : strings.getString(R.string.setup_version_sources), false, v -> showSources());
         addSpaced(body, info, 20);
         if (state == null) body.requestFocus();
-        else guide.restore(state.getInt("guide_step", -1));
+        else guide.resume(state);
         getSharedPreferences("keyboard", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(settingsListener);
     }
 
@@ -438,20 +438,25 @@ public final class SetupActivity extends Activity {
         else {
             android.widget.ListView entries = new android.widget.ListView(this);
             android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<String>(
-                    this, android.R.layout.simple_list_item_1, keys) {
+                    this, android.R.layout.simple_list_item_1, new ArrayList<>(keys)) {
                 @Override public View getView(int position, View recycled, ViewGroup parent) {
                     String key = getItem(position);
                     String word = key.substring(key.indexOf('\t') + 1);
                     LinearLayout row = new LinearLayout(SetupActivity.this);
                     row.setGravity(Gravity.CENTER_VERTICAL);
                     row.setPadding(dp(16), dp(4), dp(8), dp(4));
-                    TextView text = label(word, 16, INK, false);
+                    String kind = key.substring(0, key.indexOf('\t'));
+                    String format = "IPA".equals(kind) ? "IPA" : strings.getString(
+                            "YE".equals(kind) ? R.string.setup_ye : R.string.setup_marked);
+                    TextView text = label(word + "\n" + format + " · " + strings.getString(R.string.personal_uses,
+                            words.getInt(key, 0)), 16, INK, false);
                     row.addView(text, new LinearLayout.LayoutParams(0, -2, 1));
                     Button delete = action(strings.getString(R.string.setup_delete), false, v ->
                             new AlertDialog.Builder(SetupActivity.this).setTitle(word)
                                     .setNegativeButton(strings.getText(R.string.setup_cancel), null)
                                     .setPositiveButton(strings.getText(R.string.setup_delete), (dialog, which) -> {
                                         words.edit().remove(key).apply();
+                                        keys.remove(key);
                                         remove(key);
                                     }).show());
                     delete.setContentDescription(strings.getString(R.string.setup_delete) + " " + word);
@@ -461,7 +466,26 @@ public final class SetupActivity extends Activity {
             };
             LinearLayout items = new LinearLayout(this);
             items.setOrientation(LinearLayout.VERTICAL);
-            TextView empty = label(strings.getString(R.string.personal_empty), 16, INK, false);
+            items.setFocusableInTouchMode(true);
+            EditText search = new EditText(this);
+            search.setHint(strings.getText(R.string.personal_search));
+            search.setSingleLine();
+            items.addView(search);
+            search.addTextChangedListener(new TextWatcher() {
+                public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
+                public void onTextChanged(CharSequence text, int start, int before, int count) {
+                    String query = text.toString().trim().toLowerCase(Locale.ROOT);
+                    adapter.setNotifyOnChange(false);
+                    adapter.clear();
+                    for (String key : keys) {
+                        String word = key.substring(key.indexOf('\t') + 1);
+                        if (word.toLowerCase(Locale.ROOT).contains(query)) adapter.add(key);
+                    }
+                    adapter.notifyDataSetChanged();
+                }
+                public void afterTextChanged(Editable text) {}
+            });
+            TextView empty = label(strings.getString(R.string.personal_no_match), 16, INK, false);
             empty.setPadding(dp(16), dp(16), dp(16), dp(16));
             items.addView(empty);
             items.addView(entries);
@@ -474,7 +498,7 @@ public final class SetupActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        if (guide != null) out.putInt("guide_step", guide.step());
+        if (guide != null) guide.save(out);
     }
 
     @Override protected void onDestroy() {

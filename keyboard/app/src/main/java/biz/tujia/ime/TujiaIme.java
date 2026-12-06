@@ -314,6 +314,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (KeyboardGuide.COMMAND.equals(action) && data != null) guideStep(data.getString("step"));
     }
 
+    boolean guideEditor() {
+        EditorInfo editor = getCurrentInputEditorInfo();
+        return editor != null && getPackageName().equals(editor.packageName)
+                && editor.fieldId == R.id.trial_editor && editor.privateImeOptions != null
+                && editor.privateImeOptions.startsWith(KeyboardGuide.COMMAND + "/");
+    }
+
     private void guideStep(String name) {
         EditorInfo editor = getCurrentInputEditorInfo();
         if (!inputViewActive || direct || editor == null || !getPackageName().equals(editor.packageName)
@@ -683,13 +690,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 updateCandidates();
             }));
         }
+        if (!draft.isEmpty() && mode != HAND && mode != IPA)
+            key(menuRow(false), "按原文输入", "输入原拼写", 1, KeyLook.PLAIN, false, () -> { closeMore(); commitRaw(); });
         moreFooter = row();
         moreFooter.setBackgroundColor(PAPER);
         body.addView(moreFooter, lineWithMinimum(compact ? 38 : 46, compact ? 14 : 16));
         LinearLayout tools = moreFooter;
         key(tools, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, this::openSetup);
-        if (!draft.isEmpty() && mode != HAND && mode != IPA)
-            key(tools, "原拼写", "输入原拼写", 1, KeyLook.PLAIN, false, () -> { closeMore(); commitRaw(); });
         key(tools, "↩ 返回键盘", "返回键盘", 1.4f, KeyLook.PRIMARY, false, this::closeMore);
     }
 
@@ -802,7 +809,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             mode = next;
             if (mode <= HAN) {
                 typingMode = mode;
-                getSharedPreferences("keyboard", MODE_PRIVATE).edit().putInt("typing_mode", typingMode).apply();
+                KeyboardSettings.preferences(this).edit().putInt("typing_mode", typingMode).apply();
             }
             symbols = false;
             shifted = false;
@@ -1585,7 +1592,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             key(top, "‹", "上一匹配或义项", .7f, false, () -> openHandDetail(first, current - 1));
             key(top, "›", "切换匹配或义项", .7f, false, () -> openHandDetail(first, current + 1));
         }
-        key(top, "返回", "返回手写", 1, false, this::closeHandDetail);
+
         ScrollView content = new ScrollView(this);
         content.setFillViewport(false);
         content.setScrollbarFadingEnabled(false);
@@ -1630,6 +1637,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (ye != null) key(actions, "叶氏", "用叶氏拼音", 1, false, () -> applyHandWord(anchor, c, ye, raw));
         if (roman != null) key(actions, "调号", "用调号拼音", 1, true, () -> applyHandWord(anchor, c, roman, raw));
         keyboardFrame.removeView(surface);
+        key(actions, "↩ 返回键盘", "返回手写", 1.5f, false, this::closeHandDetail);
         keyboardFrame.addView(handDetail, new FrameLayout.LayoutParams(-1, panelHeight));
         Map<String, String> articles = new LinkedHashMap<>();
         for (CandidateEngine.Candidate sense : senses) addDictionaryWord(articles, sense);
@@ -2086,13 +2094,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         readingPanel.addView(reading, new LinearLayout.LayoutParams(-1, contentHeight));
         inspectedAction = () -> { closeReading(); completeIpa(editor, prefix, entry.ipa); };
         LinearLayout controls = row();
-        key(controls, "返回", "返回候选", 1, false, this::closeReading);
         TextView previous = key(controls, "上一页", "上一页释义", 1.2f, false, () -> reading.turn(-1));
         TextView next = key(controls, "下一页", "下一页释义", 1.2f, false, () -> reading.turn(1));
         key(controls, "输入", "输入这个候选", 1, true, () -> {
             Runnable action = inspectedAction;
             if (action != null) action.run();
         });
+        key(controls, "↩ 返回键盘", "返回候选", 1.6f, false, this::closeReading);
         readingPanel.addView(controls, new LinearLayout.LayoutParams(-1, controlsHeight));
         reading.updateControls = () -> {
             int total = reading.pages.size();
@@ -2308,7 +2316,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             List<CandidateEngine.Candidate> ranked =
                     addSuggestions(dictionary, wordCompletions, recentWords, previousSyllable, output, draft);
             if (mode == SPELL && !draft.isEmpty()) {
-                List<String> learned = learnedCompletions(spellingForm(), draft);
+                List<String> learned = orthography == CandidateEngine.Orthography.IPA ? Collections.emptyList() : learnedCompletions(spellingForm(), draft);
                 if (!learned.isEmpty()) {
                     List<CandidateEngine.Candidate> combined = new ArrayList<>(learned.size() + ranked.size());
                     for (String word : learned) combined.add(CandidateEngine.userWord(word, draft.length()));
@@ -2440,6 +2448,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             HanChoice group = hanChoices.get(c);
             int glossLimit = mode == HAND ? 2 : Integer.MAX_VALUE;
             String shortText = candidateGlossText(c);
+            if (mode == SPELL && !c.markedSpelling.isEmpty())
+                shortText = shortText.isEmpty() ? c.markedSpelling : c.markedSpelling + " · " + shortText;
             String fullText = group != null ? (group.primary.meanings.isEmpty() ? "" : group.primary.fullMeanings()) : hasMeaning(c) ? c.meaning : "";
             boolean mixed = c.handPrefixLength > 0;
             if (hasCompletedHandMeaning(c)) fullText = c.meaning;
@@ -2757,10 +2767,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             readingPanel.addView(boundaries, new LinearLayout.LayoutParams(-1, controlsHeight));
         }
         LinearLayout controls = row();
-        key(controls, "返回", "返回候选", 1, false, this::closeReading);
         TextView previous = key(controls, "上一页", "上一页释义", 1.2f, false, () -> reading.turn(-1));
         TextView next = key(controls, "下一页", "下一页释义", 1.2f, false, () -> reading.turn(1));
         key(controls, "输入", "输入这个候选", 1, true, () -> choose(candidate));
+        key(controls, "↩ 返回键盘", "返回候选", 1.6f, false, this::closeReading);
         readingPanel.addView(controls, new LinearLayout.LayoutParams(-1, controlsHeight));
         reading.updateControls = () -> {
             int total = reading.pages.size();
@@ -2845,8 +2855,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void openEntry(String id) {
         Intent intent = BuildConfig.KEYBOARD_ONLY
-                ? new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://tujia.biz/text/entry/")
-                        .buildUpon().appendPath(id + ".html").build())
+                ? new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://tujia.biz/entry/")
+                        .buildUpon().appendQueryParameter("id", id).build())
                 : new Intent(this, LearningActivity.class).putExtra(LearningActivity.EXTRA_DICTIONARY_ENTRY_ID, id);
         try {
             startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK
@@ -3202,7 +3212,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private UserDictionary.Form spellingForm() {
-        if (orthography == CandidateEngine.Orthography.IPA) return UserDictionary.Form.IPA;
+        // In Pinyin mode a verbatim draft is spelling, even when dictionary output is IPA.
         return orthography == CandidateEngine.Orthography.DIACRITIC
                 ? UserDictionary.Form.DIACRITIC : UserDictionary.Form.YE;
     }
@@ -3229,6 +3239,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (mode == HAND && !direct) { typeHandSeparator(" "); return; }
         if (selectingTone) { updateCandidates(); return; }
         if (mode == SPELL) {
+            if (orthography == CandidateEngine.Orthography.IPA && !draft.isEmpty()) {
+                confirmIpaReading();
+                return;
+            }
             if (engine != null && !draft.isEmpty()
                     && !(canLearnWords() && userDictionary.contains(spellingForm(), draft))) {
                 CandidateEngine.Candidate recommended = engine.spellingOnSpace(draft, orthography);
@@ -3244,10 +3258,22 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         else commit(" ", false);
     }
 
+    private void confirmIpaReading() {
+        if (engine == null) return;
+        CandidateEngine.Candidate only = null;
+        for (CandidateEngine.Candidate match : typingMatches(CandidateEngine.Mode.PINYIN)) {
+            if (match.kind != CandidateEngine.Kind.TUJIA || match.consumed != draft.length()) continue;
+            if (only != null && (!only.text.equals(match.text) || !only.meaning.equals(match.meaning))) return;
+            only = match;
+        }
+        if (only != null) applyTypingChoice(only, null, false);
+    }
+
     private void enter() {
         recordAction("回车", "");
         if (selectingTone) { updateCandidates(); return; }
         if (!draft.isEmpty()) {
+            if (mode == SPELL && orthography == CandidateEngine.Orthography.IPA) { confirmIpaReading(); return; }
             if (mode != SPELL) { space(); return; }
             commitRaw();
         }

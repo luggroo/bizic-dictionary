@@ -35,6 +35,7 @@ public final class CandidateEngine implements AutoCloseable {
         public final String text;
         public final String meaning;
         public final String shortMeaning;
+        String markedSpelling = "";
         public final Kind kind;
         public final int consumed;
         public final boolean syllableOnly;
@@ -103,6 +104,7 @@ public final class CandidateEngine implements AutoCloseable {
 
     private long model;
     private final Map<String, String> handwritingIpa;
+    private final Map<String, String> markedSpellings = new HashMap<>();
     private final Map<Integer, HandTones> handwritingTones;
 
     private static final class HandTones {
@@ -171,7 +173,7 @@ public final class CandidateEngine implements AutoCloseable {
         return transcription.replace(" ", "");
     }
 
-    private static Map<String, String> loadHandwritingIpa(InputStream source) throws IOException {
+    private Map<String, String> loadHandwritingIpa(InputStream source) throws IOException {
         if (source == null) return Collections.emptyMap();
         Map<String, String> forms = new HashMap<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(source, StandardCharsets.UTF_8))) {
@@ -179,7 +181,9 @@ public final class CandidateEngine implements AutoCloseable {
                 if (row.isEmpty() || row.startsWith("#")) continue;
                 int tab = row.indexOf('\t');
                 if (tab <= 0 || tab == row.length() - 1) throw new IOException("Invalid handwriting IPA row");
-                forms.put(row.substring(0, tab), ipaWord(row.substring(tab + 1)));
+                String[] columns = row.split("\t", -1);
+                forms.put(columns[0], ipaWord(columns[1]));
+                if (columns.length > 2 && !columns[2].isEmpty()) markedSpellings.put(columns[0], columns[2]);
             }
         }
         return forms;
@@ -393,7 +397,11 @@ public final class CandidateEngine implements AutoCloseable {
                 }
                 if (phrase.length() > 0) ipa = phrase.toString();
             }
-            if (ipa != null) converted.add(candidate.withReading(ipa));
+            if (ipa != null) {
+                Candidate reading = candidate.withReading(ipa);
+                reading.markedSpelling = markedSpellings.getOrDefault(key, "");
+                converted.add(reading);
+            }
         }
         return converted;
     }
