@@ -69,10 +69,27 @@ assert.equal(score({forms:['ba'],en:"pigweed (Original English 'pigweed' suggest
 assert.equal(score({forms:['ba'],en:'here'},'here','en'),100);
 assert.equal(score({forms:['ba'],en:'come here'},'here','en'),70);
 vm.runInContext(app.slice(app.indexOf('function rankedWords('),app.indexOf('\nfunction wordMatches(')),c);
+c.items=[{forms:['ló'],zh:'锣'},{forms:['lǒ'],zh:'骂'},{forms:['lò'],zh:'人'},{forms:['lòbā'],zh:'同调复合词'}];
+for(const q of ['lò','lo\u0300']){
+ c.query=q;
+ assert.equal(vm.runInContext("state.q=query;state.searchLanguage='';state.exact=false;rankedWords(items).map(w=>w.zh).join('|')",c),'人|同调复合词|锣|骂',q+' prioritizes tone-matching forms');
+ assert.equal(vm.runInContext("state.searchLanguage='tujia';state.exact=true;rankedWords(items).map(w=>w.zh).join('|')",c),'人|锣|骂',q+' retains other tones in exact spelling search');
+}
+assert.equal(vm.runInContext("state.q='lo';state.searchLanguage='';state.exact=false;rankedWords(items).map(w=>w.zh).join('|')",c),'锣|骂|人|同调复合词','toneless queries keep existing order');
+function ranked(forms,q,language='tujia'){c.items=forms.map(form=>({forms:[form]}));c.query=q;c.lang=language;return Array.from(vm.runInContext("state.q=query;state.searchLanguage=lang;state.exact=false;rankedWords(items).map(w=>w.forms[0])",c));}
+assert.deepEqual(ranked(['móbā','mòbā'],'mòba'),['mòbā','móbā'],'unmarked syllables are wildcards, marked tones must match');
+assert.deepEqual(ranked(['jjiòniánddéu','jjiòniánddèu'],'ddèu'),['jjiòniánddèu','jjiòniánddéu'],'tone matching works inside a longer word');
+assert.deepEqual(ranked(['lǘ','lǜ'],'lv\u0300'),['lǜ','lǘ'],'v remains an alias for ü with tone marks');
+assert.equal(score({forms:['lù']},'lv\u0300','tujia'),0,'tone ranking does not merge u with ü');
+assert.equal(score({forms:['lò'],en:'lo'},'lò','en'),0,'tone matching does not bypass language filters');
+const cachedLegacy={term:'lò',_display:{accent:[{text:'lò'}]},_search:{forms:['lo'],chinese:[],english:[],englishWords:[],hasGlottal:false}};
+c.items=[{forms:['ló']},cachedLegacy];
+assert.equal(vm.runInContext("state.q='lò';state.searchLanguage='tujia';state.exact=false;rankedWords(items)[0]===items[1]",c),true,'older prepared indexes use displayed toned spellings');
+console.log('PASS: explicit tones rank first for full, partial, decomposed and cached spelling searches');
 c.items=[{forms:['ba'],en:'there'},{forms:['da'],en:'come here'},{forms:['ga'],en:'here'}];
 assert.equal(vm.runInContext("state.q='here';state.searchLanguage='zh';rankedWords(items,'').map(w=>w.en).join('|')",c),'here|come here');
 assert(app.includes("const words=rankedWords(D.words,'');"));
-assert.equal((app.match(/search\(\)\+languageSearchButtons\(\)/g)||[]).length,2);
+assert.equal((app.match(/search\(\)\+languageSearchButtons\(\)/g)||[]).length,1);
 assert(!app.slice(app.indexOf('function globalView()'),app.indexOf('function setView(')).includes('languageSearchButtons()'));
 console.log('PASS: here excludes embedded matches, exact gloss ranks first, global search ignores dictionary language, controls confined to dictionary');
 // Exercise the actual submit handler, including consecutive searches in the same language.

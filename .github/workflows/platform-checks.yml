@@ -54,6 +54,8 @@ jobs:
         with:
           version: 11.25.0
       - run: make check-sync
+      - name: Verify dictionary search ranking
+        run: node scripts/test-search.cjs
       - name: Verify shared lexical comparison rules
         run: |
           node scripts/test-lexical-form-keys.cjs
