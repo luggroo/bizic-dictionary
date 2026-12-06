@@ -1299,6 +1299,12 @@ public final class KeyboardTest extends Instrumentation {
         setup.putExtra("biz.tujia.ime.READER_EN", false);
         setup.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         getTargetContext().startActivity(setup);
+        launcherControl("使用教程", false, false);
+        captureFrame("setup-top.png");
+        launcherControl("模糊音设置", false, false);
+        captureFrame("setup-options.png");
+        launcherControl("查看个人词库", false, false);
+        captureFrame("setup-personal.png");
         launcherControl("使用教程", false, true);
         for (int step = 1; step <= 11; step++) {
             launcherControl(step + "/11", true, false);
