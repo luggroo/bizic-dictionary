@@ -4,6 +4,7 @@ import java.io.SequenceInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 /** Check legacy migration and the actual native lookup flags used by Android. */
 public final class ChineseInputOptionsTest {
@@ -57,6 +58,13 @@ public final class ChineseInputOptionsTest {
             check(meal(engine, mandarinOnly.withFuzzyRule(1, true)
                     .withFuzzyRule(RETROFLEX, true), "cihuan"),
                     "Multiple checked fuzzy pairs work in one phrase");
+            List<CandidateEngine.Candidate> diverse = CandidateEngine.diversifyChineseMeanings(
+                    engine.reverseChinese("ga", CandidateEngine.Mode.HAN, CandidateEngine.Orthography.YE,
+                            "", false, fresh.flags()));
+            check(diverse.size() >= 3 && diverse.get(0).shortMeaning.equals("夹")
+                    && diverse.get(1).shortMeaning.equals("嫁") && diverse.get(2).shortMeaning.equals("肉")
+                    && diverse.get(2).text.equals("石"),
+                    "One candidate per Chinese sense appears before repeated 夹 entries");
             check(!fresh.withMandarin(false).withSouthwestern(false).hasPronunciation(),
                     "Turning both pronunciations off skips typed Chinese lookup");
         }

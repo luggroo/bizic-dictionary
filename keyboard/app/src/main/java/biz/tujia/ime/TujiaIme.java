@@ -2282,6 +2282,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         List<CandidateEngine.Candidate> reverse = engine.reverseChinese(draft, output, orthography, recentWords, false,
                 chinese.flags());
         if (reverse.isEmpty()) return exact;
+        reverse = CandidateEngine.diversifyChineseMeanings(reverse);
         // Give the best exact Tujia spelling priority when both routes match.
         int insert = 0;
         for (int i = 0; i < exact.size(); i++) {

@@ -10,9 +10,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 /** Android adapter for the shared Tujia word and sentence engine. */
@@ -217,6 +219,19 @@ public final class CandidateEngine implements AutoCloseable {
         if (input == null || input.isEmpty() || mode == null || style == null) return Collections.emptyList();
         return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(style),
                 handwritten ? 11 : 10, NativeCore.encode(previousIds == null ? "" : previousIds), chineseInput), mode, style);
+    }
+
+    /** Show one candidate for each Chinese sense before repeating a sense. */
+    static List<Candidate> diversifyChineseMeanings(List<Candidate> candidates) {
+        Set<String> seen = new HashSet<>();
+        List<Candidate> first = new ArrayList<>(), repeated = new ArrayList<>();
+        for (Candidate candidate : candidates) {
+            String meaning = candidate.shortMeaning;
+            if (meaning.isEmpty() || seen.add(meaning)) first.add(candidate);
+            else repeated.add(candidate);
+        }
+        first.addAll(repeated);
+        return first;
     }
 
     public Candidate spellingOnSpace(String input, Orthography orthography) {
