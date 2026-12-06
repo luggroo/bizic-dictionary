@@ -96,6 +96,17 @@ jobs:
           python3 qa/verify-apk.py --keyboard-only --aapt "$tools/aapt" app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk
           python3 qa/verify-apk.py --keyboard-only --typing-only --aapt "$tools/aapt" app/build/outputs/apk/typingOnly/debug/app-typingOnly-debug.apk
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-keyboard-handwriting-debug
+          path: keyboard/app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-keyboard-typing-only-debug
+          path: keyboard/app/build/outputs/apk/typingOnly/debug/app-typingOnly-debug.apk
+          if-no-files-found: error
+
   lint:
     runs-on: ubuntu-24.04
     steps:
