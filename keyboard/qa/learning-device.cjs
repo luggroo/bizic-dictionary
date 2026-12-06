@@ -220,7 +220,7 @@ async function main() {
       info.agent = await page.evaluate(() => navigator.userAgent);
       info.navigatorOnline = await page.evaluate(() => navigator.onLine);
       info.domContentLoadedMs = await page.evaluate(() => performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart);
-      await exerciseLearningUI(page, {capture, report: message => {info.checks.push(message); console.log(message);}});
+      await exerciseLearningUI(page, {capture, android: true, report: message => {info.checks.push(message); console.log(message);}});
       await page.goto('https://appassets.androidplatform.net/index.html');
       const initialLanguage = await page.evaluate(() => document.documentElement.lang);
       await page.locator('#academy-home .academy-ime-manage').click();
