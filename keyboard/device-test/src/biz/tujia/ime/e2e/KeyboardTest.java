@@ -1845,6 +1845,7 @@ public final class KeyboardTest extends Instrumentation {
     private void setHandwritingOutput(String wanted) {
         tapControl("设置");
         waitForNode("返回键盘", false);
+        scrollKeyboardTo(wanted, 1);
         tapControl(wanted);
         waitAbsent("返回键盘");
     }
