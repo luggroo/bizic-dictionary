@@ -20,7 +20,7 @@
     "app/build.gradle": "02d101f5747d65541788e334c9b788277b4c8859d8646ad6154b2aca0af18cb9",
     "tools/prepare_keyboard_assets.py": "179281531f578e4c67bdf8ea2e222b79783e0c8dd1426a3acff25af8718d737c",
     "tools/candidate_previews.py": "2b994df3ce008b914fb7a0aa4df31bd93be86cbc75d388f83122ffb2b7eda04d",
-    "app/src/main/java/biz/tujia/ime/KeyboardGuide.java": "c8ca192d9ee5a4fb34da83f550e0299e9832958782a3a0a5aa61314f8ac24246",
+    "app/src/main/java/biz/tujia/ime/KeyboardGuide.java": "7e5ede80236eb13c5bec9dd8c4058aa564bda3479d01850605f3a3fdbbc6cbce",
     "app/src/main/java/biz/tujia/ime/ChineseLookupControls.java": "edc2a4b589f8087c7a34aa564f8487d3e2d9cdf35cad8ae584115de58f802412",
     "app/src/main/java/biz/tujia/ime/VerbEndings.java": "1c30050d0a3e0fcbfac5dfa8649be799c44d6394bd1fef2102a5d236e230da19",
     "app/src/main/java/biz/tujia/ime/KeyboardSettings.java": "0c89d7ed3041c957a6c209fdd6ac68e482ce0e1f0dc4fb7bfbfc965c7c7d7221",

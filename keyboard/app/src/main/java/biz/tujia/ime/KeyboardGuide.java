@@ -126,6 +126,9 @@ final class KeyboardGuide {
             return;
         }
         Step step = Step.values()[index];
+        android.widget.FrameLayout.LayoutParams placement = (android.widget.FrameLayout.LayoutParams) bar.getLayoutParams();
+        placement.gravity = step == Step.FUZZY ? Gravity.TOP : Gravity.BOTTOM;
+        bar.setLayoutParams(placement);
         String[] steps = strings.getResources().getStringArray(R.array.keyboard_guide);
         int count = Step.values().length - (Handwriting.ENABLED ? 0 : 1);
         int number = index + 1 - (!Handwriting.ENABLED && index > Step.HAND.ordinal() ? 1 : 0);
