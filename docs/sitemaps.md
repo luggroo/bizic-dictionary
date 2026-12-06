@@ -3,7 +3,8 @@
 Submit `https://tujia.biz/sitemap.xml` using the domain property or the
 `https://tujia.biz/` URL-prefix property in Search Console. It directly lists the
 Chinese and English homepages and their six tabs, the translation introduction,
-and the Northern and Southern text tables (17 URLs). The
+the Northern and Southern text tables, the standalone keyboard at `/keyboard/`,
+and the homepage keyboard shortcut at `/#keyboard` (19 URLs). The
 `/en/` URL-prefix property covers only that subtree and is not the property for
 this site-wide submission.
 
@@ -12,18 +13,19 @@ It links to five groups built from the HTML pages actually published:
 
 | Group | Content |
 | --- | --- |
-| `sitemap-pages.xml` | Chinese and English homes, translation introduction, text directory, complete dialect tables and main browse indexes |
+| `sitemap-pages.xml` | Chinese and English homes, standalone keyboard, translation introduction, text directory, complete dialect tables and main browse indexes |
 | `sitemap-entries.xml` | Individual dictionary entries with source witnesses |
 | `sitemap-lookups.xml` | Fixed Chinese-meaning lookup pages |
 | `sitemap-sources.xml` | Source and collection indexes |
 | `sitemap-corpus.xml` | Individual published examples and texts |
 
 Numeric browse pages, first-character directories, verification files, data
-downloads, JavaScript redirect pages and fragment routes such as `#words` and
-`#grammar` are omitted. The dictionary sitemap covers the readable export;
-entries available only inside the interactive dictionary have no standalone HTML
-to include yet. Grammar sections likewise need standalone pages before they can
-be listed individually.
+downloads, and JavaScript redirect pages are omitted. The root sitemap lists
+`/#keyboard` as a browser shortcut. Its canonical page is the homepage, and
+`/keyboard/` is the indexable keyboard page. The dictionary sitemap covers the
+readable export. Entries available only inside the interactive dictionary have
+no standalone HTML to include yet. Grammar sections likewise need standalone
+pages before they can be listed individually.
 
 The root `sitemap.xml` keeps its flat URL-list format, including after a
 rebuild. `robots.txt` continues to advertise that root file. The detailed index

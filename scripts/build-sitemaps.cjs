@@ -3,10 +3,11 @@
 const fs=require('node:fs'),path=require('node:path');
 const ORIGIN='https://tujia.biz',NS='http://www.sitemaps.org/schemas/sitemap/0.9';
 const TABS=['words','grammar','notation','history','corpus','sources'];
-const PRIMARY_PAGES=['index.html','translation.html','en/index.html','text/all/north.html','text/all/south.html',...TABS.flatMap(tab=>[tab+'.html','en/'+tab+'.html'])];
+const PRIMARY_PAGES=['index.html','keyboard/index.html','translation.html','en/index.html','text/all/north.html','text/all/south.html',...TABS.flatMap(tab=>[tab+'.html','en/'+tab+'.html'])];
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const decode=value=>value.replace(/&(?:amp|quot|apos|#39);/g,s=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&#39;':"'"}[s]));
-const address=file=>ORIGIN+(file==='index.html'?'/':file==='en/index.html'?'/en/':file==='text/index.html'?'/text/':'/'+file.split('/').map(encodeURIComponent).join('/'));
+const DIRECTORY_URLS=new Map([['index.html','/'],['keyboard/index.html','/keyboard/'],['en/index.html','/en/'],['text/index.html','/text/']]);
+const address=file=>ORIGIN+(DIRECTORY_URLS.get(file)??'/'+file.split('/').map(encodeURIComponent).join('/'));
 const header='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="'+NS+'">\n',footer='</urlset>\n';
 function chunkUrls(urls,maxUrls=45000,maxBytes=45*1024*1024){
  const chunks=[];let rows=[],bytes=Buffer.byteLength(header+footer);
@@ -60,6 +61,8 @@ function buildSitemaps(root){
  fs.writeFileSync(path.join(root,'sitemap-index.xml'),index);
  const primaryUrls=PRIMARY_PAGES.map(address);
  for(const url of primaryUrls)if(!seen.has(url))throw Error('Primary sitemap page is not indexable: '+url);
+ // The keyboard shortcut shares the homepage's canonical URL.
+ primaryUrls.push(address('index.html')+'#keyboard');
  const [primary]=chunkUrls(primaryUrls);
  fs.writeFileSync(path.join(root,'sitemap.xml'),primary);
  return {primary:{file:'sitemap.xml',urls:primaryUrls.length,bytes:Buffer.byteLength(primary)},counts,urls:seen.size,sitemaps:maps.map(map=>({file:map.name,bytes:Buffer.byteLength(map.xml)})),indexFile:'sitemap-index.xml',indexBytes:Buffer.byteLength(index)};

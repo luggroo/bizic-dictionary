@@ -1,7 +1,7 @@
 """Validate the published sitemap graph against actual HTML, without a browser."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urldefrag, urlsplit, unquote
 import json
 import re
 import subprocess
@@ -38,7 +38,7 @@ def local_path(url):
     return file
 
 
-def read_urlset(file):
+def read_urlset(file, allowed_fragment=None):
     xml = ET.parse(file).getroot()
     assert xml.tag == ns + 'urlset'
     assert 0 < len(xml) <= 50000
@@ -46,23 +46,26 @@ def read_urlset(file):
     urls = []
     for item in xml:
         url = item.findtext(ns + 'loc')
-        page = local_path(url)
+        canonical = urldefrag(url).url if url == allowed_fragment else url
+        page = local_path(canonical)
         assert page.suffix == '.html'
         parser = Metadata()
         parser.feed(page.read_text())
-        assert parser.canonical == url, (url, parser.canonical)
+        assert parser.canonical == canonical, (url, parser.canonical)
         assert not parser.noindex, url
         assert item.find(ns + 'lastmod') is None, 'Do not claim a build time as a content update'
         urls.append(url)
     return urls
 
 
-primary_urls = read_urlset(root / 'sitemap.xml')
+keyboard_tab = 'https://tujia.biz/#keyboard'
+primary_urls = read_urlset(root / 'sitemap.xml', allowed_fragment=keyboard_tab)
 expected_primary = {'https://tujia.biz/', 'https://tujia.biz/translation.html', 'https://tujia.biz/en/',
-                    'https://tujia.biz/text/all/north.html', 'https://tujia.biz/text/all/south.html'}
+                    'https://tujia.biz/text/all/north.html', 'https://tujia.biz/text/all/south.html',
+                    'https://tujia.biz/keyboard/', keyboard_tab}
 for tab in ['words','grammar','notation','history','corpus','sources']:
     expected_primary.update(['https://tujia.biz/'+tab+'.html', 'https://tujia.biz/en/'+tab+'.html'])
-assert len(primary_urls) == len(set(primary_urls)) == 17
+assert len(primary_urls) == len(set(primary_urls))
 assert set(primary_urls) == expected_primary
 
 index = ET.parse(root / 'sitemap-index.xml').getroot()
@@ -78,7 +81,7 @@ for child in children:
     urls.extend(child_urls)
 
 assert len(urls) == len(set(urls))
-assert set(primary_urls) <= set(urls)
+assert set(primary_urls) - {keyboard_tab} <= set(urls)
 assert {'https://tujia.biz/', 'https://tujia.biz/en/', 'https://tujia.biz/translation.html',
         'https://tujia.biz/text/', 'https://tujia.biz/text/all/north.html',
         'https://tujia.biz/text/all/south.html'} <= set(urls)
