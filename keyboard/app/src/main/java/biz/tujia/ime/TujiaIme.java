@@ -2808,11 +2808,16 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 if (entry == null) continue;
                 if (id.startsWith("form:")) {
                     Set<String> senses = new HashSet<>(java.util.Arrays.asList(meaning.split("[；;]")));
+                    List<org.json.JSONArray> partial = new ArrayList<>();
                     for (int i = 0; i < entry.length(); i++) {
                         org.json.JSONArray option = entry.optJSONArray(i);
                         if (option != null && senses.containsAll(java.util.Arrays.asList(option.optString(5).split("[；;]")))
-                                && seen.add(option.toString())) entries.add(option);
+                                && seen.add(option.toString())) {
+                            if (meaning.equals(option.optString(5))) entries.add(option);
+                            else partial.add(option);
+                        }
                     }
+                    if (entries.isEmpty()) entries.addAll(partial);
                 } else if (seen.add(entry.toString())) entries.add(entry);
             }
             return entries;

@@ -1333,6 +1333,10 @@ public final class KeyboardTest extends Instrumentation {
         ui.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK);
         launcherControl("使用教程", false, true);
         launcherControl("跳过", false, true);
+        launcherControl("拼音互转", false, true);
+        launcherControl("转换", false, false);
+        launcherControl("复制结果", false, false);
+        captureFrame("guide-converter.png");
     }
 
     private void testChineseInputSettings() {

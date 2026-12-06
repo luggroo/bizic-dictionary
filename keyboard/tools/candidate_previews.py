@@ -48,14 +48,19 @@ def preview_assets(files, dictionary):
                       ipa.get(item['word'], ''), item['recommended'], item['meaning']]
             put(key, record)
             for written in {item['word'], item['diacritic']} - {''}:
-                written_forms[written][tuple(record)] = record
+                # A merged candidate has no source preference. Offer one documented
+                # entry for each distinct combination that the reader can see.
+                choice = tuple(record[1:])
+                previous = written_forms[written].get(choice)
+                if previous is None or (not previous[0] and record[0]):
+                    written_forms[written][choice] = record
             if entry and (canonical not in by_entry or key == canonical):
                 by_entry[canonical] = record
 
     # The engine merges senses with the same written form and intentionally clears
     # their prediction ID. Retain their individual records for long press.
     for written, options in written_forms.items():
-        if len({record[5] for record in options}) > 1:
+        if len({record[5] for record in options.values()}) > 1:
             put('form:' + written, list(options.values()))
 
     # IPA completions have a surface and gloss but no source ID. Attach only a unique match.
