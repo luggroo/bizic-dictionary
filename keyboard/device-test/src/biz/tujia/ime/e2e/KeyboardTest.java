@@ -5,8 +5,6 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.app.UiAutomation;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -147,6 +145,7 @@ public final class KeyboardTest extends Instrumentation {
             if (suite.equals("ipa-150")) new SystemTypography(this, host).ipa150();
             if (suite.equals("all") || suite.equals("window")) new HostCompatibility(this, host).window();
             if (suite.equals("outputs")) testOutputButtons();
+            if (suite.equals("chinese-input")) testChineseInputSettings();
             if (suite.equals("tone")) testDirectionalTones();
             if (suite.equals("compact")) testCompactControls();
             if (suite.equals("joined")) testJoinedForms();
@@ -809,14 +808,9 @@ public final class KeyboardTest extends Instrumentation {
         type("zhongguo");
         expectText(host.second, "前zhongguo后");
         press("设置");
-        press("复制当前输入");
-        runOnMainSync(() -> {
-            ClipboardManager clipboard = host.getSystemService(ClipboardManager.class);
-            ClipData copied = clipboard.getPrimaryClip();
-            if (copied == null || !"前zhongguo后".contentEquals(copied.getItemAt(0).getText())) {
-                throw new AssertionError("Clipboard should contain the unselected input once");
-            }
-        });
+        if (findNode("复制当前输入", false) != null)
+            throw new AssertionError("The keyboard settings should not contain a copy action");
+        press("设置");
         expectText(host.second, "前zhongguo后");
         pressCandidate("汉语，中", false);
         expectText(host.second, "前中guo后");
@@ -1293,6 +1287,75 @@ public final class KeyboardTest extends Instrumentation {
         getTargetContext().startActivity(settings);
     }
 
+    private void testChineseInputSettings() {
+        stage("The keyboard keeps Chinese input controls on one simple row");
+        testFirstInput();
+        tapField(host.second);
+        press("调号拼音");
+        press("设置");
+        if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
+        Rect lookup = waitForNode("打汉语出土家语", false);
+        Rect more = waitForNode("更多设置", false);
+        if (Math.abs(lookup.centerY() - more.centerY()) > lookup.height() / 2)
+            throw new AssertionError("Chinese lookup and more settings should share a row");
+        if (findNode("复制当前输入", false) != null || findNode("模糊音", false) != null)
+            throw new AssertionError("Detailed options and copying should not crowd the keyboard menu");
+        press("更多设置");
+
+        boolean english = englishSettings();
+        String title = english ? "Chinese input settings" : "汉语输入设置";
+        String mandarin = english ? "Mandarin" : "普通话";
+        String southwest = english ? "Southwestern Mandarin" : "西南官话";
+        String done = english ? "Done" : "完成";
+        String cancel = english ? "Cancel" : "取消";
+        launcherControl(title, false, true);
+        assertSettingChecked(mandarin, true);
+        assertSettingChecked(southwest, true);
+        for (String pair : new String[]{"f / hu", "z / c / s = zh / ch / sh", "n / l", "an / ang", "en / eng", "in / ing"})
+            assertSettingChecked(pair, true);
+        launcherControl("f / hu", false, true);
+        launcherControl(mandarin, false, true);
+        assertSettingChecked(mandarin, false);
+        assertSettingChecked(southwest, true);
+        assertLauncherEnabled("f / hu", false);
+        launcherControl(done, false, true);
+
+        launcherControl(title, false, true);
+        assertSettingChecked(mandarin, false);
+        assertSettingChecked("f / hu", false);
+        launcherControl(southwest, false, true);
+        launcherControl(cancel, false, true);
+        launcherControl(title, false, true);
+        assertSettingChecked(southwest, true);
+        launcherControl(mandarin, false, true);
+        assertLauncherEnabled("f / hu", true);
+        launcherControl("f / hu", false, true);
+        launcherControl(done, false, true);
+        returnFromKeyboardSettings();
+
+        tapField(host.second);
+        runOnMainSync(() -> host.second.setText(""));
+        type("cihuan");
+        Card meal = findPagedCard("zǐ gá", false);
+        if (!meal.name.contains("打汉语出土家语") || !meal.name.contains("吃饭"))
+            throw new AssertionError("Selected fuzzy pairs should produce 吃饭: " + meal.name);
+    }
+
+    private void assertLauncherEnabled(String caption, boolean expected) {
+        launcherControl(caption, false, false);
+        AccessibilityNodeInfo root = ui.getRootInActiveWindow();
+        Boolean enabled = null;
+        try {
+            for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(caption)) {
+                try {
+                    if (node.isCheckable() && caption.contentEquals(node.getText())) enabled = node.isEnabled();
+                } finally { node.recycle(); }
+            }
+        } finally { root.recycle(); }
+        if (!Boolean.valueOf(expected).equals(enabled))
+            throw new AssertionError(caption + " should have enabled=" + expected + "; saw " + enabled);
+    }
+
     private void testCrashRecordingDefault() {
         stage("Local diagnostic operation recording starts disabled and a saved opt-in persists");
         openKeyboardSettings();
@@ -1315,7 +1378,7 @@ public final class KeyboardTest extends Instrumentation {
         try {
             for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(caption)) {
                 try {
-                    if (node.isCheckable()) checked = node.isChecked();
+                    if (node.isCheckable() && caption.contentEquals(node.getText())) checked = node.isChecked();
                 } finally { node.recycle(); }
             }
         } finally { root.recycle(); }

@@ -11,6 +11,7 @@ SHARED = ROOT / "shared/bundle/Assets"
 ANDROID = ROOT / "app/src/main/assets"
 HANDWRITING = ROOT / "app/src/handwriting/assets"
 CONVERTER = ROOT.parent / "site/spelling-converter"
+CHINESE_INPUT_SETTINGS = ROOT.parent / "site/keyboard/chinese-input-settings.js"
 CONVERTER_FILES = ("engine.js", "rules.js", "ui.css", "ui.js")
 WORD_FILES = ("words.tsv", "northern-words.tsv")
 TERMS = {
@@ -92,6 +93,7 @@ def asset_files(typing_only):
     paths.update({p.relative_to(ANDROID).as_posix(): p for p in ANDROID.rglob("*") if p.is_file()})
     for name in CONVERTER_FILES:
         paths[f"spelling-converter/{name}"] = CONVERTER / name
+    paths["chinese-input-settings.js"] = CHINESE_INPUT_SETTINGS
     if typing_only:
         paths = {name: path for name, path in paths.items()
                  if not name.startswith(("handwriting/", "ismantic/"))

@@ -11,19 +11,22 @@ function reverseTypingCandidates(value,outputMode,style,ids,handwritten){
 const endingFrequencyKey='tujia-site-ending-frequency-v1';
 let endingFrequency={}, verbState=null, chineseLookupEnabled=true;
 // The order matches the ChineseInput flags in the shared engine.
-const chineseFuzzyPairs=[['f / hu',1],['z / c / s = zh / ch / sh',14],['n / l',16],['an / ang',32],['en / eng',64],['in / ing',128]];
+const chineseInputConfig=globalThis.tujiaChineseInputSettings;
+const chineseFuzzyPairs=chineseInputConfig.fuzzyPairs.map(({label,mask})=>[label,mask]);
+const defaultChineseFuzzy=chineseInputConfig.fuzzyByDefault?chineseFuzzyPairs.reduce((mask,[,rule])=>mask|rule,0):0;
 const chineseModeKey='tujia-site-chinese-pronunciation', chineseFuzzyKey='tujia-site-chinese-fuzzy-rules';
 const chineseMandarinKey='tujia-site-chinese-mandarin', chineseSouthwesternKey='tujia-site-chinese-southwestern';
-let chineseMandarin=true, chineseSouthwestern=true, chineseFuzzyRules=0;
+let chineseMandarin=chineseInputConfig.mandarinByDefault, chineseSouthwestern=chineseInputConfig.southwesternByDefault, chineseFuzzyRules=defaultChineseFuzzy;
 try {
   chineseLookupEnabled=localStorage.getItem('tujia-site-chinese-lookup')!=='off';
   const storedMode=localStorage.getItem(chineseModeKey);
-  chineseMandarin=localStorage.getItem(chineseMandarinKey)!=='off';
-  chineseSouthwestern=localStorage.getItem(chineseSouthwesternKey)!=='off';
+  const savedMandarin=localStorage.getItem(chineseMandarinKey), savedSouthwestern=localStorage.getItem(chineseSouthwesternKey);
+  chineseMandarin=savedMandarin===null?chineseInputConfig.mandarinByDefault:savedMandarin!=='off';
+  chineseSouthwestern=savedSouthwestern===null?chineseInputConfig.southwesternByDefault:savedSouthwestern!=='off';
   const savedRules=localStorage.getItem(chineseFuzzyKey);
-  chineseFuzzyRules=savedRules!==null?Number(savedRules)&255:0;
+  chineseFuzzyRules=savedRules!==null?Number(savedRules)&255:storedMode?0:defaultChineseFuzzy;
   if(storedMode && storedMode!=='fuzzy' && localStorage.getItem(chineseMandarinKey)===null)chineseFuzzyRules=0;
-  if(chineseFuzzyRules&14)chineseFuzzyRules|=14;
+  for(const [,rule] of chineseFuzzyPairs)if(rule&(rule-1) && chineseFuzzyRules&rule)chineseFuzzyRules|=rule;
   endingFrequency=JSON.parse(localStorage.getItem(endingFrequencyKey)||'{}');
 } catch {}
 let orthography='diacritic', demoSpelling=null, tonePlayback=false;

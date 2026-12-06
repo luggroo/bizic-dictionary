@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
+import functools
+import json
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from prepare_keyboard_assets import CONVERTER, CONVERTER_FILES, asset_files
+from prepare_keyboard_assets import CHINESE_INPUT_SETTINGS, CONVERTER, CONVERTER_FILES, asset_files
 
 
 class KeyboardAssetsTest(unittest.TestCase):
     def test_release_variants_filter_candidates_and_retain_tima(self):
         typing, audit = asset_files(True)
         handwriting, _ = asset_files(False)
+        for variant in (typing, handwriting):
+            self.assertEqual(variant["chinese-input-settings.js"], CHINESE_INPUT_SETTINGS.read_bytes())
+        source = CHINESE_INPUT_SETTINGS.read_text(encoding="utf-8")
+        config = json.loads(source[source.index("{"):source.rindex("}") + 1])
+        self.assertTrue(config["mandarinByDefault"] and config["southwesternByDefault"] and config["fuzzyByDefault"])
+        masks = [item["mask"] for item in config["fuzzyPairs"]]
+        self.assertTrue(all(item["label"] for item in config["fuzzyPairs"]))
+        self.assertEqual(sum(masks), 255)
+        self.assertEqual(sum(masks), functools.reduce(int.__or__, masks, 0), "fuzzy groups must not overlap")
         for name in CONVERTER_FILES:
             expected = (CONVERTER / name).read_bytes()
             self.assertEqual(typing[f"spelling-converter/{name}"], expected)

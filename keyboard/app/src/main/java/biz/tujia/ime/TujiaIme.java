@@ -1,7 +1,5 @@
 package biz.tujia.ime;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -46,7 +44,6 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -603,7 +600,6 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         body.addView(moreScroll, new LinearLayout.LayoutParams(-1, -1));
         moreButton.setSelected(true);
         moreButton.setTextColor(pressColors(RED));
-        key(menuRow(false), "复制当前输入", "复制当前输入", 1, KeyLook.PLAIN, false, this::copyCurrentInput);
         if (mode == HAND) {
             menuCaption("手写输出 · 识别汉字后，选择上屏写法");
             LinearLayout outputs = null;
@@ -630,7 +626,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         if (mode != IPA) {
             boolean checked = KeyboardSettings.chineseReverse(this);
-            key(menuRow(false), (checked ? "☑ " : "☐ ") + CHINESE_LOOKUP_LABEL, CHINESE_LOOKUP_LABEL, 1,
+            LinearLayout chinese = menuRow(getResources().getConfiguration().fontScale > 1.2f);
+            TextView lookup = key(chinese, (checked ? "☑ " : "☐ ") + CHINESE_LOOKUP_LABEL, CHINESE_LOOKUP_LABEL, 2,
                     KeyLook.TAB, checked, () -> {
                         HandAnchor before = strokeAnchor == null ? null : handAnchor();
                         boolean sameStroke = before != null && strokeAnchor.matches(before);
@@ -640,14 +637,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                         updateCandidates();
                         toggleMore();
                     });
-            if (checked && (mode == SPELL || mode == HAN)) addChinesePronunciationSettings();
+            lookup.setSingleLine(false);
+            lookup.setMaxLines(2);
+            key(chinese, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, this::openSetup);
         }
         LinearLayout tools = menuRow(false);
         key(tools, "返回拼音", "返回拼音", 1, KeyLook.PRIMARY, false, () -> switchMode(typingMode));
-        key(tools, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, () -> {
-            closeMore();
-            startActivity(new Intent(this, SetupActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        });
+        if (mode == IPA) key(tools, "更多设置", "更多设置", 1, KeyLook.PLAIN, false, this::openSetup);
         if (mode != IPA && (!candidates.isEmpty() || !draft.isEmpty())) {
             LinearLayout actions = menuRow(false);
             if (!candidates.isEmpty()) key(actions, "看候选全文", "长按候选看全文", 1, KeyLook.PLAIN, false, () -> {
@@ -662,32 +658,9 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
     }
 
-    private void copyCurrentInput() {
-        InputConnection editor = getCurrentInputConnection();
-        if (direct || !inputViewActive || editor == null) return;
-        String text = inIpaMode() ? ipaPrefix(editor) : draft;
-        ExtractedText snapshot = editor.getExtractedText(new ExtractedTextRequest(), 0);
-        if (snapshot != null && snapshot.text != null && snapshot.startOffset == 0
-                && snapshot.partialStartOffset < 0) {
-            int start = snapshot.selectionStart;
-            int end = snapshot.selectionEnd;
-            if (text.isEmpty() || draftInEditor || inIpaMode()) {
-                text = snapshot.text.toString();
-            } else if (start >= 0 && end >= start && end <= snapshot.text.length()) {
-                text = snapshot.text.subSequence(0, start).toString() + text
-                        + snapshot.text.subSequence(end, snapshot.text.length());
-            }
-        }
+    private void openSetup() {
         closeMore();
-        ClipboardManager clipboard = getSystemService(ClipboardManager.class);
-        if (text.isEmpty() || clipboard == null) {
-            Toast.makeText(this, "没有可复制的文字", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        clipboard.setPrimaryClip(ClipData.newPlainText("土家语输入", text));
-        if (android.os.Build.VERSION.SDK_INT < 33) {
-            Toast.makeText(this, "已复制", Toast.LENGTH_SHORT).show();
-        }
+        startActivity(new Intent(this, SetupActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     private void outputChoice(LinearLayout row, OutputForm form) {
@@ -731,45 +704,6 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             showIpaCandidates();
             toggleMore();
         });
-    }
-
-    private void addChinesePronunciationSettings() {
-        menuCaption("汉语输入");
-        KeyboardSettings.ChinesePronunciation selected = KeyboardSettings.chinesePronunciation(this);
-        LinearLayout variants = menuRow(false);
-        for (KeyboardSettings.ChinesePronunciation choice : KeyboardSettings.ChinesePronunciation.values()) {
-            key(variants, choice.label, choice.label, 1, KeyLook.TAB, selected == choice, () -> {
-                KeyboardSettings.setChinesePronunciation(this, choice);
-                refreshChineseSettings();
-            });
-        }
-        if (selected == KeyboardSettings.ChinesePronunciation.SOUTHWESTERN) {
-            menuCaption("例如 qihuan → 吃饭");
-        }
-        if (selected != KeyboardSettings.ChinesePronunciation.FUZZY) return;
-        String[] labels = {"f / hu", "zh / z", "ch / c", "sh / s", "n / l", "an / ang", "en / eng", "in / ing"};
-        int rules = KeyboardSettings.chineseFuzzyRules(this);
-        for (int i = 0; i < labels.length;) {
-            LinearLayout row = menuRow(false);
-            for (int column = 0; column < 2 && i < labels.length; column++, i++) {
-                String label = labels[i];
-                int rule = 1 << i;
-                boolean checked = (rules & rule) != 0;
-                key(row, (checked ? "☑ " : "☐ ") + label, label, 1, KeyLook.TAB, checked, () -> {
-                    KeyboardSettings.setChineseFuzzyRules(this, rules ^ rule);
-                    refreshChineseSettings();
-                });
-            }
-        }
-    }
-
-    private void refreshChineseSettings() {
-        int scrollY = moreScroll.getScrollY();
-        closeMore();
-        updateCandidates();
-        toggleMore();
-        ScrollView menu = moreScroll;
-        menu.post(() -> menu.scrollTo(0, scrollY));
     }
 
     private LinearLayout menuRow(boolean twoLines) {
@@ -2343,8 +2277,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private List<CandidateEngine.Candidate> typingMatches(CandidateEngine.Mode output) {
         List<CandidateEngine.Candidate> exact = engine.lookup(draft, output, orthography);
         if (!KeyboardSettings.chineseReverse(this)) return exact;
+        ChineseInputOptions chinese = KeyboardSettings.chineseInputOptions(this);
+        if (!chinese.hasPronunciation()) return exact;
         List<CandidateEngine.Candidate> reverse = engine.reverseChinese(draft, output, orthography, recentWords, false,
-                KeyboardSettings.chineseInputFlags(this));
+                chinese.flags());
         if (reverse.isEmpty()) return exact;
         // Give the best exact Tujia spelling priority when both routes match.
         int insert = 0;

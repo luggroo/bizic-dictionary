@@ -44,6 +44,12 @@
   <string name="setup_status_disabled">Enable the keyboard in Android settings first.</string>
   <string name="setup_switch_keyboard">Switch keyboards</string>
   <string name="setup_spelling">Spelling output</string>
+  <string name="setup_chinese_input">Chinese input settings</string>
+  <string name="setup_mandarin">Mandarin</string>
+  <string name="setup_fuzzy">Fuzzy pinyin</string>
+  <string name="setup_southwestern">Southwestern Mandarin</string>
+  <string name="setup_southwestern_example">For example: qihuan → 吃饭 (eat a meal)</string>
+  <string name="setup_done">Done</string>
   <string name="setup_ipa_completion">IPA completion</string>
   <string name="setup_north_south">Northern and Southern</string>
   <string name="setup_north">Northern</string>

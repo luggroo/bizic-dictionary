@@ -20,6 +20,7 @@ public final class CandidateEngine implements AutoCloseable {
     // Shared ChineseInput flags declared in lexicon.hpp.
     public static final int CHINESE_FUZZY = 1 << 8;
     public static final int CHINESE_SOUTHWESTERN = 1 << 9;
+    public static final int CHINESE_NO_MANDARIN = 1 << 10;
 
     static final int HANDWRITING_WINDOW = 4;
     static final int REVERSE_HANDWRITING_WINDOW = 12;

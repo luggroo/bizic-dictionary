@@ -193,8 +193,10 @@ async function run(browser,mobile){
     await open();
     assert(await mandarin.isChecked() && await southwestern.isChecked(),'both varieties are checked');
     const labials=dialog.getByRole('checkbox',{name:'f / hu',exact:true});
-    assert(!(await labials.isChecked()),'fuzzy pairs are individually selectable');
-    await labials.check();
+    const retroflex=dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true});
+    for(const pair of ['f / hu','z / c / s = zh / ch / sh','n / l','an / ang','en / eng','in / ing']){
+      assert(await dialog.getByRole('checkbox',{name:pair,exact:true}).isChecked(),pair+' is enabled by default');
+    }
     await southwestern.uncheck();
     await close();
     assert.equal(await draft.inputValue(),'qihuan','opening and closing settings preserves the draft');
@@ -203,10 +205,11 @@ async function run(browser,mobile){
     await labials.uncheck();
     assert(!meal(await choices()),'removing f / hu refreshes the current draft');
     await labials.check();
+    await retroflex.uncheck();
     await close();
-    assert(!meal(await fill('cihuan')),'ch / c starts disabled');
+    assert(!meal(await fill('cihuan')),'turning off the grouped pair removes ch / c matches');
     await open();
-    await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).check();
+    await retroflex.check();
     assert(meal(await choices()),'a phrase may use two selected pairs');
     await southwestern.check();
     await close();
@@ -231,6 +234,7 @@ async function run(browser,mobile){
     await open();
     await mandarin.check();
     await southwestern.check();
+    await dialog.getByRole('checkbox',{name:'n / l',exact:true}).uncheck();
     await close();
     await toggle.uncheck();
     assert(!(await chineseSettings.isVisible()));
@@ -240,6 +244,7 @@ async function run(browser,mobile){
     await open();
     assert(await mandarin.isChecked() && await southwestern.isChecked(),'both settings are saved');
     assert(await dialog.getByRole('checkbox',{name:'z / c / s = zh / ch / sh',exact:true}).isChecked(),'fuzzy switches are saved');
+    assert(!(await dialog.getByRole('checkbox',{name:'n / l',exact:true}).isChecked()),'a disabled fuzzy pair stays disabled after reload');
     await close();
     assert(meal(await fill('qihuan')),'saved regional setting applies after reload');
     await choose('zǐ gá','吃饭');
