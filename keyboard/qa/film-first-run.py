@@ -34,15 +34,16 @@ def anchored_to(button):
  msg(f'{button} button {a}, nearby tooltip {b}')
 def sticky_notice(caption, filename):
  before=box(find(text=caption))
- shell('input','swipe','380','800','380','350','330')
- time.sleep(.45)
- first=box(find(text=caption))
- shell('input','swipe','380','800','380','350','330')
- time.sleep(.45)
- second=box(find(text=caption))
- assert first[1]<before[1] and first==second,(before,first,second)
+ last=before
+ for attempt in range(6):
+  shell('input','swipe','44','850','44','270','280')
+  time.sleep(.5)
+  first=box(find(text=caption))
+  if first==last and first[1]<before[1]:break
+  last=first
+ else:raise AssertionError(('Notice did not pin',before,first))
  pic(filename)
- for i in range(3):shell('input','swipe','380','340','380','900','170')
+ for i in range(5):shell('input','swipe','44','260','44','950','180')
  time.sleep(.45)
  assert box(find(text=caption))==before
  msg(f'{caption} header {before[1]}, pinned {first[1]}, restored')
