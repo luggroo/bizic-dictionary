@@ -25,6 +25,20 @@ def touch(n):
  x,y,r,b=box(n);shell('input','tap',str((x+r)//2),str((y+b)//2))
 def pic(name):
  (out/(name+'.png')).write_bytes(sp.check_output(['adb','exec-out','screencap','-p']))
+def sticky_notice(caption, filename):
+ before=box(find(text=caption))
+ shell('input','swipe','380','800','380','350','330')
+ time.sleep(.45)
+ first=box(find(text=caption))
+ shell('input','swipe','380','800','380','350','330')
+ time.sleep(.45)
+ second=box(find(text=caption))
+ assert first[1]<before[1] and first==second,(before,first,second)
+ pic(filename)
+ for i in range(3):shell('input','swipe','380','340','380','900','170')
+ time.sleep(.45)
+ assert box(find(text=caption))==before
+ msg(f'{caption} header {before[1]}, pinned {first[1]}, restored')
 def launch(activity):
  shell('am','start','-W','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER','-n',pkg+'/.'+activity)
 def msg(s):
@@ -52,9 +66,17 @@ movie=sp.Popen(['adb','shell','screenrecord','--bit-rate','3200000','--time-limi
 try:
  n=find(text='下一步');c=find(text='关闭教程');assert box(n)[2]<=box(c)[0]
  pic('first-launch-disabled');msg('Fresh keyboard installation: automatic step 1/10; Next left of Close')
+ sticky_notice('土家语键盘尚未启用','disabled-pinned')
  touch(find(text='去启用'))
  # The system uses the IME service label in both keyboard management and the picker.
- touch(find(has=label))
+ entry=find(text=label)
+ left,top,right,bottom=box(entry)
+ switches=[n for n in tree().iter('node') if n.get('checkable')=='true' and box(n)[1]<(top+bottom)//2<box(n)[3]]
+ if switches:touch(max(switches,key=lambda n:box(n)[2]))
+ else:
+  # Some Android Settings builds expose the switch on the full preference row.
+  width=int(shell('wm','size').split()[-1].split('x')[0])
+  shell('input','tap',str(width-45),str((top+bottom)//2))
  for i in range(3):
   time.sleep(.5)
   if pkg in shell('settings','get','secure','enabled_input_methods'):break
@@ -63,17 +85,21 @@ try:
  assert pkg in shell('settings','get','secure','enabled_input_methods')
  shell('input','keyevent','KEYCODE_BACK')
  present(2,10);pic('enabled-not-selected')
- touch(find(text='选择键盘'));touch(find(has=label))
+ sticky_notice('土家语键盘尚未选中','unselected-pinned')
+ touch(find(text='选择键盘'));time.sleep(.8);touch(find(text=label))
  no_overlap(3,10);pic('trial-uncovered')
  touch(find(text='下一步'))
  no_overlap(4,10);pic('pinyin-uncovered')
  time.sleep(2)
 finally:
  stop_movie()
+more=sp.Popen(['adb','shell','screenrecord','--bit-rate','3200000','--time-limit','150','/sdcard/rest.mp4'])
 for step in range(5,11):
  touch(find(text='下一步')); n=present(step,10)
  assert '手写' not in n.get('text','')
 touch(find(text='完成'))
+time.sleep(.6)
+shell('pkill','-INT','screenrecord');more.wait(timeout=15);adb('pull','/sdcard/rest.mp4',str(out/'rest.mp4'))
 shell('am','force-stop',pkg);launch('SetupActivity')
 assert not any(n.get('text')=='关闭教程' for n in tree().iter('node'))
 touch(find(text='使用教程'));present(1,8);touch(find(text='关闭教程'))

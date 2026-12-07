@@ -1319,7 +1319,11 @@ public final class KeyboardTest extends Instrumentation {
                     waitForNode("隐藏键盘", false);
                     awaitKeyboardAtRest();
                     break;
-                case 2: waitSelectedControl("拼音"); break;
+                case 2:
+                    waitSelectedControl("拼音");
+                    awaitKeyboardAtRest();
+                    verifyTrialAboveGuide();
+                    break;
                 case 3:
                     waitForNode("输出音标", false);
                     captureFrame("guide-output.png");
@@ -1371,6 +1375,28 @@ public final class KeyboardTest extends Instrumentation {
         waitForReaderText("转换结果");
         waitForReaderText("复制结果");
         captureFrame("guide-converter.png");
+    }
+
+    private void verifyTrialAboveGuide() {
+        AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+        if (window == null) throw new AssertionError("Missing setup activity window");
+        try {
+            Rect trial = setupViewBounds(window, "trial_editor");
+            Rect guide = setupViewBounds(window, "guide_panel");
+            int minimum = Math.round(48 * getTargetContext().getResources().getDisplayMetrics().density);
+            if (trial.height() < minimum || trial.bottom > guide.top) {
+                throw new AssertionError("Obscured trial field: " + trial + ", guide: " + guide);
+            }
+        } finally { window.recycle(); }
+    }
+
+    private Rect setupViewBounds(AccessibilityNodeInfo window, String id) {
+        List<AccessibilityNodeInfo> matches = window.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/" + id);
+        if (matches.isEmpty()) throw new AssertionError("Missing setup view: " + id);
+        Rect bounds = new Rect();
+        matches.get(0).getBoundsInScreen(bounds);
+        for (AccessibilityNodeInfo match : matches) match.recycle();
+        return bounds;
     }
 
     private void testChineseInputSettings() {
