@@ -94,6 +94,11 @@ def generate(site, output, sync_core=False):
             raise ValueError(f'Conflicting retained candidate {ident}')
         after[anchor] = addition['row']
     scope_reviewed_glosses(site, by_id, evidence['reviewedCandidates'])
+    gloss_reviews = site / 'gloss-reviews.json'
+    if gloss_reviews.is_file():
+        for original, review in json.loads(gloss_reviews.read_text())['entries'].items():
+            if review['status'] == 'withheld':
+                by_id.pop(original_ids.get(original, original), None)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile('w', dir=output.parent, delete=False, newline='') as stream:
         stage = Path(stream.name)

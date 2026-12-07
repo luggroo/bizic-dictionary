@@ -9,10 +9,16 @@ def apply_reviews(data, reviews):
     missing = set(reviews) - set(words)
     if missing:
         raise ValueError(f'Review refers to missing entries: {sorted(missing)}')
+    withheld = set()
     for word_id, review in reviews.items():
         word = words[word_id]
         if word['term'] != review['term'] or word.get('enBeforeReview', word.get('en', '')) != review['en']:
             raise ValueError(f'Review identity mismatch: {word_id}')
+        if review['status'] == 'withheld':
+            if len(word.get('attestations', [])) != 1:
+                raise ValueError(f'Withheld entry needs attestation review: {word_id}')
+            withheld.add(word_id)
+            continue
         if review.get('dialect'):
             word.setdefault('dialectBeforeReview', word.get('dialect', ''))
             word['dialect'] = review['dialect']
@@ -55,6 +61,10 @@ def apply_reviews(data, reviews):
             elif review.get('enNote'):
                 attestation.setdefault('enBeforeReview', attestation.get('en', ''))
                 attestation['en'] = attestation['enBeforeReview'] + ' (' + review['enNote'] + ')'
+    if withheld:
+        data['words'] = [word for word in data['words'] if word['id'] not in withheld]
+        data['wordAliases'] = {alias: target for alias, target in data.get('wordAliases', {}).items()
+                               if target not in withheld}
     return data
 
 
