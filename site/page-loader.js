@@ -107,7 +107,7 @@ const SitePages=(()=>{
    if(view==='corpus'){modules.add('corpus');parts.add('corpus-index');if(next.q&&['home','corpus'].includes(next.view))parts.add('corpus-search');}
    if(view==='history'){modules.add('history');parts.add('history');}
   };
-  if(next.view==='home'&&next.q){for(const view of ['words','grammar','sources','corpus','history'])add(view);}
+  if(next.view==='home'&&next.q){for(const view of ['words','grammar','corpus','history'])add(view);}
   else add(next.view);
   if(id){
    if(C?.[id])add('corpus');

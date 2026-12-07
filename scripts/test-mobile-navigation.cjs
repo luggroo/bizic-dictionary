@@ -91,13 +91,13 @@ async function main(){
  }
 
  await visit('#home','home');
- for(const view of ['words','grammar','notation','history','corpus','sources','home']){
+ for(const view of ['words','grammar','notation','history','corpus','home']){
   await nav(view);
   assert((await page.locator('#main').innerText()).length>40,view+' content');
  }
- await back('sources');
+ await back('corpus');
  await page.goForward();await ready('home');
- pass('All seven mobile navigation targets, browser Back and Forward');
+ pass('All mobile navigation targets, browser Back and Forward');
 
  const renderCounts=await page.evaluate(async()=>{
   await loadAllCorpusEvidence();
@@ -218,23 +218,14 @@ async function main(){
  pass('All '+chapters.length+' north/south chapter deep links react to hash changes');
 
  await visit('#grammar/north/9','grammar');
- const queryButton=page.locator('[data-grammar-query]').first();
- if(await queryButton.count()){
-  await page.locator('.grammar-research > summary').first().tap();
-  await queryButton.tap();await ready('sources');
-  const query=await page.inputValue('#query');
-  assert(query);
-  assert(page.url().includes('#sources'));
-  await page.reload();await ready('sources');assert.equal(await page.inputValue('#query'),query);
-  await back('grammar');
- }
+ assert.equal(await page.locator('[data-grammar-query]').count(),0);
  await visit('#grammar/north/101/1','grammar');
  await page.goto(new URL('guides/verbs.html',base).href);await ready('grammar');
  assert.equal(await page.evaluate(()=>state.chapter),'104');
  await back('grammar');assert.equal(await page.evaluate(()=>state.chapter),'101');
  pass('Legacy continuous-reading guide redirects to current grammar and Back restores the reading page');
 
- for(const [hash,view] of [['#saved','home'],['#topics','sources'],['#not-a-page','home'],['#grammar/north/999','grammar']]){
+ for(const [hash,view] of [['#saved','home'],['#topics','home'],['#sources','home'],['#not-a-page','home'],['#grammar/north/999','grammar']]){
   await visit(hash,view);
   assert(!/999|undefined|NaN/.test(await page.locator('h1').first().innerText()));
  }
@@ -254,7 +245,7 @@ async function main(){
   await page.setViewportSize({width,height:844});
   for(const lang of ['zh','en']){
    await page.selectOption('#ui-language',lang);
-   for(const view of ['home','words','grammar','notation','history','corpus','sources']){
+   for(const view of ['home','words','grammar','notation','history','corpus']){
     await nav(view);
     if(view==='words'&&await page.locator('.filter-disclosure:not([open])').count())await tap('.filter-disclosure>summary');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,lang+' '+view+' overflows at '+width);

@@ -286,7 +286,8 @@ const server=http.createServer((req,res)=>{
 
   p=await page();let finishGlobal;const globalGate=new Promise(resolve=>{finishGlobal=resolve});
   await p.route('**/prepared/word-search-rest.*.json.gz*',async route=>{await globalGate;await route.continue()});
-  await p.route('**/prepared/source-*.json.gz*',route=>route.fulfill({status:404,body:'unavailable'}));
+  const sourceRequests=[];
+  p.on('request',request=>{if(request.url().includes('/prepared/source-'))sourceRequests.push(request.url())});
   await p.goto(base+'#home?q='+encodeURIComponent(rare.zh));
   await p.waitForSelector('#global-words .empty');
   assert.equal(await p.evaluate(()=>D.words.length),batches.first.count);
@@ -295,6 +296,9 @@ const server=http.createServer((req,res)=>{
   finishGlobal();await p.waitForSelector('#global-words .word-card');
   await p.locator('#word-load').waitFor({state:'detached'});
   assert(!((await p.locator('#global-summary').innerText()).includes('0+')));
+  assert.deepEqual(sourceRequests,[]);
+  assert.equal(await p.locator('#main .source-row,[data-results=sources]').count(),0);
+  assert.doesNotMatch(await p.locator('#global-summary').innerText(),/文献|sources/i);
   await p.locator('#global-words [data-results=words]').click();
   await p.waitForSelector('#word-results .word-card');
   assert.equal(await p.locator('#word-load').count(),0,'returning to the fully loaded dictionary keeps the progress indicator off');
@@ -312,16 +316,14 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.evaluate(()=>D.words.length),0,'invalid data leaves the existing word registry intact');
   await p.locator('#retry-page').click();await p.waitForSelector('.word-card');assert.equal(invalidIndexCalls,2,'invalid index data is evicted before manual retry');await p.close();
 
-  for(const [route,selector] of [['sources','.source-row'],['topics','.source-row'],['corpus','.corpus-card'],['history','.table-wrap']]){
+  for(const [route,selector] of [['corpus','.corpus-card'],['history','.table-wrap']]){
    p=await page();await p.goto(base+'#'+route);await p.waitForSelector(selector);
    assert.equal(await p.evaluate(()=>D.words.length),0,route+' does not load the dictionary index');await p.close();
   }
   p=await page();await p.goto(base+'?id=brassett-2006#sources');await p.waitForSelector('dialog[open] .grammar-summary');await p.close();
 
   const bookId='129i49OLgzuSONFwWnK20mUjMJ5vH86FF';
-  p=await page();await p.goto(base+'#sources');await p.waitForSelector('.source-row');
-  assert.equal(await p.locator('.source-row .card-title').first().getAttribute('data-open'),bookId);
-  await p.locator('.source-row .card-title').first().click();
+  p=await page();await p.goto(base+'?id='+bookId);
   const book=p.locator('dialog[open]');
   await book.getByRole('heading',{name:/汉土家语词典/}).waitFor();
   assert.match(await book.getByRole('link',{name:/打开原书/}).getAttribute('href'),/1GzYirwm4E_uQ1-SJ1w1ACDvHQ1ec56m8/);

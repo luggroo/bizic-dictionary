@@ -46,7 +46,7 @@ let server,base=process.env.BASE_URL;
    await p.goto(base+'?lang=en&id=brassett-2006#sources');await seen;
    await p.locator('#ui-language').selectOption('zh');await p.waitForSelector('dialog[open] .grammar-summary');
    const hash=new URL(p.url()).hash,length=await p.evaluate(()=>history.length);release();await p.waitForTimeout(250);
-   assert.equal(await p.evaluate(()=>currentDetail),'brassett-2006');assert.equal(await p.evaluate(()=>state.view),'sources');
+   assert.equal(await p.evaluate(()=>currentDetail),'brassett-2006');assert.equal(await p.evaluate(()=>state.view),'home');
    assert.equal(await p.evaluate(()=>document.documentElement.lang),'zh-CN');assert.equal(new URL(p.url()).hash,hash);assert.equal(await p.evaluate(()=>history.length),length);
   });
   await test('switching routes and language keeps the latest route and unfinished query',async p=>{
@@ -135,8 +135,8 @@ let server,base=process.env.BASE_URL;
    assert.equal(await p.evaluate(()=>history.length),before.history+1,'language changes do not add navigation entries');
   });
   for(const language of ['zh','en'])for(const scope of ['north','south'])await test('cold '+language+' source scope '+scope,async p=>{
-   await p.goto(base+'?lang='+language+'#sources?grammarSourceScope='+scope);await ready(p);await p.waitForSelector('.source-row');
-   assert.equal(await p.evaluate(()=>state.grammarSourceScope),scope);assert.equal(await p.locator('#retry-page').count(),0);
+   await p.goto(base+'?lang='+language+'#sources?grammarSourceScope='+scope);await ready(p);assert.equal(await p.locator('.source-row,[data-view=sources]').count(),0);
+   assert.equal(await p.evaluate(()=>state.view),'home');assert.equal(await p.locator('#retry-page').count(),0);
    assert.equal(await p.evaluate(()=>document.documentElement.lang),language==='en'?'en':'zh-CN');
   });
   assert.deepEqual(errors,[]);console.log('PASS: '+checks.length+' language recovery scenarios; no browser exceptions.');

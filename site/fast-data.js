@@ -172,12 +172,8 @@ function refreshSourceResults(requested){
  if(next&&draft!==undefined){next.value=draft;if(focused){next.focus();next.setSelectionRange(start,end);}}
 }
 function ensureSourceSearch(){
- if(fullTextReady||!state.q.trim()||!['home','sources'].includes(state.view))return false;
+ if(fullTextReady||!state.q.trim()||state.view!=='sources')return false;
  const requested=viewHash();
- if(state.view==='home'){
-  if(!fullTextPromise&&!sourceSearchFailed)loadAllSourceTexts().then(()=>refreshSourceResults(requested)).catch(()=>{sourceSearchFailed=true;refreshSourceResults(requested);});
-  return false;
- }
  $('#main').innerHTML='<p role="status">正在检索文献全文…</p>';
  if(window.TujiaUI)TujiaUI.refresh();
  loadAllSourceTexts().then(()=>{if(viewHash()===requested)render();}).catch(()=>{if(viewHash()===requested){$('#main').innerHTML='<p role="status">文献全文未能载入。离线时可使用词汇检索。</p><button data-results="words">检索词汇 →</button>';if(window.TujiaUI)TujiaUI.refresh();}});
