@@ -17,13 +17,24 @@ from prepare_learning_assets import ARCHIVE, CONTENT, PIN, read_snapshot
 class ImeDictionaryIndexTest(unittest.TestCase):
     def test_same_article_different_original_witness(self):
         words = CONTENT.parent / "shared/bundle/Assets"
-        index = index_assets(read_snapshot(ARCHIVE, PIN), words / "words.tsv", words / "northern-words.tsv")
+        files = read_snapshot(ARCHIVE, PIN)
+        index = index_assets(files, words / "words.tsv", words / "northern-words.tsv")
         def record(key):
             bucket = index[f"ime-dictionary/ids-{crc32(key.encode()) % 64}.tsv"].decode()
             return next(line.split("\t") for line in bucket.splitlines() if line.startswith(key + "\t"))
-        for key, number in [("w802", "1"), ("stedt-rn-427219", "6")]:
+        article = record("w802")[1]
+        for key in ("w802", "stedt-rn-427219"):
             row = record(key)
-            self.assertEqual((row[1], row[5], row[8]), ("w802", number, ""))
+            self.assertEqual((row[1], row[8]), (article, ""))
+            batch = gzip.decompress(files[f"prepared/words-{row[2]}.json.gz"])
+            start, size, number = map(int, row[3:6])
+            entry = json.loads(batch[start:start + size])
+            self.assertEqual(entry["id"], article)
+            self.assertIn("讨", entry["zh"])
+            self.assertGreater(number, 0)
+            witness = entry["attestations"][number - 1]
+            self.assertEqual((key, row[6], row[7]), (witness["id"], witness["source"],
+                                                     " ".join(witness["locator"].split())))
             self.assertEqual(set(row[9].split()), {"w802", "stedt-rn-427219"})
         crow = record("w688")
         self.assertEqual((crow[1], crow[8]), ("w688", ""))
