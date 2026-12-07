@@ -336,8 +336,8 @@ public final class KeyboardTest extends Instrumentation {
         stage("IPA dictionary settings select Southern, Northern, both or no completions");
         runOnMainSync(() -> { host.second.setText(""); });
         tapField(host.second);
-        changeIpaDictionaries("北部、南部", "南部");
-        changeIpaDictionaries("南部", "北部");
+        changeIpaDictionaries("北部、南部");
+        changeIpaDictionaries("南部");
         press("音标");
         press("设置");
         waitForNode("仅音标模式 · 补全词库可多选，两项都关即停用补全", false);
@@ -365,7 +365,7 @@ public final class KeyboardTest extends Instrumentation {
         press("补全 乌鸦，ba³³nõ²¹");
         expectText(host.second, southernI + " ba³³nõ²¹");
 
-        changeIpaDictionaries("关闭", "南部");
+        changeIpaDictionaries("关闭");
         press("音标");
         press("空格");
         waitAbsent("补全 我，" + southernI);
@@ -376,16 +376,16 @@ public final class KeyboardTest extends Instrumentation {
         waitAbsent("无匹配候选");
         expectText(host.second, southernI + " ba³³nõ²¹ ma");
 
-        changeIpaDictionaries("北部", "北部");
+        changeIpaDictionaries("北部");
         press("音标");
         press("空格");
         waitForNode("补全 那，ai⁵⁵", false);
         waitAbsent("补全 我，" + southernI);
-        changeIpaDictionaries("北部、南部", "南部");
-        changeIpaDictionaries("北部", "南部");
+        changeIpaDictionaries("北部、南部");
+        changeIpaDictionaries("北部");
     }
 
-    private void changeIpaDictionaries(String expected, String... toggles) {
+    private void changeIpaDictionaries(String expected) {
         awaitKeyboardAtRest();
         press("设置");
         if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
@@ -400,18 +400,32 @@ public final class KeyboardTest extends Instrumentation {
                 if (viewport != null) swipeUp(viewport);
             } finally { window.recycle(); }
         }
-        for (String label : toggles) {
-            AccessibilityNodeInfo current = ui.getRootInActiveWindow();
-            if (current == null) throw new AssertionError("Keyboard settings window closed");
-            try {
-                Rect bounds = setupViewBounds(current, label.equals("北部") ? "ipa_north" : "ipa_south");
-                if (bounds.isEmpty()) throw new AssertionError("Dictionary switch is outside the viewport: " + label);
-                tap(bounds.centerX(), bounds.centerY());
-            } finally { current.recycle(); }
-        }
+        setLauncherDictionary("ipa_north", expected.contains("北部"));
+        setLauncherDictionary("ipa_south", expected.contains("南部"));
         returnFromKeyboardSettings();
         tapField(host.second);
         waitSelectedControl("拼音");
+    }
+
+    private void setLauncherDictionary(String id, boolean checked) {
+        AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+        if (window == null) throw new AssertionError("Keyboard settings window closed");
+        try {
+            List<AccessibilityNodeInfo> switches = window.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/" + id);
+            try {
+                if (switches.size() != 1) throw new AssertionError("Missing dictionary switch: " + id);
+                AccessibilityNodeInfo option = switches.get(0);
+                if (!option.refresh() || !option.isCheckable()) throw new AssertionError("Unavailable switch: " + id);
+                if (option.isChecked() == checked) return;
+                if (!option.performAction(AccessibilityNodeInfo.ACTION_CLICK)) throw new AssertionError("Cannot toggle " + id);
+                long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+                do {
+                    if (option.refresh() && option.isChecked() == checked) return;
+                    SystemClock.sleep(40);
+                } while (SystemClock.uptimeMillis() < deadline);
+                throw new AssertionError("Dictionary switch did not change: " + id);
+            } finally { for (AccessibilityNodeInfo option : switches) option.recycle(); }
+        } finally { window.recycle(); }
     }
 
     private boolean englishSettings() {
