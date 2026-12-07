@@ -661,7 +661,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         moreButton.setSelected(true);
         moreButton.setTextColor(pressColors(RED));
         if (mode == HAND) {
-            menuCaption("手写模式　⟶　" + handFormat.name);
+            outputCaption("手写模式", handFormat.name);
             LinearLayout outputs = null;
             int columns = 4;
             int index = 0;
@@ -675,7 +675,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             ipaDialectChoice(dialects, "北部", IpaKeyboard.NORTH);
             ipaDialectChoice(dialects, "南部", IpaKeyboard.SOUTH);
         } else {
-            menuCaption("拼音模式　⟶　" + KeyboardSettings.typingOutput(this).name);
+            outputCaption("拼音模式", KeyboardSettings.typingOutput(this).name);
             int columns = 4;
             LinearLayout outputs = null;
             int index = 0;
@@ -715,7 +715,18 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         });
     }
 
-    private void menuCaption(String text) {
+    private void outputCaption(String modeName, String outputName) {
+        SpannableString caption = new SpannableString(modeName + "  →  " + outputName);
+        Drawable arrow = getDrawable(R.drawable.ic_output_arrow).mutate();
+        arrow.setTint(MUTED);
+        arrow.setBounds(0, 0, arrow.getIntrinsicWidth(), arrow.getIntrinsicHeight());
+        int start = modeName.length() + 2;
+        caption.setSpan(new ImageSpan(arrow, ImageSpan.ALIGN_BASELINE), start, start + 1,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        menuCaption(caption);
+    }
+
+    private void menuCaption(CharSequence text) {
         TextView caption = label(text, SettingsText.NOTE.sp, MUTED);
         caption.setSingleLine(false);
         caption.setEllipsize(null);
