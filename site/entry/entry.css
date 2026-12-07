@@ -1,11 +1,9 @@
-/* The page frames the same reader at its normal sidebar width. */
 body[data-entry-page] #detail[open] {
   position: relative;
   inset: auto;
-  width: min(100%, 470px);
+  width: 100%;
   max-width: none;
   height: auto;
-
   max-height: none;
   margin: 0 auto;
   padding: 0;
@@ -15,7 +13,7 @@ body[data-entry-page] #detail[open] {
 }
 [data-entry-page] footer {
   box-sizing: border-box;
-  width: min(100%, 470px);
+  width: 100%;
   margin: 0 auto;
   padding: 16px 24px;
   border-top: 1px solid var(--line);
