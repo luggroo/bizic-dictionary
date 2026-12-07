@@ -84,6 +84,15 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private Configuration displayConfiguration;
     private InputConnection reflowEditor;
     private EditorInfo reflowInfo;
+    private final Handler settingsHandler = new Handler(Looper.getMainLooper());
+    private final Runnable applyOutputSettings = this::refreshOutputSettings;
+    private final SharedPreferences.OnSharedPreferenceChangeListener outputSettingsListener = (prefs, key) -> {
+        if (!KeyboardSettings.affectsOutput(key)) return;
+        // A single choice can write several keys. Apply the completed choice once,
+        // after any keyboard-originated preference updates have also finished.
+        settingsHandler.removeCallbacks(applyOutputSettings);
+        settingsHandler.post(applyOutputSettings);
+    };
     private CandidateEngine.Orthography orthography = CandidateEngine.Orthography.YE;
     private int mode, typingMode, glyphPage, selStart, selEnd;
     private int historyLimit;
@@ -169,6 +178,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         handFormat = KeyboardSettings.handOutput(this);
         typingMode = KeyboardSettings.typingMode(this);
         mode = typingMode;
+        KeyboardSettings.observeChanges(this, outputSettingsListener, true);
     }
 
     @Override public void onLexiconLoaded(CandidateEngine ready) {
@@ -183,6 +193,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     @Override public void onDestroy() {
         destroyed = true;
         inputViewActive = false;
+        KeyboardSettings.observeChanges(this, outputSettingsListener, false);
+        settingsHandler.removeCallbacks(applyOutputSettings);
         closeKeyAlternatives();
         cancelDictionary();
         if (dictionaryWorker != null) dictionaryWorker.shutdownNow();
@@ -307,6 +319,32 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         String prefix = KeyboardGuide.COMMAND + "/";
         if (editor != null && editor.privateImeOptions != null && editor.privateImeOptions.startsWith(prefix))
             guideStep(editor.privateImeOptions.substring(prefix.length()));
+    }
+
+    private void refreshOutputSettings() {
+        if (destroyed || !inputViewActive || surface == null) return;
+        int nextTyping = KeyboardSettings.typingMode(this);
+        CandidateEngine.Orthography nextSpelling = KeyboardSettings.spelling(this);
+        OutputForm nextHand = KeyboardSettings.handOutput(this);
+        boolean typingChanged = typingMode != nextTyping || orthography != nextSpelling;
+        boolean handChanged = handFormat != nextHand;
+        if (!typingChanged && !handChanged) return;
+        typingMode = nextTyping;
+        orthography = nextSpelling;
+        handFormat = nextHand;
+        if (mode <= HAN && typingChanged) {
+            if (mode != typingMode) {
+                mode = typingMode;
+                symbols = false;
+                shifted = false;
+            }
+            // Rebuild the candidates for the existing draft, without committing it.
+            layoutKeyboard();
+        } else if (mode == HAND && handChanged) {
+            clearHandSession();
+            glyphs = Collections.emptyList();
+            layoutKeyboard();
+        }
     }
 
     @Override public void onAppPrivateCommand(String action, android.os.Bundle data) {

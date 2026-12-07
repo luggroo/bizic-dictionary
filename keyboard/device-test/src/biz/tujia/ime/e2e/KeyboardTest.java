@@ -146,6 +146,7 @@ public final class KeyboardTest extends Instrumentation {
             if (suite.equals("ipa-150")) new SystemTypography(this, host).ipa150();
             if (suite.equals("all") || suite.equals("window")) new HostCompatibility(this, host).window();
             if (suite.equals("outputs")) testOutputButtons();
+            if (suite.equals("live-output")) testLiveOutputSettings();
             if (suite.equals("chinese-input")) testChineseInputSettings();
             if (suite.equals("tone")) testDirectionalTones();
             if (suite.equals("compact")) testCompactControls();
@@ -1233,6 +1234,40 @@ public final class KeyboardTest extends Instrumentation {
         } finally { setStyleFromLauncher(previous); }
     }
 
+    private void testLiveOutputSettings() {
+        stage("More settings updates the active keyboard and its unfinished spelling");
+        setStyleFromLauncher("叶氏拼音");
+        newPredictionEditor();
+        tapControl("设置");
+        if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
+        tapControl("更多设置");
+        tapSetupTrial();
+        waitSelectedControl("拼音");
+        type("bizika");
+        visibleForm("bifzixkar");
+        String[][] outputs = {
+                {"调号拼音", "bízīkǎ"}, {"汉字谐音", "秘兹佧"},
+                {"音标", "pi²⁴tsɿ⁵⁵kʰa²¹"}, {"叶氏拼音", "bifzixkar"}
+        };
+        for (String[] output : outputs) {
+            chooseLauncherOutput(false, output[0]);
+            waitForNode("待选拼写 bizika", false);
+            Card current = visibleForm(output[1]);
+            if (!current.name.contains("土家族"))
+                throw new AssertionError("Updated output lost its meaning: " + current.name);
+        }
+
+        stage("More settings also updates the active handwriting output");
+        press("手写");
+        for (String format : new String[]{"叶氏拼音", "音标", "汉字谐音"}) {
+            chooseLauncherOutput(true, format);
+            waitForNode("汉字手写区", false);
+            tapControl("设置");
+            waitSelectedControl("音标".equals(format) ? "输出音标" : format);
+            tapControl("设置");
+        }
+    }
+
     private void testSpellingStyle() {
         stage("Toneless input, Ye spelling and persistent tone-mark spelling");
         tapField(host.first);
@@ -1419,6 +1454,31 @@ public final class KeyboardTest extends Instrumentation {
         return bounds;
     }
 
+    private void tapSetupTrial() {
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        do {
+            AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+            if (window != null) {
+                try {
+                    for (AccessibilityNodeInfo node : window.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/trial_editor")) {
+                        try {
+                            if (!node.refresh()) continue;
+                            Rect bounds = new Rect();
+                            node.getBoundsInScreen(bounds);
+                            if (node.isVisibleToUser() && !bounds.isEmpty()) {
+                                tap(bounds.centerX(), bounds.centerY());
+                                return;
+                            }
+                            node.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
+                        } finally { node.recycle(); }
+                    }
+                } finally { window.recycle(); }
+            }
+            SystemClock.sleep(80);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("Could not open the setup trial editor");
+    }
+
     private void testChineseInputSettings() {
         stage("The app shows pronunciation options inline with gated Mandarin fuzzy sounds");
         testFirstInput();
@@ -1491,8 +1551,15 @@ public final class KeyboardTest extends Instrumentation {
 
     private String setStyleFromLauncher(String requested) {
         openKeyboardSettings();
+        String previous = chooseLauncherOutput(false, requested);
+        returnFromKeyboardSettings();
+        return previous;
+    }
+
+    private String chooseLauncherOutput(boolean hand, String requested) {
         boolean english = englishSettings();
-        String prefix = english ? "Pinyin → " : "拼音模式 → ";
+        String prefix = hand ? (english ? "Handwriting → " : "手写模式 → ")
+                : (english ? "Pinyin → " : "拼音模式 → ");
         String label = launcherControl(prefix, true, false);
         String shown = label.substring(prefix.length());
         String[] styles = {"调号拼音", "叶氏拼音", "汉字谐音", "音标"};
@@ -1508,7 +1575,6 @@ public final class KeyboardTest extends Instrumentation {
             launcherControl(names[next] + "　" + examples[next], false, true);
             launcherControl(prefix + names[next], false, false);
         }
-        returnFromKeyboardSettings();
         return previous;
     }
 
