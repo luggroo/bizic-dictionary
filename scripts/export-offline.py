@@ -70,7 +70,10 @@ LABELS = {
     'query': ('词形、汉语或英语', 'Word, Chinese or English'), 'scope': ('搜索范围', 'Search scope'),
     'search': ('搜索', 'Search'), 'words_search': ('搜词典', 'Dictionary search'), 'global_search': ('搜全站', 'Search all'),
     'ime': ('土家语输入法', 'Tujia Keyboard'), 'keyboard_settings': ('输入法设置', 'Keyboard settings'),
-    'keyboard_intro': ('跟着教程启用键盘，再用拼音打出第一个土家语词。', 'Enable the keyboard, then follow the tutorial to type your first Tujia word using pinyin.'),
+    'keyboard_intro': ('跟着教程开始用土家语打字', 'Follow the tutorial to start typing in Tujia.'),
+    'keyboard_question': ('需要土家语输入法吗？', 'Would you like to use the Tujia keyboard?'),
+    'keyboard_entry': ('启用土家语输入法', 'Enable the Tujia keyboard'),
+    'keyboard_enable': ('去启用', 'Enable'),
     'keyboard_later': ('暂时不用', 'Not now'),
     'settings': ('设置', 'Settings'), 'language': ('界面语言', 'Interface language'), 'privacy': ('隐私说明', 'Privacy'),
     'appearance': ('外观', 'Appearance'), 'system': ('跟随系统', 'System'), 'light': ('浅色', 'Light'),
@@ -155,7 +158,7 @@ def build_reader(root, output):
     for path in (root / 'fonts').iterdir():
         copy(path.relative_to(root))
     copy('fonts/NotoSerifTibetan-OFL.txt', REPO / 'offline/NotoSerifTibetan-OFL.txt')
-    for name in ('academy.css', 'academy.js', 'tujia-keyboard.svg'):
+    for name in ('academy.css', 'academy.js', 'tujia-keyboard.svg', 'tujia-keyboard-dark.svg'):
         copy(name, REPO / 'offline' / name)
     copy('mobile-optional.js', SITE / 'mobile-optional.js')
 

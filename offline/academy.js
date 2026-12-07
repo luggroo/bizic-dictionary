@@ -38,7 +38,6 @@
     UI_TRANSLATIONS[node.dataset.uiSource] = node.dataset.uiEnglish;
   }
   const imeLabels = {
-    disabled: ['需要土家语输入法吗？', 'Would you like to use the Tujia keyboard?', '去启用', 'Enable'],
     enabled: ['土家语键盘尚未选中', 'Tujia keyboard is not selected', '选择键盘', 'Choose keyboard'],
     selected: ['已正确选择土家语键盘', 'Tujia keyboard is selected', '切换', 'Switch']
   };
@@ -161,23 +160,31 @@
     const card = status.closest('.academy-ime-card');
     const offer = state === 'disabled';
     card.dataset.state = state;
-    card.hidden = offer && imeDeferred;
-    card.querySelector('.academy-ime-intro').hidden = !offer;
-    card.querySelector('#academy-ime-later').hidden = !offer;
+    const coach = card.querySelector('#academy-ime-coach');
+    const invite = card.querySelector('#academy-ime-invite');
+    coach.hidden = !offer || imeDeferred;
+    invite.hidden = !offer;
+    invite.setAttribute('aria-expanded', String(!coach.hidden));
+    status.hidden = action.hidden = offer;
+    card.querySelector('.academy-ime-status-icon').hidden = offer;
     card.querySelector('.academy-ime-manage').hidden = offer;
-    const labels = imeLabels[state];
-    caption(status, labels[0], labels[1]);
-    caption(action, labels[2], labels[3]);
-    action.href = state === 'disabled' ? '/_app/keyboard/enable' : '/_app/keyboard/switch';
+    if (!offer) {
+      const labels = imeLabels[state];
+      caption(status, labels[0], labels[1]);
+      caption(action, labels[2], labels[3]);
+      action.href = '/_app/keyboard/switch';
+    }
   }
   document.addEventListener('click', event => {
-    if (!event.target.closest('#academy-ime-later')) return;
-    imeDeferred = true;
-    try { localStorage.setItem(imeLaterKey, '1'); } catch {}
+    const button = event.target.closest('#academy-ime-invite, #academy-ime-later');
+    if (!button) return;
+    imeDeferred = button.id === 'academy-ime-later';
+    try {
+      if (imeDeferred) localStorage.setItem(imeLaterKey, '1');
+      else localStorage.removeItem(imeLaterKey);
+    } catch {}
     drawIME();
-    const search = document.getElementById('academy-name');
-    search.tabIndex = -1;
-    search.focus();
+    document.getElementById(imeDeferred ? 'academy-ime-invite' : 'academy-ime-enable').focus();
   });
   function readIME() {
     if (!document.getElementById('academy-home')) return;
