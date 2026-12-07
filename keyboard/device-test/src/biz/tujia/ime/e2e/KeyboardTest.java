@@ -1301,6 +1301,9 @@ public final class KeyboardTest extends Instrumentation {
         launcherControl("模糊音设置", false, false);
         SystemClock.sleep(600);
         captureFrame("setup-options.png");
+        launcherControl("in / ing", false, false);
+        SystemClock.sleep(600);
+        captureFrame("setup-lookup.png");
         launcherControl("查看个人词库", false, false);
         SystemClock.sleep(600);
         captureFrame("setup-personal.png");

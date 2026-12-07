@@ -716,7 +716,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void menuCaption(String text) {
-        TextView caption = label(text, compact ? 12 : 14, MUTED);
+        TextView caption = label(text, SettingsText.NOTE.sp, MUTED);
         caption.setSingleLine(false);
         caption.setEllipsize(null);
         caption.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
@@ -726,8 +726,9 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void menuChoice(LinearLayout row, String name, String example, boolean selected, Runnable action) {
         SpannableStringBuilder caption = new SpannableStringBuilder(name + "\n" + example);
-        caption.setSpan(new RelativeSizeSpan(.85f), name.length() + 1, caption.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        caption.setSpan(new RelativeSizeSpan((float) SettingsText.NOTE.sp / SettingsText.OPTION.sp), name.length() + 1, caption.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         TextView choice = key(row, "", name.equals("音标") ? "输出音标" : name, 1, KeyLook.TAB, selected, action);
+        SettingsText.OPTION.apply(choice);
         choice.setText(caption);
         choice.setSingleLine(false);
         choice.setMaxLines(2);
@@ -741,6 +742,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         int selected = KeyboardSettings.ipaDialects(this);
         boolean checked = (selected & flag) != 0;
         android.widget.Switch choice = new android.widget.Switch(this);
+        SettingsText.OPTION.apply(choice);
         choice.setText(name);
         choice.setTextColor(INK);
         choice.setChecked(checked);
@@ -758,7 +760,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private LinearLayout menuRow(boolean twoLines) {
         LinearLayout r = row();
-        int height = Math.max(dp(50), textHeight(TAB_SP) * (twoLines ? 2 : 1) + dp(12));
+        int height = Math.max(dp(50), textHeight(SettingsText.OPTION.sp) * (twoLines ? 2 : 1) + dp(12));
         morePanel.addView(r, new LinearLayout.LayoutParams(-1, height));
         return r;
     }
@@ -3639,6 +3641,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         TextView v = label(title, look == KeyLook.LETTER ? letterSp() : compact ? size - 1 : size, ink);
         v.setTypeface(look == KeyLook.LETTER || look == KeyLook.TAB && !selected
                 ? Typeface.DEFAULT : MEDIUM);
+        if (parent == moreFooter) SettingsText.ACTION.apply(v);
         Drawable resting;
         if (look == KeyLook.TAB && selected) {
             resting = marker(shape(Color.TRANSPARENT, 0), RED, -1, 3, Gravity.FILL_HORIZONTAL | Gravity.BOTTOM);

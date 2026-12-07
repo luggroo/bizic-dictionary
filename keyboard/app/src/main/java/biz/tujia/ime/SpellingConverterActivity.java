@@ -61,6 +61,7 @@ public final class SpellingConverterActivity extends Activity {
         }
 
         Button back = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        SettingsText.ACTION.apply(back);
         back.setText(strings.getText(R.string.setup_back_button));
         back.setContentDescription(strings.getText(R.string.setup_back));
         back.setTextColor(dark ? 0xffa9e5d0 : 0xff145449);
@@ -93,9 +94,11 @@ public final class SpellingConverterActivity extends Activity {
     private void showUnavailable() {
         clearContent();
         TextView error = new TextView(this);
+        SettingsText.OPTION.apply(error);
         error.setText(strings.getText(R.string.setup_converter_unavailable));
         layout.addView(error);
         Button retry = new Button(this);
+        SettingsText.ACTION.apply(retry);
         retry.setText(strings.getText(R.string.converter_retry));
         retry.setOnClickListener(view -> openConverter());
         layout.addView(retry);

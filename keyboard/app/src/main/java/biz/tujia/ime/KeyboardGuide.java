@@ -49,6 +49,7 @@ final class KeyboardGuide {
         placement.setMargins(pad, pad, pad, pad);
         root.addView(bar, placement);
         instruction = new TextView(context);
+        SettingsText.OPTION.apply(instruction);
         instruction.setTextColor(dark ? 0xffffffff : 0xff18345c);
         instruction.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         bar.addView(instruction);
@@ -56,6 +57,7 @@ final class KeyboardGuide {
         controls.setGravity(Gravity.CENTER_VERTICAL);
         bar.addView(controls);
         demo = new TextView(context);
+        SettingsText.NOTE.apply(demo);
         demo.setTextColor(dark ? 0xffbcd6ff : 0xff245a9b);
         demo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         controls.addView(demo, new LinearLayout.LayoutParams(0, -2, 1));
@@ -75,6 +77,7 @@ final class KeyboardGuide {
 
     private static Button button(Context context, String label) {
         Button button = new Button(context, null, android.R.attr.borderlessButtonStyle);
+        SettingsText.ACTION.apply(button);
         button.setText(label);
         button.setAllCaps(false);
         button.setMinWidth(0);

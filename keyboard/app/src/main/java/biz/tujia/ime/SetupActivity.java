@@ -13,7 +13,6 @@ import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
@@ -25,7 +24,6 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.JsonReader;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -150,9 +148,9 @@ public final class SetupActivity extends Activity {
         Button back = action(strings.getString(R.string.setup_back_button), false, v -> finish());
         back.setContentDescription(strings.getString(R.string.setup_back));
         body.addView(back);
-        TextView title = label(strings.getString(R.string.setup_keyboard_title), 26, INK, true);
+        TextView title = label(strings.getString(R.string.setup_keyboard_title), SettingsText.TITLE, INK);
         body.addView(title);
-        addSpaced(body, label(strings.getString(R.string.setup_keyboard_subtitle), 14, MUTED, false), 5);
+        addSpaced(body, label(strings.getString(R.string.setup_keyboard_subtitle), SettingsText.NOTE, MUTED), 5);
         Button converter = action(strings.getString(R.string.setup_spelling_converter), false,
                 v -> startActivity(new Intent(this, SpellingConverterActivity.class)
                         .putExtra(LearningActivity.EXTRA_READER_DARK, dark)
@@ -166,7 +164,7 @@ public final class SetupActivity extends Activity {
         root.addView(card, 0);
         card.setBackground(shape(cardSurface, Color.TRANSPARENT, 16));
         card.setPadding(dp(16), dp(2), dp(16), dp(2));
-        status = label("", 16, INK, true);
+        status = label("", SettingsText.OPTION, INK);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         body.addView(status);
         enable = action(strings.getString(R.string.setup_enable_system), true, v -> {
@@ -183,7 +181,7 @@ public final class SetupActivity extends Activity {
         LinearLayout editor = section(body, 24);
         trial = new EditText(this);
         trial.setId(R.id.trial_editor);
-        trial.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        SettingsText.OPTION.apply(trial);
         trial.setTextColor(INK);
         trial.setHintTextColor(MUTED);
         trial.setHint(strings.getString(R.string.setup_trial_hint));
@@ -195,7 +193,7 @@ public final class SetupActivity extends Activity {
         trial.setBackground(shape(fieldSurface, fieldBorder, 10));
         trial.setPadding(dp(12), dp(10), dp(12), dp(10));
         editor.addView(trialHeader(trial));
-        addSpaced(editor, label(strings.getString(R.string.setup_trial_instructions), 14, MUTED, false), 6);
+        addSpaced(editor, label(strings.getString(R.string.setup_trial_instructions), SettingsText.NOTE, MUTED), 6);
         addSpaced(editor, trial, 12);
         Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
         body.addView(startGuide, body.indexOfChild(editor));
@@ -210,21 +208,22 @@ public final class SetupActivity extends Activity {
                 }
             });
         });
-        addSpaced(body, label(strings.getString(R.string.output_hint), 14, MUTED, false), 18);
+        addSpaced(body, label(strings.getString(R.string.output_hint), SettingsText.NOTE, MUTED), 18);
         addOutputRow(body, false);
         if (Handwriting.ENABLED) addOutputRow(body, true);
         lookup = section(body, 12);
         refreshLookup();
         LinearLayout ipaSection = section(body, 18);
-        ipaSection.addView(label(strings.getString(R.string.setup_ipa_dictionary), 18, INK, true));
+        ipaSection.addView(label(strings.getString(R.string.setup_ipa_dictionary), SettingsText.SECTION, INK));
         LinearLayout ipaOptions = section(ipaSection, 4);
         ipaOptions.setPaddingRelative(dp(16), 0, 0, 0);
         ipaNorth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_north), IpaKeyboard.NORTH);
         ipaSouth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_south), IpaKeyboard.SOUTH);
 
         LinearLayout personal = section(body, 24);
-        personal.addView(label(strings.getString(R.string.setup_personal_title), 18, INK, true));
+        personal.addView(label(strings.getString(R.string.setup_personal_title), SettingsText.SECTION, INK));
         CheckBox learn = new CheckBox(this);
+        SettingsText.OPTION.apply(learn);
         learn.setText(strings.getString(R.string.setup_personal_switch));
         learn.setTextColor(INK);
         learn.setMinHeight(dp(48));
@@ -232,13 +231,14 @@ public final class SetupActivity extends Activity {
         learn.setOnCheckedChangeListener((button, checked) ->
                 KeyboardSettings.setPersonalLearning(this, checked));
         addSpaced(personal, learn, 8);
-        addSpaced(personal, label(strings.getString(R.string.setup_personal_hint), 14, MUTED, false), 4);
+        addSpaced(personal, label(strings.getString(R.string.setup_personal_hint), SettingsText.NOTE, MUTED), 4);
         addSpaced(personal, action(strings.getString(R.string.personal_view), false, v -> showPersonal()), 4);
 
         LinearLayout diagnostics = section(body, 24);
-        diagnostics.addView(label(strings.getString(R.string.setup_diagnostics_title), 18, INK, true));
-        addSpaced(diagnostics, label(strings.getString(R.string.reader_privacy), 14, MUTED, false), 6);
+        diagnostics.addView(label(strings.getString(R.string.setup_diagnostics_title), SettingsText.SECTION, INK));
+        addSpaced(diagnostics, label(strings.getString(R.string.reader_privacy), SettingsText.NOTE, MUTED), 6);
         CheckBox record = new CheckBox(this);
+        SettingsText.OPTION.apply(record);
         record.setText(strings.getString(R.string.setup_record_actions));
         record.setTextColor(INK);
         record.setMinHeight(dp(48));
@@ -250,13 +250,13 @@ public final class SetupActivity extends Activity {
         });
         addSpaced(diagnostics, record, 8);
         addSpaced(diagnostics, label(strings.getString(R.string.setup_sensitive_fields),
-                14, INK, true), 4);
-        addSpaced(diagnostics, label(strings.getString(R.string.setup_diagnostics_detail, CrashReports.EVENT_LIMIT), 14, MUTED, false), 6);
+                SettingsText.OPTION, INK), 4);
+        addSpaced(diagnostics, label(strings.getString(R.string.setup_diagnostics_detail, CrashReports.EVENT_LIMIT), SettingsText.NOTE, MUTED), 6);
         addSpaced(diagnostics, action(strings.getString(R.string.setup_view_crash), false, v -> showCrash()), 8);
         if (BuildConfig.KEYBOARD_ONLY) addSpaced(diagnostics,
                 action(strings.getString(R.string.privacy_title), false,
                         v -> startActivity(new Intent(this, PrivacyActivity.class))), 8);
-        TextView contact = label(BUG_EMAIL, 14, MUTED, false);
+        TextView contact = label(BUG_EMAIL, SettingsText.NOTE, MUTED);
         contact.setTextIsSelectable(true);
         addSpaced(diagnostics, contact, 4);
         Button info = action(Handwriting.ENABLED ? strings.getString(R.string.setup_version_sources_hand) : strings.getString(R.string.setup_version_sources), false, v -> showSources());
@@ -284,7 +284,7 @@ public final class SetupActivity extends Activity {
     private LinearLayout trialHeader(EditText trial) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = label(strings.getString(R.string.setup_trial_title), 18, INK, true);
+        TextView title = label(strings.getString(R.string.setup_trial_title), SettingsText.SECTION, INK);
         title.setLabelFor(trial.getId());
         row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         Button copy = action(strings.getString(R.string.setup_trial_copy), false, v -> {
@@ -406,20 +406,20 @@ public final class SetupActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         card.addView(row);
-        TextView source = label(strings.getString(hand ? R.string.mode_hand : R.string.mode_pinyin), 16, INK, true);
+        TextView source = label(strings.getString(hand ? R.string.mode_hand : R.string.mode_pinyin), SettingsText.OPTION, INK);
         row.addView(source, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout arrow = new LinearLayout(this);
         arrow.setOrientation(LinearLayout.VERTICAL);
         arrow.setGravity(Gravity.CENTER);
-        TextView over = label(strings.getString(R.string.output_arrow), 12, MUTED, false);
-        TextView line = label("⟶", 20, MUTED, false);
+        TextView over = label(strings.getString(R.string.output_arrow), SettingsText.NOTE, MUTED);
+        TextView line = label("⟶", SettingsText.OPTION, MUTED);
         line.setIncludeFontPadding(false);
         arrow.addView(over); arrow.addView(line);
         row.addView(arrow, new LinearLayout.LayoutParams(-2, -2));
-        TextView target = label("", 16, RED, true);
+        TextView target = label("", SettingsText.OPTION, RED);
         target.setGravity(Gravity.END);
         row.addView(target, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView example = label("", 14, MUTED, false);
+        TextView example = label("", SettingsText.NOTE, MUTED);
         card.addView(example);
         if (hand) { handwriting = target; handExample = example; }
         else { spelling = target; spellingExample = example; }
@@ -469,7 +469,7 @@ public final class SetupActivity extends Activity {
                     String format = "IPA".equals(kind) ? strings.getString(R.string.setup_ipa_output) : strings.getString(
                             "YE".equals(kind) ? R.string.setup_ye : R.string.setup_marked);
                     TextView text = label(word + "\n" + format + " · " + strings.getString(R.string.personal_uses,
-                            words.getInt(key, 0)), 16, INK, false);
+                            words.getInt(key, 0)), SettingsText.OPTION, INK);
                     row.addView(text, new LinearLayout.LayoutParams(0, -2, 1));
                     Button delete = action(strings.getString(R.string.setup_delete), false, v ->
                             new AlertDialog.Builder(SetupActivity.this).setTitle(word)
@@ -488,6 +488,7 @@ public final class SetupActivity extends Activity {
             items.setOrientation(LinearLayout.VERTICAL);
             items.setFocusableInTouchMode(true);
             EditText search = new EditText(this);
+            SettingsText.OPTION.apply(search);
             search.setHint(strings.getText(R.string.personal_search));
             search.setSingleLine();
             items.addView(search);
@@ -505,7 +506,7 @@ public final class SetupActivity extends Activity {
                 }
                 public void afterTextChanged(Editable text) {}
             });
-            TextView empty = label(strings.getString(R.string.personal_no_match), 16, INK, false);
+            TextView empty = label(strings.getString(R.string.personal_no_match), SettingsText.OPTION, INK);
             empty.setPadding(dp(16), dp(16), dp(16), dp(16));
             items.addView(empty);
             items.addView(entries);
@@ -529,6 +530,7 @@ public final class SetupActivity extends Activity {
     private android.widget.Switch ipaDialectOption(LinearLayout parent, String label, int flag) {
         android.widget.Switch option = new android.widget.Switch(this);
         option.setMinHeight(dp(48));
+        SettingsText.OPTION.apply(option);
         option.setText(label);
         option.setTextColor(INK);
         option.setChecked((KeyboardSettings.ipaDialects(this) & flag) != 0);
@@ -621,12 +623,11 @@ public final class SetupActivity extends Activity {
     private Button action(String title, boolean primary, View.OnClickListener listener) {
         Button b = new Button(this);
         b.setText(title);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        SettingsText.ACTION.apply(b);
         b.setSingleLine(false);
         b.setAllCaps(false);
         b.setMinHeight(dp(48));
         b.setTextColor(primary ? (dark ? 0xff3a1712 : Color.WHITE) : RED);
-        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setGravity(primary ? Gravity.CENTER : Gravity.START | Gravity.CENTER_VERTICAL);
         b.setPadding(primary ? dp(16) : 0, dp(4), dp(12), dp(4));
         b.setStateListAnimator(null);
@@ -638,12 +639,11 @@ public final class SetupActivity extends Activity {
         return b;
     }
 
-    private TextView label(String value, int size, int color, boolean bold) {
+    private TextView label(String value, SettingsText style, int color) {
         TextView t = new TextView(this);
         t.setText(value);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
+        style.apply(t);
         t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         return t;
     }
 

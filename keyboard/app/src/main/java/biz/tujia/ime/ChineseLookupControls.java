@@ -30,6 +30,7 @@ final class ChineseLookupControls extends LinearLayout {
                 v -> { KeyboardSettings.setChineseReverse(context, v); changed.run(); sync(); });
         TextView example = new TextView(context);
         example.setText("吃饭  →  zir gaf");
+        SettingsText.NOTE.apply(example);
         example.setTextColor(muted);
         if (!compact) addView(example);
         LinearLayout children = new LinearLayout(context);
@@ -45,7 +46,7 @@ final class ChineseLookupControls extends LinearLayout {
         fuzzy = new TextView(context);
         fuzzy.setTextColor(ink);
         fuzzy.setGravity(Gravity.CENTER_VERTICAL);
-        fuzzy.setTextSize(16);
+        SettingsText.OPTION.apply(fuzzy);
         fuzzy.setText(fuzzyLabel);
         fuzzy.setContentDescription(fuzzyLabel);
         fuzzy.setMinimumHeight(dp(44));
@@ -58,6 +59,7 @@ final class ChineseLookupControls extends LinearLayout {
         for (int i = 0; i < config.masks.length; i++) {
             final int mask = config.masks[i];
             CheckBox box = new CheckBox(context);
+            SettingsText.OPTION.apply(box);
             box.setTextColor(ink);
             box.setText(config.labels[i]);
             box.setChecked((saved.fuzzyRules & mask) != 0);
@@ -92,6 +94,8 @@ final class ChineseLookupControls extends LinearLayout {
         boolean active = master.isChecked();
         southwestern.setEnabled(active);
         mandarin.setEnabled(active);
+        southwestern.setAlpha(active ? 1f : .45f);
+        mandarin.setAlpha(active ? 1f : .45f);
         boolean available = active && mandarin.isChecked();
         fuzzy.setEnabled(available);
         fuzzy.setAlpha(available ? 1f : .45f);
@@ -103,6 +107,7 @@ final class ChineseLookupControls extends LinearLayout {
 
     private Switch toggle(LinearLayout parent, String title, int ink, boolean on, Consumer<Boolean> change) {
         Switch view = new Switch(getContext());
+        SettingsText.OPTION.apply(view);
         view.setText(title);
         view.setTextColor(ink);
         view.setMinHeight(dp(48));
