@@ -400,20 +400,18 @@ public final class KeyboardTest extends Instrumentation {
                 if (viewport != null) swipeUp(viewport);
             } finally { window.recycle(); }
         }
-        for (String label : toggles) launcherControl(english ? englishIpaChoice(label) : label, false, true);
+        for (String label : toggles) {
+            AccessibilityNodeInfo current = ui.getRootInActiveWindow();
+            if (current == null) throw new AssertionError("Keyboard settings window closed");
+            try {
+                Rect bounds = setupViewBounds(current, label.equals("北部") ? "ipa_north" : "ipa_south");
+                if (bounds.isEmpty()) throw new AssertionError("Dictionary switch is outside the viewport: " + label);
+                tap(bounds.centerX(), bounds.centerY());
+            } finally { current.recycle(); }
+        }
         returnFromKeyboardSettings();
         tapField(host.second);
         waitSelectedControl("拼音");
-    }
-
-    private static String englishIpaChoice(String value) {
-        switch (value) {
-            case "北部": return "Northern";
-            case "南部": return "Southern";
-            case "北部、南部": return "Northern and Southern";
-            case "关闭": return "Off";
-            default: throw new IllegalArgumentException("Unexpected IPA choice: " + value);
-        }
     }
 
     private boolean englishSettings() {

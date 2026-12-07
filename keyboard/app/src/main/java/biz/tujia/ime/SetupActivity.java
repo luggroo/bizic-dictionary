@@ -571,6 +571,7 @@ public final class SetupActivity extends Activity {
 
     private android.widget.Switch ipaDialectOption(LinearLayout parent, String label, int flag) {
         android.widget.Switch option = new android.widget.Switch(this);
+        option.setId(flag == IpaKeyboard.NORTH ? R.id.ipa_north : R.id.ipa_south);
         option.setMinHeight(dp(48));
         SettingsText.OPTION.apply(option);
         option.setText(label);
