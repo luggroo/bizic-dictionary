@@ -14,10 +14,13 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PersistableBundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
@@ -71,6 +74,9 @@ public final class SetupActivity extends Activity {
     private LinearLayout lookup;
     private EditText trial;
     private KeyboardGuide guide;
+    private final ContentObserver imeStateObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
+        @Override public void onChange(boolean selfChange) { refresh(); }
+    };
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener settingsListener = (prefs, key) -> {
         if (lookup == null) return;
         refresh();
@@ -272,6 +278,10 @@ public final class SetupActivity extends Activity {
         if (state == null) body.requestFocus();
         else guide.resume(state);
         getSharedPreferences("keyboard", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(settingsListener);
+        getContentResolver().registerContentObserver(Settings.Secure.getUriFor(Settings.Secure.ENABLED_INPUT_METHODS),
+                false, imeStateObserver);
+        getContentResolver().registerContentObserver(Settings.Secure.getUriFor(Settings.Secure.DEFAULT_INPUT_METHOD),
+                false, imeStateObserver);
     }
 
     private void showCrash() {
@@ -391,6 +401,7 @@ public final class SetupActivity extends Activity {
         select.setTextColor(ime.selected ? MUTED : accent);
         select.setText(strings.getText(ime.selected ? R.string.setup_switch_short : R.string.setup_choose_short));
         select.setContentDescription(strings.getText(ime.selected ? R.string.setup_switch_keyboard : R.string.setup_select_keyboard));
+        if (guide != null) guide.syncSetup(ime);
         outputSummary(spelling, false);
         if (handwriting != null) outputSummary(handwriting, true);
         int dialects = KeyboardSettings.ipaDialects(this);
@@ -549,6 +560,7 @@ public final class SetupActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (guide != null) getContentResolver().unregisterContentObserver(imeStateObserver);
         getSharedPreferences("keyboard", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(settingsListener);
         super.onDestroy();
     }
@@ -591,7 +603,6 @@ public final class SetupActivity extends Activity {
                 guide.start();
             }
         }
-        guide.syncSetup(ImeStatus.read(this));
     }
 
     private void showSources() {
