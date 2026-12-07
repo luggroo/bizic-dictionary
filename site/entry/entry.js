@@ -27,6 +27,7 @@ function renderSharedEntry() {
  const word = W?.[currentDetail];
  if (!word) return;
  $('#detail-spelling-control').innerHTML = spellingSelector(word);
+ $('#detail-entry-actions').innerHTML = wordHeaderActions(word);
  $('#detail-body').innerHTML = wordDetail(word);
  document.body.dataset.documentTitle = notationHead(word) + ' · ' + (word.zh || word.en || '毕兹学堂').split(';')[0];
  window.TujiaUI.refresh();

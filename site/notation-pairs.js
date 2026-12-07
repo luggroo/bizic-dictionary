@@ -322,6 +322,7 @@ function npShowEvidence(pid,kind,key){
  }
  document.querySelector('#detail-label').textContent=label.replace(/\n/g,' · ');
  document.querySelector('#detail-spelling-control').innerHTML='';
+ document.querySelector('#detail-entry-actions').replaceChildren();
  document.querySelector('#detail-body').innerHTML=body;
  currentDetail=null;
  if(!wasOpen)dialog.showModal();dialog.scrollTop=0;

@@ -709,6 +709,14 @@ function wordRelations(w){
  return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<details><summary>同义词条</summary>${entryLinks(related)}</details>`:''}`;
 }
 function wordSharePath(id){return 'entry/?id='+encodeURIComponent(id)}
+function wordHeaderActions(w){
+ if(!w)return '';
+ const icon=paths=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+ const copy=icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>');
+ const share=icon('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>');
+ const button=`<button type="button" data-copy="${E(w.id)}">${copy}<span data-ui-english="Copy entry">复制词条</span></button>`;
+ return document.documentElement?.dataset?.edition==='offline'?button:button+`<a href="${wordSharePath(w.id)}" data-share-entry>${share}<span data-ui-english="Share entry">分享词条</span></a>`;
+}
 function wordDetail(w){
  const metadata=WordClasses.badges(w)+wordLoanBadge(w);
  const glosses=w.zh?w.zh.replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','').split(/; +/).filter(Boolean):[w.en];
@@ -729,7 +737,7 @@ function wordDetail(w){
   ${typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w)}
  </div>
  </div>${typeof Homophones==='undefined'?'':Homophones.links(w)}${typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):''}
- <div class="detail-actions entry-actions"><button data-copy="${w.id}" data-ui-english="Copy entry">复制词条</button>${document.documentElement?.dataset?.edition==='offline'?'':`<a href="${wordSharePath(w.id)}" data-share-entry data-ui-english="Share entry">分享词条</a>`}</div>
+
  ${dictionaryProvenance(w)}${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
 }
 
@@ -761,6 +769,7 @@ function openDetail(id){
  const html=R[id]?reconstructionDetail(R[id]):W[id]?wordDetail(W[id]):C[id]?corpusDetail(C[id]):sourceDetail(S[id]);
  currentDetail=id;
  $('#detail-spelling-control').innerHTML=typeof spellingSelector==='function'?spellingSelector(W[id]||C[id]):'';
+ $('#detail-entry-actions').innerHTML=wordHeaderActions(W[id]);
  $('#detail-label').textContent=W[id]?'词汇条目':C[id]?'语料详情':R[id]?'历史比较':'文献详情';
  $('#detail-corpus-search').innerHTML=C[id]&&!C[id].bookSentence?corpusWithinControls():'';
  $('#detail-body').innerHTML=html;
