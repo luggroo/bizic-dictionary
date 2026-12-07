@@ -195,7 +195,7 @@ public final class SetupActivity extends Activity {
         trial.setPadding(dp(12), dp(10), dp(12), dp(10));
         editor.addView(trialHeader(trial));
         TextView trialHint = label(strings.getString(R.string.setup_trial_instructions), SettingsText.NOTE, MUTED);
-        trialHint.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        trialHint.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED);
         addSpaced(editor, trialHint, 6);
         addSpaced(editor, trial, 12);
         Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
