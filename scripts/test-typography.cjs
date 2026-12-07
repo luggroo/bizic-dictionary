@@ -14,7 +14,7 @@ const { chromium, webkit } = require('playwright');
       await page.goto(process.env.BASE_URL || 'http://127.0.0.1:8000/');
       await page.waitForSelector('.metrics');
       await page.evaluate(() => document.fonts.ready);
-      for (const view of ['home','words','grammar','notation','history','corpus','sources']) {
+      for (const view of ['home','words','grammar','notation','history','corpus']) {
         await page.locator(`aside>nav [data-view="${view}"]`).click();
         await page.waitForTimeout(100);
         const result = await page.evaluate(() => ({

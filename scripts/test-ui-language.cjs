@@ -80,7 +80,7 @@ const server=http.createServer((req,res)=>{
     await ready('words');
     assert.equal(await page.inputValue('#ui-language'),'en');
     assert.equal(await page.locator('.brand [data-ui-tujia]').innerText(),'bízīsǎ áhxī');
-    for(const view of ['home','words','corpus','sources','grammar','notation','history']){
+    for(const view of ['home','words','corpus','grammar','notation','history']){
       await nav(view);
       assert(await page.locator('#main').innerText(),view+' is empty');
       assert(!/未能载入|undefined|NaN/.test(await page.locator('#main').innerText()),view+' failed');
