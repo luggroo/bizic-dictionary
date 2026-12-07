@@ -25,28 +25,41 @@ NETWORK_PERMISSIONS = {
 }
 
 
-def verify_offline_manifest(apk, aapt):
+def verify_channel_manifest(apk, aapt, online, keyboard_only, typing_only):
     manifest = subprocess.run([str(aapt), "dump", "permissions", str(apk)],
                               check=True, capture_output=True, text=True).stdout
     if not manifest.startswith("package: "):
         raise ValueError("Unable to read the packaged Android permissions")
-    for line in manifest.splitlines():
-        if line.startswith("uses-permission"):
-            permission = re.search(r"\bname='([^']+)'", line)
-            if permission and permission[1] in NETWORK_PERMISSIONS:
-                raise ValueError(f"{apk.name} requests {permission[1].split('.')[-1]} in its merged manifest")
+    expected_id = "biz.tujia.ime"
+    if online:
+        product = "keyboard" if keyboard_only else "academy"
+        input_type = "typing" if typing_only else "handwriting"
+        expected_id += f".online.{product}.{input_type}"
+    if manifest.splitlines()[0] != "package: " + expected_id:
+        raise ValueError(f"Unexpected edition package: {manifest.splitlines()[0]}")
+    requested = set(re.findall(r"^uses-permission[^\n]*?name='([^']+)'", manifest, re.M))
+    expected = {"android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"} if online else set()
+    if requested & NETWORK_PERMISSIONS != expected:
+        raise ValueError(f"Incorrect network permissions in {apk.name}: {requested}")
+    with ZipFile(apk) as archive:
+        dex = [archive.read(name) for name in archive.namelist() if re.fullmatch(r"classes[0-9]*\.dex", name)]
+        for marker in (b"Lbiz/tujia/ime/ContentUpdateJob;", b"https://gitee.com/luggroo/bizic-dictionary/releases/download/language-data-v1/",
+                       b"https://github.com/luggroo/bizic-dictionary/releases/download/language-data-v1/"):
+            if any(marker in bytecode for bytecode in dex) != online:
+                raise ValueError(f"Update code or endpoint in wrong channel: {apk.name}")
     tree = subprocess.run([str(aapt), "dump", "xmltree", str(apk), "AndroidManifest.xml"],
                           check=True, capture_output=True, text=True).stdout
     if ".LearningResourceProvider" in tree or "biz.tujia.ime.learning.resources" in tree:
         raise ValueError(f"{apk.name} still registers the removed publication provider")
-    print(f"{apk.name}: offline manifest check passed")
+    if ("biz.tujia.ime.ContentUpdateJob" in tree) != online:
+        raise ValueError("Update service is in the wrong channel")
     return tree
 
 
 def verify_component_icons(apk, aapt, manifest, keyboard_only=False):
     resources = subprocess.run([str(aapt), "dump", "resources", str(apk)],
                                check=True, capture_output=True, text=True).stdout
-    resource_names = dict(re.findall(r"spec resource (0x[0-9a-f]+) biz\.tujia\.ime:([^:]+):", resources))
+    resource_names = dict(re.findall(r"spec resource (0x[0-9a-f]+) biz\.tujia\.ime(?:\.[a-z]+)*:([^:]+):", resources))
     expected = {"application": "drawable/ic_tujia" if keyboard_only else "mipmap/ic_tujia_launcher", "service": "drawable/ic_tujia"}
     seen = set()
     blocks = re.finditer(r"(?m)^\s*E: (application|service) [^\n]*\n((?:[ \t]+A: [^\n]*\n)+)", manifest)
@@ -104,13 +117,14 @@ def verify(apk, typing_only, keyboard_only=False, reader=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apk", type=Path)
+    parser.add_argument("--online", action="store_true")
     parser.add_argument("--typing-only", action="store_true")
     parser.add_argument("--keyboard-only", action="store_true")
     parser.add_argument("--aapt", type=Path, help="Verify the offline manifest with Android Build Tools aapt")
     parser.add_argument("--reader", type=Path, help="Directory containing the exact learning.zip and pin used to build the APK")
     args = parser.parse_args()
     if args.aapt:
-        manifest = verify_offline_manifest(args.apk, args.aapt)
+        manifest = verify_channel_manifest(args.apk, args.aapt, args.online, args.keyboard_only, args.typing_only)
         verify_component_icons(args.apk, args.aapt, manifest, args.keyboard_only)
         if args.keyboard_only and 'biz.tujia.ime.LearningActivity' in manifest:
             raise ValueError("Standalone keyboard unexpectedly registers the learning activity")

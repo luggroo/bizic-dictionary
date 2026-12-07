@@ -619,7 +619,7 @@ public final class SetupActivity extends Activity {
             versions.append(strings.getString(R.string.app_version, version)).append('\n');
         } catch (PackageManager.NameNotFoundException ignored) {}
         try (JsonReader reader = new JsonReader(new InputStreamReader(
-                getAssets().open("learning/offline-manifest.json"), StandardCharsets.UTF_8))) {
+                ContentChannel.assets(this).open("learning/offline-manifest.json"), StandardCharsets.UTF_8))) {
             reader.beginObject();
             while (reader.hasNext()) {
                 if (reader.nextName().equals("contentVersion")) {
@@ -649,7 +649,7 @@ public final class SetupActivity extends Activity {
         StringBuilder text = new StringBuilder();
         try {
             for (String path : paths) {
-                try (BufferedReader reader = new BufferedReader(new InputStreamReader(getAssets().open(path), "UTF-8"))) {
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(ContentChannel.assets(this).open(path), "UTF-8"))) {
                     String line;
                     while ((line = reader.readLine()) != null) text.append(line).append('\n');
                 }

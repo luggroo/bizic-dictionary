@@ -33,6 +33,16 @@ sign unsigned/academy-handwriting.apk academy-handwriting
 sign unsigned/academy-typing-only.apk academy-typing
 sign unsigned/keyboard-handwriting.apk keyboard-handwriting
 sign unsigned/keyboard-typing-only.apk keyboard-typing
-(cd "$work/output" && sha256sum -- *.apk > SHA256SUMS)
+if [[ ${SIGN_ONLINE:-false} == true ]]; then
+  for product in academy keyboard; do
+    for input in handwriting typing; do
+      flavor=$input
+      if [[ $input == typing ]]; then flavor=typing-only; fi
+      variant="$product-$input"
+      sign "unsigned/$product-$flavor-online.apk" "$variant-online"
+    done
+  done
+fi
+(cd "$work/output" && sha256sum -- * > SHA256SUMS)
 mkdir signed
 cp "$work/output/"* signed/

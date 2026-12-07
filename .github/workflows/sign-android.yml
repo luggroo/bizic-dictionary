@@ -88,6 +88,24 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then [[ "$GITHUB_REF_NAME" == "v$version" ]]; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "version-code=$version_code" >> "$GITHUB_OUTPUT"
+      - name: Build and check the four isolated online editions
+        run: |
+          set -euo pipefail
+          aapt="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          for edition in academy keyboard; do
+            args=()
+            checks=()
+            if [[ $edition == keyboard ]]; then args+=(-PkeyboardOnly=true); checks+=(--keyboard-only); fi
+            ./gradlew --no-daemon clean :app:assembleHandwritingRelease :app:assembleTypingOnlyRelease -PautoUpdate=true "${args[@]}"
+            for flavor in handwriting typingOnly; do
+              name=handwriting
+              kind=()
+              if [[ $flavor == typingOnly ]]; then name=typing-only; kind+=(--typing-only); fi
+              out="unsigned/$edition-$name-online.apk"
+              cp app/build/outputs/apk/"$flavor"/release/*-unsigned.apk "$out"
+              python3 qa/verify-apk.py --aapt "$aapt" --online --reader reader-for-verification "${checks[@]}" "${kind[@]}" "$out"
+            done
+          done
       - name: Require an upgrade over the current published release
         id: baseline
         env:
@@ -132,8 +150,13 @@ jobs:
           path: keyboard/unsigned
       - name: Install signing tools
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"'
-      - name: Sign and verify all four editions
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Sign eight editions
         env:
+          SIGN_ONLINE: 'true'
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -149,10 +172,17 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          python3 qa/verify-apk.py --reader reader-for-verification "signed/bizic-cipu-$VERSION-academy-handwriting.apk"
-          python3 qa/verify-apk.py --reader reader-for-verification --typing-only "signed/bizic-cipu-$VERSION-academy-typing.apk"
-          python3 qa/verify-apk.py --keyboard-only "signed/bizic-cipu-$VERSION-keyboard-handwriting.apk"
-          python3 qa/verify-apk.py --keyboard-only --typing-only "signed/bizic-cipu-$VERSION-keyboard-typing.apk"
+          aapt="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          for edition in academy keyboard; do
+            for input in handwriting typing; do
+              args=(--aapt "$aapt" --reader reader-for-verification)
+              if [[ $edition == keyboard ]]; then args+=(--keyboard-only); fi
+              if [[ $input == typing ]]; then args+=(--typing-only); fi
+              base="signed/bizic-cipu-$VERSION-$edition-$input"
+              python3 qa/verify-apk.py "${args[@]}" "$base.apk"
+              python3 qa/verify-apk.py "${args[@]}" --online "$base-online.apk"
+            done
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: bizic-cipu-v${{ needs.build.outputs.version }}

@@ -7,18 +7,29 @@ plugins {
 
 def keyboardOnly = providers.gradleProperty('keyboardOnly').map { it.toBoolean() }.getOrElse(false)
 
+def online = providers.gradleProperty('autoUpdate').getOrElse('false')
+if (!(online in ['true', 'false'])) throw new GradleException('autoUpdate must be true or false')
+def autoUpdate = online == 'true'
+
 android {
     namespace 'biz.tujia.ime'
     compileSdk 35
     ndkVersion '28.2.13676358'
 
     defaultConfig {
-        applicationId 'biz.tujia.ime'
+        applicationId = autoUpdate ? (keyboardOnly ? 'biz.tujia.ime.online.keyboard' : 'biz.tujia.ime.online.academy') : 'biz.tujia.ime'
         minSdk 24
         targetSdk 35
         buildConfigField 'boolean', 'KEYBOARD_ONLY', keyboardOnly.toString()
-        versionCode 25
-        versionName '0.4.10'
+        if (autoUpdate) {
+            def revision = providers.exec {
+                workingDir rootProject.projectDir
+                commandLine 'git', 'rev-list', '--first-parent', '--count', 'HEAD'
+            }.standardOutput.asText.get().trim()
+            buildConfigField 'int', 'CONTENT_REVISION', revision
+        }
+        versionCode 26
+        versionName '0.4.11'
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
@@ -37,10 +48,17 @@ android {
     }
     flavorDimensions += 'input'
     productFlavors {
-        handwriting { dimension 'input' }
-        typingOnly { dimension 'input' }
+        handwriting { dimension 'input'; if (autoUpdate) applicationIdSuffix '.handwriting' }
+        typingOnly { dimension 'input'; if (autoUpdate) applicationIdSuffix '.typing' }
     }
     sourceSets {
+        main.java.srcDir(autoUpdate ? 'src/online/java' : 'src/offline/java')
+        if (autoUpdate) {
+            ['release', 'debug'].each { type ->
+                getByName(type).manifest.srcFile 'src/online/AndroidManifest.xml'
+                getByName(type).res.srcDir 'src/online/res'
+            }
+        }
         main.assets.srcDirs = []
         handwriting.assets.srcDirs = []
         if (keyboardOnly) main.manifest.srcFile 'src/keyboardOnly/AndroidManifest.xml'

@@ -68,6 +68,7 @@ public final class CrashReports extends Application {
 
     @Override public void onCreate() {
         super.onCreate();
+        ContentChannel.start(this);
         // Only the original keyboard/settings process has diagnostic events to save.
         if (!isKeyboardProcess()) return;
         setRecording(KeyboardSettings.crashRecording(this));

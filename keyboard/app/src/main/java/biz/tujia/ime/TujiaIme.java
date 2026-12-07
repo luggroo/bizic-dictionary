@@ -168,7 +168,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     @Override public void onCreate() {
         super.onCreate();
         try {
-            verbEndings = new VerbEndings(getAssets().open("verb-hosts.tsv"));
+            verbEndings = new VerbEndings(ContentChannel.assets(this).open("verb-hosts.tsv"));
         } catch (java.io.IOException failure) {
             android.util.Log.e("TujiaIME", "Verb dictionary unavailable", failure);
         }
@@ -2063,7 +2063,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
             IpaKeyboard loaded = null;
             try {
-                loaded = new IpaKeyboard(getAssets().open("ipa-completions.tsv"));
+                loaded = new IpaKeyboard(ContentChannel.assets(this).open("ipa-completions.tsv"));
             } catch (java.io.IOException failure) {
                 Log.e("TujiaIME", "Could not load bundled IPA completions", failure);
             }
@@ -2993,7 +2993,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         InputConnection editor = getCurrentInputConnection();
         if (editor == null) return;
         if (dictionaryWorker == null) {
-            dictionary = new ImeDictionary(getAssets());
+            dictionary = new ImeDictionary(ContentChannel.assets(this));
             dictionaryWorker = new ThreadPoolExecutor(0, 1, 20, TimeUnit.SECONDS, new LinkedBlockingQueue<>(),
                     job -> new Thread(() -> {
                         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);

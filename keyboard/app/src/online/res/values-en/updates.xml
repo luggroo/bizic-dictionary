@@ -1,0 +1,7 @@
+<resources>
+    <string name="privacy_intro">This edition checks for and downloads official language data. Input and diagnostics stay on this device.</string>
+    <string name="keyboard_privacy_intro">This edition checks for and downloads official language data. Input and diagnostics stay on this device.</string>
+    <string name="privacy_external">Updates download from the official release channel. You choose whether to send feedback through another app.</string>
+    <string name="keyboard_privacy_external">Updates download from the official release channel. You choose whether to send feedback through another app.</string>
+    <string name="reader_privacy">This edition downloads language data automatically. Your personal dictionary stays on this device.</string>
+</resources>

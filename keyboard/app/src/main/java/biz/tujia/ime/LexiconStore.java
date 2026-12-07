@@ -32,16 +32,17 @@ final class LexiconStore {
         Context app = context.getApplicationContext();
         new Thread(() -> {
             Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+            ContentAssets assets = ContentChannel.assets(app);
             CandidateEngine result;
-            try (InputStream words = app.getAssets().open("words.tsv");
-                 InputStream northern = app.getAssets().open("northern-words.tsv");
-                 InputStream ngrams = app.getAssets().open("ngrams.tsv");
-                 InputStream syllables = app.getAssets().open("syllable_bigrams.tsv");
-                 InputStream senses = app.getAssets().open("syllable_senses.tsv");
-                 InputStream readings = Handwriting.ENABLED ? app.getAssets().open("handwriting-readings.tsv") : null;
-                 InputStream ipa = app.getAssets().open("handwriting-ipa.tsv");
-                 InputStream tones = Handwriting.ENABLED ? app.getAssets().open("handwriting-tones.tsv") : null;
-                 InputStream glossPinyin = app.getAssets().open("gloss-pinyin.tsv")) {
+            try (InputStream words = assets.open("words.tsv");
+                 InputStream northern = assets.open("northern-words.tsv");
+                 InputStream ngrams = assets.open("ngrams.tsv");
+                 InputStream syllables = assets.open("syllable_bigrams.tsv");
+                 InputStream senses = assets.open("syllable_senses.tsv");
+                 InputStream readings = Handwriting.ENABLED ? assets.open("handwriting-readings.tsv") : null;
+                 InputStream ipa = assets.open("handwriting-ipa.tsv");
+                 InputStream tones = Handwriting.ENABLED ? assets.open("handwriting-tones.tsv") : null;
+                 InputStream glossPinyin = assets.open("gloss-pinyin.tsv")) {
                 result = new CandidateEngine(new java.io.SequenceInputStream(words, northern), ngrams, syllables, senses,
                         readings, ipa, tones, glossPinyin);
             } catch (IOException | RuntimeException | LinkageError failure) {

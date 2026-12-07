@@ -1,0 +1,12 @@
+<resources>
+    <string name="privacy_intro">本版会联网检查并下载官方语言资料。按键、选词和诊断记录在本机处理。</string>
+    <string name="keyboard_privacy_intro">本版会联网检查并下载官方语言资料。按键、选词和诊断记录在本机处理。</string>
+    <string name="privacy_external">资料更新仅从官方发布渠道下载。反馈由你选择的应用发送。</string>
+    <string name="keyboard_privacy_external">资料更新仅从官方发布渠道下载。反馈由你选择的应用发送。</string>
+    <string name="reader_privacy">本版会自动下载词库及配套资料。个人词库保存在本机。</string>
+    <string name="app_name">毕兹辞谱（自动更新）</string>
+    <string name="ime_name">毕兹辞谱（自动更新）</string>
+    <string name="zh_privacy_intro">本版会联网检查并下载官方语言资料。按键、选词和诊断记录在本机处理。</string>
+    <string name="zh_privacy_external">资料更新仅从官方发布渠道下载。反馈由你选择的应用发送。</string>
+    <string name="zh_reader_privacy">本版会自动下载词库及配套资料。个人词库保存在本机。</string>
+</resources>

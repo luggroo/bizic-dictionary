@@ -1,6 +1,5 @@
 package biz.tujia.ime;
 
-import android.content.res.AssetManager;
 import android.net.Uri;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
@@ -57,7 +56,7 @@ final class LearningWebClient extends WebViewClient {
         if (path == null) return empty(404, "Not Found");
         InputStream body;
         try {
-            body = activity.getAssets().open("learning/" + path, AssetManager.ACCESS_STREAMING);
+            body = ContentChannel.assets(activity).open("learning/" + path);
         } catch (FileNotFoundException missing) {
             return empty(404, "Not Found");
         } catch (IOException unreadable) {

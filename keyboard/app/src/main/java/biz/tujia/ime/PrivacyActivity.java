@@ -72,6 +72,7 @@ public final class PrivacyActivity extends Activity {
             boolean enabled = record.isChecked();
             KeyboardSettings.setCrashRecording(this, enabled);
             CrashReports.setRecording(enabled);
+            ContentChannel.accepted(this);
             setResult(RESULT_OK);
             finish();
         });

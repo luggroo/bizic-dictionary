@@ -1,6 +1,5 @@
 package biz.tujia.ime;
 
-import android.content.res.AssetManager;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -33,7 +32,7 @@ import java.util.zip.GZIPInputStream;
 final class ImeDictionary {
     private static final int MAX_ENTRY = 256 * 1024;
     static final int SOURCE_GRAY = 0xff67615e;
-    private final AssetManager assets;
+    private final ContentAssets assets;
     private JSONObject sourceTitles;
     private int previewBucket = -1;
     private JSONObject previews;
@@ -56,7 +55,7 @@ final class ImeDictionary {
     }
 
 
-    ImeDictionary(AssetManager assets) {
+    ImeDictionary(ContentAssets assets) {
         this.assets = assets;
     }
 
