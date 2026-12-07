@@ -25,6 +25,7 @@
             android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
         <activity
             android:name=".SpellingConverterActivity"
+            android:process=":learning"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:exported="false"
             android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />

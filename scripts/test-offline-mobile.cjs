@@ -64,8 +64,8 @@ async function checkTujiaLabelContrast(page, theme) {
 async function checkHomeContrast(page) {
   const text = await contrastOn(page.locator('#academy-name'), '#academy-home');
   const slogan = await contrastOn(page.locator('.academy-slogan'), '#academy-home');
-  const status = await contrastOn(page.locator('#academy-ime-status'), '.academy-ime-card');
-  const action = await contrastOn(page.locator('#academy-ime-action'), '#academy-ime-action');
+  const status = await contrastOn(page.locator('#academy-ime-invite:visible,#academy-ime-status:visible').first(), '.academy-ime-card');
+  const action = await contrastOn(page.locator('#academy-ime-enable:visible,#academy-ime-action:visible').first(), 'a');
   const ratios = {text, slogan, status, action};
   for (const [label, ratio] of Object.entries(ratios)) assert(ratio >= 4.5, label + ' contrast was ' + ratio);
   return ratios;
@@ -138,7 +138,7 @@ async function checkHomeActions(page, {firstPaint = false, android = false} = {}
   const bird = page.locator('.academy-toolbar-logo');
   assert(await bird.isVisible());
   assert(await bird.evaluate(img => img.complete && img.naturalWidth > 0));
-  const keyboardMark = home.locator('.academy-ime-card img.academy-ime-icon[src="tujia-keyboard.svg"]');
+  const keyboardMark = home.locator('.academy-ime-card img.academy-ime-icon[src="tujia-keyboard.svg"]:visible');
   assert(await keyboardMark.isVisible());
   assert(await keyboardMark.evaluate(img => img.complete && img.naturalWidth > 0));
   const shortcuts = home.locator('.academy-destinations > *');
@@ -151,10 +151,10 @@ async function checkHomeActions(page, {firstPaint = false, android = false} = {}
   const translation = home.locator('.academy-destinations a[data-academy-translation]');
   assert.equal(await translation.count(), android ? 0 : 1);
   if (!android) assert(await translation.isVisible());
-  assert(await home.locator('.academy-ime-manage[href="/_app/keyboard"]').isVisible());
+  assert.equal(await home.locator('.academy-ime-manage[href="/_app/keyboard"]').count(), 1);
   const status = home.locator('#academy-ime-status');
   if (firstPaint) assert.equal(await status.count(), 1);
-  else await status.waitFor();
+  else await home.locator('#academy-ime-invite:visible,#academy-ime-status:visible').first().waitFor();
   assert(await home.locator('#academy-home-search').isVisible());
   return home;
 }
@@ -172,20 +172,35 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
   if (simulateIme) {
     const readState = () => home.locator('#academy-ime-status').innerText();
     const link = home.locator('#academy-ime-action');
-    await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/enable');
-    assert.equal(await readState(), '未启用');
+    const coach = home.getByRole('dialog', {name:'需要土家语输入法吗？'});
+    await coach.waitFor();
+    const enable = coach.getByRole('link', {name:'去启用'});
+    const later = coach.getByRole('button', {name:'暂时不用'});
+    const invite = home.getByRole('link', {name:'启用土家语输入法'});
+    assert.equal(await enable.getAttribute('href'), '/_app/keyboard/enable');
+    assert(await coach.getByText('跟着教程开始用土家语打字').isVisible());
+    const [yes, no, tip, entry] = await Promise.all([enable,later,coach,invite].map(el => el.boundingBox()));
+    assert(yes.x + yes.width <= no.x && tip.y + tip.height <= entry.y);
+    await later.click();
+    assert(await coach.isHidden() && await invite.isVisible());
+    await page.reload();
+    await ready(page, 'home');
+    await invite.waitFor();
+    assert(await coach.isHidden());
+    await invite.click();
+    await coach.waitFor();
+    assert(await home.locator('#academy-home-search').isVisible());
     await simulateIme({enabled: true, selected: false});
     await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/switch');
     const enabledText = await readState();
-    assert.equal(enabledText, '已启用');
+    assert.equal(enabledText, '土家语键盘尚未选中');
     await simulateIme({enabled: true, selected: true});
     await page.waitForFunction(previous => document.querySelector('#academy-ime-status')?.innerText !== previous, enabledText);
-    assert.equal(await readState(), '当前使用');
+    assert.equal(await readState(), '已正确选择土家语键盘');
     assert.equal(await link.getAttribute('href'), '/_app/keyboard/switch');
     assert(await home.locator('.academy-ime-manage[href="/_app/keyboard"]').isVisible());
     await simulateIme({enabled: false, selected: false});
-    await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/enable');
-    assert(await link.isVisible());
+    await coach.waitFor();
   }
   await capture('home');
   const drawer = await openDrawer(page);
@@ -549,12 +564,13 @@ async function checkHomeGeometry(page, {fit} = {}) {
         }
       }
     }
-    const ime = home.querySelector('#academy-ime-action');
+    const ime = home.querySelector('.academy-ime-card[data-state="disabled"] #academy-ime-invite') || home.querySelector('#academy-ime-action');
     const imeBox = ime?.getBoundingClientRect();
     const card = home.querySelector('.academy-ime-card').getBoundingClientRect();
     return {width: viewport.clientWidth, viewportHeight: innerHeight, contentWidth: viewport.scrollWidth,
       contentHeight: viewport.scrollHeight, imeBottom: imeBox && Math.round(imeBox.bottom),
-      cardBottomGap: Math.round(innerHeight - card.bottom), clips, small};
+      cardBelowContent: card.top >= home.querySelector('.academy-home-content').getBoundingClientRect().bottom - 1,
+      footerGap: Math.round(innerHeight - card.bottom), clips, small};
   });
   assert(measured.contentWidth <= measured.width + 1, 'Home overflows horizontally: ' + JSON.stringify(measured));
   assert.deepEqual(measured.clips, [], 'Clipped home control text at ' + measured.width);
@@ -562,8 +578,8 @@ async function checkHomeGeometry(page, {fit} = {}) {
   if (fit) {
     assert(measured.contentHeight <= measured.viewportHeight + 2, 'Home does not fit a single screen: ' + JSON.stringify(measured));
     assert(measured.imeBottom > 0 && measured.imeBottom <= measured.viewportHeight + 1, 'IME management is below the fold');
-    assert(measured.cardBottomGap >= -1 && measured.cardBottomGap <= 32,
-      'Keyboard card must sit at the bottom of the available phone viewport: ' + JSON.stringify(measured));
+    assert(measured.cardBelowContent && measured.footerGap >= -1 && measured.footerGap <= 32,
+      'Keyboard status must stay at the foot of the home screen: ' + JSON.stringify(measured));
   }
   return measured;
 }
@@ -639,8 +655,18 @@ async function checkTextReflow(page, capture) {
       }, factor);
       assert(actual.after >= actual.before * (factor - 0.15), 'Glyphs did not grow to the requested size');
       const geometry = await checkHomeGeometry(page);
-      await page.locator('#academy-ime-action').scrollIntoViewIfNeeded();
-      const clickable = await page.locator('#academy-ime-action').evaluate(el => {
+      const footerStayed = await page.locator('#academy-home').evaluate(home => {
+        const content = home.querySelector('.academy-home-content');
+        const card = home.querySelector('.academy-ime-card');
+        const before = card.getBoundingClientRect().top;
+        content.scrollTop = content.scrollHeight;
+        const after = card.getBoundingClientRect().top;
+        content.scrollTop = 0;
+        return Math.abs(after - before) < 1 && card.getBoundingClientRect().bottom <= innerHeight + 1;
+      });
+      assert(footerStayed, 'The keyboard status must remain visible while the home content scrolls');
+      await page.locator('#academy-ime-invite').scrollIntoViewIfNeeded();
+      const clickable = await page.locator('#academy-ime-invite').evaluate(el => {
         const box = el.getBoundingClientRect();
         return box.bottom <= innerHeight + 1 && el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
       });

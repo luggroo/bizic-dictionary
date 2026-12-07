@@ -100,7 +100,7 @@ async function acknowledgePrivacy(info) {
   const button = await privacyButton('privacy_accept');
   info.launchStartedAt = Date.now();
   await shell('input', 'tap', String(button.x), String(button.y));
-  await waitFor(() => activeActivity('LearningActivity'), 'first acknowledged learning launch');
+  await waitFor(() => activeActivity('LearningActivity'), 'first launch opens the reader home');
   info.checks.push('The initial viewport states the offline policy and shows the default-off diagnostics checkbox; exit leaves the disclosure pending');
 }
 
@@ -141,8 +141,11 @@ async function keyboardRoundTrip(info, language = 'zh') {
     await shell('dumpsys', 'activity', 'activities')), 'native keyboard management');
   const file = '/data/local/tmp/bizic-reader-setup.xml';
   try {
-    await waitFor(async () => (await hierarchy(file, true))
-      .includes(language.startsWith('en') ? 'Tujia keyboard' : '土家语输入法'), 'drawn keyboard management controls');
+    const page = await waitFor(async () => {
+      const xml = await hierarchy(file, true);
+      return xml.includes(language.startsWith('en') ? 'Tujia keyboard' : '土家语输入法') && xml;
+    }, 'drawn keyboard management controls');
+    assert(!page.includes(':id/trial_editor'), 'The practice field must stay hidden until the IME is enabled');
   } finally {
     await shell('rm', '-f', file);
   }

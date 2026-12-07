@@ -7,9 +7,12 @@ globalThis.BizicConverter = (() => {
   };
   const examples = { ye: 'bifzixkax', accent: 'bízīkā', ipa: 'pi²⁴tsɿ⁵⁵kʰa⁵⁵', brassett: 'bi2zi1ka1' };
   const copy = {
+    manualDescription: ['选择格式，输入原文后点「转换」。', 'Choose the formats, enter the source text, then tap Convert.'],
+    convert: ['转换', 'Convert'],
     heading: ['拼音互转', 'Spelling converter'],
     description: ['按 Brassett 的龙山土家语记音实时转换。', 'Live conversion using Brassett’s Longshan Tujia notation.'],
     from: ['原文方案', 'From'], to: ['目标方案', 'To'],
+    inputFormat: ['输入格式', 'Input format'], outputFormat: ['输出格式', 'Output format'],
     swap: ['交换方案', 'Swap'],
     clear: ['清空', 'Clear'], undo: ['撤销', 'Undo'], paste: ['粘贴', 'Paste'],
     copy: ['复制结果', 'Copy result'], copySource: ['复制原文', 'Copy source'], copied: ['已复制', 'Copied'], input: ['原文', 'Source text'], output: ['转换结果', 'Result'],
@@ -28,7 +31,7 @@ globalThis.BizicConverter = (() => {
   };
   const maxLength = 6000;
 
-  function mount(root, getLanguage) {
+  function mount(root, getLanguage, manual = false) {
     const model = { from: 'ye', to: 'ipa' };
     let parts = [], previousInput = '', outputText = '', statusKey = '', composing = false, language;
     const t = key => copy[key][language];
@@ -50,6 +53,7 @@ globalThis.BizicConverter = (() => {
             <div class="spl-actions"><button type="button" data-paste data-label="paste"></button><button type="button" data-clear data-label="clear" disabled></button></div>
           </div>
           <textarea id="spl-input" rows="4" maxlength="${maxLength}" autocapitalize="none" autocomplete="off" spellcheck="false"></textarea>
+          <button type="button" data-convert data-label="convert" hidden></button>
           <div class="spl-pane-foot"><button type="button" class="spl-example" data-example></button><button type="button" data-undo data-label="undo" hidden></button></div>
           <div class="spl-chars" data-chars hidden></div>
         </section>
@@ -62,6 +66,7 @@ globalThis.BizicConverter = (() => {
       <section class="spl-review" hidden><h3 data-label="check"></h3><div data-issues></div></section>
       <details class="spl-about"><summary data-label="about"></summary><p data-label="details"></p><p data-label="tones"></p></details>`;
     const find = selector => root.querySelector(selector);
+    if (manual) find('[data-label="description"]').dataset.label = 'manualDescription';
     const input = find('#spl-input'), output = find('.spl-output'), status = find('.spl-feedback');
     const from = find('[data-from]'), to = find('[data-to]');
     const swap = find('[data-swap]'), copyButton = find('[data-copy]'), clear = find('[data-clear]');
@@ -164,10 +169,32 @@ globalThis.BizicConverter = (() => {
       review.hidden = !issues.childElementCount;
     }
 
-    function refresh() {
+    const convert = find('[data-convert]');
+    convert.hidden = !manual;
+    convert.addEventListener('click', () => refresh(true));
+
+    function refresh(submitted = false) {
+      if (manual && !submitted) {
+        parts = [];
+        resetResult();
+        return;
+      }
       parts = engine.convert(input.value, model.from, model.to);
       renderOutput();
       renderIssues();
+    }
+
+    function resetResult() {
+      outputText = '';
+      output.textContent = t('resultEmpty');
+      copyButton.disabled = true;
+      copyButton.textContent = t('copy');
+      convert.disabled = !input.value.trim();
+      clear.disabled = !input.value.length;
+      swap.disabled = !!input.value.trim();
+      undo.hidden = !previousInput;
+      review.hidden = true;
+      setStatus('');
     }
 
     function changeText(value) {
@@ -253,6 +280,12 @@ globalThis.BizicConverter = (() => {
       renderIssues();
     }
     localize();
+    if (manual) {
+      find('[data-label="from"]').textContent = t('inputFormat');
+      find('[data-label="to"]').textContent = t('outputFormat');
+      root.querySelector('.spl-header p').hidden = true;
+      refresh();
+    }
     return localize;
   }
 

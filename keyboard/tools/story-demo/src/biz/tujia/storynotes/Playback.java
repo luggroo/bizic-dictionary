@@ -37,7 +37,7 @@ public final class Playback extends Instrumentation {
     private boolean readingPace;
     private static final String YE_BUTTON = "叶氏拼音";
     private static final String MARKED_BUTTON = "调号拼音";
-    private static final String HAN_BUTTON = "谐音字";
+    private static final String HAN_BUTTON = "汉字谐音";
     private String spellingButton = YE_BUTTON;
     private final StringBuilder filmTrace=new StringBuilder();
     private boolean afterSymbolPage;

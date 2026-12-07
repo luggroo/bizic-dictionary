@@ -15,36 +15,60 @@ final class KeyboardSettings {
 
     private static final String CRASH_RECORDING = "attach_keyboard_actions";
 
+    private static final String GUIDE_FILE = "keyboard_practice";
+
+    static SharedPreferences preferences(Context context) {
+        boolean practice = context instanceof TujiaIme && ((TujiaIme) context).guideEditor();
+        return context.getSharedPreferences(practice ? GUIDE_FILE : FILE, Context.MODE_PRIVATE);
+    }
+
+    static void startPractice(Context context) {
+        SharedPreferences.Editor copy = context.getSharedPreferences(GUIDE_FILE, Context.MODE_PRIVATE).edit().clear();
+        for (java.util.Map.Entry<String, ?> item : preferences(context).getAll().entrySet()) {
+            Object value = item.getValue();
+            if (value instanceof Boolean) copy.putBoolean(item.getKey(), (Boolean) value);
+            if (value instanceof Integer) copy.putInt(item.getKey(), (Integer) value);
+            if (value instanceof String) copy.putString(item.getKey(), (String) value);
+        }
+        // The chifan exercise uses Mandarin, even when the user has customized their own keyboard.
+        ChineseInputOptions lookup = chineseInputOptions(context);
+        copy.putBoolean(CHINESE_REVERSE, true)
+                .putBoolean(CHINESE_MANDARIN, true)
+                .putBoolean(CHINESE_SOUTHWESTERN, lookup.southwestern)
+                .putInt(CHINESE_FUZZY_RULES, lookup.fuzzyRules)
+                .putBoolean("personal_learning", false).apply();
+    }
+
     static boolean crashRecording(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        SharedPreferences prefs = preferences(context);
         return prefs.getBoolean(CRASH_RECORDING, false);
     }
 
     static void setCrashRecording(Context context, boolean enabled) {
-        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+        preferences(context).edit()
                 .putBoolean(CRASH_RECORDING, enabled).apply();
     }
 
     static boolean personalLearning(Context context) {
-        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        return preferences(context)
                 .getBoolean("personal_learning", true);
     }
 
     static void setPersonalLearning(Context context, boolean enabled) {
-        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+        preferences(context).edit()
                 .putBoolean("personal_learning", enabled).apply();
     }
 
     static boolean chineseReverse(Context context) {
-        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(CHINESE_REVERSE, true);
+        return preferences(context).getBoolean(CHINESE_REVERSE, true);
     }
 
     static void setChineseReverse(Context context, boolean enabled) {
-        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(CHINESE_REVERSE, enabled).apply();
+        preferences(context).edit().putBoolean(CHINESE_REVERSE, enabled).apply();
     }
 
     static ChineseInputOptions chineseInputOptions(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        SharedPreferences prefs = preferences(context);
         ChineseInputConfig config = ChineseInputConfig.get(context);
         if (prefs.contains(CHINESE_MANDARIN) && prefs.contains(CHINESE_SOUTHWESTERN)) {
             return new ChineseInputOptions(prefs.getBoolean(CHINESE_MANDARIN, true),
@@ -55,7 +79,7 @@ final class KeyboardSettings {
     }
 
     static void setChineseInputOptions(Context context, ChineseInputOptions options) {
-        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+        preferences(context).edit()
                 .putBoolean(CHINESE_MANDARIN, options.mandarin)
                 .putBoolean(CHINESE_SOUTHWESTERN, options.southwestern)
                 .putInt(CHINESE_FUZZY_RULES, options.fuzzyRules).apply();
@@ -64,13 +88,15 @@ final class KeyboardSettings {
     private KeyboardSettings() { }
 
     static CandidateEngine.Orthography spelling(Context context) {
-        boolean marked = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        if (preferences(context).getBoolean("typing_ipa", false))
+            return CandidateEngine.Orthography.IPA;
+        boolean marked = preferences(context)
                 .getBoolean(TONE_MARKS, true);
         return marked ? CandidateEngine.Orthography.DIACRITIC : CandidateEngine.Orthography.YE;
     }
 
     static int typingMode(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        SharedPreferences prefs = preferences(context);
         int saved = prefs.getInt("typing_mode", prefs.getInt("mode", TujiaIme.SPELL));
         return saved == TujiaIme.HAN ? TujiaIme.HAN : TujiaIme.SPELL;
     }
@@ -81,19 +107,34 @@ final class KeyboardSettings {
 
     static void setTypingOutput(Context context, OutputForm form) {
         int typing = form == OutputForm.HAN ? TujiaIme.HAN : TujiaIme.SPELL;
-        SharedPreferences.Editor edit = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
-                .putInt("typing_mode", typing);
-        if (form.spelling != null) edit.putBoolean(TONE_MARKS, form == OutputForm.MARKED);
+        SharedPreferences.Editor edit = preferences(context).edit()
+                .putInt("typing_mode", typing).putBoolean("typing_ipa", form == OutputForm.IPA);
+        if (form == OutputForm.YE || form == OutputForm.MARKED) edit.putBoolean(TONE_MARKS, form == OutputForm.MARKED);
         edit.apply();
     }
 
+    // Legacy hand_output values are shared by both installed editions.
+    private static final OutputForm[] HAND_OUTPUT = {OutputForm.HAN, OutputForm.YE, OutputForm.MARKED, OutputForm.IPA};
+
+    static OutputForm handOutput(Context context) {
+        SharedPreferences prefs = preferences(context);
+        int previous = prefs.getBoolean("hand_as_han", true) ? 0 : prefs.getBoolean(TONE_MARKS, true) ? 2 : 1;
+        int index = prefs.getInt("hand_output", previous);
+        return HAND_OUTPUT[index >= 0 && index < HAND_OUTPUT.length ? index : previous];
+    }
+
+    static void setHandOutput(Context context, OutputForm form) {
+        preferences(context).edit()
+                .putInt("hand_output", java.util.Arrays.asList(HAND_OUTPUT).indexOf(form)).apply();
+    }
+
     static int ipaDialects(Context context) {
-        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        return preferences(context)
                 .getInt(IPA_DIALECTS, IpaKeyboard.NORTH) & IpaKeyboard.ALL_DIALECTS;
     }
 
     static void setIpaDialects(Context context, int dialects) {
-        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+        preferences(context).edit()
                 .putInt(IPA_DIALECTS, dialects).apply();
     }
 }

@@ -45,6 +45,17 @@ final class UserDictionary {
         }
     }
 
+    static List<String> visibleKeys(SharedPreferences words) {
+        List<String> result = new ArrayList<>();
+        for (Map.Entry<String, ?> entry : words.getAll().entrySet()) {
+            int split = entry.getKey().indexOf('\t');
+            if (split > 0 && split + 1 < entry.getKey().length() && entry.getValue() instanceof Integer
+                    && (Integer) entry.getValue() >= MINIMUM_USES) result.add(entry.getKey());
+        }
+        java.util.Collections.sort(result);
+        return result;
+    }
+
     synchronized void register(Form form, String word) {
         if (!WORD.matcher(word).matches()) return;
         String key = form.name() + '\t' + word;

@@ -15,9 +15,9 @@ globalThis.BizicSpelling = (() => {
       .replace(/[˥˦˧˨˩]/g, char => String('˩˨˧˦˥'.indexOf(char) + 1))
       .replace(/(t[͜͡]?[sɕ]|[ptk])h/g, '$1ʰ')
       .replace(/[͜͡]/g, '')
-      .replace(/ɲ̟|ɲ/g, 'ȵ').replaceAll('ɑ', 'a').replaceAll('ɡ', 'g')
-      .replaceAll('ʦ', 'ts').replaceAll('ʨ', 'tɕ').replaceAll('u̵', 'ʉ')
-      .replaceAll('f', 'ɸ').replace(/x(?=u)/g, 'ɸ');
+      .replace(/ɲ̟|ɲ/g, 'ȵ').replace(/ɑ/g, 'a').replace(/ɡ/g, 'g')
+      .replace(/ʦ/g, 'ts').replace(/ʨ/g, 'tɕ').replace(/u̵/g, 'ʉ')
+      .replace(/f/g, 'ɸ').replace(/x(?=u)/g, 'ɸ');
   }
 
   function lookup(from, to) {

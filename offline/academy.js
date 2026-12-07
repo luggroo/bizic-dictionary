@@ -37,8 +37,15 @@
   for (const node of document.querySelectorAll('[data-ui-source][data-ui-english]')) {
     UI_TRANSLATIONS[node.dataset.uiSource] = node.dataset.uiEnglish;
   }
-  Object.assign(UI_TRANSLATIONS, {'未启用':'Not enabled','已启用':'Enabled','当前使用':'Current keyboard',
-    '启用输入法':'Enable keyboard','切换输入法':'Switch keyboard','词形、汉语或英语':'Word, Chinese or English',
+  const imeLabels = {
+    enabled: ['土家语键盘尚未选中', 'Tujia keyboard is not selected', '选择键盘', 'Choose keyboard'],
+    selected: ['已正确选择土家语键盘', 'Tujia keyboard is selected', '切换', 'Switch']
+  };
+  for (const labels of Object.values(imeLabels)) {
+    UI_TRANSLATIONS[labels[0]] = labels[1];
+    UI_TRANSLATIONS[labels[2]] = labels[3];
+  }
+  Object.assign(UI_TRANSLATIONS, {'词形、汉语或英语':'Word, Chinese or English',
     '土家语输入法':'Tujia Keyboard','跟随系统':'System','浅色':'Light','深色':'Dark'});
   function english() { return window.TujiaUI && TujiaUI.language === 'en'; }
   function caption(node, zh, en) {
@@ -141,18 +148,47 @@
     Array.from(themeField.options).forEach((option, i) => { if (option.textContent !== labels[i]) option.textContent = labels[i]; });
   }
 
+  const imeLaterKey = 'bizic-reader-keyboard-not-now';
+  let imeDeferred = false;
+  try { imeDeferred = localStorage.getItem(imeLaterKey) === '1'; } catch {}
   let imeState, requestNumber = 0;
   function drawIME() {
     const status = document.getElementById('academy-ime-status');
     const action = document.getElementById('academy-ime-action');
     if (!status || !action || !imeState) return;
-    if (imeState.selected) caption(status, '当前使用', 'Current keyboard');
-    else if (imeState.enabled) caption(status, '已启用', 'Enabled');
-    else caption(status, '未启用', 'Not enabled');
-    const enable = !imeState.enabled;
-    action.href = enable ? '/_app/keyboard/enable' : '/_app/keyboard/switch';
-    caption(action, enable ? '启用输入法' : '切换输入法', enable ? 'Enable keyboard' : 'Switch keyboard');
+    const state = imeState.selected ? 'selected' : imeState.enabled ? 'enabled' : 'disabled';
+    const card = status.closest('.academy-ime-card');
+    const offer = state === 'disabled';
+    card.dataset.state = state;
+    const coach = card.querySelector('#academy-ime-coach');
+    const invite = card.querySelector('#academy-ime-invite');
+    coach.hidden = !offer || imeDeferred;
+    invite.hidden = !offer;
+    invite.setAttribute('aria-expanded', String(!coach.hidden));
+    status.hidden = action.hidden = offer;
+    card.querySelector('.academy-ime-status-icon').hidden = offer;
+    card.querySelector('.academy-ime-manage').hidden = offer;
+    if (!offer) {
+      const labels = imeLabels[state];
+      caption(status, labels[0], labels[1]);
+      caption(action, labels[2], labels[3]);
+      action.href = '/_app/keyboard/switch';
+    }
   }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('#academy-ime-invite, #academy-ime-later');
+    if (!button) return;
+    // Keep the original link gesture for Android when the invitation is already open.
+    if (button.id === 'academy-ime-invite' && !imeDeferred) return;
+    event.preventDefault();
+    imeDeferred = button.id === 'academy-ime-later';
+    try {
+      if (imeDeferred) localStorage.setItem(imeLaterKey, '1');
+      else localStorage.removeItem(imeLaterKey);
+    } catch {}
+    drawIME();
+    document.getElementById(imeDeferred ? 'academy-ime-invite' : 'academy-ime-enable').focus();
+  });
   function readIME() {
     if (!document.getElementById('academy-home')) return;
     const request = ++requestNumber;

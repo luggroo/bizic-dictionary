@@ -112,8 +112,11 @@ def asset_files(typing_only):
         line for line in ngrams if not removed_ids.intersection(
             line.rstrip("\r\n").split("\t", 2)[0].split() + line.rstrip("\r\n").split("\t", 2)[1:2])
     ).encode()
-    return {name: projected[name] if name in projected else path.read_bytes()
-            for name, path in paths.items()}, audit
+    files = {name: projected[name] if name in projected else path.read_bytes()
+            for name, path in paths.items()}
+    from candidate_previews import preview_assets
+    files.update(preview_assets(files, ROOT.parent / "site/dictionary.json.gz"))
+    return files, audit
 
 
 if __name__ == "__main__":

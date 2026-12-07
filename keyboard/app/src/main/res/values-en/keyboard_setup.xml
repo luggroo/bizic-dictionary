@@ -3,11 +3,11 @@
   <string name="setup_back_button">‹  Back</string>
   <string name="setup_keyboard_title">Tujia keyboard</string>
   <string name="setup_keyboard_subtitle">Northern Tujia · Android keyboard</string>
-  <string name="setup_enable_system">Enable in system settings</string>
+  <string name="setup_enable_system">Enable</string>
   <string name="setup_enable_hint">Open Android keyboard settings and enable the Tujia keyboard.</string>
   <string name="setup_select_keyboard">Select Tujia keyboard</string>
   <string name="setup_trial_title">Try typing</string>
-  <string name="setup_trial_instructions">Open keyboard settings and choose Chinese characters. Type bizika and select 秘兹佧 under 土家族.</string>
+  <string name="setup_trial_instructions">Type a word. Press and hold a candidate to see its meaning, or tap it to insert it.</string>
   <string name="setup_trial_hint">Tap here to open the keyboard</string>
   <string name="setup_trial_copy">Copy</string>
   <string name="setup_trial_copied">Copied</string>
@@ -16,7 +16,7 @@
   <string name="setup_trial_clear_confirm">Clear text</string>
   <string name="setup_personal_title">Personal dictionary</string>
   <string name="setup_personal_switch">Learn and use personal words</string>
-  <string name="setup_personal_hint">Personal words stay on this device. Turn this off to stop learning and showing them.</string>
+  <string name="setup_personal_hint">Words you confirm twice in the same spelling format are saved on this device for future suggestions.</string>
   <string name="setup_personal_clear">Clear personal dictionary</string>
   <string name="setup_personal_confirm">Clear personal dictionary?</string>
   <string name="setup_personal_warning">Learned personal words will be removed from this device.</string>
@@ -40,8 +40,8 @@
   <string name="setup_crash_copied">Crash report copied</string>
   <string name="setup_email_unavailable">No email app is available. Copy the report to share it.</string>
   <string name="setup_status_selected">Tujia keyboard is selected</string>
-  <string name="setup_status_enabled">Enabled. Select the Tujia keyboard.</string>
-  <string name="setup_status_disabled">Enable the keyboard in Android settings first.</string>
+  <string name="setup_status_enabled">Tujia keyboard is not selected</string>
+  <string name="setup_status_disabled">Tujia keyboard is not enabled</string>
   <string name="setup_switch_keyboard">Switch keyboards</string>
   <string name="setup_spelling">Spelling output</string>
   <string name="setup_chinese_input">Chinese input settings</string>
@@ -55,7 +55,10 @@
   <string name="setup_north">Northern</string>
   <string name="setup_south">Southern</string>
   <string name="setup_disabled">Off</string>
-  <string name="setup_ipa_dictionary">IPA completion dictionaries</string>
+  <string name="setup_choose_short">Choose keyboard</string>
+  <string name="setup_switch_short">Switch</string>
+  <string name="setup_ipa_scope">These dictionaries suggest candidates only in IPA mode. You can enable both varieties.</string>
+  <string name="setup_ipa_dictionary">IPA mode · Completion dictionaries</string>
   <string name="setup_confirm">OK</string>
   <string name="setup_lexicon_source">Northern Tujia entries come from the tujia.biz dictionary and supplementary corpus.</string>
   <string name="setup_lexicon_hand_title">Lexicon and handwriting data</string>
@@ -67,7 +70,52 @@
   <string name="setup_license_error">The licence file could not be opened.</string>
   <string name="setup_ye">Ye spelling</string>
   <string name="setup_marked">Tone-marked spelling</string>
-  <string name="setup_han">Chinese characters</string>
+  <string name="setup_han">Phonetic Han characters</string>
   <string name="setup_spelling_converter">Spelling converter</string>
-  <string name="setup_converter_unavailable">The spelling converter could not open.</string>
+  <string name="setup_converter_unavailable">Check that Android System WebView is enabled, then try again.</string>
+  <string name="lookup_title">Chinese to Tujia</string>
+  <string name="lookup_retroflex">Retroflex pairs (z/zh, c/ch, s/sh)</string>
+  <string name="lookup_fuzzy">Fuzzy Mandarin sounds</string>
+  <string name="guide_start">Keyboard walkthrough</string>
+  <string name="personal_view">View personal dictionary</string>
+  <string name="personal_empty">No learned words yet.</string>
+  <string name="mode_hand">Handwriting</string>
+  <string name="mode_pinyin">Pinyin</string>
+  <string name="output_arrow">output</string>
+  <string name="output_hint">Choose an output format or look up Tujia words from Chinese in Pinyin and Handwriting modes.</string>
+  <string name="output_hint_typing">In Pinyin mode, choose an output format or look up Tujia words from Chinese.</string>
+  <string name="guide_skip">Close tutorial</string>
+  <string name="guide_next">Next</string>
+
+  <string-array name="keyboard_guide">
+    <item>To use the Tujia keyboard for the first time, tap Enable and turn on %1$s in Android settings.</item>
+    <item>To switch to the Tujia keyboard, tap Choose keyboard and select %1$s from the list.</item>
+    <item>Try the keyboard here. Tap the box under Try typing to bring it up.</item>
+    <item>Type bizika, then tap the word you want above the keys.</item>
+    <item>Choose how a word appears when you type it. In the Pinyin keyboard settings, pick tone-marked Pinyin, Ye Pinyin, Chinese sound-alike characters or IPA, then tap a suggestion.</item>
+    <item>To see how a word is pronounced and what it means, type bizika and hold a suggestion above the keys.</item>
+    <item>You can also look up a word by handwriting. Draw 三 on the handwriting pad and tap a suggestion. To change how the word is written, open the handwriting keyboard settings.</item>
+    <item>On the IPA keyboard, tap a symbol to type it. For pʰ, hold p and select pʰ.</item>
+    <item>Get word suggestions as you type IPA. In the IPA keyboard settings, choose the Northern dictionary, the Southern dictionary, or both.</item>
+    <item>You can find a Tujia word from its Chinese meaning. Type chifan, then tap the suggestion for 吃饭 (to eat).</item>
+    <item>Look up words using the Chinese pronunciation you know. In More settings, under Chinese to Tujia, choose Mandarin, Southwestern Mandarin, or both. With Mandarin selected, you can also match sounds such as n and l.</item>
+  </string-array>
+  <string-array name="keyboard_guide_motion">
+    <item>Enable|%1$s</item>
+    <item>Choose keyboard|%1$s</item>
+    <item>Try typing|Tap the box</item>
+    <item>bi|bizi|bizika</item>
+    <item>bízīkǎ|bifzixkar|秘兹佧|pi²⁴tsɿ⁵⁵kʰa²¹</item>
+    <item>bizika|Hold a word|Definition</item>
+    <item>一|二|三</item>
+    <item>p|Hold p|pʰ</item>
+    <item>IPA|Settings|North · South</item>
+    <item>chi|chifan|吃饭</item>
+    <item>More settings|Chinese to Tujia|Fuzzy sounds</item>
+  </string-array>
+  <string name="personal_search">Search words</string>
+  <string name="personal_uses">%1$d uses</string>
+  <string name="personal_no_match">No matching words.</string>
+  <string name="converter_retry">Try again</string>
+  <string name="setup_ipa_output">IPA</string>
 </resources>
