@@ -21,48 +21,58 @@ import android.widget.TextView;
 final class KeyboardGuide {
     enum Step { ENABLE, SELECT, TRIAL, PINYIN, OUTPUT, DETAIL, HAND, IPA, DIALECTS, LOOKUP, FUZZY }
     static final String COMMAND = "biz.tujia.ime.GUIDE";
-    private final LinearLayout bar;
+    private final ScrollView bar;
     private final Context strings;
     private final View enable, select;
     private final EditText trial;
     private final InputMethodManager keyboard;
-    private final Runnable showFuzzy;
+    private final View lookup;
+    private final Runnable onClose;
     private final TextView instruction, demo;
     private final Button next;
     private int index = -1;
     private int firstStep;
 
-    KeyboardGuide(android.widget.FrameLayout root, Context strings, EditText trial, View enable, View select,
-                  InputMethodManager keyboard, boolean dark, Runnable showFuzzy) {
+    KeyboardGuide(LinearLayout root, Context strings, EditText trial, View enable, View select,
+                  InputMethodManager keyboard, boolean dark, View lookup, Runnable onClose) {
         this.strings = strings;
         this.trial = trial;
         this.enable = enable;
         this.select = select;
         this.keyboard = keyboard;
-        this.showFuzzy = showFuzzy;
+        this.lookup = lookup;
+        this.onClose = onClose;
         Context context = root.getContext();
-        bar = new LinearLayout(context);
-        bar.setOrientation(LinearLayout.VERTICAL);
+        bar = new ScrollView(context) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                int limit = MeasureSpec.getSize(heightSpec) / 2;
+                super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(limit, MeasureSpec.AT_MOST));
+            }
+        };
+        bar.setId(R.id.guide_panel);
+        bar.setFocusable(false);
+        LinearLayout content = new LinearLayout(context);
+        content.setOrientation(LinearLayout.VERTICAL);
+        bar.addView(content);
         int pad = (int) (12 * root.getResources().getDisplayMetrics().density);
-        bar.setPadding(pad, pad, pad, pad / 2);
+        content.setPadding(pad, pad, pad, pad / 2);
         android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
         background.setColor(dark ? 0xff263e61 : 0xffe6efff);
         background.setCornerRadius(16 * root.getResources().getDisplayMetrics().density);
         bar.setBackground(background);
         bar.setElevation(12 * root.getResources().getDisplayMetrics().density);
         bar.setVisibility(View.GONE);
-        android.widget.FrameLayout.LayoutParams placement = new android.widget.FrameLayout.LayoutParams(
-                -1, -2, Gravity.BOTTOM);
+        LinearLayout.LayoutParams placement = new LinearLayout.LayoutParams(-1, -2);
         placement.setMargins(pad, pad, pad, pad);
         root.addView(bar, placement);
         instruction = new TextView(context);
         SettingsText.OPTION.apply(instruction);
         instruction.setTextColor(dark ? 0xffffffff : 0xff18345c);
         instruction.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        bar.addView(instruction);
+        content.addView(instruction);
         LinearLayout controls = new LinearLayout(context);
         controls.setGravity(Gravity.CENTER_VERTICAL);
-        bar.addView(controls);
+        content.addView(controls);
         demo = new TextView(context);
         SettingsText.OPTION.apply(demo);
         demo.setTextColor(dark ? 0xffbcd6ff : 0xff245a9b);
@@ -71,15 +81,23 @@ final class KeyboardGuide {
         Button skip = button(context, strings.getString(R.string.guide_skip));
         skip.setTextColor(dark ? 0xffd7e6ff : 0xff174a88);
         skip.setOnClickListener(v -> restore(-1));
-        controls.addView(skip);
+
         next = button(context, strings.getString(R.string.guide_next));
         next.setTextColor(dark ? 0xffd7e6ff : 0xff174a88);
         next.setOnClickListener(v -> {
+            if (index == Step.ENABLE.ordinal() || index == Step.SELECT.ordinal()) {
+                ImeStatus status = ImeStatus.read(context);
+                syncSetup(status);
+                if (!status.enabled && !status.selected) enable.performClick();
+                else if (!status.selected) select.performClick();
+                return;
+            }
             int following = index + 1;
             if (!Handwriting.ENABLED && following == Step.HAND.ordinal()) following++;
             restore(following);
         });
         controls.addView(next);
+        controls.addView(skip);
     }
 
     private static Button button(Context context, String label) {
@@ -107,6 +125,24 @@ final class KeyboardGuide {
         firstStep = (status.selected ? Step.TRIAL : status.enabled ? Step.SELECT : Step.ENABLE).ordinal();
         restore(firstStep);
         keyboard.restartInput(trial);
+    }
+
+    void syncSetup(ImeStatus status) {
+        if (index != Step.ENABLE.ordinal() && index != Step.SELECT.ordinal()) return;
+        int position = (status.selected ? Step.TRIAL : status.enabled ? Step.SELECT : Step.ENABLE).ordinal();
+        if (position < firstStep) firstStep = position;
+        if (position != index) restore(position);
+    }
+
+    void revealTarget() {
+        if (index < 0) return;
+        Step step = Step.values()[index];
+        View target = step == Step.ENABLE ? enable : step == Step.SELECT ? select
+                : step == Step.FUZZY ? lookup : trial;
+        if (!target.isShown()) return;
+        Rect region = new Rect(0, 0, target.getWidth(), target.getHeight());
+        if (step == Step.FUZZY) region.bottom = Math.min(region.bottom, ((View)bar.getParent()).getHeight() - bar.getHeight());
+        target.requestRectangleOnScreen(region, true);
     }
 
     void save(Bundle out) {
@@ -137,12 +173,11 @@ final class KeyboardGuide {
                 originalText = null;
                 keyboard.restartInput(trial);
             }
+            onClose.run();
             return;
         }
         Step step = Step.values()[index];
-        android.widget.FrameLayout.LayoutParams placement = (android.widget.FrameLayout.LayoutParams) bar.getLayoutParams();
-        placement.gravity = step == Step.FUZZY ? Gravity.TOP : Gravity.BOTTOM;
-        bar.setLayoutParams(placement);
+        bar.scrollTo(0, 0);
         String[] steps = strings.getResources().getStringArray(R.array.keyboard_guide);
         int count = Step.values().length - firstStep - (Handwriting.ENABLED ? 0 : 1);
         int number = index + 1 - firstStep - (!Handwriting.ENABLED && index > Step.HAND.ordinal() ? 1 : 0);
@@ -158,7 +193,7 @@ final class KeyboardGuide {
             }, i * (step == Step.OUTPUT ? 1100L : 620L));
         }
         if (step == Step.ENABLE || step == Step.SELECT) {
-            View target = enable.isShown() ? enable : select;
+            View target = step == Step.ENABLE ? enable : select;
             target.requestRectangleOnScreen(new Rect(0, 0, target.getWidth(), target.getHeight()), true);
             pulse(target);
             return;
@@ -166,7 +201,7 @@ final class KeyboardGuide {
         if (step == Step.FUZZY) {
             send("");
             keyboard.hideSoftInputFromWindow(trial.getWindowToken(), 0);
-            showFuzzy.run();
+            lookup.post(() -> { if (index == position) { revealTarget(); pulse(lookup); } });
             return;
         }
         trial.requestFocus();
@@ -186,16 +221,6 @@ final class KeyboardGuide {
         Bundle payload = new Bundle();
         payload.putString("step", step);
         keyboard.sendAppPrivateCommand(trial, COMMAND, payload);
-    }
-
-    void revealFuzzy(ScrollView scroll, View target) {
-        int[] guidePosition = new int[2];
-        int[] targetPosition = new int[2];
-        bar.getLocationInWindow(guidePosition);
-        target.getLocationInWindow(targetPosition);
-        int gap = Math.round(8 * target.getResources().getDisplayMetrics().density);
-        scroll.scrollBy(0, targetPosition[1] - guidePosition[1] - bar.getHeight() - gap);
-        pulse(target);
     }
 
     static void pulse(View target) {

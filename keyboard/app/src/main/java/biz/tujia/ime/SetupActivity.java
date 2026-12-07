@@ -47,6 +47,8 @@ import java.util.List;
 import java.util.Locale;
 
 public final class SetupActivity extends Activity {
+    static final String FROM_ACADEMY_INTRO = "biz.tujia.ime.ACADEMY_KEYBOARD_INTRO";
+    private static final String GUIDE_SEEN = "keyboard_guide_seen";
     private int INK;
     private int MUTED;
     private int RED;
@@ -142,9 +144,7 @@ public final class SetupActivity extends Activity {
         // The system keyboard opens when the reader explicitly taps the trial editor.
         body.setFocusableInTouchMode(true);
         scroll.addView(body);
-        android.widget.FrameLayout contentFrame = new android.widget.FrameLayout(this);
-        contentFrame.addView(scroll, new android.widget.FrameLayout.LayoutParams(-1, -1));
-        root.addView(contentFrame, new LinearLayout.LayoutParams(-1, 0, 1));
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
 
         Button back = action(strings.getString(R.string.setup_back_button), false, v -> finish());
@@ -199,10 +199,7 @@ public final class SetupActivity extends Activity {
         editor.addView(converter, new LinearLayout.LayoutParams(-2, -2));
         Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
         body.addView(startGuide, body.indexOfChild(editor));
-        guide = new KeyboardGuide(contentFrame, strings, trial, enable, select, keyboard, dark, () -> {
-            lookup.post(() -> guide.revealFuzzy(scroll, lookup));
-        });
-        addSpaced(body, label(strings.getString(R.string.output_hint), SettingsText.NOTE, MUTED), 18);
+        addSpaced(body, label(strings.getString(Handwriting.ENABLED ? R.string.output_hint : R.string.output_hint_typing), SettingsText.NOTE, MUTED), 18);
         addOutputRow(body, false);
         if (Handwriting.ENABLED) addOutputRow(body, true);
         lookup = section(body, 12);
@@ -258,6 +255,12 @@ public final class SetupActivity extends Activity {
         ipaNorth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_north), IpaKeyboard.NORTH);
         ipaSouth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_south), IpaKeyboard.SOUTH);
 
+        guide = new KeyboardGuide(root, strings, trial, enable, select, keyboard, dark, lookup, () -> {
+            if (getIntent().getBooleanExtra(FROM_ACADEMY_INTRO, false)) finish();
+        });
+        scroll.addOnLayoutChangeListener((view, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+            if (b - t != oldB - oldT) scroll.post(guide::revealTarget);
+        });
         if (state == null) body.requestFocus();
         else guide.resume(state);
         getSharedPreferences("keyboard", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(settingsListener);
@@ -569,7 +572,17 @@ public final class SetupActivity extends Activity {
     @Override protected void onResume() { super.onResume(); if (!waitingForDisclosure) refresh(); }
     @Override public void onWindowFocusChanged(boolean focus) {
         super.onWindowFocusChanged(focus);
-        if (focus && !waitingForDisclosure) refresh();
+        if (!focus || waitingForDisclosure || guide == null) return;
+        refresh();
+        boolean intro = getIntent().getBooleanExtra(FROM_ACADEMY_INTRO, false);
+        if (BuildConfig.KEYBOARD_ONLY || intro) {
+            android.content.SharedPreferences prefs = getSharedPreferences("keyboard_onboarding", MODE_PRIVATE);
+            if (!prefs.getBoolean(GUIDE_SEEN, false)) {
+                prefs.edit().putBoolean(GUIDE_SEEN, true).apply();
+                guide.start();
+            }
+        }
+        guide.syncSetup(ImeStatus.read(this));
     }
 
     private void showSources() {

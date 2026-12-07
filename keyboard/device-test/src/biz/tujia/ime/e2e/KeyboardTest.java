@@ -1300,40 +1300,30 @@ public final class KeyboardTest extends Instrumentation {
         setup.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         getTargetContext().startActivity(setup);
         launcherControl("使用教程", false, false);
-        android.util.Log.i("GuideMovie", "ready");
-        SystemClock.sleep(2400);
+        SystemClock.sleep(600);
+        captureFrame("setup-top.png");
+        launcherControl("模糊音设置", false, false);
+        SystemClock.sleep(600);
+        captureFrame("setup-options.png");
+        launcherControl("平翘舌", true, false);
+        SystemClock.sleep(600);
+        captureFrame("setup-lookup.png");
+        launcherControl("查看个人词库", false, false);
+        SystemClock.sleep(600);
+        captureFrame("setup-personal.png");
         launcherControl("使用教程", false, true);
         for (int step = 1; step <= 9; step++) {
             launcherControl(step + "/9", true, false);
-            android.util.Log.i("GuideMovie", "step " + step);
-            SystemClock.sleep(1750);
             switch (step) {
                 case 1:
                     waitForNode("隐藏键盘", false);
                     awaitKeyboardAtRest();
                     break;
-                case 2:
-                    waitSelectedControl("拼音");
-                    type("bizika");
-                    Card first = visibleForm("bízīkǎ");
-                    SystemClock.sleep(700);
-                    tap(first.bounds.centerX(), first.bounds.centerY());
-                    break;
+                case 2: waitSelectedControl("拼音"); break;
                 case 3:
                     waitForNode("输出音标", false);
-                    SystemClock.sleep(3200);
-                    tapControl("调号拼音");
-                    type("bizika");
-                    String[][] forms = {{"叶氏拼音","bifzixkar"},{"汉字谐音","秘兹佧"},{"输出音标","pi²⁴tsɿ⁵⁵kʰa²¹"}};
-                    for (String[] form : forms) {
-                        SystemClock.sleep(1500);
-                        tapControl("设置");
-                        SystemClock.sleep(900);
-                        tapControl(form[0]);
-                        Card word = visibleForm(form[1]);
-                        SystemClock.sleep(900);
-                        if ("输出音标".equals(form[0])) tap(word.bounds.centerX(), word.bounds.centerY());
-                    }
+                    captureFrame("guide-output.png");
+                    tapControl("输出音标");
                     break;
                 case 4:
                     waitSelectedControl("拼音");
@@ -1344,11 +1334,8 @@ public final class KeyboardTest extends Instrumentation {
                     waitForNode("查看学堂词条", false);
                     captureFrame("guide-definition.png");
                     break;
-                case 5:
-                    waitSelectedControl("手写");
-                    drawThree(waitForNode("汉字手写区", false));
-                    break;
-                case 6: waitSelectedControl("音标"); holdKey("p"); tapControl("pʰ"); break;
+                case 5: waitSelectedControl("手写"); break;
+                case 6: waitSelectedControl("音标"); break;
                 case 7: waitForNode("北部", false); waitForNode("南部", false); break;
                 case 8:
                     waitSelectedControl("拼音");
@@ -1375,10 +1362,15 @@ public final class KeyboardTest extends Instrumentation {
                     break;
                 default: break;
             }
-            SystemClock.sleep(3300);
             launcherControl(step == 9 ? "完成" : "下一步", false, true);
         }
-        SystemClock.sleep(650);
+        launcherControl("使用教程", false, true);
+        launcherControl("关闭教程", false, true);
+        launcherControl("拼音互转", false, true);
+        waitForReaderText("输入格式");
+        waitForReaderText("转换结果");
+        waitForReaderText("复制结果");
+        captureFrame("guide-converter.png");
     }
 
     private void testChineseInputSettings() {

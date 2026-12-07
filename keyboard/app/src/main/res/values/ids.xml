@@ -2,4 +2,5 @@
     <item name="candidate_row" type="id" />
     <item name="trial_editor" type="id" />
     <item name="guide_glow" type="id" />
+    <item name="guide_panel" type="id" />
 </resources>

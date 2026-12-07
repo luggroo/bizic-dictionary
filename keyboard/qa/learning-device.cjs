@@ -100,7 +100,11 @@ async function acknowledgePrivacy(info) {
   const button = await privacyButton('privacy_accept');
   info.launchStartedAt = Date.now();
   await shell('input', 'tap', String(button.x), String(button.y));
-  await waitFor(() => activeActivity('LearningActivity'), 'first acknowledged learning launch');
+  await waitFor(() => activeActivity('SetupActivity'), 'first launch keyboard tutorial');
+  const guide = await privacyButton('guide_panel');
+  assert(guide.bottom > guide.top);
+  await shell('input', 'keyevent', 'KEYCODE_BACK');
+  await waitFor(() => activeActivity('LearningActivity'), 'reader after first launch keyboard tutorial');
   info.checks.push('The initial viewport states the offline policy and shows the default-off diagnostics checkbox; exit leaves the disclosure pending');
 }
 

@@ -103,6 +103,12 @@ public final class LearningActivity extends Activity {
         // writes the separate diagnostics or personal dictionary preferences.
         getSharedPreferences(READER_PREFERENCES, MODE_PRIVATE).edit().putBoolean(ACKNOWLEDGED, true).apply();
         if (browser == null) showReader(null);
+        if (!getIntent().hasExtra(EXTRA_DICTIONARY_ENTRY_ID)) {
+            startActivity(new Intent(this, SetupActivity.class)
+                    .putExtra(SetupActivity.FROM_ACADEMY_INTRO, true)
+                    .putExtra(EXTRA_READER_DARK, systemDark())
+                    .putExtra(EXTRA_READER_EN, ReaderLanguage.english(this)));
+        }
     }
 
     @Override protected void onNewIntent(Intent intent) {

@@ -1,0 +1,86 @@
+import subprocess as sp, xml.etree.ElementTree as ET, time, re, pathlib
+out=pathlib.Path('keyboard/build/guide-movie')
+pkg='biz.tujia.ime'
+def adb(*args):
+ return sp.check_output(['adb',*args],text=True).strip()
+def shell(*args):return adb('shell',*args)
+def tree():
+ shell('uiautomator','dump','/data/local/tmp/intro.xml')
+ return ET.fromstring(shell('cat','/data/local/tmp/intro.xml'))
+def box(n): return tuple(map(int,re.findall(r'-?\d+',n.get('bounds',''))))
+def find(text=None,id=None,has=None,wait=18):
+ until=time.monotonic()+wait
+ while time.monotonic()<until:
+  try:
+   t=tree()
+   for n in t.iter('node'):
+    if text and text not in (n.get('text'),n.get('content-desc')): continue
+    if has and has not in (n.get('text','')+' '+n.get('content-desc','')): continue
+    if id and not n.get('resource-id','').endswith(':id/'+id): continue
+    return n
+  except (ET.ParseError,sp.SubprocessError):pass
+  time.sleep(.15)
+ raise AssertionError((text,id,has,[n.get('text') for n in tree().iter('node') if n.get('text')]))
+def touch(n):
+ x,y,r,b=box(n);shell('input','tap',str((x+r)//2),str((y+b)//2))
+def pic(name):
+ (out/(name+'.png')).write_bytes(sp.check_output(['adb','exec-out','screencap','-p']))
+def launch(activity):
+ shell('am','start','-W','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER','-n',pkg+'/.'+activity)
+def msg(s):
+ print(s,flush=True)
+ with (out/'checks.txt').open('a') as f:print(s,file=f)
+def present(step,total):return find(has=f'{step}/{total} ')
+def no_overlap(step,total):
+ present(step,total)
+ t=tree()
+ def rect(id):return box(next(n for n in t.iter('node') if n.get('resource-id','').endswith(':id/'+id)))
+ editor,guide=rect('trial_editor'),rect('guide_panel')
+ assert editor[3]<=guide[1] and editor[3]-editor[1]>55,(editor,guide)
+ msg(f'{step}/{total} editor {editor}, guide {guide}')
+def stop_movie():
+ shell('pkill','-INT','screenrecord')
+ movie.wait(timeout=15)
+ adb('pull','/sdcard/intro.mp4',str(out/'intro.mp4'))
+adb('install','/tmp/guide-input/keyboard.apk')
+launch('SetupActivity')
+touch(find(id='privacy_accept'))
+present(1,10)
+movie=sp.Popen(['adb','shell','screenrecord','--bit-rate','3200000','--time-limit','150','/sdcard/intro.mp4'])
+try:
+ n=find(text='下一步');c=find(text='关闭教程');assert box(n)[2]<=box(c)[0]
+ pic('first-launch-disabled');msg('Fresh keyboard installation: automatic step 1/10; Next left of Close')
+ touch(find(text='去启用'))
+ # The system uses the IME service label in both keyboard management and the picker.
+ touch(find(has='毕兹辞谱'))
+ for i in range(3):
+  time.sleep(.5)
+  if pkg in shell('settings','get','secure','enabled_input_methods'):break
+  try:touch(find(id='button1',wait=4))
+  except AssertionError:break
+ assert pkg in shell('settings','get','secure','enabled_input_methods')
+ shell('input','keyevent','KEYCODE_BACK')
+ present(2,10);pic('enabled-not-selected')
+ touch(find(text='选择键盘'));touch(find(has='毕兹辞谱'))
+ no_overlap(3,10);pic('trial-uncovered')
+ touch(find(text='下一步'))
+ no_overlap(4,10);pic('pinyin-uncovered')
+ time.sleep(2)
+finally:
+ stop_movie()
+for step in range(5,11):
+ touch(find(text='下一步')); n=present(step,10)
+ assert '手写' not in n.get('text','')
+touch(find(text='完成'))
+shell('am','force-stop',pkg);launch('SetupActivity')
+assert not any(n.get('text')=='关闭教程' for n in tree().iter('node'))
+touch(find(text='使用教程'));present(1,8);touch(find(text='关闭教程'))
+msg('Typing-only all 10 steps, no handwriting step. Relaunch stays closed; manual replay works.')
+adb('uninstall',pkg);adb('install','/tmp/guide-input/academy.apk')
+launch('LearningActivity');touch(find(id='privacy_accept'))
+present(1,10);touch(find(text='关闭教程'))
+time.sleep(1)
+assert 'LearningActivity' in shell('dumpsys','activity','activities').split('mResumedActivity')[-1] or 'LearningActivity' in shell('dumpsys','window','windows')
+shell('am','force-stop',pkg);launch('LearningActivity');time.sleep(1)
+assert not any(n.get('text')=='关闭教程' for n in tree().iter('node'))
+msg('Academy first launch opens guide; Close and relaunch return to reader.')

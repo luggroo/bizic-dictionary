@@ -25,9 +25,10 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0' 'platforms;android-35' 'ndk;28.2.13676358' 'cmake;3.22.1'
           mkdir -p /tmp/guide-input
           cd keyboard
-          ./gradlew --no-daemon :app:assembleHandwritingDebug
-          cp app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk /tmp/guide-input/guide.apk
-          ./tools/build-apk.sh --device-test /tmp/guide-fixture.apk
+          ./gradlew --no-daemon :app:assembleTypingOnlyDebug
+          cp app/build/outputs/apk/typingOnly/debug/app-typingOnly-debug.apk /tmp/guide-input/academy.apk
+          ./gradlew --no-daemon -PkeyboardOnly=true :app:assembleTypingOnlyDebug
+          cp app/build/outputs/apk/typingOnly/debug/app-typingOnly-debug.apk /tmp/guide-input/keyboard.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
