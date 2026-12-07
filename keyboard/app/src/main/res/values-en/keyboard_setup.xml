@@ -7,7 +7,7 @@
   <string name="setup_enable_hint">Open Android keyboard settings and enable the Tujia keyboard.</string>
   <string name="setup_select_keyboard">Select Tujia keyboard</string>
   <string name="setup_trial_title">Try typing</string>
-  <string name="setup_trial_instructions">Type bizika and select a candidate. Hold a candidate to see its meaning.</string>
+  <string name="setup_trial_instructions">Type a word. Press and hold a candidate to see its meaning, or tap it to insert it.</string>
   <string name="setup_trial_hint">Tap here to open the keyboard</string>
   <string name="setup_trial_copy">Copy</string>
   <string name="setup_trial_copied">Copied</string>
