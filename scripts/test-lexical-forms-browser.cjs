@@ -183,6 +183,17 @@ async function compareSharedEntry(context, sidebar, base) {
       assert.equal(await shared.locator('#detail-body').innerHTML(), await sidebar.locator('#detail-body').innerHTML(), 'complete shared entry markup in ' + mode);
       assert.equal(await shared.locator('#detail-spelling-control').innerHTML(), await sidebar.locator('#detail-spelling-control').innerHTML());
     }
+    for (const page of [sidebar, shared]) {
+      const toolbar = page.locator('.dialog-head');
+      assert.equal(await toolbar.getByRole('button', {name: '复制词条'}).getAttribute('data-copy'), 'w2087');
+      const share = toolbar.getByRole('link', {name: '分享词条'});
+      assert.equal(new URL(await share.evaluate(link => link.href)).searchParams.get('id'), 'w2087');
+      assert.equal(await page.locator('#detail-body [data-copy], #detail-body [data-share-entry]').count(), 0);
+    }
+    if (await shared.evaluate(() => innerWidth >= 1180)) {
+      const sense = await shared.locator('#detail-body .sense-link').first().boundingBox();
+      assert(sense.width < shared.viewportSize().width / 2, 'homophone link fits its contents');
+    }
     assert.deepEqual(requested.filter(url => url.includes('/prepared/')).map(url => new URL(url).pathname), [mount + 'prepared/entries/w2087.json.gz']);
     assert(await shared.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await shared.locator('#entry-return').click();

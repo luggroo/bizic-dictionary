@@ -108,8 +108,11 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 #detail-body .entry-readings .notation-form{font-size:18px;color:var(--green)}
 .entry-pair .notation-form{margin-right:8px!important}
 .word-entry-form>.tiny{display:block;margin-top:8px}
-#detail-body .entry-actions{margin:12px 0 16px}
-#detail-body .entry-actions button{min-height:38px;padding:7px 14px}
+#detail-entry-actions{display:inline-flex;align-items:center;gap:4px}
+#detail-entry-actions:empty{display:none}
+#detail-entry-actions :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:4px 6px;background:transparent;border:0;border-radius:4px;color:var(--green);font:inherit;font-weight:550;line-height:1.25;white-space:nowrap;text-decoration:none}
+#detail-entry-actions :is(button,a):hover{background:var(--surface)}
+#detail .dialog-head:has(#detail-entry-actions:not(:empty)){gap:6px}
 #detail-body>.entry-sources,#detail-body [data-word-relations]>details{border:0;border-top:1px solid var(--line);margin:0;padding:0}
 #detail-body>.entry-sources>summary,#detail-body [data-word-relations]>details>summary{font-size:14px;font-weight:550;cursor:pointer;padding:14px 0}
 #detail-body .extended{border:0;margin:6px 0 0;padding:0}
@@ -126,7 +129,7 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 .word-entry-definition>.gloss-evidence{margin:10px 0 0;padding:0;border:0;font-size:12px}
 .word-entry-definition>.gloss-evidence>summary{cursor:pointer;font-weight:600}
 .word-entry-definition>.gloss-evidence p{margin:8px 0 0;font-size:13px}
-@media(max-width:600px){#detail-body .entry-actions button{min-height:44px}}
+@media(max-width:600px){#detail-entry-actions :is(button,a){min-height:44px}}
 
 /* Accessible mobile chapter picker. Desktop keeps its persistent reading rail. */
 .grammar-toc-toggle{display:none}
@@ -233,6 +236,7 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 
 /* Homophones use the dictionary's full reading column, including on phones. */
 .sense-link{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;width:100%;background:var(--surface);color:var(--green);padding:12px 14px;margin:12px 0;text-align:left;font-weight:600;line-height:1.45}
+#detail-body .sense-link{width:fit-content;max-width:100%}
 .sense-link small,.sense-block small{margin-left:auto;color:var(--muted);font-weight:400}
 .sense-reading{font:normal 1.1em/1.45 'Gentium Plus',Georgia,serif;overflow-wrap:anywhere}
 .sense-overview{max-width:780px;margin:16px auto 40px}
