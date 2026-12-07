@@ -1296,17 +1296,8 @@ public final class KeyboardTest extends Instrumentation {
         setup.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         getTargetContext().startActivity(setup);
         launcherControl("使用教程", false, false);
-        SystemClock.sleep(600);
-        captureFrame("setup-top.png");
-        launcherControl("模糊音设置", false, false);
-        SystemClock.sleep(600);
-        captureFrame("setup-options.png");
-        launcherControl("in / ing", false, false);
-        SystemClock.sleep(600);
-        captureFrame("setup-lookup.png");
-        launcherControl("查看个人词库", false, false);
-        SystemClock.sleep(600);
-        captureFrame("setup-personal.png");
+        android.util.Log.i("GuideMovie", "ready");
+        SystemClock.sleep(2400);
         launcherControl("使用教程", false, true);
         for (int step = 1; step <= 11; step++) {
             launcherControl(step + "/11", true, false);
@@ -1315,11 +1306,24 @@ public final class KeyboardTest extends Instrumentation {
                     waitForNode("隐藏键盘", false);
                     awaitKeyboardAtRest();
                     break;
-                case 4: waitSelectedControl("拼音"); break;
-                case 5: waitForNode("打汉语出土家语", false); break;
+                case 4:
+                    waitSelectedControl("拼音");
+                    SystemClock.sleep(2200);
+                    type("bizika");
+                    SystemClock.sleep(1000);
+                    Card first = visibleForm("bízīkǎ");
+                    tap(first.bounds.centerX(), first.bounds.centerY());
+                    break;
+                case 5:
+                    waitForNode("打汉语出土家语", false);
+                    SystemClock.sleep(800);
+                    tapControl("打汉语出土家语");
+                    SystemClock.sleep(650);
+                    tapControl("打汉语出土家语");
+                    break;
                 case 6:
                     waitForNode("输出音标", false);
-                    captureFrame("guide-output.png");
+                    SystemClock.sleep(2000);
                     tapControl("输出音标");
                     break;
                 case 7:
@@ -1327,9 +1331,22 @@ public final class KeyboardTest extends Instrumentation {
                     SystemClock.sleep(600);
                     captureFrame("guide-fuzzy.png");
                     break;
-                case 8: waitSelectedControl("手写"); break;
-                case 9: waitSelectedControl("音标"); break;
-                case 10: waitForNode("北部", false); waitForNode("南部", false); break;
+                case 8:
+                    waitSelectedControl("手写");
+                    drawThree(waitForNode("汉字手写区", false));
+                    break;
+                case 9:
+                    waitSelectedControl("音标");
+                    tapControl("m");
+                    SystemClock.sleep(900);
+                    tapControl("退格");
+                    break;
+                case 10:
+                    waitForNode("南部", false);
+                    tapControl("南部");
+                    SystemClock.sleep(800);
+                    tapControl("南部");
+                    break;
                 case 11:
                     waitSelectedControl("拼音");
                     type("bizika");
@@ -1341,16 +1358,11 @@ public final class KeyboardTest extends Instrumentation {
                     break;
                 default: break;
             }
+            SystemClock.sleep(step == 11 ? 4500 : 3200);
             launcherControl(step == 11 ? "完成" : "下一步", false, true);
         }
-        ui.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK);
-        launcherControl("使用教程", false, true);
-        launcherControl("跳过", false, true);
-        launcherControl("拼音互转", false, true);
-        waitForReaderText("输入格式");
-        waitForReaderText("转换结果");
-        waitForReaderText("复制结果");
-        captureFrame("guide-converter.png");
+        SystemClock.sleep(700);
+        android.util.Log.i("GuideMovie", "finished");
     }
 
     private void testChineseInputSettings() {
