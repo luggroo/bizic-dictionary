@@ -37,6 +37,7 @@ public final class LearningActivity extends Activity {
     static final String EXTRA_READER_DARK = "biz.tujia.ime.READER_DARK";
     static final String EXTRA_DICTIONARY_ENTRY_ID = "biz.tujia.ime.DICTIONARY_ENTRY_ID";
     private static final int FIRST_DISCLOSURE = 1;
+    private static final int ENABLE_KEYBOARD = 2;
     private static final String DISCLOSURE_OPEN = "learning.disclosure.open";
     private static final String HISTORY = "learning.web.history";
     private static final String READER_PREFERENCES = "reader_disclosure";
@@ -94,6 +95,15 @@ public final class LearningActivity extends Activity {
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == ENABLE_KEYBOARD) {
+            if (ImeStatus.read(this).enabled) {
+                withReaderAppearance((dark, english) -> startActivity(new Intent(this, SetupActivity.class)
+                        .putExtra(SetupActivity.FROM_ACADEMY_INTRO, true)
+                        .putExtra(EXTRA_READER_DARK, dark)
+                        .putExtra(EXTRA_READER_EN, english)));
+            }
+            return;
+        }
         if (request != FIRST_DISCLOSURE) return;
         if (result != RESULT_OK) {
             finish();
@@ -103,12 +113,6 @@ public final class LearningActivity extends Activity {
         // writes the separate diagnostics or personal dictionary preferences.
         getSharedPreferences(READER_PREFERENCES, MODE_PRIVATE).edit().putBoolean(ACKNOWLEDGED, true).apply();
         if (browser == null) showReader(null);
-        if (!getIntent().hasExtra(EXTRA_DICTIONARY_ENTRY_ID)) {
-            startActivity(new Intent(this, SetupActivity.class)
-                    .putExtra(SetupActivity.FROM_ACADEMY_INTRO, true)
-                    .putExtra(EXTRA_READER_DARK, systemDark())
-                    .putExtra(EXTRA_READER_EN, ReaderLanguage.english(this)));
-        }
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -200,7 +204,7 @@ public final class LearningActivity extends Activity {
 
     void enableKeyboard() {
         try {
-            startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
+            startActivityForResult(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS), ENABLE_KEYBOARD);
         } catch (ActivityNotFoundException | SecurityException unavailable) {
             Toast.makeText(this, R.string.ime_settings_unavailable, Toast.LENGTH_LONG).show();
         }

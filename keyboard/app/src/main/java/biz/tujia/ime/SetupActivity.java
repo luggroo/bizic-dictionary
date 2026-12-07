@@ -87,6 +87,7 @@ public final class SetupActivity extends Activity {
     private boolean refreshingIpa;
     private static final int FIRST_DISCLOSURE = 1;
     private boolean waitingForDisclosure;
+    private boolean academyGuidePending;
 
     @Override public void onCreate(Bundle state) {
         boolean systemDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
@@ -101,6 +102,8 @@ public final class SetupActivity extends Activity {
                     .putExtra(PrivacyActivity.FIRST_LAUNCH, true), FIRST_DISCLOSURE);
             return;
         }
+        academyGuidePending = state == null ? getIntent().getBooleanExtra(FROM_ACADEMY_INTRO, false)
+                : state.getBoolean("academy_guide_pending");
         strings = this;
         if (getIntent().hasExtra("biz.tujia.ime.READER_EN")) {
             Configuration language = new Configuration(getResources().getConfiguration());
@@ -556,6 +559,7 @@ public final class SetupActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putBoolean("academy_guide_pending", academyGuidePending);
         if (guide != null) guide.save(out);
     }
 
@@ -595,8 +599,10 @@ public final class SetupActivity extends Activity {
         super.onWindowFocusChanged(focus);
         if (!focus || waitingForDisclosure || guide == null) return;
         refresh();
-        boolean intro = getIntent().getBooleanExtra(FROM_ACADEMY_INTRO, false);
-        if (BuildConfig.KEYBOARD_ONLY || intro) {
+        if (academyGuidePending) {
+            academyGuidePending = false;
+            guide.start();
+        } else if (BuildConfig.KEYBOARD_ONLY) {
             android.content.SharedPreferences prefs = getSharedPreferences("keyboard_onboarding", MODE_PRIVATE);
             if (!prefs.getBoolean(GUIDE_SEEN, false)) {
                 prefs.edit().putBoolean(GUIDE_SEEN, true).apply();

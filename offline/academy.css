@@ -239,9 +239,22 @@ html[data-edition] #academy-home .academy-ime-card {
   border-radius:12px; background:var(--ime-fill, transparent); color:var(--academy-ink);
 }
 .academy-ime-card[data-state="enabled"] { --ime-fill:#fff3ce; --ime-action:#83561f; }
-.academy-ime-card[data-state="disabled"] { --ime-fill:#fce8e6; --ime-action:#9f3228; }
+.academy-ime-card[data-state="disabled"] { --ime-fill:var(--academy-surface); --ime-action:var(--academy-accent); }
 html[data-theme="dark"] .academy-ime-card[data-state="enabled"] { --ime-fill:#42371e; --ime-action:#eac48f; }
-html[data-theme="dark"] .academy-ime-card[data-state="disabled"] { --ime-fill:#472b2a; --ime-action:#ffb4aa; }
+html[data-edition] #academy-home .academy-ime-card[hidden],
+html[data-edition] #academy-home .academy-ime-card [hidden] { display:none; }
+html[data-edition] #academy-home .academy-ime-card[data-state="disabled"] {
+  padding:10px 14px 4px; border:1px solid var(--academy-line); align-items:flex-start;
+}
+.academy-ime-message { flex:1 1 7em; min-width:0; }
+.academy-ime-card[data-state="disabled"] .academy-ime-message { flex-basis:calc(100% - 36px); }
+html[data-edition] .academy-ime-card[data-state="disabled"] #academy-ime-status { font-size:16px; font-weight:600; }
+html[data-edition] #academy-home .academy-ime-intro { margin:3px 0 0; font-size:15px; line-height:1.45; color:var(--academy-muted); }
+html[data-edition] #academy-home #academy-ime-later {
+  min-width:44px; min-height:44px; margin-left:auto; padding:3px 10px;
+  border:0; background:transparent; color:var(--academy-muted); font:inherit; font-size:14px;
+}
+html[data-edition] #academy-home .academy-ime-card[data-state="disabled"] #academy-ime-action { padding-inline:12px; }
 .academy-ime-icon { display:block; flex:none; width:28px; height:28px; margin-right:8px; }
 html[data-edition] #academy-ime-status { flex:1 1 7em; min-width:0; margin:0; color:inherit; font-size:15px; line-height:1.45; overflow-wrap:break-word; }
 html[data-edition] .academy-ime-card[data-state="selected"] #academy-ime-status { color:#356746; font-size:14px; }

@@ -70,6 +70,8 @@ LABELS = {
     'query': ('词形、汉语或英语', 'Word, Chinese or English'), 'scope': ('搜索范围', 'Search scope'),
     'search': ('搜索', 'Search'), 'words_search': ('搜词典', 'Dictionary search'), 'global_search': ('搜全站', 'Search all'),
     'ime': ('土家语输入法', 'Tujia Keyboard'), 'keyboard_settings': ('输入法设置', 'Keyboard settings'),
+    'keyboard_intro': ('跟着教程启用键盘，再用拼音打出第一个土家语词。', 'Enable the keyboard, then follow the tutorial to type your first Tujia word using pinyin.'),
+    'keyboard_later': ('暂时不用', 'Not now'),
     'settings': ('设置', 'Settings'), 'language': ('界面语言', 'Interface language'), 'privacy': ('隐私说明', 'Privacy'),
     'appearance': ('外观', 'Appearance'), 'system': ('跟随系统', 'System'), 'light': ('浅色', 'Light'),
     'dark': ('深色', 'Dark'), 'spelling': ('拼写与记音', 'Spelling and notation'),

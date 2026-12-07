@@ -21,7 +21,11 @@
   </div>
   <section class="academy-ime-card" aria-label="{{ime}}">
     <img class="academy-ime-icon" src="tujia-keyboard.svg" width="28" height="28" alt="">
-    <p id="academy-ime-status" aria-live="polite">[[ime]]</p>
+    <div class="academy-ime-message">
+      <p id="academy-ime-status" aria-live="polite">[[ime]]</p>
+      <p class="academy-ime-intro" hidden>[[keyboard_intro]]</p>
+    </div>
+    <button type="button" id="academy-ime-later" hidden>[[keyboard_later]]</button>
     <a id="academy-ime-action" href="/_app/keyboard">[[keyboard_settings]]</a>
     <a href="/_app/keyboard" class="academy-ime-manage">[[settings]]</a>
   </section>

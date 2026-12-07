@@ -38,7 +38,7 @@
     UI_TRANSLATIONS[node.dataset.uiSource] = node.dataset.uiEnglish;
   }
   const imeLabels = {
-    disabled: ['土家语键盘尚未启用', 'Tujia keyboard is not enabled', '去启用', 'Enable'],
+    disabled: ['需要土家语输入法吗？', 'Would you like to use the Tujia keyboard?', '去启用', 'Enable'],
     enabled: ['土家语键盘尚未选中', 'Tujia keyboard is not selected', '选择键盘', 'Choose keyboard'],
     selected: ['已正确选择土家语键盘', 'Tujia keyboard is selected', '切换', 'Switch']
   };
@@ -149,18 +149,36 @@
     Array.from(themeField.options).forEach((option, i) => { if (option.textContent !== labels[i]) option.textContent = labels[i]; });
   }
 
+  const imeLaterKey = 'bizic-reader-keyboard-not-now';
+  let imeDeferred = false;
+  try { imeDeferred = localStorage.getItem(imeLaterKey) === '1'; } catch {}
   let imeState, requestNumber = 0;
   function drawIME() {
     const status = document.getElementById('academy-ime-status');
     const action = document.getElementById('academy-ime-action');
     if (!status || !action || !imeState) return;
     const state = imeState.selected ? 'selected' : imeState.enabled ? 'enabled' : 'disabled';
-    status.parentElement.dataset.state = state;
+    const card = status.closest('.academy-ime-card');
+    const offer = state === 'disabled';
+    card.dataset.state = state;
+    card.hidden = offer && imeDeferred;
+    card.querySelector('.academy-ime-intro').hidden = !offer;
+    card.querySelector('#academy-ime-later').hidden = !offer;
+    card.querySelector('.academy-ime-manage').hidden = offer;
     const labels = imeLabels[state];
     caption(status, labels[0], labels[1]);
     caption(action, labels[2], labels[3]);
     action.href = state === 'disabled' ? '/_app/keyboard/enable' : '/_app/keyboard/switch';
   }
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#academy-ime-later')) return;
+    imeDeferred = true;
+    try { localStorage.setItem(imeLaterKey, '1'); } catch {}
+    drawIME();
+    const search = document.getElementById('academy-name');
+    search.tabIndex = -1;
+    search.focus();
+  });
   function readIME() {
     if (!document.getElementById('academy-home')) return;
     const request = ++requestNumber;
