@@ -140,7 +140,7 @@ const equal=(a,b,label)=>{assert.equal(JSON.stringify(a),JSON.stringify(b),label
 for(let i=0;i<fullWords.length;i++){
  const a=fullWords[i],b=core.words[i];equal(a.id,b.id,'record order');
  const c=compact.data.words[i];equal(c.id,a.id,'compact record order');
- const {_entryNotes,_translations,...entry}=read('entries/'+a.id);
+ const {_reader,_entryNotes,_translations,...entry}=read('entries/'+a.id);
  equal(entry,a,a.id+' standalone entry preserves every source field');
  equal(baseline.editorialNotesHTML(a),compact.wordEntryNotesHTML({...c,...entry,_entryNotes}),a.id+' standalone entry preserves all annotations');
  for(const [zh,en]of Object.entries(_translations)){

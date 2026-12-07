@@ -100,7 +100,8 @@ async function loadWordEvidence(word){
  if(original?.id!==word.id||!Array.isArray(original.attestations)){fastChunks.delete(name);throw Error('Invalid word '+word.id);}
  Object.assign(UI_TRANSLATIONS,original._translations||{});
  // Keep object identity so history, dialect filters and WeakMap caches remain valid.
- Object.assign(word,original);delete word._chunk;delete word._entry;return word;
+ const {_reader,...evidence}=original;
+ Object.assign(word,evidence);delete word._chunk;delete word._entry;return word;
 }
 async function loadAllWordEvidence(words){
  if(!words){

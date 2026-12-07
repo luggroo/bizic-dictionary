@@ -164,6 +164,34 @@ async function screenshot(page, name) {
   screenshots.push(file);
 }
 
+async function compareSharedEntry(context, sidebar, base) {
+  const shared = await context.newPage(), requested = [];
+  shared.on('request', request => requested.push(request.url()));
+  try {
+    await Promise.all([
+      sidebar.goto(base + '?id=w2087#words'),
+      shared.goto(base + 'entry/?id=w2087')
+    ]);
+    await ready(sidebar, 'w2087');
+    await sidebar.waitForFunction(() => !wordIndexPartial());
+    await shared.locator('.entry-heading').waitFor();
+    for (const mode of ['accent', 'ye']) {
+      for (const page of [sidebar, shared]) {
+        await page.locator('#detail-spelling-control select').selectOption(mode);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+      assert.equal(await shared.locator('#detail-body').innerHTML(), await sidebar.locator('#detail-body').innerHTML(), 'complete shared entry markup in ' + mode);
+      assert.equal(await shared.locator('#detail-spelling-control').innerHTML(), await sidebar.locator('#detail-spelling-control').innerHTML());
+    }
+    assert.deepEqual(requested.filter(url => url.includes('/prepared/')).map(url => new URL(url).pathname), [mount + 'prepared/entries/w2087.json.gz']);
+    assert(await shared.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await shared.locator('#entry-return').click();
+    await shared.waitForURL(url => url.hash === '#words' && url.pathname === mount);
+  } finally {
+    await shared.close();
+  }
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const base = await serve();
@@ -181,6 +209,7 @@ async function main() {
       if (message.type() === 'error') errors.push({ device: device.name, type: 'console', message: message.text(), location: message.location() });
     });
     page.on('response', response => collectHTTPFailure(response, device.name, base));
+    await compareSharedEntry(context, page, base);
     for (const entry of entries) {
       await page.goto(base + '?id=' + entry.id + '#words?q=' + encodeURIComponent(entry.query));
       await ready(page, entry.canonical);

@@ -178,7 +178,7 @@ function wordEntryCopy(w){
  const form=document.querySelector('#detail-body .word-entry-form');
  const readings=[...form.querySelectorAll('dt')].map(dt=>dt.textContent+' '+dt.nextElementSibling.innerText);
  return [[form.querySelector('h1').textContent,form.querySelector('.entry-main-ipa')?.textContent].filter(Boolean).join(' '),wordVarietyInfo(w).label,w.zh,w.en,...readings,
-  'https://tujia.biz/?id='+encodeURIComponent(w.id)+'#words'].filter(Boolean).join('\n');
+  'https://tujia.biz/'+wordSharePath(w.id)].filter(Boolean).join('\n');
 }
 function wordEntryNotesHTML(w){
  if(!w._entryNotes)return typeof editorialNotesHTML==='function'?editorialNotesHTML(w):'';

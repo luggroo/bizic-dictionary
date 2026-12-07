@@ -1,10 +1,39 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>土家语词条 · 毕兹学堂</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#352e29;font:1rem/1.6 system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:clamp(1.1rem,5vw,3rem)}header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2.5rem}a{color:#993727;text-underline-offset:.22em}article{border-top:2px solid #a04331;padding-top:1rem;overflow-wrap:anywhere}h1{font:600 clamp(2rem,7vw,3.3rem)/1.15 Georgia,serif;margin:.4rem 0 1rem}h2{font-size:1rem;margin:1.6rem 0 .35rem}p{margin:.25rem 0 .6rem}dt,small{color:#6e5d53}dl{margin:0}dt{font-size:.85rem}dd{margin:0 0 .65rem}details{border-top:1px solid #d8cfc5;padding:.8rem 0;margin-top:1.5rem}li{margin:.4rem 0}button{font:inherit;padding:.4em 1em}
-</style>
-<script defer src="../hosted-data.js"></script><script defer src="../vendor/pako_inflate.min.js"></script><script defer src="entry.js"></script>
-</head><body><main><header><strong>毕兹学堂</strong><a href="../#words">返回词汇检索</a></header>
-<article aria-live="polite"><p>正在读取词条…</p></article></main></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>土家语词条 · 毕兹学堂</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui-language.css">
+  <link rel="stylesheet" href="taste.css">
+  <link rel="stylesheet" href="entry/entry.css">
+</head>
+<body data-entry-page>
+  <!-- Shared reader shell is taken from the site's word detail dialog at build time. -->
+  <template id="shared-reader-shell"></template>
+  <footer><a id="entry-return" href="./#words" data-ui-english="Return to dictionary search">返回词汇检索</a></footer>
+  <div id="toast" role="status"></div>
+  <script defer src="hosted-data.js"></script>
+  <script defer src="vendor/pako_inflate.min.js"></script>
+  <script defer src="ui-core-translations.js"></script>
+  <script defer src="ui-translations.js"></script>
+  <script defer src="notation-profiles.js"></script>
+  <script defer src="ipa-normalize.js"></script>
+  <script defer src="notation-ui.js"></script>
+  <script defer src="southern-notation.js"></script>
+  <script defer src="yubao.js"></script>
+  <script defer src="word-classes.js"></script>
+  <script defer src="word-class-ui.js"></script>
+  <script defer src="homophone-groups.js"></script>
+  <script defer src="homophones.js"></script>
+  <script defer src="entry-pronunciations.js"></script>
+  <script defer src="word-entry.js"></script>
+  <script defer src="typography.js"></script>
+  <script defer src="ui-language.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="entry/entry.js"></script>
+</body>
+</html>
