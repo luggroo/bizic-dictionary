@@ -95,7 +95,7 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
 .word-card .word-ipa+.word-card-title{margin-top:8px}
 .entry-heading,.entry-gloss{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
 #detail-body .entry-heading .entry-main-ipa{display:inline;margin:0;font-size:20px;color:var(--muted);font-weight:400;overflow-wrap:anywhere;min-width:0}
-.entry-heading .variety-pill{margin-left:auto;border:0;font-size:11px;padding:3px 8px}
+.entry-heading .variety-pill{border:0;font-size:11px;padding:3px 8px}
 #detail-body .word-entry-form h1.word{font-size:36px;line-height:1.3;margin:0;min-width:0;overflow-wrap:anywhere}
 .word-entry-definition{margin-top:6px}
 #detail-body .word-entry-definition h2{margin:0;font-size:21px;line-height:1.5}
