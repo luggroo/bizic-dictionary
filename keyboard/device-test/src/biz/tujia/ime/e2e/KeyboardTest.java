@@ -391,7 +391,7 @@ public final class KeyboardTest extends Instrumentation {
         if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
         press("更多设置");
         boolean english = englishSettings();
-        launcherControl(english ? "IPA completion dictionaries" : "音标补全词库", false, false);
+        launcherControl(english ? "IPA mode · Completion dictionaries" : "音标模式 · 补全词库", false, false);
         // Older Android versions expose the heading before its switch rows enter the viewport.
         AccessibilityNodeInfo window = ui.getRootInActiveWindow();
         if (window != null) {
