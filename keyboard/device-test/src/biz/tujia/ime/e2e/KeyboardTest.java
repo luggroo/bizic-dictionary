@@ -1322,7 +1322,7 @@ public final class KeyboardTest extends Instrumentation {
                 case 2:
                     waitSelectedControl("拼音");
                     awaitKeyboardAtRest();
-                    verifyTrialAboveGuide();
+                    verifyTrialBesideGuide();
                     break;
                 case 3:
                     waitForNode("输出音标", false);
@@ -1377,14 +1377,14 @@ public final class KeyboardTest extends Instrumentation {
         captureFrame("guide-converter.png");
     }
 
-    private void verifyTrialAboveGuide() {
+    private void verifyTrialBesideGuide() {
         AccessibilityNodeInfo window = ui.getRootInActiveWindow();
         if (window == null) throw new AssertionError("Missing setup activity window");
         try {
             Rect trial = setupViewBounds(window, "trial_editor");
             Rect guide = setupViewBounds(window, "guide_panel");
             int minimum = Math.round(48 * getTargetContext().getResources().getDisplayMetrics().density);
-            if (trial.height() < minimum || trial.bottom > guide.top) {
+            if (trial.height() < minimum || Rect.intersects(trial, guide)) {
                 throw new AssertionError("Obscured trial field: " + trial + ", guide: " + guide);
             }
         } finally { window.recycle(); }

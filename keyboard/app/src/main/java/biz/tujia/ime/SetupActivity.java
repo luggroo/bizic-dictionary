@@ -110,8 +110,7 @@ public final class SetupActivity extends Activity {
         cardSurface = dark ? 0xff3b2725 : 0xfffae9df;
         fieldSurface = dark ? 0xff302a29 : 0xfffff1e8;
         fieldBorder = dark ? 0xff806661 : 0xffddc5b7;
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
         root.setBackgroundColor(surface);
         scroll = new ScrollView(this);
         scroll.setBackgroundColor(surface);
@@ -144,7 +143,7 @@ public final class SetupActivity extends Activity {
         // The system keyboard opens when the reader explicitly taps the trial editor.
         body.setFocusableInTouchMode(true);
         scroll.addView(body);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        root.addView(scroll, new android.widget.FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
 
         Button back = action(strings.getString(R.string.setup_back_button), false, v -> finish());
@@ -174,7 +173,15 @@ public final class SetupActivity extends Activity {
         imeCard.addView(select, new LinearLayout.LayoutParams(-2, -2));
 
         LinearLayout editor = section(body, 24);
-        trial = new EditText(this);
+        trial = new EditText(this) {
+            @Override public boolean onPrivateIMECommand(String action, Bundle data) {
+                if (KeyboardGuide.COMMAND.equals(action) && guide != null && data != null) {
+                    guide.keyboardTarget(data.getString("step"), data.getParcelable("target"));
+                    return true;
+                }
+                return super.onPrivateIMECommand(action, data);
+            }
+        };
         trial.setId(R.id.trial_editor);
         SettingsText.OPTION.apply(trial);
         trial.setTextColor(INK);
@@ -255,7 +262,7 @@ public final class SetupActivity extends Activity {
         ipaNorth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_north), IpaKeyboard.NORTH);
         ipaSouth = ipaDialectOption(ipaOptions, strings.getString(R.string.setup_south), IpaKeyboard.SOUTH);
 
-        guide = new KeyboardGuide(root, strings, trial, enable, select, keyboard, dark, lookup, () -> {
+        guide = new KeyboardGuide(root, scroll, strings, trial, enable, select, keyboard, dark, lookup, () -> {
             if (getIntent().getBooleanExtra(FROM_ACADEMY_INTRO, false)) finish();
         });
         scroll.addOnLayoutChangeListener((view, l, t, r, b, oldL, oldT, oldR, oldB) -> {

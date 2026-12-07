@@ -21,7 +21,7 @@ import android.widget.TextView;
 final class KeyboardGuide {
     enum Step { ENABLE, SELECT, TRIAL, PINYIN, OUTPUT, DETAIL, HAND, IPA, DIALECTS, LOOKUP, FUZZY }
     static final String COMMAND = "biz.tujia.ime.GUIDE";
-    private final ScrollView bar;
+    private final GuidePopover bar;
     private final Context strings;
     private final String imeLabel;
     private final View enable, select;
@@ -34,7 +34,7 @@ final class KeyboardGuide {
     private int index = -1;
     private int firstStep;
 
-    KeyboardGuide(LinearLayout root, Context strings, EditText trial, View enable, View select,
+    KeyboardGuide(android.widget.FrameLayout root, ScrollView page, Context strings, EditText trial, View enable, View select,
                   InputMethodManager keyboard, boolean dark, View lookup, Runnable onClose) {
         this.strings = strings;
         imeLabel = ImeStatus.systemLabel(root.getContext());
@@ -45,28 +45,17 @@ final class KeyboardGuide {
         this.lookup = lookup;
         this.onClose = onClose;
         Context context = root.getContext();
-        bar = new ScrollView(context) {
-            @Override protected void onMeasure(int widthSpec, int heightSpec) {
-                int limit = MeasureSpec.getSize(heightSpec) / 2;
-                super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(limit, MeasureSpec.AT_MOST));
-            }
-        };
-        bar.setId(R.id.guide_panel);
-        bar.setFocusable(false);
+        int fill = dark ? 0xff263e61 : 0xffe6efff;
+        bar = new GuidePopover(root, page, fill);
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         bar.addView(content);
         int pad = (int) (12 * root.getResources().getDisplayMetrics().density);
         content.setPadding(pad, pad, pad, pad / 2);
         android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
-        background.setColor(dark ? 0xff263e61 : 0xffe6efff);
+        background.setColor(fill);
         background.setCornerRadius(16 * root.getResources().getDisplayMetrics().density);
         bar.setBackground(background);
-        bar.setElevation(12 * root.getResources().getDisplayMetrics().density);
-        bar.setVisibility(View.GONE);
-        LinearLayout.LayoutParams placement = new LinearLayout.LayoutParams(-1, -2);
-        placement.setMargins(pad, pad, pad, pad);
-        root.addView(bar, placement);
         instruction = new TextView(context);
         SettingsText.OPTION.apply(instruction);
         instruction.setTextColor(dark ? 0xffffffff : 0xff18345c);
@@ -143,8 +132,17 @@ final class KeyboardGuide {
                 : step == Step.FUZZY ? lookup : trial;
         if (!target.isShown()) return;
         Rect region = new Rect(0, 0, target.getWidth(), target.getHeight());
-        if (step == Step.FUZZY) region.bottom = Math.min(region.bottom, ((View)bar.getParent()).getHeight() - bar.getHeight());
+        if (step == Step.FUZZY) {
+            int room = bar.getHeight() + Math.round(24 * trial.getResources().getDisplayMetrics().density);
+            region.top = -room;
+            region.bottom = Math.min(region.bottom, Math.max(1, ((View)bar.getParent()).getHeight() - room));
+        }
         target.requestRectangleOnScreen(region, true);
+    }
+
+    void keyboardTarget(String step, Rect rect) {
+        if (index >= 0 && Step.values()[index].name().equals(step) && rect != null)
+            bar.keyboardTarget(rect);
     }
 
     void save(Bundle out) {
@@ -167,7 +165,7 @@ final class KeyboardGuide {
         index = position >= 0 && position < Step.values().length ? position : -1;
         trial.setPrivateImeOptions(index < 0 ? null : COMMAND + "/" + Step.values()[index].name());
         if (index < 0) {
-            bar.setVisibility(View.GONE);
+            bar.dismiss();
             send("");
             if (originalText != null) {
                 trial.setText(originalText);
@@ -179,11 +177,14 @@ final class KeyboardGuide {
             return;
         }
         Step step = Step.values()[index];
-        bar.scrollTo(0, 0);
+        View anchor = step == Step.ENABLE ? enable : step == Step.SELECT ? select
+                : step == Step.FUZZY ? lookup.findViewWithTag("guide-lookup") : trial;
+        boolean keyboardTarget = step == Step.OUTPUT || step == Step.DETAIL || step == Step.HAND
+                || step == Step.IPA || step == Step.DIALECTS;
+        bar.pointAt(anchor, step == Step.ENABLE || step == Step.SELECT, keyboardTarget);
         String[] steps = strings.getResources().getStringArray(R.array.keyboard_guide);
         int count = Step.values().length - firstStep - (Handwriting.ENABLED ? 0 : 1);
         int number = index + 1 - firstStep - (!Handwriting.ENABLED && index > Step.HAND.ordinal() ? 1 : 0);
-        bar.setVisibility(View.VISIBLE);
         instruction.setText(number + "/" + count + "   " + steps[index].replace("%1$s", imeLabel));
         next.setText(strings.getText(step == Step.FUZZY ? R.string.setup_done : R.string.guide_next));
         String[] frames = strings.getResources().getStringArray(R.array.keyboard_guide_motion)[index].split("\\|");

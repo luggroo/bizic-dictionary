@@ -356,7 +356,12 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         View focus;
         if (panel) focus = morePanel.getChildAt(1);
         else if (step == KeyboardGuide.Step.DETAIL) focus = choices;
-        else focus = body;
+        else if (step == KeyboardGuide.Step.HAND || step == KeyboardGuide.Step.IPA) {
+            String label = step == KeyboardGuide.Step.HAND ? "汉字手写区" : "p";
+            ArrayList<View> matches = new ArrayList<>();
+            body.findViewsWithText(matches, label, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+            focus = matches.stream().filter(v -> label.equals(String.valueOf(v.getContentDescription()))).findFirst().orElse(body);
+        } else focus = body;
         if (step == KeyboardGuide.Step.PINYIN || step == KeyboardGuide.Step.LOOKUP) {
             int cue = guideCue;
             String example = step == KeyboardGuide.Step.LOOKUP ? "chifan" : "bizika";
@@ -376,6 +381,16 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         if (focus != null) focus.post(() -> {
             if (!focus.isShown()) return;
+            InputConnection connection = getCurrentInputConnection();
+            if (connection != null && guideEditor()) {
+                int[] screen = new int[2];
+                focus.getLocationOnScreen(screen);
+                android.os.Bundle payload = new android.os.Bundle();
+                payload.putString("step", step.name());
+                payload.putParcelable("target", new Rect(screen[0], screen[1], screen[0] + focus.getWidth(),
+                        screen[1] + focus.getHeight()));
+                connection.performPrivateCommand(KeyboardGuide.COMMAND, payload);
+            }
             focus.requestRectangleOnScreen(new Rect(0, 0, focus.getWidth(), Math.min(focus.getHeight(), dp(48))));
             KeyboardGuide.pulse(focus);
         });

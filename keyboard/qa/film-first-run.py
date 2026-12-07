@@ -25,6 +25,13 @@ def touch(n):
  x,y,r,b=box(n);shell('input','tap',str((x+r)//2),str((y+b)//2))
 def pic(name):
  (out/(name+'.png')).write_bytes(sp.check_output(['adb','exec-out','screencap','-p']))
+def anchored_to(button):
+ t=tree()
+ action=next(n for n in t.iter('node') if n.get('class')=='android.widget.Button' and n.get('text')==button)
+ panel=next(n for n in t.iter('node') if n.get('resource-id','').endswith(':id/guide_panel'))
+ a,b=box(action),box(panel)
+ assert 0<=b[1]-a[3]<=28 and b[0] < (a[0]+a[2])/2 < b[2],(a,b)
+ msg(f'{button} button {a}, nearby tooltip {b}')
 def sticky_notice(caption, filename):
  before=box(find(text=caption))
  shell('input','swipe','380','800','380','350','330')
@@ -50,7 +57,7 @@ def no_overlap(step,total):
  t=tree()
  def rect(id):return box(next(n for n in t.iter('node') if n.get('resource-id','').endswith(':id/'+id)))
  editor,guide=rect('trial_editor'),rect('guide_panel')
- assert editor[3]<=guide[1] and editor[3]-editor[1]>55,(editor,guide)
+ assert (editor[3]<=guide[1] or guide[3]<=editor[1]) and editor[3]-editor[1]>55,(editor,guide)
  msg(f'{step}/{total} editor {editor}, guide {guide}')
 def stop_movie():
  shell('pkill','-INT','screenrecord')
@@ -65,7 +72,7 @@ msg('Installed system display name: '+label)
 movie=sp.Popen(['adb','shell','screenrecord','--bit-rate','3200000','--time-limit','150','/sdcard/intro.mp4'])
 try:
  n=find(text='下一步');c=find(text='关闭教程');assert box(n)[2]<=box(c)[0]
- pic('first-launch-disabled');msg('Fresh keyboard installation: automatic step 1/10; Next left of Close')
+ anchored_to('去启用');pic('first-launch-disabled');msg('Fresh keyboard installation: automatic step 1/10; Next left of Close')
  sticky_notice('土家语键盘尚未启用','disabled-pinned')
  touch(find(text='去启用'))
  # The system uses the IME service label in both keyboard management and the picker.
@@ -84,7 +91,7 @@ try:
   except AssertionError:break
  assert pkg in shell('settings','get','secure','enabled_input_methods')
  shell('input','keyevent','KEYCODE_BACK')
- present(2,10);pic('enabled-not-selected')
+ present(2,10);anchored_to('选择键盘');pic('enabled-not-selected')
  sticky_notice('土家语键盘尚未选中','unselected-pinned')
  touch(find(text='选择键盘'));time.sleep(.8);touch(find(text=label))
  no_overlap(3,10);pic('trial-uncovered')
