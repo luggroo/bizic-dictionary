@@ -62,6 +62,16 @@ function wordLoanAccessibleSuffix(w){
  if(typeof modernChineseLoanAccessibleSuffix==='function')return modernChineseLoanAccessibleSuffix(w);
  const {scope}=wordLoanInfo(w);return scope?'，'+{whole:'可能整词借自汉语',component:'部分音节可能借自汉语',mixed:'部分词形可能借自汉语'}[scope]:'';
 }
+function synonymEntries(w,candidates){
+ const excluded=new Set([w.id,...(w.homophoneIds||[]),...(w.lexicalRelatedIds||[])]);
+ const zh=normalize(w.zh),en=normalize(w.en);
+ const results=[];
+ for(const other of candidates){
+  if(!excluded.has(other.id)&&((zh&&normalize(other.zh)===zh)||(en&&normalize(other.en)===en)))results.push(other);
+  if(results.length===10)break;
+ }
+ return results;
+}
 function wordForms(w){return [...(typeof reviewedSpelling==='function'?notationValues(w,'ye').flatMap(v=>[reviewedSpelling(w,v.text,'ye'),reviewedSpelling(w,accentForNotation(w,v),'accent')]):[]),...(isSouthernWord(w)?southernNotationValues(w).flatMap(v=>[v.accent,v.poj]):[]),...(w.forms||[w.term]),...Object.keys(NOTATION_LABELS).flatMap(k=>notationValues(w,k).map(x=>x.text)),...notationValues(w,'ye').map(v=>accentForNotation(w,v))]}
 function wordSearchText(w){return [...wordForms(w),w.zh,...(w.glosses||[w.en]),w.alt].join(' ')}
 function wordSourceGroups(w){
@@ -694,8 +704,7 @@ function wordRelations(w){
  if(wordIndexPartial())return '';
  const homophones=typeof Homophones!=='undefined'&&Homophones.links(w)?[]:(w.homophoneIds||[]).map(id=>W[id]).filter(Boolean);
  const lexicalRelations=(w.lexicalRelatedIds||[]).map(id=>W[id]).filter(Boolean);
- const otherSounds=new Set([...(w.homophoneIds||[]),...(w.lexicalRelatedIds||[])]);
- const related=D.words.filter(x=>x.id!==w.id&&!otherSounds.has(x.id)&&((w.zh&&normalize(x.zh)===normalize(w.zh))||(w.en&&normalize(x.en)===normalize(w.en)))).slice(0,10);
+ const related=synonymEntries(w,D.words);
  const entryLinks=items=>`<div class="stack">${items.map(x=>`<button data-open="${x.id}">${notationHeadHTML(x)} · ${E(wordVarietyInfo(x).label)} · ${E(x.zh||x.en)}</button>`).join('')}</div>`;
  return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<details><summary>同义词条</summary>${entryLinks(related)}</details>`:''}`;
 }
@@ -825,8 +834,14 @@ document.addEventListener('click',async e=>{
  if(b.dataset.results){setView(b.dataset.results,true);return}
  if(b.dataset.query){state.q=b.dataset.query;state.page=1;render();return}
  if(b.dataset.topic){setView('sources',false,{topic:b.dataset.topic});return}
+ if(b.dataset.senses&&sharedEntryPage){
+  location.assign(new URL('./'+viewHash({...DEFAULT_STATE,view:'words',senses:b.dataset.senses,senseOrigin:b.dataset.origin||''}),document.baseURI));return;
+ }
  if(b.dataset.senses){setView('words',true,{senses:b.dataset.senses,senseOrigin:b.dataset.origin||''});return}
  if(b.dataset.senseBack){setView('words',true);return}
+ if(b.dataset.open&&sharedEntryPage){
+  location.assign(new URL('entry/?id='+encodeURIComponent(b.dataset.open),document.baseURI));return;
+ }
  if(b.dataset.open){openDetail(b.dataset.open);return}
  if(b.dataset.page){state.page=Number(b.dataset.page);render();window.scrollTo({top:200,behavior:'instant'});return}
  if(b.dataset.sourceWords){setView('words',false,{sourceFilter:b.dataset.sourceWords});return}
@@ -845,11 +860,12 @@ document.addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(str);toast(w?'词条已复制':'引用已复制')}catch{toast(w?'复制失败，请手动复制':'复制不可用，请从原件链接获取出处')}
  }
 });
-$('#close').onclick=closeDetail;
+const sharedEntryPage=document.body.hasAttribute('data-entry-page');
+$('#close').onclick=sharedEntryPage?()=>location.assign($('#entry-return').href):closeDetail;
 $('#detail').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 $('#detail').addEventListener('close',()=>{$('#detail').querySelectorAll('audio').forEach(a=>a.pause())});
 document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
-initializePreparedData();
+if(!sharedEntryPage)initializePreparedData();
 
 document.addEventListener('change',e=>{
  if(!e.target.dataset.spellingDisplay)return;
@@ -865,6 +881,7 @@ document.addEventListener('change',e=>{
   spellingDisplay=e.target.value==='ye'?'ye':'accent';
   try{localStorage.setItem('tujia-north-spelling-v2',spellingDisplay)}catch{}
  }
+ if(sharedEntryPage){renderSharedEntry();return;}
  const id=currentDetail,isOpen=$('#detail').open;
  render();
  // Display preferences must not submit or discard an unfinished query.

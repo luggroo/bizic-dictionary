@@ -82,11 +82,42 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  aliasBuckets.forEach((bucket,i)=>write('entry-aliases-'+i,bucket));
  const translations=canonicalUI;
  const entryHash=crypto.createHash('sha256');
- data.words.forEach(w=>{
+ // Supply the sidebar renderer with just this headword and its linked labels.
+ // Index exact glosses once so preparing all synonym lists stays linear in practice.
+ const normalizeEntryText=vm.runInContext('normalize',ctx);
+ const sourceTitles=new Map([...core.sourceVariants,...core.sources].map(s=>[s.id,s.title]));
+ const positions=new Map(summaries.map((w,i)=>[w.id,i]));
+ const glossIndexes=['zh','en'].map(field=>{
+  const index=new Map();
+  summaries.forEach((w,i)=>{
+   const gloss=normalizeEntryText(w[field]);if(!gloss)return;
+   if(!index.has(gloss))index.set(gloss,[]);
+   index.get(gloss).push(i);
+  });
+  return index;
+ });
+ function readerContext(w,i){
+  const nearby=new Set(glossIndexes.flatMap((index,n)=>index.get(normalizeEntryText(n?w.en:w.zh))||[]));
+  const synonyms=ctx.synonymEntries(w,[...nearby].sort((a,b)=>a-b).map(j=>summaries[j]));
+  const ids=new Set([...(w.homophoneIds||[]),...(w.lexicalRelatedIds||[]),...synonyms.map(x=>x.id)]);
+  const links=[...ids].map(id=>positions.get(id)).filter(Number.isInteger).sort((a,b)=>a-b).map(j=>{
+   const {id,term,zh,en,_display,_ipa}=summaries[j];
+   return {id,term,zh,en,_display,_ipa,lexicalPrimaryVariety:ctx.wordVarietyInfo(summaries[j])};
+  });
+  const aliases={},sources={};
+  for(const id of new Set([...w.attestations,...(w.examples||[])].map(row=>row.source).filter(Boolean))){
+   const source=core.sourceAliases?.[id]||id;
+   if(source!==id)aliases[id]=source;
+   if(sourceTitles.has(source))sources[source]={title:sourceTitles.get(source)};
+  }
+  const {_display,_ipa,_loan,_classReview}=summaries[i];
+  return {head:{_display,_ipa,_loan,_classReview},links,aliases,sources};
+ }
+ data.words.forEach((w,i)=>{
   if(!/^[A-Za-z0-9_-]+$/.test(w.id))throw Error('Invalid entry ID: '+w.id);
   const {_search,_semantic,...entry}=w,notes=ctx.editorialNotesFor(w);
   const labels=notes.flatMap(n=>[n.kind,n.text,n.literalMeaning,n.originalMeaning]).filter(text=>translations[text]);
-  const payload={...entry,_entryNotes:notes,_translations:Object.fromEntries(labels.map(text=>[text,translations[text]]))};
+  const payload={...entry,_reader:readerContext(w,i),_entryNotes:notes,_translations:Object.fromEntries(labels.map(text=>[text,translations[text]]))};
   entryHash.update(JSON.stringify(payload));write('entries/'+w.id,payload);
  });
  const sourceWordCounts={};for(const w of coreWords)for(const id of w.sourceIds||[w.source])sourceWordCounts[id]=(sourceWordCounts[id]||0)+1;
@@ -131,6 +162,14 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
  html=html.replace('</head>',`<meta name="prepared-data-version" content="${version}"></head>`).replace('</body>',`<script id="site-assets" type="application/json">${json(assets)}</script><script id="site-bootstrap-data" type="application/json">${json(home)}</script></body>`);
  fs.writeFileSync(index,html);
+ const sharedPage=path.join(root,'entry/index.html');
+ if(fs.existsSync(sharedPage)){
+  const dialog=html.match(/<dialog id="detail"[^>]*>[\s\S]*?<\/dialog>/)[0]
+   .replace('<dialog ', '<dialog class="word-detail" open ').replace('aria-label="关闭详情"','aria-label="返回词汇检索"');
+  const shell=/<template id="shared-reader-shell"><\/template>|<dialog class="word-detail"[^>]*>[\s\S]*?<\/dialog>/;
+  const template=fs.readFileSync(sharedPage,'utf8').replace(/<meta name="prepared-data-version"[^>]*>/g,'').replace(shell,()=>dialog);
+  fs.writeFileSync(sharedPage,template.replace('</head>',`<meta name="prepared-data-version" content="${version}"></head>`));
+ }
  require('./build-readable-dictionary.cjs').buildReadableDictionary({root});
  mark('prepare-lazy-chunks');
  if(process.env.PREPARED_REFERENCE)fs.writeFileSync(process.env.PREPARED_REFERENCE,JSON.stringify(data));mark('write');

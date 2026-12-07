@@ -1,58 +1,59 @@
 'use strict';
-const article = document.querySelector('article');
-const id = new URLSearchParams(location.search).get('id');
-function add(parent, tag, value) {
- const element = document.createElement(tag);
- element.textContent = value;
- parent.appendChild(element);
- return element;
+
+const requestedEntry = new URLSearchParams(location.search).get('id');
+const validEntryId = id => typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id);
+const entryVersion = document.querySelector('meta[name="prepared-data-version"]')?.content;
+function entryResource(name) {
+ return fetch('prepared/' + name + '.json.gz' + (entryVersion ? '?v=' + entryVersion : ''));
 }
-async function readEntry(key) {
- if (!key || !/^[a-zA-Z0-9_-]+$/.test(key)) throw Error();
- let response = await fetch('../prepared/entries/' + key + '.json.gz');
+
+async function readSharedEntry(id) {
+ if (!validEntryId(id)) throw Error('Invalid entry ID');
+ let response = await entryResource('entries/' + id);
  if (response.status === 404) {
   let bucket = 0;
-  for (const character of key) bucket = (bucket * 31 + character.charCodeAt(0)) % 64;
-  const aliases = await preparedJSON(await fetch('../prepared/entry-aliases-' + bucket + '.json.gz'));
-  const canonical = aliases[key];
-  if (typeof canonical !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(canonical)) throw Error();
-  response = await fetch('../prepared/entries/' + canonical + '.json.gz');
+  for (const character of id) bucket = (bucket * 31 + character.charCodeAt(0)) % 64;
+  const aliases = await preparedJSON(await entryResource('entry-aliases-' + bucket));
+  id = aliases[id];
+  if (!validEntryId(id)) throw Error('Unknown entry ID');
+  response = await entryResource('entries/' + id);
  }
- return preparedJSON(response);
+ const record = await preparedJSON(response);
+ if (record.id !== id) throw Error('Mismatched entry ID');
+ return record;
 }
-async function show() {
+
+function renderSharedEntry() {
+ const word = W?.[currentDetail];
+ if (!word) return;
+ $('#detail-spelling-control').innerHTML = spellingSelector(word);
+ $('#detail-body').innerHTML = wordDetail(word);
+ document.body.dataset.documentTitle = notationHead(word) + ' · ' + (word.zh || word.en || '毕兹学堂').split(';')[0];
+ window.TujiaUI.refresh();
+}
+
+async function openSharedEntry() {
+ const body = $('#detail-body');
+ $('#detail-label').textContent = '词汇条目';
+ body.textContent = '正在载入条目…';
+ body.setAttribute('aria-busy', 'true');
  try {
-  const word = await readEntry(id);
-  article.replaceChildren();
-  add(article, 'small', [word.dialect, word.pos].filter(Boolean).join(' · '));
-  add(article, 'h1', word.term);
-  document.title = word.term + ' · 毕兹学堂';
-  add(article, 'h2', '释义');
-  if (word.zh) add(article, 'p', word.zh);
-  if (word.en) add(article, 'p', word.en).lang = 'en';
-  const forms = Object.entries({
-   '调号拼音': (word.notations?.ye || []).map(form => form.accent),
-   '叶氏拼音': (word.notations?.ye || []).map(form => form.text),
-   '国际音标': (word.notations?.ipa || []).map(form => '/' + form.text + '/'),
-   '汉字谐音': (word.attestations || []).map(row => row.dictionarySource?.readingHanzi)
-  });
-  const list = add(article, 'dl', '');
-  for (const [label, values] of forms) {
-   const unique = [...new Set(values.filter(Boolean))];
-   if (unique.length) { add(list, 'dt', label); add(list, 'dd', unique.join('、')); }
-  }
-  const records = (word.attestations || []).map(row =>
-   [row.collection, row.locator, row.term, row.zh].filter(Boolean).join(' · '));
-  if (records.length) {
-   const details = add(article, 'details', '');
-   add(details, 'summary', '查看出处');
-   const sources = add(details, 'ul', '');
-   for (const record of new Set(records)) add(sources, 'li', record);
-  }
- } catch {
-  article.replaceChildren();
-  add(article, 'p', '词条暂时无法读取。');
-  add(article, 'button', '重试').onclick = show;
+  const {_reader, ...word} = await readSharedEntry(requestedEntry);
+  Object.assign(word, _reader.head);
+  Object.assign(UI_TRANSLATIONS, word._translations);
+  D = {words: _reader.links, sourceAliases: _reader.aliases};
+  S = _reader.sources;
+  W = Object.fromEntries([...D.words, word].map(item => [item.id, item]));
+  C = {}; R = {};
+  currentDetail = word.id;
+  renderSharedEntry();
+ } catch (error) {
+  console.error('Shared entry could not be opened', error);
+  body.innerHTML = '<p data-ui-english="This entry could not be loaded.">词条暂时无法读取。</p><button type="button">重试</button>';
+  body.querySelector('button').onclick = openSharedEntry;
+ } finally {
+  body.setAttribute('aria-busy', 'false');
  }
 }
-show();
+
+openSharedEntry();

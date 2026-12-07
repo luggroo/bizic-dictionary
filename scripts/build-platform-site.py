@@ -20,7 +20,8 @@ def finish(root):
         name = match.group(2)
         digest = hashlib.sha256((root / name).read_bytes()).hexdigest()[:16]
         return match.group(1) + name + '?v=' + digest + '"'
-    page.write_text(re.sub(r'(src="|href=")([^"?]+\.(?:js|css))(?:\?[^" ]*)?"', version, page.read_text()))
+    for page in (page, root / 'entry/index.html'):
+        page.write_text(re.sub(r'(src="|href=")([^"?]+\.(?:js|css))(?:\?[^" ]*)?"', version, page.read_text()))
     for name in ('build-localized-home', 'build-tab-pages', 'build-sitemaps'):
         run('node', SCRIPTS / (name + '.cjs'), root)
 
