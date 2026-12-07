@@ -4,6 +4,8 @@ const root=process.argv[2]||path.resolve(__dirname,'../site');
 const out=process.argv[3];
 const read=f=>fs.existsSync(root+'/'+f)?fs.readFileSync(root+'/'+f,'utf8'):zlib.gunzipSync(fs.readFileSync(root+'/'+f+'.gz')).toString('utf8');
 const D=JSON.parse(read('data.json'));Object.assign(D,JSON.parse(read('dictionary.json')));
+const preparedDictionary=fs.existsSync(path.join(root,'dictionary.json'));
+const wordIds=new Set(D.words.map(word=>word.id));
 const context={D,console,localStorage:{getItem(){return null}},document:{addEventListener(){}},E:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),state:{},pageHeader:()=>'',fetch:async f=>({ok:true,json:async()=>JSON.parse(read(f))})};
 vm.createContext(context);
 for(const f of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','southern-notation.js','yubao.js','notation-pairs.js','word-merge-groups.js','lexical-reviews.js','lexical-form-reviews.js','word-merge.js','comparison-merge.js'])vm.runInContext(read(f),context,{filename:f});
@@ -19,8 +21,13 @@ for(const f of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','sout
  assert.deepEqual(report['zhou-fx'].rimes.i.sort(),['ei','i']);
  for(const value of ['ɿ','ɨ','ɯ','ɤ','ɯe','ɯi'])assert(!Object.values(report['zhou-fx'].rimes).flat().includes(value),'FX contamination: '+value);
  assert.deepEqual(report['zhou-fx'].rimes.en,['en']);
- assert.equal(report['stedt-7fd6565400'].records,1004);
- assert.equal(report['stedt-610ab69a37'].records,1246);
+ for(const [source,record,rawCount] of [
+  ['stedt-7fd6565400','stedt-rn-229677',1004],
+  ['stedt-610ab69a37','stedt-rn-392976',1246]
+ ]){
+  assert.equal(wordIds.has(record),!preparedDictionary,record+' publication status');
+  assert.equal(report[source].records,rawCount-Number(preparedDictionary));
+ }
  assert.equal(report['stedt-24cc5bbb03'].records,151);
  assert.equal(report['yubao-60756'].records,2883);
  assert.equal(report['yubao-60757'].records,2008);
