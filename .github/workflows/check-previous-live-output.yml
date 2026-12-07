@@ -1,0 +1,13 @@
+name: Check previous live output behavior
+on:
+  push:
+    branches: [codex/check-previous-live-output]
+    paths: [.github/workflows/check-previous-live-output.yml]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    uses: ./.github/workflows/device-qa.yml
+    with:
+      api_level: '35'
+      suite: live-output

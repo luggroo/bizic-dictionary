@@ -22,20 +22,6 @@ final class KeyboardSettings {
         return context.getSharedPreferences(practice ? GUIDE_FILE : FILE, Context.MODE_PRIVATE);
     }
 
-    static void observeChanges(Context context, SharedPreferences.OnSharedPreferenceChangeListener listener, boolean observe) {
-        for (String file : new String[]{FILE, GUIDE_FILE}) {
-            SharedPreferences prefs = context.getSharedPreferences(file, Context.MODE_PRIVATE);
-            if (observe) prefs.registerOnSharedPreferenceChangeListener(listener);
-            else prefs.unregisterOnSharedPreferenceChangeListener(listener);
-        }
-    }
-
-    static boolean affectsOutput(String key) {
-        return key == null || TONE_MARKS.equals(key) || "typing_mode".equals(key)
-                || "typing_ipa".equals(key) || "mode".equals(key)
-                || "hand_output".equals(key) || "hand_as_han".equals(key);
-    }
-
     static void startPractice(Context context) {
         SharedPreferences.Editor copy = context.getSharedPreferences(GUIDE_FILE, Context.MODE_PRIVATE).edit().clear();
         for (java.util.Map.Entry<String, ?> item : preferences(context).getAll().entrySet()) {
