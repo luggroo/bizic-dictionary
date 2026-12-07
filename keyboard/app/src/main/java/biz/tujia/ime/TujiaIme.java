@@ -333,7 +333,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         int target = step == KeyboardGuide.Step.IPA || step == KeyboardGuide.Step.DIALECTS ? IPA
                 : step == KeyboardGuide.Step.HAND && Handwriting.ENABLED ? HAND : typingMode;
         if (mode != target) switchMode(target);
-        boolean panel = step == KeyboardGuide.Step.LOOKUP || step == KeyboardGuide.Step.OUTPUT
+        boolean panel = step == KeyboardGuide.Step.OUTPUT
                 || step == KeyboardGuide.Step.DIALECTS;
         int cue = ++guideCue;
         if (panel && morePanel == null) {
@@ -354,14 +354,17 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private void pointToGuideStep(KeyboardGuide.Step step, boolean panel) {
         if (panel && morePanel == null) return;
         View focus;
-        if (step == KeyboardGuide.Step.LOOKUP) focus = morePanel.findViewWithTag("guide-lookup");
-        else if (step == KeyboardGuide.Step.FUZZY) focus = morePanel.findViewWithTag("guide-fuzzy");
-        else if (panel) focus = morePanel.getChildAt(1);
+        if (panel) focus = morePanel.getChildAt(1);
         else if (step == KeyboardGuide.Step.DETAIL) focus = choices;
-        else focus = body;
-        if (step == KeyboardGuide.Step.PINYIN) {
+        else if (step == KeyboardGuide.Step.HAND || step == KeyboardGuide.Step.IPA) {
+            String label = step == KeyboardGuide.Step.HAND ? "汉字手写区" : "p";
+            ArrayList<View> matches = new ArrayList<>();
+            body.findViewsWithText(matches, label, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+            focus = matches.stream().filter(v -> label.equals(String.valueOf(v.getContentDescription()))).findFirst().orElse(body);
+        } else focus = body;
+        if (step == KeyboardGuide.Step.PINYIN || step == KeyboardGuide.Step.LOOKUP) {
             int cue = guideCue;
-            String example = "bizika";
+            String example = step == KeyboardGuide.Step.LOOKUP ? "chifan" : "bizika";
             for (int i = 0; i < example.length(); i++) {
                 String letter = example.substring(i, i + 1);
                 body.postDelayed(() -> {
@@ -374,9 +377,20 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                     }
                 }, 320L * i);
             }
+            return;
         }
         if (focus != null) focus.post(() -> {
             if (!focus.isShown()) return;
+            InputConnection connection = getCurrentInputConnection();
+            if (connection != null && guideEditor()) {
+                int[] screen = new int[2];
+                focus.getLocationOnScreen(screen);
+                android.os.Bundle payload = new android.os.Bundle();
+                payload.putString("step", step.name());
+                payload.putParcelable("target", new Rect(screen[0], screen[1], screen[0] + focus.getWidth(),
+                        screen[1] + focus.getHeight()));
+                connection.performPrivateCommand(KeyboardGuide.COMMAND, payload);
+            }
             focus.requestRectangleOnScreen(new Rect(0, 0, focus.getWidth(), Math.min(focus.getHeight(), dp(48))));
             KeyboardGuide.pulse(focus);
         });
@@ -666,12 +680,14 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             int columns = 4;
             int index = 0;
             for (OutputForm format : OutputForm.values()) {
-                if (index++ % columns == 0) outputs = menuRow(true);
+                if (index++ % columns == 0) outputs = outputMenuRow();
                 menuChoice(outputs, format.name, format.example, format == handFormat, () -> setHandOutput(format));
             }
         } else if (mode == IPA) {
-            menuCaption("音标补全词库 · 可多选，两项都不选即关闭");
-            LinearLayout dialects = menuRow(false);
+            menuCaption("仅音标模式 · 补全词库可多选，两项都关即停用补全");
+            LinearLayout dialects = column();
+            dialects.setPaddingRelative(dp(16), 0, dp(16), 0);
+            morePanel.addView(dialects, new LinearLayout.LayoutParams(-1, -2));
             ipaDialectChoice(dialects, "北部", IpaKeyboard.NORTH);
             ipaDialectChoice(dialects, "南部", IpaKeyboard.SOUTH);
         } else {
@@ -680,7 +696,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             LinearLayout outputs = null;
             int index = 0;
             for (OutputForm form : OutputForm.values()) {
-                if (index++ % columns == 0) outputs = menuRow(true);
+                if (index++ % columns == 0) outputs = outputMenuRow();
                 outputChoice(outputs, form);
             }
         }
@@ -749,7 +765,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         });
     }
 
-    private void ipaDialectChoice(LinearLayout row, String name, int flag) {
+    private void ipaDialectChoice(LinearLayout column, String name, int flag) {
         int selected = KeyboardSettings.ipaDialects(this);
         boolean checked = (selected & flag) != 0;
         android.widget.Switch choice = new android.widget.Switch(this);
@@ -766,12 +782,13 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             choice.setSelected(enabled);
             showIpaCandidates();
         });
-        row.addView(choice, weighted(1));
+        choice.setMinHeight(dp(48));
+        column.addView(choice, new LinearLayout.LayoutParams(-1, -2));
     }
 
-    private LinearLayout menuRow(boolean twoLines) {
+    private LinearLayout outputMenuRow() {
         LinearLayout r = row();
-        int height = Math.max(dp(50), textHeight(SettingsText.OPTION.sp) * (twoLines ? 2 : 1) + dp(12));
+        int height = Math.max(dp(50), textHeight(SettingsText.OPTION.sp) * 2 + dp(12));
         morePanel.addView(r, new LinearLayout.LayoutParams(-1, height));
         return r;
     }

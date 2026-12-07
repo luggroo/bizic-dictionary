@@ -24,6 +24,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class SpellingConverterActivity extends Activity {
+    static final String EXTRA_SOURCE = "biz.tujia.ime.CONVERTER_SOURCE";
+    // Match the source field limit in spelling-converter/ui.js before crossing the Activity boundary.
+    static String sourceText(CharSequence source) {
+        int end = Math.min(source.length(), 6000);
+        if (end < source.length() && end > 0 && Character.isHighSurrogate(source.charAt(end - 1))) end--;
+        return source.subSequence(0, end).toString();
+    }
+
     private static final String ROOT = "/spelling-converter/";
     private static final String PAGE = "https://" + LearningOrigin.HOST + ROOT + "index.html";
     private static final String ASSETS = "index.html|ui.css|rules.js|engine.js|ui.js|android.js";
@@ -114,6 +122,13 @@ public final class SpellingConverterActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setTextZoom(Math.round(100 * getResources().getConfiguration().fontScale));
         browser.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                String source = getIntent().getStringExtra(EXTRA_SOURCE);
+                if (view == browser && url.startsWith(PAGE + "?") && source != null && !source.isEmpty()) {
+                    view.evaluateJavascript("setTrialSource(" + org.json.JSONObject.quote(source) + ")", null);
+                }
+            }
+
             @Override public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
                 if (view == browser) showUnavailable();
                 return true;

@@ -3,6 +3,7 @@ package biz.tujia.ime;
 import android.content.Context;
 import android.view.Gravity;
 import android.widget.CheckBox;
+import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -13,7 +14,8 @@ import java.util.function.Consumer;
 final class ChineseLookupControls extends LinearLayout {
     private final Switch master, southwestern, mandarin;
     private final TextView fuzzy;
-    private final LinearLayout rules;
+    private static final int RETROFLEX_MASK = 14;
+    private final GridLayout rules;
     private final boolean compact;
     private final String fuzzyLabel;
     private boolean expanded, loading;
@@ -52,28 +54,42 @@ final class ChineseLookupControls extends LinearLayout {
         fuzzy.setMinimumHeight(dp(44));
         fuzzy.setTag("guide-fuzzy");
         children.addView(fuzzy);
-        rules = new LinearLayout(context);
-        rules.setOrientation(VERTICAL);
+        rules = new GridLayout(context);
+        rules.setColumnCount(2);
         children.addView(rules);
         ChineseInputConfig config = ChineseInputConfig.get(context);
+        CheckBox retroflex = null;
         for (int i = 0; i < config.masks.length; i++) {
             final int mask = config.masks[i];
             CheckBox box = new CheckBox(context);
             SettingsText.OPTION.apply(box);
             box.setTextColor(ink);
-            box.setText(config.labels[i]);
+            box.setTag(mask);
+            box.setText(mask == RETROFLEX_MASK ? strings.getString(R.string.lookup_retroflex) : config.labels[i]);
             box.setChecked((saved.fuzzyRules & mask) != 0);
             box.setMinHeight(dp(44));
-            rules.addView(box);
+            if (mask == RETROFLEX_MASK) retroflex = box;
+            else addRule(box, false);
             box.setOnCheckedChangeListener((button, on) -> {
                 if (loading) return;
                 KeyboardSettings.setChineseInputOptions(context, KeyboardSettings.chineseInputOptions(context).withFuzzyRule(mask, on));
                 changed.run();
             });
         }
+        if (retroflex != null) addRule(retroflex, true);
         if (compact) fuzzy.setOnClickListener(v -> { expanded = !expanded; sync(); });
         master.setTag("guide-lookup");
         sync();
+    }
+
+    private void addRule(CheckBox box, boolean fullWidth) {
+        int index = rules.getChildCount();
+        int row = fullWidth ? (index + 1) / 2 : index / 2;
+        GridLayout.LayoutParams cell = new GridLayout.LayoutParams(
+                GridLayout.spec(row), GridLayout.spec(fullWidth ? 0 : index % 2,
+                fullWidth ? 2 : 1, GridLayout.FILL, fullWidth ? 2f : 1f));
+        cell.width = 0;
+        rules.addView(box, cell);
     }
 
     void refresh() {
@@ -82,9 +98,9 @@ final class ChineseLookupControls extends LinearLayout {
         master.setChecked(KeyboardSettings.chineseReverse(getContext()));
         southwestern.setChecked(options.southwestern);
         mandarin.setChecked(options.mandarin);
-        int[] masks = ChineseInputConfig.get(getContext()).masks;
-        for (int i = 0; i < masks.length; i++) {
-            ((CheckBox) rules.getChildAt(i)).setChecked((options.fuzzyRules & masks[i]) != 0);
+        for (int i = 0; i < rules.getChildCount(); i++) {
+            CheckBox box = (CheckBox) rules.getChildAt(i);
+            box.setChecked((options.fuzzyRules & (int) box.getTag()) != 0);
         }
         loading = false;
         sync();

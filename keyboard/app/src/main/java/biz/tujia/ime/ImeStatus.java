@@ -30,6 +30,23 @@ final class ImeStatus {
         return new ImeStatus(enabled, current != null && ime.equals(ComponentName.unflattenFromString(current)));
     }
 
+    static String systemLabel(Context context) {
+        ComponentName service = new ComponentName(context, TujiaIme.class);
+        InputMethodManager manager = context.getSystemService(InputMethodManager.class);
+        for (InputMethodInfo input : manager.getInputMethodList()) {
+            if (service.equals(input.getComponent())) {
+                return input.loadLabel(context.getPackageManager()).toString();
+            }
+        }
+        // This can run before the system has refreshed its installed IME list.
+        try {
+            return context.getPackageManager().getServiceInfo(service, 0)
+                    .loadLabel(context.getPackageManager()).toString();
+        } catch (android.content.pm.PackageManager.NameNotFoundException missing) {
+            return context.getString(R.string.ime_name);
+        }
+    }
+
     String asJson() {
         return "{\"enabled\":" + enabled + ",\"selected\":" + selected + "}";
     }

@@ -34,8 +34,9 @@ def check(site, archive):
         if android:
             assert not any(p.lower().endswith('.pdf') or re.fullmatch(r'prepared/source-[0-9]+\.json\.gz', p) for p in paths)
             assert {'translation.html', 'translation-en.html'}.isdisjoint(paths)
-        keyboard_mark = Path(__file__).resolve().parents[1] / 'offline' / 'tujia-keyboard.svg'
-        assert bundle.read(keyboard_mark.name) == keyboard_mark.read_bytes()
+        for name in ('tujia-keyboard.svg', 'tujia-keyboard-dark.svg'):
+            keyboard_mark = Path(__file__).resolve().parents[1] / 'offline' / name
+            assert bundle.read(name) == keyboard_mark.read_bytes()
         for homepage in ('index.html', 'en/index.html'):
             html = bundle.read(homepage).decode('utf-8')
             drawer = re.search(r'<aside\b[^>]*>([\s\S]*?)</aside>', html)[1]

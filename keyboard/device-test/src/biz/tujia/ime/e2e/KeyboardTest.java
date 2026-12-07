@@ -340,8 +340,12 @@ public final class KeyboardTest extends Instrumentation {
         changeIpaDictionaries("南部", "北部");
         press("音标");
         press("设置");
-        waitForNode("音标补全词库 · 可多选，两项都不选即关闭", false);
+        waitForNode("仅音标模式 · 补全词库可多选，两项都关即停用补全", false);
         waitSelectedControl("南部");
+        Rect north = waitForNode("北部", false);
+        Rect south = waitForNode("南部", false);
+        if (north.bottom > south.top || north.left != south.left || north.right != south.right)
+            throw new AssertionError("Expected full-width Northern and Southern rows, in that order");
         captureFrame("ipa-options.png");
         press("北部");
         waitSelectedControl("北部");
@@ -1301,36 +1305,31 @@ public final class KeyboardTest extends Instrumentation {
         launcherControl("模糊音设置", false, false);
         SystemClock.sleep(600);
         captureFrame("setup-options.png");
-        launcherControl("in / ing", false, false);
+        launcherControl("平翘舌", true, false);
         SystemClock.sleep(600);
         captureFrame("setup-lookup.png");
         launcherControl("查看个人词库", false, false);
         SystemClock.sleep(600);
         captureFrame("setup-personal.png");
         launcherControl("使用教程", false, true);
-        for (int step = 1; step <= 11; step++) {
-            launcherControl(step + "/11", true, false);
+        for (int step = 1; step <= 9; step++) {
+            launcherControl(step + "/9", true, false);
             switch (step) {
-                case 3:
+                case 1:
                     waitForNode("隐藏键盘", false);
                     awaitKeyboardAtRest();
                     break;
-                case 4: waitSelectedControl("拼音"); break;
-                case 5: waitForNode("打汉语出土家语", false); break;
-                case 6:
+                case 2:
+                    waitSelectedControl("拼音");
+                    awaitKeyboardAtRest();
+                    verifyTrialBesideGuide();
+                    break;
+                case 3:
                     waitForNode("输出音标", false);
                     captureFrame("guide-output.png");
                     tapControl("输出音标");
                     break;
-                case 7:
-                    launcherControl("模糊音设置", false, false);
-                    SystemClock.sleep(600);
-                    captureFrame("guide-fuzzy.png");
-                    break;
-                case 8: waitSelectedControl("手写"); break;
-                case 9: waitSelectedControl("音标"); break;
-                case 10: waitForNode("北部", false); waitForNode("南部", false); break;
-                case 11:
+                case 4:
                     waitSelectedControl("拼音");
                     type("bizika");
                     openReader(visibleForm("pi²⁴tsɿ⁵⁵kʰa²¹"));
@@ -1339,18 +1338,65 @@ public final class KeyboardTest extends Instrumentation {
                     waitForNode("查看学堂词条", false);
                     captureFrame("guide-definition.png");
                     break;
+                case 5: waitSelectedControl("手写"); break;
+                case 6: waitSelectedControl("音标"); break;
+                case 7: waitForNode("北部", false); waitForNode("南部", false); break;
+                case 8:
+                    waitSelectedControl("拼音");
+                    type("chifan");
+                    AccessibilityNodeInfo row = rowBesidePager();
+                    boolean committed = false;
+                    try {
+                        do {
+                            for (Card card : rowCards(row)) {
+                                if (card.name.contains("打汉语出土家语") && card.name.contains("吃饭")) {
+                                    tap(card.bounds.centerX(), card.bounds.centerY());
+                                    committed = true;
+                                    break;
+                                }
+                            }
+                        } while (!committed && advanceCandidatePage(row));
+                    } finally { row.recycle(); }
+                    if (!committed) throw new AssertionError("Missing Tujia suggestion for chifan");
+                    break;
+                case 9:
+                    launcherControl("模糊音设置", false, false);
+                    SystemClock.sleep(600);
+                    captureFrame("guide-fuzzy.png");
+                    break;
                 default: break;
             }
-            launcherControl(step == 11 ? "完成" : "下一步", false, true);
+            launcherControl(step == 9 ? "完成" : "下一步", false, true);
         }
-        ui.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK);
         launcherControl("使用教程", false, true);
-        launcherControl("跳过", false, true);
+        launcherControl("关闭教程", false, true);
         launcherControl("拼音互转", false, true);
         waitForReaderText("输入格式");
         waitForReaderText("转换结果");
         waitForReaderText("复制结果");
         captureFrame("guide-converter.png");
+    }
+
+    private void verifyTrialBesideGuide() {
+        AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+        if (window == null) throw new AssertionError("Missing setup activity window");
+        try {
+            Rect trial = setupViewBounds(window, "trial_editor");
+            Rect guide = setupViewBounds(window, "guide_panel");
+            int minimum = Math.round(48 * getTargetContext().getResources().getDisplayMetrics().density);
+            if (trial.height() < minimum || Rect.intersects(trial, guide)) {
+                throw new AssertionError("Obscured trial field: " + trial + ", guide: " + guide);
+            }
+        } finally { window.recycle(); }
+    }
+
+    private Rect setupViewBounds(AccessibilityNodeInfo window, String id) {
+        List<AccessibilityNodeInfo> matches = window.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/" + id);
+        if (matches.isEmpty()) throw new AssertionError("Missing setup view: " + id);
+        Rect bounds = new Rect();
+        matches.get(0).getBoundsInScreen(bounds);
+        for (AccessibilityNodeInfo match : matches) match.recycle();
+        return bounds;
     }
 
     private void testChineseInputSettings() {

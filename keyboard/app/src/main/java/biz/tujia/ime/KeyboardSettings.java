@@ -30,7 +30,13 @@ final class KeyboardSettings {
             if (value instanceof Integer) copy.putInt(item.getKey(), (Integer) value);
             if (value instanceof String) copy.putString(item.getKey(), (String) value);
         }
-        copy.putBoolean("personal_learning", false).apply();
+        // The chifan exercise uses Mandarin, even when the user has customized their own keyboard.
+        ChineseInputOptions lookup = chineseInputOptions(context);
+        copy.putBoolean(CHINESE_REVERSE, true)
+                .putBoolean(CHINESE_MANDARIN, true)
+                .putBoolean(CHINESE_SOUTHWESTERN, lookup.southwestern)
+                .putInt(CHINESE_FUZZY_RULES, lookup.fuzzyRules)
+                .putBoolean("personal_learning", false).apply();
     }
 
     static boolean crashRecording(Context context) {
