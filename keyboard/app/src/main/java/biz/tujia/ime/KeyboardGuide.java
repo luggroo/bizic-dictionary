@@ -23,6 +23,7 @@ final class KeyboardGuide {
     static final String COMMAND = "biz.tujia.ime.GUIDE";
     private final ScrollView bar;
     private final Context strings;
+    private final String imeLabel;
     private final View enable, select;
     private final EditText trial;
     private final InputMethodManager keyboard;
@@ -36,6 +37,7 @@ final class KeyboardGuide {
     KeyboardGuide(LinearLayout root, Context strings, EditText trial, View enable, View select,
                   InputMethodManager keyboard, boolean dark, View lookup, Runnable onClose) {
         this.strings = strings;
+        imeLabel = ImeStatus.systemLabel(root.getContext());
         this.trial = trial;
         this.enable = enable;
         this.select = select;
@@ -182,12 +184,12 @@ final class KeyboardGuide {
         int count = Step.values().length - firstStep - (Handwriting.ENABLED ? 0 : 1);
         int number = index + 1 - firstStep - (!Handwriting.ENABLED && index > Step.HAND.ordinal() ? 1 : 0);
         bar.setVisibility(View.VISIBLE);
-        instruction.setText(number + "/" + count + "   " + steps[index]);
+        instruction.setText(number + "/" + count + "   " + steps[index].replace("%1$s", imeLabel));
         next.setText(strings.getText(step == Step.FUZZY ? R.string.setup_done : R.string.guide_next));
         String[] frames = strings.getResources().getStringArray(R.array.keyboard_guide_motion)[index].split("\\|");
-        demo.setText(frames[0]);
+        demo.setText(frames[0].replace("%1$s", imeLabel));
         for (int i = 1; i < frames.length; i++) {
-            String frame = frames[i];
+            String frame = frames[i].replace("%1$s", imeLabel);
             demo.postDelayed(() -> {
                 if (index == position && bar.isAttachedToWindow()) { demo.setText(frame); }
             }, i * (step == Step.OUTPUT ? 1100L : 620L));

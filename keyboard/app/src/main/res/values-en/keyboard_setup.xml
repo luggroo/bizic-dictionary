@@ -88,8 +88,8 @@
   <string name="guide_next">Next</string>
 
   <string-array name="keyboard_guide">
-    <item>To use the Tujia keyboard for the first time, tap Enable and turn on 毕兹辞谱 in Android settings.</item>
-    <item>To switch to the Tujia keyboard, tap Choose keyboard and select 毕兹辞谱 from the list.</item>
+    <item>To use the Tujia keyboard for the first time, tap Enable and turn on %1$s in Android settings.</item>
+    <item>To switch to the Tujia keyboard, tap Choose keyboard and select %1$s from the list.</item>
     <item>Try the keyboard here. Tap the box under Try typing to bring it up.</item>
     <item>Type bizika, then tap the word you want above the keys.</item>
     <item>Choose how a word appears when you type it. In the Pinyin keyboard settings, pick tone-marked Pinyin, Ye Pinyin, Chinese sound-alike characters or IPA, then tap a suggestion.</item>
@@ -101,8 +101,8 @@
     <item>Look up words using the Chinese pronunciation you know. In More settings, under Chinese to Tujia, choose Mandarin, Southwestern Mandarin, or both. With Mandarin selected, you can also match sounds such as n and l.</item>
   </string-array>
   <string-array name="keyboard_guide_motion">
-    <item>Enable|毕兹辞谱</item>
-    <item>Choose keyboard|毕兹辞谱</item>
+    <item>Enable|%1$s</item>
+    <item>Choose keyboard|%1$s</item>
     <item>Try typing|Tap the box</item>
     <item>bi|bizi|bizika</item>
     <item>bízīkǎ|bifzixkar|秘兹佧|pi²⁴tsɿ⁵⁵kʰa²¹</item>

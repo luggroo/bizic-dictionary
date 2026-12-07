@@ -88,8 +88,8 @@
   <string name="guide_next">下一步</string>
 
   <string-array name="keyboard_guide">
-    <item>第一次用土家语键盘，点「去启用」，在系统设置里打开「毕兹辞谱」。</item>
-    <item>要换到土家语键盘，点「选择键盘」，在列表里选「毕兹辞谱」。</item>
+    <item>第一次用土家语键盘，点「去启用」，在系统设置里打开「%1$s」。</item>
+    <item>要换到土家语键盘，点「选择键盘」，在列表里选「%1$s」。</item>
     <item>先在这里练习打字。点「试打」下面的输入框，键盘就会弹出来。</item>
     <item>输入 bizika，再点键盘上方想用的词。</item>
     <item>同一个词可以换种写法。在拼音键盘的「设置」里选调号拼音、叶氏拼音、汉字谐音或音标，再点候选词。</item>
@@ -101,8 +101,8 @@
     <item>按自己的口音找词，可以到「更多设置」里的「打汉语出土家语」选普通话、西南官话，或两种都选。选了普通话，还能设置 n 和 l 等模糊音。</item>
   </string-array>
   <string-array name="keyboard_guide_motion">
-    <item>去启用|毕兹辞谱</item>
-    <item>选择键盘|毕兹辞谱</item>
+    <item>去启用|%1$s</item>
+    <item>选择键盘|%1$s</item>
     <item>试打|点输入框</item>
     <item>bi|bizi|bizika</item>
     <item>bízīkǎ|bifzixkar|秘兹佧|pi²⁴tsɿ⁵⁵kʰa²¹</item>

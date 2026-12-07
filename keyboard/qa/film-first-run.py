@@ -43,16 +43,18 @@ def stop_movie():
  movie.wait(timeout=15)
  adb('pull','/sdcard/intro.mp4',str(out/'intro.mp4'))
 adb('install','/tmp/guide-input/keyboard.apk')
+shell('cmd','locale','set-app-locales',pkg,'--user','0','--locales','zh-CN')
 launch('SetupActivity')
 touch(find(id='privacy_accept'))
-present(1,10)
+label=re.findall(r'「([^」]+)」',present(1,10).get('text'))[-1]
+msg('Installed system display name: '+label)
 movie=sp.Popen(['adb','shell','screenrecord','--bit-rate','3200000','--time-limit','150','/sdcard/intro.mp4'])
 try:
  n=find(text='下一步');c=find(text='关闭教程');assert box(n)[2]<=box(c)[0]
  pic('first-launch-disabled');msg('Fresh keyboard installation: automatic step 1/10; Next left of Close')
  touch(find(text='去启用'))
  # The system uses the IME service label in both keyboard management and the picker.
- touch(find(has='毕兹辞谱'))
+ touch(find(has=label))
  for i in range(3):
   time.sleep(.5)
   if pkg in shell('settings','get','secure','enabled_input_methods'):break
@@ -61,7 +63,7 @@ try:
  assert pkg in shell('settings','get','secure','enabled_input_methods')
  shell('input','keyevent','KEYCODE_BACK')
  present(2,10);pic('enabled-not-selected')
- touch(find(text='选择键盘'));touch(find(has='毕兹辞谱'))
+ touch(find(text='选择键盘'));touch(find(has=label))
  no_overlap(3,10);pic('trial-uncovered')
  touch(find(text='下一步'))
  no_overlap(4,10);pic('pinyin-uncovered')
@@ -77,6 +79,7 @@ assert not any(n.get('text')=='关闭教程' for n in tree().iter('node'))
 touch(find(text='使用教程'));present(1,8);touch(find(text='关闭教程'))
 msg('Typing-only all 10 steps, no handwriting step. Relaunch stays closed; manual replay works.')
 adb('uninstall',pkg);adb('install','/tmp/guide-input/academy.apk')
+shell('cmd','locale','set-app-locales',pkg,'--user','0','--locales','zh-CN')
 launch('LearningActivity');touch(find(id='privacy_accept'))
 present(1,10);touch(find(text='关闭教程'))
 time.sleep(1)
