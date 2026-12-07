@@ -12,3 +12,9 @@ if (!Element.prototype.replaceChildren) {
   };
 }
 BizicConverter.mount(document.getElementById('converter'), () => language, true);
+
+function setTrialSource(text) {
+  const source = document.getElementById('spl-input');
+  source.value = text;
+  source.dispatchEvent(new Event('input', { bubbles: true }));
+}

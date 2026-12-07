@@ -69,7 +69,7 @@ LABELS = {
     'history_summary': ('查阅重建词形和各地的读音', 'Explore reconstructed forms and local pronunciations.'),
     'query': ('词形、汉语或英语', 'Word, Chinese or English'), 'scope': ('搜索范围', 'Search scope'),
     'search': ('搜索', 'Search'), 'words_search': ('搜词典', 'Dictionary search'), 'global_search': ('搜全站', 'Search all'),
-    'ime': ('土家语输入法', 'Tujia Keyboard'), 'manage': ('管理', 'Manage'), 'keyboard_settings': ('输入法设置', 'Keyboard settings'),
+    'ime': ('土家语输入法', 'Tujia Keyboard'), 'keyboard_settings': ('输入法设置', 'Keyboard settings'),
     'settings': ('设置', 'Settings'), 'language': ('界面语言', 'Interface language'), 'privacy': ('隐私说明', 'Privacy'),
     'appearance': ('外观', 'Appearance'), 'system': ('跟随系统', 'System'), 'light': ('浅色', 'Light'),
     'dark': ('深色', 'Dark'), 'spelling': ('拼写与记音', 'Spelling and notation'),

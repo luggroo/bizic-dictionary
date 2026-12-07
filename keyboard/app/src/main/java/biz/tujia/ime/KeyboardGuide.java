@@ -1,6 +1,11 @@
 package biz.tujia.ime;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -9,11 +14,12 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 /** A coach bar in the existing setup activity. The trial editor remains the IME target. */
 final class KeyboardGuide {
-    enum Step { ENABLE, SELECT, TRIAL, PINYIN, LOOKUP, OUTPUT, FUZZY, HAND, IPA, DIALECTS, DETAIL }
+    enum Step { ENABLE, SELECT, TRIAL, PINYIN, OUTPUT, DETAIL, HAND, IPA, DIALECTS, LOOKUP, FUZZY }
     static final String COMMAND = "biz.tujia.ime.GUIDE";
     private final LinearLayout bar;
     private final Context strings;
@@ -24,6 +30,7 @@ final class KeyboardGuide {
     private final TextView instruction, demo;
     private final Button next;
     private int index = -1;
+    private int firstStep;
 
     KeyboardGuide(android.widget.FrameLayout root, Context strings, EditText trial, View enable, View select,
                   InputMethodManager keyboard, boolean dark, Runnable showFuzzy) {
@@ -57,7 +64,7 @@ final class KeyboardGuide {
         controls.setGravity(Gravity.CENTER_VERTICAL);
         bar.addView(controls);
         demo = new TextView(context);
-        SettingsText.NOTE.apply(demo);
+        SettingsText.OPTION.apply(demo);
         demo.setTextColor(dark ? 0xffbcd6ff : 0xff245a9b);
         demo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         controls.addView(demo, new LinearLayout.LayoutParams(0, -2, 1));
@@ -96,18 +103,22 @@ final class KeyboardGuide {
             originalEnd = trial.getSelectionEnd();
             trial.setText("");
         }
-        restore(0);
+        ImeStatus status = ImeStatus.read(trial.getContext());
+        firstStep = (status.selected ? Step.TRIAL : status.enabled ? Step.SELECT : Step.ENABLE).ordinal();
+        restore(firstStep);
         keyboard.restartInput(trial);
     }
 
     void save(Bundle out) {
         out.putInt("guide_step", index);
+        out.putInt("guide_first", firstStep);
         out.putString("guide_original", originalText);
         out.putInt("guide_start", originalStart);
         out.putInt("guide_end", originalEnd);
     }
 
     void resume(Bundle state) {
+        firstStep = state.getInt("guide_first", 0);
         originalText = state.getString("guide_original");
         originalStart = state.getInt("guide_start");
         originalEnd = state.getInt("guide_end");
@@ -133,21 +144,23 @@ final class KeyboardGuide {
         placement.gravity = step == Step.FUZZY ? Gravity.TOP : Gravity.BOTTOM;
         bar.setLayoutParams(placement);
         String[] steps = strings.getResources().getStringArray(R.array.keyboard_guide);
-        int count = Step.values().length - (Handwriting.ENABLED ? 0 : 1);
-        int number = index + 1 - (!Handwriting.ENABLED && index > Step.HAND.ordinal() ? 1 : 0);
+        int count = Step.values().length - firstStep - (Handwriting.ENABLED ? 0 : 1);
+        int number = index + 1 - firstStep - (!Handwriting.ENABLED && index > Step.HAND.ordinal() ? 1 : 0);
         bar.setVisibility(View.VISIBLE);
         instruction.setText(number + "/" + count + "   " + steps[index]);
-        next.setText(strings.getText(step == Step.DETAIL ? R.string.setup_done : R.string.guide_next));
+        next.setText(strings.getText(step == Step.FUZZY ? R.string.setup_done : R.string.guide_next));
         String[] frames = strings.getResources().getStringArray(R.array.keyboard_guide_motion)[index].split("\\|");
         demo.setText(frames[0]);
         for (int i = 1; i < frames.length; i++) {
             String frame = frames[i];
             demo.postDelayed(() -> {
-                if (index == position && bar.isAttachedToWindow()) { demo.setText(frame); pulse(demo); }
-            }, i * 620L);
+                if (index == position && bar.isAttachedToWindow()) { demo.setText(frame); }
+            }, i * (step == Step.OUTPUT ? 1100L : 620L));
         }
         if (step == Step.ENABLE || step == Step.SELECT) {
-            pulse(step == Step.ENABLE && enable.isShown() ? enable : select);
+            View target = enable.isShown() ? enable : select;
+            target.requestRectangleOnScreen(new Rect(0, 0, target.getWidth(), target.getHeight()), true);
+            pulse(target);
             return;
         }
         if (step == Step.FUZZY) {
@@ -175,12 +188,48 @@ final class KeyboardGuide {
         keyboard.sendAppPrivateCommand(trial, COMMAND, payload);
     }
 
+    void revealFuzzy(ScrollView scroll, View target) {
+        int[] guidePosition = new int[2];
+        int[] targetPosition = new int[2];
+        bar.getLocationInWindow(guidePosition);
+        target.getLocationInWindow(targetPosition);
+        int gap = Math.round(8 * target.getResources().getDisplayMetrics().density);
+        scroll.scrollBy(0, targetPosition[1] - guidePosition[1] - bar.getHeight() - gap);
+        pulse(target);
+    }
+
     static void pulse(View target) {
-        if (target == null) return;
-        android.view.animation.AlphaAnimation cue = new android.view.animation.AlphaAnimation(.45f, 1f);
-        cue.setDuration(450);
-        cue.setRepeatMode(android.view.animation.Animation.REVERSE);
-        cue.setRepeatCount(2);
-        target.startAnimation(cue);
+        if (target == null || target.getWidth() == 0 || target.getHeight() == 0
+                || target.getTag(R.id.guide_glow) != null) return;
+        float density = target.getResources().getDisplayMetrics().density;
+        int inset = Math.max(1, Math.round(2 * density));
+        GradientDrawable halo = new GradientDrawable();
+        halo.setCornerRadius(10 * density);
+        halo.setColor(0x164788ff);
+        halo.setStroke(2 * inset, 0x704788ff);
+        GradientDrawable ring = new GradientDrawable();
+        ring.setCornerRadius(8 * density);
+        ring.setColor(android.graphics.Color.TRANSPARENT);
+        ring.setStroke(inset, 0xff387dde);
+        LayerDrawable glow = new LayerDrawable(new android.graphics.drawable.Drawable[]{halo, ring});
+        glow.setLayerInset(1, inset, inset, inset, inset);
+        glow.setBounds(0, 0, target.getWidth(), target.getHeight());
+        target.getOverlay().add(glow);
+        target.setTag(R.id.guide_glow, glow);
+        Runnable remove = () -> {
+            target.getOverlay().remove(glow);
+            target.setTag(R.id.guide_glow, null);
+        };
+        if (android.provider.Settings.Global.getFloat(target.getContext().getContentResolver(),
+                android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) <= 0f) {
+            target.postDelayed(remove, 1000);
+            return;
+        }
+        ObjectAnimator animation = ObjectAnimator.ofInt(glow, "alpha", 80, 245, 130, 225, 0);
+        animation.setDuration(1450);
+        animation.addListener(new AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(Animator ignored) { remove.run(); }
+        });
+        animation.start();
     }
 }

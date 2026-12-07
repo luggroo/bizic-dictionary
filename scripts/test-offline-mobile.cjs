@@ -173,14 +173,14 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
     const readState = () => home.locator('#academy-ime-status').innerText();
     const link = home.locator('#academy-ime-action');
     await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/enable');
-    assert.equal(await readState(), '未启用');
+    assert.equal(await readState(), '土家语键盘尚未启用');
     await simulateIme({enabled: true, selected: false});
     await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/switch');
     const enabledText = await readState();
-    assert.equal(enabledText, '已启用');
+    assert.equal(enabledText, '土家语键盘尚未选中');
     await simulateIme({enabled: true, selected: true});
     await page.waitForFunction(previous => document.querySelector('#academy-ime-status')?.innerText !== previous, enabledText);
-    assert.equal(await readState(), '当前使用');
+    assert.equal(await readState(), '已正确选择土家语键盘');
     assert.equal(await link.getAttribute('href'), '/_app/keyboard/switch');
     assert(await home.locator('.academy-ime-manage[href="/_app/keyboard"]').isVisible());
     await simulateIme({enabled: false, selected: false});
@@ -554,7 +554,8 @@ async function checkHomeGeometry(page, {fit} = {}) {
     const card = home.querySelector('.academy-ime-card').getBoundingClientRect();
     return {width: viewport.clientWidth, viewportHeight: innerHeight, contentWidth: viewport.scrollWidth,
       contentHeight: viewport.scrollHeight, imeBottom: imeBox && Math.round(imeBox.bottom),
-      cardBottomGap: Math.round(innerHeight - card.bottom), clips, small};
+      cardBelowContent: card.top >= home.querySelector('.academy-home-content').getBoundingClientRect().bottom - 1,
+      footerGap: Math.round(innerHeight - card.bottom), clips, small};
   });
   assert(measured.contentWidth <= measured.width + 1, 'Home overflows horizontally: ' + JSON.stringify(measured));
   assert.deepEqual(measured.clips, [], 'Clipped home control text at ' + measured.width);
@@ -562,8 +563,8 @@ async function checkHomeGeometry(page, {fit} = {}) {
   if (fit) {
     assert(measured.contentHeight <= measured.viewportHeight + 2, 'Home does not fit a single screen: ' + JSON.stringify(measured));
     assert(measured.imeBottom > 0 && measured.imeBottom <= measured.viewportHeight + 1, 'IME management is below the fold');
-    assert(measured.cardBottomGap >= -1 && measured.cardBottomGap <= 32,
-      'Keyboard card must sit at the bottom of the available phone viewport: ' + JSON.stringify(measured));
+    assert(measured.cardBelowContent && measured.footerGap >= -1 && measured.footerGap <= 32,
+      'Keyboard status must stay at the foot of the home screen: ' + JSON.stringify(measured));
   }
   return measured;
 }
@@ -639,6 +640,16 @@ async function checkTextReflow(page, capture) {
       }, factor);
       assert(actual.after >= actual.before * (factor - 0.15), 'Glyphs did not grow to the requested size');
       const geometry = await checkHomeGeometry(page);
+      const footerStayed = await page.locator('#academy-home').evaluate(home => {
+        const content = home.querySelector('.academy-home-content');
+        const card = home.querySelector('.academy-ime-card');
+        const before = card.getBoundingClientRect().top;
+        content.scrollTop = content.scrollHeight;
+        const after = card.getBoundingClientRect().top;
+        content.scrollTop = 0;
+        return Math.abs(after - before) < 1 && card.getBoundingClientRect().bottom <= innerHeight + 1;
+      });
+      assert(footerStayed, 'The keyboard status must remain visible while the home content scrolls');
       await page.locator('#academy-ime-action').scrollIntoViewIfNeeded();
       const clickable = await page.locator('#academy-ime-action').evaluate(el => {
         const box = el.getBoundingClientRect();

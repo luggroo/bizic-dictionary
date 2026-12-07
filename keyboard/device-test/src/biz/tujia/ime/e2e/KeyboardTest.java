@@ -340,8 +340,12 @@ public final class KeyboardTest extends Instrumentation {
         changeIpaDictionaries("南部", "北部");
         press("音标");
         press("设置");
-        waitForNode("音标补全词库 · 可多选，两项都不选即关闭", false);
+        waitForNode("仅音标模式 · 补全词库可多选，两项都关即停用补全", false);
         waitSelectedControl("南部");
+        Rect north = waitForNode("北部", false);
+        Rect south = waitForNode("南部", false);
+        if (north.bottom > south.top || north.left != south.left || north.right != south.right)
+            throw new AssertionError("Expected full-width Northern and Southern rows, in that order");
         captureFrame("ipa-options.png");
         press("北部");
         waitSelectedControl("北部");
@@ -1299,55 +1303,39 @@ public final class KeyboardTest extends Instrumentation {
         android.util.Log.i("GuideMovie", "ready");
         SystemClock.sleep(2400);
         launcherControl("使用教程", false, true);
-        for (int step = 1; step <= 11; step++) {
-            launcherControl(step + "/11", true, false);
+        for (int step = 1; step <= 9; step++) {
+            launcherControl(step + "/9", true, false);
+            android.util.Log.i("GuideMovie", "step " + step);
+            SystemClock.sleep(1750);
             switch (step) {
-                case 3:
+                case 1:
                     waitForNode("隐藏键盘", false);
                     awaitKeyboardAtRest();
                     break;
-                case 4:
+                case 2:
                     waitSelectedControl("拼音");
-                    SystemClock.sleep(2200);
                     type("bizika");
-                    SystemClock.sleep(1000);
                     Card first = visibleForm("bízīkǎ");
+                    SystemClock.sleep(700);
                     tap(first.bounds.centerX(), first.bounds.centerY());
                     break;
-                case 5:
-                    waitForNode("打汉语出土家语", false);
-                    SystemClock.sleep(800);
-                    tapControl("打汉语出土家语");
-                    SystemClock.sleep(650);
-                    tapControl("打汉语出土家语");
-                    break;
-                case 6:
+                case 3:
                     waitForNode("输出音标", false);
-                    SystemClock.sleep(2000);
-                    tapControl("输出音标");
+                    SystemClock.sleep(3200);
+                    tapControl("调号拼音");
+                    type("bizika");
+                    String[][] forms = {{"叶氏拼音","bifzixkar"},{"汉字谐音","秘兹佧"},{"输出音标","pi²⁴tsɿ⁵⁵kʰa²¹"}};
+                    for (String[] form : forms) {
+                        SystemClock.sleep(1500);
+                        tapControl("设置");
+                        SystemClock.sleep(900);
+                        tapControl(form[0]);
+                        Card word = visibleForm(form[1]);
+                        SystemClock.sleep(900);
+                        if ("输出音标".equals(form[0])) tap(word.bounds.centerX(), word.bounds.centerY());
+                    }
                     break;
-                case 7:
-                    launcherControl("模糊音设置", false, false);
-                    SystemClock.sleep(600);
-                    captureFrame("guide-fuzzy.png");
-                    break;
-                case 8:
-                    waitSelectedControl("手写");
-                    drawThree(waitForNode("汉字手写区", false));
-                    break;
-                case 9:
-                    waitSelectedControl("音标");
-                    tapControl("m");
-                    SystemClock.sleep(900);
-                    tapControl("退格");
-                    break;
-                case 10:
-                    waitForNode("南部", false);
-                    tapControl("南部");
-                    SystemClock.sleep(800);
-                    tapControl("南部");
-                    break;
-                case 11:
+                case 4:
                     waitSelectedControl("拼音");
                     type("bizika");
                     openReader(visibleForm("pi²⁴tsɿ⁵⁵kʰa²¹"));
@@ -1356,13 +1344,41 @@ public final class KeyboardTest extends Instrumentation {
                     waitForNode("查看学堂词条", false);
                     captureFrame("guide-definition.png");
                     break;
+                case 5:
+                    waitSelectedControl("手写");
+                    drawThree(waitForNode("汉字手写区", false));
+                    break;
+                case 6: waitSelectedControl("音标"); holdKey("p"); tapControl("pʰ"); break;
+                case 7: waitForNode("北部", false); waitForNode("南部", false); break;
+                case 8:
+                    waitSelectedControl("拼音");
+                    type("chifan");
+                    AccessibilityNodeInfo row = rowBesidePager();
+                    boolean committed = false;
+                    try {
+                        do {
+                            for (Card card : rowCards(row)) {
+                                if (card.name.contains("打汉语出土家语") && card.name.contains("吃饭")) {
+                                    tap(card.bounds.centerX(), card.bounds.centerY());
+                                    committed = true;
+                                    break;
+                                }
+                            }
+                        } while (!committed && advanceCandidatePage(row));
+                    } finally { row.recycle(); }
+                    if (!committed) throw new AssertionError("Missing Tujia suggestion for chifan");
+                    break;
+                case 9:
+                    launcherControl("模糊音设置", false, false);
+                    SystemClock.sleep(600);
+                    captureFrame("guide-fuzzy.png");
+                    break;
                 default: break;
             }
-            SystemClock.sleep(step == 11 ? 4500 : 3200);
-            launcherControl(step == 11 ? "完成" : "下一步", false, true);
+            SystemClock.sleep(3300);
+            launcherControl(step == 9 ? "完成" : "下一步", false, true);
         }
-        SystemClock.sleep(700);
-        android.util.Log.i("GuideMovie", "finished");
+        SystemClock.sleep(650);
     }
 
     private void testChineseInputSettings() {
