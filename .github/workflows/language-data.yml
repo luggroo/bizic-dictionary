@@ -79,7 +79,10 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin main
-          if ! git diff --quiet HEAD FETCH_HEAD -- site offline scripts keyboard .github/workflows/language-data.yml; then
+          # refresh-reader regenerates these outputs without triggering another release run.
+          if ! git diff --quiet HEAD FETCH_HEAD -- site offline scripts keyboard .github/workflows/language-data.yml \
+              ':(exclude)keyboard/learning-content/learning.zip' ':(exclude)keyboard/learning-content/learning.sha256' \
+              ':(exclude)site/keyboard/sync-manifest.json'; then
             echo "A newer language-data build supersedes this revision."
             exit 0
           fi
