@@ -178,6 +178,9 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('#academy-ime-invite, #academy-ime-later');
     if (!button) return;
+    // Keep the original link gesture for Android when the invitation is already open.
+    if (button.id === 'academy-ime-invite' && !imeDeferred) return;
+    event.preventDefault();
     imeDeferred = button.id === 'academy-ime-later';
     try {
       if (imeDeferred) localStorage.setItem(imeLaterKey, '1');

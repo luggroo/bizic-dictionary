@@ -244,7 +244,7 @@ html[data-edition] #academy-home .academy-ime-card [hidden] { display:none; }
 .academy-ime-card[data-state="disabled"] .academy-ime-entry { justify-content:center; padding:0; border:1px solid var(--academy-line); background:var(--academy-surface); }
 html[data-edition] #academy-home #academy-ime-invite {
   display:flex; justify-content:center; align-items:center; gap:8px; width:100%; min-height:48px; padding:4px 10px;
-  border:0; border-radius:12px; background:transparent; color:var(--academy-ink); font:inherit; font-size:16px; font-weight:600; line-height:1.25;
+  border:0; border-radius:12px; background:transparent; color:var(--academy-ink); font:inherit; font-size:16px; font-weight:600; line-height:1.25; text-decoration:none;
 }
 .academy-ime-icon { flex:none; width:32px; height:32px; }
 .academy-ime-status-icon { margin-right:8px; }
