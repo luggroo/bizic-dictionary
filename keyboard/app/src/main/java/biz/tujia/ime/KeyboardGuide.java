@@ -119,7 +119,8 @@ final class KeyboardGuide {
     }
 
     void syncSetup(ImeStatus status) {
-        if (index != Step.ENABLE.ordinal() && index != Step.SELECT.ordinal()) return;
+        if (index < 0) return;
+        if (index > Step.SELECT.ordinal() && status.enabled) return;
         int position = (status.selected ? Step.TRIAL : status.enabled ? Step.SELECT : Step.ENABLE).ordinal();
         if (position < firstStep) firstStep = position;
         if (position != index) restore(position);

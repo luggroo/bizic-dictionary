@@ -61,7 +61,7 @@ public final class SetupActivity extends Activity {
     private InputMethodManager keyboard;
     private Context strings;
     private TextView status;
-    private LinearLayout imeCard;
+    private LinearLayout imeCard, settingsContent;
     private Button enable;
     private Button select;
     private TextView spelling, handwriting;
@@ -172,7 +172,10 @@ public final class SetupActivity extends Activity {
         select = action(strings.getString(R.string.setup_select_keyboard), false, v -> keyboard.showInputMethodPicker());
         imeCard.addView(select, new LinearLayout.LayoutParams(-2, -2));
 
-        LinearLayout editor = section(body, 24);
+        settingsContent = section(body, 0);
+        settingsContent.setVisibility(View.GONE);
+        settingsContent.addView(action(strings.getString(R.string.guide_start), false, v -> guide.start()));
+        LinearLayout editor = section(settingsContent, 24);
         trial = new EditText(this) {
             @Override public boolean onPrivateIMECommand(String action, Bundle data) {
                 if (KeyboardGuide.COMMAND.equals(action) && guide != null && data != null) {
@@ -204,14 +207,12 @@ public final class SetupActivity extends Activity {
                         .putExtra(LearningActivity.EXTRA_READER_EN, ReaderLanguage.english(strings))
                         .putExtra(SpellingConverterActivity.EXTRA_SOURCE, SpellingConverterActivity.sourceText(trial.getText()))));
         editor.addView(converter, new LinearLayout.LayoutParams(-2, -2));
-        Button startGuide = action(strings.getString(R.string.guide_start), false, v -> guide.start());
-        body.addView(startGuide, body.indexOfChild(editor));
-        addSpaced(body, label(strings.getString(Handwriting.ENABLED ? R.string.output_hint : R.string.output_hint_typing), SettingsText.NOTE, MUTED), 18);
-        addOutputRow(body, false);
-        if (Handwriting.ENABLED) addOutputRow(body, true);
-        lookup = section(body, 12);
+        addSpaced(settingsContent, label(strings.getString(Handwriting.ENABLED ? R.string.output_hint : R.string.output_hint_typing), SettingsText.NOTE, MUTED), 18);
+        addOutputRow(settingsContent, false);
+        if (Handwriting.ENABLED) addOutputRow(settingsContent, true);
+        lookup = section(settingsContent, 12);
         refreshLookup();
-        LinearLayout personal = section(body, 24);
+        LinearLayout personal = section(settingsContent, 24);
         personal.addView(label(strings.getString(R.string.setup_personal_title), SettingsText.SECTION, INK));
         CheckBox learn = new CheckBox(this);
         SettingsText.OPTION.apply(learn);
@@ -225,7 +226,7 @@ public final class SetupActivity extends Activity {
         addSpaced(personal, label(strings.getString(R.string.setup_personal_hint), SettingsText.NOTE, MUTED), 4);
         addSpaced(personal, action(strings.getString(R.string.personal_view), false, v -> showPersonal()), 4);
 
-        LinearLayout diagnostics = section(body, 24);
+        LinearLayout diagnostics = section(settingsContent, 24);
         diagnostics.addView(label(strings.getString(R.string.setup_diagnostics_title), SettingsText.SECTION, INK));
         addSpaced(diagnostics, label(strings.getString(R.string.reader_privacy), SettingsText.NOTE, MUTED), 6);
         CheckBox record = new CheckBox(this);
@@ -251,8 +252,8 @@ public final class SetupActivity extends Activity {
         contact.setTextIsSelectable(true);
         addSpaced(diagnostics, contact, 4);
         Button info = action(Handwriting.ENABLED ? strings.getString(R.string.setup_version_sources_hand) : strings.getString(R.string.setup_version_sources), false, v -> showSources());
-        addSpaced(body, info, 20);
-        LinearLayout ipaSection = section(body, 18);
+        addSpaced(settingsContent, info, 20);
+        LinearLayout ipaSection = section(settingsContent, 18);
         ipaSection.setPadding(dp(16), dp(12), dp(16), dp(8));
         ipaSection.setBackground(shape(cardSurface, Color.TRANSPARENT, 12));
         ipaSection.addView(label(strings.getString(R.string.setup_ipa_dictionary), SettingsText.SECTION, INK));
@@ -373,6 +374,7 @@ public final class SetupActivity extends Activity {
     private void refresh() {
         if (status == null) return;
         ImeStatus ime = ImeStatus.read(this);
+        settingsContent.setVisibility(ime.enabled ? View.VISIBLE : View.GONE);
         pinImeNotice = !ime.selected;
         updateNoticePosition();
         boolean needsEnable = !ime.enabled && !ime.selected;
