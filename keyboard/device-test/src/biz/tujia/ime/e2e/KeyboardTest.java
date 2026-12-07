@@ -392,6 +392,14 @@ public final class KeyboardTest extends Instrumentation {
         press("更多设置");
         boolean english = englishSettings();
         launcherControl(english ? "IPA completion dictionaries" : "音标补全词库", false, false);
+        // Older Android versions expose the heading before its switch rows enter the viewport.
+        AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+        if (window != null) {
+            try {
+                Rect viewport = scrollableBounds(window);
+                if (viewport != null) swipeUp(viewport);
+            } finally { window.recycle(); }
+        }
         for (String label : toggles) launcherControl(english ? englishIpaChoice(label) : label, false, true);
         returnFromKeyboardSettings();
         tapField(host.second);
@@ -484,7 +492,7 @@ public final class KeyboardTest extends Instrumentation {
         waitSelectedControl("汉字谐音");
         for (String format : new String[]{"叶氏拼音", "调号拼音", "输出音标"}) waitForNode(format, false);
         captureFrame("handwriting-options.png");
-        tapControl("音标");
+        tapControl("输出音标");
         awaitKeyboardAtRest();
         pad = waitForNode("汉字手写区", false);
         drawBo(pad);
@@ -3371,19 +3379,23 @@ public final class KeyboardTest extends Instrumentation {
             if (target != null && target.height() >= minimumHeight) return;
             Rect viewport = scrollableBounds(imeRoot);
             if (viewport == null) break;
-            float x = viewport.exactCenterX();
-            float from = viewport.top + viewport.height() * .75f;
-            float to = viewport.top + viewport.height() * .45f;
-            long start = SystemClock.uptimeMillis();
-            inject(start, MotionEvent.ACTION_DOWN, x, from);
-            for (int step = 1; step <= 8; step++) {
-                SystemClock.sleep(20);
-                inject(start, step == 8 ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE,
-                        x, from + (to - from) * step / 8f);
-            }
-            waitForIdleSync();
+            swipeUp(viewport);
         }
         throw new AssertionError("Cannot reach a complete " + label + " control: " + visibleControls());
+    }
+
+    private void swipeUp(Rect viewport) {
+        float x = viewport.exactCenterX();
+        float from = viewport.top + viewport.height() * .75f;
+        float to = viewport.top + viewport.height() * .45f;
+        long start = SystemClock.uptimeMillis();
+        inject(start, MotionEvent.ACTION_DOWN, x, from);
+        for (int step = 1; step <= 8; step++) {
+            SystemClock.sleep(20);
+            inject(start, step == 8 ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE,
+                    x, from + (to - from) * step / 8f);
+        }
+        waitForIdleSync();
     }
 
     private Rect scrollableBounds(AccessibilityNodeInfo node) {
