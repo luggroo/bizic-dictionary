@@ -1241,8 +1241,7 @@ public final class KeyboardTest extends Instrumentation {
         tapControl("设置");
         if (findNode("更多设置", false) == null) scrollKeyboardTo("更多设置", 1);
         tapControl("更多设置");
-        boolean english = englishSettings();
-        launcherControl(english ? "Tap here to open the keyboard" : "点这里，打开键盘", false, true);
+        tapSetupTrial();
         waitSelectedControl("拼音");
         type("bizika");
         visibleForm("bifzixkar");
@@ -1453,6 +1452,31 @@ public final class KeyboardTest extends Instrumentation {
         matches.get(0).getBoundsInScreen(bounds);
         for (AccessibilityNodeInfo match : matches) match.recycle();
         return bounds;
+    }
+
+    private void tapSetupTrial() {
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        do {
+            AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+            if (window != null) {
+                try {
+                    for (AccessibilityNodeInfo node : window.findAccessibilityNodeInfosByViewId(IME_PACKAGE + ":id/trial_editor")) {
+                        try {
+                            if (!node.refresh()) continue;
+                            Rect bounds = new Rect();
+                            node.getBoundsInScreen(bounds);
+                            if (node.isVisibleToUser() && !bounds.isEmpty()) {
+                                tap(bounds.centerX(), bounds.centerY());
+                                return;
+                            }
+                            node.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
+                        } finally { node.recycle(); }
+                    }
+                } finally { window.recycle(); }
+            }
+            SystemClock.sleep(80);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("Could not open the setup trial editor");
     }
 
     private void testChineseInputSettings() {
