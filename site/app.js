@@ -708,6 +708,7 @@ function wordRelations(w){
  const entryLinks=items=>`<div class="stack">${items.map(x=>`<button data-open="${x.id}">${notationHeadHTML(x)} · ${E(wordVarietyInfo(x).label)} · ${E(x.zh||x.en)}</button>`).join('')}</div>`;
  return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<details><summary>同义词条</summary>${entryLinks(related)}</details>`:''}`;
 }
+function wordSharePath(id){return 'entry/?id='+encodeURIComponent(id)}
 function wordDetail(w){
  const metadata=WordClasses.badges(w)+wordLoanBadge(w);
  const glosses=w.zh?w.zh.replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','').split(/; +/).filter(Boolean):[w.en];
@@ -728,7 +729,7 @@ function wordDetail(w){
   ${typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w)}
  </div>
  </div>${typeof Homophones==='undefined'?'':Homophones.links(w)}${typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):''}
- <div class="detail-actions entry-actions"><button data-copy="${w.id}" data-ui-english="Copy entry">复制词条</button>${document.documentElement?.dataset?.edition==='offline'?'':`<a href="entry/?id=${encodeURIComponent(w.id)}" data-share-entry data-ui-english="Share entry">分享词条</a>`}</div>
+ <div class="detail-actions entry-actions"><button data-copy="${w.id}" data-ui-english="Copy entry">复制词条</button>${document.documentElement?.dataset?.edition==='offline'?'':`<a href="${wordSharePath(w.id)}" data-share-entry data-ui-english="Share entry">分享词条</a>`}</div>
  ${dictionaryProvenance(w)}${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
 }
 
@@ -840,7 +841,7 @@ document.addEventListener('click',async e=>{
  if(b.dataset.senses){setView('words',true,{senses:b.dataset.senses,senseOrigin:b.dataset.origin||''});return}
  if(b.dataset.senseBack){setView('words',true);return}
  if(b.dataset.open&&sharedEntryPage){
-  location.assign(new URL('entry/?id='+encodeURIComponent(b.dataset.open),document.baseURI));return;
+  location.assign(new URL(wordSharePath(b.dataset.open),document.baseURI));return;
  }
  if(b.dataset.open){openDetail(b.dataset.open);return}
  if(b.dataset.page){state.page=Number(b.dataset.page);render();window.scrollTo({top:200,behavior:'instant'});return}
