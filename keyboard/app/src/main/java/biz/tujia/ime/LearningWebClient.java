@@ -123,7 +123,10 @@ final class LearningWebClient extends WebViewClient {
     }
 
     @Override public void onPageFinished(WebView view, String url) {
-        if (isLocal(Uri.parse(url))) activity.refreshReaderTheme();
+        if (isLocal(Uri.parse(url))) {
+            activity.refreshReaderTheme();
+            UpdateUi.ready(view);
+        }
     }
 
     @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {

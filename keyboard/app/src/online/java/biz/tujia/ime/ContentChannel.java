@@ -71,7 +71,9 @@ final class ContentChannel {
         ComponentName service = new ComponentName(ctx, ContentUpdateJob.class);
         if (jobs.getPendingJob(701) != null) return;
         jobs.schedule(new JobInfo.Builder(701, service).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setBackoffCriteria(30000L, JobInfo.BACKOFF_POLICY_LINEAR)
                 .setPeriodic(24 * 60 * 60 * 1000L).build());
-        jobs.schedule(new JobInfo.Builder(702, service).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
+        jobs.schedule(new JobInfo.Builder(702, service).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setBackoffCriteria(30000L, JobInfo.BACKOFF_POLICY_LINEAR).build());
     }
 }

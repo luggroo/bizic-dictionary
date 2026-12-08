@@ -32,10 +32,25 @@ jobs:
           revision=$(git rev-list --first-parent --count HEAD)
           python3 keyboard/tools/build-content-update.py keyboard/build/platform-reader dist "$revision"
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Build optional deltas against the last published ZIPs
+        if: vars.DISABLE_CONTENT_DELTAS != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download language-data-v1 -p 'data-v1-*.zip' -D previous; then
+            python3 keyboard/tools/content_delta.py previous dist
+          else
+            echo "::warning::No previous release available. Publishing full ZIPs only."
+          fi
+      - name: Verify delta reconstruction with the Android client
+        if: vars.DISABLE_CONTENT_DELTAS != 'true'
+        run: python3 keyboard/qa/test_content_delta.py previous dist
       - uses: actions/upload-artifact@v4
         with:
           name: language-data
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/*.delta
           if-no-files-found: error
   publish:
     needs: prepare
@@ -90,7 +105,8 @@ jobs:
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false --title 'Android 语言资料' --notes '联网自动更新版的签名资料包。'
           fi
-          gh release upload "$tag" dist/*.zip --clobber
+          shopt -s nullglob
+          gh release upload "$tag" dist/*.zip dist/*.delta --clobber
           gh release upload "$tag" dist/*.json --clobber
           echo "published=true" >> "$GITHUB_OUTPUT"
       - name: Mirror the verified release to Gitee

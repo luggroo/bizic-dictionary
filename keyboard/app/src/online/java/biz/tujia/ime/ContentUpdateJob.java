@@ -10,8 +10,8 @@ import android.util.Log;
 import org.json.JSONObject;
 
 import java.io.*;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.DigestOutputStream;
 import java.security.MessageDigest;
 import java.security.PublicKey;
 import java.security.Signature;
@@ -20,11 +20,10 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-import javax.net.ssl.HttpsURLConnection;
+import static biz.tujia.ime.ContentDownload.GITEE;
+import static biz.tujia.ime.ContentDownload.GITHUB;
 
 public final class ContentUpdateJob extends JobService {
-    private static final String GITEE = "https://gitee.com/luggroo/bizic-dictionary/releases/download/language-data-v1/";
-    private static final String GITHUB = "https://github.com/luggroo/bizic-dictionary/releases/download/language-data-v1/";
     private static final int MAX_DOWNLOAD = 96 * 1024 * 1024;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Map<JobParameters, Future<?>> tasks = new HashMap<>();
@@ -32,13 +31,20 @@ public final class ContentUpdateJob extends JobService {
 
     @Override public boolean onStartJob(JobParameters job) {
         tasks.put(job, worker.submit(() -> {
-            boolean failed = false;
-            try { refresh(); }
-            catch (Exception error) {
+            boolean reschedule = false;
+            ContentProgress progress = new ContentProgress(getFilesDir());
+            try {
+                refresh(new ContentDownload(progress));
+                progress.clear();
+            } catch (ContentDownload.Pause pause) {
+                Log.i("ContentUpdates", pause.getMessage());
+                reschedule = true;
+            } catch (Exception error) {
                 Log.w("ContentUpdates", "Content check failed", error);
-                failed = true;
+                reschedule = true;
             }
-            boolean retry = failed;
+            if (reschedule) progress.paused();
+            boolean retry = reschedule;
             main.post(() -> { if (tasks.remove(job) != null) jobFinished(job, retry); });
         }));
         return true;
@@ -52,68 +58,20 @@ public final class ContentUpdateJob extends JobService {
 
     @Override public void onDestroy() { worker.shutdownNow(); super.onDestroy(); }
 
-    private static void download(String base, String name, OutputStream out, int limit) throws IOException {
-        URL url = new URL(base + name);
-        for (int hop = 0; hop < 5; hop++) {
-            String host = url.getHost();
-            boolean trustedHost = GITEE.equals(base)
-                    ? host.equals("gitee.com") || host.endsWith(".gitee.com") || host.equals("giteeusercontent.com") || host.endsWith(".giteeusercontent.com")
-                    : host.equals("github.com") || host.endsWith(".githubusercontent.com");
-            if (!"https".equals(url.getProtocol()) || url.getUserInfo() != null ||
-                    !trustedHost)
-                throw new IOException("Unexpected release host");
-            HttpsURLConnection http = (HttpsURLConnection) url.openConnection();
-            http.setInstanceFollowRedirects(false);
-            http.setUseCaches(false);
-            http.setConnectTimeout(12000);
-            http.setReadTimeout(20000);
-            try {
-                int status = http.getResponseCode();
-                if (status >= 300 && status < 400) {
-                    url = new URL(url, http.getHeaderField("Location"));
-                    continue;
-                }
-                if (status != 200) throw new IOException("HTTP " + status);
-                try (InputStream in = http.getInputStream()) {
-                    byte[] buffer = new byte[32768];
-                    int n, count = 0;
-                    while ((n = in.read(buffer)) != -1) {
-                        count += n;
-                        if (count > limit || Thread.currentThread().isInterrupted())
-                            throw new IOException("Download exceeds bound or was cancelled");
-                        out.write(buffer, 0, n);
-                    }
-                }
-                return;
-            } finally { http.disconnect(); }
-        }
-        throw new IOException("Too many redirects");
-    }
-
-    private void refresh() throws Exception {
-        boolean mirrorIsCurrent = false;
+    private void refresh(ContentDownload transfer) throws Exception {
         try {
-            if (refreshFrom(GITEE)) return;
-            mirrorIsCurrent = true;
+            refreshFrom(GITEE, transfer);
         } catch (Exception failure) {
-            if (Thread.currentThread().isInterrupted()) throw failure;
+            if (failure instanceof ContentDownload.Pause || Thread.currentThread().isInterrupted()) throw failure;
             Log.w("ContentUpdates", "Gitee update unavailable, checking GitHub", failure);
-        }
-        if (Thread.currentThread().isInterrupted()) return;
-        try {
-            refreshFrom(GITHUB);
-        } catch (Exception failure) {
-            if (!mirrorIsCurrent) throw failure;
-            Log.w("ContentUpdates", "GitHub check unavailable after a valid Gitee check", failure);
+            refreshFrom(GITHUB, transfer);
         }
     }
 
-    // A mirror can lag a release. When it has no newer data, also check the origin.
-    private boolean refreshFrom(String base) throws Exception {
+    // A valid Gitee response, including "up to date", completes the check.
+    private void refreshFrom(String base, ContentDownload transfer) throws Exception {
         String channel = "data-v1-" + ContentChannel.EDITION;
-        ByteArrayOutputStream metadata = new ByteArrayOutputStream();
-        download(base, channel + ".json", metadata, 8192);
-        JSONObject manifest = new JSONObject(metadata.toString("UTF-8"));
+        JSONObject manifest = new JSONObject(transfer.manifest(base, channel));
         String record = manifest.getString("record");
         String[] fields = record.split(" ", -1);
         if (fields.length != 4 || !channel.equals(fields[0]) || !fields[3].matches("[a-f0-9]{64}"))
@@ -124,27 +82,18 @@ public final class ContentUpdateJob extends JobService {
         try (InputStream cert = getResources().openRawResource(R.raw.content_publisher)) {
             key = CertificateFactory.getInstance("X.509").generateCertificate(cert).getPublicKey();
         }
-        Signature verify = Signature.getInstance(key.getAlgorithm().equals("EC") ? "SHA256withECDSA" : "SHA256withRSA");
-        verify.initVerify(key);
-        verify.update(record.getBytes(StandardCharsets.US_ASCII));
-        if (!verify.verify(Base64.decode(manifest.getString("signature"), Base64.DEFAULT)))
-            throw new IOException("Invalid publisher signature");
-        if (version <= BuildConfig.CONTENT_REVISION) return false;
+        verify(key, record, manifest.getString("signature"));
+        if (version <= BuildConfig.CONTENT_REVISION) return;
         File active = ContentChannel.active(this);
+        int installed = 0;
         if (active.exists()) try (ZipFile zip = new ZipFile(active)) {
-            if (version <= ContentChannel.version(zip)) return false;
+            installed = ContentChannel.version(zip);
+            if (version <= installed) return;
         } catch (IOException corrupt) {
             Log.w("ContentUpdates", "Replacing unreadable saved content", corrupt);
         }
-        File temp = File.createTempFile("content-", ".part", getFilesDir());
+        File temp = downloadRelease(transfer, base, channel, manifest, key, record, active, installed, size, fields[3]);
         try {
-            MessageDigest hash = MessageDigest.getInstance("SHA-256");
-            try (FileOutputStream file = new FileOutputStream(temp)) {
-                download(base, channel + ".zip", new java.security.DigestOutputStream(file, hash), size);
-                file.getFD().sync();
-            }
-            String digest = String.format(Locale.ROOT, "%064x", new java.math.BigInteger(1, hash.digest()));
-            if (temp.length() != size || !fields[3].equals(digest)) throw new IOException("Incomplete release");
             try (ZipFile zip = new ZipFile(temp)) {
                 if (ContentChannel.version(zip) != version || zip.getEntry("words.tsv") == null
                         || zip.getEntry("northern-words.tsv") == null
@@ -161,7 +110,76 @@ public final class ContentUpdateJob extends JobService {
             }
             if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
             Os.rename(temp.getPath(), active.getPath());
-            return true;
-        } finally { temp.delete(); }
+        } finally {
+            if (!Thread.currentThread().isInterrupted()) temp.delete();
+        }
+    }
+
+    private File downloadRelease(ContentDownload transfer, String base, String channel, JSONObject manifest, PublicKey key,
+                                 String record, File active, int installed, int size, String digest) throws Exception {
+        PublicKey segmentKey = manifest.has("segments") && "1".equals(manifest.getString("segments")) ? key : null;
+        File dir = getFilesDir();
+        File full = ContentDownload.partial(dir, digest);
+        String patchHash = null;
+        int patchSize = 0;
+        if (installed > 0 && !full.exists() && manifest.has("delta")) {
+            try {
+                String delta = manifest.getString("delta");
+                String[] info = delta.split(" ", -1);
+                if (info.length == 3 && Integer.toString(installed).equals(info[0])
+                        && info[2].matches("[a-f0-9]{64}")) {
+                    verify(key, record + " " + delta, manifest.getString("deltaSignature"));
+                    patchSize = Integer.parseInt(info[1]);
+                    if (patchSize > 0 && patchSize <= MAX_DOWNLOAD) patchHash = info[2];
+                }
+            } catch (Exception invalid) {
+                Log.w("ContentUpdates", "Ignoring invalid delta metadata", invalid);
+            }
+        }
+        File patch = patchHash == null ? null : ContentDownload.partial(dir, patchHash);
+        File[] stale = dir.listFiles((folder, name) -> name.matches("content-[a-f0-9]{64}\\.part"));
+        if (stale != null) {
+            for (File f : stale) if (!f.equals(full) && !f.equals(patch)) f.delete();
+        }
+        if (patch != null) {
+            try {
+                transfer.fetch(base, channel + ".delta", dir, patchSize, patchHash, segmentKey);
+                rebuild(active, patch, installed, full, size, digest);
+                Log.i("ContentUpdates", channel + " rebuilt from " + installed + ", delta bytes=" + patchSize);
+                return full;
+            } catch (IOException error) {
+                if (error instanceof ContentDownload.Pause || Thread.currentThread().isInterrupted()) throw error;
+                // Keep useful partial transfers across hosts and scheduler retries.
+                if (patch.length() > 0 && patch.length() < patchSize && !(error instanceof FileNotFoundException))
+                    throw error;
+                Log.w("ContentUpdates", "Cannot apply delta from " + installed + ", using ZIP", error);
+                patch.delete();
+            }
+        }
+        Log.i("ContentUpdates", channel + " using full ZIP, bytes=" + size);
+        return transfer.fetch(base, channel + ".zip", dir, size, digest, segmentKey);
+    }
+
+    private static void verify(PublicKey key, String record, String signature) throws Exception {
+        Signature verify = Signature.getInstance(key.getAlgorithm().equals("EC") ? "SHA256withECDSA" : "SHA256withRSA");
+        verify.initVerify(key);
+        verify.update(record.getBytes(StandardCharsets.US_ASCII));
+        if (!verify.verify(Base64.decode(signature, Base64.DEFAULT)))
+            throw new IOException("Invalid publisher signature");
+    }
+
+    private static void rebuild(File active, File patch, int installed, File full, int size, String digest) throws Exception {
+        MessageDigest hash = MessageDigest.getInstance("SHA-256");
+        try {
+            try (FileOutputStream file = new FileOutputStream(full)) {
+                ContentDelta.apply(active, patch, installed, size, new DigestOutputStream(file, hash));
+                file.getFD().sync();
+            }
+            if (!ContentDownload.matches(hash, digest)) throw new IOException("Delta output SHA-256 mismatch");
+            patch.delete();
+        } catch (Exception error) {
+            full.delete();
+            throw error;
+        }
     }
 }

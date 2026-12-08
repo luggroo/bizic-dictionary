@@ -164,6 +164,15 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
   await ready(page, 'home');
   assert.equal(await page.locator('html').getAttribute('data-edition'), 'offline');
   const home = await checkHomeActions(page, {android});
+  if (android && simulateIme) {
+    const updating = home.locator('#academy-update-progress');
+    assert(await updating.isHidden());
+    await page.evaluate(() => window.bizicUpdateProgress('正在更新词库 · 已下载 37%', 'Updating language data · 37% downloaded'));
+    assert.equal(await updating.innerText(), '正在更新词库 · 已下载 37%');
+    assert(await updating.isVisible());
+    await page.evaluate(() => window.bizicUpdateProgress('', ''));
+    assert(await updating.isHidden());
+  }
   assert((await home.innerText()).includes('逻土话，学土话，用土话'));
   const scopes = home.locator('input[name="academy-scope"]');
   assert.equal(await scopes.count(), 2);

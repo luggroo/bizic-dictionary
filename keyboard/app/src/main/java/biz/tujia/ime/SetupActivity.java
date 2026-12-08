@@ -161,6 +161,7 @@ public final class SetupActivity extends Activity {
         TextView title = label(strings.getString(R.string.setup_keyboard_title), SettingsText.TITLE, INK);
         body.addView(title);
         addSpaced(body, label(strings.getString(R.string.setup_keyboard_subtitle), SettingsText.NOTE, MUTED), 5);
+        if (BuildConfig.KEYBOARD_ONLY) UpdateUi.addTo(body, strings, dark);
         imeCard = new LinearLayout(this);
         imeCard.setGravity(Gravity.CENTER_VERTICAL);
         imeCard.setPadding(dp(12), 0, dp(4), 0);
