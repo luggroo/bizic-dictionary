@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import requests
@@ -19,7 +20,9 @@ CHANNELS = [f'data-v1-{edition}-{kind}' for edition in ('academy', 'keyboard')
 
 def request(method, path='', **kwargs):
     # Confine the publishing credential to this exact API origin.
-    response = requests.request(method, API + path, timeout=(15, 120), allow_redirects=False,
+    # urllib3 also uses the connect timeout while writing a multipart body.
+    timeout = (180, 180) if 'files' in kwargs else (15, 120)
+    response = requests.request(method, API + path, timeout=timeout, allow_redirects=False,
                                 headers={'Authorization': 'token ' + os.environ['GITEE_RELEASE_TOKEN']},
                                 **kwargs)
     if 300 <= response.status_code < 400:
@@ -127,6 +130,25 @@ def publish(folder):
             raise ValueError(f'Archive and signed manifest differ: {archive.name}')
 
     endpoint = f'/releases/{release_id()}/attach_files'
+    existing = attachments(endpoint)
+    for path in archives + patches + segments + manifests:
+        for attempt in range(3):
+            try:
+                if attempt:
+                    # A lost POST response does not mean the upload failed.
+                    existing = attachments(endpoint)
+                upload(endpoint, path, existing.get(path.name))
+                break
+            except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as error:
+                if isinstance(error, requests.HTTPError) and error.response.status_code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                if attempt == 2:
+                    raise
+                print(f'Retrying {path.name} after {type(error).__name__}', flush=True)
+                time.sleep(5 * (attempt + 1))
+
+
+def attachments(endpoint):
     existing = {}
     page = 1
     while True:
@@ -139,17 +161,19 @@ def publish(folder):
         if len(batch) < 100:
             break
         page += 1
-    for path in archives + patches + segments + manifests:
-        asset = existing.get(path.name)
-        if asset:
-            if asset['size'] == path.stat().st_size and verify_download(path):
-                continue
-            request('DELETE', f"{endpoint}/{int(asset['id'])}").raise_for_status()
-        with path.open('rb') as file:
-            request('POST', endpoint, files={'file': (path.name, file)}).raise_for_status()
-        if not verify_download(path):
-            raise ValueError(f'Public Gitee download differs from the signed release: {path.name}')
-        print('Verified', path.name)
+    return existing
+
+
+def upload(endpoint, path, asset):
+    if asset:
+        if asset['size'] == path.stat().st_size and verify_download(path):
+            return
+        request('DELETE', f"{endpoint}/{int(asset['id'])}").raise_for_status()
+    with path.open('rb') as file:
+        request('POST', endpoint, files={'file': (path.name, file)}).raise_for_status()
+    if not verify_download(path):
+        raise ValueError(f'Public Gitee download differs from the signed release: {path.name}')
+    print('Verified', path.name, flush=True)
 
 
 if __name__ == '__main__':
