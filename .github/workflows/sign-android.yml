@@ -315,7 +315,7 @@ jobs:
           release_api=$(jq -r .apiUrl <<< "$release")
           expected=$(sha256sum "${assets[@]}" | awk '{print $2 "\tsha256:" $1}' | sort)
           uploaded() {
-            gh api "$release_api" --jq '.assets[] | select(.state == "uploaded") | [.name, .digest] | @tsv' | sort
+            gh api "$release_api" --jq '.assets[] | select(.name | endswith(".apk.zip") | not) | select(.state == "uploaded") | [.name, .digest] | @tsv' | sort
           }
           if [[ "$(jq -r .isDraft <<< "$release")" == true ]]; then
             gh release upload "$tag" --repo "$repo" --clobber "${assets[@]}"
@@ -328,5 +328,11 @@ jobs:
   mirror-apks:
     needs: [build, publish]
     uses: ./.github/workflows/mirror-android-apks.yml
+    with:
+      tag: v${{ needs.build.outputs.version }}
+
+  name-github-apks:
+    needs: [build, publish]
+    uses: ./.github/workflows/name-github-apks.yml
     with:
       tag: v${{ needs.build.outputs.version }}
