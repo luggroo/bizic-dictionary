@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
     inputs:
       tag: {description: 'Published keyboard release tag', required: true, type: string}
-  push:
-    branches: [main]
-    paths: ['.github/workflows/mirror-android-apks.yml', 'keyboard/tools/mirror-apk-release.py']
 permissions:
   contents: read
 concurrency:

@@ -13,12 +13,20 @@ REPO = 'luggroo/bizic-dictionary'
 API = f'https://gitee.com/api/v5/repos/{REPO}'
 
 
+def apk_names(version):
+    names = {}
+    for edition, title in [('keyboard', '土家语输入法（离线无词典）'), ('academy', '毕兹词谱及输入法（离线）')]:
+        for kind, input_name in [('typing', '打字'), ('handwriting', '打字加手写')]:
+            base = f'bizic-cipu-{version}-{edition}-{kind}'
+            names[base + '.apk'] = f'{title}-{version}-{input_name}.apk'
+            names[base + '-online.apk'] = base + '-online.apk'
+    return names
+
+
 def publish(tag, folder):
     if not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
         raise ValueError('Invalid release tag')
-    names = {f'bizic-cipu-{tag[1:]}-{edition}-{kind}{online}.apk'
-             for edition in ('academy', 'keyboard') for kind in ('typing', 'handwriting')
-             for online in ('', '-online')}
+    names = apk_names(tag[1:])
     sums = folder / 'SHA256SUMS'
     entries = dict((name, sha) for sha, name in
                    (line.split() for line in sums.read_text().splitlines()))
@@ -27,7 +35,7 @@ def publish(tag, folder):
             if hashlib.file_digest(f, 'sha256').hexdigest() != entries.get(name):
                 raise ValueError(f'Invalid local APK: {name}')
     # The upstream list also covers the demo ZIP, which this APK mirror omits.
-    sums.write_text(''.join(f'{entries[n]}  {n}\n' for n in sorted(names)))
+    sums.write_text(''.join(f'{entries[n]}  {names[n]}\n' for n in sorted(names)))
     entries[sums.name] = hashlib.sha256(sums.read_bytes()).hexdigest()
     token = os.environ['GITEE_RELEASE_TOKEN']
     if not token:
@@ -49,19 +57,20 @@ def publish(tag, folder):
                   name=f'毕兹辞谱 {tag}', body=f'Android APK · https://github.com/luggroo/bizic-keyboard/releases/tag/{tag}'))
     endpoint = f"/releases/{int(rel['id'])}/attach_files"
     for name in sorted(names, key=lambda n: (folder / n).stat().st_size) + [sums.name]:
+        public_name = names.get(name, name)
         for attempt in range(3):
-            present = any(a['name'] == name for a in api('GET', endpoint, params={'per_page': 100}))
+            present = any(a['name'] == public_name for a in api('GET', endpoint, params={'per_page': 100}))
             if not present:
                 print(f'Upload {name} (attempt {attempt + 1})', flush=True)
                 p = subprocess.run(['curl', '--disable', '-sS', '--fail', '--http1.1',
                                     '--connect-timeout', '20', '--max-time', '240',
-                                    '-H', '@-', '-H', 'Expect:', '-F', f'file=@{name}',
+                                    '-H', '@-', '-H', 'Expect:', '-F', f'file=@{name};filename={public_name}',
                                     '-o', os.devnull, '-w', 'HTTP %{http_code}, %{size_upload} bytes\n',
                                     API + endpoint], cwd=folder, text=True,
                                    input='Authorization: token ' + token + '\n')
                 if p.returncode:
                     print(f'Upload response unavailable or failed (curl {p.returncode})', flush=True)
-            url = f'https://gitee.com/{REPO}/releases/download/{tag}/{name}'
+            url = f'https://gitee.com/{REPO}/releases/download/{tag}/{public_name}'
             try:
                 with requests.get(url, stream=True, timeout=(20, 90)) as r:
                     r.raise_for_status()
@@ -69,7 +78,7 @@ def publish(tag, folder):
                     for b in r.iter_content(256 * 1024):
                         h.update(b)
                     if h.hexdigest() == entries[name]:
-                        print('Verified', name, flush=True)
+                        print('Verified', public_name, flush=True)
                         break
                     if present:
                         raise ValueError(f'Existing published file differs: {name}')
