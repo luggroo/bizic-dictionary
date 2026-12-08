@@ -20,9 +20,7 @@ CHANNELS = [f'data-v1-{edition}-{kind}' for edition in ('academy', 'keyboard')
 
 def request(method, path='', **kwargs):
     # Confine the publishing credential to this exact API origin.
-    # urllib3 also uses the connect timeout while writing a multipart body.
-    timeout = (180, 180) if 'files' in kwargs else (15, 120)
-    response = requests.request(method, API + path, timeout=timeout, allow_redirects=False,
+    response = requests.request(method, API + path, timeout=(15, 120), allow_redirects=False,
                                 headers={'Authorization': 'token ' + os.environ['GITEE_RELEASE_TOKEN']},
                                 **kwargs)
     if 300 <= response.status_code < 400:
@@ -137,7 +135,7 @@ def publish(folder):
                 if attempt:
                     # A lost POST response does not mean the upload failed.
                     existing = attachments(endpoint)
-                upload(endpoint, path, existing.get(path.name))
+                upload(endpoint, path, existing.get(path.name), attempt)
                 break
             except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as error:
                 if isinstance(error, requests.HTTPError) and error.response.status_code not in (408, 429, 500, 502, 503, 504):
@@ -164,13 +162,34 @@ def attachments(endpoint):
     return existing
 
 
-def upload(endpoint, path, asset):
+def send_attachment(endpoint, path, attempt):
+    # Stream the file and read early HTTP errors even if the peer stops accepting
+    # the body. Slow down on retries. No redirects, token in stdin only.
+    rate = ('1M', '512K', '256K')[attempt]
+    print(f'Uploading {path.name} at up to {rate}/s', flush=True)
+    result = subprocess.run([
+        'curl', '--disable', '--silent', '--show-error', '--http1.1',
+        '--connect-timeout', '20', '--max-time', '360', '--speed-limit', '1024',
+        '--speed-time', '45', '--limit-rate', rate, '--header', '@-',
+        '--form', f'file=@{path.name}', '--output', os.devnull,
+        '--write-out', '%{http_code} %{size_upload}', API + endpoint,
+    ], cwd=path.parent, input="Authorization: token " + os.environ['GITEE_RELEASE_TOKEN'] + "\n",
+        text=True, stdout=subprocess.PIPE)
+    if result.returncode:
+        raise requests.ConnectionError(f'curl exited {result.returncode} on {path.name} ({result.stdout})')
+    status, sent = result.stdout.split()
+    if not 200 <= int(status) < 300:
+        response = requests.Response()
+        response.status_code = int(status)
+        raise requests.HTTPError(f'Gitee HTTP {status} for {path.name} after {sent} bytes', response=response)
+
+
+def upload(endpoint, path, asset, attempt):
     if asset:
         if asset['size'] == path.stat().st_size and verify_download(path):
             return
         request('DELETE', f"{endpoint}/{int(asset['id'])}").raise_for_status()
-    with path.open('rb') as file:
-        request('POST', endpoint, files={'file': (path.name, file)}).raise_for_status()
+    send_attachment(endpoint, path, attempt)
     if not verify_download(path):
         raise ValueError(f'Public Gitee download differs from the signed release: {path.name}')
     print('Verified', path.name, flush=True)
