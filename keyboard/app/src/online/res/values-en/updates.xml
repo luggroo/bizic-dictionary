@@ -4,4 +4,7 @@
     <string name="privacy_external">Updates download from the official release channel. You choose whether to send feedback through another app.</string>
     <string name="keyboard_privacy_external">Updates download from the official release channel. You choose whether to send feedback through another app.</string>
     <string name="reader_privacy">This edition downloads language data automatically. Your personal dictionary stays on this device.</string>
+    <string name="update_download">Updating language data · %1$d%% downloaded</string>
+    <string name="update_verify">Verifying language data…</string>
+    <string name="update_paused">Update paused · %1$d%% downloaded</string>
 </resources>

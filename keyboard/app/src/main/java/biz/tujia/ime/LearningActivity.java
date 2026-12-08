@@ -156,6 +156,7 @@ public final class LearningActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(browser, false);
         browser.setBackgroundColor(getColor(R.color.reader_surface));
         browser.setWebViewClient(new LearningWebClient(this));
+        UpdateUi.watch(browser);
         frame.addView(browser);
         if (history == null || browser.restoreState(history) == null) {
             String entryId = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_DICTIONARY_ENTRY_ID);

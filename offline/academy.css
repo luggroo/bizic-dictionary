@@ -136,6 +136,12 @@ html[data-edition] .academy-app[data-academy-home="yes"] > .shell,
 html[data-edition] .academy-app[data-academy-home="yes"] #main,
 html[data-edition] #academy-home { display:flex; flex:1 1 0%; flex-direction:column; width:100%; min-height:0; }
 .academy-home-content { flex:1 1 auto; min-height:0; overflow-y:auto; }
+html[data-edition] #academy-update-progress {
+  flex:none; margin:6px 0 0; text-align:center; color:#696969; font-size:14px; line-height:1.5;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+html[data-edition][data-theme="dark"] #academy-update-progress { color:#bfbfbf; }
+#academy-update-progress[hidden] { display:none; }
 html[data-edition] .academy-toolbar, html[data-edition] .academy-guide-bar {
   position:sticky; z-index:20; top:0; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;
   width:100%; height:auto; min-height:54px; padding:4px 12px; background:var(--academy-canvas); color:var(--academy-ink);

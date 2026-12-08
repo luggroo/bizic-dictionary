@@ -198,6 +198,19 @@
         imeState = value; drawIME();
       }).catch(() => {});
   }
+  // The router recreates the home template on each visit.
+  let updateText = ['', ''];
+  function drawUpdate() {
+    const line = document.getElementById('academy-update-progress');
+    if (!line) return;
+    const text = updateText[english() ? 1 : 0];
+    if (line.textContent !== text) line.textContent = text;
+    line.hidden = !text;
+  }
+  window.bizicUpdateProgress = (zh, en) => {
+    updateText = [zh, en];
+    drawUpdate();
+  };
   let previousHome, homeScope = 'words';
   function syncScreen() {
     const home = document.getElementById('academy-home');
@@ -227,7 +240,7 @@
     });
     themeLabels();
     if (home && home !== previousHome) home.querySelector('input[name="academy-scope"][value="' + homeScope + '"]').checked = true;
-    if (home) drawIME();
+    if (home) { drawIME(); drawUpdate(); }
     if (home && home !== previousHome) readIME();
     previousHome = home;
   }

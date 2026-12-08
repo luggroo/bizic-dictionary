@@ -94,18 +94,52 @@ def verify_download(path):
 def publish(folder):
     archives = [folder / (channel + '.zip') for channel in CHANNELS]
     manifests = [path.with_suffix('.json') for path in archives]
+    patches = []
+    segments = []
     for archive, manifest in zip(archives, manifests):
-        fields = json.loads(manifest.read_bytes())['record'].split()
+        metadata = json.loads(manifest.read_bytes())
+        fields = metadata['record'].split()
+        files = [archive]
+        if 'delta' in metadata:
+            patch = archive.with_suffix('.delta')
+            _, size, expected = metadata['delta'].split()
+            with patch.open('rb') as file:
+                if int(size) != patch.stat().st_size or hashlib.file_digest(file, 'sha256').hexdigest() != expected:
+                    raise ValueError(f'Delta and signed manifest differ: {patch.name}')
+            patches.append(patch)
+            files.append(patch)
+        if metadata.get('segments') == '1':
+            for payload in files:
+                block = 1024 * 1024
+                if payload.stat().st_size <= block:
+                    continue
+                with payload.open('rb') as source:
+                    for index in range((payload.stat().st_size + block - 1) // block):
+                        segment = folder / f'{payload.name}.seg{index}'
+                        data = source.read(block)
+                        signed = segment.read_bytes()
+                        if not signed.startswith(data) or not 0 < len(signed) - len(data) <= 1024:
+                            raise ValueError(f'Invalid segment: {segment.name}')
+                        segments.append(segment)
         with archive.open('rb') as file:
             digest = hashlib.file_digest(file, 'sha256').hexdigest()
         if len(fields) != 4 or fields[0] != archive.stem or int(fields[2]) != archive.stat().st_size or fields[3] != digest:
             raise ValueError(f'Archive and signed manifest differ: {archive.name}')
 
     endpoint = f'/releases/{release_id()}/attach_files'
-    response = request('GET', endpoint, params={'per_page': 100})
-    response.raise_for_status()
-    existing = {asset['name']: asset for asset in response.json()}
-    for path in archives + manifests:
+    existing = {}
+    page = 1
+    while True:
+        response = request('GET', endpoint, params={'page': page, 'per_page': 100})
+        response.raise_for_status()
+        batch = response.json()
+        if not batch or all(asset['name'] in existing for asset in batch):
+            break
+        existing.update({asset['name']: asset for asset in batch})
+        if len(batch) < 100:
+            break
+        page += 1
+    for path in archives + patches + segments + manifests:
         asset = existing.get(path.name)
         if asset:
             if asset['size'] == path.stat().st_size and verify_download(path):

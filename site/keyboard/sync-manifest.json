@@ -16,7 +16,7 @@
     "app/src/main/java/biz/tujia/ime/CandidateEngine.java": "49f182db5baa423f15e2c9ab0f1fa2081edc22a521f7b48970e947cbcb2de64a",
     "app/src/main/java/biz/tujia/ime/ChineseInputConfig.java": "dcc729018d1fd0b541744d9e3349874de6dc638b26d3cfef7c318c650a4270dc",
     "app/src/main/java/biz/tujia/ime/ChineseInputOptions.java": "dda1e8d7471fda4af6da1eb2c84b57f3c4b3bd8623c09ee2191bbf8006be07f5",
-    "app/src/main/java/biz/tujia/ime/SetupActivity.java": "23ee5ee3ddc2df095c4de84b3c42d692d1bf932404f4eea431b93aa24d4e3da9",
+    "app/src/main/java/biz/tujia/ime/SetupActivity.java": "6027cf216ee89b29ac86a8acd9ff8e963f26311892282851307abc15ce781ad1",
     "app/build.gradle": "ebddb5bb82e18fe437c512154c03529fc34bf73be0d322043d3d5694b743c996",
     "tools/prepare_keyboard_assets.py": "179281531f578e4c67bdf8ea2e222b79783e0c8dd1426a3acff25af8718d737c",
     "tools/candidate_previews.py": "2b994df3ce008b914fb7a0aa4df31bd93be86cbc75d388f83122ffb2b7eda04d",

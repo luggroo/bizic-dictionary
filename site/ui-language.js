@@ -280,9 +280,9 @@
     observer = new MutationObserver(records => {
       for (const record of records) {
         const target = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target;
-        // Download counters contain only localized numerals. Updating them
+        // Download counters and native progress text are already localized. Updating them
         // does not require a translation or typography pass over the page.
-        if (target && !target.matches('[data-word-percent],[data-word-ready]')) pending.add(target);
+        if (target && !target.matches('[data-word-percent],[data-word-ready],#academy-update-progress')) pending.add(target);
       }
       if (queued || !pending.size) return;
       queued = true;
