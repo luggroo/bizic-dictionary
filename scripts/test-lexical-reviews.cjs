@@ -2,14 +2,17 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||'site');
+const dictionary=path.join(root,'dictionary.json');
+const preparedDictionary=fs.existsSync(dictionary);
+const withheld=new Set(Object.entries(JSON.parse(fs.readFileSync(path.join(root,'gloss-reviews.json'),'utf8')).entries)
+ .filter(([,review])=>review.status==='withheld').map(([id])=>id));
 const ctx=vm.createContext({console,URLSearchParams,window:{addEventListener(){}},localStorage:{getItem:()=>null},document:{addEventListener(){}},fetch:async name=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'))})});
 for(const f of ['ipa-normalize.js','notation-profiles.js','notation-ui.js','southern-notation.js','yubao.js','semantic-categories.js','lexical-reviews.js','word-classes.js','word-merge-groups.js','lexical-form-reviews.js','word-merge.js','spelling-boundaries.js','editorial-notes.js','ui-translations.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 const app=fs.readFileSync(path.join(root,'app.js'),'utf8');vm.runInContext(app.slice(0,app.indexOf('document.addEventListener(')),ctx);
 const run=s=>vm.runInContext(s,ctx);
 (async()=>{
  const data=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'data.json.gz'))));
- const dictionary=path.join(root,'dictionary.json');
- Object.assign(data,JSON.parse(fs.existsSync(dictionary)?fs.readFileSync(dictionary,'utf8'):zlib.gunzipSync(fs.readFileSync(dictionary+'.gz'))));
+ Object.assign(data,JSON.parse(preparedDictionary?fs.readFileSync(dictionary,'utf8'):zlib.gunzipSync(fs.readFileSync(dictionary+'.gz'))));
  await ctx.loadYubao(data);ctx.normalizeIPAData(data);ctx.removeExcludedSource(data);
  const before=new Map(data.words.flatMap(w=>w.attestations||[]).map(a=>[a.id,JSON.stringify(a)]));
  ctx.data=data;run('D=data;S=Object.fromEntries(D.sources.map(s=>[s.id,s]));');ctx.mergeDictionaryWords(data);
@@ -17,12 +20,14 @@ const run=s=>vm.runInContext(s,ctx);
  assert.equal(JSON.stringify(data.words.map(w=>w.notations)),notationBefore,'source notations unchanged');
  for(const w of data.words)for(const a of w.attestations||[])assert.equal(JSON.stringify(a),before.get(a.id),a.id+' original evidence');
  const by=new Map(data.words.map(w=>[w.id,w]));const get=id=>by.get(data.wordAliases[id]||id);
- let classified=0;
+ if(preparedDictionary)for(const id of withheld)assert(!get(id),id+' should be withheld');
+ let classified=0,withheldClassifications=0;
  for(const [category,ids]of Object.entries(run('LEXICAL_REVIEWS.groups')))for(const id of ids.split(' ')){
+  if(preparedDictionary&&withheld.has(id)){withheldClassifications++;continue;}
   const w=get(id);assert(w,id+' missing');ctx.w=w;
   assert(run('WordClasses.ids(w)').includes(category),id+' category');classified++;
  }
- assert.equal(classified,11518);
+ assert.equal(classified+withheldClassifications,11518);
  // Additional dictionary sources can add entries while the reviewed baseline
  // and all of its source evidence must remain available.
  assert(data.words.length>=16577,'reviewed vocabulary must not shrink when sources are imported');
@@ -41,6 +46,7 @@ const run=s=>vm.runInContext(s,ctx);
  let boundaries=0;
  for(const reviewed of run('LEXICAL_BOUNDARY_REVIEWS'))for(const mode of reviewed.mode?[reviewed.mode]:['accent','ye']){
   const rule={...reviewed,mode};
+  if(preparedDictionary&&withheld.has(rule.wordIds[0]))continue;
   const w=get(rule.wordIds[0]);ctx.w=w;ctx.mode=rule.mode;ctx.rule=rule;
   const forms=run('spellingDisplay=mode;southernDisplay=mode;completeSpellings(w).map(v=>v.text)');
   const matching=forms.filter(t=>{
@@ -51,6 +57,7 @@ const run=s=>vm.runInContext(s,ctx);
   assert(matching.some(t=>t.includes(' ')),rule.wordIds[0]+' missing word space');boundaries++;
  }
  for(const [id,forms]of Object.entries(run('LEXICAL_IPA_BOUNDARIES'))){
+  if(preparedDictionary&&withheld.has(id))continue;
   const w=get(id);for(const [original,display]of Object.entries(forms)){
    assert.equal(display.replace(/\s/g,''),original,id+' changed phonology');
    const candidates=[ctx.normalizeIPA(display),...(w.notations?.brassett?.length?[ctx.normalizeIPA(display,{brassett:true})]:[])];
