@@ -324,3 +324,9 @@ jobs:
           else
             diff -u <(printf '%s\n' "$expected") <(uploaded)
           fi
+
+  mirror-apks:
+    needs: [build, publish]
+    uses: ./.github/workflows/mirror-android-apks.yml
+    with:
+      tag: v${{ needs.build.outputs.version }}
