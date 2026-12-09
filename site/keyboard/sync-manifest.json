@@ -49,7 +49,7 @@
     "tools/keyboard_gloss.py": "6a561aa18c3f89ff17d617bf24e28f9b659ebdb875e26753c065d38b51ded26e",
     "tools/ime_dictionary_index.py": "a30c2abb053a9a06d4db4eb337d38a780bf69f362d088b263bc613a647a276a3",
     "tools/data/reviewed-gloss-links.tsv": "f6f4199d868c4f19575a2e8fab7953688a713675f1c172b091ff8e1b5d8f9cf5",
-    "app/src/main/assets/ipa-completions.tsv": "2daad65bd4287c249fc7cd7ad5d293bf1f9df8819baf74fa425c3f9b6afdb743"
+    "app/src/main/assets/ipa-completions.tsv": "6a0f16444ada5b8ee9bdcf793079692230597e67037f27996310351771338c0a"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
