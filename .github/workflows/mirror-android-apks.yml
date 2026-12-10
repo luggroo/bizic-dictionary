@@ -1,6 +1,8 @@
 name: Mirror published APKs to Gitee
 on:
   workflow_call:
+    secrets:
+      GITEE_RELEASE_TOKEN: {required: true}
     inputs:
       tag: {required: true, type: string}
   workflow_dispatch:
