@@ -1,0 +1,26 @@
+name: Restore the Android 0.4.12 source tag
+on:
+  push:
+    branches: [release/restore-0412-source-tag]
+    paths: [.github/workflows/restore-0412-source-tag.yml]
+permissions: {contents: write, actions: read}
+jobs:
+  tag:
+    if: github.repository_id == '1228189660' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Tag the verified Android build without replacing any existing ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: 58436f31fd7f0bd86e9cad01ddecbb5b8e98dcbd
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          [[ $(gh api "$api/actions/runs/48471587327" --jq .head_sha) == "$SOURCE" ]]
+          [[ $(gh api "$api/actions/jobs/148903640771" --jq .conclusion) == success ]]
+          if ! gh api "$api/git/ref/tags/v0.4.12" --silent 2>/dev/null; then
+            gh api --method POST "$api/git/refs" -f ref=refs/tags/v0.4.12 -f sha="$SOURCE" --silent
+          fi
+          [[ $(gh api "$api/git/ref/tags/v0.4.12" --jq .object.sha) == "$SOURCE" ]]
+          echo "Verified v0.4.12 at $SOURCE"
