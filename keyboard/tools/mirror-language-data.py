@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -129,14 +130,15 @@ def publish(folder):
 
     endpoint = f'/releases/{release_id()}/attach_files'
     existing = attachments(endpoint)
-    for path in archives + patches + segments + manifests:
+    def publish_file(path):
+        asset = existing.get(path.name)
         for attempt in range(3):
             try:
                 if attempt:
                     # A lost POST response does not mean the upload failed.
-                    existing = attachments(endpoint)
-                upload(endpoint, path, existing.get(path.name), attempt)
-                break
+                    asset = attachments(endpoint).get(path.name)
+                upload(endpoint, path, asset, attempt)
+                return
             except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as error:
                 if isinstance(error, requests.HTTPError) and error.response.status_code not in (408, 429, 500, 502, 503, 504):
                     raise
@@ -144,6 +146,18 @@ def publish(folder):
                     raise
                 print(f'Retrying {path.name} after {type(error).__name__}', flush=True)
                 time.sleep(5 * (attempt + 1))
+
+    # Each edition has its own signed manifest. Finish the missing edition
+    # first, leaving other editions untouched until their turn.
+    for archive in sorted(archives, key=lambda path: path.name in existing):
+        related = [path for path in patches + segments if path.name.startswith(archive.stem + '.')]
+        if archive.name not in existing:
+            publish_file(archive)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(publish_file, related))
+        if archive.name in existing:
+            publish_file(archive)
+        publish_file(archive.with_suffix('.json'))
 
 
 def attachments(endpoint):
@@ -166,10 +180,13 @@ def send_attachment(endpoint, path, attempt):
     # Stream the file and read early HTTP errors even if the peer stops accepting
     # the body. Slow down on retries. No redirects, token in stdin only.
     rate = ('1M', '512K', '256K')[attempt]
-    print(f'Uploading {path.name} at up to {rate}/s', flush=True)
+    # Large uploads were still progressing when the fixed six-minute
+    # deadline expired. Budget 8 KiB/s plus setup and response time.
+    timeout = max(360, 120 + (path.stat().st_size + 8191) // 8192)
+    print(f'Uploading {path.name} at up to {rate}/s, deadline {timeout}s', flush=True)
     result = subprocess.run([
         'curl', '--disable', '--silent', '--show-error', '--http1.1',
-        '--connect-timeout', '20', '--max-time', '360', '--speed-limit', '1024',
+        '--connect-timeout', '20', '--max-time', str(timeout), '--speed-limit', '1024',
         '--speed-time', '45', '--limit-rate', rate, '--header', '@-',
         '--form', f'file=@{path.name}', '--output', os.devnull,
         '--write-out', '%{http_code} %{size_upload}', API + endpoint,
