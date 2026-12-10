@@ -29,7 +29,7 @@
     "app/src/main/assets/ismantic/characters.txt": "a5dbfb39b249b5ddf615b4841087ca1c67d5a1694a503b85c5749aa1eea9ef9d",
     "app/src/main/assets/verb-hosts.tsv": "0e216ca543845f332895f1fe15d2e30ed35124e9466f9f453e1a54f1e6f7c00f",
     "shared/bundle/Assets/words.tsv": "1e6b9c1358c6def17f340401d879186a919e0a507bfaef004f50140cd3cf6916",
-    "shared/bundle/Assets/northern-words.tsv": "e29830a65e7566f4fa8d9d5ca1e34f4e1956d5ac7ffce8f3c4dfe326809e615b",
+    "shared/bundle/Assets/northern-words.tsv": "4071c6d2619ee7f3883ec2eb017833abd11855d78dfc4ea1aa3f993170e0b27b",
     "shared/bundle/Assets/gloss-pinyin.tsv": "ba5fc3bba8b203bb6d66967c18e6ed40fd3fd0bdfa9529994202f66c5c9a7007",
     "shared/bundle/Assets/ngrams.tsv": "ebf162ef3d314fe5268ab68105db404bd7e727eb50117551e15229e8ef8a95b9",
     "shared/bundle/Assets/syllable_bigrams.tsv": "be7c9bce576dcfda5fa2bb4c61440a929c0d0b7b0cdef8e7891682dbd594458e",
@@ -49,14 +49,14 @@
     "tools/keyboard_gloss.py": "6a561aa18c3f89ff17d617bf24e28f9b659ebdb875e26753c065d38b51ded26e",
     "tools/ime_dictionary_index.py": "a30c2abb053a9a06d4db4eb337d38a780bf69f362d088b263bc613a647a276a3",
     "tools/data/reviewed-gloss-links.tsv": "f6f4199d868c4f19575a2e8fab7953688a713675f1c172b091ff8e1b5d8f9cf5",
-    "app/src/main/assets/ipa-completions.tsv": "2daad65bd4287c249fc7cd7ad5d293bf1f9df8819baf74fa425c3f9b6afdb743"
+    "app/src/main/assets/ipa-completions.tsv": "6a0f16444ada5b8ee9bdcf793079692230597e67037f27996310351771338c0a"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
     "data.json.gz": "aa9406db838c937f0437f4a6e55af9c802dac73a1933b892dad7a97c36c3a29c",
     "dictionary.json.gz": "bb31e46698633770778b04c64c0b1acf5f06611b404f9c1930f25a43ef530ff0",
     "editorial-notes.js": "6e9f880c693d0e070e73c81e271f412ae96c87d194416cecae15f49b18b4c63c",
-    "gloss-reviews.json": "b1e79c1e3e6927c05a638f29160879852f35cd2fef327229a8a470da0864f9c1",
+    "gloss-reviews.json": "bcd3d027b40ac9cdfe6e5594926379b934628b5ed37d418bf5c7c0c3e160d5a3",
     "grammar-notation.js": "455993460a54cfed1cdc51193524c2ba60b2d81f7bd6fa9b5eceb1f94fbacd00",
     "han-tujia-cross-source-groups.js": "b824bb208ad90db60353349b8720a0311b0f3cef058fb20590bde3bfb4e2f3cd",
     "ipa-normalize.js": "88860819bd6484b6a862a7ebbdb3e00f2f56ee4b0fba0dd03be6e3592ab3f3d7",
