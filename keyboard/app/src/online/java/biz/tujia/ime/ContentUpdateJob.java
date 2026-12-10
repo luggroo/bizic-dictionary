@@ -85,9 +85,9 @@ public final class ContentUpdateJob extends JobService {
         verify(key, record, manifest.getString("signature"));
         if (version <= BuildConfig.CONTENT_REVISION) return;
         File active = ContentChannel.active(this);
-        int installed = 0;
+        int installed = BuildConfig.CONTENT_REVISION;
         if (active.exists()) try (ZipFile zip = new ZipFile(active)) {
-            installed = ContentChannel.version(zip);
+            installed = Math.max(installed, ContentChannel.version(zip));
             if (version <= installed) return;
         } catch (IOException corrupt) {
             Log.w("ContentUpdates", "Replacing unreadable saved content", corrupt);
@@ -122,7 +122,7 @@ public final class ContentUpdateJob extends JobService {
         File full = ContentDownload.partial(dir, digest);
         String patchHash = null;
         int patchSize = 0;
-        if (installed > 0 && !full.exists() && manifest.has("delta")) {
+        if (!full.exists() && manifest.has("delta")) {
             try {
                 String delta = manifest.getString("delta");
                 String[] info = delta.split(" ", -1);
@@ -168,11 +168,13 @@ public final class ContentUpdateJob extends JobService {
             throw new IOException("Invalid publisher signature");
     }
 
-    private static void rebuild(File active, File patch, int installed, File full, int size, String digest) throws Exception {
+    private void rebuild(File active, File patch, int installed, File full, int size, String digest) throws Exception {
         MessageDigest hash = MessageDigest.getInstance("SHA-256");
         try {
             try (FileOutputStream file = new FileOutputStream(full)) {
-                ContentDelta.apply(active, patch, installed, size, new DigestOutputStream(file, hash));
+                ContentDelta.Source source = ContentDelta.source(installed, BuildConfig.CONTENT_REVISION,
+                        getAssets()::open, active);
+                ContentDelta.apply(source, patch, installed, size, new DigestOutputStream(file, hash));
                 file.getFD().sync();
             }
             if (!ContentDownload.matches(hash, digest)) throw new IOException("Delta output SHA-256 mismatch");

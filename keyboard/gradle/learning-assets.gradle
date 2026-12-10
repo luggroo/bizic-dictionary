@@ -72,6 +72,9 @@ def exportReader = tasks.register('exportPlatformReader', Exec) {
         '--android', '--pin', new File(folder, 'learning.sha256')
 }
 
+// Online editions stage static files and the single ZIP in PrepareKeyboardAssets.
+if (providers.gradleProperty('autoUpdate').getOrElse('false') == 'true') return
+
 androidComponents.onVariants(androidComponents.selector().all()) { variant ->
     def task = tasks.register("prepare${variant.name.capitalize()}LearningAssets", PrepareLearningAssets) {
         if (pinnedReader) {
