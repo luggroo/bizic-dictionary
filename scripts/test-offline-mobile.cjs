@@ -247,6 +247,11 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
   const knowledge = page.locator('#academy-knowledge');
   assert.equal(await knowledge.locator('h1').innerText(), '语言知识');
   assert.deepEqual(await knowledge.locator('button strong [data-ui-source]').allTextContents(), ['语法', '记音', '历史比较']);
+  const repositories = knowledge.locator('.academy-translator a');
+  assert.deepEqual(await repositories.allTextContents(), ['GitHub', 'Gitee（备用）']);
+  assert.deepEqual(await repositories.evaluateAll(links => links.map(link => link.href)), [
+    'https://github.com/luggroo/bizic-translator', 'https://gitee.com/luggroo/bizic-translator'
+  ]);
   await capture('knowledge');
   for (const view of ['grammar', 'notation', 'history']) {
     await knowledge.locator('[data-view="' + view + '"]').click();

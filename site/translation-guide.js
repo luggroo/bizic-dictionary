@@ -15,7 +15,8 @@
     const target = language === 'en' ? (south ? 'Southern Tujia (Luxi)' : 'Northern Tujia (Longshan)') : (south ? '南部泸溪土家语' : '北部龙山土家语');
     const instruction = language === 'en' ? `Follow this translation skill and translate the complete text below into ${target}:` : `请按这个翻译技能，将以下原文完整译成${target}：`;
     const text = source.value || (language === 'en' ? '(Paste your text here)' : '（在这里粘贴原文）');
-    return instruction + '\nhttps://github.com/luggroo/bizic-translator/blob/main/skills/translate-tujia/SKILL.md\n\n' + text;
+    const fallback = language === 'en' ? 'If GitHub is unavailable, use this mirror: ' : '如无法访问 GitHub，请使用备用地址：';
+    return [instruction, $('skill-github').href, fallback + $('skill-gitee').href, '', text].join('\n');
   }
   function refreshPrompt() { const text = promptText(); output.textContent = text; output.value = text; outputEdited = false; status.textContent = ''; }
   source.addEventListener('input',refreshPrompt);
