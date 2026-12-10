@@ -1,0 +1,27 @@
+name: Dispatch Android 0.4.12 release downloads
+on:
+  push:
+    branches: [release/dispatch-android-0412-downloads]
+    paths: [.github/workflows/dispatch-android-0412-downloads.yml]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: dispatch-android-0412-downloads
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: github.repository_id == '1228189660'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify main and publish verified v0.4.12 downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_SHA: 5259b43008b477c02d70489eb6515ab82bcb6e6b
+        run: |
+          set -euo pipefail
+          actual=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          [[ "$actual" == "$EXPECTED_SHA" ]]
+          gh workflow run mirror-android-apks.yml --ref main -f tag=v0.4.12
+          gh workflow run name-github-apks.yml --ref main -f tag=v0.4.12
