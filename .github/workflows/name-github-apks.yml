@@ -1,14 +1,13 @@
 name: Chinese filenames for GitHub APK downloads
 on:
   workflow_call:
+    secrets:
+      BIZIC_KEYBOARD_RELEASE_TOKEN: {required: true}
     inputs:
       tag: {required: true, type: string}
   workflow_dispatch:
     inputs:
       tag: {required: true, type: string}
-  push:
-    branches: [main]
-    paths: ['.github/workflows/name-github-apks.yml']
 permissions: {contents: read}
 jobs:
   publish:
@@ -16,13 +15,13 @@ jobs:
     runs-on: ubuntu-24.04
     environment: android-release
     concurrency:
-      group: github-apk-names-${{ inputs.tag || 'v0.4.11' }}
+      group: github-apk-names-${{ inputs.tag }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - name: Label APKs and publish individually downloadable Chinese filenames
         env:
-          TAG: ${{ inputs.tag || 'v0.4.11' }}
+          TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ secrets.BIZIC_KEYBOARD_RELEASE_TOKEN }}
         run: python3 keyboard/tools/name-github-apks.py "$TAG"

@@ -328,11 +328,15 @@ jobs:
   mirror-apks:
     needs: [build, publish]
     uses: ./.github/workflows/mirror-android-apks.yml
+    secrets:
+      GITEE_RELEASE_TOKEN: ${{ secrets.GITEE_RELEASE_TOKEN }}
     with:
       tag: v${{ needs.build.outputs.version }}
 
   name-github-apks:
     needs: [build, publish]
     uses: ./.github/workflows/name-github-apks.yml
+    secrets:
+      BIZIC_KEYBOARD_RELEASE_TOKEN: ${{ secrets.BIZIC_KEYBOARD_RELEASE_TOKEN }}
     with:
       tag: v${{ needs.build.outputs.version }}
