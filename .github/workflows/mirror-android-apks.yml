@@ -15,7 +15,7 @@ jobs:
   mirror:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 80
+    timeout-minutes: 330
     environment: android-release
     steps:
       - uses: actions/checkout@v4

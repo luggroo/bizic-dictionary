@@ -1,4 +1,5 @@
 """Copy immutable signed APKs to a versioned public Gitee release."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 from pathlib import Path
@@ -48,14 +49,19 @@ def publish(tag, folder):
         rel = api('POST', '/releases', data=dict(tag_name=tag, target_commitish=branch,
                   name=f'毕兹辞谱 {tag}', body=f'Android APK · https://github.com/luggroo/bizic-keyboard/releases/tag/{tag}'))
     endpoint = f"/releases/{int(rel['id'])}/attach_files"
-    for name in sorted(names, key=lambda n: (folder / n).stat().st_size) + [sums.name]:
+
+    def upload(name):
+        # Large APKs can take over an hour on a slow mirror. Detect a stalled
+        # connection separately from the deadline for a progressing transfer.
+        timeout = max(360, 120 + (folder / name).stat().st_size // 8192)
         public_name = names.get(name, name)
         for attempt in range(3):
             present = any(a['name'] == public_name for a in api('GET', endpoint, params={'per_page': 100}))
             if not present:
                 print(f'Upload {name} (attempt {attempt + 1})', flush=True)
                 p = subprocess.run(['curl', '--disable', '-sS', '--fail', '--http1.1',
-                                    '--connect-timeout', '20', '--max-time', '240',
+                                    '--connect-timeout', '20', '--max-time', str(timeout),
+                                    '--speed-limit', '1024', '--speed-time', '60',
                                     '-H', '@-', '-H', 'Expect:', '-F', f'file=@{name};filename={public_name}',
                                     '-o', os.devnull, '-w', 'HTTP %{http_code}, %{size_upload} bytes\n',
                                     API + endpoint], cwd=folder, text=True,
@@ -79,6 +85,11 @@ def publish(tag, folder):
             if attempt == 2:
                 raise RuntimeError(f'Cannot verify public download: {name}')
             time.sleep(5 * (attempt + 1))
+
+    # Serve the small typing editions early. Publish the checksum list last.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(upload, sorted(names, key=lambda n: (folder / n).stat().st_size)))
+    upload(sums.name)
 
 
 if __name__ == '__main__':
