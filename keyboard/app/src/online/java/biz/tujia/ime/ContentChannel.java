@@ -21,7 +21,17 @@ final class ContentChannel {
     static synchronized ContentAssets assets(Context ctx) {
         if (current != null) return current;
         ContentAssets packaged = ctx.getApplicationContext().getAssets()::open;
-        current = packaged;
+        ContentAssets data = select(ctx, packaged);
+        current = name -> {
+            String grammar = GrammarAssets.binding(name);
+            if (grammar != null) return GrammarAssets.script(grammar, data.open(name + ".json"));
+            if (name.startsWith("learning/spelling-converter/")) return packaged.open(name.substring("learning/".length()));
+            return allowed(name) ? data.open(name) : packaged.open(name);
+        };
+        return current;
+    }
+
+    private static ContentAssets select(Context ctx, ContentAssets packaged) {
         File file = active(ctx);
         if (file.isFile()) {
             try {
@@ -29,20 +39,19 @@ final class ContentChannel {
                 int revision;
                 try { revision = version(zip); }
                 catch (IOException invalid) { zip.close(); throw invalid; }
-                if (revision <= BuildConfig.CONTENT_REVISION) zip.close();
-                else current = name -> {
-                    String grammar = GrammarAssets.binding(name);
-                    ZipEntry entry = zip.getEntry(grammar == null ? name : name + ".json");
-                    if (entry == null) {
-                        if (allowed(name) || grammar != null) throw new FileNotFoundException(name);
-                        return packaged.open(name);
-                    }
-                    InputStream input = zip.getInputStream(entry);
-                    return grammar == null ? input : GrammarAssets.script(grammar, input);
+                if (revision > BuildConfig.CONTENT_REVISION) return name -> {
+                    ZipEntry entry = zip.getEntry(name);
+                    if (entry == null) throw new FileNotFoundException(name);
+                    return zip.getInputStream(entry);
                 };
+                zip.close();
             } catch (IOException error) { Log.w("ContentUpdates", "Cannot open saved content", error); }
         }
-        return current;
+        try { return new BundledContent(packaged); }
+        catch (IOException error) {
+            Log.e("ContentUpdates", "Cannot open bundled content", error);
+            return name -> { throw new IOException(name, error); };
+        }
     }
 
     private static final Pattern DATA = Pattern.compile(

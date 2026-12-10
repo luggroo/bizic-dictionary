@@ -11,7 +11,23 @@ def online = providers.gradleProperty('autoUpdate').getOrElse('false')
 if (!(online in ['true', 'false'])) throw new GradleException('autoUpdate must be true or false')
 def autoUpdate = online == 'true'
 
+// A refresh-reader commit pins the exact reader from its parent release.
+def revision = ''
+def refreshed = false
+if (autoUpdate) {
+    def gitOutput = { List<String> args ->
+        providers.exec {
+            workingDir rootProject.projectDir
+            commandLine(['git'] + args)
+        }.standardOutput.asText.get().trim()
+    }
+    def head = gitOutput(['log', '-1', '--format=%s%n%P']).readLines()
+    refreshed = head.size() == 2 && head[1].size() == 40 && head[0] == "Refresh offline dictionary for ${head[1].take(12)}"
+    revision = gitOutput(['rev-list', '--first-parent', '--count', refreshed ? 'HEAD^' : 'HEAD'])
+}
+
 android {
+    if (autoUpdate) androidResources { noCompress += 'zip' }
     namespace 'biz.tujia.ime'
     compileSdk 35
     ndkVersion '28.2.13676358'
@@ -22,14 +38,10 @@ android {
         targetSdk 35
         buildConfigField 'boolean', 'KEYBOARD_ONLY', keyboardOnly.toString()
         if (autoUpdate) {
-            def revision = providers.exec {
-                workingDir rootProject.projectDir
-                commandLine 'git', 'rev-list', '--first-parent', '--count', 'HEAD'
-            }.standardOutput.asText.get().trim()
             buildConfigField 'int', 'CONTENT_REVISION', revision
         }
-        versionCode 26
-        versionName '0.4.11'
+        versionCode 27
+        versionName '0.4.12'
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
@@ -73,7 +85,19 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         def typingOnly = variant.productFlavors.any { it.second == 'typingOnly' }
         def task = tasks.register("prepare${variant.name.capitalize()}KeyboardAssets", PrepareKeyboardAssets) {
-            script.set(rootProject.layout.projectDirectory.file('tools/prepare_keyboard_assets.py'))
+            script.set(rootProject.layout.projectDirectory.file(autoUpdate ? 'tools/build-content-update.py' : 'tools/prepare_keyboard_assets.py'))
+            contentVersion.set(revision)
+            if (autoUpdate) {
+                sourceFiles.from(rootProject.fileTree('tools') { include '*.py', '*.cjs' }, rootProject.file('artwork/learning-brand'))
+                if (!keyboardOnly) {
+                    if (refreshed || providers.gradleProperty('pinnedReader').map { it.toBoolean() }.getOrElse(gradle.startParameter.offline)) {
+                        reader.set(rootProject.layout.projectDirectory.dir('learning-content'))
+                    } else {
+                        dependsOn('exportPlatformReader')
+                        reader.set(rootProject.layout.buildDirectory.dir('platform-reader'))
+                    }
+                }
+            }
             sourceFiles.from(rootProject.file('tools/candidate_previews.py'), rootProject.file('tools/ime_dictionary_index.py'), rootProject.file('tools/data/reviewed-gloss-links.tsv'), rootProject.file('tools/tag_ipa_completions.py'), rootProject.file('../site/dictionary.json.gz'), rootProject.file('../site/spelling-converter'), rootProject.file('../site/keyboard/chinese-input-settings.js'), rootProject.file('shared/bundle/Assets'), file('src/main/assets'), file('src/handwriting/assets'))
             typing.set(typingOnly)
         }
@@ -98,6 +122,12 @@ abstract class PrepareKeyboardAssets extends DefaultTask {
     @Input
     abstract Property<Boolean> getTyping()
 
+    @Input
+    abstract Property<String> getContentVersion()
+
+    @Optional @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getReader()
+
     @OutputDirectory
     abstract DirectoryProperty getOutputDirectory()
 
@@ -107,6 +137,11 @@ abstract class PrepareKeyboardAssets extends DefaultTask {
     @TaskAction
     void prepare() {
         def args = ['python3', script.get().asFile, outputDirectory.get().asFile]
+        if (!contentVersion.get().isEmpty()) {
+            args.add(2, reader.isPresent() ? reader.get().asFile : '-')
+            args.addAll([contentVersion.get(), '--apk'])
+            if (!reader.isPresent()) args.add('--keyboard-only')
+        }
         if (typing.get()) args.add('--typing-only')
         execOperations.exec { commandLine args }
     }

@@ -2,17 +2,19 @@
 """Verify native library coverage and compare each packaged dictionary asset to source."""
 import argparse
 import hashlib
+import io
 import re
 import subprocess
 import sys
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZIP_STORED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from prepare_learning_assets import BRANDING, PUBLICATION_TEXT, android_ime_index, read_android_snapshot
 from prepare_keyboard_assets import asset_files
+from content_archive import ARCHIVE, package
 
 
 NETWORK_PERMISSIONS = {
@@ -76,11 +78,16 @@ def verify_component_icons(apk, aapt, manifest, keyboard_only=False):
     print(f"{apk.name}: launcher and IME use their individual artwork")
 
 
-def verify(apk, typing_only, keyboard_only=False, reader=None):
+def verify(apk, typing_only, keyboard_only=False, reader=None, online=False):
     expected, _ = asset_files(typing_only)
     learning = {}
     if not keyboard_only:
         folder = reader or ROOT / 'build/platform-reader'
+        if online:
+            # The signing job may verify a refresh-reader commit in a shallow checkout.
+            subject = subprocess.check_output(['git', 'log', '-1', '--format=%s'], cwd=ROOT, text=True).strip()
+            if re.fullmatch(r'Refresh offline dictionary for [a-f0-9]{12}', subject):
+                folder = ROOT / 'learning-content'
         snapshot = read_android_snapshot(folder / 'learning.zip', folder / 'learning.sha256', BRANDING)
         learning = {"learning/" + name: data for name, data in snapshot.items()}
         learning.update(android_ime_index(snapshot, expected))
@@ -95,15 +102,23 @@ def verify(apk, typing_only, keyboard_only=False, reader=None):
         found = {name.removeprefix("assets/") for name in names if name.startswith("assets/") and not name.endswith("/")}
         if any(PUBLICATION_TEXT.fullmatch(name.removeprefix("learning/")) for name in found):
             raise ValueError("Document full-text shards must not ship in Android APKs")
-        required = set(expected) | set(learning)
+        expected.update(learning)
+        if online:
+            if archive.getinfo('assets/' + ARCHIVE).compress_type != ZIP_STORED:
+                raise ValueError('Bundled ZIP must be seekable in the APK')
+            with ZipFile(io.BytesIO(archive.read('assets/' + ARCHIVE))) as data:
+                revision = int(data.read('version'))
+                if revision <= 0 or any(PUBLICATION_TEXT.fullmatch(name.removeprefix('learning/')) for name in data.namelist()):
+                    raise ValueError('Invalid bundled language archive')
+                if set(data.namelist()) & found:
+                    raise ValueError('Loose duplicate of a bundled language file')
+            expected = package(expected, revision)
+        required = set(expected)
         if found != required:
             raise ValueError(f"Unexpected asset inventory: {sorted(found ^ required)}")
         for name, data in expected.items():
             if archive.read("assets/" + name) != data:
                 raise ValueError(f"Packaged asset differs from source: {name}")
-        for name, data in learning.items():
-            if archive.read("assets/" + name) != data:
-                raise ValueError(f"Packaged dictionary asset differs from verified build inputs: {name}")
         native = {name for name in names if name.startswith("lib/") and name.endswith(".so")}
         if native != {f"lib/{abi}/{name}" for abi in packages for name in libraries}:
             raise ValueError(f"Unexpected set of native libraries: {sorted(native)}")
@@ -128,4 +143,4 @@ if __name__ == "__main__":
         verify_component_icons(args.apk, args.aapt, manifest, args.keyboard_only)
         if args.keyboard_only and 'biz.tujia.ime.LearningActivity' in manifest:
             raise ValueError("Standalone keyboard unexpectedly registers the learning activity")
-    verify(args.apk, args.typing_only, args.keyboard_only, args.reader)
+    verify(args.apk, args.typing_only, args.keyboard_only, args.reader, args.online)

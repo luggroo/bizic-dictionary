@@ -151,7 +151,7 @@ public class ContentDeltaTest {
         URL.setURLStreamHandlerFactory(protocol -> protocol.equals("https") ? new URLStreamHandler() {
             protected URLConnection openConnection(URL url) { return new Response(url); }
         } : null);
-        if (args.length == 4) {
+        if (args[3].equals("segments")) {
             try (InputStream cert = Files.newInputStream(Path.of(args[0]))) {
                 PublicKey key = CertificateFactory.getInstance("X.509").generateCertificate(cert).getPublicKey();
                 segmented(Path.of(args[1]), key);
@@ -167,8 +167,24 @@ public class ContentDeltaTest {
         int size = Math.toIntExact(target.length());
         Path output = Files.createTempFile("content-test", ".zip");
         try {
+            try (ZipFile apk = new ZipFile(args[3]); ZipFile original = new ZipFile(old)) {
+                ContentAssets assets = name -> apk.getInputStream(apk.getEntry("assets/" + name));
+                BundledContent bundled = new BundledContent(assets);
+                for (var entry : Collections.list(original.entries())) {
+                    try (InputStream actual = bundled.open(entry.getName());
+                         InputStream expected = original.getInputStream(entry)) {
+                        require(Arrays.equals(expected.readAllBytes(), actual.readAllBytes()), entry.getName());
+                    }
+                }
+                reject(() -> bundled.open("missing.tsv"));
+                File absent = new File(args[3] + ".missing");
+                try (OutputStream out = Files.newOutputStream(output)) {
+                    ContentDelta.apply(ContentDelta.source(base, base, assets, absent), patch, base, size, out);
+                }
+                require(!absent.exists() && Files.mismatch(output, target.toPath()) == -1, "Bad first update from APK");
+            }
             try (OutputStream out = Files.newOutputStream(output)) {
-                ContentDelta.apply(old, patch, base, size, out);
+                ContentDelta.apply(ContentDelta.source(base, base - 1, null, old), patch, base, size, out);
             }
             require(Files.mismatch(output, target.toPath()) == -1, "Wrong rebuilt ZIP");
             OutputStream sink = OutputStream.nullOutputStream();

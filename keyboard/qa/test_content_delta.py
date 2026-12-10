@@ -10,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from content_delta import build
+from content_archive import ARCHIVE, INDEX, offsets
 
 
 def archive(path, version, files):
@@ -23,11 +24,18 @@ def run_checks(work, releases):
     src = ROOT / 'app/src/online/java/biz/tujia/ime'
     subprocess.run(['java', '-m', 'jdk.compiler/com.sun.tools.javac.Main',
                     '-d', work, ROOT / 'tools/SignContent.java', src / 'ContentDelta.java', src / 'ContentDownload.java', src / 'ContentProgress.java',
+                    ROOT / 'app/src/main/java/biz/tujia/ime/ContentAssets.java', src / 'BundledContent.java',
                     ROOT / 'qa/ContentDeltaTest.java'], check=True)
 
     def verify(old, new):
+        # STORED member at a nonzero offset, like the APK produced by AGP.
+        apk = work / 'app.apk'
+        with ZipFile(apk, 'w') as outer, ZipFile(old) as inner:
+            outer.writestr('classes.dex', b'prefix' * 137)
+            outer.write(old, 'assets/' + ARCHIVE)
+            outer.writestr('assets/' + INDEX, offsets(inner))
         subprocess.run(['java', '-cp', work, 'biz.tujia.ime.ContentDeltaTest', old, new,
-                        new.with_suffix('.delta')], check=True)
+                        new.with_suffix('.delta'), apk], check=True)
 
     old, new = work / 'old.zip', work / 'new.zip'
     random = Random(42)

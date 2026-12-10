@@ -107,6 +107,22 @@ jobs:
           path: keyboard/app/build/outputs/apk/typingOnly/debug/app-typingOnly-debug.apk
           if-no-files-found: error
 
+      - name: Verify first delta from the APK and all four online asset inventories
+        run: |
+          python3 qa/test_content_delta.py
+          for edition in academy keyboard; do
+            flags=()
+            args=()
+            if [[ "$edition" == keyboard ]]; then
+              flags+=(--keyboard-only)
+              args+=(-PkeyboardOnly=true)
+            fi
+            ./gradlew --no-daemon -PautoUpdate=true "${args[@]}" :app:assembleHandwritingDebug :app:assembleTypingOnlyDebug
+            aapt="$ANDROID_HOME/build-tools/35.0.0/aapt"
+            python3 qa/verify-apk.py --online "${flags[@]}" --aapt "$aapt" app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk
+            python3 qa/verify-apk.py --online "${flags[@]}" --typing-only --aapt "$aapt" app/build/outputs/apk/typingOnly/debug/app-typingOnly-debug.apk
+          done
+
   lint:
     runs-on: ubuntu-24.04
     steps:
