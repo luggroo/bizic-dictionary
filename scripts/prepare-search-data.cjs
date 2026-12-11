@@ -121,7 +121,7 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
   entryHash.update(JSON.stringify(payload));write('entries/'+w.id,payload);
  });
  const sourceWordCounts={};for(const w of coreWords)for(const id of w.sourceIds||[w.source])sourceWordCounts[id]=(sourceWordCounts[id]||0)+1;
- const home={...core,_wordBatches:wordBatches,words:[],wordAliases:{},sources:core.sources.map(({id,title,url})=>({id,title,url})),sourceVariants:core.sourceVariants.map(({id,title,url})=>({id,title,url})),corpus:core.corpus.map(({id})=>({id})),reconstructions:core.reconstructions.map(({id})=>({id})),_counts:{words:coreWords.length,sources:core.sources.length,corpus:core.corpus.length},_sourceWordCounts:sourceWordCounts};
+ const home={...core,_wordBatches:wordBatches,words:[],wordAliases:{},sources:core.sources.map(({id,title,url,originalBook})=>({id,title,url,originalBook})),sourceVariants:core.sourceVariants.map(({id,title,url,originalBook})=>({id,title,url,originalBook})),corpus:core.corpus.map(({id})=>({id})),reconstructions:core.reconstructions.map(({id})=>({id})),_counts:{words:coreWords.length,sources:core.sources.length,corpus:core.corpus.length},_sourceWordCounts:sourceWordCounts};
  write('home',home);
  write('words-index',{words:coreWords,wordAliases:core.wordAliases});
  write('word-search',wordIndex);
