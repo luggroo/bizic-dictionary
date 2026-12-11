@@ -1,5 +1,14 @@
 /* Navigation and home labels; other labels load with the reader tools. */
 var UI_TRANSLATIONS={
+ "手机应用": "Mobile apps",
+ "在安卓手机上输入土家语。安装含词典的版本，还可以查词、读例句和参考语法。": "Type Tujia on Android. The dictionary edition also lets you look up words, read examples and consult the reference grammar.",
+ "最新联网版": "Latest online edition",
+ "毕兹词谱及输入法": "Bizic Dictionary and Keyboard",
+ "土家语输入法（无词典）": "Tujia Keyboard (keyboard only)",
+ "打字": "Typing",
+ "打字加手写": "Typing and handwriting",
+ "隐私声明": "Privacy notice",
+ "输入内容、个人词库和诊断记录都保存在本机，应用不会上传这些信息。联网版会检查更新，并自动下载官方词库及配套资料更新包。": "Your input, personal dictionary and diagnostic reports stay on your device. The app does not upload them. The online edition checks for updates and automatically downloads official dictionary and language data packages.",
  "输入法": "Keyboard",
  "使用方法与翻译例子": "Instructions and translation examples",
  "土家语词典、语法与语料｜毕兹学堂": "Tujia Dictionary, Grammar & Texts | Bizic Academy 毕兹学堂",
