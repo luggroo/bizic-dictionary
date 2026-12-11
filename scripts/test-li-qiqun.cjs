@@ -24,6 +24,9 @@ const readings = read(path.join(site,'prepared/corpus-readings.json.gz'));
 const coreIds = new Set(core.words.map(w=>w.id));
 const publicWords = dictionary.words.filter(w=>w.source===source);
 const publicCorpus = data.corpus.filter(c=>c.source===source);
+const keyboardWords = fs.readFileSync(path.join(root,'keyboard/shared/bundle/Assets/northern-words.tsv'),'utf8')
+  .split('\n').map(line=>line.split('\t'));
+const keyboardSpellings = new Set(keyboardWords.map(([id,ye])=>id+'\t'+ye));
 const allHeads = new Set();
 const corpora = new Map();
 for(const [visible,words,corpus] of [[true,publicWords,publicCorpus],[false,hidden.words,hidden.corpus]]){
@@ -31,7 +34,7 @@ for(const [visible,words,corpus] of [[true,publicWords,publicCorpus],[false,hidd
     const head = record.id.split('-ex-')[0];
     const row = rows.get(head);
     assert(row,record.id);
-    assert.equal(visible,['P0','P1'].includes(row.priority_tier),record.id);
+    assert.equal(visible,['P0','P1'].includes(row.priority_tier)||/(?:pʰ?|m)ɨ/u.test(row.headword),record.id);
     if(record.id===head){
       assert(!allHeads.has(head),head);
       allHeads.add(head);
@@ -48,6 +51,12 @@ for(const [visible,words,corpus] of [[true,publicWords,publicCorpus],[false,hidd
       const original=record.attestations[0].dictionarySource;
       assert.equal(original.text,row.raw_entry);
       assert.equal(original.originalIPA,row.headword);
+      if(/(?:pʰ?|m)ɨ/u.test(row.headword)){
+        assert(record.notations.ye.length,head);
+        for(const form of record.notations.ye){
+          assert(keyboardSpellings.has(head+'\t'+form.text),head+' missing keyboard spelling '+form.text);
+        }
+      }
       assert.equal(coreIds.has(core.wordAliases[head]||head),visible,head);
     }
   }

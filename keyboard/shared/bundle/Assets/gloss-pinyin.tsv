@@ -12,6 +12,7 @@ han	pinyin
 一万	yi'wan
 一丈	yi'zhang
 一下	yi'xia
+一下买完	yi'xia'mai'wan
 一不做二不休	yi'bu'zuo'er'bu'xiu
 一丘之貉	yi'qiu'zhi'he
 一丝一毫	yi'si'yi'hao
@@ -518,6 +519,7 @@ han	pinyin
 不和	bu'he
 不咎既往	bu'jiu'ji'wang
 不善	bu'shan
+不喜欢	bu'xi'huan
 不在	bu'zai
 不在乎	bu'zai'hu
 不在话下	bu'zai'hua'xia
@@ -700,6 +702,7 @@ han	pinyin
 丑化	chou'hua
 丑得很	chou'de'hen
 丑时	chou'shi
+丑陋	chou'lou
 专门	zhuan'men
 世上	shi'shang
 世世代代	shi'shi'dai'dai
@@ -978,6 +981,7 @@ han	pinyin
 买一块屋场	mai'yi'kuai'wu'chang
 买一条鱼	mai'yi'tiao'yu
 买一重碗	mai'yi'zhong'wan
+买东西的人	mai'dong'xi'de'ren
 买丝帕	mai'si'pa
 买个大桶	mai'ge'da'tong
 买主	mai'zhu
@@ -2865,6 +2869,7 @@ han	pinyin
 包办	bao'ban
 包叶虫	bao'ye'chong
 包围	bao'wei
+包圆儿	bao'yuan'er
 包头布	bao'tou'bu
 包子	bao'zi
 包容	bao'rong
@@ -5471,6 +5476,8 @@ han	pinyin
 媪	ao
 媳	xi
 媳妇	xi'fu
+媳妇们	xi'fu'men
+媳里媳妇伙	xi'li'xi'fu'huo
 媾	gou
 媾和	gou'he
 嫁妆	jia'zhuang
@@ -6499,6 +6506,7 @@ han	pinyin
 底下	di'xia
 底土	di'tu
 底子	di'zi
+底底上	di'di'shang
 底肥	di'fei
 底部	di'bu
 店员	dian'yuan
@@ -6628,6 +6636,7 @@ han	pinyin
 弄假成真	nong'jia'cheng'zhen
 弄巧成拙	nong'qiao'cheng'zhuo
 弄断	nong'duan
+弄死	nong'si
 弄鬼	nong'gui
 弊端	bi'duan
 式样	shi'yang
@@ -7583,6 +7592,7 @@ han	pinyin
 打扫屋	da'sao'wu
 打扮	da'ban
 打抱不平	da'bao'bu'ping
+打抱腰子	da'bao'yao'zi
 打指路碑	da'zhi'lu'bei
 打捞	da'lao
 打排球	da'pai'qiu
@@ -7646,6 +7656,7 @@ han	pinyin
 打雪仗	da'xue'zhang
 打雷	da'lei
 打靶	da'ba
+打鞋底	da'xie'di
 打预防针	da'yu'fang'zhen
 打食	da'shi
 打饥荒	da'ji'huang
@@ -9046,6 +9057,7 @@ han	pinyin
 新姑娘	xin'gu'niang
 新娘	xin'niang
 新娘子	xin'niang'zi
+新媳妇	xin'xi'fu
 新年	xin'nian
 新年第一天	xin'nian'di'yi'tian
 新月	xin'yue
@@ -9455,6 +9467,7 @@ han	pinyin
 曲解	qu'jie
 曲里拐弯	qu'li'guai'wan
 曳	ye
+曳皮曳巴	ye'pi'ye'ba
 更加	geng'jia
 更动	geng'dong
 更多	geng'duo
@@ -9698,6 +9711,7 @@ han	pinyin
 杀灭	sha'mie
 杀猪	sha'zhu
 杀猪刀	sha'zhu'dao
+杀猪屠夫	sha'zhu'tu'fu
 杀虫药	sha'chong'yao
 杀鸡取暖	sha'ji'qu'nuan
 杀鸡吓猴	sha'ji'xia'hou
@@ -12266,6 +12280,7 @@ han	pinyin
 甩客	shuai'ke
 甩岩	shuai'yan
 甩手	shuai'shou
+甩掉锄头把	shuai'diao'chu'tou'ba
 田土	tian'tu
 田地	tian'di
 田坎	tian'kan
@@ -14096,6 +14111,7 @@ han	pinyin
 纳妾	na'qie
 纳税	na'shui
 纳罕	na'han
+纳鞋底	na'xie'di
 纵容	zong'rong
 纵横	zong'heng
 纵步	zong'bu
@@ -15187,9 +15203,11 @@ han	pinyin
 舀汤	yao'tang
 舀猪草	yao'zhu'cao
 舂	chong
+舂碓	chong'dui
 舂米	chong'mi
 舂米装置	chong'mi'zhuang'zhi
 舂糯米的声音	chong'nuo'mi'de'sheng'yin
+舂铁	chong'tie
 舄	xi
 舅	jiu
 舅妈	jiu'ma
@@ -15757,6 +15775,7 @@ han	pinyin
 薅四季豆草	hao'si'ji'dou'cao
 薅大蒜草	hao'da'suan'cao
 薅大饭豆草	hao'da'fan'dou'cao
+薅头	hao'tou
 薅小米草	hao'xiao'mi'cao
 薅小饭豆草	hao'xiao'fan'dou'cao
 薅打甘豆草	hao'da'gan'dou'cao
@@ -15769,7 +15788,9 @@ han	pinyin
 薅谷秧	hao'gu'yang
 薅豆子草	hao'dou'zi'cao
 薅辣子草	hao'la'zi'cao
+薅里薅头	hao'li'hao'tou
 薅锄	hao'chu
+薅锄罗罗	hao'chu'luo'luo
 薅韭菜草	hao'jiu'cai'cao
 薅马豆草	hao'ma'dou'cao
 薅高梁草	hao'gao'liang'cao

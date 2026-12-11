@@ -124,7 +124,7 @@ function main() {
     if(!/^P[0-4]$/u.test(tier)||seen.has(id))throw Error('Invalid tier or repeated ID '+id);
     seen.add(id);
     counts.tiers[tier]=(counts.tiers[tier]||0)+1;
-    const visible=['P0','P1'].includes(tier);
+    const visible=['P0','P1'].includes(tier)||/(?:pʰ?|m)ɨ/u.test(r.headword);
     const convert=(key,ipa,zh)=>{
       const form=transcribe(ipa);
       if(form.issues.length)review(r,key,ipa,zh,form.issues.join(' / '));
