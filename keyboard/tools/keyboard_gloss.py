@@ -135,6 +135,10 @@ def normalize_meaning(value):
 
 def short_gloss(value):
     value = normalize_meaning(value)
+    # The printed dictionary may follow a pronoun with its numbered usage notes.
+    pronoun = re.match(r'^([\u3400-\u9fff]{1,4}(?:（[\u3400-\u9fff]）)?)[，,]\s*人称代词。', value)
+    if pronoun:
+        return pronoun[1]
     if value == '看守；观看；表（原义未细分）': return '看；守'
     if value == 'to raise; 生/养': return '养'
     value = re.sub(r'[（(](?:原文|原义|原注|原英文|原英释|原释义|第一人称|第二人称|第三人称|具体[^）)]*待核|动词后小词|名词后小词|动词后|[^）)]*须核原文)[^）)]*[）)]', '', value).strip()
