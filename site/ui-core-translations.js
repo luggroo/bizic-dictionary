@@ -1,7 +1,15 @@
 /* Navigation and home labels; other labels load with the reader tools. */
 var UI_TRANSLATIONS={
  "手机应用": "Mobile apps",
- "在安卓手机上输入土家语。安装含词典的版本，还可以查词、读例句和参考语法。": "Type Tujia on Android. The dictionary edition also lets you look up words, read examples and consult the reference grammar.",
+ "毕兹词谱及输入法是一款供土家语学习者和使用者查词、阅读和打字的安卓应用。你可以用土家语拼音输入，也可以输入汉语拼音，从候选词中选出对应的土家语。": "Bizic Dictionary and Keyboard helps Tujia learners and speakers look up words, read and type on Android. Type in Tujia romanization, or enter Chinese pinyin and choose a matching Tujia word.",
+ "适合想边查边学的人。内置词典、例句和参考语法，也包含土家语键盘。": "Choose this edition to look up words as you learn. It includes the dictionary, examples, reference grammar and Tujia keyboard.",
+ "适合只想打字的人。安装并在系统中启用键盘后，就能在聊天或记事时输入土家语。": "Choose this edition for typing. Enable the keyboard in Android settings to type Tujia in messages or notes.",
+ "每款都有两种安装包。“打字加手写”还可以手写汉字来查找土家语候选词。选好一款后，从 Gitee 或 GitHub 任一地址下载即可。": "Both editions offer two APKs. Typing and handwriting also lets you write Chinese characters by hand to find Tujia words. Choose one APK and download it from either Gitee or GitHub.",
+ "更新日期": "Updated",
+ "备案提示：点按提示正文末尾的“授权本次安装”。": "Filing notice. Tap “授权本次安装” (Allow this installation) at the end of the message.",
+ "荣耀安全模式：点按提醒文字中的“允许本次安装”，蓝字可能分成两行。": "Honor Safe Mode. Tap “允许本次安装” (Allow this installation) in the message. The blue link may wrap onto a second line.",
+ "安装器提示未查询到备案信息": "Installer showing a missing filing record",
+ "荣耀安装器显示安全模式提醒": "Honor installer showing the Safe Mode notice",
  "最新联网版": "Latest online edition",
  "毕兹词谱及输入法": "Bizic Dictionary and Keyboard",
  "土家语输入法（无词典）": "Tujia Keyboard (keyboard only)",

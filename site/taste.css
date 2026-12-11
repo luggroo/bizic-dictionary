@@ -281,3 +281,15 @@ main a:not(.metric):visited,#detail-body a:visited,.site-footer a:visited{color:
  #word-results .word-card-dialect .pill,#word-results .word-card-dialect .tiny{font-size:.6875em;line-height:1.4;max-width:100%;white-space:normal}
  #word-results .word-card-dialect .pill{padding:1px 4px}
 }
+
+.install-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:900px}
+.install-examples figure{margin:0;min-width:0}
+.install-examples figcaption{margin-top:8px;line-height:1.5}
+.install-crop{position:relative;overflow:hidden;aspect-ratio:1.25;border:1px solid #c4ccc5;border-radius:8px}
+.install-crop img{position:absolute;left:0;width:100%;height:auto;max-width:none}
+.filing-example img{top:-82%}
+.honor-example img{top:-110%}
+.install-crop i{position:absolute;box-sizing:border-box;border:3px solid #a21b30;border-radius:4px;pointer-events:none}
+.filing-example i{left:9.4%;top:84.5%;width:27%;height:7.3%}
+.honor-example i:first-of-type{left:78%;top:46.5%;width:15%;height:7%}
+.honor-example i:last-of-type{left:7%;top:54%;width:15%;height:7.2%}

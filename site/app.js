@@ -610,19 +610,24 @@ let keyboardConverterRoot, localizeKeyboardTools;
 function mobileAppView(){
  const version='0.4.12';
  const tag='v'+version;
- const editions=[['academy','毕兹词谱及输入法'],['keyboard','土家语输入法（无词典）']];
+ const editions=[['academy','毕兹词谱及输入法','适合想边查边学的人。内置词典、例句和参考语法，也包含土家语键盘。'],['keyboard','土家语输入法（无词典）','适合只想打字的人。安装并在系统中启用键盘后，就能在聊天或记事时输入土家语。']];
  const inputs=[['typing','打字'],['handwriting','打字加手写']];
- const cards=editions.map(([edition,title])=>{
+ const cards=editions.map(([edition,title,description])=>{
   const rows=inputs.map(([kind,label])=>{
    const apk='bizic-cipu-'+version+'-'+edition+'-'+kind+'-online.apk';
    const mirror=encodeURIComponent(title+'-'+version+'-'+label+'.apk');
    return `<p><strong>${label}</strong> · <a href="https://gitee.com/luggroo/bizic-dictionary/releases/download/${tag}/${mirror}">Gitee</a> · <a href="https://github.com/luggroo/bizic-keyboard/releases/download/${tag}/${apk}">GitHub</a></p>`;
   }).join('');
-  return `<section class="card"><h2>${title}</h2>${rows}</section>`;
+  return `<section class="card"><h2>${title}</h2><p>${description}</p>${rows}</section>`;
  }).join('');
- return `${pageHeader('mobile')}<p class="sub">在安卓手机上输入土家语。安装含词典的版本，还可以查词、读例句和参考语法。</p>
-  <p><strong>最新联网版</strong> · Android APK · v${version}</p><div class="grid">${cards}</div>
+ return `${pageHeader('mobile')}<p class="sub">毕兹词谱及输入法是一款供土家语学习者和使用者查词、阅读和打字的安卓应用。你可以用土家语拼音输入，也可以输入汉语拼音，从候选词中选出对应的土家语。</p>
+  <p><strong>最新联网版</strong> · Android APK · v${version} · <span>更新日期</span> <time datetime="2026-12-10">2026-12-10</time></p>
+  <p>每款都有两种安装包。“打字加手写”还可以手写汉字来查找土家语候选词。选好一款后，从 Gitee 或 GitHub 任一地址下载即可。</p><div class="grid">${cards}</div>
   <h2>安装提示</h2><p>本应用尚未在中国内地备案。打开下载的 APK 后，部分手机会提示未查到备案信息，或提示应用未经该品牌应用市场审核。如信任此安装包，可点按“授权本次安装”或“允许本次安装”继续。这个入口有时是提示正文里的蓝色文字，名称和位置因手机品牌、系统版本而异。</p>
+  <div class="install-examples">
+   <figure><div class="install-crop filing-example"><img loading="lazy" src="mobile-app/filing.webp" alt="安装器提示未查询到备案信息"><i aria-hidden="true"></i></div><figcaption>备案提示：点按提示正文末尾的“授权本次安装”。</figcaption></figure>
+   <figure><div class="install-crop honor-example"><img loading="lazy" src="mobile-app/honor.webp" alt="荣耀安装器显示安全模式提醒"><i aria-hidden="true"></i><i aria-hidden="true"></i></div><figcaption>荣耀安全模式：点按提醒文字中的“允许本次安装”，蓝字可能分成两行。</figcaption></figure>
+  </div>
   <h2>隐私声明</h2><p>输入内容、个人词库和诊断记录都保存在本机，应用不会上传这些信息。联网版会检查更新，并自动下载官方词库及配套资料更新包。</p>`;
 }
 function keyboardView(){
