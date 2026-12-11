@@ -256,7 +256,23 @@ function rankedWords(items,language=state.searchLanguage){
 function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&dialectMatches(w)&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
 function pager(n,pageSize=40){const pages=Math.max(1,Math.ceil(n/pageSize));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
-function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E((w.zh||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）',''))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
+function chineseGlossItems(value){
+ const text=(value||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','').replace(/。\s*(?=①)/gu,'：');
+ // Source explanations can contain punctuation of their own inside parentheses.
+ const items=[];let part='',depth=0;
+ const flush=()=>{const item=part.trim();if(item)items.push(item);part='';};
+ for(const ch of text){
+  if(!depth&&('；;'.includes(ch)||/[②-⑳]/u.test(ch))){
+   part=part.trimEnd().replace(/[。，、]$/u,'');flush();
+   if('；;'.includes(ch))continue;
+  }
+  part+=ch;
+  if('（(['.includes(ch))depth++;
+  if('）)]'.includes(ch))depth=Math.max(0,depth-1);
+ }
+ flush();return items;
+}
+function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E(chineseGlossItems(w.zh).join('；'))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
 
 const WORD_PAGE_SIZE=16;
@@ -708,7 +724,7 @@ function wordRelations(w){
  const homophones=typeof Homophones!=='undefined'&&Homophones.links(w)?[]:(w.homophoneIds||[]).map(id=>W[id]).filter(Boolean);
  const lexicalRelations=(w.lexicalRelatedIds||[]).map(id=>W[id]).filter(Boolean);
  const related=synonymEntries(w,D.words);
- const entryLinks=items=>`<div class="stack">${items.map(x=>`<button data-open="${x.id}">${notationHeadHTML(x)} · ${E(wordVarietyInfo(x).label)} · ${E(x.zh||x.en)}</button>`).join('')}</div>`;
+ const entryLinks=items=>`<div class="stack">${items.map(x=>`<button data-open="${x.id}">${notationHeadHTML(x)} · ${E(wordVarietyInfo(x).label)} · ${E(x.zh?chineseGlossItems(x.zh).join('；'):x.en)}</button>`).join('')}</div>`;
  return `${homophones.length?`<details><summary>同音词</summary>${entryLinks(homophones)}</details>`:''}${lexicalRelations.length?`<h3>相关词条</h3>${entryLinks(lexicalRelations)}`:''}${related.length?`<details><summary>同义词条</summary>${entryLinks(related)}</details>`:''}`;
 }
 function wordSharePath(id){return 'entry/?id='+encodeURIComponent(id)}
@@ -722,7 +738,7 @@ function wordHeaderActions(w){
 }
 function wordDetail(w){
  const metadata=WordClasses.badges(w)+wordLoanBadge(w);
- const glosses=w.zh?w.zh.replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','').split(/; +/).filter(Boolean):[w.en];
+ const glosses=w.zh?chineseGlossItems(w.zh):[w.en];
  const shown=glosses.length>6?4:glosses.length,more=glosses.length-shown;
  const roles=typeof wordEntryVariants==='function'?wordEntryVariants(w):new Map();
  const readings=typeof entryReadingGroups==='function'?entryReadingGroups(w,completeSpellings(w),isSouthernWord(w)?southernDisplay:spellingDisplay):null;
@@ -732,9 +748,9 @@ function wordDetail(w){
  <div class="word-entry-form">
   <div class="entry-heading"><h1 class="word">${notationHeadHTML(w)}</h1>${readings?entryHeadIPA(w,readings):''}${analysis?`<span class="tiny">${analysis}</span>`:''}${wordVarietyPill(w)}</div>
   <div class="word-entry-definition">
-   <div class="entry-gloss"><h2 data-ui-content>${E(glosses.slice(0,shown).join('、'))}</h2>${metadata?`<div class="word-metadata">${metadata}</div>`:''}</div>
+   <div class="entry-gloss"><h2 data-ui-content>${E(glosses.slice(0,shown).join('；'))}</h2>${metadata?`<div class="word-metadata">${metadata}</div>`:''}</div>
    ${w.zh&&w.en&&w.en!==w.zh?`<p class="sub word-detail-english" lang="en" data-ui-content>${E(w.en)}</p>`:''}
-   ${more?`<details class="extended"><summary data-ui-english="${more} more meanings">其余 ${more} 项释义</summary><p data-ui-content>${E(glosses.slice(shown).join('、'))}</p></details>`:''}
+   ${more?`<details class="extended"><summary data-ui-english="${more} more meanings">其余 ${more} 项释义</summary><p data-ui-content>${E(glosses.slice(shown).join('；'))}</p></details>`:''}
    ${w.zhReviewEvidence?`<details class="gloss-evidence"><summary>释义说明</summary><p>${E(w.zhReviewEvidence)}</p></details>`:''}
   </div>
   ${typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w)}

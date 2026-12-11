@@ -87,7 +87,7 @@ const Homophones=(()=>{
    let last='';
    const body=ranked(items).map(({ids,pos,tentative,words,scope})=>{
     const badge=scope?wordLoanBadge({_loan:{scope}}):'';
-    const w=words[0],gloss=[...new Set(words.flatMap(v=>(v.zh||v.en||'').split(/; +|；/)).map(t=>t.replaceAll('（原英文截断）','').trim()).filter(Boolean))].slice(0,3).join('、');
+    const w=words[0],gloss=[...new Set(words.flatMap(v=>v.zh?chineseGlossItems(v.zh):[v.en]).filter(Boolean))].slice(0,3).join(w.zh?'；':'; ');
     const selected=ids.includes(current),start=pos!==last;last=pos;
     const abbr=WordClasses.abbreviation(w)||'–';
     return `<button class="sense-row${start?' sense-start':''}${selected?' sense-current':''}" data-open="${E(selected?current:w.id)}"><span class="sense-class${tentative?' tentative':''}" data-ui-english="${E(abbr)}">${E(pos.replace('（动／形待定）',''))}</span><span class="sense-gloss"><span data-ui-content>${E(gloss)}</span>${badge}</span>${selected?label('当前词条','Current'):''}</button>`;
