@@ -4333,6 +4333,13 @@ EDITORIAL_NOTES.push(...[
     1,
     1
    ]
+  },
+  {
+   "ipa": "tɕiã³⁵",
+   "span": [
+    1,
+    1
+   ]
   }
  ],
  "reviewBatch": "coverage-pass-2026-10-23"
@@ -51452,6 +51459,13 @@ EDITORIAL_NOTES.push(...[
      1,
      1
     ]
+   },
+   {
+    "ipa": "sua³⁵",
+    "span": [
+     1,
+     1
+    ]
    }
   ],
   "reviewBatch": "coverage-pass-2026-10-23"
@@ -51816,6 +51830,13 @@ EDITORIAL_NOTES.push(...[
      1,
      1
     ]
+   },
+   {
+    "ipa": "pʰau³⁵",
+    "span": [
+     1,
+     1
+    ]
    }
   ],
   "reviewBatch": "coverage-pass-2026-10-23"
@@ -51945,6 +51966,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "tsau²⁴",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "tsau³⁵",
     "span": [
      1,
      1
@@ -62871,7 +62899,7 @@ EDITORIAL_NOTES.push(
 {"id":"chinese-loan-w433","wordIds":["w433"],"kind":"借词来源","donor":"抻敨","donorVariety":"汉语（方言待核）","scope":"whole","text":"借自汉语「抻敨」，具体方言来源待核。","reviewedForms":[{"ipa":"tsʰɜŋ⁵⁵tʰu⁵⁵","span":[1,2]}],"reviewBatch":"rime-supplement-2026-10-24"},
 {"id":"chinese-loan-w434","wordIds":["w434"],"kind":"借词来源","donor":"橙子","donorVariety":"汉语（方言待核）","scope":"whole","text":"借自汉语「橙子」，具体方言来源待核。","reviewedForms":[{"ipa":"tsʰɜŋ²¹tsɨ²¹","span":[1,2]}],"reviewBatch":"rime-supplement-2026-10-24"},
 {"id":"chinese-loan-w6","wordIds":["w6"],"kind":"借词来源","donor":"不成","donorVariety":"汉语（方言待核）","scope":"whole","text":"借自汉语「不成」，具体方言来源待核。","reviewedForms":[{"ipa":"-pu⁵⁵tsʰɜŋ²¹","span":[1,2]}],"reviewBatch":"rime-supplement-2026-10-24"},
-{"id":"chinese-loan-w431","wordIds":["w431"],"kind":"借词来源","donor":"存","donorVariety":"汉语（方言待核）","scope":"whole","text":"借自汉语「存」，具体方言来源待核。","reviewedForms":[{"ipa":"tsʰɜŋ²¹","span":[1,1]}],"reviewBatch":"rime-supplement-2026-10-24"},
+{"id":"chinese-loan-w431","wordIds":["w431"],"kind":"借词来源","donor":"存","donorVariety":"汉语（方言待核）","scope":"whole","text":"借自汉语「存」，具体方言来源待核。","reviewedForms":[{"ipa":"tsʰɜŋ²¹","span":[1,1]},{"ipa":"tsʰẽ²¹","span":[1,1]}],"reviewBatch":"rime-supplement-2026-10-24"},
 {"id":"chinese-loan-yubao-60756-v-0088","wordIds":["yubao-60756-v-0088"],"kind":"借词来源","donor":"梗天","donorVariety":"西南官话或湘语","scope":"whole","text":"借自西南官话或湘语「梗天」，意为“整天”。","reviewedForms":[{"ipa":"keŋ⁵⁵tʰiaŋ³³","span":[1,2]}],"reviewBatch":"rime-supplement-2026-10-24"},
 {"id":"chinese-loan-yubao-60757-v-2532","wordIds":["yubao-60757-v-2532"],"kind":"借词来源","donor":"跟斗","donorVariety":"汉语（方言待核）","scope":"component","text":"「跟斗」部分（第 1—2 音节）借自汉语，具体方言来源待核。","reviewedForms":[{"ipa":"kɘn⁵⁵təu⁵⁵xa²¹","span":[1,2]}],"reviewBatch":"rime-supplement-2026-10-24"},
 {"id":"chinese-loan-w751","wordIds":["w751"],"kind":"借词来源","donor":"跟倒","donorVariety":"汉语（方言待核）","scope":"whole","text":"借自汉语「跟倒」，具体方言来源待核。","reviewedForms":[{"ipa":"kɜŋ⁵⁵tau⁵⁵","span":[1,2]}],"reviewBatch":"rime-supplement-2026-10-24"},
