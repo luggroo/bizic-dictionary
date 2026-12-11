@@ -16,7 +16,7 @@ var UI_TRANSLATIONS={
  "打字": "Typing",
  "打字加手写": "Typing and handwriting",
  "安装提示": "Installation note",
- "本应用尚未在中国内地备案。打开下载的 APK 后，部分手机会提示未查到备案信息，或提示应用未经该品牌应用市场审核。如信任此安装包，可点按“授权本次安装”或“允许本次安装”继续。这个入口有时是提示正文里的蓝色文字，名称和位置因手机品牌、系统版本而异。": "This app has not been filed with the authorities in mainland China. When you open the downloaded APK, some phones may report a missing filing record or say their app store has not reviewed the app. If you trust the APK, tap “授权本次安装” or “允许本次安装” (Allow this installation) to continue. Look for blue text within the message. The wording and location vary by brand and system version.",
+ "本应用尚未在中国内地备案。打开下载的 APK 后，部分手机会提示未查到备案信息，或提示应用未经该品牌应用市场审核。点按“授权本次安装”或“允许本次安装”继续。这个入口有时是提示正文里的蓝色文字，名称和位置因手机品牌、系统版本而异。": "This app has not been filed with the authorities in mainland China. When you open the downloaded APK, some phones may report a missing filing record or say their app store has not reviewed the app. Tap “授权本次安装” or “允许本次安装” (Allow this installation) to continue. Look for blue text within the message. The wording and location vary by brand and system version.",
  "隐私声明": "Privacy notice",
  "输入内容、个人词库和诊断记录都保存在本机，应用不会上传这些信息。联网版会检查更新，并自动下载官方词库及配套资料更新包。": "Your input, personal dictionary and diagnostic reports stay on your device. The app does not upload them. The online edition checks for updates and automatically downloads official dictionary and language data packages.",
  "输入法": "Keyboard",
