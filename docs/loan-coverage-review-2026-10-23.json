@@ -187,6 +187,13 @@
               1,
               1
             ]
+          },
+          {
+            "ipa": "sua³⁵",
+            "span": [
+              1,
+              1
+            ]
           }
         ],
         "reviewBatch": "coverage-pass-2026-10-23"
@@ -730,6 +737,13 @@
               1,
               1
             ]
+          },
+          {
+            "ipa": "pʰau³⁵",
+            "span": [
+              1,
+              1
+            ]
           }
         ],
         "reviewBatch": "coverage-pass-2026-10-23"
@@ -921,6 +935,13 @@
         "reviewedForms": [
           {
             "ipa": "tsau²⁴",
+            "span": [
+              1,
+              1
+            ]
+          },
+          {
+            "ipa": "tsau³⁵",
             "span": [
               1,
               1
@@ -16351,6 +16372,13 @@
           },
           {
             "ipa": "tɕian³⁵",
+            "span": [
+              1,
+              1
+            ]
+          },
+          {
+            "ipa": "tɕiã³⁵",
             "span": [
               1,
               1
