@@ -29,7 +29,7 @@
     "app/src/main/assets/ismantic/characters.txt": "a5dbfb39b249b5ddf615b4841087ca1c67d5a1694a503b85c5749aa1eea9ef9d",
     "app/src/main/assets/verb-hosts.tsv": "0e216ca543845f332895f1fe15d2e30ed35124e9466f9f453e1a54f1e6f7c00f",
     "shared/bundle/Assets/words.tsv": "1e6b9c1358c6def17f340401d879186a919e0a507bfaef004f50140cd3cf6916",
-    "shared/bundle/Assets/northern-words.tsv": "4071c6d2619ee7f3883ec2eb017833abd11855d78dfc4ea1aa3f993170e0b27b",
+    "shared/bundle/Assets/northern-words.tsv": "4f03e8b5709e17e0f46f11b193d01c31a4889bdb641f4fc8322962e63df40e1f",
     "shared/bundle/Assets/gloss-pinyin.tsv": "ba5fc3bba8b203bb6d66967c18e6ed40fd3fd0bdfa9529994202f66c5c9a7007",
     "shared/bundle/Assets/ngrams.tsv": "ebf162ef3d314fe5268ab68105db404bd7e727eb50117551e15229e8ef8a95b9",
     "shared/bundle/Assets/syllable_bigrams.tsv": "be7c9bce576dcfda5fa2bb4c61440a929c0d0b7b0cdef8e7891682dbd594458e",
@@ -53,8 +53,8 @@
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
-    "data.json.gz": "aa9406db838c937f0437f4a6e55af9c802dac73a1933b892dad7a97c36c3a29c",
-    "dictionary.json.gz": "bb31e46698633770778b04c64c0b1acf5f06611b404f9c1930f25a43ef530ff0",
+    "data.json.gz": "19b02c0e7de892d251578dadbc42649c4900d875d654856de26bb1d02f59a71a",
+    "dictionary.json.gz": "fb814e2bd75a3d9b6d2b9dcf17f36ceaa3b10530858c90615c5b3c9f1cfbe9f6",
     "editorial-notes.js": "6e9f880c693d0e070e73c81e271f412ae96c87d194416cecae15f49b18b4c63c",
     "gloss-reviews.json": "bcd3d027b40ac9cdfe6e5594926379b934628b5ed37d418bf5c7c0c3e160d5a3",
     "grammar-notation.js": "455993460a54cfed1cdc51193524c2ba60b2d81f7bd6fa9b5eceb1f94fbacd00",
@@ -76,7 +76,7 @@
     "spelling-converter/rules.js": "0ae956deb988073b9a8472ab1b6f5df33433c7f944545eb7812b6bf5e47bcc45",
     "spelling-converter/ui.css": "65348cff66d15c87046f0f4c7d6d58dbb5cf80ef51daab2cfa6d001c5e0e6dce",
     "spelling-converter/ui.js": "597975735a126f5850dab4da2b5bd6a8fc40d8255db13daf3e61c2212ffd6c83",
-    "word-merge.js": "3ec59952a15e923cafe65b662e49c8f89cb4408fe0a87de614765abaf1159107",
+    "word-merge.js": "036ba9c88602f3c74ebf3578f56bbfba631e8348152d9d3f2640dade429c0f2c",
     "yubao-60756-0.json": "8a571b5b862fd44c4164500f6999d1affac9a8da47e6583270326cd20c667df6",
     "yubao-60756-1.json": "aebb70ceda0f4e2b8e1e7f4be91c33a21de9aa25ad9a2a9324d5ed7cc3c04ffe",
     "yubao-60756-2.json": "9360ffc4cf24689af994a7674f2bba3baca4bc0ea020aad86c95f45c23ff3be9",
@@ -102,7 +102,7 @@
     "yubao-60824-5.json": "239e744c26c0e32b70587b059fb8e8fc92a36ec3fbac9ae5f09ad44ac5841ddb",
     "yubao-english.json": "93403ed5900aca1dcc367638b838cb4505df9b1d202ce2a0719a996d12cfd184",
     "yubao-manifest.json": "cb29eed737f9a085840c1cb0507da8cf97402bbf2989bb5e92dd6d7b55dfbcc0",
-    "yubao.js": "69a9ab93bf0f5ca7029df5eacead282469a089acbbdb0db0c37d93a2ec9d4392"
+    "yubao.js": "ca54f54489823fbdf179f630aa508b84c3f1a5772f5e76e3ed6ffe3ead98c90a"
   },
   "wasmSHA256": "b13b6a5377ff0a314d244fef297502546042b88c33935bf9e4c828465502afff"
 }

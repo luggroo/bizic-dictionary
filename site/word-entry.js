@@ -141,7 +141,7 @@ function exampleSources(w){
   // IDs stay with the printed example when it moves to another numbered sense.
   const source=example.source||sources.get(example.id.replace(/-ex-\d+$/,''))||
    (example.id.startsWith('han-tujia-')?'129i49OLgzuSONFwWnK20mUjMJ5vH86FF':'');
-  if(!source||!example.forms.some(f=>f.originalYe))continue;
+  if(!source||!example.forms.some(f=>f.originalYe||f.originalIPA))continue;
   const id=canonicalSource(source);
   if(!result.has(id))result.set(id,[]);
   result.get(id).push(example);
@@ -151,8 +151,8 @@ function exampleSources(w){
 function citationExamplesHTML(examples){
  if(!examples.length)return '';
  const rows=examples.map(e=>{
-  const originals=e.forms.filter(f=>f.originalYe).map(f=>
-   `<span lang="tji" data-script="transliteration" data-ui-content>${E(f.originalYe)}</span>`).join('<br>');
+  const originals=e.forms.filter(f=>f.originalYe||f.originalIPA).map(f=>
+   `<span lang="tji" data-script="${f.originalIPA?'ipa':'transliteration'}" data-ui-content>${E(f.originalYe||f.originalIPA)}</span>`).join('<br>');
   const page=e.page?`<small data-ui-english="p. ${E(e.page)}">第 ${E(e.page)} 页</small>`:'';
   return `<li><div class="citation-example-label"><span lang="zh" data-ui-content>${E(exampleChinese(e.zh))}</span>${page}</div><div class="citation-original">${originals}</div></li>`;
  }).join('');
@@ -160,9 +160,10 @@ function citationExamplesHTML(examples){
 }
 function wordEntryExamplesHTML(w){
  const items=(w.examples||[]).map(example=>{
-  const forms=example.forms.filter(form=>form.ye||form.originalYe);
+  const forms=example.forms.filter(form=>form.ye||form.originalYe||form.ipa);
   if(!forms.length)return '';
   const readings=forms.map(form=>{
+   if(!form.ye&&!form.originalYe)return `<p lang="tji" data-script="ipa" data-ui-content>/${E(form.ipa)}/</p>`;
    const text=form.ye||form.originalYe;
    return `<p lang="tji" data-script="transliteration" data-ui-content>${E(spellingDisplay==='accent'?yeToAccent(text):text)}</p>`;
   }).join('');

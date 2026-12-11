@@ -32,7 +32,7 @@ const entries = [
     id: 'w617', canonical: 'w617', query: '坏', related: badId,
     accent: ['diékālā', 'dékálà', 'dékàlà', 'dékálá', 'diékálá'],
     ye: ['diefkaxlax', 'defkaflav', 'defkavlav', 'defkaflaf', 'diefkaflaf'],
-    ipa: ['tiɛ²⁴kʰa²⁴la²⁴', 'tɤ²⁴kʰa²⁴la²⁴', 'tɤ²⁴kʰa²⁴la⁵¹', 'tɤ²⁴kʰa⁵¹la⁵¹', 'tiɛ²⁴kʰa⁵⁵la⁵⁵', 'tie³⁵kʰa⁵⁵la⁵⁵', 'te³⁵kʰa³⁵la⁵³', 'te³⁵kʰa³⁵la³⁵', 'te³⁵kʰa⁵³la⁵³']
+    ipa: ['tiɛ²⁴kʰa²⁴la²⁴', 'tɤ²⁴kʰa²⁴la²⁴', 'tɤ²⁴kʰa²⁴la⁵¹', 'tɤ²⁴kʰa⁵¹la⁵¹', 'tiɛ²⁴kʰa⁵⁵la⁵⁵', 'tie³⁵kʰa⁵⁵la⁵⁵', 'tiɛ³⁵kʰa⁵⁵la⁵⁵', 'te³⁵kʰa³⁵la⁵³', 'te³⁵kʰa³⁵la³⁵', 'te³⁵kʰa⁵³la⁵³']
   },
   {
     id: 'w369', canonical: badId, query: '坏', related: 'w617',

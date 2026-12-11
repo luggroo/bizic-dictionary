@@ -227,6 +227,16 @@ function mergeDictionaryWords(data){
   mergeReviewedSpellingVariants(data,mergeGroup,activeWords,aliases);
   data.words=activeWords();
  }
+ // Importers compare against the reviewed canonical entries. Preserve their IDs
+ // and attach the new book's witnesses only after those entries have formed.
+ for(const groups of Object.values(data.sourceMergeGroups||{})){
+  for(const ids of groups){
+   mergeGroup(ids,true);
+   const entry=byId.get(ids[0]);
+   if(entry)normalizeIPAWord(entry);
+  }
+ }
+ data.words=activeWords();
  // Resolve old aliases directly, so saved words and existing links survive.
  for(const old of Object.keys(aliases)){let id=aliases[old],seen=new Set([old]);while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id]}aliases[old]=id}
  data.wordAliases=aliases;

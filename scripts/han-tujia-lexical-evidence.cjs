@@ -139,4 +139,4 @@ function groupSourceWords(words, aliases, previousWords) {
   }
   return articles;
 }
-module.exports = { crossCheckNV, groupSourceWords, isNoun, isVerb };
+module.exports = { senses, crossCheckNV, groupSourceWords, isNoun, isVerb };
