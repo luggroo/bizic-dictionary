@@ -620,7 +620,7 @@ function mobileAppView(){
   }).join('');
   return `<section class="card"><h2>${title}</h2>${rows}</section>`;
  }).join('');
- return `<h1>手机应用</h1><p class="sub">在安卓手机上输入土家语。安装含词典的版本，还可以查词、读例句和参考语法。</p>
+ return `${pageHeader('mobile')}<p class="sub">在安卓手机上输入土家语。安装含词典的版本，还可以查词、读例句和参考语法。</p>
   <p><strong>最新联网版</strong> · Android APK · v${version}</p><div class="grid">${cards}</div>
   <h2>隐私声明</h2><p>输入内容、个人词库和诊断记录都保存在本机，应用不会上传这些信息。联网版会检查更新，并自动下载官方词库及配套资料更新包。</p>`;
 }
