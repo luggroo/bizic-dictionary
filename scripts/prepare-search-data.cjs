@@ -121,7 +121,13 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
   entryHash.update(JSON.stringify(payload));write('entries/'+w.id,payload);
  });
  const sourceWordCounts={};for(const w of coreWords)for(const id of w.sourceIds||[w.source])sourceWordCounts[id]=(sourceWordCounts[id]||0)+1;
- const home={...core,_wordBatches:wordBatches,words:[],wordAliases:{},sources:core.sources.map(({id,title,url,originalBook})=>({id,title,url,originalBook})),sourceVariants:core.sourceVariants.map(({id,title,url,originalBook})=>({id,title,url,originalBook})),corpus:core.corpus.map(({id})=>({id})),reconstructions:core.reconstructions.map(({id})=>({id})),_counts:{words:coreWords.length,sources:core.sources.length,corpus:core.corpus.length},_sourceWordCounts:sourceWordCounts};
+ // Nested dictionary examples can outnumber all prose texts. Load their card
+ // transcriptions when opening the collection or searching across sentences.
+ const deferredReadings=core.corpus.filter(c=>c.bookSentence&&c.id.includes('-ex-'));
+ const corpusReadings=Object.fromEntries(deferredReadings.map(c=>[c.id,c.ipa]));
+ const readingSources=[...new Set(deferredReadings.map(c=>c.source))];
+ write('corpus-readings',corpusReadings);
+ const home={...core,_corpusReadingSources:readingSources,_wordBatches:wordBatches,words:[],wordAliases:{},sources:core.sources.map(({id,title,url,originalBook})=>({id,title,url,originalBook})),sourceVariants:core.sourceVariants.map(({id,title,url,originalBook})=>({id,title,url,originalBook})),corpus:core.corpus.map(({id})=>({id})),reconstructions:core.reconstructions.map(({id})=>({id})),_counts:{words:coreWords.length,sources:core.sources.length,corpus:core.corpus.length},_sourceWordCounts:sourceWordCounts};
  write('home',home);
  write('words-index',{words:coreWords,wordAliases:core.wordAliases});
  write('word-search',wordIndex);
@@ -129,7 +135,7 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  write('corpus',{corpus:core.corpus});
  const corpusFields=['id','title','genre','source','audio','code','dialect','dialects','location','locations','people','survey','ipa','externalText','bookSentence','originalIPA','annotation'];
  const corpusTranslations=publishedUI;
- const corpusIndex={corpus:core.corpus.map(c=>({...Object.fromEntries(corpusFields.filter(key=>c[key]!==undefined).map(key=>[key,c[key]])),text:'',_titleEnglish:corpusTranslations[c.title]||'',_corpusEntry:c.id}))};
+ const corpusIndex={corpus:core.corpus.map(c=>({...Object.fromEntries(corpusFields.filter(key=>c[key]!==undefined&&!(Object.hasOwn(corpusReadings,c.id)&&['ipa','originalIPA'].includes(key))).map(key=>[key,c[key]])),text:'',_titleEnglish:corpusTranslations[c.title]||'',_corpusEntry:c.id}))};
  const corpusText=vm.runInContext('corpusSearchText',ctx);
  // Preserve original source spelling for excerpts; comparisons normalize at query time.
  const corpusSearch={texts:Object.fromEntries(core.corpus.map(c=>[c.id,corpusText(c)]))};

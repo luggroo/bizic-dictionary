@@ -79,7 +79,7 @@ const SitePages=(()=>{
    else if(name==='word-search'&&wordBatches.enabled)request=part('word-search-first').then(()=>wordBatches.load('rest'));
    else{
     const dependency={'word-search':'word-list','corpus-index':'corpus','corpus-search':'corpus',history:'history'}[name];
-    request=Promise.all([fastChunk(name),dependency?group(dependency):null,name==='corpus-search'?part('corpus-index'):null])
+    request=Promise.all([fastChunk(name),dependency?group(dependency):null,['corpus-search','corpus-readings'].includes(name)?part('corpus-index'):null])
      .then(([payload])=>applyPreparedPart(name,payload));
    }
    data.set(name,request.then(()=>{
@@ -104,7 +104,13 @@ const SitePages=(()=>{
    if(view==='grammar')modules.add('grammar');
    if(view==='notation'){modules.add('catalogue');parts.add('notation-pairs');}
    if(view==='sources'){modules.add('catalogue');parts.add('catalogue');}
-   if(view==='corpus'){modules.add('corpus');parts.add('corpus-index');if(next.q&&['home','corpus'].includes(next.view))parts.add('corpus-search');}
+   if(view==='corpus'){
+    modules.add('corpus');parts.add('corpus-index');
+    const searching=next.q&&['home','corpus'].includes(next.view);
+    if(searching)parts.add('corpus-search');
+    const sources=D?._corpusReadingSources||[];
+    if(sources.includes(next.corpusCollection)||(searching&&!next.corpusCollection&&sources.length))parts.add('corpus-readings');
+   }
    if(view==='history'){modules.add('history');parts.add('history');}
   };
   if(next.view==='home'&&next.q){for(const view of ['words','grammar','corpus','history'])add(view);}

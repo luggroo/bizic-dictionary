@@ -20,6 +20,7 @@ const dictionary = read(path.join(site,'dictionary.json.gz'));
 const data = read(path.join(site,'data.json.gz'));
 const hidden = read(path.join(research,'withheld.json.gz'));
 const core = read(path.join(site,'prepared/core.json.gz'));
+const readings = read(path.join(site,'prepared/corpus-readings.json.gz'));
 const coreIds = new Set(core.words.map(w=>w.id));
 const publicWords = dictionary.words.filter(w=>w.source===source);
 const publicCorpus = data.corpus.filter(c=>c.source===source);
@@ -38,6 +39,7 @@ for(const [visible,words,corpus] of [[true,publicWords,publicCorpus],[false,hidd
     if(record.bookSentence){
       assert(!corpora.has(record.id),record.id);
       corpora.set(record.id,record);
+      if(visible && record.id.includes('-ex-'))assert.equal(readings[record.id],record.ipa);
       assert(!coreIds.has(record.id));
       assert.equal(record.printedPage,+row.printed_page);
       assert.equal(record.page,+row.pdf_page);

@@ -240,6 +240,7 @@ function applyPreparedPart(name,payload){
   for(const key of ['sources','sourceVariants','topics','folders'])D[key]=payload[key];
   S=Object.fromEntries([...(D.sourceVariants||[]),...D.sources].map(s=>[s.id,s]));
  }else if(name==='corpus'||name==='corpus-index'){D.corpus=payload.corpus;C=Object.fromEntries(D.corpus.map(c=>[c.id,c]));}
+ else if(name==='corpus-readings'){for(const [id,ipa]of Object.entries(payload))if(C[id])C[id].ipa=ipa;}
  else if(name==='corpus-search'){for(const [id,text]of Object.entries(payload.texts))if(C[id])C[id]._searchText=text;}
  else if(name==='history'){D.reconstructions=payload.reconstructions;R=Object.fromEntries(D.reconstructions.map(r=>[r.id,r]));}
  else if(name==='notation-pairs'){D.notationPairs=payload;}
