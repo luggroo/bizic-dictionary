@@ -222,6 +222,9 @@ html[data-edition] #academy-home .academy-destinations > * {
 .academy-tile-icon { display:flex; width:31px; height:31px; align-items:center; justify-content:center; margin-bottom:5px; color:var(--academy-accent); }
 .academy-tile-icon svg { display:block; width:25px; height:25px; }
 html[data-edition] .academy-app[data-view="knowledge"] #main { max-width:660px; }
+.academy-translator { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; padding:12px 16px; color:var(--academy-ink); }
+.academy-translator strong { width:100%; font-size:17px; }
+.academy-translator a { display:inline-flex; align-items:center; min-height:44px; color:var(--academy-accent); text-decoration:underline; }
 .academy-knowledge-list { list-style:none; padding:0; margin:0; }
 .academy-knowledge-list li { margin:0 0 11px; padding:0; }
 html[data-edition] .academy-knowledge-list button {
