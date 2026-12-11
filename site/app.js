@@ -257,14 +257,20 @@ function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
 function pager(n,pageSize=40){const pages=Math.max(1,Math.ceil(n/pageSize));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
 function chineseGlossItems(value){
- const text=(value||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','').replace(/。\s*(?=①)/gu,'：');
- // Source explanations can contain punctuation of their own inside parentheses.
+ const text=(value||'').replaceAll('肠硬阻','肠梗阻').replaceAll('（原英文截断）','');
+ // Match source sense markers as tokens so numbers in the definition stay intact.
+ const tokens=text.match(/[（(](?:[1-9]|1[0-9]|20)[）)]|[\s\S]/gu)||[];
  const items=[];let part='',depth=0;
  const flush=()=>{const item=part.trim();if(item)items.push(item);part='';};
- for(const ch of text){
-  if(!depth&&('；;'.includes(ch)||/[②-⑳]/u.test(ch))){
-   part=part.trimEnd().replace(/[。，、]$/u,'');flush();
-   if('；;'.includes(ch))continue;
+ for(const ch of tokens){
+  const marker=/^(?:[（(][0-9]+[）)]|[①-⑳])$/u.test(ch);
+  if(!depth&&(marker||'；;'.includes(ch))){
+   if(marker&&(ch==='①'||/^[（(]1[）)]$/u.test(ch))&&/[。：:]$/u.test(part.trimEnd())){
+    part=part.trimEnd().slice(0,-1)+'：';
+   }else{
+    part=part.trimEnd().replace(/[。，、]$/u,'');flush();
+   }
+   continue;
   }
   part+=ch;
   if('（(['.includes(ch))depth++;
@@ -272,7 +278,7 @@ function chineseGlossItems(value){
  }
  flush();return items;
 }
-function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh||w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E(chineseGlossItems(w.zh).join('；'))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
+function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh?chineseGlossItems(w.zh).join('；'):w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E(chineseGlossItems(w.zh).join('；'))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
 
 const WORD_PAGE_SIZE=16;
