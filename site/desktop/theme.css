@@ -58,7 +58,7 @@ body>aside {
 }
 body>aside>.brand {flex:none;gap:9px;color:var(--ink);text-decoration:none}
 body>aside .brand-logo {width:50px;height:36px}
-body>aside>.brand .bilingual-label,body>aside>nav .bilingual-label {display:flex;flex-direction:column;align-items:center;gap:0}
+body>aside>.brand .bilingual-label,body>aside>nav .bilingual-label {display:flex;flex-direction:column;align-items:center;gap:3px}
 body>aside>.brand .bilingual-label {align-items:flex-start}
 body>aside>.brand .bilingual-label>.ui-secondary {font:650 22px/1.25 var(--han);letter-spacing:.06em}
 body>aside .bilingual-label>.tujia-ui {order:-1}
@@ -77,8 +77,8 @@ body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {
 }
 body>aside>nav>:is(button,a)>.bilingual-label {align-self:flex-end}
 body>aside>nav :is(button,a.nav-entry,a.nav-repo-link):is(.active,:hover) {color:var(--accent);border-color:currentColor;background:none}
-body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.ui-secondary {font-size:15px;line-height:1.25}
-body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.tujia-ui {font-size:13px;line-height:1.25;color:var(--muted);margin:0}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.ui-secondary {font-size:15px;line-height:1.25}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.tujia-ui {font-size:13px;line-height:1.25;color:var(--muted);margin:0}
 body>aside>.aside-foot {flex:none;font-size:0;border:0;margin:0;padding:0}
 body>aside>.aside-foot .dot {display:none}
 body>aside>.aside-foot a {display:block;margin:0;color:var(--muted);font-size:12px;white-space:nowrap}
@@ -198,7 +198,7 @@ body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {flex:0 0 auto;white-spac
 body>aside>nav .bilingual-label>* {white-space:nowrap}
 
 html[lang=en] body>aside>.brand .bilingual-label>.ui-secondary {font-size:18px}
-html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>* {white-space:normal;font-size:13px;line-height:1.25}
+html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>* {white-space:normal;font-size:13px;line-height:1.25}
 html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {max-width:98px;white-space:normal}
 html[lang=en] body>aside>nav {gap:10px}
 html[lang=en] body>aside {gap:18px}
@@ -207,8 +207,8 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
 @media(max-width:1320px) {
   body>aside {gap:16px;padding-left:18px}
   body>aside>nav,body>aside>nav#site-nav {gap:13px}
-  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.ui-secondary {font-size:14px}
-  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.tujia-ui {font-size:12px}
+  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.ui-secondary {font-size:14px}
+  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.tujia-ui {font-size:12px}
   body>aside>.brand .bilingual-label>.ui-secondary {font-size:19px}
   body>aside .brand-logo {width:38px}
 }
@@ -231,7 +231,7 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
 
 /* home-controls */
 .hero {--home-soft:var(--selected);--home-surface:var(--ivory)}
-.academy-search-scope .tujia-ui {margin:0}
+.academy-search-scope .tujia-ui {margin:0 0 3px}
 .academy-search-field svg,body>aside>nav>.sections,.academy-destinations {display:none}
 @media(min-width:901px) {
   .hero:has(.academy-search-scope) {display:grid;grid-template-columns:1fr auto;align-items:center}
@@ -253,7 +253,7 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   html:root body>aside :is(.brand-tagline,.aside-foot,.menu-toggle) {display:none}
   html:root body>aside>nav,html:root body>aside>nav#site-nav {
     width:100%;height:auto;padding:0 var(--inset) 8px;gap:clamp(22px,7vw,36px);
-    margin:0;display:flex;flex-wrap:nowrap;justify-content:flex-start
+    margin:0;display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start
   }
   html:root body>aside>:is(nav,nav#site-nav) :is(button,a.nav-entry,a.nav-repo-link) {
     width:auto;max-width:none;min-height:48px;height:auto;padding:2px 0 3px;flex:none;
@@ -267,12 +267,12 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
     display:block;flex:none;margin:0 0 0 auto;padding:0;border:0;background:none
   }
   .sections>summary {
-    list-style:none;display:flex;gap:9px;align-items:center;min-height:48px;
-    font-size:14px;color:var(--link);cursor:pointer
+    list-style:none;display:flex;gap:9px;align-items:flex-end;min-height:48px;padding:2px 0 5px;
+    color:var(--ink);cursor:pointer
   }
   .sections>summary::-webkit-details-marker {display:none}
   .sections>summary:after {
-    content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    content:'';align-self:center;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
     transform:translateY(-2px) rotate(45deg);margin-right:3px
   }
   .sections[open]>summary:after {transform:translateY(2px) rotate(225deg)}
@@ -284,9 +284,9 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   html:root body>aside>:is(nav,nav#site-nav) .sections :is(button,a) {width:100%;padding:6px 0}
   html:root body>aside>:is(nav,nav#site-nav) .sections .active {background:var(--selected);border-color:transparent}
   html:root body>aside>nav :is(button,a) .bilingual-label>* {white-space:normal;overflow-wrap:anywhere}
-  html:root body>aside>nav>.active {flex:0 1 auto;min-width:0}
-  html:root body>aside>nav .bilingual-label>.ui-secondary {font-size:14px}
-  html:root body>aside>nav .bilingual-label>.tujia-ui {font-size:12px}
+  html:root body>aside>:is(nav,nav#site-nav)>:is(button,a).active {flex:0 1 auto;min-width:0}
+  html:root body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.ui-secondary {font-size:14px}
+  html:root body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.tujia-ui {font-size:12px}
   html:root body>.shell>header {
     position:absolute;width:auto;height:var(--bar);inset:0 0 auto auto;
     padding:0 var(--inset) 0 0;gap:5px
@@ -306,7 +306,7 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   #main .academy-search-field button>:not(svg) {display:none}
   .academy-search-field svg {display:block;width:21px;height:21px}
   #main .academy-destinations .nav-icon {display:block}
-  #main .academy-destinations .tujia-ui {margin:0;font-size:13px;line-height:1.25}
+  #main .academy-destinations .tujia-ui {margin:0 0 3px;font-size:13px;line-height:1.25}
   html[lang=zh-CN] #main .academy-destinations>* {font:600 16px/1.25 var(--han)}
   @media(max-height:600px) {
     #main .academy-destinations>* {padding-block:4px}

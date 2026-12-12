@@ -38,7 +38,18 @@ const { chromium, webkit } = require('playwright');
       for (const language of ['en','zh','en','zh']) await page.locator('#ui-language').selectOption(language);
       await page.waitForTimeout(100);
       assert.equal(await page.locator('aside>nav [data-view="words"] .ui-secondary').innerText(), '词汇检索');
-      assert.equal(await page.locator('aside>nav [data-ui-tujia]').count(), 9);
+      assert.equal(await page.locator('aside>nav>:is(button,a) [data-ui-tujia]').count(), 9);
+      const sections = page.locator('.sections>summary .tujia-ui');
+      if (await sections.count()) {
+        assert.equal(await sections.textContent(), 'yě jínkī');
+        if (width<=900) {
+          const font = label => label.evaluate(el => [...el.children].map(child => {
+            const {fontFamily,fontSize,fontWeight,lineHeight,color} = getComputedStyle(child);
+            return [fontFamily,fontSize,fontWeight,lineHeight,color];
+          }));
+          assert.deepEqual(await font(sections.locator('..')),await font(page.locator('aside>nav>[data-view="home"] .bilingual-label')));
+        }
+      }
       const words = await page.evaluate(() => [D.words.find(w => completeSpellings(w).length && wordIPA(w).length)?.id, D.words.find(w => !completeSpellings(w).length && wordIPA(w).length)?.id]);
       for (let i = 0; i < words.length; i++) {
         assert.ok(words[i]);
@@ -52,6 +63,7 @@ const { chromium, webkit } = require('playwright');
       await page.locator('[data-spelling-display="north"]').first().selectOption('ye');
       await page.waitForTimeout(100);
       assert.equal(await page.locator('aside>nav [data-view="words"] .tujia-ui').innerText(), 'cixcix nix');
+      if (await sections.count()) assert.equal(await sections.textContent(), 'yer jinfkix');
       await page.locator('[data-spelling-display="north"]').first().selectOption('accent');
       const loaded = await page.evaluate(async () => {
         const sample = 'ā á ǎ à ī í ǐ ì ǖ ǘ ǚ ǜ a̱ o̱ a̲ o̲ á̱ ǒ̱ á̱ ǒ̱ ⁵⁵ ³³ ³¹ ⁵³';
