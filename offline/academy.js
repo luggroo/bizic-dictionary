@@ -30,7 +30,7 @@
   if (!menu || !main) return;
   const title = document.getElementById('academy-title');
   const titles = {home:['全站搜索','Search all'], words:['词典查询','Dictionary lookup'], grammar:['语法','Grammar'],
-    corpus:['例句语料','Example corpus'], notation:['记音','Notation'], history:['历史比较','Historical comparison'],
+    corpus:['例句语料','Example texts'], notation:['记音','Notation'], history:['历史比较','Historical comparison'],
     knowledge:['语言知识','Language reference'], sources:['文献','Sources'], settings:['设置','Settings']};
   const settingsTitle = '<h1 id="academy-settings-title"><span data-ui-source="设置" data-ui-english="Settings">设置</span></h1>';
   window.AcademyReader = {settingsTitle, knowledgePage:document.getElementById('academy-knowledge-template').innerHTML};
@@ -211,7 +211,7 @@
     updateText = [zh, en];
     drawUpdate();
   };
-  let previousHome, homeScope = 'words';
+  let previousHome;
   function syncScreen() {
     const home = document.getElementById('academy-home');
     const view = body.dataset.view || 'home';
@@ -239,7 +239,6 @@
       if (link.getAttribute('href') !== href) link.setAttribute('href', href);
     });
     themeLabels();
-    if (home && home !== previousHome) home.querySelector('input[name="academy-scope"][value="' + homeScope + '"]').checked = true;
     if (home) { drawIME(); drawUpdate(); }
     if (home && home !== previousHome) readIME();
     previousHome = home;
@@ -251,28 +250,5 @@
   window.addEventListener('pageshow', readIME);
   document.addEventListener('visibilitychange', () => {if (!document.hidden) readIME();});
   document.addEventListener('DOMContentLoaded', syncScreen);
-  document.addEventListener('change', event => {
-    if (event.target.name === 'academy-scope') homeScope = event.target.value;
-  });
-  function searchHome(form) {
-    const query = form.querySelector('#query').value.trim();
-    if (!query) {form.querySelector('#query').focus();return;}
-    const view=form.querySelector('input[name="academy-scope"]:checked').value;
-    if (window.fastReady) setView(view,false,{q:query});
-    else location.hash=view+'?q='+encodeURIComponent(query);
-  }
-  document.addEventListener('submit', event => {
-    if (event.target.id !== 'academy-home-search') return;
-    event.preventDefault();
-    searchHome(event.target);
-  });
-  // A reader can type before the full dictionary has initialized. Preserve
-  // the chosen home scope before the site's generic startup keyboard handler.
-  window.addEventListener('keydown', event => {
-    if (window.fastReady || event.key !== 'Enter' || event.isComposing) return;
-    const form = event.target.closest('#academy-home-search');
-    if (!form || event.target.id !== 'query') return;
-    event.preventDefault(); event.stopPropagation(); searchHome(form);
-  }, true);
   syncScreen();
 })();

@@ -188,11 +188,29 @@ document.addEventListener('click',async e=>{
   if(currentDetail===id&&$('#detail').open){const top=$('#detail').scrollTop;openDetail(id);$('#detail').scrollTop=top;}
  }catch{button.disabled=false;button.textContent='相关词条未能载入，请重试。';window.TujiaUI?.refresh();}
 });
+// The Android and mobile web homes share scope, including an early Enter
+// before reader initialization. A hidden scope leaves desktop search alone.
+let homeScope='words';
+document.addEventListener('change',e=>{
+ if(e.target.name==='academy-scope')homeScope=e.target.value;
+});
+function searchHome(form){
+ const scope=form?.elements?.namedItem('academy-scope');
+ if(!scope||!scope[0].parentElement.offsetWidth)return false;
+ const input=form.querySelector('#query'),q=input.value.trim();
+ if(!q)input.focus();
+ else if(window.fastReady)setView(scope.value,false,{q});
+ else location.hash=scope.value+'?q='+encodeURIComponent(q);
+ return true;
+}
 let startupAction=null;
 function queueStartupSearch(e){
- e.preventDefault();e.stopImmediatePropagation();startupAction={type:'search',q:document.querySelector('#query')?.value||''};
+ e.preventDefault();e.stopImmediatePropagation();
+ if(searchHome(document.querySelector('#query')?.form))return;
+ startupAction={type:'search',q:document.querySelector('#query')?.value||''};
 }
 document.addEventListener('submit',e=>{
+ if(e.target.id==='academy-home-search'){e.preventDefault();searchHome(e.target);return;}
  if(window.fastReady||e.target.id!=='search-form')return;
  queueStartupSearch(e);
 },true);

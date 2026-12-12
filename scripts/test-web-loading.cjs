@@ -105,13 +105,13 @@ const server=http.createServer((req,res)=>{
    assert.deepEqual(await ids(),order.slice(16,32));
    if(pages){
     await selectTab(phone,'home','tap');
-    await phone.locator('.directory a').tap();
+    await phone.locator('.academy-destinations a').tap();
     await phone.waitForURL(/translation\.html/);
     await phone.locator('.sections>summary').tap();
     await phone.locator('.sections .nav-entry.active').waitFor();
     assert.equal(await phone.locator('.sections a:visible').count(),9);
     await phone.locator('.sections a').first().tap();
-    await phone.locator('.directory').waitFor();
+    await phone.locator('.academy-destinations').waitFor();
     assert.equal(new URL(phone.url()).origin,new URL(base).origin);
    }
    await phone.close();
@@ -302,7 +302,9 @@ const server=http.createServer((req,res)=>{
   await p.locator('#spelling-control [data-spelling-display="north"]').selectOption('ye');
   assert.equal(await p.locator('[data-ui-tujia="home"]').first().textContent(),'ger laix xief','home spelling preferences work without reader scripts');
   await p.locator('#spelling-control [data-spelling-display="north"]').selectOption('accent');
-  await p.locator('#ui-language').selectOption('en');assert((await p.locator('#main').innerText()).includes('Tujia Dictionary'));
+  await p.locator('#ui-language').selectOption('en');
+  assert((await p.locator('.hero h1').textContent()).includes('Tujia Dictionary'));
+  if(pages)assert((await p.locator('.academy-destinations [data-view=words]').innerText()).includes('Dictionary'));
   await p.unroute('**/prepared/**');await p.route(/\/prepared\/(?:core|word-search[^/]*|words-\d+)\.json\.gz/,route=>route.abort());
   await selectTab(p,'grammar');await p.waitForSelector('.grammar-reading-title');
   assert.equal(await p.evaluate(()=>D.words.length),0,'grammar opens without the dictionary index');

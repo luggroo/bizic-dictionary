@@ -4,9 +4,9 @@ module.exports=async function selectTab(page,view,action='click'){
  if(await settings.isVisible())await settings[action]();
  const nav=page.locator('body>aside>nav');
  const item='[data-view="'+view+'"]';
- if(await page.locator('#main>.directory').isVisible()){
+ if(await page.locator('#main .academy-destinations').isVisible()){
   if(view==='home')return;
-  return page.locator('.directory '+item)[action]();
+  return page.locator('.academy-destinations '+item)[action]();
  }
  const direct=nav.locator(':scope>'+item);
  if(await direct.isVisible())return direct[action]();

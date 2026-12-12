@@ -61,7 +61,7 @@ LABELS = {
     'brand': ('毕兹学堂', 'Bizic Academy'), 'slogan': ('逻土话，学土话，用土话', 'Find Tujia words, learn Tujia, use Tujia.'),
     'navigation': ('主导航', 'Navigation'), 'menu': ('目录', 'Menu'), 'back': ('返回', 'Back'),
     'close': ('关闭目录', 'Close menu'), 'home': ('首页', 'Home'), 'words': ('词典查询', 'Dictionary lookup'),
-    'grammar': ('语法', 'Grammar'), 'corpus': ('例句语料', 'Example corpus'), 'notation': ('记音', 'Notation'),
+    'grammar': ('语法', 'Grammar'), 'corpus': ('例句语料', 'Example texts'), 'notation': ('记音', 'Notation'),
     'history': ('历史比较', 'Historical comparison'), 'translation': ('翻译工具', 'Translation tools'),
     'knowledge': ('语言知识', 'Language reference'),
     'grammar_summary': ('龙山、保靖仙仁与泸溪的参考语法', 'Reference grammars for Longshan, Baojing Xianren and Luxi.'),
@@ -86,8 +86,7 @@ ICON_PATHS = {
     'keyboard': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/>',
     'settings': '<path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
     'menu': '<path d="M3 6h18M3 12h14M3 18h18"/>', 'back': '<path d="m14 5-7 7 7 7"/>',
-    'next': '<path d="m9 6 6 6-6 6"/>', 'close': '<path d="m6 6 12 12M18 6 6 18"/>',
-    'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'
+    'next': '<path d="m9 6 6 6-6 6"/>', 'close': '<path d="m6 6 12 12M18 6 6 18"/>'
 }
 
 
@@ -129,6 +128,9 @@ def app_navigation(html, english):
         source = re.sub(r'\[\[(\w+)\]\]', lambda match: label(match[1]), source)
         return re.sub(r'\{\{(\w+)\}\}', lambda match: tokens[match[1]], source)
 
+    tokens.update(form_id='academy-home-search', field_class='', label_class='visually-hidden',
+                  input_attributes=f'data-ui-source-placeholder="词形、汉语或英语" placeholder="{tokens["query"]}"')
+    tokens['controls'] = template('home-controls')
     html = re.sub(r'<aside\b[\s\S]*?</aside>', lambda _: template('navigation'), html, count=1)
     html = re.sub(r'<main id="main">[\s\S]*?</main>', lambda _: '<main id="main">' + template('home') + '</main>' + template('settings') + template('knowledge'), html, count=1)
     html = re.sub(r'<footer class="site-footer">[\s\S]*?</footer>', '', html, count=1)
@@ -160,6 +162,8 @@ def build_reader(root, output):
     copy('fonts/NotoSerifTibetan-OFL.txt', REPO / 'offline/NotoSerifTibetan-OFL.txt')
     for name in ('academy.css', 'academy.js', 'tujia-keyboard.svg', 'tujia-keyboard-dark.svg'):
         copy(name, REPO / 'offline' / name)
+    sheet = output / 'academy.css'
+    sheet.write_text(sheet.read_text().replace('/* home-controls */', (REPO / 'offline/home-controls.css').read_text()))
     copy('mobile-optional.js', SITE / 'mobile-optional.js')
 
     for name in ('home', 'catalogue', 'history', 'notation-pairs', 'corpus', 'corpus-search', 'corpus-readings', 'corpus-index'):

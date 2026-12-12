@@ -92,9 +92,9 @@ async function main(){
  }
 
  await visit('#home','home');
- if(await page.locator('.directory').count()){
+ if(await page.locator('.academy-destinations').count()){
   for(const view of ['words','grammar','notation','history','corpus','mobile','keyboard']){
-   await tap('.directory [data-view="'+view+'"]');await ready(view);
+   await tap('.academy-destinations [data-view="'+view+'"]');await ready(view);
    await back('home');
   }
   pass('Home directory opens each reader and survives Back');
@@ -194,11 +194,20 @@ async function main(){
  await nav('history');
  const comparisonId=await page.locator('#main [data-open]').first().getAttribute('data-open');
  await tap('#main [data-open]');await detailReady(comparisonId);await close();
- await nav('home');await page.locator('#query').fill('water');await tap('#search-form button');
+ await nav('home');
+ if(await page.locator('.academy-search-scope').isVisible()){
+  assert(await page.locator('[name=academy-scope][value=words]').isChecked());
+  await page.locator('#query').fill('水');await page.locator('#query').press('Enter');
+  await ready('words');assert.equal(await page.inputValue('#query'),'水');await back('home');
+  await tap('.academy-search-scope label:last-child');
+ }
+ await page.locator('#query').fill('water');await tap('#search-form button');
  await page.waitForSelector('[data-results="history"]');
  await tap('[data-results="history"]');await ready('history');
  assert.equal(await page.inputValue('#query'),'water');
  await back('home');assert.equal(await page.inputValue('#query'),'water');
+ await nav('home');
+ if(await page.locator('.academy-search-scope').isVisible())assert(await page.locator('[name=academy-scope][value=home]').isChecked());
  pass('Historical comparison and cross-page global search');
 
  await visit('#grammar/north/101/1','grammar');
@@ -260,10 +269,13 @@ async function main(){
     const menu=page.locator('aside nav>.sections');
     const compact=width<=900&&await menu.count();
     if(view==='home'&&await menu.count()){
-     const links=page.locator('.directory>:visible');
+     const links=page.locator('.academy-destinations>:visible');
      assert.equal(await links.count(),compact?8:0);
      if(compact){
       assert.equal(await menu.locator('summary').isVisible(),false);
+      assert.deepEqual(await page.locator('#main>:visible').evaluateAll(items=>items.map(el=>el.className)),['hero']);
+      assert.equal(await page.locator('.hero>:visible:not(form,.academy-destinations),.site-footer:visible').count(),0);
+      assert(await page.locator('.hero #query').isVisible());
       const labels=items=>items.map(el=>{
        const label=el.querySelector('span').cloneNode(true);
        const spelling=label.querySelector('[data-ui-tujia]');
@@ -302,7 +314,10 @@ async function main(){
  pass('84 page/language/viewport combinations (320–1280 px) without page overflow or arrow-only filter labels');
  for(const width of [320,390,1280]){
   await page.setViewportSize({width,height:844});
-  await page.goto(base+'#keyboard');await page.reload();await ready('keyboard');
+  // Test a cold keyboard entry independently of the previous hash and its iframe history.
+  await page.goto('about:blank');
+  await visit('#keyboard','keyboard');
+  await page.reload();await ready('keyboard');
   await page.selectOption('#ui-language','zh');
   assert.equal(await page.locator('aside .nav-repo-link + [data-view="keyboard"]').count(),1);
   const keyboardTitle=await page.locator('.keyboard-view .eyebrow [data-ui-tujia="keyboard"]').textContent();

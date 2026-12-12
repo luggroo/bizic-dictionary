@@ -78,6 +78,12 @@ let server,base=process.env.BASE_URL;
    assert.deepEqual(await homeGrammarLabels(p),grammarLabels[lang],`all three grammar entries update when switching to ${lang}`);
    assert.equal(await p.locator('.translation-requirement').innerText(),lang==='en'?'Compatible AI tools must be able to run code and read the translation skill, dictionary and grammar materials.':'适用环境：能运行代码，并能读取翻译技能、词典和语法资料的 AI 工具。');
    await p.setViewportSize({width:320,height:900});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(await p.locator('.academy-destinations').count()){
+    const name=lang==='en'?'Example texts':'例句语料';
+    assert.equal(await p.locator('.academy-destinations [data-view=corpus]').isVisible(),true);
+    assert.equal((await p.locator('.academy-destinations [data-view=corpus]').innerText()).split('\n')[0].trim(),name);
+    assert.equal(await p.locator('aside nav>.sections>summary').isVisible(),false);
+   }
    await screenshot(p,'home-'+lang+'-mobile');await p.setViewportSize({width:1280,height:900});
   }
   console.log('PASS: locale preference, reversible pretranslated text/attributes, mobile layout and shared assets');

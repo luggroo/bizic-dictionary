@@ -13,7 +13,7 @@ const { chromium, webkit } = require('playwright');
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(process.env.BASE_URL || 'http://127.0.0.1:8000/');
-      await page.waitForSelector('.metrics');
+      await page.waitForSelector('.hero #query');
       await page.evaluate(() => document.fonts.ready);
       for (const view of ['home','words','grammar','notation','history','corpus']) {
         await selectTab(page,view);

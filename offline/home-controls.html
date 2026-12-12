@@ -1,0 +1,15 @@
+<form id="{{form_id}}" role="search">
+      <div class="academy-search-field{{field_class}}">
+        <label class="visually-hidden" for="query">[[query]]</label>
+        <input id="query" type="search" autocomplete="off" enterkeyhint="search" {{input_attributes}}>
+        <button type="submit" aria-labelledby="academy-submit-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <span id="academy-submit-label" class="{{label_class}}">[[search]]</span>
+        </button>
+      </div>
+      <fieldset class="academy-search-scope"><legend class="visually-hidden">[[scope]]</legend>
+        <label><input type="radio" name="academy-scope" value="words" checked><span>[[words_search]]</span></label>
+        <label><input type="radio" name="academy-scope" value="home"><span>[[global_search]]</span></label>
+      </fieldset>
+    </form>
+    <div class="academy-destinations">{{destinations}}</div>

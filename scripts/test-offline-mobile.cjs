@@ -145,7 +145,7 @@ async function checkHomeActions(page, {firstPaint = false, android = false} = {}
   const actions = await shortcuts.evaluateAll(items => items.map(item => item.dataset.view || 'translation'));
   assert.deepEqual(actions, android ? ['words', 'corpus', 'knowledge'] : ['words', 'corpus', 'translation', 'knowledge']);
   const english = (await page.locator('html').getAttribute('lang')).startsWith('en');
-  const labels = english ? ['Dictionary lookup', 'Example corpus', 'Translation tools', 'Language reference']
+  const labels = english ? ['Dictionary lookup', 'Example texts', 'Translation tools', 'Language reference']
     : ['词典查询', '例句语料', '翻译工具', '语言知识'];
   assert.deepEqual(await shortcuts.locator('[data-ui-source]').allTextContents(), android ? labels.filter((_, i) => i !== 2) : labels);
   const translation = home.locator('.academy-destinations a[data-academy-translation]');
@@ -481,7 +481,7 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
   await page.waitForFunction(() => document.documentElement.lang === 'en');
   await navigateFromDrawer(page, 'home');
   assert.match(await wordShortcut.innerText(), /Dictionary/);
-  assert.equal(await page.locator('.academy-destinations [data-view="corpus"] [data-ui-source]').innerText(), 'Example corpus');
+  assert.equal(await page.locator('.academy-destinations [data-view="corpus"] [data-ui-source]').innerText(), 'Example texts');
   if (!android) {
     await page.locator('.academy-destinations a[data-academy-translation]').click();
     await page.waitForURL(url => url.pathname.endsWith('/translation-en.html'));
