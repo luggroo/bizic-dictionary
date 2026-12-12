@@ -37,8 +37,11 @@ def check(site, archive):
         for name in ('tujia-keyboard.svg', 'tujia-keyboard-dark.svg'):
             keyboard_mark = Path(__file__).resolve().parents[1] / 'offline' / name
             assert bundle.read(name) == keyboard_mark.read_bytes()
+        assert 'dictionary-reader.js' in paths
+        assert b'.match-languages' in bundle.read('academy.css') and b'.gloss-complete' in bundle.read('academy.css')
         for homepage in ('index.html', 'en/index.html'):
             html = bundle.read(homepage).decode('utf-8')
+            assert html.index('src="dictionary-reader.js"') < html.index('src="app.js"')
             drawer = re.search(r'<aside\b[^>]*>([\s\S]*?)</aside>', html)[1]
             home = re.search(r'<main\b[^>]*>([\s\S]*?)</main>', html)[1]
             assert 'data-view="settings"' in drawer and 'data-view="sources"' not in drawer

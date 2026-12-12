@@ -98,6 +98,7 @@ body[data-view=words] #search-form {margin-top:0}
 body[data-view=words] :is(.searchbar,.search-languages) {max-width:710px}
 body #word-results .filter-disclosure>summary,body .filter-disclosure>summary {color:var(--link)}
 body .result-head {margin-top:0;border-color:var(--border);font-size:14px}
+/* shared dictionary */
 body #main .match-heading {color:var(--muted);line-height:1.5;margin:15px 0 2px;font-size:14px;font-weight:500}
 body .match-heading small,body .example-title small,body .reading-evidence small {color:var(--muted);font:400 13px/1.5 system-ui}
 .match-languages section>header {height:auto;padding:0;gap:0 10px;justify-content:start;flex-wrap:wrap;margin-top:10px}
@@ -139,6 +140,7 @@ body :is(.word-card-dialect,#detail-body .entry-heading) .localities .variety-pi
 }
 .localities>.variety-pill:not(:last-child) {--r:var(--cut)}
 .localities>.variety-pill:not(:first-child) {--l:var(--cut);margin-left:calc(3px - var(--cut))}
+/* end dictionary */
 @media (min-width:1180px) {
   body.word-detail-open {--panel:55vw}
   body.word-detail-open .shell {margin-right:var(--panel)}
@@ -159,6 +161,7 @@ body[data-view=words] #detail:has(.word-entry-form) #close:before {content:"‹ 
 html[lang=en] body[data-view=words] #detail:has(.word-entry-form) #close:before {content:"‹  Back to results"}
 body[data-entry-page] :is(#detail[open],footer) {max-width:920px;margin-inline:auto;background:var(--paper)}
 body[data-entry-page] #detail[open] {border-top:16px solid transparent;border-image:url(taitai.svg) 16 0 0 repeat}
+/* shared dictionary */
 body #detail #detail-body .word-entry-form .entry-heading {display:flex;align-items:baseline;gap:8px 14px}
 body #detail #detail-body .entry-heading>:is(.variety-pill,.localities) {order:-2}
 body #detail #detail-body .entry-heading:before {content:'';flex-basis:100%;order:-1}
@@ -198,6 +201,7 @@ body .entry-sources [data-records=source]>.source-word-record>summary {cursor:po
 .by-reading>div+div {font-size:13px;color:var(--muted)}
 body #detail-body .reading-evidence .source-word-record {background:transparent;border-color:var(--line)}
 body #detail-body .reading-evidence summary {color:var(--ink)}
+/* end dictionary */
 
 body main a:not(.metric,.button),body .metrics a.metric,body #detail-body a,body .site-footer a,body .translation-main .guide-tabs a {color:var(--link)}
 body main a:not(.button):hover,body #detail-body a:hover,body .site-footer a:hover {color:var(--wine);background:var(--selected)}
@@ -336,6 +340,7 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   body #detail-body .word-entry-form .reading-evidence>summary {flex-wrap:wrap;gap:4px 8px}
   body .by-reading {grid-template-columns:minmax(0,34%) minmax(0,1fr)}
 }
+/* shared dictionary */
 @media(max-width:600px) {
   body #detail #detail-body .word-entry-form h1.word {font-size:2.375rem}
   body #detail-body .word-entry-definition h2 {font-size:1.4rem}
@@ -352,6 +357,7 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   #word-results .word-card-definition {gap:4px}
   body .word-card-content:after {right:1px}
 }
+/* end dictionary */
 @media(max-width:370px) {
   html:root {--inset:12px}
   body>aside .brand-logo {width:26px}
