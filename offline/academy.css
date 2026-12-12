@@ -337,3 +337,16 @@ html[data-edition] .academy-app #main .grammar-reading .grammar-page-navigation 
 }
 html[data-edition] .academy-app #main .card-title, html[data-edition] .academy-app #main .word-card-title { color:var(--academy-ink); }
 html[data-edition] .academy-app[data-academy-home="no"] #main a:not(.metric), html[data-edition] #detail-body a { color:var(--academy-accent); }
+
+/* Keep the app shell, including its system dark theme, around the shared dictionary. */
+html[data-edition] body.academy-app {
+  --accent:var(--academy-accent); --link:var(--academy-accent); --wine:var(--academy-ink);
+  --selected:var(--academy-soft); --border:var(--academy-line); --surface:var(--academy-surface);
+  --han:"Songti SC","Noto Serif CJK SC",serif;
+}
+/* shared dictionary */
+.academy-app .match-languages section>header {display:flex;position:static;background:transparent;align-items:center}
+.academy-app .match-languages header a {color:var(--link)}
+.academy-app .record-modes button,.academy-app .example-title button {min-height:44px}
+.academy-app .reading-evidence>summary {flex-wrap:wrap}
+.academy-app .by-reading {grid-template-columns:minmax(0,34%) minmax(0,1fr)}

@@ -113,7 +113,7 @@ const entryCitations={
  'yubao-60823':['中国语保（保靖碗米坡）','Yubao (Baojing Wanmipo)','中国语言资源保护工程 · 保靖碗米坡'],
  'yubao-60824':['中国语保（泸溪潭溪）','Yubao (Luxi Tanxi)','中国语言资源保护工程 · 泸溪潭溪']
 };
-// The offline reader and older Pages shells do not ship the desktop module.
+// Older reader shells may lack the shared dictionary views.
 function desktopView(){return typeof desktopReader==='undefined'?null:desktopReader}
 function dictionaryProvenance(w,variants=''){
  const groups=wordSourceGroups(w);

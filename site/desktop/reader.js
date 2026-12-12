@@ -1,4 +1,4 @@
-// Pages-only views of existing records. Never mutate the ranked list, a source or a word.
+// Web and offline views of existing records. Never mutate the ranked list, a source or a word.
 'use strict';
 (()=>{
  const labels=(zh,en)=>`<span data-ui-english="${E(en)}">${E(zh)}</span>`;

@@ -163,7 +163,15 @@ def build_reader(root, output):
     for name in ('academy.css', 'academy.js', 'tujia-keyboard.svg', 'tujia-keyboard-dark.svg'):
         copy(name, REPO / 'offline' / name)
     sheet = output / 'academy.css'
-    sheet.write_text(sheet.read_text().replace('/* home-controls */', (REPO / 'offline/home-controls.css').read_text()))
+    # Use a top-level script so the Android compatibility pass compiles it for old WebViews.
+    copy('dictionary-reader.js', root / 'desktop/reader.js')
+    theme = (root / 'desktop/theme.css').read_text()
+    dictionary = re.findall(r'/\* shared dictionary \*/(.*?)/\* end dictionary \*/', theme, re.S)
+    if not dictionary:
+        raise ValueError('Missing shared dictionary styles')
+    sheet.write_text(sheet.read_text()
+                     .replace('/* home-controls */', (REPO / 'offline/home-controls.css').read_text())
+                     .replace('/* shared dictionary */', '\n'.join(dictionary)))
     copy('mobile-optional.js', SITE / 'mobile-optional.js')
 
     for name in ('home', 'catalogue', 'history', 'notation-pairs', 'corpus', 'corpus-search', 'corpus-readings', 'corpus-index'):
@@ -207,7 +215,7 @@ def build_reader(root, output):
             if count != 1:
                 raise ValueError('Expected production home bootstrap data')
             html = html.replace('<script src="media.js"', optional_script + '<script src="media.js"', 1)
-            html = html.replace('<script src="app.js"', '<script src="academy.js" defer></script><script src="app.js"', 1)
+            html = html.replace('<script src="app.js"', '<script src="academy.js" defer></script><script src="dictionary-reader.js" defer></script><script src="app.js"', 1)
         else:
             english = name == 'translation-en.html'
             home_url = '/en/#home' if english else '/#home'

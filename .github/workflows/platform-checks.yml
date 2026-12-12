@@ -63,6 +63,12 @@ jobs:
       - run: node scripts/test-lexical-form-reviews.cjs
       - run: python3 scripts/test-offline-parity.py build/data keyboard/build/platform-reader/learning.zip
       - run: node scripts/test-skill-contract.cjs build/data
+      - name: Test the packaged Android dictionary offline
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-reader-qa --no-save --ignore-scripts --silent playwright@1.58.2
+          unzip -q keyboard/build/platform-reader/learning.zip -d build/reader-qa
+          NODE_PATH=/tmp/bizic-reader-qa/node_modules CHROMIUM_EXECUTABLE="$(command -v google-chrome || command -v chromium)" \
+            node scripts/test-android-dictionary.cjs build/reader-qa
       - name: Compare two clean exports
         run: |
           python3 scripts/export-offline.py build/rebuilt.zip --android
