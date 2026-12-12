@@ -26,8 +26,7 @@ const { chromium, webkit } = require('playwright');
             const secondary = el.querySelector(':scope>.ui-secondary');
             if(!primary || !secondary || el.firstElementChild !== primary)return true;
             if(!primary.getClientRects().length)return false;
-            const [first,last]=window.desktopReader&&el.closest('aside')?[secondary,primary]:[primary,secondary];
-            return first.getBoundingClientRect().bottom > last.getBoundingClientRect().top + 1;
+            return primary.getBoundingClientRect().bottom > secondary.getBoundingClientRect().top + 1;
           }).map(el => el.textContent),
           font: getComputedStyle(document.querySelector('aside>nav .tujia-ui')).fontFamily
         }));

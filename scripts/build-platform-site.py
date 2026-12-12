@@ -19,7 +19,7 @@ def mobile_home(html):
         if view and view[1] == 'home':
             continue
         if view:
-            caption += f'<small class="tujia-ui" data-ui-tujia="{view[1]}" lang="tji"></small>'
+            caption = f'<small class="tujia-ui" data-ui-tujia="{view[1]}" lang="tji"></small>{caption}'
         tiles.append(f'<{tag} {attrs}><i class="academy-tile-icon">{icon}</i><span>{caption}</span></{tag}>')
     if len(tiles) != nav.count('class="nav-icon"') - 1:
         raise ValueError('Incomplete mobile home navigation')
@@ -30,7 +30,7 @@ def mobile_home(html):
     controls = controls.replace('{{label_class}}', 'submit-label').replace('[[search]]', '搜索').replace('[[query]]', '搜索')
     controls = controls.replace('{{destinations}}', ''.join(tiles)).replace('[[scope]]', '搜索范围')
     for token, name, key in [('words_search', '逻词典', 'searchDictionary'), ('global_search', '逻全站', 'searchAll')]:
-        controls = controls.replace('[[' + token + ']]', f'{name}<small class="tujia-ui" lang="tji" data-ui-tujia="{key}"></small>')
+        controls = controls.replace('[[' + token + ']]', f'<small class="tujia-ui" lang="tji" data-ui-tujia="{key}"></small>{name}')
     return html.replace(form[0], controls, 1)
 
 
