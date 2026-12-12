@@ -164,14 +164,19 @@ body #detail-body .word-entry-examples .word-example-meaning {font-size:16px;col
 .example-page {font-size:12px;color:var(--muted);max-width:13em}
 .example-page.on-demand {opacity:0;pointer-events:none}
 .word-entry-examples:has([data-pages][aria-pressed=true]) .on-demand,.word-entry-examples li:is(:hover,:focus-within) .on-demand {opacity:1;pointer-events:auto}
-body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings) {padding:0;margin:0;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent}
-body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary {display:flex;align-items:baseline;gap:9px;list-style:none;cursor:pointer;padding:16px 0}
-body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary:after {content:'+';margin-left:auto;color:var(--link);font:20px/1 serif}
-body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)[open]>summary:after {content:'−'}
+body #detail-body .word-entry-form .reading-evidence {padding:0;margin:0;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent}
+body #detail-body .word-entry-form .reading-evidence>summary {display:flex;align-items:baseline;gap:9px;list-style:none;cursor:pointer;padding:16px 0}
+body #detail-body .word-entry-form .reading-evidence>summary:after {content:'+';margin-left:auto;color:var(--link);font:20px/1 serif}
+body #detail-body .word-entry-form .reading-evidence[open]>summary:after {content:'−'}
 body #detail-body .word-entry-form .sense-link {padding:12px 0;border:0;border-top:1px solid var(--border);border-radius:0;background:none;margin:0}
 body #detail-body .entry-gloss {align-items:baseline}
-body #detail-body .other-glosses {font-size:16px;line-height:1.7;margin:3px 0}
-body .all-meanings small {font-weight:400;color:var(--muted)}
+body #detail-body .all-meanings {padding:0;margin:3px 0;border:0;background:none;color:var(--muted);font-size:16px;line-height:1.7}
+body #detail-body .all-meanings>summary {display:block;list-style:none;cursor:pointer;padding:7px 0;font-weight:400}
+.all-meanings>summary::-webkit-details-marker {display:none}
+.all-meanings>summary::after {content:'';display:inline-block;width:.4em;height:.4em;margin-inline-start:.65em;border:solid currentColor;border-width:0 1.5px 1.5px 0;vertical-align:.2em;transform:rotate(45deg)}
+.all-meanings[open]>summary::after {vertical-align:0;transform:rotate(225deg)}
+.all-meanings:not([open]) .gloss-complete,.all-meanings[open] .gloss-preview {display:none}
+body #detail-body .all-meanings>p {margin:0}
 body .entry-sources [data-records=source]>.source-word-record {padding:10px 0;border:0;border-top:1px solid var(--line)}
 body .entry-sources [data-records=source]>.source-word-record>summary {cursor:pointer}
 .reading-evidence .record-modes {display:flex;gap:6px;margin:10px 0}
@@ -317,7 +322,7 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   body .grammar-toc-wrap {max-height:none}
   body .search-languages button,.record-modes button,.example-title button {min-height:44px}
   body #detail .dialog-head {background:var(--ivory)}
-  body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary {flex-wrap:wrap;gap:4px 8px}
+  body #detail-body .word-entry-form .reading-evidence>summary {flex-wrap:wrap;gap:4px 8px}
   body .by-reading {grid-template-columns:minmax(0,34%) minmax(0,1fr)}
 }
 @media(max-width:600px) {
