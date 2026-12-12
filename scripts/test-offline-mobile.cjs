@@ -174,10 +174,12 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
     assert(await updating.isHidden());
   }
   assert((await home.innerText()).includes('逻土话，学土话，用土话'));
-  const scopes = home.locator('input[name="academy-scope"]');
-  assert.equal(await scopes.count(), 2);
-  assert(await home.getByRole('radio', {name: android ? /逻词典/ : /搜词典/}).isChecked());
-  assert(await home.getByRole('radio', {name: android ? /逻全站/ : /搜全站/}).isVisible());
+  const actions = home.locator('#academy-home-search button[name=academy-scope]');
+  assert.equal(await actions.count(), 2);
+  const dictionary = home.getByRole('button', {name: android ? /逻词典/ : /搜词典/});
+  const global = home.getByRole('button', {name: android ? /逻全站/ : /搜全站/});
+  const [left, right] = await Promise.all([dictionary.boundingBox(), global.boundingBox()]);
+  assert(left && right && left.y === right.y && left.x + left.width < right.x);
   if (simulateIme) {
     const readState = () => home.locator('#academy-ime-status').innerText();
     const link = home.locator('#academy-ime-action');
@@ -258,17 +260,19 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
   await showPreviousPage(page, 'home');
   report('Language reference, three subject pages and return to the home screen');
   await home.locator('#query').fill('water');
-  await home.locator('#academy-home-search button[type="submit"]').click();
+  await dictionary.click();
   await ready(page, 'words');
   await page.locator('.word-card-content').first().waitFor();
   assert.equal(await page.locator('#query').inputValue(), 'water');
   await capture('home-dictionary-search');
   await showPreviousPage(page, 'home');
-  const globalScope = page.getByRole('radio', {name: android ? /逻全站/ : /搜全站/});
-  await home.locator('label').filter({has: globalScope}).click();
-  assert(await globalScope.isChecked());
   await home.locator('#query').fill('water');
   await home.locator('#query').press('Enter');
+  await page.locator('[data-results="history"]').first().waitFor();
+  await page.goBack();
+  await home.waitFor();
+  await home.locator('#query').fill('water');
+  await global.click();
   await ready(page, 'home');
   await page.locator('[data-results="history"]').first().waitFor();
   await capture('home-global-search');
@@ -714,14 +718,18 @@ async function checkFirstPaint(browser, browserOffline, root, log, out, android)
     await serveSnapshot(context, root, log);
     const page = await context.newPage();
     const ratios = {};
-    for (const [lang, url, name] of [['zh', start, '搜索'], ['en', origin + '/en/', 'Search']]) {
+    for (const [lang, url] of [['zh', start], ['en', origin + '/en/']]) {
       await page.goto(url);
       await checkHomeActions(page, {firstPaint: true, android});
-      const submit = page.locator('#academy-home-search').getByRole('button', {name, exact: true});
-      assert(await submit.isVisible());
-      const contrast = await contrastOn(submit, 'button');
-      assert(contrast >= 3, `${lang} Search icon contrast before JavaScript was ${contrast}`);
-      ratios[lang] = contrast;
+      const names = lang === 'en' ? ['Dictionary search', 'Search all'] :
+        android ? ['逻词典', '逻全站'] : ['搜词典', '搜全站'];
+      for (const name of names) {
+        const submit = page.locator('#academy-home-search').getByRole('button', {name, exact: true});
+        assert(await submit.isVisible());
+        const contrast = await contrastOn(submit, 'button');
+        assert(contrast >= 4.5, name + ' contrast before JavaScript was ' + contrast);
+        ratios[name] = contrast;
+      }
       if (out) await page.screenshot({path: path.join(out, `first-paint-${lang}-320.png`)});
     }
     return ratios;

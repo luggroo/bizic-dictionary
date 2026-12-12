@@ -27,7 +27,7 @@ def mobile_home(html):
     controls = (REPO / 'offline/home-controls.html').read_text()
     controls = controls.replace('{{form_id}}', 'search-form').replace('{{field_class}}', ' searchbar')
     controls = controls.replace('{{input_attributes}}', 'aria-label="搜索" placeholder="词形、汉语或英语"')
-    controls = controls.replace('{{label_class}}', 'submit-label').replace('[[search]]', '搜索').replace('[[query]]', '搜索')
+    controls = controls.replace('[[query]]', '搜索')
     controls = controls.replace('{{destinations}}', ''.join(tiles)).replace('[[scope]]', '搜索范围')
     for token, name, key in [('words_search', '逻词典', 'searchDictionary'), ('global_search', '逻全站', 'searchAll')]:
         controls = controls.replace('[[' + token + ']]', f'<small class="tujia-ui" lang="tji" data-ui-tujia="{key}"></small>{name}')

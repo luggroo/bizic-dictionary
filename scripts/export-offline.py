@@ -128,7 +128,7 @@ def app_navigation(html, english):
         source = re.sub(r'\[\[(\w+)\]\]', lambda match: label(match[1]), source)
         return re.sub(r'\{\{(\w+)\}\}', lambda match: tokens[match[1]], source)
 
-    tokens.update(form_id='academy-home-search', field_class='', label_class='visually-hidden',
+    tokens.update(form_id='academy-home-search', field_class='',
                   input_attributes=f'data-ui-source-placeholder="词形、汉语或英语" placeholder="{tokens["query"]}"')
     tokens['controls'] = template('home-controls')
     html = re.sub(r'<aside\b[\s\S]*?</aside>', lambda _: template('navigation'), html, count=1)

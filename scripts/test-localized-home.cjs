@@ -83,7 +83,7 @@ let server,base=process.env.BASE_URL;
     const tile=p.locator('.academy-destinations [data-view=corpus]');
     assert(await tile.isVisible());
     assert.equal((await tile.innerText()).trim().split('\n').at(-1),name);
-    const captions=p.locator('.academy-destinations > * > span, .academy-search-scope label > span');
+    const captions=p.locator('.academy-destinations > * > span, .academy-search-scope button > span');
     assert.equal(await captions.count(),10);
     assert(await captions.evaluateAll(items=>items.every(el=>el.firstChild.matches?.('.tujia-ui')&&el.firstChild.textContent.trim())));
     assert.equal(await p.locator('aside nav>.sections>summary').isVisible(),false);

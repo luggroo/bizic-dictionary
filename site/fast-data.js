@@ -188,38 +188,33 @@ document.addEventListener('click',async e=>{
   if(currentDetail===id&&$('#detail').open){const top=$('#detail').scrollTop;openDetail(id);$('#detail').scrollTop=top;}
  }catch{button.disabled=false;button.textContent='相关词条未能载入，请重试。';window.TujiaUI?.refresh();}
 });
-// Apply the default before the first search, even while the reader loads.
-let homeScope=(document.documentElement.dataset.edition||matchMedia('(max-width:900px)').matches)?'words':'home';
-function restoreHomeScope(){
- const radio=document.querySelector('[name=academy-scope][value="'+homeScope+'"]');
- if(radio)radio.checked=true;
-}
-restoreHomeScope();
-document.addEventListener('change',e=>{
- if(e.target.name==='academy-scope')homeScope=e.target.value;
-});
-function searchHome(form){
- const scope=form?.elements?.namedItem('academy-scope');
- if(!scope)return false;
+// Handle both home screens, including input before the reader is ready.
+function searchHome(e,form,view='home'){
+ if(!form?.classList.contains('academy-search'))return false;
+ e.preventDefault();
  const input=form.querySelector('#query'),q=input.value.trim();
  if(!q)input.focus();
- else if(window.fastReady)setView(scope.value,false,{q});
- else location.hash=scope.value+'?q='+encodeURIComponent(q);
+ else if(window.fastReady)setView(view,false,{q});
+ else location.hash=view+'?q='+encodeURIComponent(q);
  return true;
 }
 let startupAction=null;
 function queueStartupSearch(e){
  e.preventDefault();e.stopImmediatePropagation();
- if(searchHome(document.querySelector('#query')?.form))return;
  startupAction={type:'search',q:document.querySelector('#query')?.value||''};
 }
 document.addEventListener('submit',e=>{
- if(e.target.id==='academy-home-search'){e.preventDefault();searchHome(e.target);return;}
- if(window.fastReady||e.target.id!=='search-form')return;
- queueStartupSearch(e);
+ if(searchHome(e,e.target))return;
+ if(!window.fastReady&&e.target.id==='search-form')queueStartupSearch(e);
 },true);
-document.addEventListener('keydown',e=>{if(!window.fastReady&&e.key==='Enter'&&e.target.id==='query'&&!e.isComposing)queueStartupSearch(e);},true);
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.target.id!=='query'||e.isComposing)return;
+ if(!searchHome(e,e.target.form)&&!window.fastReady)queueStartupSearch(e);
+},true);
 document.addEventListener('click',e=>{
+ // Keep site search as the native submit action for mobile search keyboards.
+ const button=e.target.closest('button[name=academy-scope][value=words]');
+ if(button&&searchHome(e,button.form,button.value))return;
  if(window.fastReady)return;
  if(e.target.closest('#search-form button,[data-search-language]')){queueStartupSearch(e);return;}
  const b=e.target.closest('[data-view],[data-query],[data-grammar-dialect],[data-open]');if(!b)return;
@@ -241,7 +236,7 @@ async function initializePreparedData(){
   else if(startupAction?.type==='click'){
    const d=startupAction.dataset;
    if(d.view)setView(d.view);
-   else if(d.query)setView(homeScope,false,{q:d.query});
+   else if(d.query)setView('home',false,{q:d.query});
    else if(d.grammarDialect)setView('grammar',false,{grammarDialect:d.grammarDialect});
    else if(d.open)openDetail(d.open);
   }

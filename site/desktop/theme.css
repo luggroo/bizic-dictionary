@@ -231,14 +231,16 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
 
 /* home-controls */
 .hero {--home-soft:var(--selected);--home-surface:var(--ivory)}
-.academy-search-scope .tujia-ui {margin:0 0 3px}
-.academy-search-field svg,body>aside>nav>.sections,.academy-destinations {display:none}
+#search-form .academy-search-scope .tujia-ui {margin:0 0 3px;font-size:12px;line-height:1.2;opacity:1}
+body>aside>nav>.sections,.academy-destinations {display:none}
 @media(min-width:901px) {
-  .hero:has(.academy-search-scope) {display:grid;grid-template-columns:1fr auto;align-items:center}
-  .hero :is(h1,p,.searchbar) {grid-column:1/-1}
-  .hero #search-form {display:contents}
-  .hero .searchbar {margin-top:6px}
-  .hero .academy-search-scope {margin:0;justify-content:start}
+  .hero .academy-search {display:flex;gap:10px;margin:23px 0 10px}
+  .hero .academy-search-field {flex:1;min-width:0;margin:0}
+  .hero .academy-search-scope {margin:0;width:216px}
+  html[lang=en] .hero .academy-search-scope {width:310px}
+  .hero .academy-search-scope>div {height:100%}
+  #main .hero .academy-search-scope button {border-radius:5px}
+  #main .hero .academy-search-scope button:hover {background:var(--wine)}
 }
 @media(max-width:900px) {
   html:root {--mast:0px;--inset:16px;--bar:60px}
@@ -302,9 +304,6 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   #main>.hero {padding:clamp(0px,10svh - 60px,32px) 0 0}
   #main .academy-destinations {display:flex}
   #main .academy-search-field {border-radius:11px;margin:0}
-  #main .academy-search-field button {min-width:48px;min-height:44px;margin:2px;padding:0;border-radius:8px}
-  #main .academy-search-field button>:not(svg) {display:none}
-  .academy-search-field svg {display:block;width:21px;height:21px}
   #main .academy-destinations .nav-icon {display:block}
   #main .academy-destinations .tujia-ui {margin:0 0 3px;font-size:13px;line-height:1.25}
   html[lang=zh-CN] #main .academy-destinations>* {font:600 16px/1.25 var(--han)}

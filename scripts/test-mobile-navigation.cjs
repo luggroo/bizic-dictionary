@@ -200,19 +200,26 @@ async function main(){
  const comparisonId=await page.locator('#main [data-open]').first().getAttribute('data-open');
  await tap('#main [data-open]');await detailReady(comparisonId);await close();
  await nav('home');
- if(await page.locator('.academy-search-scope').isVisible()){
-  assert(await page.locator('[name=academy-scope][value=words]').isChecked());
-  await page.locator('#query').fill('水');await page.locator('#query').press('Enter');
+ const homeButtons=page.locator('.academy-search-scope button');
+ if(await homeButtons.count()){
+  assert.equal(await homeButtons.count(),2);
+  await tap('button[name=academy-scope][value=home]');
+  assert(await page.locator('#query').evaluate(el=>el===document.activeElement));
+  await page.locator('#query').fill('水');
+  await tap('button[name=academy-scope][value=words] .tujia-ui');
   await ready('words');assert.equal(await page.inputValue('#query'),'水');await back('home');
-  await tap('.academy-search-scope label:last-child');
+  await page.locator('#query').fill('water');
+  await page.locator('#query').press('Enter');
+  await page.waitForSelector('[data-results="history"]');
+  await back('home');
  }
- await page.locator('#query').fill('water');await tap('#search-form button');
+ await page.locator('#query').fill('water');
+ await tap(await homeButtons.count()?'button[name=academy-scope][value=home]':'#search-form button');
  await page.waitForSelector('[data-results="history"]');
  await tap('[data-results="history"]');await ready('history');
  assert.equal(await page.inputValue('#query'),'water');
  await back('home');assert.equal(await page.inputValue('#query'),'water');
  await nav('home');
- if(await page.locator('.academy-search-scope').isVisible())assert(await page.locator('[name=academy-scope][value=home]').isChecked());
  pass('Historical comparison and cross-page global search');
 
  await visit('#grammar/north/101/1','grammar');
