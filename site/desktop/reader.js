@@ -1,4 +1,4 @@
-/* Pages-only views of existing records. Never mutate the ranked list, a source or a word. */
+// Pages-only views of existing records. Never mutate the ranked list, a source or a word.
 'use strict';
 (()=>{
  const labels=(zh,en)=>`<span data-ui-english="${E(en)}">${E(zh)}</span>`;
@@ -30,9 +30,9 @@
 
  // Assign each ID once, before pagination. An English substring never displaces
  // an exact Tujia spelling. For a tied match, show one headword per locality first.
- function groupResults(items){
+ function groupResults(items,scope=state.searchLanguage){
   const query=wordQuery(),groups=new Map();
-  const langs=state.searchLanguage?[state.searchLanguage]:['tujia',...(/\p{Script=Han}/u.test(query.raw)?['zh']:[]),...(query.tokens.length?['en']:[])];
+  const langs=scope?[scope]:['tujia',...(/\p{Script=Han}/u.test(query.raw)?['zh']:[]),...(query.tokens.length?['en']:[])];
   for(const w of items){
    let lang=langs[0],score=0;
    for(const l of langs){
@@ -83,15 +83,43 @@
    rows.sort((a,b)=>form?Number(b.tone)-Number(a.tone)||a.point-b.point||a.cluster-b.cluster
     :Number(!!b.lead)-Number(!!a.lead)||(a.lead&&b.lead?a.point-b.point:0));
   }
-  return (start,size)=>{
-   let offset=0,html='';
-   for(const {rows,title} of ordered){
-    const visible=rows.slice(Math.max(0,start-offset),Math.max(0,start+size-offset));
-    if(visible.length)html+=`<h2 class="match-heading">${labels(...title)} <small>${rows.length}</small></h2>`+wordTable(visible.map(r=>r.w));
-    offset+=rows.length;
-    if(offset>=start+size)break;
+  // Each side has its own match order. Divide a page evenly until one
+  // language runs out, then let the other side fill every remaining slot.
+  function list(groups,start,end,split=false){
+   let html='';
+   for(const {rows,title,exact,lang} of groups){
+    const visible=rows.slice(Math.max(0,start),Math.max(0,end));
+    if(visible.length){
+     const caption=split&&exact?['完整匹配','Exact matches']:split&&lang==='en'?['部分匹配','Partial matches']:title;
+     const heading=split?'h3':'h2';
+     html+=`<${heading} class="match-heading">${labels(...caption)} <small>${rows.length}</small></${heading}>`+wordTable(visible.map(r=>r.w));
+    }
+    start-=rows.length;end-=rows.length;
+    if(end<=0)break;
    }
    return html;
+  }
+  if(!ordered.some(g=>g.lang==='en')||!ordered.some(g=>g.form)||ordered.some(g=>g.lang==='zh'))
+   return (start,size)=>list(ordered,start,start+size);
+  const sides=[['土家语词形','Tujia forms'],['英语释义','English meanings']].map(([zh,en],i)=>{
+   const groups=ordered.filter(g=>g.form===(i===0));
+   const count=groups.reduce((n,g)=>n+g.rows.length,0);
+   const href=navigationURL(null,{...state,view:'words',searchLanguage:groups[0].lang,page:1});
+   const only=`<a href="${E(href)}">${i?'只逻英语':'只逻土话'}</a>`;
+   return {groups,count,only,title:labels(zh,en)+' <small>'+count+'</small>'};
+  });
+  if(!ordered[0].form)sides.reverse();
+  return (start,size)=>{
+   const blocks=sides.map(({groups,count,title,only},i)=>{
+    const other=sides[1-i];
+    const offset=n=>Math.min(count,Math.max(Math.floor((n+1-i)/2),n-other.count));
+    const from=offset(start),to=offset(start+size);
+    return to>from?{title,only,body:list(groups,from,to,true)}:null;
+   }).filter(Boolean);
+   return `<div class="match-languages">${blocks.map(({title,only,body},i)=>{
+    const jump=blocks[1-i]?`<button data-jump-match="${1-i}">${blocks[1-i].title} ${i?'↑':'↓'}</button>`:'';
+    return `<section><header><h2 tabindex="-1">${title}</h2>${only}${jump}</header>${body}</section>`;
+   }).join('')}</div>`;
   };
  }
 
@@ -178,6 +206,13 @@
  }
 
  document.addEventListener('click',e=>{
+  const jump=e.target.closest('[data-jump-match]');
+  if(jump){
+   const heading=jump.closest('.match-languages').querySelectorAll('h2')[jump.dataset.jumpMatch];
+   heading.focus({preventScroll:true});
+   heading.scrollIntoView();
+   return;
+  }
   const btn=e.target.closest('.reading-evidence [data-order],.word-entry-examples [data-pages]');
   if(!btn)return;
   if(btn.hasAttribute('data-pages'))btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));

@@ -36,6 +36,8 @@
       if (!href || href.startsWith('#') || link.hasAttribute('download')) continue;
       const url = new URL(href, document.baseURI);
       if (url.origin !== siteRoot.origin || !url.pathname.startsWith(siteRoot.pathname) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
+      // Keep in-page routes on the current document, even with a <base> tag.
+      if (url.hash && url.pathname === location.pathname && url.search === location.search) continue;
       url.searchParams.set('lang', language);
       const localized = url.pathname + url.search + url.hash;
       if (href !== localized) link.setAttribute('href', localized);

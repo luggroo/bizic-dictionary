@@ -38,8 +38,13 @@ def web_reader(root):
     """Add presentation assets only to Pages, after preparing the shared data."""
     sheet = root / 'desktop/theme.css'
     css = sheet.read_text().replace('/* home-controls */', (REPO / 'offline/home-controls.css').read_text())
-    # Omit design notes from the delivered stylesheet.
-    sheet.write_text(re.sub(r'/\*.*?\*/', '', css, flags=re.S))
+    # Keep explanatory comments in the source rather than the Pages payload.
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    sheet.write_text(re.sub(r'([{};])\s+', r'\1', css.strip()))
+    for module in ('navigation.js', 'reader.js'):
+        script = sheet.parent / module
+        lines = (line.strip() for line in script.read_text().splitlines())
+        script.write_text('\n'.join(line for line in lines if line and not line.startswith('//')))
     for page in (root / 'index.html', root / 'entry/index.html',
                  root / 'keyboard/index.html', *root.glob('translation*.html'),
                  *(root / 'translation-runs').glob('*.html')):
