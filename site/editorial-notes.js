@@ -6389,27 +6389,6 @@ EDITORIAL_NOTES.push(...[
   "reviewBatch": "complete-components-4"
  },
  {
-  "id": "chinese-loan-w1797",
-  "wordIds": [
-   "w1797"
-  ],
-  "kind": "借词来源",
-  "text": "可能借自西南官话「起事」。",
-  "donor": "起事",
-  "donorVariety": "西南官话",
-  "scope": "whole",
-  "reviewedForms": [
-   {
-    "ipa": "tɕʰi⁵⁵sɨ²⁴",
-    "span": [
-     1,
-     2
-    ]
-   }
-  ],
-  "reviewBatch": "complete-components-4"
- },
- {
   "id": "chinese-loan-w1799",
   "wordIds": [
    "w1799"
