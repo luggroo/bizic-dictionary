@@ -1,5 +1,6 @@
 // A language change can finish a pending route without losing its detail or draft.
 'use strict';
+const selectTab=require('./select-tab.cjs');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
@@ -56,7 +57,7 @@ let server,base=process.env.BASE_URL;
    await p.route('**/grammar-reviewed-i18n.js*',async route=>{seenProse();await proseGate;await route.continue();});
    await p.route('**/prepared/word-search-first.*.json.gz*',async route=>{seenWords();await wordsGate;await route.continue();});
    await p.goto(base+'?lang=en#grammar');await proseSeen;
-   await p.locator('aside [data-view="words"]').click();await wordsSeen;await p.waitForSelector('#query');
+   await selectTab(p,'words');await wordsSeen;await p.waitForSelector('#query');
    await p.locator('#query').fill('unfinished query');await p.locator('#query').evaluate(el=>el.setSelectionRange(2,7));
    await p.locator('#ui-language').selectOption('zh');assert.equal(await p.inputValue('#query'),'unfinished query');
    releaseWords();await p.waitForSelector('.word-card');releaseProse();await p.waitForTimeout(250);
@@ -70,7 +71,7 @@ let server,base=process.env.BASE_URL;
    await p.locator('#ui-language').selectOption('zh');await p.waitForSelector('.word-card');await ready(p);
    assert.equal(await p.evaluate(()=>state.view),'home');assert.equal(await p.evaluate(()=>state.q),'water');
    assert.equal(await p.evaluate(()=>window.preparedClassesReady),true);
-   await p.locator('aside [data-view="words"]').click();await p.waitForSelector('.word-card');
+   await selectTab(p,'words');await p.waitForSelector('.word-card');
    assert(await p.locator('[data-filter="pos"] option').count()>5,'part-of-speech filters are initialized after a partial preparation failure');
   });
   for(const view of ['history','corpus'])await test('an obsolete grammar prose failure does not revert '+view+' language',async p=>{
@@ -78,7 +79,7 @@ let server,base=process.env.BASE_URL;
    let release;const gate=new Promise(resolve=>{release=resolve});
    await p.route('**/grammar-reviewed-i18n.js*',async route=>{await gate;await route.fulfill({status:503,body:'busy'});});
    await p.evaluate(()=>{window.pendingLanguage=TujiaUI.setLanguage('en')});
-   await p.locator('aside [data-view="'+view+'"]').click();await p.waitForSelector(view==='history'?'.table-wrap':'.corpus-card');
+   await selectTab(p,view);await p.waitForSelector(view==='history'?'.table-wrap':'.corpus-card');
    release();await p.evaluate(()=>window.pendingLanguage);
    assert.equal(await p.evaluate(()=>state.view),view);assert.equal(await p.evaluate(()=>TujiaUI.language),'en');
    assert.equal(await p.evaluate(()=>document.documentElement.lang),'en');assert.equal(new URL(p.url()).searchParams.get('lang'),'en');
@@ -112,7 +113,7 @@ let server,base=process.env.BASE_URL;
    await p.route('**/grammar-reviewed-i18n.js*',async route=>{requested();await gate;await route.continue();});
    await p.evaluate(()=>{window.pendingLanguage=TujiaUI.setLanguage('en')});await seen;
    await p.locator('#spelling-control [data-spelling-display="north"]').selectOption('ye');
-   await p.locator('aside [data-view="'+view+'"]').click();release();await p.evaluate(()=>window.pendingLanguage);await ready(p);
+   await selectTab(p,view);release();await p.evaluate(()=>window.pendingLanguage);await ready(p);
    assert.equal(await p.evaluate(()=>state.view),view);assert.equal(await p.evaluate(()=>state.q),'');assert.equal(await p.inputValue('#query'),'');
   });
   await test('grammar language changes recalculate submitted results and preserve drafts',async p=>{

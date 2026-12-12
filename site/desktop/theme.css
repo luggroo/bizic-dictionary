@@ -227,8 +227,7 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
  html:root body>.shell>header {height:60px}
 }
 
-/* On small screens the navigation scrolls independently of the page.
-   Keep the settings beside the brand, leaving the full row for the tabs. */
+body>aside>nav>.sections,.directory {display:none}
 @media(max-width:900px) {
   html:root {--mast:0px;--inset:16px;--bar:60px}
   html:root body>aside {
@@ -241,14 +240,39 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   html:root body>aside>.brand .bilingual-label>.tujia-ui {font-size:13px}
   html:root body>aside :is(.brand-tagline,.aside-foot,.menu-toggle) {display:none}
   html:root body>aside>nav,html:root body>aside>nav#site-nav {
-    width:100%;height:auto;padding:0 var(--inset);gap:18px;
-    margin:0;display:flex;flex-wrap:nowrap;justify-content:space-between
+    width:100%;height:auto;padding:0 var(--inset);gap:12px;
+    margin:0;display:flex;flex-wrap:nowrap;justify-content:flex-start
   }
-  html:root body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {
+  html:root body>aside>:is(nav,nav#site-nav) :is(button,a.nav-entry,a.nav-repo-link) {
     width:auto;max-width:none;min-height:48px;height:auto;padding:2px 0 5px;flex:none;
     background:none;box-shadow:none;border-radius:0
   }
-  html:root body>aside>nav :is(button,a) .bilingual-label>* {white-space:nowrap}
+  html:root body:has(#main>.directory)>aside>nav {display:none}
+  /* Without the dropdown script, keep the full scrollable navigation. */
+  body>aside>:is(nav,nav#site-nav):has(>.sections) {overflow:visible}
+  body>aside>:is(nav,nav#site-nav):has(>.sections)>:is(a,button):not(:first-child,.active) {display:none}
+  body>aside>nav>.sections {
+    display:block;flex:none;margin:0 0 0 auto;padding:0;border:0;background:none
+  }
+  .sections>summary {
+    list-style:none;display:flex;gap:9px;align-items:center;min-height:48px;
+    font-size:14px;color:var(--link);cursor:pointer
+  }
+  .sections>summary::-webkit-details-marker {display:none}
+  .sections>summary:after {
+    content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);margin-right:3px
+  }
+  .sections[open]>summary:after {transform:translateY(2px) rotate(225deg)}
+  .sections>div {
+    position:absolute;inset:100% 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    background:var(--ivory);border-bottom:1px solid var(--border);box-shadow:0 8px 16px #38221a18;
+    padding:8px var(--inset) 12px;gap:5px;max-height:calc(100dvh - 125px);overflow:auto
+  }
+  html:root body>aside>:is(nav,nav#site-nav) .sections :is(button,a) {width:100%;padding:6px 0}
+  html:root body>aside>:is(nav,nav#site-nav) .sections .active {background:var(--selected);border-color:transparent}
+  html:root body>aside>nav :is(button,a) .bilingual-label>* {white-space:normal;overflow-wrap:anywhere}
+  html:root body>aside>nav>.active {flex:0 1 auto;min-width:0}
   html:root body>aside>nav .bilingual-label>.ui-secondary {font-size:14px}
   html:root body>aside>nav .bilingual-label>.tujia-ui {font-size:12px}
   html:root body>.shell>header {
@@ -258,6 +282,26 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   body .shell>header :is(.language-selector select,.display-settings>summary) {min-height:40px;padding-inline:4px}
   body .shell>header .display-settings>summary {display:flex;align-items:center}
   body .shell>main {padding-top:16px}
+  #main>.hero .sub,#main>.hero .hero-tujia {display:none}
+  #main>.hero h1 .ui-secondary {font-size:1.4rem}
+  #main>.hero {padding-bottom:0}
+  #main>.metrics {padding:0;margin:0;border:0}
+  .directory {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;
+    border-block:1px solid var(--line);margin:8px 0 24px;padding:6px 0
+  }
+  #main .directory>* {
+    display:flex;align-items:center;gap:10px;text-align:left;min-width:0;
+    font:600 16px/1.4 var(--han);padding:9px 2px;border:0;background:none;
+    color:var(--ink);text-decoration:none;overflow-wrap:anywhere
+  }
+  #main .directory>*:hover {background:var(--surface)}
+  .directory .nav-icon {display:block;width:20px;height:20px;flex:none;color:var(--accent)}
+  .directory .tujia-ui {font-size:13px;margin:0}
+  html[lang=en] #main .directory>* {font-family:inherit;font-size:14px;gap:6px}
+  @media(min-width:680px) {
+    .directory {grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
   body .shell>.site-footer {padding-inline:var(--inset)}
   body .grammar-toc-wrap {max-height:none}
   body .search-languages button,.record-modes button,.example-title button {min-height:44px}
@@ -287,6 +331,8 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   html:root body>aside>.brand .bilingual-label>.ui-secondary {font-size:16px}
 }
 @media(max-width:420px) {
+  html[lang=en] .directory .nav-icon {display:none}
+  html[lang=en] .sections>div {grid-template-columns:repeat(2,minmax(0,1fr))}
   html[lang=en] body>aside .brand-logo {display:none}
   html[lang=en] body>aside>.brand .bilingual-label>.ui-secondary {font-size:clamp(13px,4vw,16px);letter-spacing:0}
 }

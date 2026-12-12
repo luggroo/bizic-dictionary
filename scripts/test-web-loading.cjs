@@ -1,4 +1,5 @@
 // Prepared-site browser checks for selective loading, retries and navigation races.
+const selectTab=require('./select-tab.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),zlib=require('node:zlib');
 const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
@@ -102,6 +103,17 @@ const server=http.createServer((req,res)=>{
    assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await phone.locator('.pager button').last().click();
    assert.deepEqual(await ids(),order.slice(16,32));
+   if(pages){
+    await selectTab(phone,'home','tap');
+    await phone.locator('.directory a').tap();
+    await phone.waitForURL(/translation\.html/);
+    await phone.locator('.sections>summary').tap();
+    await phone.locator('.sections .nav-entry.active').waitFor();
+    assert.equal(await phone.locator('.sections a:visible').count(),9);
+    await phone.locator('.sections a').first().tap();
+    await phone.locator('.directory').waitFor();
+    assert.equal(new URL(phone.url()).origin,new URL(base).origin);
+   }
    await phone.close();
   }
   // Pages finishing adds the responsive view. A raw, data-only test fixture
@@ -292,7 +304,7 @@ const server=http.createServer((req,res)=>{
   await p.locator('#spelling-control [data-spelling-display="north"]').selectOption('accent');
   await p.locator('#ui-language').selectOption('en');assert((await p.locator('#main').innerText()).includes('Tujia Dictionary'));
   await p.unroute('**/prepared/**');await p.route(/\/prepared\/(?:core|word-search[^/]*|words-\d+)\.json\.gz/,route=>route.abort());
-  await p.locator('aside [data-view="grammar"]').click();await p.waitForSelector('.grammar-reading-title');
+  await selectTab(p,'grammar');await p.waitForSelector('.grammar-reading-title');
   assert.equal(await p.evaluate(()=>D.words.length),0,'grammar opens without the dictionary index');
   await p.close();
 
@@ -452,7 +464,7 @@ const server=http.createServer((req,res)=>{
   await p.locator('.corpus-card-content[data-open]').first().click();await p.waitForSelector('dialog[open] .external-text-block');
   assert.equal(await p.evaluate(()=>D.corpus.filter(c=>!c._corpusEntry).length),1,'opening a text hydrates only that text');
   await p.locator('#close').click();await p.waitForSelector('dialog[open]',{state:'hidden'});
-  await p.locator('aside [data-view="corpus"]').click();await p.locator('#query').fill('哭嫁歌');await p.locator('#query').press('Enter');await p.waitForFunction(()=>!SitePages.pending);
+  await selectTab(p,'corpus');await p.locator('#query').fill('哭嫁歌');await p.locator('#query').press('Enter');await p.waitForFunction(()=>!SitePages.pending);
   assert.equal(requests.filter(url=>/\/corpus-search\.json\.gz/.test(url)).length,1,'full-text search loads its small index when queried');
   assert.equal(await p.evaluate(()=>D.corpus.filter(c=>!c._corpusEntry).length),1,'search leaves other transcripts unloaded');await p.close();
 
@@ -523,7 +535,7 @@ const server=http.createServer((req,res)=>{
 
   p=await page();await p.route('**/prepared/word-search-first.*.json.gz*',async route=>{await new Promise(done=>setTimeout(done,500));await route.continue();});
   await p.goto(base);await p.waitForFunction(()=>window.fastReady);
-  await p.locator('aside [data-view="words"]').click();await p.locator('aside [data-view="grammar"]').click();await p.waitForSelector('.grammar-reading-title');
+  await selectTab(p,'words');await selectTab(p,'grammar');await p.waitForSelector('.grammar-reading-title');
   await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>state.view),'grammar');assert.equal(await p.locator('.word-grid').count(),0,'an old load cannot replace the current page');await p.close();
 
   p=await page();await p.goto(base+'?id=w7231#words');await p.waitForSelector('dialog[open] h1.word');

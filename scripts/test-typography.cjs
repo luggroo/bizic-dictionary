@@ -1,6 +1,7 @@
 /* Run against a served site after prepare-webfonts.py.
    BASE_URL=http://127.0.0.1:8000/ node scripts/test-typography.cjs
    Set BROWSER=webkit for WebKit; Playwright must be installed. */
+const selectTab=require('./select-tab.cjs');
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 (async () => {
@@ -15,15 +16,18 @@ const { chromium, webkit } = require('playwright');
       await page.waitForSelector('.metrics');
       await page.evaluate(() => document.fonts.ready);
       for (const view of ['home','words','grammar','notation','history','corpus']) {
-        await page.locator(`aside>nav [data-view="${view}"]`).click();
-        await page.waitForTimeout(100);
+        await selectTab(page,view);
+        await page.waitForFunction(v=>window.fastReady&&state.view===v&&!window.SitePages?.pending&&document.querySelector('#main h1'),view);
         const result = await page.evaluate(() => ({
           view: state.view,
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
           invalid: [...document.querySelectorAll('.bilingual-label')].filter(el => {
             const primary = el.querySelector(':scope>[data-ui-tujia]');
             const secondary = el.querySelector(':scope>.ui-secondary');
-            return !primary || !secondary || el.firstElementChild !== primary || primary.getBoundingClientRect().bottom > secondary.getBoundingClientRect().top + 1;
+            if(!primary || !secondary || el.firstElementChild !== primary)return true;
+            if(!primary.getClientRects().length)return false;
+            const [first,last]=window.desktopReader&&el.closest('aside')?[secondary,primary]:[primary,secondary];
+            return first.getBoundingClientRect().bottom > last.getBoundingClientRect().top + 1;
           }).map(el => el.textContent),
           font: getComputedStyle(document.querySelector('aside>nav .tujia-ui')).fontFamily
         }));
@@ -35,7 +39,7 @@ const { chromium, webkit } = require('playwright');
       for (const language of ['en','zh','en','zh']) await page.locator('#ui-language').selectOption(language);
       await page.waitForTimeout(100);
       assert.equal(await page.locator('aside>nav [data-view="words"] .ui-secondary').innerText(), '词汇检索');
-      assert.equal(await page.locator('aside>nav [data-ui-tujia]').count(), 7);
+      assert.equal(await page.locator('aside>nav [data-ui-tujia]').count(), 9);
       const words = await page.evaluate(() => [D.words.find(w => completeSpellings(w).length && wordIPA(w).length)?.id, D.words.find(w => !completeSpellings(w).length && wordIPA(w).length)?.id]);
       for (let i = 0; i < words.length; i++) {
         assert.ok(words[i]);
@@ -44,7 +48,7 @@ const { chromium, webkit } = require('playwright');
         assert.equal(await page.locator('#detail-body h1.word').getAttribute('data-script'), i === 0 ? 'transliteration' : 'ipa');
         await page.locator('#close').click();
       }
-      await page.locator('aside>nav [data-view="words"]').click();
+      await selectTab(page,'words');
       await page.locator('details:has(#spelling-control)>summary').click();
       await page.locator('[data-spelling-display="north"]').first().selectOption('ye');
       await page.waitForTimeout(100);

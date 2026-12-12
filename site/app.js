@@ -535,9 +535,9 @@ function finishNavigation(previous){
  if(!navigationReady||restoringNavigation)return;
  const hash=viewHash(),changed=location.hash!==hash,dialog=$('#detail');
  // On first use the grammar module resolves old chapter numbers after loading.
- // Both numbers describe the same page and share one Back entry in the app.
+ // Both numbers describe the same page and share one Back entry.
  const prior=previous?.viewState;
- const normalizedChapter=window.AcademyReader&&changed&&state.view==='grammar'&&prior?.view==='grammar'&&viewHash(cleanViewState(prior))===hash;
+ const normalizedChapter=changed&&state.view==='grammar'&&prior?.view==='grammar'&&viewHash(cleanViewState(prior))===hash;
  const newRoute=changed&&!normalizedChapter;
  const entry=newRoute?newNavigationEntry():{...(previous||newNavigationEntry()),viewState:{...state},detail:dialog.open?currentOverlay:null,notation:notationNavigationState(),scrollY:window.scrollY,openDetails:mainOpenDetails()};
  if(window.AcademyReader&&newRoute&&previous)entry.academyParent=true;

@@ -20,6 +20,8 @@ def web_reader(root):
         if 'desktop/theme.css' in html:
             continue
         style = f'<link rel="stylesheet" media="screen" href="{prefix}desktop/theme.css">'
+        if page in (root / 'index.html', root / 'translation.html', root / 'translation-en.html'):
+            style += '<script defer src="desktop/navigation.js"></script>'
         if page in (root / 'index.html', root / 'entry/index.html'):
             style += '<script defer src="desktop/reader.js"></script>'
         page.write_text(html.replace('</head>', style + '</head>', 1))

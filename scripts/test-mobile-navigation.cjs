@@ -1,6 +1,7 @@
 // Browser regression suite. Requires Playwright and an installed Chromium or WebKit.
 // BROWSER=webkit selects WebKit; CHROMIUM_EXECUTABLE can select a local Chromium.
 // BASE_URL can point to the deployed site; otherwise serve the site at its Pages subpath.
+const selectTab=require('./select-tab.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),zlib=require('node:zlib');
 const browsers=require('playwright');
@@ -56,7 +57,7 @@ async function main(){
   if(!await target.evaluate(el=>el.tagName==='SUMMARY'))for(const detail of await target.locator('xpath=ancestor::details').all())if(await detail.getAttribute('open')===null)await detail.locator('summary').first().tap();
   await target.tap();
  };
- const nav=async view=>{await tap('aside nav [data-view="'+view+'"]');await ready(view);};
+ const nav=async view=>{await selectTab(page,view,'tap');await ready(view);};
  const closed=async()=>page.waitForFunction(()=>!document.querySelector('#detail').open);
  const close=async()=>{await tap('#close');await closed();};
  const visit=async(hash,view)=>{await page.goto(base+hash);await ready(view);};
@@ -91,6 +92,13 @@ async function main(){
  }
 
  await visit('#home','home');
+ if(await page.locator('.directory').count()){
+  for(const view of ['words','grammar','notation','history','corpus','mobile','keyboard']){
+   await tap('.directory [data-view="'+view+'"]');await ready(view);
+   await back('home');
+  }
+  pass('Home directory opens each reader and survives Back');
+ }
  for(const view of ['words','grammar','notation','history','corpus','home']){
   await nav(view);
   assert((await page.locator('#main').innerText()).length>40,view+' content');
@@ -249,17 +257,37 @@ async function main(){
     await nav(view);
     if(view==='words'&&await page.locator('.filter-disclosure:not([open])').count())await tap('.filter-disclosure>summary');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,lang+' '+view+' overflows at '+width);
+    const menu=page.locator('aside nav>.sections');
+    const compact=width<=900&&await menu.count();
+    if(view==='home'&&await menu.count()){
+     const links=page.locator('.directory>:visible');
+     assert.equal(await links.count(),compact?8:0);
+     if(compact){
+      assert.equal(await menu.locator('summary').isVisible(),false);
+      const labels=items=>items.map(el=>{
+       const label=el.querySelector('span').cloneNode(true);
+       const spelling=label.querySelector('[data-ui-tujia]');
+       spelling.remove();
+       return [label.textContent.trim(),spelling.textContent.trim()];
+      });
+      assert.deepEqual(await links.evaluateAll(labels),await page.locator('aside nav>button:not(:first-child),aside nav>a').evaluateAll(labels));
+      assert.equal(await links.evaluateAll(items=>items.some(el=>el.scrollWidth>el.clientWidth+1)),false);
+     }
+    }
+    if(compact&&view!=='home'){
+     const visible=await page.locator('aside nav>button:visible,aside nav>a:visible').evaluateAll(items=>items.map(el=>el.dataset.view));
+     assert.deepEqual(visible,['home',view]);
+     assert.equal(await menu.getAttribute('open'),null);
+     await menu.locator('summary').tap();
+     await menu.locator('button').first().waitFor();
+     assert.equal(await menu.locator('button:visible,a:visible').count(),9);
+     assert.equal(await menu.locator('.active').getAttribute('data-view'),view);
+    }
     const navClipped=await page.locator('aside nav button, aside nav a.nav-repo-link').evaluateAll(items=>items.some(b=>b.scrollWidth>b.clientWidth+2));
     assert.equal(navClipped,false,lang+' navigation clips at '+width);
-    if(width<=900&&lang==='zh'&&view==='history'){
-     const alignment=await page.locator('aside nav').evaluate(nav=>{
-      const label=selector=>nav.querySelector(selector+' .bilingual-label').getBoundingClientRect();
-      const translation=label('.nav-repo-link'),corpus=label('[data-view="corpus"]');
-      const cell=nav.querySelector('.nav-repo-link').getBoundingClientRect();
-      return {horizontal:Math.abs((translation.left+translation.right-cell.left-cell.right)/2),
-       vertical:Math.abs(translation.top-corpus.top)};
-     });
-     assert(alignment.horizontal<=1&&alignment.vertical<=1,'Translation tab is misaligned at '+width+'px: '+JSON.stringify(alignment));
+    if(compact&&view!=='home'){
+     await page.keyboard.press('Escape');
+     assert.equal(await menu.getAttribute('open'),null);
     }
     const hiddenFilterLabels=await page.locator('.filters select:visible').evaluateAll(items=>items.flatMap(el=>{
      const text=el.selectedOptions[0]?.label?.trim()||'',css=getComputedStyle(el),canvas=document.createElement('canvas'),context=canvas.getContext('2d');
