@@ -1,0 +1,26 @@
+name: Record the Android 0.4.13 source tag
+on:
+  push:
+    branches: [release/tag-android-0413]
+    paths: [.github/workflows/tag-android-0413.yml]
+permissions: {contents: write, actions: read}
+jobs:
+  tag:
+    if: github.repository_id == '1228189660' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Tag the verified Android build without replacing any existing ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: 3c6d01702ab889ef4c35cb627e76ff9d677e5b81
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          [[ $(gh api "$api/actions/runs/49026706741" --jq .head_sha) == "$SOURCE" ]]
+          [[ $(gh api "$api/actions/jobs/150806492884" --jq .conclusion) == success ]]
+          if ! gh api "$api/git/ref/tags/v0.4.13" --silent 2>/dev/null; then
+            gh api --method POST "$api/git/refs" -f ref=refs/tags/v0.4.13 -f sha="$SOURCE" --silent
+          fi
+          [[ $(gh api "$api/git/ref/tags/v0.4.13" --jq .object.sha) == "$SOURCE" ]]
+          echo "Verified v0.4.13 at $SOURCE"
