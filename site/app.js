@@ -7,7 +7,7 @@ const contains=(s,q)=>searchNormalize(s).includes(searchNormalize(q));
 const DEFAULT_STATE={view:'home',keyboardTool:'typing',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,senses:'',senseOrigin:'',corpusCollection:''};
 let state={...DEFAULT_STATE}, currentDetail=null,currentOverlay=null;
 let wordExportPending=false;
-const titles={mobile:'毕兹词谱（词典+输入法）',keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
+const titles={mobile:'手机应用',keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
 const descriptions={notation:'',words:'',topics:'按主题浏览研究文献。',corpus:'阅读故事、民歌与日常对话。',sources:'',history:'比较各方言的词形与历史重建。',grammar:''};
 function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.display='none',2400)}
 function pill(t,w=false){return `<span class="pill${w?' warn':''}">${E(t)}</span>`}
@@ -612,10 +612,11 @@ function mobileAppView(){
  const tag='v'+version;
  const editions=[['academy','毕兹词谱及输入法','适合想边查边学的人。内置词典、例句和参考语法，也包含土家语键盘。'],['keyboard','土家语输入法（无词典）','适合只想打字的人。安装并在系统中启用键盘后，就能在聊天或记事时输入土家语。']];
  const inputs=[['typing','打字'],['handwriting','打字加手写']];
- const cards=editions.map(([edition,title,description])=>{
+ const cards=editions.map(([edition,releaseName,description])=>{
+  const title=edition==='academy'?'毕兹词谱（词典+输入法）':releaseName;
   const rows=inputs.map(([kind,label])=>{
    const apk='bizic-cipu-'+version+'-'+edition+'-'+kind+'-online.apk';
-   const mirror=encodeURIComponent(title+'-'+version+'-'+label+'.apk');
+   const mirror=encodeURIComponent(releaseName+'-'+version+'-'+label+'.apk');
    return `<p><strong>${label}</strong> · <a href="https://gitee.com/luggroo/bizic-dictionary/releases/download/${tag}/${mirror}">中国内地下载（Gitee）</a> · <a href="https://github.com/luggroo/bizic-keyboard/releases/download/${tag}/${apk}">全球下载（GitHub）</a></p>`;
   }).join('');
   return `<section class="card"><h2>${title}</h2><p>${description}</p>${rows}</section>`;
