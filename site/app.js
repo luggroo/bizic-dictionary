@@ -626,8 +626,8 @@ function mobileAppView(){
   <p>每款都有两种安装包。“打字加手写”还可以手写汉字来查找土家语候选词。选好一款后，从 Gitee 或 GitHub 任一地址下载即可。</p><div class="grid">${cards}</div>
   <h2>安装提示</h2><p>本应用尚未在中国内地备案。打开下载的 APK 后，部分手机会提示未查到备案信息，或提示应用未经该品牌应用市场审核。点按“授权本次安装”或“允许本次安装”继续。这个入口有时是提示正文里的蓝色文字，名称和位置因手机品牌、系统版本而异。</p>
   <div class="install-examples">
-   <figure><div class="install-crop filing-example"><img loading="lazy" src="mobile-app/filing.webp" alt="安装器提示未查询到备案信息"><i aria-hidden="true"></i></div><figcaption>备案提示：点按提示正文末尾的“授权本次安装”。</figcaption></figure>
-   <figure><div class="install-crop honor-example"><img loading="lazy" src="mobile-app/honor.webp" alt="荣耀安装器显示安全模式提醒"><i aria-hidden="true"></i></div><figcaption>荣耀安全模式：点按提醒文字中的“允许本次安装”，蓝字可能分成两行。</figcaption></figure>
+   <figure><a style="display:block" class="install-crop filing-example" href="mobile-app/filing.webp"><img loading="lazy" src="mobile-app/filing.webp" alt="安装器提示未查询到备案信息"><i aria-hidden="true"></i></a><figcaption>备案提示：点按提示正文末尾的“授权本次安装”。</figcaption></figure>
+   <figure><a style="display:block" class="install-crop honor-example" href="mobile-app/honor.webp"><img loading="lazy" src="mobile-app/honor.webp" alt="荣耀安装器显示安全模式提醒"><i aria-hidden="true"></i></a><figcaption>荣耀安全模式：点按提醒文字中的“允许本次安装”，蓝字可能分成两行。</figcaption></figure>
   </div>
   <h2>隐私声明</h2><p>输入内容、个人词库和诊断记录都保存在本机，应用不会上传这些信息。联网版会检查更新，并自动下载官方词库及配套资料更新包。</p>`;
 }
