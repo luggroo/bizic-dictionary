@@ -23,8 +23,10 @@ function applyHanTujiaReadingReview(data){
  word.term=ye;
  word.notations.ye=[{...provenance,text:ye,ipaForms:[ipa]}];
  word.notations.ipa=[{...provenance,text:ipa}];
- source.editedYe=ye;
- attestation.parserCorrection='据同书第 365 页「每年去一趟北京」的例句及第 327 页「累年」条，第二音节校为 longv /luŋ⁵³/。';
+ word.editorialNotes=[...(word.editorialNotes||[]),{
+  id:'han-tujia-every-year-reading',kind:'记音校订',
+  text:'据同书第 365 页「每年去一趟北京」的例句及第 327 页「累年」条，第二音节校为 longv /luŋ⁵³/。'
+ }];
 }
 function applyLexicalGlossReviews(data){
  for(const w of data.words){
