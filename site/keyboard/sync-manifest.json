@@ -29,7 +29,7 @@
     "app/src/main/assets/ismantic/characters.txt": "a5dbfb39b249b5ddf615b4841087ca1c67d5a1694a503b85c5749aa1eea9ef9d",
     "app/src/main/assets/verb-hosts.tsv": "0e216ca543845f332895f1fe15d2e30ed35124e9466f9f453e1a54f1e6f7c00f",
     "shared/bundle/Assets/words.tsv": "1e6b9c1358c6def17f340401d879186a919e0a507bfaef004f50140cd3cf6916",
-    "shared/bundle/Assets/northern-words.tsv": "5210b858dcf3816b6b2472193d2804ff5348b247ed0fa78ec9b93ab71e2b37fc",
+    "shared/bundle/Assets/northern-words.tsv": "472d31911bb3e7d89ceba15da18a761998c81e444ca37c0b1d724a4b486b8c9f",
     "shared/bundle/Assets/gloss-pinyin.tsv": "20b7c095aa6312312f9dd1ca829f12b4ff254e3884726023203dd6cf84b5c293",
     "shared/bundle/Assets/ngrams.tsv": "ebf162ef3d314fe5268ab68105db404bd7e727eb50117551e15229e8ef8a95b9",
     "shared/bundle/Assets/syllable_bigrams.tsv": "be7c9bce576dcfda5fa2bb4c61440a929c0d0b7b0cdef8e7891682dbd594458e",
@@ -102,7 +102,7 @@
     "yubao-60824-5.json": "239e744c26c0e32b70587b059fb8e8fc92a36ec3fbac9ae5f09ad44ac5841ddb",
     "yubao-english.json": "93403ed5900aca1dcc367638b838cb4505df9b1d202ce2a0719a996d12cfd184",
     "yubao-manifest.json": "cb29eed737f9a085840c1cb0507da8cf97402bbf2989bb5e92dd6d7b55dfbcc0",
-    "yubao.js": "ca54f54489823fbdf179f630aa508b84c3f1a5772f5e76e3ed6ffe3ead98c90a"
+    "yubao.js": "0d725f4910236d611a149b52be610c0d4eed8369e8b89cb22e0a7db23222db9a"
   },
   "wasmSHA256": "b13b6a5377ff0a314d244fef297502546042b88c33935bf9e4c828465502afff"
 }

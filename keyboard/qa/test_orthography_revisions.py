@@ -18,7 +18,11 @@ def candidate_origins(records, core_ids):
     def source_id(ident):
         return re.sub(r'--form-[1-9][0-9]*$', '', ident.split('@', 1)[0])
 
-    split_sources = {source_id(row['id']) for row in records if '--form-' in row['id']}
+    # Survey entries are generated separately from the survey files and retain
+    # their own candidate IDs. Only dictionary splits need spelling-based
+    # tracing back into dictionary.json.gz.
+    split_sources = {source_id(row['id']) for row in records
+                     if '--form-' in row['id'] and not row['id'].startswith('yubao-')}
     if not split_sources:
         return {}
     site = ROOT.parent / 'site'

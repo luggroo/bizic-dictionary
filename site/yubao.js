@@ -49,6 +49,11 @@ const YUBAO_PARALLEL_FORMS={
  'yubao-60756-v-0739':['tshaŋ33kɔ33','kɔ35tshaŋ33'],
  'yubao-60756-v-0370':['miaŋ33ʑi33','phau33tsɿ33']
 };
+// The survey transcribes these separate lexemes in one field. Keep the
+// original attestation intact while giving each reading its own entry.
+const YUBAO_SEPARATE_LEXEMES={
+ 'yubao-60757-v-0262':{original:'u24 uan24',readings:['u24','uan24']}
+};
 // Survey prompts name a category; these entries name particular peoples.
 const YUBAO_ETHNONYM_GLOSSES={
  '60757-2328':['土家族','Tujia ethnic group'],
@@ -94,7 +99,20 @@ async function loadYubao(data){
     w.notations.ye.push({text:converted.ye,accent:converted.accent,method:'user-reviewed',profile:source,attestationIds:[id],...pairing});
     w.notations.accent.push({text:converted.accent,method:'user-reviewed',profile:source,attestationIds:[id],...pairing});
    }
-   data.words.push(w);seen.set(key,w);
+   const separation=YUBAO_SEPARATE_LEXEMES[id];
+   if(separation){
+    if(raw!==separation.original||correction||parallel)throw Error('Survey lexical review no longer matches source: '+id);
+    separation.readings.forEach((reading,index)=>{
+     const readingIPA=surveyIPA(reading,p.point),spelling=northernSurveySpelling(reading,p.point);
+     if(!spelling)throw Error('Missing survey spelling for '+id+': '+reading);
+     const viewId=index===0?id:id+'--form-'+(index+1);
+     const view={...w,id:viewId,term:readingIPA,forms:[readingIPA,reading],lexicalOriginalId:id,
+      attestationReadings:{[id]:[reading]},
+      notations:{ye:[{text:spelling.ye,accent:spelling.accent,method:'user-reviewed',profile:source,attestationIds:[id],ipaForms:[readingIPA]}],brassett:[],accent:[{text:spelling.accent,method:'user-reviewed',profile:source,attestationIds:[id],ipaForms:[readingIPA]}],ipa:[{text:readingIPA,method:'source',profile:source,attestationIds:[id]}]}};
+     data.words.push(view);
+     if(index===0)seen.set(key,view);
+    });
+   }else{data.words.push(w);seen.set(key,w)}
   }
   for(const [serial,zh,raw,annotation] of p.sentences){const ipa=surveyIPA(raw,p.point);data.corpus.push({id:source+'-s-'+serial,source,survey:true,code:serial,title:zh,ipa,text:zh+'\n/'+ipa+'/',annotation,locations:[p.location],people:[],genre:'调查例句',dialect:p.dialect,audio:'',page:null})}
  }
