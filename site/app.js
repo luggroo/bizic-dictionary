@@ -7,7 +7,7 @@ const contains=(s,q)=>searchNormalize(s).includes(searchNormalize(q));
 const DEFAULT_STATE={view:'home',keyboardTool:'typing',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,senses:'',senseOrigin:'',corpusCollection:''};
 let state={...DEFAULT_STATE}, currentDetail=null,currentOverlay=null;
 let wordExportPending=false;
-const titles={keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
+const titles={mobile:'毕兹词谱（词典+输入法）',keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
 const descriptions={notation:'',words:'',topics:'按主题浏览研究文献。',corpus:'阅读故事、民歌与日常对话。',sources:'',history:'比较各方言的词形与历史重建。',grammar:''};
 function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.display='none',2400)}
 function pill(t,w=false){return `<span class="pill${w?' warn':''}">${E(t)}</span>`}
@@ -410,6 +410,7 @@ const ROUTE_FIELDS={
  history:['q','page'],
  grammar:['q','grammarAnchor'],
  notation:[],
+ mobile:[],
  keyboard:['keyboardTool']
 };
 if(window.AcademyReader){ROUTE_FIELDS.settings=[];ROUTE_FIELDS.knowledge=[];titles.settings='设置';titles.knowledge='语言知识';}
@@ -606,6 +607,29 @@ window.addEventListener('scroll',()=>{
 window.addEventListener('pagehide',saveNavigationPosition);
 window.addEventListener('message',event=>{const frame=document.querySelector('.keyboard-frame');if(event.origin===location.origin && event.source===frame?.contentWindow && event.data?.type==='keyboard-height')frame.style.height=Math.max(360,Math.min(2600,Number(event.data.height)||0))+'px';});
 let keyboardConverterRoot, localizeKeyboardTools;
+function mobileAppView(){
+ const version='0.4.12';
+ const tag='v'+version;
+ const editions=[['academy','毕兹词谱及输入法','适合想边查边学的人。内置词典、例句和参考语法，也包含土家语键盘。'],['keyboard','土家语输入法（无词典）','适合只想打字的人。安装并在系统中启用键盘后，就能在聊天或记事时输入土家语。']];
+ const inputs=[['typing','打字'],['handwriting','打字加手写']];
+ const cards=editions.map(([edition,title,description])=>{
+  const rows=inputs.map(([kind,label])=>{
+   const apk='bizic-cipu-'+version+'-'+edition+'-'+kind+'-online.apk';
+   const mirror=encodeURIComponent(title+'-'+version+'-'+label+'.apk');
+   return `<p><strong>${label}</strong> · <a href="https://gitee.com/luggroo/bizic-dictionary/releases/download/${tag}/${mirror}">中国内地下载（Gitee）</a> · <a href="https://github.com/luggroo/bizic-keyboard/releases/download/${tag}/${apk}">全球下载（GitHub）</a></p>`;
+  }).join('');
+  return `<section class="card"><h2>${title}</h2><p>${description}</p>${rows}</section>`;
+ }).join('');
+ return `${pageHeader('mobile')}<p class="sub">毕兹词谱及输入法是一款供土家语学习者和使用者查词、阅读和打字的安卓应用。你可以用土家语拼音输入，也可以输入汉语拼音，从候选词中选出对应的土家语。</p>
+  <p><strong>最新联网版</strong> · Android APK · v${version} · <span>更新日期</span> <time datetime="2026-12-10">2026-12-10</time></p>
+  <p>每款都有两种安装包。“打字加手写”还可以手写汉字来查找土家语候选词。选好一款后，从 Gitee 或 GitHub 任一地址下载即可。</p><div class="grid">${cards}</div>
+  <h2>安装提示</h2><p>本应用尚未在中国内地备案。打开下载的 APK 后，部分手机会提示未查到备案信息，或提示应用未经该品牌应用市场审核。点按“授权本次安装”或“允许本次安装”继续。这个入口有时是提示正文里的蓝色文字，名称和位置因手机品牌、系统版本而异。</p>
+  <div class="install-examples">
+   <figure><div class="install-crop filing-example"><img loading="lazy" src="mobile-app/filing.webp" alt="安装器提示未查询到备案信息"><i aria-hidden="true"></i></div><figcaption>备案提示：点按提示正文末尾的“授权本次安装”。</figcaption></figure>
+   <figure><div class="install-crop honor-example"><img loading="lazy" src="mobile-app/honor.webp" alt="荣耀安装器显示安全模式提醒"><i aria-hidden="true"></i></div><figcaption>荣耀安全模式：点按提醒文字中的“允许本次安装”，蓝字可能分成两行。</figcaption></figure>
+  </div>
+  <h2>隐私声明</h2><p>输入内容、个人词库和诊断记录都保存在本机，应用不会上传这些信息。联网版会检查更新，并自动下载官方词库及配套资料更新包。</p>`;
+}
 function keyboardView(){
  return `<section class="keyboard-view">${pageHeader('keyboard')}
   <div class="keyboard-tools" role="group">
@@ -675,7 +699,7 @@ function render(){
   else if(button.right>box.right)nav.scrollLeft+=button.right-box.right;
  }
  $('#crumb').textContent=titles[state.view]||'知识检索';
- const views={keyboard:keyboardView,home:()=>state.q?globalView():overview(),words:wordView,sources:sourcesView,corpus:corpusView,history:()=>historyView(),grammar:()=>grammarView(),notation:()=>notationView()};
+ const views={mobile:mobileAppView,keyboard:keyboardView,home:()=>state.q?globalView():overview(),words:wordView,sources:sourcesView,corpus:corpusView,history:()=>historyView(),grammar:()=>grammarView(),notation:()=>notationView()};
  if(window.AcademyReader){views.settings=()=>AcademyReader.settingsTitle;views.knowledge=()=>AcademyReader.knowledgePage;}
  $('#main').innerHTML=views[state.view]();
  if(state.view==='keyboard')bindKeyboardTools();
