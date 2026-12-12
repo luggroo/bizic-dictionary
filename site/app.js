@@ -795,7 +795,7 @@ function wordDetail(w){
    ${w.zh&&w.en&&w.en!==w.zh?`<p class="sub word-detail-english" lang="en" data-ui-content>${E(w.en)}</p>`:''}
    ${more?`<details class="extended"><summary data-ui-english="${more} more meanings">其余 ${more} 项释义</summary><p data-ui-content>${E(glosses.slice(shown).join('；'))}</p></details>`:''}`;
  const examples=reader?reader.examples(w):typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):'';
- const extra=reader?examples+reader.meanings(w,glosses)+links+provenance:links+examples+provenance;
+ const extra=reader?examples+links+provenance:links+examples+provenance;
  return `<div class="word-entry-summary">
  <div class="word-entry-form">
   <div class="entry-heading"><h1 class="word">${notationHeadHTML(w)}</h1>${readings?entryHeadIPA(w,readings):''}${analysis?`<span class="tiny">${analysis}</span>`:''}${reader?reader.badges(w):wordVarietyPill(w)}</div>

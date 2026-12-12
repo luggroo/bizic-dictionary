@@ -106,19 +106,24 @@
   return E(text)+(w.en&&(!text||english)?`<span class="${text?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:'');
  }
  function definition(w,glosses,metadata){
-  const hit=focusedGloss(glosses),rest=glosses.filter(s=>s!==hit);
+  const parts=w.zh?glosses:(w.en||'').split(/[;；]/).map(s=>s.trim()).filter(Boolean);
+  const hit=focusedGloss(parts),rest=parts.filter(s=>s!==hit);
   const linked=w.senses?.find(s=>s.en&&chineseGlossItems(s.zh||'').includes(hit));
-  const en=linked?.en||(hit===glosses[0]?w.en:'');
+  const en=linked?.en||(w.zh&&hit===parts[0]?w.en:'');
   const short=en?.split(/[;；]/)[0];
-  const more=rest.length?`<p class="sub other-glosses" data-ui-content>${E(rest.slice(0,5).join('、'))}${rest.length>5?'…':''}</p>`:'';
+  const more=meanings(w,parts,rest,short);
   return `<div class="entry-gloss"><h2 data-ui-content>${E(hit)}</h2>${short&&short!==hit?`<span lang="en" class="word-detail-english" data-ui-content>${E(short)}</span>`:''}
    ${metadata?`<div class="word-metadata">${metadata}</div>`:''}</div>${more}`;
  }
- function meanings(w,glosses){
-  if(glosses.length<2&&!/[;；]/.test(w.en||''))return '';
-  const full=w.en&&w.en!==w.zh?`<p lang="en" data-ui-content>${E(w.en)}</p>`:'';
-  return `<details class="all-meanings"><summary>${labels('全部释义','All meanings')} <small>${glosses.length}</small></summary>
-   <p data-ui-content>${E(glosses.join('；'))}</p>${full}</details>`;
+ function meanings(w,parts,rest,short){
+  const english=w.zh&&w.en!==w.zh&&w.en!==short?w.en:'';
+  if(!rest.length&&!/[;；]/.test(english||''))return '';
+  const lang=w.zh?'zh':'en';
+  const preview=rest.slice(0,5).join(w.zh?'、':'; ')+(rest.length>5?'…':'');
+  const summary=preview?`<span class="gloss-preview" lang="${lang}" data-ui-content>${E(preview)}</span>
+   <span class="gloss-complete" lang="${lang}" data-ui-content>${E(parts.join(w.zh?'；':'; '))}</span>`:labels('全部释义','All meanings');
+  return `<details class="all-meanings"><summary>${summary}</summary>
+   ${english?`<p lang="en" data-ui-content>${E(english)}</p>`:''}</details>`;
  }
  function examples(w){
   const records=new Map((w.attestations||[]).map(a=>[a.id,a]));
@@ -189,5 +194,5 @@
   }
  });
  // Keep the shared app.js hook stable for older shells. Layout changes are CSS-only.
- window.desktopReader={groupResults,badges,matchesPoint,cardGloss,definition,meanings,examples,evidence};
+ window.desktopReader={groupResults,badges,matchesPoint,cardGloss,definition,examples,evidence};
 })();
