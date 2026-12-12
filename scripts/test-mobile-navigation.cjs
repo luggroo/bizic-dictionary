@@ -28,10 +28,15 @@ async function main(){
  const engine=process.env.BROWSER||'chromium';
  browser=await browsers[engine].launch({headless:true,...(engine==='chromium'?{executablePath:process.env.CHROMIUM_EXECUTABLE||['/usr/bin/google-chrome','/usr/bin/chromium'].find(fs.existsSync),args:['--no-sandbox']}:{} )});
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',acceptDownloads:true});
- const page=await context.newPage(),errors=[],badAssets=[];
- page.setDefaultTimeout(20000);
- page.on('pageerror',error=>errors.push(error.message));
- page.on('response',response=>{if(response.status()>=400&&/\.(?:js|css|json|woff2)(?:\?|$)/.test(response.url()))badAssets.push([response.status(),response.url()]);});
+ const errors=[],badAssets=[];
+ const newPage=async()=>{
+  const page=await context.newPage();
+  page.setDefaultTimeout(20000);
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('response',response=>{if(response.status()>=400&&/\.(?:js|css|json|woff2)(?:\?|$)/.test(response.url()))badAssets.push([response.status(),response.url()]);});
+  return page;
+ };
+ let page=await newPage();
  const ready=async view=>{
   await page.waitForFunction(v=>typeof D!=='undefined'&&D&&state.view===v&&window.fastReady&&navigationReady&&!SitePages.pending&&SitePages.isReady(state,currentDetail)&&!!document.querySelector('#main h1'),view,{timeout:90000});
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -313,9 +318,10 @@ async function main(){
  }
  pass('84 page/language/viewport combinations (320–1280 px) without page overflow or arrow-only filter labels');
  for(const width of [320,390,1280]){
+  // Isolate the keyboard iframe from the previous reader's history and memory.
+  await page.close();
+  page=await newPage();
   await page.setViewportSize({width,height:844});
-  // Test a cold keyboard entry independently of the previous hash and its iframe history.
-  await page.goto('about:blank');
   await visit('#keyboard','keyboard');
   await page.reload();await ready('keyboard');
   await page.selectOption('#ui-language','zh');
