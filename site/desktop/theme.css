@@ -100,6 +100,17 @@ body #word-results .filter-disclosure>summary,body .filter-disclosure>summary {c
 body .result-head {margin-top:0;border-color:var(--border);font-size:14px}
 body #main .match-heading {color:var(--muted);line-height:1.5;margin:15px 0 2px;font-size:14px;font-weight:500}
 body .match-heading small,body .example-title small,body .reading-evidence small {color:var(--muted);font:400 13px/1.5 system-ui}
+.match-languages section>header {height:auto;padding:0;gap:0 10px;justify-content:start;flex-wrap:wrap;margin-top:10px}
+#main .match-languages h2 {margin:0;font:600 17px/1.4 var(--han);padding:8px 0}
+.match-languages small {font:400 13px system-ui;color:var(--muted)}
+.match-languages header a {font-size:14px;line-height:44px;text-underline-offset:3px}
+.match-languages header button {margin-left:auto;font-size:14px;min-height:44px;background:none;color:var(--link);padding:0;border:0}
+#main .match-languages .match-heading {margin-top:8px}
+@media(min-width:1000px){
+ body:not(.word-detail-open) .match-languages:has(section+section) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+ body:not(.word-detail-open) .match-languages:has(section+section) .word-grid {display:block}
+ body:not(.word-detail-open) .match-languages header button {display:none}
+}
 body .word-card {background:transparent}
 /* Keep a common start for short glosses. Long forms can take spare room
    from the definition, and wrap only when both columns need it. */

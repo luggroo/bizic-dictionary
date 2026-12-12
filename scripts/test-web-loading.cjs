@@ -201,13 +201,69 @@ const server=http.createServer((req,res)=>{
     const meaning=row.querySelector('.word-card-meaning').getBoundingClientRect();
     return head.width>row.clientWidth*.4&&ipa.right<meaning.left&&row.scrollWidth<=row.clientWidth;
    }),'a long IPA may grow past 40% without obscuring the gloss');
+   // Mixed queries must show both languages without losing entries across pages.
+   await desktop.goto(base+'#words?q=Go');await complete();
+   const sections=desktop.locator('#word-results .match-languages>section');
+   const labels=sections.locator('h2>span');
+   assert.deepEqual(await labels.allTextContents(),['土家语词形','英语释义']);
+   const only=sections.locator('header a');
+   assert.deepEqual(await only.allTextContents(),['只逻土话','只逻英语']);
+   const checkScopeLink=async(link,lang)=>{
+    const source=desktop.url(),q=await desktop.inputValue('#query');
+    assert(await link.evaluate(a=>a.pathname===location.pathname&&a.search===location.search),'switch scope without reloading the dictionary');
+    await link.click();
+    await desktop.waitForFunction(lang=>state.view==='words'&&state.searchLanguage===lang&&!SitePages.pending,lang);
+    assert.equal(await desktop.inputValue('#query'),q);
+    assert.equal(await desktop.evaluate(()=>state.page),1);
+    assert.equal(await sections.count(),0);
+    await desktop.waitForSelector('#word-results .word-card-content');
+    assert(await desktop.evaluate(lang=>[...document.querySelectorAll('#word-results .word-card-content')].every(row=>wordSearchScore(W[row.dataset.open],lang)>0),lang));
+    await desktop.goBack();
+    await desktop.waitForSelector('.match-languages header a');
+    assert.equal(desktop.url(),source);
+   };
+   await checkScopeLink(only.first(),'tujia');
+   await checkScopeLink(only.last(),'en');
+   assert.deepEqual(await sections.evaluateAll(list=>list.map(s=>s.querySelectorAll('.word-card').length)),[8,8]);
+   assert.match(await sections.last().locator('.word-card-meaning').first().innerText(),/\bgo\b/i);
+   await sections.first().locator('button[data-jump-match]').click();
+   assert(await sections.last().locator('h2').evaluate(h=>h===document.activeElement&&h.getBoundingClientRect().y>=0&&h.getBoundingClientRect().y<innerHeight));
+   assert(await desktop.evaluate(()=>{
+    const items=D.words.filter(wordMatches),page=desktopReader.groupResults(items);
+    const ids=new Set(),root=document.createElement('div');
+    for(let i=0;i<items.length;i+=16){
+     root.innerHTML=page(i,16);
+     const rows=root.querySelectorAll('.word-card-content');
+     if(rows.length!==Math.min(16,items.length-i))return false;
+     for(const row of rows)ids.add(row.dataset.open);
+    }
+    return ids.size===items.length&&items.every(w=>ids.has(w.id));
+   }),'all matching records must be reachable exactly once');
    await desktop.locator('#ui-language').selectOption('en');
    await desktop.waitForSelector('html[lang=en]');
+   assert.deepEqual(await labels.allTextContents(),['Tujia forms','English meanings']);
+   assert.deepEqual(await only.allTextContents(),['Tujia only','English only']);
+   assert(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert(await desktop.evaluate(()=>{
     const title=document.querySelector('aside .brand').getBoundingClientRect();
     const tools=document.querySelector('.shell>header').getBoundingClientRect();
     return title.right<=tools.left;
    }),'language tools must not obscure the English title');
+   await desktop.setViewportSize({width:1280,height:844});
+   const [forms,meanings]=await sections.evaluateAll(list=>list.map(s=>s.getBoundingClientRect().toJSON()));
+   assert(forms.right<meanings.left&&forms.top===meanings.top);
+   for(const lang of ['en','tujia']){
+    await desktop.locator('[data-search-language='+lang+']').click();
+    assert.equal(await sections.count(),0);
+    assert(await desktop.evaluate(lang=>[...document.querySelectorAll('#word-results .word-card-content')].every(row=>wordSearchScore(W[row.dataset.open],lang)>0),lang));
+   }
+   await desktop.goto(base+'#home?q=go');
+   await desktop.waitForSelector('#global-words .match-languages .word-card');
+   assert.equal(await desktop.locator('#global-words .match-languages>section').count(),2);
+   assert.equal(await desktop.locator('#global-words .word-card').count(),8);
+   const previewLinks=desktop.locator('#global-words .match-languages header a');
+   await checkScopeLink(previewLinks.last(),'en');
+   await checkScopeLink(previewLinks.first(),'tujia');
    await desktop.close();
   }
   for(const width of [390,1280]){
