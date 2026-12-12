@@ -9,7 +9,57 @@ import shutil
 from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources
 
 
+def mobile_home(html):
+    """Use the app's search and tile layout with the complete website navigation."""
+    nav = re.search(r'<nav\b[^>]*>(.*?)</nav>', html, re.S)[1]
+    tiles = []
+    for tag, attrs, icon, caption in re.findall(
+            r'<(button|a) ([^>]+)>(<svg.*?</svg>)\s*<span>(.*?)</span></\1>', nav, re.S):
+        view = re.search(r'data-view="([^"]+)"', attrs)
+        if view and view[1] == 'home':
+            continue
+        if view:
+            caption = f'<small class="tujia-ui" data-ui-tujia="{view[1]}" lang="tji"></small>{caption}'
+        tiles.append(f'<{tag} {attrs}><i class="academy-tile-icon">{icon}</i><span>{caption}</span></{tag}>')
+    if len(tiles) != nav.count('class="nav-icon"') - 1:
+        raise ValueError('Incomplete mobile home navigation')
+    form = re.search(r'<form class="searchbar" id="search-form">(.*?)</form>', html, re.S)
+    controls = (REPO / 'offline/home-controls.html').read_text()
+    controls = controls.replace('{{form_id}}', 'search-form').replace('{{field_class}}', ' searchbar')
+    controls = controls.replace('{{input_attributes}}', 'aria-label="搜索" placeholder="词形、汉语或英语"')
+    controls = controls.replace('[[query]]', '搜索')
+    controls = controls.replace('{{destinations}}', ''.join(tiles)).replace('[[scope]]', '搜索范围')
+    for token, name, key in [('words_search', '逻词典', 'searchDictionary'), ('global_search', '逻全站', 'searchAll')]:
+        controls = controls.replace('[[' + token + ']]', f'<small class="tujia-ui" lang="tji" data-ui-tujia="{key}"></small>{name}')
+    return html.replace(form[0], controls, 1)
+
+
+def web_reader(root):
+    """Add presentation assets only to Pages, after preparing the shared data."""
+    sheet = root / 'desktop/theme.css'
+    css = sheet.read_text().replace('/* home-controls */', (REPO / 'offline/home-controls.css').read_text())
+    # Omit design notes from the delivered stylesheet.
+    sheet.write_text(re.sub(r'/\*.*?\*/', '', css, flags=re.S))
+    for page in (root / 'index.html', root / 'entry/index.html',
+                 root / 'keyboard/index.html', *root.glob('translation*.html'),
+                 *(root / 'translation-runs').glob('*.html')):
+        html = page.read_text()
+        # The main shell and shared entry both have a site-root base URL.
+        prefix = '../' if page.parent.name in ('keyboard', 'translation-runs') else ''
+        if 'desktop/theme.css' in html:
+            continue
+        if page == root / 'index.html':
+            html = mobile_home(html)
+        style = f'<link rel="stylesheet" media="screen" href="{prefix}desktop/theme.css">'
+        if page in (root / 'index.html', root / 'translation.html', root / 'translation-en.html'):
+            style += '<script defer src="desktop/navigation.js"></script>'
+        if page in (root / 'index.html', root / 'entry/index.html'):
+            style += '<script defer src="desktop/reader.js"></script>'
+        page.write_text(html.replace('</head>', style + '</head>', 1))
+
+
 def finish(root):
+    web_reader(root)
     # Fetch streams report decoded bytes, even when Pages sends gzip.
     keyboard = root / 'keyboard'
     engine = keyboard / 'engine-data.js'

@@ -158,15 +158,19 @@ function citationExamplesHTML(examples){
  }).join('');
  return `<div class="citation-examples"><strong data-ui-english="Original example transcriptions">例句原记音</strong><ol>${rows}</ol></div>`;
 }
-function wordEntryExamplesHTML(w){
- const items=(w.examples||[]).map(example=>{
+function exampleFormsHTML(example){
   const forms=example.forms.filter(form=>form.ye||form.originalYe||form.ipa);
   if(!forms.length)return '';
-  const readings=forms.map(form=>{
+  return forms.map(form=>{
    if(!form.ye&&!form.originalYe)return `<p lang="tji" data-script="ipa" data-ui-content>/${E(form.ipa)}/</p>`;
    const text=form.ye||form.originalYe;
    return `<p lang="tji" data-script="transliteration" data-ui-content>${E(spellingDisplay==='accent'?yeToAccent(text):text)}</p>`;
   }).join('');
+}
+function wordEntryExamplesHTML(w){
+ const items=(w.examples||[]).map(example=>{
+  const readings=exampleFormsHTML(example);
+  if(!readings)return '';
   return `<li>${readings}${example.zh?`<p lang="zh" class="word-example-meaning" data-ui-content>${E(exampleChinese(example.zh))}</p>`:''}</li>`;
  }).filter(Boolean);
  if(!items.length)return '';

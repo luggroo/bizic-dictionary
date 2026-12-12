@@ -95,7 +95,7 @@ console.log('PASS: here excludes embedded matches, exact gloss ranks first, glob
 // Exercise the actual submit handler, including consecutive searches in the same language.
 vm.runInContext(`const form={},input={value:''};let renders=0;
 const document={querySelectorAll:()=>[]};
-const $=s=>s==='#search-form'?form:s==='#query'?input:null;
+const $=s=>s==='#search-form:not(.academy-search)'?form:s==='#query'?input:null;
 function render(){renders++}`,c);
 vm.runInContext(app.slice(app.indexOf('function bindMain()'),app.indexOf('function download(')),c);
 vm.runInContext("state.view='words';bindMain()",c);

@@ -43,13 +43,13 @@
   }
   const labels = Object.freeze({
     knowledge: 'sar afhxix-mor-hxex', settings: 'sifsif', searchDictionary: 'cixcix niv', searchAll: 'jierxif niv',
-    mobile: 'souvjix gar siv-nier', keyboard: 'cixcix har-nierxix', brand: 'bifzixsar afhxix', home: 'ger laix xief', words: 'cixcix nix', grammar: 'sar qifmox lir',
+    mobile: 'souvjix gar siv-nier', keyboard: 'cixcix har-nierxix', brand: 'bifzixsar afhxix', home: 'ger laix xief', sections: 'yer jinfkix', words: 'cixcix nix', grammar: 'sar qifmox lir',
     notation: 'sar qifmox af', corpus: 'lafzef lafzef lir', sources: 'cixpux jierxif',
     // Search action wording approved for this interface; not a source quotation.
     searchEn: 'yinxyiv niv-xivsour', searchZh: 'pavsar niv-xivsour', searchTujia: 'bifsar niv-xivsour',
     history: 'nierzuxbarzux niex sar', translation: 'sar dav aflix', search: 'nix'
   });
-  const homeAccents={"knowledge":"sǎ áhxī-mǒ-hxē","settings":"sísí","searchDictionary":"cīcī nì","searchAll":"jiěxí nì","mobile":"sòujī gǎ sì-niě","keyboard":"cīcī hǎ-niěxī","brand":"bízīsǎ áhxī","home":"gě lāi xié","words":"cīcī nī","grammar":"sǎ qímō lǐ","notation":"sǎ qímō á","corpus":"lázé lázé lǐ","sources":"cīpū jiěxí","searchEn":"yīnyì nì-xìsǒu","searchZh":"pàsǎ nì-xìsǒu","searchTujia":"bísǎ nì-xìsǒu","history":"niězūbǎzū niē sǎ","translation":"sǎ dà álī","search":"nī"};
+  const homeAccents={"knowledge":"sǎ áhxī-mǒ-hxē","settings":"sísí","searchDictionary":"cīcī nì","searchAll":"jiěxí nì","mobile":"sòujī gǎ sì-niě","keyboard":"cīcī hǎ-niěxī","brand":"bízīsǎ áhxī","home":"gě lāi xié","sections":"yě jínkī","words":"cīcī nī","grammar":"sǎ qímō lǐ","notation":"sǎ qímō á","corpus":"lázé lázé lǐ","sources":"cīpū jiěxí","searchEn":"yīnyì nì-xìsǒu","searchZh":"pàsǎ nì-xìsǒu","searchTujia":"bísǎ nì-xìsǒu","history":"niězūbǎzū niē sǎ","translation":"sǎ dà álī","search":"nī"};
   let initialSpelling="accent";try{if(localStorage.getItem("tujia-north-spelling-v2")==="ye")initialSpelling="ye"}catch{}
   const textMemory = new WeakMap(), attributeMemory = new WeakMap(), grammarMemory = new WeakMap();
   const protectedContent = 'script,style,textarea,code,pre,[data-ui-content],[data-ui-tujia],[data-ui-language-link],.word,.word-ipa,.notation-form,.source-word-record p,.text-view,.lyric-tujia,.lyric-translation,.lyric-chinese,.external-ipa,.external-glosses,.external-text-block>p,.example,.grammar-example';
@@ -150,7 +150,12 @@
     const previous = textMemory.get(node), current = node.nodeValue;
     const source = previous && current === previous.output ? previous.source : node.parentElement?.dataset.uiSource ?? current;
     const english = node.parentElement?.dataset.uiEnglish;
-    const output = language === 'en' && english !== undefined ? english : translate(source);
+    let output = language === 'en' && english !== undefined ? english : translate(source);
+    // Abbreviate web controls only. Translation, data filters and citations use the full name.
+    if (window.desktopReader && language === 'zh' && /^\s*[北南]部/.test(source) &&
+        node.parentElement?.matches('.variety-pill,.spelling-selector,[data-filter="dialect"] option,.sense-link small>span,.sense-overview h2 small>span')) {
+      output = source.replace(/^(\s*[北南])部(?:\s*[·•]\s*)?/, (match, region) => region + (/[·•]/.test(match) ? '•' : ''));
+    }
     textMemory.set(node, {source,output});
     if (current !== output) node.nodeValue = output;
   }
@@ -219,7 +224,7 @@
     document.querySelector('.keyboard-frame')?.contentWindow?.postMessage({type:'site-language',language},location.origin);
     const select = document.getElementById('ui-language');
     if (select) select.value = language;
-    const title = typeof state === 'undefined' ? '知识总览' : titles[state.view] || '知识总览';
+    const title = typeof state === 'undefined' ? '总览' : titles[state.view] || '总览';
     const view = typeof state === 'undefined' ? 'home' : state.view;
     const publishedTitle = translate('土家语词典、语法与语料｜毕兹学堂');
     const homeTitle = offline ? publishedTitle.replace('毕兹学堂','毕资学堂') : publishedTitle;

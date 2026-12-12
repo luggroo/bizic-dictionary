@@ -158,7 +158,8 @@ let prev=performance.now();function mark(name){const n=performance.now();marks[n
  if(fs.existsSync(uiRoot)){
   const uiContext=vm.createContext({});vm.runInContext(fs.readFileSync(uiRoot,'utf8'),uiContext);
   const translations={...vm.runInContext('UI_TRANSLATIONS',uiContext),...canonicalUI};
-  const essential=html+['app.js','taste.js','fast-data.js','page-loader.js','semantic-categories.js','word-classes.js','word-entry.js','yubao.js','research.js','corpus-player.js','longshan-texts.js','grammar-pages.js','grammar-reviewed.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('');
+  // The responsive search scope is added after the shared data is prepared.
+ const essential=html+'词形、汉语或英语 搜索范围 逻词典 逻全站'+['app.js','taste.js','fast-data.js','page-loader.js','semantic-categories.js','word-classes.js','word-entry.js','yubao.js','research.js','corpus-player.js','longshan-texts.js','grammar-pages.js','grammar-reviewed.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('');
   const labels=Object.fromEntries(Object.entries(translations).filter(([text])=>essential.includes(text)||/\{\w+\}/.test(text)));
   fs.writeFileSync(uiRoot,'/* Navigation and home labels; other labels load with the reader tools. */\nvar UI_TRANSLATIONS='+JSON.stringify(labels,null,1)+';\n');
  }

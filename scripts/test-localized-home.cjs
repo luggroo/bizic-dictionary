@@ -35,6 +35,7 @@ let server,base=process.env.BASE_URL;
   for(const lang of ['zh','en']){
    const p=await nojs.newPage();await p.goto(base+(lang==='en'?'en/':''));
    assert.equal(await p.title(),titles[lang]);
+   assert.equal(await p.locator('.brand-logo').evaluate(img=>new URL(img.src).pathname),new URL('yangque-logo.svg',base).pathname);
    assert((await p.locator('meta[name=description]').getAttribute('content')).startsWith(lang==='en'?'Search Northern and Southern Tujia vocabulary':'查询北部与南部土家语词汇'));
    assert.equal(await p.locator('html').getAttribute('lang'),lang==='en'?'en':'zh-CN');
    assert((await p.locator('.hero h1').innerText()).includes(lang==='en'?'Tujia Dictionary':'土家语词典'));
@@ -78,6 +79,16 @@ let server,base=process.env.BASE_URL;
    assert.deepEqual(await homeGrammarLabels(p),grammarLabels[lang],`all three grammar entries update when switching to ${lang}`);
    assert.equal(await p.locator('.translation-requirement').innerText(),lang==='en'?'Compatible AI tools must be able to run code and read the translation skill, dictionary and grammar materials.':'适用环境：能运行代码，并能读取翻译技能、词典和语法资料的 AI 工具。');
    await p.setViewportSize({width:320,height:900});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(await p.locator('.academy-destinations').count()){
+    const name=lang==='en'?'Example texts':'例句语料';
+    const tile=p.locator('.academy-destinations [data-view=corpus]');
+    assert(await tile.isVisible());
+    assert.equal((await tile.innerText()).trim().split('\n').at(-1),name);
+    const captions=p.locator('.academy-destinations > * > span, .academy-search-scope button > span');
+    assert.equal(await captions.count(),10);
+    assert(await captions.evaluateAll(items=>items.every(el=>el.firstChild.matches?.('.tujia-ui')&&el.firstChild.textContent.trim())));
+    assert.equal(await p.locator('aside nav>.sections>summary').isVisible(),false);
+   }
    await screenshot(p,'home-'+lang+'-mobile');await p.setViewportSize({width:1280,height:900});
   }
   console.log('PASS: locale preference, reversible pretranslated text/attributes, mobile layout and shared assets');

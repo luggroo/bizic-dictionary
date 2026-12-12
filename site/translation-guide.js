@@ -51,7 +51,11 @@
     source.placeholder = language === 'en' ? 'Paste your text here' : '在这里粘贴原文';
     document.querySelectorAll('.availability').forEach(el => { el.setAttribute('aria-label',language === 'en' ? (el.classList.contains('yes') ? 'Available' : 'Unavailable') : (el.classList.contains('yes') ? '可以用' : '不能用')); });
     document.querySelector('meta[name="description"]').content = language === 'en' ? 'Translate Northern and Southern Tujia with AI: tool requirements, translation prompts, common questions and actual examples.' : '使用 AI 翻译北部与南部土家语：工具要求、翻译指令、常见问题和实际例子。';
-    document.querySelectorAll('a[href^="https://tujia.biz/"]').forEach(el => { const url = new URL(el.href); url.searchParams.set('lang',language); el.href = url.href; });
+    document.querySelectorAll('a[href^="https://tujia.biz/"],aside a[href^="./?lang="]').forEach(el => {
+      const url = new URL(el.href);
+      url.searchParams.set('lang',language);
+      el.href = !bundled && el.closest('aside') && url.hash ? './' + url.search + url.hash : url.href;
+    });
     if (bundled) document.querySelectorAll('aside a[href^="/?lang="]').forEach(el => {
       const url = new URL(el.href); url.searchParams.set('lang',language); el.href = url.pathname + url.search + url.hash;
     });

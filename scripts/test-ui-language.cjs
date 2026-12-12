@@ -1,4 +1,5 @@
 // Run with Playwright installed; CHROMIUM_EXECUTABLE may select a local browser.
+const selectTab=require('./select-tab.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path'), http=require('node:http'), zlib=require('node:zlib');
 const root=path.resolve(process.env.SITE_ROOT||path.join(__dirname,'../site'));
@@ -18,7 +19,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(v=>window.fastReady&&navigationReady&&state.view===v&&!SitePages.pending&&SitePages.isReady(state,currentDetail)&&!!document.querySelector('#main h1'),view,{timeout:90000});
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     };
-    const nav=async view=>{await page.locator('nav [data-view="'+view+'"]').click();await ready(view);};
+    const nav=async view=>{await selectTab(page,view);await ready(view);};
     const language=async value=>{
       await page.selectOption('#ui-language',value);
       await page.waitForFunction(v=>TujiaUI.language===v&&document.documentElement.lang===(v==='en'?'en':'zh-CN')&&new URL(location.href).searchParams.get('lang')===v&&!SitePages.pending&&SitePages.isReady(state,currentDetail),value,{timeout:90000});

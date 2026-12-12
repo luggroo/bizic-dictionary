@@ -188,16 +188,33 @@ document.addEventListener('click',async e=>{
   if(currentDetail===id&&$('#detail').open){const top=$('#detail').scrollTop;openDetail(id);$('#detail').scrollTop=top;}
  }catch{button.disabled=false;button.textContent='相关词条未能载入，请重试。';window.TujiaUI?.refresh();}
 });
+// Handle both home screens, including input before the reader is ready.
+function searchHome(e,form,view='home'){
+ if(!form?.classList.contains('academy-search'))return false;
+ e.preventDefault();
+ const input=form.querySelector('#query'),q=input.value.trim();
+ if(!q)input.focus();
+ else if(window.fastReady)setView(view,false,{q});
+ else location.hash=view+'?q='+encodeURIComponent(q);
+ return true;
+}
 let startupAction=null;
 function queueStartupSearch(e){
- e.preventDefault();e.stopImmediatePropagation();startupAction={type:'search',q:document.querySelector('#query')?.value||''};
+ e.preventDefault();e.stopImmediatePropagation();
+ startupAction={type:'search',q:document.querySelector('#query')?.value||''};
 }
 document.addEventListener('submit',e=>{
- if(window.fastReady||e.target.id!=='search-form')return;
- queueStartupSearch(e);
+ if(searchHome(e,e.target))return;
+ if(!window.fastReady&&e.target.id==='search-form')queueStartupSearch(e);
 },true);
-document.addEventListener('keydown',e=>{if(!window.fastReady&&e.key==='Enter'&&e.target.id==='query'&&!e.isComposing)queueStartupSearch(e);},true);
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.target.id!=='query'||e.isComposing)return;
+ if(!searchHome(e,e.target.form)&&!window.fastReady)queueStartupSearch(e);
+},true);
 document.addEventListener('click',e=>{
+ // Keep site search as the native submit action for mobile search keyboards.
+ const button=e.target.closest('button[name=academy-scope][value=words]');
+ if(button&&searchHome(e,button.form,button.value))return;
  if(window.fastReady)return;
  if(e.target.closest('#search-form button,[data-search-language]')){queueStartupSearch(e);return;}
  const b=e.target.closest('[data-view],[data-query],[data-grammar-dialect],[data-open]');if(!b)return;

@@ -5,19 +5,7 @@
         <h1 id="academy-name">[[brand]]</h1></div>
     </div>
     <p class="academy-slogan">[[slogan]]</p>
-    <form id="academy-home-search" role="search">
-      <div class="academy-search-field">
-        <label class="visually-hidden" for="query">[[query]]</label>
-        <input id="query" type="search" autocomplete="off" enterkeyhint="search"
-          data-ui-source-placeholder="词形、汉语或英语" placeholder="{{query}}">
-        <button type="submit" aria-labelledby="academy-submit-label">{{icon_search}}<span id="academy-submit-label" class="visually-hidden">[[search]]</span></button>
-      </div>
-      <fieldset class="academy-search-scope"><legend class="visually-hidden">[[scope]]</legend>
-        <label><input type="radio" name="academy-scope" value="words" checked><span>[[words_search]]</span></label>
-        <label><input type="radio" name="academy-scope" value="home"><span>[[global_search]]</span></label>
-      </fieldset>
-    </form>
-    <div class="academy-destinations">{{destinations}}</div>
+    {{controls}}
   </div>
   <p id="academy-update-progress" data-ui-content hidden></p>
   <section class="academy-ime-card" aria-label="{{ime}}">

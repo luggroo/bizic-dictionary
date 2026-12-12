@@ -1,0 +1,13 @@
+<form id="{{form_id}}" role="search" class="academy-search">
+      <div class="academy-search-field{{field_class}}">
+        <label class="visually-hidden" for="query">[[query]]</label>
+        <input id="query" type="search" autocomplete="off" enterkeyhint="search" {{input_attributes}}>
+      </div>
+      <fieldset class="academy-search-scope"><legend class="visually-hidden">[[scope]]</legend>
+        <div>
+          <button type="button" name="academy-scope" value="words"><span>[[words_search]]</span></button>
+          <button type="submit" name="academy-scope" value="home"><span>[[global_search]]</span></button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="academy-destinations">{{destinations}}</div>
