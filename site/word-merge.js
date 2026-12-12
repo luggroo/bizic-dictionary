@@ -46,6 +46,7 @@ function applyYubaoGlossReview(data){
 }
 // Proposed same-form related-sense groups, separately by variety.
 function mergeDictionaryWords(data){
+ if(typeof applyHanTujiaReadingReview==='function')applyHanTujiaReadingReview(data);
  splitCrossDialectWords(data);
  applyYubaoGlossReview(data);
  if(typeof splitReviewedLexicalForms==='function')splitReviewedLexicalForms(data);

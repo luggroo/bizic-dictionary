@@ -30,6 +30,7 @@ const displayFor = records => {
     }
     return display;
 };
+context.applyHanTujiaReadingReview(data);
 context.initializeSpellingBoundaries(data);
 // The old candidate number identifies reviewed glyphs and rankings. Keep its
 // exact spelling alongside the new source view so the importer can transfer
