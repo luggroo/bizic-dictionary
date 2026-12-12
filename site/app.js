@@ -616,7 +616,7 @@ function mobileAppView(){
   const rows=inputs.map(([kind,label])=>{
    const apk='bizic-cipu-'+version+'-'+edition+'-'+kind+'-online.apk';
    const mirror=encodeURIComponent(title+'-'+version+'-'+label+'.apk');
-   return `<p><strong>${label}</strong> · <a href="https://gitee.com/luggroo/bizic-dictionary/releases/download/${tag}/${mirror}">Gitee</a> · <a href="https://github.com/luggroo/bizic-keyboard/releases/download/${tag}/${apk}">GitHub</a></p>`;
+   return `<p><strong>${label}</strong> · <a href="https://gitee.com/luggroo/bizic-dictionary/releases/download/${tag}/${mirror}">中国内地下载（Gitee）</a> · <a href="https://github.com/luggroo/bizic-keyboard/releases/download/${tag}/${apk}">全球下载（GitHub）</a></p>`;
   }).join('');
   return `<section class="card"><h2>${title}</h2><p>${description}</p>${rows}</section>`;
  }).join('');
