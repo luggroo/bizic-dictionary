@@ -113,9 +113,11 @@ const entryCitations={
  'yubao-60823':['中国语保（保靖碗米坡）','Yubao (Baojing Wanmipo)','中国语言资源保护工程 · 保靖碗米坡'],
  'yubao-60824':['中国语保（泸溪潭溪）','Yubao (Luxi Tanxi)','中国语言资源保护工程 · 泸溪潭溪']
 };
-function dictionaryProvenance(w){
+// The offline reader and older Pages shells do not ship the desktop module.
+function desktopView(){return typeof desktopReader==='undefined'?null:desktopReader}
+function dictionaryProvenance(w,variants=''){
  const groups=wordSourceGroups(w);
- if(!groups.length)return '';
+ if(!groups.length&&!desktopView())return '';
  const bySource=typeof exampleSources==='function'?exampleSources(w):new Map();
  const sources=groups.map(({id,records})=>{
   const examples=bySource.get(id)||[];
@@ -145,6 +147,7 @@ function dictionaryProvenance(w){
    <div class="citation-body">${title?`<div class="citation-title" data-ui-content>${E(title)}</div>`:''}${lines}${examples.length?citationExamplesHTML(examples):''}</div>
   </details>`;
  }).join('');
+ if(desktopView())return desktopReader.evidence(w,variants,sources,groups.length);
  return `<details class="entry-sources"><summary><span>出处与原记音</span><span class="citation-count">${groups.length}</span></summary>${sources}</details>`;
 }
 
@@ -253,7 +256,7 @@ function rankedWords(items,language=state.searchLanguage){
  }).filter(x=>x.score>0).sort((a,b)=>Number(b.tone)-Number(a.tone)||b.score-a.score).map(x=>x.w);
 }
 
-function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&dialectMatches(w)&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
+function wordMatches(w){return (!state.hideWholeLoans||wordLoanInfo(w).scope!=='whole')&&wordSearchScore(w)>0&&(!state.scheme||w.schemes.includes(state.scheme))&&(!state.pos||WordClasses.matches(w,state.pos))&&(dialectMatches(w)||!!desktopView()?.matchesPoint(w))&&(!state.category||wordSemanticCategories(w).includes(state.category))&&(!state.sourceFilter||wordSources(w).includes(canonicalSource(state.sourceFilter)))}
 function sourceMatches(s){return (!state.grammarSourceScope||s.grammarScope===state.grammarSourceScope)&&(!state.batch||!!s.recognition)&&(!state.priority||(state.priority==='全部待解析'?!!s.parsePriority:s.parsePriority?.tier===state.priority))&&(!state.q||contains(s.title+' '+(s.variantSearch||'')+' '+s.path+' '+s.text,state.q))&&(!state.topic||s.topics.includes(state.topic))&&dialectMatches(s)&&(!state.kind||s.kind===state.kind)&&(!state.status||s.status===state.status)}
 function pager(n,pageSize=40){const pages=Math.max(1,Math.ceil(n/pageSize));state.page=Math.min(state.page,pages);return `<div class="pager"><button data-page="${state.page-1}" ${state.page<=1?'disabled':''}>← 上一页</button><span>${state.page} / ${pages}</span><button data-page="${state.page+1}" ${state.page>=pages?'disabled':''}>下一页 →</button></div>`}
 function chineseGlossItems(value){
@@ -278,7 +281,12 @@ function chineseGlossItems(value){
  }
  flush();return items;
 }
-function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh?chineseGlossItems(w.zh).join('；'):w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${E(chineseGlossItems(w.zh).join('；'))}${w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:''}</span><span class="word-card-dialect">${typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w)}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
+function wordCardGloss(w){
+ const parts=chineseGlossItems(w.zh);
+ if(desktopView()&&state.view==='words')return desktopReader.cardGloss(w,parts);
+ return E(parts.join('；'))+(w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:'');
+}
+function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh?chineseGlossItems(w.zh).join('；'):w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${wordCardGloss(w)}</span><span class="word-card-dialect">${desktopView()?.badges(w)??(typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w))}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
 
 const WORD_PAGE_SIZE=16;
@@ -335,14 +343,16 @@ function wordView(){
 function wordIndexPartial(){return typeof wordBatches!=='undefined'&&wordBatches.partial;}
 function wordEmpty(){return wordIndexPartial()?'<div class="empty">已载入的词条中暂无匹配。</div>':empty();}
 function wordResults(){
+ const reader=desktopView();
  let items=D.words.filter(wordMatches);
- if(state.q.trim())items=rankedWords(items);
+ const grouped=state.q.trim()&&reader?.groupResults(items);
+ if(state.q.trim()&&!grouped)items=rankedWords(items);
  const discovery=!state.q.trim()&&!state.browseWords;
  if(discovery){const chosen=randomWordItems(items);return `<div class="section-head"><h2>遇见几个土家语词</h2><button id="shuffle-words">换一组</button></div>`+(chosen.length?wordTable(chosen):wordEmpty())+`<div class="detail-actions"><button id="browse-all-words">浏览全部词汇 →</button></div>`}
  if(state.browseWords&&!state.q.trim()){const collator=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});items=items.map(w=>({w,key:notationHead(w)})).sort((a,b)=>collator.compare(a.key,b.key)).map(x=>x.w)}
  const pg=pager(items.length,WORD_PAGE_SIZE);
  const start=(state.page-1)*WORD_PAGE_SIZE;
- return (typeof Homophones==='undefined'?'':Homophones.search())+`<div class="result-head"><div class="result-summary"><span>${items.length.toLocaleString()} 个词条</span>${state.q.trim()?`<small class="search-scope" role="status">${searchScopeLabel()}</small>`:''}</div><button id="export-words"${wordExportPending?' disabled aria-busy="true"':wordIndexPartial()?' disabled':''}>${wordExportPending?'正在准备导出…':'导出当前检索 JSON'}</button></div>`+(items.length?wordTable(items.slice(start,start+WORD_PAGE_SIZE)):wordEmpty())+pg+`<div class="detail-actions"><button id="discover-words">随机看词</button></div>`;
+ return (typeof Homophones==='undefined'?'':Homophones.search())+`<div class="result-head"><div class="result-summary"><span>${items.length.toLocaleString()} 个词条</span>${state.q.trim()?`<small class="search-scope" role="status">${searchScopeLabel()}</small>`:''}</div><button id="export-words"${wordExportPending?' disabled aria-busy="true"':wordIndexPartial()?' disabled':''}>${wordExportPending?'正在准备导出…':'导出当前检索 JSON'}</button></div>`+(items.length?(grouped?grouped(start,WORD_PAGE_SIZE):wordTable(items.slice(start,start+WORD_PAGE_SIZE))):wordEmpty())+pg+`<div class="detail-actions"><button id="discover-words">随机看词</button></div>`;
 }
 function refreshWordResults(){
  // Update only the results, so a draft, an IME composition, an open filter
@@ -768,27 +778,33 @@ function wordHeaderActions(w){
  return document.documentElement?.dataset?.edition==='offline'?button:button+`<a href="${wordSharePath(w.id)}" data-share-entry>${share}<span data-ui-english="Share entry">分享词条</span></a>`;
 }
 function wordDetail(w){
+ const reader=desktopView();
  const metadata=WordClasses.badges(w)+wordLoanBadge(w);
  const glosses=w.zh?chineseGlossItems(w.zh):[w.en];
  const shown=glosses.length>6?4:glosses.length,more=glosses.length-shown;
  const roles=typeof wordEntryVariants==='function'?wordEntryVariants(w):new Map();
  const readings=typeof entryReadingGroups==='function'?entryReadingGroups(w,completeSpellings(w),isSouthernWord(w)?southernDisplay:spellingDisplay):null;
  const role=roles.get(notationHead(w).normalize('NFC'));
+ const variants=typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w);
  const analysis=role==='underlying'?'底层词形':role==='surface'?'表层变体':'';
- return `<div class="word-entry-summary">
- <div class="word-entry-form">
-  <div class="entry-heading"><h1 class="word">${notationHeadHTML(w)}</h1>${readings?entryHeadIPA(w,readings):''}${analysis?`<span class="tiny">${analysis}</span>`:''}${wordVarietyPill(w)}</div>
-  <div class="word-entry-definition">
+ const links=typeof Homophones==='undefined'?'':Homophones.links(w);
+ const provenance=dictionaryProvenance(w,variants);
+ const definition=reader?reader.definition(w,glosses,metadata):`
    <div class="entry-gloss"><h2 data-ui-content>${E(glosses.slice(0,shown).join('；'))}</h2>${metadata?`<div class="word-metadata">${metadata}</div>`:''}</div>
    ${w.zh&&w.en&&w.en!==w.zh?`<p class="sub word-detail-english" lang="en" data-ui-content>${E(w.en)}</p>`:''}
-   ${more?`<details class="extended"><summary data-ui-english="${more} more meanings">其余 ${more} 项释义</summary><p data-ui-content>${E(glosses.slice(shown).join('；'))}</p></details>`:''}
+   ${more?`<details class="extended"><summary data-ui-english="${more} more meanings">其余 ${more} 项释义</summary><p data-ui-content>${E(glosses.slice(shown).join('；'))}</p></details>`:''}`;
+ const examples=reader?reader.examples(w):typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):'';
+ const extra=reader?examples+reader.meanings(w,glosses)+links+provenance:links+examples+provenance;
+ return `<div class="word-entry-summary">
+ <div class="word-entry-form">
+  <div class="entry-heading"><h1 class="word">${notationHeadHTML(w)}</h1>${readings?entryHeadIPA(w,readings):''}${analysis?`<span class="tiny">${analysis}</span>`:''}${reader?reader.badges(w):wordVarietyPill(w)}</div>
+  <div class="word-entry-definition">${definition}
    ${w.zhReviewEvidence?`<details class="gloss-evidence"><summary>释义说明</summary><p>${E(w.zhReviewEvidence)}</p></details>`:''}
   </div>
-  ${typeof wordEntryReadingsHTML==='function'?wordEntryReadingsHTML(w,roles,readings):notationCells(w)}
+  ${reader?extra:variants}
  </div>
- </div>${typeof Homophones==='undefined'?'':Homophones.links(w)}${typeof wordEntryExamplesHTML==='function'?wordEntryExamplesHTML(w):''}
-
- ${dictionaryProvenance(w)}${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
+ </div>${reader?'':extra}
+ ${typeof wordEntryNotesHTML==='function'?wordEntryNotesHTML(w):typeof editorialNotesHTML==='function'?editorialNotesHTML(w):''}<div data-word-relations>${wordRelations(w)}</div>`
 }
 
 function sourceVariantPanel(s){if(s.canonicalSource)return `<div class="notice">本文件属于 <button data-open="${s.canonicalSource}">${E(S[s.canonicalSource].title)}</button>。</div>`;if(!s.variantIds)return '';return `<h3>原著与文件版本</h3><p>${E(s.originalTitle)}</p>${s.variantIds.map(id=>{const v=S[id];return `<article class="card"><button data-open="${id}">${E(v.title)}</button>${sourceLink(id)}</article>`}).join('')}`}

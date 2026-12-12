@@ -72,6 +72,45 @@ const server=http.createServer((req,res)=>{
    assert.deepEqual(await ids(),expected.slice(16,32));
    await phone.close();
   }
+  // Pages finishing adds the desktop view. A raw, data-only test fixture
+  // exercises the shared reader without that optional layer.
+  if(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('desktop/reader.js')){
+   const desktop=await page();
+   await desktop.setViewportSize({width:1366,height:844});
+   const complete=()=>desktop.waitForFunction(n=>D?.words.length===n&&!SitePages.pending&&document.querySelector('#word-results .word-card'),wordCount);
+   await desktop.goto(base+'?id=w323#words?q=船');
+   await complete();
+   const tags=desktop.locator('#detail[open] .entry-heading .localities .variety-pill');
+   await tags.first().waitFor();
+   assert.deepEqual(await tags.allTextContents(),['北部•龙山福石','保靖沙沙','保靖厦']);
+   assert.equal(new Set(await tags.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).backgroundColor))).size,3);
+   assert.equal(await desktop.evaluate(()=>Object.entries(ENTRY_VARIETIES).every(([id,points])=>{
+    const root=document.createElement('div');
+    root.innerHTML=desktopReader.badges(W[id]);
+    return root.querySelectorAll('.variety-pill').length===points.length;
+   })),true);
+   await desktop.locator('#close').click();
+   await desktop.goto(base+'#words?q=水');
+   await complete();
+   const top=desktop.locator('#word-results .word-card-content').first();
+   assert.equal(await top.getAttribute('data-open'),'han-tujia-640-1157158f6b8876');
+   await top.click();
+   const example=desktop.locator('#detail[open] .example-page.on-demand').first();
+   await example.waitFor({state:'attached'});
+   const opacity=()=>example.evaluate(el=>getComputedStyle(el).opacity);
+   await desktop.mouse.move(5,5);
+   assert.equal(await opacity(),'0');
+   await example.locator('..').hover();
+   assert.equal(await opacity(),'1');
+   await desktop.locator('.reading-evidence>summary').click();
+   await desktop.locator('[data-order="source"]').click();
+   assert(await desktop.locator('[data-records="source"] .source-word-record').first().isVisible());
+   await desktop.setViewportSize({width:390,height:844});
+   await desktop.waitForFunction(()=>!window.desktopReader&&!document.querySelector('.reading-evidence'));
+   assert(await desktop.locator('#detail[open] .word-entry-examples').isVisible());
+   assert.equal(await desktop.locator('.match-heading').count(),0);
+   await desktop.close();
+  }
   for(const width of [390,1280]){
    const p=await page();await p.setViewportSize({width,height:844});
    await p.goto(base+'#words?q='+encodeURIComponent('白'));

@@ -9,7 +9,24 @@ import shutil
 from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources
 
 
+def desktop_reader(root):
+    """Add presentation assets only to Pages, after preparing the shared data."""
+    for page in (root / 'index.html', root / 'entry/index.html',
+                 root / 'keyboard/index.html', *root.glob('translation*.html'),
+                 *(root / 'translation-runs').glob('*.html')):
+        html = page.read_text()
+        # The main shell and shared entry both have a site-root base URL.
+        prefix = '../' if page.parent.name in ('keyboard', 'translation-runs') else ''
+        if 'desktop/theme.css' in html:
+            continue
+        style = f'<link rel="stylesheet" media="screen and (min-width:901px) and (any-pointer:fine)" href="{prefix}desktop/theme.css">'
+        if page in (root / 'index.html', root / 'entry/index.html'):
+            style += '<script defer src="desktop/reader.js"></script>'
+        page.write_text(html.replace('</head>', style + '</head>', 1))
+
+
 def finish(root):
+    desktop_reader(root)
     # Fetch streams report decoded bytes, even when Pages sends gzip.
     keyboard = root / 'keyboard'
     engine = keyboard / 'engine-data.js'

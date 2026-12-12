@@ -1,0 +1,228 @@
+/* This sheet is linked only on wide screens. Keep dialect, loan and tone
+   annotations in their original colors; those colors carry information. */
+:root {
+  --ink:#342a29; --muted:#71655e; --line:#e7ddcd; --paper:#fffefa; --surface:#fdf8ef;
+  --green:#923729; --gold:#975934; --accent:#923729; --link:#78392e; --selected:#f8ead6;
+  --wine:#5c3027; --ivory:#fffcf6; --border:#d7c6b4;
+  --han:"Songti SC",STSong,"Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+  --mast:97px; --tools:203px; --inset:clamp(20px,3vw,56px);
+  --rule:var(--line); --page:var(--paper); --red:var(--accent); --active:#b74933;
+  --quiet:var(--muted); --apricot:var(--selected); --key-rule:var(--border);
+}
+html:has(body>aside) {scroll-padding-top:calc(var(--mast) + 14px)}
+body {color:var(--ink);background:var(--paper)}
+::selection {color:#342a29;background:#efd6ac}
+body :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+body a,body .card-title,body .sense-link {color:var(--link)}
+body :is(h1,h2,h3) {color:var(--ink)}
+body :is(.hero h1,.hero h1 .ui-secondary,#main>h1,.section-head h2,.grammar-reading-title,.translation-main h1,.translation-main h2) {
+  font-family:var(--han);letter-spacing:.025em
+}
+body :is(.tiny,.sub,.eyebrow,.search-scope,.site-footer,.result-head button,.section-head button,.guide-tabs a,.display-settings>summary) {color:var(--muted)}
+body :is(input,textarea,select,button,.card,table,details,dialog,.display-panel) {border-color:var(--line)}
+body :is(.card,.display-panel,.dialog-head,dialog,.grammar-toc,.grammar-article,.grammar-reading,.grammar-layout,.grammar-toc-wrap,.translation-main textarea,.translation-main select) {background-color:var(--paper)}
+body :is(.media-switch,.grammar-toc button,.grammar-toc a,.metric,.metric b,.card-title,.filters select,.pagination button,.display-panel select) {color:var(--ink)}
+body .metric b {color:var(--wine)!important}
+body :is(.notice:not(.warn),.card.corpus-card,.grammar-formula,.citation-body,.survey-ipa,.lyric-player,.filters,.filetype,th,.prompt-builder,.pagination button:hover,.card:hover) {background-color:var(--surface);border-color:var(--line)}
+body :is(.grammar-entry-grid .card,.grammar-reading .grammar-page-navigation a,.grammar-toc button,.corpus-card,.word-card,.sense-link) {box-shadow:none;border-color:var(--line)}
+body .grammar-reading .grammar-page-navigation a {background:var(--surface);color:var(--link)}
+body :is(.grammar-toc button.selected,.grammar-switch button.primary,.grammar-toc button.active,.grammar-toc a[aria-current=page],.grammar-toc button:hover,.grammar-toc a:hover,.grammar-reading .grammar-page-navigation a:hover,.keyboard-tools button[aria-pressed=true],.grammar-switch button.active,.pager button:hover,.chips button:hover) {background:var(--selected);border-color:var(--border);color:var(--link)}
+body .grammar-entry-grid .card:before,body .dot {background:var(--accent)}
+body .grammar-toc-wrap,body .grammar-toc {top:calc(var(--mast) + 14px);max-height:calc(100dvh - var(--mast) - 32px)}
+body .grammar-toc-wrap .grammar-toc {top:0}
+body .grammar-layout {align-items:start}
+body .grammar-page-direction,body .grammar-page-target,body .grammar-toc-sections a {color:var(--link)}
+body :is(.card,.grammar-article,.grammar-reading,.prompt-builder,.notice) {border-radius:4px}
+body mark {color:inherit;background:#f6dfb0}
+body button:hover {background-color:var(--surface);border-color:var(--border)}
+body .searchbar,body .searchbar:focus-within {background:var(--paper);border:1px solid #ad6552;border-radius:5px;padding:0;min-height:50px;box-shadow:none}
+body .searchbar:focus-within {outline:2px solid #edcfbb;outline-offset:1px}
+body .searchbar input {background:transparent;color:var(--ink);padding-inline:15px}
+body .searchbar button[type=submit],body .translation-main a.button,body .prompt-builder button {
+  background:var(--accent);color:white;border-color:var(--accent);border-radius:4px
+}
+body .searchbar button[type=submit] {border-radius:0 3px 3px 0;align-self:stretch;min-height:48px}
+body .searchbar button[type=submit]:hover,body .translation-main a.button:hover,body .prompt-builder button:hover {background:var(--wine)}
+body .search-languages button {color:var(--link);background:transparent;border:1px solid var(--line);min-height:38px}
+body .search-languages button:hover {background:var(--selected)}
+body .search-languages button .tujia-ui {color:var(--muted)}
+body #toast {background:var(--wine);color:white}
+body dialog::backdrop {background:rgb(47 32 24 / 28%)}
+
+/* A single woven strip, below the title and navigation. All existing
+   destinations remain reachable, including on a narrow desktop. */
+body>aside {
+  position:sticky;inset:0 0 auto;z-index:45;box-sizing:border-box;width:100%;height:var(--mast);
+  padding:0 var(--tools) 16px var(--inset);display:flex;flex-direction:row;
+  align-items:center;gap:clamp(15px,2.6vw,48px);overflow:visible;
+  background:var(--ivory) url("taitai.svg") repeat-x center bottom;border:0
+}
+body>aside>.brand {flex:none;gap:9px;color:var(--ink);text-decoration:none}
+body>aside .brand-logo {content:url("yangque.svg");width:50px;height:36px}
+body>aside>.brand .bilingual-label,body>aside>nav .bilingual-label {display:flex;flex-direction:column;align-items:center;gap:0}
+body>aside>.brand .bilingual-label {align-items:flex-start}
+body>aside>.brand .bilingual-label>.ui-secondary {order:-1;font:650 22px/1.35 var(--han);letter-spacing:.06em}
+body>aside>.brand .bilingual-label>.tujia-ui {font-size:15px;color:var(--muted);margin:0}
+body>aside>.brand-tagline,body>aside .nav-icon,.shell>header #crumb {display:none}
+body>aside>nav,body>aside>nav#site-nav {
+  display:flex;flex-flow:row nowrap;align-items:center;gap:clamp(12px,1.5vw,33px);
+  overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  min-width:0;margin:0;height:100%;padding:0 4px
+}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {
+  display:flex;align-items:center;justify-content:center;flex:none;height:61px;min-height:0;
+  padding:4px 1px 0;margin:0;white-space:nowrap;color:var(--ink);border:0;
+  border-bottom:2px solid transparent;border-radius:0;background:none;text-align:center
+}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link):is(.active,:hover) {color:var(--accent);border-color:currentColor;background:none}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.ui-secondary {order:-1;font-size:15px;line-height:1.45}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.tujia-ui {font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+body>aside>.aside-foot {flex:none;font-size:0;border:0;margin:0;padding:0}
+body>aside>.aside-foot .dot {display:none}
+body>aside>.aside-foot a {display:block;margin:0;color:var(--muted);font-size:12px;white-space:nowrap}
+body>.shell {margin-left:0}
+body>.shell>header,body.word-detail-open>.shell>header {
+  position:fixed;inset:0 0 auto auto;z-index:46;box-sizing:border-box;width:var(--tools);height:81px;
+  min-height:0;padding:0 20px 0 8px;gap:8px;justify-content:flex-end;
+  background:var(--ivory);border:0
+}
+body .shell>header .display-settings>summary {padding-left:0}
+body .shell>header .display-panel {border-color:var(--border);box-shadow:0 8px 22px #33242315}
+body .shell>main {max-width:1260px;margin-inline:auto;padding-inline:var(--inset)}
+body .shell>.translation-main {max-width:1000px}
+body .shell>.site-footer {max-width:1180px;margin-inline:auto;padding-inline:var(--inset)}
+body[data-view=words] #main>.eyebrow,body[data-view=words] #main>h1 {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body[data-view=words] #search-form {margin-top:0}
+body[data-view=words] :is(.searchbar,.search-languages) {max-width:710px}
+body #word-results .filter-disclosure>summary,body .filter-disclosure>summary {color:var(--link)}
+body .result-head {margin-top:0;border-color:var(--border);font-size:14px}
+body #main .match-heading {color:var(--muted);line-height:1.5;margin:15px 0 2px;font-size:14px;font-weight:500}
+body .match-heading small,body .example-title small,body .reading-evidence small {color:var(--muted);font:400 13px/1.5 system-ui}
+body .word-card {background:transparent}
+body .word-card .word-card-content {min-height:81px;align-items:center;padding:12px 13px}
+body .word-card .word-card-title {color:var(--wine);font-size:26px}
+body .word-card .word-ipa {color:var(--muted);margin-top:0;font-size:15px}
+body .word-card .word-card-meaning {color:var(--ink);font-size:16px}
+body .word-card-meaning .word-card-english.tiny {color:var(--muted);font-size:13px}
+body .word-card-content:hover {background:var(--surface)}
+body .word-card-content[aria-pressed=true] {background:var(--selected);box-shadow:inset 3px 0 var(--accent)}
+body .word-card-content[aria-pressed=true] .word-card-title {color:var(--accent)}
+body .word-card-content:after {content:'›';position:absolute;right:7px;color:#9d8775;font:20px/1 serif}
+body .word-card-content {position:relative}
+body .word-card-definition {padding-right:12px}
+body .word-card-dialect {display:flex;flex-wrap:wrap;gap:4px}
+body .word-card-dialect .variety-pill,body #detail-body .entry-heading .variety-pill {font-size:13px;line-height:1.5;padding:1px 6px;border-radius:3px}
+.localities {--cut:.68em;display:inline-flex;align-items:stretch;flex-wrap:wrap;max-width:100%;row-gap:4px}
+body :is(.word-card-dialect,#detail-body .entry-heading) .localities .variety-pill {
+  flex:none;white-space:nowrap;border-radius:0;
+  padding-inline:calc(.43em + var(--l,0px)*.7) calc(.43em + var(--r,0px)*.7);
+  clip-path:polygon(0 0,calc(100% - var(--r,0px)) 0,100% 100%,var(--l,0px) 100%)
+}
+.localities>.variety-pill:not(:last-child) {--r:var(--cut)}
+.localities>.variety-pill:not(:first-child) {--l:var(--cut);margin-left:calc(3px - var(--cut))}
+body .word-card-definition:has(.localities) {padding-right:0}
+body .word-card-content:has(.localities) {grid-template-columns:minmax(0,40%) minmax(0,1fr);row-gap:5px}
+body .word-card-content:has(.localities) :is(.word-card-definition,.word-card-dialect) {display:contents}
+body .word-card-content:has(.localities) .word-card-meaning {padding-right:10px}
+body .word-card-content:has(.localities) .localities {grid-column:1/-1;justify-self:start}
+
+@media (min-width:1180px) {
+  body.word-detail-open {--panel:55vw}
+  body.word-detail-open .shell {margin-right:var(--panel)}
+  body.word-detail-open .shell>main {max-width:800px;padding:30px var(--inset)}
+  body.word-detail-open #word-results .word-grid {grid-template-columns:1fr}
+  body.word-detail-open .search-languages button {flex:auto;justify-content:center}
+  body.word-detail-open .search-languages .search-language-label {align-items:center}
+  body dialog.word-detail[open] {
+    inset:var(--mast) 0 0 auto;height:calc(100dvh - var(--mast));width:var(--panel);
+    max-height:none;background:var(--surface);box-shadow:none;border-left:1px solid var(--line)
+  }
+  body #detail.word-detail .dialog-head {background:var(--surface);padding:13px var(--inset);border-color:var(--line)}
+  body #detail.word-detail #detail-body {padding:22px var(--inset) 50px}
+  #detail.word-detail #detail-label {display:none}
+  #detail.word-detail #close {order:-1;font-size:0;color:var(--link);padding:4px 0;min-width:max-content}
+  #detail.word-detail #close:before {content:"‹  返回搜索结果";font-size:14px}
+  :lang(en) #detail.word-detail #close:before {content:"‹  Back to results"}
+}
+body[data-entry-page] :is(#detail[open],footer) {max-width:920px;margin-inline:auto;background:var(--paper)}
+body[data-entry-page] #detail[open] {border-top:16px solid transparent;border-image:url(taitai.svg) 16 0 0 repeat}
+body #detail #detail-body .word-entry-form .entry-heading {display:flex;align-items:baseline;gap:8px 14px}
+body #detail #detail-body .entry-heading>:is(.variety-pill,.localities) {order:-2}
+body #detail #detail-body .entry-heading:before {content:'';flex-basis:100%;order:-1}
+body #detail #detail-body .word-entry-form h1.word {font-size:clamp(44px,4.6vw,65px);line-height:1.23;color:var(--accent)}
+body #detail-body .word-entry-definition h2 {font:600 26px/1.6 var(--han)}
+body #detail-body .word-entry-definition .word-detail-english {font-size:18px;color:var(--muted)}
+body #detail-body .word-entry-examples {margin:24px 0 12px;border-top-color:var(--border)}
+body #detail-body .word-entry-examples .example-title {display:flex;justify-content:space-between;align-items:center}
+body #detail-body .example-title h3 {font:600 18px/1.5 var(--han)}
+body .example-title button {font-size:13px;color:var(--muted);background:none;border:0;border-bottom:1px dotted currentColor;border-radius:0;padding:2px}
+body #detail-body .word-entry-examples li {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:baseline;gap:15px;border-color:var(--line)}
+body #detail-body .word-entry-examples li p[lang=tji] {font-size:21px;color:var(--ink)}
+body #detail-body .word-entry-examples .word-example-meaning {font-size:16px;color:var(--ink)}
+.example-page {font-size:12px;color:var(--muted);max-width:13em}
+.example-page.on-demand {opacity:0}
+.word-entry-examples:has([data-pages][aria-pressed=true]) .on-demand,.word-entry-examples li:is(:hover,:focus-within) .on-demand {opacity:1}
+body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings) {padding:0;margin:0;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent}
+body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary {display:flex;align-items:baseline;gap:9px;list-style:none;cursor:pointer;padding:16px 0}
+body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary:after {content:'+';margin-left:auto;color:var(--link);font:20px/1 serif}
+body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)[open]>summary:after {content:'−'}
+body #detail-body .word-entry-form .sense-link {padding:12px 0;border:0;border-top:1px solid var(--border);border-radius:0;background:none;margin:0}
+body #detail-body .entry-gloss {align-items:baseline}
+body #detail-body .other-glosses {font-size:16px;line-height:1.7;margin:3px 0}
+body .all-meanings small {font-weight:400;color:var(--muted)}
+body .entry-sources [data-records=source]>.source-word-record {padding:10px 0;border:0;border-top:1px solid var(--line)}
+body .entry-sources [data-records=source]>.source-word-record>summary {cursor:pointer}
+.reading-evidence .record-modes {display:flex;gap:6px;margin:10px 0}
+.reading-evidence .record-modes button {font-size:13px;color:var(--link);border-color:var(--border);background:transparent}
+.reading-evidence button[aria-pressed=true] {background:var(--selected);border-color:var(--accent)}
+.by-reading {display:grid;grid-template-columns:minmax(100px,30%) minmax(0,1fr);padding:10px 0;gap:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.by-reading [lang=tji] {display:inline-block;color:var(--wine);margin-left:8px;font-size:17px}
+.by-reading>div+div {font-size:13px;color:var(--muted)}
+body #detail-body .reading-evidence .source-word-record {background:transparent;border-color:var(--line)}
+body #detail-body .reading-evidence summary {color:var(--ink)}
+
+body main a:not(.metric,.button),body .metrics a.metric,body #detail-body a,body .site-footer a,body .translation-main .guide-tabs a {color:var(--link)}
+body main a:not(.button):hover,body #detail-body a:hover,body .site-footer a:hover {color:var(--wine);background:var(--selected)}
+body .grammar-interlinear {border-color:var(--border)}
+body .filter-count,body .grammar-toc .selected {background:var(--selected);color:var(--link)}
+body .result-head .result-summary {align-items:baseline}
+body .word-card-dialect .variety-pill,body #detail-body .entry-heading .variety-pill {font-weight:500}
+body #inputSettings,#play .panelhead,body #inputDock .paper,body.keyboard-open #inputDock .paper {background:var(--surface);border-color:var(--border)}
+#menuOutputs .formChoice[aria-pressed=true],#keys .key,#ipaKeys .key {border-color:var(--border)}
+#play .pending-text,#keys .key.lit,#ipaKeys .key:active,#keys .key:active {color:var(--link);background:var(--selected)}
+body>.shell>header {flex-wrap:nowrap}
+body>aside>nav .bilingual-label {text-wrap:balance;line-height:1.2}
+body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {flex:0 0 auto;white-space:nowrap}
+body>aside>nav .bilingual-label>* {white-space:nowrap}
+
+html[lang=en] body>aside>.brand .bilingual-label>.ui-secondary {font-size:18px}
+html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>* {white-space:normal;font-size:13px;line-height:1.25}
+html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {max-width:98px;white-space:normal}
+html[lang=en] body>aside>nav {gap:10px}
+html[lang=en] body>aside {gap:18px}
+html[lang=en] body>.shell>header {gap:6px;padding-right:12px}
+html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space:nowrap}
+@media(max-width:1250px) {
+  body>aside {gap:16px;padding-left:18px}
+  body>aside>nav,body>aside>nav#site-nav {gap:13px}
+  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.ui-secondary {font-size:14px}
+  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.tujia-ui {font-size:12px}
+  body>aside>.brand .bilingual-label>.ui-secondary {font-size:19px}
+  body>aside .brand-logo {width:38px}
+}
+
+/* Give the complete bilingual navigation its own line when space is limited. */
+@media(max-width:1530px) {
+ html[lang=en]:has(body>aside) {--mast:139px}
+ html[lang=en] body>aside {display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 63px;padding:0 var(--inset) 16px;gap:0}
+ html[lang=en] body>aside>.aside-foot {margin-right:var(--tools);grid-column:2;grid-row:1}
+ html[lang=en] body>aside>nav {grid-column:1/-1;grid-row:2;justify-content:space-between}
+ html[lang=en] body>.shell>header {height:60px}
+}
+@media(max-width:1180px) {
+ html:root:has(body>aside) {--mast:139px}
+ html:root body>aside {display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 63px;padding:0 var(--inset) 16px;gap:0}
+ html:root body>aside>.aside-foot {margin-right:var(--tools);grid-column:2;grid-row:1}
+ html:root body>aside>nav {grid-column:1/-1;grid-row:2;justify-content:space-between}
+ html:root body>.shell>header {height:60px}
+}
