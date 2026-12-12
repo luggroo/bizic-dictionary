@@ -35,7 +35,7 @@
     document.querySelectorAll('.record').forEach(record => { record.hidden = !detail || record.id !== id; record.style.display = detail && record.id === id ? 'block' : 'none'; });
     const label = detail ? $(id).querySelector('h1').textContent : (language === 'en' ? 'Translation skill' : '翻译技能');
     document.title = label + (language === 'en' ? ' · Bizic Academy' : bundled ? ' · 毕资学堂' : ' · 毕兹学堂');
-    $('crumb').textContent = detail ? (language === 'en' ? 'Translation skill · Examples' : '翻译技能 · 翻译例子') : (language === 'en' ? 'Translation skill · How to use' : '翻译技能 · 使用方法');
+    $('crumb').textContent = detail ? (language === 'en' ? 'Translation skill · Examples' : '翻译技能 · 翻译例子') : (language === 'en' ? 'Translation skill' : '翻译技能');
     if (scroll) { if (detail) window.scrollTo(0,0); else $(id)?.scrollIntoView(); }
   }
   function setLanguage(next, sync = true) {
