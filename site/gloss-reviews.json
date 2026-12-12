@@ -25,6 +25,14 @@
       "en": "can (modal verb particle)",
       "status": "withheld"
     },
+    "w1797": {
+      "zh": "长大",
+      "status": "confirmed",
+      "previousZh": "起事",
+      "term": "qi1si2",
+      "en": "to grow up",
+      "reviewEvidence": "Brassett 英文释义为 to grow up。《他砂乡的日常生活》中的 qi¹si²-ji²-liao³ 译作“长大了”。"
+    },
     "w90": {
       "zh": "外祖母",
       "status": "confirmed",

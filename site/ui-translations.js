@@ -356,7 +356,6 @@ var UI_TRANSLATIONS=Object.assign(globalThis.UI_TRANSLATIONS||{},{
   "可能借自西南官话「起劲」。": "Possibly borrowed from Southwestern Mandarin 起劲.",
   "可能借自西南官话「吃亏」。": "Possibly borrowed from Southwestern Mandarin 吃亏.",
   "可能借自西南官话「起码」。": "Possibly borrowed from Southwestern Mandarin 起码.",
-  "可能借自西南官话「起事」。": "Possibly borrowed from Southwestern Mandarin 起事.",
   "可能借自西南官话「七月」。": "Possibly borrowed from Southwestern Mandarin 七月.",
   "/tɕʰian⁵⁵/ 可能借自西南官话「千」。": "/tɕʰian⁵⁵/ Possibly borrowed from Southwestern Mandarin 千.",
   "可能借自西南官话「圈」。": "Possibly borrowed from Southwestern Mandarin 圈.",
