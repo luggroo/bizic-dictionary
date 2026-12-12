@@ -1,5 +1,7 @@
 /* Navigation and home labels; other labels load with the reader tools. */
 var UI_TRANSLATIONS={
+ "中国内地下载（Gitee）": "Mainland China download (Gitee)",
+ "全球下载（GitHub）": "Global download (GitHub)",
  "手机应用": "Mobile apps",
  "毕兹词谱（词典+输入法）": "Bizic Cipu (Dictionary + Keyboard)",
  "毕兹词谱及输入法是一款供土家语学习者和使用者查词、阅读和打字的安卓应用。你可以用土家语拼音输入，也可以输入汉语拼音，从候选词中选出对应的土家语。": "Bizic Dictionary and Keyboard helps Tujia learners and speakers look up words, read and type on Android. Type in Tujia romanization, or enter Chinese pinyin and choose a matching Tujia word.",
