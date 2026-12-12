@@ -188,15 +188,19 @@ document.addEventListener('click',async e=>{
   if(currentDetail===id&&$('#detail').open){const top=$('#detail').scrollTop;openDetail(id);$('#detail').scrollTop=top;}
  }catch{button.disabled=false;button.textContent='相关词条未能载入，请重试。';window.TujiaUI?.refresh();}
 });
-// The Android and mobile web homes share scope, including an early Enter
-// before reader initialization. A hidden scope leaves desktop search alone.
-let homeScope='words';
+// Apply the default before the first search, even while the reader loads.
+let homeScope=(document.documentElement.dataset.edition||matchMedia('(max-width:900px)').matches)?'words':'home';
+function restoreHomeScope(){
+ const radio=document.querySelector('[name=academy-scope][value="'+homeScope+'"]');
+ if(radio)radio.checked=true;
+}
+restoreHomeScope();
 document.addEventListener('change',e=>{
  if(e.target.name==='academy-scope')homeScope=e.target.value;
 });
 function searchHome(form){
  const scope=form?.elements?.namedItem('academy-scope');
- if(!scope||!scope[0].parentElement.offsetWidth)return false;
+ if(!scope)return false;
  const input=form.querySelector('#query'),q=input.value.trim();
  if(!q)input.focus();
  else if(window.fastReady)setView(scope.value,false,{q});
@@ -237,7 +241,7 @@ async function initializePreparedData(){
   else if(startupAction?.type==='click'){
    const d=startupAction.dataset;
    if(d.view)setView(d.view);
-   else if(d.query)setView('home',false,{q:d.query});
+   else if(d.query)setView(homeScope,false,{q:d.query});
    else if(d.grammarDialect)setView('grammar',false,{grammarDialect:d.grammarDialect});
    else if(d.open)openDetail(d.open);
   }

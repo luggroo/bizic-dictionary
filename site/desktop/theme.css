@@ -202,7 +202,7 @@ html[lang=en] body>aside>nav {gap:10px}
 html[lang=en] body>aside {gap:18px}
 html[lang=en] body>.shell>header {gap:6px;padding-right:12px}
 html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space:nowrap}
-@media(max-width:1250px) {
+@media(max-width:1320px) {
   body>aside {gap:16px;padding-left:18px}
   body>aside>nav,body>aside>nav#site-nav {gap:13px}
   body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) .bilingual-label>.ui-secondary {font-size:14px}
@@ -227,7 +227,16 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
  html:root body>.shell>header {height:60px}
 }
 
-.academy-search-field svg,body>aside>nav>.sections,.academy-destinations,.academy-search-scope {display:none}
+/* home-controls */
+.hero {--home-soft:var(--selected);--home-surface:var(--ivory)}
+.academy-search-field svg,body>aside>nav>.sections,.academy-destinations {display:none}
+@media(min-width:901px) {
+  .hero:has(.academy-search-scope) {display:grid;grid-template-columns:1fr auto;align-items:center}
+  .hero :is(h1,p,.searchbar) {grid-column:1/-1}
+  .hero #search-form {display:contents}
+  .hero .searchbar {margin-top:6px}
+  .hero .academy-search-scope {margin:0;justify-content:start}
+}
 @media(max-width:900px) {
   html:root {--mast:0px;--inset:16px;--bar:60px}
   html:root body>aside {
@@ -240,7 +249,7 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   html:root body>aside>.brand .bilingual-label>.tujia-ui {font-size:13px}
   html:root body>aside :is(.brand-tagline,.aside-foot,.menu-toggle) {display:none}
   html:root body>aside>nav,html:root body>aside>nav#site-nav {
-    width:100%;height:auto;padding:0 var(--inset);gap:12px;
+    width:100%;height:auto;padding:0 var(--inset);gap:clamp(22px,7vw,36px);
     margin:0;display:flex;flex-wrap:nowrap;justify-content:flex-start
   }
   html:root body>aside>:is(nav,nav#site-nav) :is(button,a.nav-entry,a.nav-repo-link) {
@@ -286,15 +295,19 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
   #main:has(.academy-destinations)>:not(.hero),
   #main:has(.academy-destinations)~.site-footer,
   #main>.hero>:not(form,.academy-destinations) {display:none}
-  #main>.hero {padding:0;--home-soft:var(--selected);--home-surface:var(--ivory)}
-  #main .academy-search-field {border-radius:11px;margin-top:0}
+  body:has(#main .academy-destinations) {--bar:clamp(60px,9svh,86px)}
+  #main>.hero {padding:clamp(0px,10svh - 60px,32px) 0 0}
+  #main .academy-destinations {display:flex}
+  #main .academy-search-field {border-radius:11px;margin:0}
   #main .academy-search-field button {min-width:48px;min-height:44px;margin:2px;padding:0;border-radius:8px}
   #main .academy-search-field button>:not(svg) {display:none}
   .academy-search-field svg {display:block;width:21px;height:21px}
-  /* home-controls */
   #main .academy-destinations .nav-icon {display:block}
   #main .academy-destinations .tujia-ui {margin:0;font-size:13px}
   html[lang=zh-CN] #main .academy-destinations>* {font:600 16px/1.4 var(--han)}
+  @media(max-height:600px) {
+    #main .academy-destinations>* {padding-block:4px}
+  }
   @media(min-width:680px) {
     #main .academy-destinations>* {flex-basis:calc(25% - 8px)}
   }

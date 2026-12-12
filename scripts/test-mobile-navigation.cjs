@@ -294,6 +294,10 @@ async function main(){
     if(compact&&view!=='home'){
      const visible=await page.locator('aside nav>button:visible,aside nav>a:visible').evaluateAll(items=>items.map(el=>el.dataset.view));
      assert.deepEqual(visible,['home',view]);
+     const overview=page.locator('aside nav>button[data-view=home]');
+     assert.equal((await overview.locator('.ui-secondary').innerText()).trim(),lang==='zh'?'总览':'Overview');
+     const left=await overview.boundingBox(),current=await page.locator('aside nav>.active').boundingBox();
+     assert(current.x-left.x-left.width>=20,'space between overview and current tab at '+width);
      assert.equal(await menu.getAttribute('open'),null);
      await menu.locator('summary').tap();
      await menu.locator('button').first().waitFor();

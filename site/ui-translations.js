@@ -2018,7 +2018,7 @@ var UI_TRANSLATIONS=Object.assign(globalThis.UI_TRANSLATIONS||{},{
   "提交 pull request": "Submit a pull request",
   "土家语知识索引": "Tujia Language Library",
   "土": "Tujia",
-  "知识总览": "Overview",
+  "总览": "Overview",
   "这里有什么": "What’s here",
   "全部文献": "All sources",
   "词汇检索": "Dictionary",

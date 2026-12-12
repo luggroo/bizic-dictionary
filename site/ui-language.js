@@ -224,7 +224,7 @@
     document.querySelector('.keyboard-frame')?.contentWindow?.postMessage({type:'site-language',language},location.origin);
     const select = document.getElementById('ui-language');
     if (select) select.value = language;
-    const title = typeof state === 'undefined' ? '知识总览' : titles[state.view] || '知识总览';
+    const title = typeof state === 'undefined' ? '总览' : titles[state.view] || '总览';
     const view = typeof state === 'undefined' ? 'home' : state.view;
     const publishedTitle = translate('土家语词典、语法与语料｜毕兹学堂');
     const homeTitle = offline ? publishedTitle.replace('毕兹学堂','毕资学堂') : publishedTitle;

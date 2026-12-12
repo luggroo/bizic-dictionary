@@ -45,7 +45,7 @@ var UI_TRANSLATIONS={
  "提交 issue": "Open an issue",
  "提交 pull request": "Submit a pull request",
  "土": "Tujia",
- "知识总览": "Overview",
+ "总览": "Overview",
  "全部文献": "All sources",
  "词汇检索": "Dictionary",
  "参考语法": "Reference grammar",

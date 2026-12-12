@@ -7,7 +7,7 @@ const contains=(s,q)=>searchNormalize(s).includes(searchNormalize(q));
 const DEFAULT_STATE={view:'home',keyboardTool:'typing',q:'',scheme:'',pos:'',topic:'',dialect:'',kind:'',status:'',genre:'',collection:'',category:'',sourceFilter:'',dataset:'',priority:'',batch:'',chapter:'1',grammarAnchor:'',grammarSection:'',grammarDialect:'north',grammarSourceScope:'',page:1,exact:false,hideWholeLoans:false,searchLanguage:'',browseWords:false,senses:'',senseOrigin:'',corpusCollection:''};
 let state={...DEFAULT_STATE}, currentDetail=null,currentOverlay=null;
 let wordExportPending=false;
-const titles={mobile:'手机应用',keyboard:'输入法',notation:'记音对应与补全',home:'知识总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
+const titles={mobile:'手机应用',keyboard:'输入法',notation:'记音对应与补全',home:'总览',words:'词汇检索',topics:'语法与专题',corpus:'例句语料',sources:'全部文献',history:'历史比较',grammar:'参考语法'};
 const descriptions={notation:'',words:'',topics:'按主题浏览研究文献。',corpus:'阅读故事、民歌与日常对话。',sources:'',history:'比较各方言的词形与历史重建。',grammar:''};
 function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.display='none',2400)}
 function pill(t,w=false){return `<span class="pill${w?' warn':''}">${E(t)}</span>`}
@@ -734,10 +734,7 @@ function setView(v,keep=false,patch={}){
  else window.scrollTo({top:0,behavior:'instant'});
 }
 function bindMain(){
- if(state.view==='home'&&typeof homeScope!=='undefined'){
-  const radio=$('input[name="academy-scope"][value="'+homeScope+'"]');
-  if(radio)radio.checked=true;
- }
+ if(state.view==='home'&&typeof restoreHomeScope==='function')restoreHomeScope();
  document.querySelectorAll('[data-corpus-collection]').forEach(b=>b.onclick=()=>{state.corpusCollection=b.dataset.corpusCollection;state.page=1;state.genre="";render();window.scrollTo({top:0,behavior:"smooth"})});if($('#shuffle-words'))$('#shuffle-words').onclick=()=>{randomWordItems(D.words.filter(wordMatches),true);render()};if($('#browse-all-words'))$('#browse-all-words').onclick=()=>{state.browseWords=true;state.page=1;render()};if($('#discover-words'))$('#discover-words').onclick=()=>{state.browseWords=false;state.q='';state.page=1;render()};const form=$('#search-form');if(form){const search=language=>{if(state.view==='home'&&typeof searchHome==='function'&&searchHome(form))return;state.senses=state.senseOrigin='';state.q=$('#query').value.trim();state.searchLanguage=state.view==='words'?language:'';state.page=1;if(state.view==='grammar'&&state.q&&typeof grammarTocMobileViewport==='function'&&grammarTocMobileViewport())grammarSetMobileTocExpanded(false);render()};form.onsubmit=e=>{e.preventDefault();search(e.submitter?.dataset.searchLanguage||'')};form.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='query'&&!e.isComposing){e.preventDefault();search('')}};document.querySelectorAll('#search-form button,[data-search-language]').forEach(button=>button.onclick=e=>{e.preventDefault();search(button.dataset.searchLanguage||'')})};document.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{state[el.dataset.filter]=el.value;state.page=1;render()});if($('#hide-whole-loans'))$('#hide-whole-loans').onchange=e=>{state.hideWholeLoans=e.target.checked;state.page=1;render()};if($('#exact'))$('#exact').onchange=e=>{state.exact=e.target.checked;state.page=1;render()};if($('#reset'))$('#reset').onclick=()=>{if(state.view==='corpus'){state.q='';state.genre='';state.dialect='';state.page=1;render()}else setView(state.view)};if($('#export-words'))$('#export-words').onclick=e=>exportWords(e.currentTarget);if($('#export-sources'))$('#export-sources').onclick=()=>download('tujia-catalogue.json',D.sources.filter(sourceMatches).map(({text,...s})=>s));if($('#export-reconstructions'))$('#export-reconstructions').onclick=()=>download('proto-bizic-comparison.json',D.reconstructions.filter(reconstructionMatches));}
 function updateWordExportButton(button){
  for(const control of new Set([button,$('#export-words')]))if(control){
@@ -915,7 +912,11 @@ document.addEventListener('click',async e=>{
   setView(b.dataset.view);return;
  }
  if(b.dataset.results){setView(b.dataset.results,true);return}
- if(b.dataset.query){state.q=b.dataset.query;state.page=1;render();return}
+ if(b.dataset.query){
+  if(b.closest('.hero')&&typeof homeScope!=='undefined')setView(homeScope,false,{q:b.dataset.query});
+  else{state.q=b.dataset.query;state.page=1;render()}
+  return;
+ }
  if(b.dataset.topic){setView('sources',false,{topic:b.dataset.topic});return}
  if(b.dataset.senses&&sharedEntryPage){
   location.assign(new URL('./'+viewHash({...DEFAULT_STATE,view:'words',senses:b.dataset.senses,senseOrigin:b.dataset.origin||''}),document.baseURI));return;
