@@ -104,6 +104,13 @@ assert.match(renderer.wordEntryExamplesHTML(working), /jié rì-mà/);
 
 if (fs.existsSync(path.join(root, 'prepared/core.json.gz'))) {
   const prepared = read('prepared/core');
+  const yearly = read('prepared/entries/han-tujia-365-4973a699da3296');
+  assert.equal(yearly._reader.head._display.accent[0].text, 'nàlòng hìliě');
+  assert.equal(yearly._reader.head._display.ye[0].text, 'navlongv hivlier');
+  assert.equal(yearly.notations.ipa[0].text, 'na⁵³luŋ⁵³ xi⁵³lie²¹');
+  assert.equal(yearly.attestations[0].term, 'nav ningv hiv lier');
+  assert.equal(yearly.attestations[0].originalIPA, 'na⁵³ tong⁵³ xi⁵³ lie²¹');
+  assert.equal(yearly.attestations[0].dictionarySource.readingHanzi, '那垄黑衣列');
   const entry = read('prepared/entries/' + (prepared.wordAliases[working.id] || working.id));
   assert.deepEqual(entry.examples.filter(example => working.examples.some(sourceExample => sourceExample.id === example.id)), working.examples);
   const mergedTeacher = read('prepared/entries/stedt-rn-288683');

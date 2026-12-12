@@ -11,6 +11,21 @@ function lexicalReviewFor(w){
  return id?{classes:[...new Set(reviewed.flatMap(id=>lexicalClassById.get(id)))],method:'site-ai-assisted',date:LEXICAL_REVIEWS.date,
    ...(LEXICAL_REVIEWS.structures[id]?{structure:LEXICAL_REVIEWS.structures[id]}:{}),tentative:lexicalTentative.has(id)}:null;
 }
+function applyHanTujiaReadingReview(data){
+ const word=data.words.find(w=>w.id==='han-tujia-365-4973a699da3296');
+ if(word?.term!=='navningvhivlier'||word.attestations?.length!==1)return;
+ const [attestation]=word.attestations;
+ const source=attestation.dictionarySource;
+ if(source?.originalYe!=='nav ningv hiv lier'||source.originalIPA!=='na⁵³ tong⁵³ xi⁵³ lie²¹')return;
+
+ const ye='navlongv hivlier',ipa='na⁵³luŋ⁵³ xi⁵³lie²¹';
+ const provenance={method:'editorial-correction',attestationIds:[attestation.id]};
+ word.term=ye;
+ word.notations.ye=[{...provenance,text:ye,ipaForms:[ipa]}];
+ word.notations.ipa=[{...provenance,text:ipa}];
+ source.editedYe=ye;
+ attestation.parserCorrection='据同书第 365 页「每年去一趟北京」的例句及第 327 页「累年」条，第二音节校为 longv /luŋ⁵³/。';
+}
 function applyLexicalGlossReviews(data){
  for(const w of data.words){
   const reviewId=w.lexicalOriginalId||w.id;
