@@ -150,7 +150,12 @@
     const previous = textMemory.get(node), current = node.nodeValue;
     const source = previous && current === previous.output ? previous.source : node.parentElement?.dataset.uiSource ?? current;
     const english = node.parentElement?.dataset.uiEnglish;
-    const output = language === 'en' && english !== undefined ? english : translate(source);
+    let output = language === 'en' && english !== undefined ? english : translate(source);
+    // Abbreviate web controls only. Translation, data filters and citations use the full name.
+    if (window.desktopReader && language === 'zh' && /^\s*[北南]部/.test(source) &&
+        node.parentElement?.matches('.variety-pill,.spelling-selector,[data-filter="dialect"] option,.sense-link small>span,.sense-overview h2 small>span')) {
+      output = source.replace(/^(\s*[北南])部(?:\s*[·•]\s*)?/, (match, region) => region + (/[·•]/.test(match) ? '•' : ''));
+    }
     textMemory.set(node, {source,output});
     if (current !== output) node.nodeValue = output;
   }

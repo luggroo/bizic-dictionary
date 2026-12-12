@@ -1,5 +1,4 @@
-/* This sheet is linked only on wide screens. Keep dialect, loan and tone
-   annotations in their original colors; those colors carry information. */
+/* Dialect, loan and tone annotations retain their original colors. */
 :root {
   --ink:#342a29; --muted:#71655e; --line:#e7ddcd; --paper:#fffefa; --surface:#fdf8ef;
   --green:#923729; --gold:#975934; --accent:#923729; --link:#78392e; --selected:#f8ead6;
@@ -66,9 +65,10 @@ body>aside>.brand .bilingual-label>.tujia-ui {font-size:15px;color:var(--muted);
 body>aside>.brand-tagline,body>aside .nav-icon,.shell>header #crumb {display:none}
 body>aside>nav,body>aside>nav#site-nav {
   display:flex;flex-flow:row nowrap;align-items:center;gap:clamp(12px,1.5vw,33px);
-  overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  overflow-x:auto;scrollbar-width:none;
   min-width:0;margin:0;height:100%;padding:0 4px
 }
+body>aside>nav::-webkit-scrollbar {display:none}
 body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {
   display:flex;align-items:center;justify-content:center;flex:none;height:61px;min-height:0;
   padding:4px 1px 0;margin:0;white-space:nowrap;color:var(--ink);border:0;
@@ -99,9 +99,16 @@ body .result-head {margin-top:0;border-color:var(--border);font-size:14px}
 body #main .match-heading {color:var(--muted);line-height:1.5;margin:15px 0 2px;font-size:14px;font-weight:500}
 body .match-heading small,body .example-title small,body .reading-evidence small {color:var(--muted);font:400 13px/1.5 system-ui}
 body .word-card {background:transparent}
-body .word-card .word-card-content {min-height:81px;align-items:center;padding:12px 13px}
+/* Keep a common start for short glosses. Long forms can take spare room
+   from the definition, and wrap only when both columns need it. */
+body .word-card .word-card-content {display:flex;min-height:84px;align-items:center;padding:10px 13px}
+body .word-card-heading {flex:0 1 max-content;min-width:min(40%,12rem);max-width:62%;align-self:center}
+body .word-card-definition {flex:1 1 max-content;min-width:0;gap:4px;padding-right:12px}
+#word-results .word-card-meaning {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body .word-card-dialect .localities {min-width:0}
+.pill.variety-baojing-both {color:#794218;background:linear-gradient(65deg,#fff6ca 52%,#ffedd5 52%)}
 body .word-card .word-card-title {color:var(--wine);font-size:26px}
-body .word-card .word-ipa {color:var(--muted);margin-top:0;font-size:15px}
+body .word-card .word-ipa {color:var(--muted);margin:0;font-size:15px}
 body .word-card .word-card-meaning {color:var(--ink);font-size:16px}
 body .word-card-meaning .word-card-english.tiny {color:var(--muted);font-size:13px}
 body .word-card-content:hover {background:var(--surface)}
@@ -109,7 +116,6 @@ body .word-card-content[aria-pressed=true] {background:var(--selected);box-shado
 body .word-card-content[aria-pressed=true] .word-card-title {color:var(--accent)}
 body .word-card-content:after {content:'›';position:absolute;right:7px;color:#9d8775;font:20px/1 serif}
 body .word-card-content {position:relative}
-body .word-card-definition {padding-right:12px}
 body .word-card-dialect {display:flex;flex-wrap:wrap;gap:4px}
 body .word-card-dialect .variety-pill,body #detail-body .entry-heading .variety-pill {font-size:13px;line-height:1.5;padding:1px 6px;border-radius:3px}
 .localities {--cut:.68em;display:inline-flex;align-items:stretch;flex-wrap:wrap;max-width:100%;row-gap:4px}
@@ -120,12 +126,6 @@ body :is(.word-card-dialect,#detail-body .entry-heading) .localities .variety-pi
 }
 .localities>.variety-pill:not(:last-child) {--r:var(--cut)}
 .localities>.variety-pill:not(:first-child) {--l:var(--cut);margin-left:calc(3px - var(--cut))}
-body .word-card-definition:has(.localities) {padding-right:0}
-body .word-card-content:has(.localities) {grid-template-columns:minmax(0,40%) minmax(0,1fr);row-gap:5px}
-body .word-card-content:has(.localities) :is(.word-card-definition,.word-card-dialect) {display:contents}
-body .word-card-content:has(.localities) .word-card-meaning {padding-right:10px}
-body .word-card-content:has(.localities) .localities {grid-column:1/-1;justify-self:start}
-
 @media (min-width:1180px) {
   body.word-detail-open {--panel:55vw}
   body.word-detail-open .shell {margin-right:var(--panel)}
@@ -139,11 +139,11 @@ body .word-card-content:has(.localities) .localities {grid-column:1/-1;justify-s
   }
   body #detail.word-detail .dialog-head {background:var(--surface);padding:13px var(--inset);border-color:var(--line)}
   body #detail.word-detail #detail-body {padding:22px var(--inset) 50px}
-  #detail.word-detail #detail-label {display:none}
-  #detail.word-detail #close {order:-1;font-size:0;color:var(--link);padding:4px 0;min-width:max-content}
-  #detail.word-detail #close:before {content:"‹  返回搜索结果";font-size:14px}
-  :lang(en) #detail.word-detail #close:before {content:"‹  Back to results"}
 }
+body[data-view=words] #detail:has(.word-entry-form) #detail-label {display:none}
+body[data-view=words] #detail:has(.word-entry-form) #close {order:-1;font-size:0;color:var(--link);padding:4px 0;min-width:max-content;margin:0 auto 0 0}
+body[data-view=words] #detail:has(.word-entry-form) #close:before {content:"‹  返回搜索结果";font-size:14px}
+html[lang=en] body[data-view=words] #detail:has(.word-entry-form) #close:before {content:"‹  Back to results"}
 body[data-entry-page] :is(#detail[open],footer) {max-width:920px;margin-inline:auto;background:var(--paper)}
 body[data-entry-page] #detail[open] {border-top:16px solid transparent;border-image:url(taitai.svg) 16 0 0 repeat}
 body #detail #detail-body .word-entry-form .entry-heading {display:flex;align-items:baseline;gap:8px 14px}
@@ -160,8 +160,8 @@ body #detail-body .word-entry-examples li {display:grid;grid-template-columns:mi
 body #detail-body .word-entry-examples li p[lang=tji] {font-size:21px;color:var(--ink)}
 body #detail-body .word-entry-examples .word-example-meaning {font-size:16px;color:var(--ink)}
 .example-page {font-size:12px;color:var(--muted);max-width:13em}
-.example-page.on-demand {opacity:0}
-.word-entry-examples:has([data-pages][aria-pressed=true]) .on-demand,.word-entry-examples li:is(:hover,:focus-within) .on-demand {opacity:1}
+.example-page.on-demand {opacity:0;pointer-events:none}
+.word-entry-examples:has([data-pages][aria-pressed=true]) .on-demand,.word-entry-examples li:is(:hover,:focus-within) .on-demand {opacity:1;pointer-events:auto}
 body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings) {padding:0;margin:0;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent}
 body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary {display:flex;align-items:baseline;gap:9px;list-style:none;cursor:pointer;padding:16px 0}
 body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary:after {content:'+';margin-left:auto;color:var(--link);font:20px/1 serif}
@@ -212,17 +212,81 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
 }
 
 /* Give the complete bilingual navigation its own line when space is limited. */
-@media(max-width:1530px) {
+@media(min-width:901px) and (max-width:1530px) {
  html[lang=en]:has(body>aside) {--mast:139px}
  html[lang=en] body>aside {display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 63px;padding:0 var(--inset) 16px;gap:0}
  html[lang=en] body>aside>.aside-foot {margin-right:var(--tools);grid-column:2;grid-row:1}
  html[lang=en] body>aside>nav {grid-column:1/-1;grid-row:2;justify-content:space-between}
  html[lang=en] body>.shell>header {height:60px}
 }
-@media(max-width:1180px) {
+@media(min-width:901px) and (max-width:1180px) {
  html:root:has(body>aside) {--mast:139px}
  html:root body>aside {display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 63px;padding:0 var(--inset) 16px;gap:0}
  html:root body>aside>.aside-foot {margin-right:var(--tools);grid-column:2;grid-row:1}
  html:root body>aside>nav {grid-column:1/-1;grid-row:2;justify-content:space-between}
  html:root body>.shell>header {height:60px}
+}
+
+/* On small screens the navigation scrolls independently of the page.
+   Keep the settings beside the brand, leaving the full row for the tabs. */
+@media(max-width:900px) {
+  html:root {--mast:0px;--inset:16px;--bar:60px}
+  html:root body>aside {
+    position:relative;display:block;height:auto;padding:0 0 13px;overflow:visible;
+    background-size:74px 13px
+  }
+  html:root body>aside .brand {height:var(--bar);padding:0;margin:0 0 0 var(--inset);gap:7px}
+  body>aside .brand-logo {width:34px;height:29px}
+  html:root body>aside>.brand .bilingual-label>.ui-secondary {font-size:18px}
+  html:root body>aside>.brand .bilingual-label>.tujia-ui {font-size:13px}
+  html:root body>aside :is(.brand-tagline,.aside-foot,.menu-toggle) {display:none}
+  html:root body>aside>nav,html:root body>aside>nav#site-nav {
+    width:100%;height:auto;padding:0 var(--inset);gap:18px;
+    margin:0;display:flex;flex-wrap:nowrap;justify-content:space-between
+  }
+  html:root body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {
+    width:auto;max-width:none;min-height:48px;height:auto;padding:2px 0 5px;flex:none;
+    background:none;box-shadow:none;border-radius:0
+  }
+  html:root body>aside>nav :is(button,a) .bilingual-label>* {white-space:nowrap}
+  html:root body>aside>nav .bilingual-label>.ui-secondary {font-size:14px}
+  html:root body>aside>nav .bilingual-label>.tujia-ui {font-size:12px}
+  html:root body>.shell>header {
+    position:absolute;width:auto;height:var(--bar);inset:0 0 auto auto;
+    padding:0 var(--inset) 0 0;gap:5px
+  }
+  body .shell>header :is(.language-selector select,.display-settings>summary) {min-height:40px;padding-inline:4px}
+  body .shell>header .display-settings>summary {display:flex;align-items:center}
+  body .shell>main {padding-top:16px}
+  body .shell>.site-footer {padding-inline:var(--inset)}
+  body .grammar-toc-wrap {max-height:none}
+  body .search-languages button,.record-modes button,.example-title button {min-height:44px}
+  body #detail .dialog-head {background:var(--ivory)}
+  body #detail-body .word-entry-form :is(.reading-evidence,.all-meanings)>summary {flex-wrap:wrap;gap:4px 8px}
+  body .by-reading {grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+}
+@media(max-width:600px) {
+  body #detail #detail-body .word-entry-form h1.word {font-size:2.375rem}
+  body #detail-body .word-entry-definition h2 {font-size:1.4rem}
+  body #detail-body .word-entry-examples li {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+  body #detail-body .word-entry-examples li p[lang=tji] {font-size:1.125rem}
+  body .example-page {grid-column:1/-1;max-width:none}
+  .example-page.on-demand {display:none}
+  .word-entry-examples:has([data-pages][aria-pressed=true]) .on-demand {display:block}
+  .example-title button[aria-pressed=true] {color:var(--accent);background:var(--selected)}
+  #word-results .word-card-content:has(.localities) .variety-pill {
+    padding-inline:calc(.43em + var(--l,0px)*.7) calc(.43em + var(--r,0px)*.7)
+  }
+  #word-results .word-card-content {column-gap:10px;padding-block:9px;min-height:4.875em}
+  #word-results .word-card-definition {gap:4px}
+  body .word-card-content:after {right:1px}
+}
+@media(max-width:370px) {
+  html:root {--inset:12px}
+  body>aside .brand-logo {width:26px}
+  html:root body>aside>.brand .bilingual-label>.ui-secondary {font-size:16px}
+}
+@media(max-width:420px) {
+  html[lang=en] body>aside .brand-logo {display:none}
+  html[lang=en] body>aside>.brand .bilingual-label>.ui-secondary {font-size:clamp(13px,4vw,16px);letter-spacing:0}
 }

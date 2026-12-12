@@ -4,6 +4,7 @@ const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const preparedCore=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/core.json.gz'))));
 const wordCount=preparedCore.words.length;
+const pages=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('desktop/reader.js');
 const batches=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared/home.json.gz'))))._wordBatches;
 // A shared source records both forms, but the two articles own different examples.
 const dryForms=['w687','han-tujia-181-e925cb6aaefec4'].map(id=>
@@ -33,10 +34,10 @@ const server=http.createServer((req,res)=>{
  const executablePath=process.env.CHROMIUM_EXECUTABLE||['/usr/bin/google-chrome','/usr/bin/chromium'].find(fs.existsSync);
  const browser=await chromium.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage']});
  const failures=[],textRequests=[];
- const page=async()=>{const p=await browser.newPage({viewport:{width:390,height:844}});p.setDefaultTimeout(30000);p.on('pageerror',e=>failures.push(e.message));p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/text/'))textRequests.push(r.url())});return p;};
+ const page=async(options={})=>{const p=await browser.newPage({viewport:{width:390,height:844},...options});p.setDefaultTimeout(30000);p.on('pageerror',e=>failures.push(e.message));p.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/text/'))textRequests.push(r.url())});return p;};
  try{
   {
-   const phone=await page();
+   const phone=await page({isMobile:true,hasTouch:true});
    await phone.goto(base+'#words');
    const cards=phone.locator('#word-results .word-card-content');
    await cards.first().waitFor();
@@ -59,7 +60,38 @@ const server=http.createServer((req,res)=>{
    }
    await phone.locator('#query').fill('水');await phone.locator('#query').press('Enter');
    const expected=await phone.evaluate(()=>rankedWords(D.words.filter(wordMatches)).map(w=>w.id));
-   assert.deepEqual(await ids(),expected.slice(0,16));
+   // The raw reader follows score order. Pages additionally groups tied hits by
+   // locality. Verify both pages against the wide layout and the actual hit set.
+   let order=expected;
+   if(pages){
+    const mobileFirst=await ids();
+    await cards.first().tap();
+    const toggle=phone.locator('dialog[open] [data-pages]');
+    const pageLink=phone.locator('dialog[open] .example-page.on-demand a').first();
+    await toggle.waitFor();
+    assert(!await pageLink.isVisible());
+    await toggle.tap();
+    assert(await pageLink.isVisible());
+    await toggle.tap();
+    assert(!await pageLink.isVisible());
+    await phone.locator('#close').tap();
+    await phone.waitForSelector('dialog[open]',{state:'hidden'});
+    await phone.setViewportSize({width:1280,height:844});
+    const initial=await ids();
+    await phone.locator('.pager button').last().click();
+    const second=await ids();
+    await phone.locator('.pager button').first().click();
+    await phone.setViewportSize({width:390,height:844});
+    order=initial.concat(second);
+    assert.deepEqual(mobileFirst,initial);
+    assert.equal(new Set(order).size,32);
+    assert(order.every(id=>expected.includes(id)));
+    assert.equal(order[0],'han-tujia-640-1157158f6b8876');
+    assert(await phone.locator('.match-heading').first().isVisible());
+    assert.equal(await phone.locator('aside>nav').evaluate(nav=>getComputedStyle(nav).scrollbarWidth),'none');
+    assert.match(await phone.locator('body>aside').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.svg/);
+   }
+   assert.deepEqual(await ids(),order.slice(0,16));
    assert.equal(await phone.locator('.pager span').innerText(),'1 / '+Math.ceil(expected.length/16));
    await cards.locator('.word-card-heading .word-class-abbr').first().waitFor();
    assert.equal(await cards.locator('.word-card-meaning .word-class-abbr').count(),0);
@@ -69,12 +101,12 @@ const server=http.createServer((req,res)=>{
    assert((await sizes()).every((size,i)=>size>normal[i]));
    assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await phone.locator('.pager button').last().click();
-   assert.deepEqual(await ids(),expected.slice(16,32));
+   assert.deepEqual(await ids(),order.slice(16,32));
    await phone.close();
   }
-  // Pages finishing adds the desktop view. A raw, data-only test fixture
+  // Pages finishing adds the responsive view. A raw, data-only test fixture
   // exercises the shared reader without that optional layer.
-  if(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('desktop/reader.js')){
+  if(pages){
    const desktop=await page();
    await desktop.setViewportSize({width:1366,height:844});
    const complete=()=>desktop.waitForFunction(n=>D?.words.length===n&&!SitePages.pending&&document.querySelector('#word-results .word-card'),wordCount);
@@ -82,12 +114,23 @@ const server=http.createServer((req,res)=>{
    await complete();
    const tags=desktop.locator('#detail[open] .entry-heading .localities .variety-pill');
    await tags.first().waitFor();
-   assert.deepEqual(await tags.allTextContents(),['北部•龙山福石','保靖沙沙','保靖厦']);
-   assert.equal(new Set(await tags.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).backgroundColor))).size,3);
+   assert.deepEqual(await tags.allTextContents(),['北•龙山','保靖']);
+   assert.equal(await desktop.locator('#detail .entry-heading .localities').getAttribute('title'),'龙山福石、保靖沙沙、保靖厦');
+   const resultTags=await desktop.locator('#word-results .variety-pill').allTextContents();
+   assert(resultTags.includes('南•泸溪潭溪')&&resultTags.includes('北•保靖沙沙'));
+   assert(!resultTags.some(text=>/^[南北]部/.test(text)));
+   assert.match(await tags.last().evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/);
+   assert.deepEqual(await desktop.locator('[data-open=w323] .variety-pill').allTextContents(),['北•龙山','保靖']);
+   assert.deepEqual(await desktop.evaluate(()=>{
+    const root=document.createElement('div');
+    root.innerHTML=desktopReader.badges(W['yubao-60756-v-0016']);
+    return [...root.querySelectorAll('.variety-pill')].map(el=>el.textContent);
+   }),['北•保靖沙沙','厦']);
    assert.equal(await desktop.evaluate(()=>Object.entries(ENTRY_VARIETIES).every(([id,points])=>{
     const root=document.createElement('div');
     root.innerHTML=desktopReader.badges(W[id]);
-    return root.querySelectorAll('.variety-pill').length===points.length;
+    return root.querySelectorAll('.variety-pill').length===2&&
+     root.querySelector('.localities').title.split('、').length===points.length;
    })),true);
    await desktop.locator('#close').click();
    await desktop.goto(base+'#words?q=水');
@@ -106,9 +149,31 @@ const server=http.createServer((req,res)=>{
    await desktop.locator('[data-order="source"]').click();
    assert(await desktop.locator('[data-records="source"] .source-word-record').first().isVisible());
    await desktop.setViewportSize({width:390,height:844});
-   await desktop.waitForFunction(()=>!window.desktopReader&&!document.querySelector('.reading-evidence'));
+   await desktop.waitForSelector('#detail[open][data-presentation=modal] .reading-evidence[open]');
+   assert(await desktop.locator('[data-records="source"] .source-word-record').first().isVisible());
    assert(await desktop.locator('#detail[open] .word-entry-examples').isVisible());
-   assert.equal(await desktop.locator('.match-heading').count(),0);
+   await desktop.locator('#close').click();
+   assert(await desktop.locator('.match-heading').first().isVisible());
+   assert.equal(await desktop.inputValue('#query'),'水');
+   await desktop.setViewportSize({width:320,height:740});
+   // The long reading can use spare space beside a short gloss.
+   await desktop.locator('#query').fill('狗尾草');
+   await desktop.locator('#query').press('Enter');
+   const longForm=desktop.locator('#word-results [data-open="w829"]');
+   await longForm.waitFor();
+   assert(await longForm.evaluate(row=>{
+    const head=row.querySelector('.word-card-heading').getBoundingClientRect();
+    const ipa=row.querySelector('.word-ipa').getBoundingClientRect();
+    const meaning=row.querySelector('.word-card-meaning').getBoundingClientRect();
+    return head.width>row.clientWidth*.4&&ipa.right<meaning.left&&row.scrollWidth<=row.clientWidth;
+   }),'a long IPA may grow past 40% without obscuring the gloss');
+   await desktop.locator('#ui-language').selectOption('en');
+   await desktop.waitForSelector('html[lang=en]');
+   assert(await desktop.evaluate(()=>{
+    const title=document.querySelector('aside .brand').getBoundingClientRect();
+    const tools=document.querySelector('.shell>header').getBoundingClientRect();
+    return title.right<=tools.left;
+   }),'language tools must not obscure the English title');
    await desktop.close();
   }
   for(const width of [390,1280]){
@@ -153,22 +218,23 @@ const server=http.createServer((req,res)=>{
    await p.locator('.sense-row').filter({hasText:'峡谷'}).click();await p.waitForSelector('dialog[open] .entry-gloss');
    assert.match(await p.locator('.entry-gloss').innerText(),/峡谷/);
    await p.goBack();await p.waitForSelector('dialog[open]',{state:'hidden'});
+   const northRegion=pages?'北':'北部';
    for(const q of ['so55','suo53','sō']){
     await p.locator('#query').fill(q);await p.locator('#query').press('Enter');
     await p.waitForSelector('#word-results .sense-link');
-    assert.match(await p.locator('#word-results .sense-link').first().innerText(),/北部/);
+    assert.match(await p.locator('#word-results .sense-link small').first().innerText(),new RegExp('^'+northRegion+' ·'));
     await p.locator('#word-results .sense-link').first().click();await p.waitForSelector('.sense-block');
     assert.equal(await p.locator('.sense-row').count(),15);
    }
    await p.locator('#query').fill('三');await p.locator('#query').press('Enter');
    await p.waitForSelector('.word-card-content[data-open="w2181"]');
-   assert.equal(await p.locator('.word-card-content[data-open="w2181"] .variety-pill').count(),3);
+   assert.equal(await p.locator('.word-card-content[data-open="w2181"] .variety-pill').count(),pages?2:3);
    assert.equal(await p.locator('#word-results .sense-link').count(),0);
    await p.locator('#query').fill('Ga');await p.locator('#query').press('Enter');
    const links=p.locator('#word-results .sense-link');
    await links.first().waitFor();
    assert.equal(await links.count(),4);
-   assert.equal(await links.filter({hasText:'北部'}).count(),3);
+   assert.equal(await links.filter({hasText:northRegion}).count(),3);
    const readings=(await links.allTextContents()).join(' ');
    for(const form of ['gā','gá','gǎ','gà','ga /ka³³/'])assert(readings.includes(form),form);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -177,7 +243,7 @@ const server=http.createServer((req,res)=>{
    assert.match(await links.innerText(),/gá/);
    for(const [query,shared,excluded] of [['lie21','stedt-rn-289377','w51'],['liě','stedt-rn-289377','w51'],['liē','stedt-rn-289377','w52'],['qié','w1827','yubao-60757-v-1121'],['qiē','w1827','stedt-rn-288969'],['gǎ','w687','han-tujia-181-e925cb6aaefec4'],['àgǎ','han-tujia-181-e925cb6aaefec4','w687']]){
     await p.locator('#query').fill(query);await p.locator('#query').press('Enter');
-    await links.filter({hasText:'北部'}).first().click();
+    await links.filter({hasText:northRegion}).first().click();
     await p.waitForSelector('.sense-overview');
     const ids=await p.locator('.sense-row').evaluateAll(rows=>rows.map(el=>el.dataset.open));
     assert(ids.includes(shared)&&!ids.includes(excluded),query);
@@ -186,13 +252,13 @@ const server=http.createServer((req,res)=>{
    let family;
    for(const q of ['hxela','hxélá','hxélā','hxeflaf','hxeflax','hxieflav']){
     await p.locator('#query').fill(q);await p.locator('#query').press('Enter');
-    const north=links.filter({hasText:'北部'}).filter({hasNotText:'hxēlā'});
+    const north=links.filter({hasText:northRegion}).filter({hasNotText:'hxēlā'});
     if(q==='hxela')assert.equal(await links.filter({hasText:'hxēlā'}).count(),1,'x-x remains separate');
     assert.equal(await north.count(),1,q);
     family??=await north.getAttribute('data-senses');
     assert.equal(await north.getAttribute('data-senses'),family,q);
    }
-   await links.filter({hasText:'北部'}).click();await p.waitForSelector('.sense-overview');
+   await links.filter({hasText:northRegion}).click();await p.waitForSelector('.sense-overview');
    const merged=p.locator('.sense-block');
    assert.equal(await merged.count(),2);
    assert.equal(await merged.nth(0).locator('.sense-row').count(),2);
@@ -370,7 +436,8 @@ const server=http.createServer((req,res)=>{
   await book.getByRole('button',{name:'检索本来源词条'}).click();
   await p.waitForSelector('.word-card');assert.equal(await p.locator('[data-filter="sourceFilter"]').inputValue(),bookId);
   await p.goto(base+'?id=han-tujia-1-147110326e87a8#words');
-  await p.locator('dialog[open]').getByText('出处与原记音',{exact:true}).click();
+  await p.locator('dialog[open]').getByText(pages?'记音与出处':'出处与原记音',{exact:true}).click();
+  if(pages)await p.locator('dialog[open] [data-order="source"]').click();
   const citation=p.locator('dialog[open] .entry-sources [data-source-id="'+bookId+'"]');
   await citation.locator('summary').click();
   assert.match(await citation.locator('.citation-title').innerText(),/汉土家语词典/);

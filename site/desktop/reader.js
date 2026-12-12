@@ -1,20 +1,27 @@
 /* Pages-only views of existing records. Never mutate the ranked list, a source or a word. */
 'use strict';
 (()=>{
- const screen=matchMedia(document.querySelector('link[href*="desktop/theme.css"]').media);
  const labels=(zh,en)=>`<span data-ui-english="${E(en)}">${E(zh)}</span>`;
  const kinds=['longshan','wanmipo','yangchao','south'];
  const dialects=['龙山','保靖碗米坡','保靖阳朝','南部'];
  const points=['龙山福石','保靖沙沙','保靖厦','泸溪潭溪'];
  const locations=['Longshan Fushi','Baojing Shasha','Baojing Xia','Luxi Tanxi'];
+ const compactGroups={
+  '0,1,2':[['longshan','北•龙山','Northern · Longshan'],['baojing-both','保靖','Baojing']],
+  '1,2':[['wanmipo','北•保靖沙沙','Northern · Baojing Shasha'],['yangchao','厦','Xia']]
+ };
  function badges(w){
   const codes=typeof ENTRY_VARIETIES!=='undefined'&&ENTRY_VARIETIES[w.id];
   if(!codes?.length)return wordVarietyPill(w);
-  return '<span class="localities">'+codes.map((p,i)=>{
-   const prefix=i&&((p===3)===(codes[i-1]===3))?'':p===3?'南部•':'北部•';
+  const segments=compactGroups[codes.join(',')]||codes.map((p,i)=>{
+   const prefix=i&&((p===3)===(codes[i-1]===3))?'':p===3?'南•':'北•';
    const region=prefix?(p===3?'Southern · ':'Northern · '):'';
-   return `<span class="pill variety-pill variety-${kinds[p]}" data-ui-english="${region+locations[p]}">${prefix+points[p]}</span>`;
-  }).join(' ')+'</span>';
+   return [kinds[p],prefix+points[p],region+locations[p]];
+  });
+  const title=codes.map(p=>points[p]).join('、');
+  return `<span class="localities" title="${title}">`+segments.map(([kind,zh,en])=>
+   `<span class="pill variety-pill variety-${kind}" data-ui-english="${en}">${zh}</span>`
+  ).join(' ')+'</span>';
  }
  function matchesPoint(w){
   const codes=typeof ENTRY_VARIETIES!=='undefined'&&ENTRY_VARIETIES[w.id];
@@ -38,23 +45,31 @@
     const title=form?(exact?['完整词形','Whole forms']:score===80?['词中匹配','Matching syllables']:['其他词形','Other forms'])
      :lang==='en'?(exact?['英语释义','English meanings']:['英语释义中含“'+q+'”','English meanings containing “'+q+'”'])
      :exact?['释义匹配','Matching meanings']:['含“'+q+'”的词条','Entries containing “'+q+'”'];
-    groups.set(key,{title,rows:[],score,form,exact});
+    groups.set(key,{title,rows:[],score,form,exact,lang});
    }
    const point=kinds.indexOf(wordVarietyInfo(w).kind);
    const tone=form&&query.hasTone&&wordToneMatches(w,indexedWord(w),query.toneParts,query.quoted);
    const accent=w._display?.accent?.[0]?.text||'';
-   const gloss=(lang==='en'?w.en:w.zh)||'';
-   const index=gloss.split(/[;；/／]/).findIndex(s=>normalize(s)===query.normal);
-   const trust=Math.min(8,w.sourceIds?.length||0);
-   const short=accent&&(accent.normalize('NFD').match(/[\u0300\u0301\u0304\u030c]/g)||[]).length<=1;
-   const weight=trust*1.6+(index===0?6:index>0&&index<3?3:index>0?1:0)-(w._loan?.scope==='whole'?5:0)
-    +(accent&&!/[()（）,， ]/.test(accent)?(short&&lang==='zh'?8:3):-3);
+   // Use the dictionary's tie order for Tujia forms. A variant with more
+   // sources must not displace a headword that matches the query.
+   let weight=0,index=-1;
+   if(exact&&!form){
+    const gloss=(lang==='en'?w.en:w.zh)||'';
+    index=gloss.split(/[;；/／]/).findIndex(s=>normalize(s)===query.normal);
+    if(lang==='en')weight=normalize(gloss)===query.normal?2:index===0?1:0;
+    else{
+     const trust=Math.min(8,w.sourceIds?.length||0);
+     const short=accent&&(accent.normalize('NFD').match(/[\u0300\u0301\u0304\u030c]/g)||[]).length<=1;
+     weight=trust*1.6+(index===0?6:index>0&&index<3?3:index>0?1:0)-(w._loan?.scope==='whole'?5:0)
+      +(accent&&!/[()（）,， ]/.test(accent)?(short?8:3):-3);
+    }
+   }
    groups.get(key).rows.push({w,score,tone,point,weight,index,accent});
   }
   const ordered=[...groups.values()].sort((a,b)=>b.score-a.score||Number(b.form)-Number(a.form));
-  for(const {rows,exact,form} of ordered){
+  for(const {rows,exact,form,lang} of ordered){
    rows.sort((a,b)=>Number(b.tone)-Number(a.tone)||b.score-a.score||(exact?b.weight-a.weight:0));
-   if(!exact)continue;
+   if(!exact||lang==='en')continue;
    const seen=new Map();
    for(const r of rows){
     if(form){
@@ -164,7 +179,7 @@
 
  document.addEventListener('click',e=>{
   const btn=e.target.closest('.reading-evidence [data-order],.word-entry-examples [data-pages]');
-  if(!btn||!screen.matches)return;
+  if(!btn)return;
   if(btn.hasAttribute('data-pages'))btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));
   else{
    const panel=btn.closest('.reading-evidence');
@@ -173,29 +188,6 @@
    for(const p of panel.querySelectorAll('[data-records]'))p.hidden=p.dataset.records!==btn.dataset.order;
   }
  });
- // The input editor lives inside a narrower same-origin frame. The parent
- // viewport determines its palette when embedded, even on a wide phone in landscape.
- function themeFrame(frame){
-  const sheet=frame?.contentDocument?.querySelector('link[href*="desktop/theme.css"]');
-  if(sheet)sheet.media=screen.matches?'screen':'not all';
- }
- document.addEventListener('load',e=>{
-  if(e.target.matches?.('iframe.keyboard-frame'))themeFrame(e.target);
- },true);
- function sync(){
-  window.desktopReader=screen.matches?{groupResults,badges,matchesPoint,cardGloss,definition,meanings,examples,evidence}:null;
-  themeFrame(document.querySelector('.keyboard-frame'));
- }
- sync();
- screen.addEventListener('change',()=>{
-  sync();
-  if(typeof W==='undefined'||!W)return;
-  if(document.body.hasAttribute('data-entry-page')){renderSharedEntry();return}
-  if(!window.fastReady||SitePages.pending)return;
-  if(state.view==='words'&&document.querySelector('#word-results')){refreshWordResults();window.tasteRefresh?.()}
-  if(W[currentDetail]?.attestations&&$('#detail').open){
-   $('#detail-body').innerHTML=wordDetail(W[currentDetail]);
-   window.TujiaUI.refresh();
-  }
- });
+ // Keep the shared app.js hook stable for older shells. Layout changes are CSS-only.
+ window.desktopReader={groupResults,badges,matchesPoint,cardGloss,definition,meanings,examples,evidence};
 })();
