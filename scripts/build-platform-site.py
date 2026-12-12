@@ -48,8 +48,6 @@ def web_reader(root):
         prefix = '../' if page.parent.name in ('keyboard', 'translation-runs') else ''
         if 'desktop/theme.css' in html:
             continue
-        # A CSS replacement still downloads the original logo.
-        html = re.sub(r'src="yangque-logo\.svg[^"]*"', f'src="{prefix}desktop/yangque.svg"', html)
         if page == root / 'index.html':
             html = mobile_home(html)
         style = f'<link rel="stylesheet" media="screen" href="{prefix}desktop/theme.css">'

@@ -35,6 +35,7 @@ let server,base=process.env.BASE_URL;
   for(const lang of ['zh','en']){
    const p=await nojs.newPage();await p.goto(base+(lang==='en'?'en/':''));
    assert.equal(await p.title(),titles[lang]);
+   assert.equal(await p.locator('.brand-logo').evaluate(img=>new URL(img.src).pathname),new URL('yangque-logo.svg',base).pathname);
    assert((await p.locator('meta[name=description]').getAttribute('content')).startsWith(lang==='en'?'Search Northern and Southern Tujia vocabulary':'查询北部与南部土家语词汇'));
    assert.equal(await p.locator('html').getAttribute('lang'),lang==='en'?'en':'zh-CN');
    assert((await p.locator('.hero h1').innerText()).includes(lang==='en'?'Tujia Dictionary':'土家语词典'));
