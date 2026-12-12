@@ -138,6 +138,23 @@ function resolve(id, aliases, report = true) {
   const indexedForms = word => new Set(ctx.indexedWord(word).forms.map(searchKey));
   vm.runInContext("spellingDisplay='ye';southernDisplay='accent';", ctx);
 
+  const cowId = 'yubao-60757-v-0262';
+  const cowEntries = data.words.filter(word => (word.attestations || []).some(a => a.id === cowId));
+  check(cowEntries.length === 2, 'Longshan survey cow has two separate lexical entries');
+  for (const [id, ye, ipa, originalReading] of [
+    [cowId, 'wuf', 'u²⁴', 'u24'],
+    [cowId + '--form-2', 'wanf', 'uan²⁴', 'uan24'],
+  ]) {
+    const word = get(id);
+    check(!!word, id + ' resolves to an entry');
+    if (!word) continue;
+    check(displayedYe(word).has(ye) && !displayedYe(word).has(ye === 'wuf' ? 'wanf' : 'wuf'), id + ' displays only its own spelling');
+    check(displayedIPA(word).has(ipaKey(ipa)), id + ' retains its own IPA');
+    check(indexedForms(word).has(searchKey(ye)), id + ' is searchable by its spelling');
+    same(word.attestationReadings?.[cowId], [originalReading], id + ' scopes the source reading');
+    check(word.attestations.some(a => a.id === cowId && a.term === 'u24 uan24'), id + ' retains the complete original attestation');
+  }
+
   for (const old of Object.keys(oldAliases)) {
     const target = resolve(old, data.wordAliases);
     check(words.has(target), 'legacy alias still resolves: ' + old);
