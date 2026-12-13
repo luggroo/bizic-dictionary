@@ -7,7 +7,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'t
 const titles={zh:'土家语词典、语法与语料｜毕兹学堂',en:'Tujia Dictionary, Grammar & Texts | Bizic Academy 毕兹学堂'};
 const grammarLabels={
  zh:['北部－龙山语法','北部－保靖厦语法','南部－泸溪语法'],
- en:['Northern — Longshan grammar','Northern — Baojing Xia grammar','Southern — Luxi grammar']
+ en:['N · Longshan Husi grammar','N · Baojing Xia grammar','S · Luxi grammar']
 };
 const homeGrammarLabels=async page=>(await page.locator('#main [data-grammar-dialect]').allInnerTexts()).map(text=>text.trim().replace(/\s*→$/,''));
 const mount='/bizic-dictionary/';
@@ -97,6 +97,8 @@ let server,base=process.env.BASE_URL;
    assert.match(await p.locator('body>aside').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.webp/);
   }
   assert.equal(await p.title(),'Tujia Dictionary | Bizic Academy 毕兹学堂');
+  const dialects=p.locator('[data-filter=dialect] option');
+  assert.deepEqual((await dialects.allTextContents()).slice(1,6).map(text=>text.trim()),['N (Bizi, Miji)','N · Longshan Husi','N · Baojing Sasa','N · Baojing Xia','S · Luxi Tanxi']);
   await p.locator('.word-card-content').first().click();await p.waitForSelector('dialog[open] #detail-body h2');await ready(p);
   const id=new URL(p.url()).searchParams.get('id');assert(id);
   const chinese=await p.locator('[data-ui-language-link=zh]').getAttribute('href');

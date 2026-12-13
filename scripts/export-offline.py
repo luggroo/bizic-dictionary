@@ -64,7 +64,7 @@ LABELS = {
     'grammar': ('语法', 'Grammar'), 'corpus': ('例句语料', 'Example texts'), 'notation': ('记音', 'Notation'),
     'history': ('历史比较', 'Historical comparison'), 'translation': ('翻译工具', 'Translation tools'),
     'knowledge': ('语言知识', 'Language reference'),
-    'grammar_summary': ('龙山、保靖仙仁与泸溪的参考语法', 'Reference grammars for Longshan, Baojing Xianren and Luxi.'),
+    'grammar_summary': ('龙山、保靖仙仁与泸溪的参考语法', 'Reference grammars for Longshan Husi, Baojing Xia and Luxi.'),
     'notation_summary': ('对照不同资料中的音标与拼写', 'Compare IPA and spelling across sources.'),
     'history_summary': ('查阅重建词形和各地的读音', 'Explore reconstructed forms and local pronunciations.'),
     'query': ('词形、汉语或英语', 'Word, Chinese or English'), 'scope': ('搜索范围', 'Search scope'),
