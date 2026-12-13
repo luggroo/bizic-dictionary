@@ -1,7 +1,7 @@
 /* Presentation index. Word data and source records stay attached to their original IDs. */
 'use strict';
 const Homophones=(()=>{
- const points=['龙山福石','保靖沙沙','保靖厦','泸溪潭溪'],english=['Longshan Fushi','Baojing Shasha','Baojing Xia','Luxi Tanxi'];
+ const points=['龙山福石','保靖沙沙','保靖厦','泸溪潭溪'],english=['Longshan Husi','Baojing Sasa','Baojing Xia','Luxi Tanxi'];
  const kinds=['longshan','wanmipo','yangchao','south'];
  const dialect=['龙山','保靖碗米坡','保靖阳朝','南部'];
  const byId=new Map(),bySound=new Map();
@@ -50,7 +50,7 @@ const Homophones=(()=>{
   const total=size(g)-g.filter(b=>b[2].some(x=>x[0].includes(id))).length;
   if(id&&!total)return byId.get(id)?.size>1?link(g):'';
   const text=id?label('其他同音义项','Other senses'):label('同音总览','Homophones');
-  return `<button class="sense-link" data-senses="${E(key(g))}" data-origin="${E(id)}">${text}<span class="sense-reading" data-ui-content>${reading}</span><small>${label(south?'南部':'北部',south?'South':'North')} · ${total}</small> →</button>`;
+  return `<button class="sense-link" data-senses="${E(key(g))}" data-origin="${E(id)}">${text}<span class="sense-reading" data-ui-content>${reading}</span><small>${label(south?'南部':'北部',south?'S':'N')} · ${total}</small> →</button>`;
  }
  function search(){
   if(!state.q||['en','zh'].includes(state.searchLanguage)||state.page!==1)return '';
@@ -95,7 +95,7 @@ const Homophones=(()=>{
    return `<section class="sense-block"><header><h3>${label(points[pt],english[pt])}</h3>${sounds}<small>${label(items.length+' 义',items.length+' senses')}</small></header>${body}</section>`;
   }).join('');
   const back=current?`<button data-open="${E(current)}">← ${label('返回词条','Back to entry')}</button>`:`<button data-sense-back="1">← ${label('返回查词','Back to search')}</button>`;
-  return `<div class="sense-overview">${back}<h2>${label('同音总览','Homophones')} <small>${label(g[0][0]===3?'南部':'北部',g[0][0]===3?'South':'North')} · ${size(g)}</small></h2>${blocks}<p class="tiny">${label('点释义查看词条。虚线表示词性为推定。新借、半借分别表示整词或部分可能借自汉语。','Select a sense to view its entry. Dotted underlining marks a tentative word class. Loan and Pt. loan indicate possible whole or partial borrowing from Chinese.')}</p></div>`;
+  return `<div class="sense-overview">${back}<h2>${label('同音总览','Homophones')} <small>${label(g[0][0]===3?'南部':'北部',g[0][0]===3?'S':'N')} · ${size(g)}</small></h2>${blocks}<p class="tiny">${label('点释义查看词条。虚线表示词性为推定。新借、半借分别表示整词或部分可能借自汉语。','Select a sense to view its entry. Dotted underlining marks a tentative word class. Loan and Pt. loan indicate possible whole or partial borrowing from Chinese.')}</p></div>`;
  }
  return {links,search,badges,overview};
 })();

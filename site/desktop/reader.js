@@ -5,17 +5,17 @@
  const kinds=['longshan','wanmipo','yangchao','south'];
  const dialects=['龙山','保靖碗米坡','保靖阳朝','南部'];
  const points=['龙山福石','保靖沙沙','保靖厦','泸溪潭溪'];
- const locations=['Longshan Fushi','Baojing Shasha','Baojing Xia','Luxi Tanxi'];
+ const locations=['Longshan Husi','Baojing Sasa','Baojing Xia','Luxi Tanxi'];
  const compactGroups={
-  '0,1,2':[['longshan','北•龙山','Northern · Longshan'],['baojing-both','保靖','Baojing']],
-  '1,2':[['wanmipo','北•保靖沙沙','Northern · Baojing Shasha'],['yangchao','厦','Xia']]
+  '0,1,2':[['longshan','北•龙山','N · Longshan Husi'],['baojing-both','保靖','Baojing Sasa · Xia']],
+  '1,2':[['wanmipo','北•保靖沙沙','N · Baojing Sasa'],['yangchao','厦','Xia']]
  };
  function badges(w){
   const codes=typeof ENTRY_VARIETIES!=='undefined'&&ENTRY_VARIETIES[w.id];
   if(!codes?.length)return wordVarietyPill(w);
   const segments=compactGroups[codes.join(',')]||codes.map((p,i)=>{
    const prefix=i&&((p===3)===(codes[i-1]===3))?'':p===3?'南•':'北•';
-   const region=prefix?(p===3?'Southern · ':'Northern · '):'';
+   const region=prefix?(p===3?'S · ':'N · '):'';
    return [kinds[p],prefix+points[p],region+locations[p]];
   });
   const title=codes.map(p=>points[p]).join('、');
