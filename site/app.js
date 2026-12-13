@@ -291,8 +291,10 @@ function chineseGlossItems(value){
 }
 function wordCardGloss(w){
  const parts=chineseGlossItems(w.zh);
- if(desktopView()&&state.view==='words')return desktopReader.cardGloss(w,parts);
- return E(parts.join('；'))+(w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:'');
+ if(desktopView())return desktopReader.cardGloss(w,parts);
+ const hit=parts.find(z=>normalize(z)===normalize(state.q.trim()))||parts[0];
+ const others=parts.filter(z=>z!==hit);
+ return E([hit,...others.slice(0,2)].filter(Boolean).join('；')+(others.length>2?'…':''))+(w.en?`<span class="${w.zh?'tiny ':''}word-card-english" lang="en">${E(w.en)}</span>`:'');
 }
 function wordTable(items){return `<div class="word-grid">${items.map(w=>`<article class="word-card"><button class="word-card-content" data-open="${w.id}" aria-label="${E(w.zh?chineseGlossItems(w.zh).join('；'):w.en)}，查看词条${wordLoanAccessibleSuffix(w)}"><span class="word-card-heading">${wordCardNotation(w,WordClasses.inline(w))}</span><span class="word-card-definition"><span class="word-card-meaning" data-ui-content>${wordCardGloss(w)}</span><span class="word-card-dialect">${desktopView()?.badges(w)??(typeof Homophones==='undefined'?wordVarietyPill(w):Homophones.badges(w))}${wordLoanBadge(w)}${!wordIPA(w).length?'<span class="tiny">IPA 待校核</span>':''}</span></span></button></article>`).join('')}</div>`}
 
