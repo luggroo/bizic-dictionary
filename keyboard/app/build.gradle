@@ -10,6 +10,10 @@ def keyboardOnly = providers.gradleProperty('keyboardOnly').map { it.toBoolean()
 def online = providers.gradleProperty('autoUpdate').getOrElse('false')
 if (!(online in ['true', 'false'])) throw new GradleException('autoUpdate must be true or false')
 def autoUpdate = online == 'true'
+def ipaDiagnostics = providers.gradleProperty('ipaDiagnostics').getOrElse('false') == 'true'
+if (ipaDiagnostics && !(autoUpdate && keyboardOnly)) {
+    throw new GradleException('IPA diagnostics require the online standalone keyboard')
+}
 
 // A refresh-reader commit pins the exact reader from its parent release.
 def revision = ''
@@ -37,6 +41,7 @@ android {
         minSdk 24
         targetSdk 35
         buildConfigField 'boolean', 'KEYBOARD_ONLY', keyboardOnly.toString()
+        buildConfigField 'boolean', 'DEFAULT_BACKSPACE_TRACE', 'false'
         if (autoUpdate) {
             buildConfigField 'int', 'CONTENT_REVISION', revision
         }
@@ -61,7 +66,14 @@ android {
     flavorDimensions += 'input'
     productFlavors {
         handwriting { dimension 'input'; if (autoUpdate) applicationIdSuffix '.handwriting' }
-        typingOnly { dimension 'input'; if (autoUpdate) applicationIdSuffix '.typing' }
+        typingOnly {
+            dimension 'input'
+            if (autoUpdate) applicationIdSuffix '.typing'
+            if (ipaDiagnostics) {
+                buildConfigField 'boolean', 'DEFAULT_BACKSPACE_TRACE', 'true'
+                versionNameSuffix '-ipa-diagnostics'
+            }
+        }
     }
     sourceSets {
         main.java.srcDir(autoUpdate ? 'src/online/java' : 'src/offline/java')

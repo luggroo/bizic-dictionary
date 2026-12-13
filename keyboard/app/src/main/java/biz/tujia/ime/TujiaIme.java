@@ -17,6 +17,7 @@ import android.content.res.ColorStateList;
 import android.inputmethodservice.InputMethodService;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.text.StaticLayout;
 import android.text.SpannableStringBuilder;
@@ -133,6 +134,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private int dictionaryRequest;
     private TextView moreButton, prevChoices, nextChoices;
     private boolean selectingTone;
+    private final IpaSuggestions ipaSuggestions = new IpaSuggestions();
     private IpaKeyboard ipaLexicon;
     private boolean ipaLoading, ipaLoadFailed, destroyed;
     private boolean ipaEdited;
@@ -192,6 +194,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onDestroy() {
         destroyed = true;
+        ipaSuggestions.close();
         inputViewActive = false;
         KeyboardSettings.observeChanges(this, outputSettingsListener, false);
         settingsHandler.removeCallbacks(applyOutputSettings);
@@ -278,6 +281,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onStartInput(EditorInfo editor, boolean restarting) {
         super.onStartInput(editor, restarting);
+        ipaSuggestions.reset();
         inputViewActive = false;
         boolean retain = restarting && sameReflowEditor(editor);
         if (!retain) {
@@ -436,6 +440,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onFinishInputView(boolean finishingInput) {
         inputViewActive = false;
+        ipaSuggestions.invalidate();
         guideCue++;
         if (!sameReflowEditor(getCurrentInputEditorInfo())) resetDraft();
         super.onFinishInputView(finishingInput);
@@ -444,12 +449,14 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     @Override public void onWindowHidden() {
         super.onWindowHidden();
         if (reflowEditor != null) return;
+        ipaSuggestions.invalidate();
         mode = typingMode;
         symbols = numeric;
         shifted = false;
     }
 
     @Override public void onFinishInput() {
+        ipaSuggestions.reset();
         inputViewActive = false;
         if (!sameReflowEditor(getCurrentInputEditorInfo())) resetDraft();
         super.onFinishInput();
@@ -459,6 +466,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         verbSurface = "";
         selectionRevision++;
         closeKeyAlternatives();
+        ipaSuggestions.invalidate();
+        ipaMatches = Collections.emptyList();
         shownIpaPrefix = null;
         ipaEdited = false;
         closeHandDetail();
@@ -490,11 +499,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (newStart == newEnd && expectedSelections.contains(newEnd)) {
             while (!expectedSelections.isEmpty() && expectedSelections.removeFirst() != newEnd) { }
             if (!expectedSelections.isEmpty()) return;
-            // Own IPA edits already refreshed candidates at this cursor. Android 7 editors can
-            // time out on surrounding-text requests made inside the selection acknowledgement.
-            if (inIpaMode() && newEnd == selEnd && shownIpaPrefix != null
-                    && !" ".equals(shownIpaPrefix)) return;
+            // The edit already scheduled (or deliberately skipped) a refresh.
+            if (inIpaMode() && newEnd == selEnd) return;
         } else if (newStart != selStart || newEnd != selEnd) {
+            if (inIpaMode()) ipaSuggestions.invalidate();
             if ((draftInEditor || pendingWordSeparator) && surface != null && inputViewActive) {
                 // Some editors report an older caret while replying to a selection callback.
                 // Read the cursor once the callback has returned and the host can answer.
@@ -510,7 +518,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         selStart = newStart;
         selEnd = newEnd;
-        if (inIpaMode() && inputViewActive) showIpaCandidates();
+        if (inIpaMode() && inputViewActive) {
+            // An editor may replace text without moving the caret.
+            ipaSuggestions.invalidate();
+            showIpaCandidates();
+        }
     }
 
     private void acceptEditorSelection(int start, int end) {
@@ -536,6 +548,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private void layoutKeyboard() {
         if (surface == null) return;
         closeKeyAlternatives();
+        ipaSuggestions.invalidate();
+        ipaMatches = Collections.emptyList();
         shownIpaPrefix = null;
         closeHandDetail();
         closeReading();
@@ -1378,7 +1392,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             handSeparators = "";
             if (pad.hasInk()) pad.clear();
         });
-        handIconKey(controls, ToolbarIcon.Mark.BACKSPACE, "退格", KeyLook.UTILITY, this::backspace);
+        handIconKey(controls, ToolbarIcon.Mark.BACKSPACE, "退格", KeyLook.UTILITY, backspaceKey);
         LinearLayout bottom = row();
         body.addView(bottom, new LinearLayout.LayoutParams(-1, handEditRowHeight));
         LinearLayout left = row(), center = row(), right = row();
@@ -1790,7 +1804,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 ipaKey(line, text, 1, KeyLook.LETTER, false, () -> typeIpa(text),
                         Arrays.copyOfRange(options, 1, options.length));
             }
-            if (i == 2) iconKey(line, ToolbarIcon.Mark.BACKSPACE, "退格", 1.25f, this::backspace);
+            if (i == 2) iconKey(line, ToolbarIcon.Mark.BACKSPACE, "退格", 1.25f, backspaceKey);
         }
         LinearLayout line = row();
         body.addView(line, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -2079,38 +2093,67 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }, "Tujia-IPA-lexicon").start();
     }
 
+    // Applying a candidate must always validate the current editor, never just the cache.
     private String ipaPrefix(InputConnection editor) {
-        return IpaKeyboard.candidatePrefix(editor.getTextBeforeCursor(IpaKeyboard.MAX_VERBATIM_PREFIX + 1, 0),
-                editor.getTextAfterCursor(1, 0));
+        long start = SystemClock.uptimeMillis();
+        CharSequence before = editor.getTextBeforeCursor(IpaContext.WINDOW, 0);
+        long middle = SystemClock.uptimeMillis();
+        CharSequence after = before == null ? null : editor.getTextAfterCursor(1, 0);
+        ipaSuggestions.observe(Math.max(middle - start, SystemClock.uptimeMillis() - middle));
+        return IpaKeyboard.candidatePrefix(before, after);
     }
 
     private String pendingIpaWord() {
         InputConnection editor = getCurrentInputConnection();
-        return ipaEdited && editor != null ? ipaPrefix(editor) : null;
+        if (!ipaEdited || editor == null || selStart != selEnd || !canLearnWords()) return null;
+        IpaContext context = ipaSuggestions.cached(editor, selEnd);
+        if (context != null) return context.prefix();
+        return ipaSuggestions.slow() ? null : ipaPrefix(editor);
+    }
+
+    private final IpaSuggestions.Listener ipaResults = new IpaSuggestions.Listener() {
+        @Override public boolean current(InputConnection editor, int cursor, int dialects) {
+            return !destroyed && inputViewActive && inIpaMode() && editor == getCurrentInputConnection()
+                    && selStart == cursor && selEnd == cursor && dialects == KeyboardSettings.ipaDialects(TujiaIme.this);
+        }
+
+        @Override public void display(String prefix, int dialects, List<IpaKeyboard.Entry> matches) {
+            if (prefix == null || prefix.isEmpty()) ipaEdited = false;
+            shownIpaPrefix = prefix;
+            shownIpaDialects = dialects;
+            ipaMatches = matches;
+            resetCandidatePage();
+            renderIpaPage();
+        }
+    };
+
+    private void clearIpaCandidates() {
+        ipaSuggestions.cancel();
+        ipaMatches = Collections.emptyList();
+        shownIpaPrefix = null;
+        shownIpaDialects = 0;
+        resetCandidatePage();
+        // Remove stale click targets immediately. Keep the strip height stable during a burst.
+        if (choices != null) choices.removeAllViews();
+        if (prevChoices != null) {
+            updatePageControl(prevChoices, false, false);
+            updatePageControl(nextChoices, false, false);
+        }
     }
 
     private void showIpaCandidates() {
-        if (choices == null) return;
+        if (destroyed || !inputViewActive || !inIpaMode() || choices == null) return;
+        clearIpaCandidates();
         int dialects = KeyboardSettings.ipaDialects(this);
         if (dialects != 0 && ipaLexicon == null && !ipaLoading && !ipaLoadFailed) loadIpaLexicon();
         InputConnection editor = getCurrentInputConnection();
-        String prefix = editor == null || selStart != selEnd ? null : ipaPrefix(editor);
-        if (prefix == null || prefix.isEmpty()) ipaEdited = false;
-        String displayKey = prefix == null ? " " : prefix;
-        if (dialects == shownIpaDialects && displayKey.equals(shownIpaPrefix)) return;
-        shownIpaPrefix = displayKey;
-        shownIpaDialects = dialects;
-        resetCandidatePage();
-        if (prefix != null && !prefix.isEmpty()) {
-            List<String> learned = dialects == 0 ? Collections.emptyList()
-                    : learnedCompletions(UserDictionary.Form.IPA, prefix);
-            ipaMatches = IpaKeyboard.withVerbatim(prefix, ipaLexicon, dialects, learned);
-        } else if (prefix != null && dialects != 0 && ipaLexicon != null && engine != null) {
-            ipaMatches = ipaLexicon.starters(engine.ipaOpenings(), dialects);
-        } else {
-            ipaMatches = Collections.emptyList();
+        if (editor == null || selStart != selEnd) {
+            ipaSuggestions.invalidate();
+            ipaResults.display(null, dialects, Collections.emptyList());
+            return;
         }
-        renderIpaPage();
+        ipaSuggestions.refresh(editor, selEnd, dialects, ipaLexicon, engine,
+                canLearnWords() ? userDictionary : null, ipaResults);
     }
 
     private void renderIpaPage() {
@@ -2118,7 +2161,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         prepareCandidatePage(ipaMatches.size());
         if (ipaMatches.isEmpty()) {
             if (shownIpaDialects == 0) return;
-            String message = " ".equals(shownIpaPrefix) ? "输入音标查看候选"
+            String message = shownIpaPrefix == null ? "输入音标查看候选"
                     : ipaLoading ? "正在加载音标词库" : ipaLoadFailed ? "音标词库未载入" : "无匹配候选";
             choices.addView(label(message, compact ? 13 : 14, MUTED), weighted(1));
             return;
@@ -2190,7 +2233,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void completeIpa(InputConnection editor, String prefix, String replacement) {
         if (!inputViewActive || !inIpaMode() || editor != getCurrentInputConnection()) return;
-        if (!prefix.equals(ipaPrefix(editor))) return;
+        if (selStart != selEnd || !prefix.equals(shownIpaPrefix) || !prefix.equals(ipaPrefix(editor))) return;
         recordAction(prefix.equals(replacement) ? "确认音标原文" : "选择音标补全", replacement);
         if (prefix.isEmpty()) {
             long cursor = cursorAt(editor);
@@ -2202,6 +2245,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         closeMore();
         closeKeyAlternatives();
         if (replaceTypedText(editor, prefix, replacement)) {
+            ipaSuggestions.invalidate();
             if (ipaEdited && prefix.equals(replacement)) rememberUserWord(UserDictionary.Form.IPA, prefix);
             ipaEdited = false;
             pendingWordSeparator = true;
@@ -2210,6 +2254,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private boolean replaceTypedText(InputConnection editor, String original, CharSequence replacement) {
+        return replaceTypedText(editor, original, replacement, null);
+    }
+
+    private boolean replaceTypedText(InputConnection editor, String original, CharSequence replacement,
+                                     BackspaceTrace.Entry trace) {
         if (editor == null) return false;
         long cursor = cursorAt(editor);
         int end = (int) cursor, start = end - original.length();
@@ -2220,7 +2269,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         try {
             boolean selected = !editor.setComposingRegion(start, end);
             if (selected && !editor.setSelection(start, end)) return false;
-            if (editor.commitText(replacement, 1)) {
+            if (trace != null) trace.request(BackspaceTrace.Request.DRAFT, original.length() - replacement.length());
+            boolean accepted = editor.commitText(replacement, 1);
+            if (trace != null) trace.result(accepted);
+            if (accepted) {
                 expect(start + replacement.length());
                 return true;
             } else if (selected) {
@@ -2284,7 +2336,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                     }
                 }
             }
-            if (i == 2) iconKey(r, ToolbarIcon.Mark.BACKSPACE, "退格", 1.4f, this::backspace);
+            if (i == 2) iconKey(r, ToolbarIcon.Mark.BACKSPACE, "退格", 1.4f, backspaceKey);
         }
         LinearLayout r = row();
         body.addView(r, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -3449,6 +3501,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         ic.beginBatchEdit();
         try {
             if (!ic.commitText(output, 1)) return false;
+            if (inIpaMode()) {
+                if (selStart == selEnd) ipaSuggestions.append(ic, start, output);
+                else ipaSuggestions.invalidate();
+            }
             pendingWordSeparator = false;
             if (start >= 0) expect(start + output.length());
             return true;
@@ -3475,7 +3531,42 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (expectedSelections.size() > 32) expectedSelections.removeFirst();
     }
 
-    private void backspace() {
+    private BackspaceTrace.Entry traceBackspace(BackspaceTrace.Source source, long delay, int repeat) {
+        if (!CrashReports.backspaces.enabled() || !CrashReports.canRecord(getCurrentInputEditorInfo())) return null;
+        BackspaceTrace.Mode current = mode == IPA ? BackspaceTrace.Mode.IPA : mode == HAND ? BackspaceTrace.Mode.HAND
+                : mode == HAN ? BackspaceTrace.Mode.HAN : BackspaceTrace.Mode.SPELL;
+        return CrashReports.backspaces.begin(source, current, delay, repeat);
+    }
+
+    private final KeyboardTap.Backspace backspaceKey = new KeyboardTap.Backspace() {
+        @Override public BackspaceTrace.Entry down(long delay) {
+            return traceBackspace(BackspaceTrace.Source.TOUCH, delay, 0);
+        }
+
+        @Override public void click(BackspaceTrace.Entry touch) {
+            backspace(touch != null ? touch : traceBackspace(BackspaceTrace.Source.CLICK, 0, 0));
+        }
+    };
+
+    private void backspace(BackspaceTrace.Entry trace) {
+        if (trace != null) trace.callback(Math.abs(selEnd - selStart), inIpaMode() && ipaSuggestions.slow());
+        try {
+            deleteOnce(trace);
+        } finally {
+            if (trace != null) trace.finish();
+        }
+    }
+
+    private void afterBackspace() {
+        if (inIpaMode() && ipaSuggestions.slow()) {
+            clearIpaCandidates();
+            return;
+        }
+        readSentenceBoundary();
+        updateCandidates();
+    }
+
+    private void deleteOnce(BackspaceTrace.Entry trace) {
         recordAction("退格", "");
         pendingWordSeparator = false;
         if (mode == HAND && !direct) {
@@ -3486,7 +3577,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (selectingTone) { updateCandidates(); return; }
         if (!draft.isEmpty()) {
             String shorter = draft.substring(0, draft.offsetByCodePoints(draft.length(), -1));
-            if (draftInEditor && !replaceTypedText(getCurrentInputConnection(), draft, shorter)) return;
+            if (draftInEditor && !replaceTypedText(getCurrentInputConnection(), draft, shorter, trace)) return;
             draft = shorter;
             if (draft.isEmpty()) draftInEditor = false;
             updateCandidates();
@@ -3499,18 +3590,44 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             int start = Math.min(selStart, selEnd);
             ic.beginBatchEdit();
             try {
-                if (!ic.commitText("", 1)) return;
+                if (trace != null) trace.request(BackspaceTrace.Request.SELECTION, Math.abs(selEnd - selStart));
+                boolean accepted = ic.commitText("", 1);
+                if (trace != null) trace.result(accepted);
+                if (!accepted) return;
+                if (inIpaMode()) ipaSuggestions.invalidate();
                 expect(start);
             } finally {
                 ic.endBatchEdit();
             }
-            readSentenceBoundary();
-            updateCandidates();
+            afterBackspace();
             return;
         }
-        CharSequence before = ic.getTextBeforeCursor(8, 0);
-        if (before == null) { sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL); return; }
-        if (before.length() == 0) { readSentenceBoundary(); updateCandidates(); return; }
+        // Only a recent, anchored IPA word can skip the synchronous read.
+        // Arbitrary editor text still needs a live suffix for surrogate pairs and grouped Han.
+        CharSequence before = inIpaMode() ? ipaSuggestions.takeRecentKey(ic, selEnd) : null;
+        if (before == null) {
+            long started = SystemClock.uptimeMillis();
+            before = ic.getTextBeforeCursor(8, 0);
+            long elapsed = SystemClock.uptimeMillis() - started;
+            if (trace != null) trace.read(elapsed);
+            if (inIpaMode()) ipaSuggestions.observe(elapsed);
+        } else if (trace != null) {
+            trace.recentKey();
+        }
+        if (before == null) {
+            if (inIpaMode()) {
+                ipaSuggestions.invalidate();
+                clearIpaCandidates();
+            }
+            if (trace != null) trace.request(BackspaceTrace.Request.KEY_PAIR, 0);
+            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+            return;
+        }
+        if (before.length() == 0) {
+            if (inIpaMode()) ipaSuggestions.invalidate();
+            afterBackspace();
+            return;
+        }
         int len = Character.charCount(Character.codePointBefore(before, before.length()));
         if (before.charAt(before.length() - 1) == '˼') {
             String prefix = before.toString();
@@ -3524,13 +3641,25 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         int start = selStart;
         ic.beginBatchEdit();
         try {
-            if (!ic.deleteSurroundingText(len, 0)) return;
+            if (trace != null) trace.request(BackspaceTrace.Request.DELETE, len);
+            boolean accepted = ic.deleteSurroundingText(len, 0);
+            if (trace != null) trace.result(accepted);
+            if (!accepted) {
+                if (inIpaMode()) ipaSuggestions.invalidate();
+                return;
+            }
+            if (inIpaMode()) ipaSuggestions.remove(ic, start, before, len);
             if (start >= 0) expect(Math.max(0, start - len));
         } finally {
             ic.endBatchEdit();
         }
-        readSentenceBoundary();
-        updateCandidates();
+        afterBackspace();
+    }
+
+    private boolean hardwareBackspace(KeyEvent event) {
+        backspace(traceBackspace(BackspaceTrace.Source.KEY, SystemClock.uptimeMillis() - event.getEventTime(),
+                event.getRepeatCount()));
+        return true;
     }
 
     @Override public boolean onKeyDown(int code, KeyEvent ev) {
@@ -3590,7 +3719,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         if (isInputViewShown() && inIpaMode() &&
                 (ev.hasNoModifiers() || ev.hasModifiers(KeyEvent.META_SHIFT_ON))) {
-            if (code == KeyEvent.KEYCODE_DEL) { backspace(); return true; }
+            if (code == KeyEvent.KEYCODE_DEL) return hardwareBackspace(ev);
             int c = ev.getUnicodeChar();
             if (c > 0 && Character.isValidCodePoint(c) && !Character.isISOControl(c)) {
                 typeIpa(new String(Character.toChars(c)));
@@ -3599,7 +3728,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         if (!isInputViewShown() || !ev.hasNoModifiers() || direct)
             return super.onKeyDown(code, ev);
-        if (code == KeyEvent.KEYCODE_DEL) { backspace(); return true; }
+        if (code == KeyEvent.KEYCODE_DEL) return hardwareBackspace(ev);
         if (code == KeyEvent.KEYCODE_SPACE) { space(); return true; }
         if (code == KeyEvent.KEYCODE_ENTER && !draft.isEmpty()) { enter(); return true; }
         int c = ev.getUnicodeChar();

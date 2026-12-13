@@ -255,6 +255,11 @@ public final class SetupActivity extends Activity {
                 SettingsText.OPTION, INK), 4);
         addSpaced(diagnostics, label(strings.getString(R.string.setup_diagnostics_detail, CrashReports.EVENT_LIMIT), SettingsText.NOTE, MUTED), 6);
         addSpaced(diagnostics, action(strings.getString(R.string.setup_view_crash), false, v -> showCrash()), 8);
+        if (BuildConfig.DEFAULT_BACKSPACE_TRACE) {
+            addSpaced(diagnostics, label(strings.getString(R.string.setup_backspace_continuous,
+                    BackspaceTrace.LIMIT), SettingsText.NOTE, MUTED), 8);
+        }
+        addSpaced(diagnostics, action(strings.getString(R.string.setup_backspace), false, v -> showBackspaces()), 8);
         if (BuildConfig.KEYBOARD_ONLY) addSpaced(diagnostics,
                 action(strings.getString(R.string.privacy_title), false,
                         v -> startActivity(new Intent(this, PrivacyActivity.class))), 8);
@@ -288,6 +293,39 @@ public final class SetupActivity extends Activity {
                 false, imeStateObserver);
     }
 
+    private void showBackspaces() {
+        BackspaceTrace trace = CrashReports.backspaces;
+        boolean active = trace.enabled();
+        String title = strings.getString(R.string.setup_backspace);
+        String message = BuildConfig.DEFAULT_BACKSPACE_TRACE
+                ? strings.getString(R.string.setup_backspace_continuous, BackspaceTrace.LIMIT)
+                : strings.getString(R.string.setup_backspace_detail, BackspaceTrace.MINUTES, BackspaceTrace.LIMIT);
+        String events = trace.report();
+        String report = strings.getString(R.string.setup_backspace_summary, trace.touches(), trace.callbacks(),
+                trace.requests()) + "\n" + events;
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(events.isEmpty() ? message : message + "\n\n" + report)
+                .setPositiveButton(strings.getString(active ? R.string.setup_trace_stop : R.string.setup_trace_start),
+                        (d, w) -> {
+                            CrashReports.setBackspaceTracing(this, !active);
+                            Toast.makeText(this, strings.getString(active ? R.string.setup_trace_stopped
+                                    : R.string.setup_trace_started), Toast.LENGTH_SHORT).show();
+                        });
+        if (events.isEmpty()) {
+            dialog.setNegativeButton(strings.getString(R.string.setup_close), null);
+        } else {
+            dialog.setNegativeButton(strings.getString(R.string.setup_copy), (d, w) ->
+                    copyReport(title, title + " · Android " + Build.VERSION.RELEASE + "\n" + report,
+                            R.string.setup_trial_copied));
+            dialog.setNeutralButton(strings.getString(R.string.setup_delete), (d, w) -> {
+                CrashReports.setBackspaceTracing(this, false);
+                trace.clear();
+            });
+        }
+        dialog.show();
+    }
+
     private void showCrash() {
         String report = CrashReports.read(this);
         AlertDialog.Builder builder = new AlertDialog.Builder(this).setTitle(strings.getString(R.string.setup_crash_title));
@@ -299,7 +337,8 @@ public final class SetupActivity extends Activity {
                 .setNeutralButton(strings.getString(R.string.setup_delete), (d, w) -> CrashReports.clear(this))
                 .setNegativeButton(strings.getString(R.string.setup_email), null)
                 .setPositiveButton(strings.getString(R.string.setup_copy), null).show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> copyCrash(report));
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v ->
+                copyReport(strings.getString(R.string.setup_crash_label), report, R.string.setup_crash_copied));
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v -> emailCrash(report));
     }
 
@@ -354,8 +393,8 @@ public final class SetupActivity extends Activity {
         return row;
     }
 
-    private void copyCrash(String report) {
-        ClipData clip = ClipData.newPlainText(strings.getString(R.string.setup_crash_label), report);
+    private void copyReport(String title, String report, int confirmation) {
+        ClipData clip = ClipData.newPlainText(title, report);
         if (Build.VERSION.SDK_INT >= 33) {
             PersistableBundle extras = new PersistableBundle();
             extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
@@ -363,7 +402,7 @@ public final class SetupActivity extends Activity {
         }
         getSystemService(ClipboardManager.class).setPrimaryClip(clip);
         if (Build.VERSION.SDK_INT < 33) {
-            Toast.makeText(this, strings.getString(R.string.setup_crash_copied), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, strings.getString(confirmation), Toast.LENGTH_SHORT).show();
         }
     }
 

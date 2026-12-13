@@ -17,6 +17,17 @@ import java.util.ArrayDeque;
 import java.util.Date;
 
 public final class CrashReports extends Application {
+    static final BackspaceTrace backspaces = new BackspaceTrace(android.os.SystemClock::elapsedRealtime);
+    private static final String TRACE_ENABLED = "diagnostic_backspace_enabled";
+
+    static void setBackspaceTracing(Context context, boolean enabled) {
+        if (BuildConfig.DEFAULT_BACKSPACE_TRACE) {
+            context.getSharedPreferences("keyboard", MODE_PRIVATE).edit().putBoolean(TRACE_ENABLED, enabled).apply();
+        }
+        if (enabled) backspaces.start(BuildConfig.DEFAULT_BACKSPACE_TRACE);
+        else backspaces.stop();
+    }
+
     static final int EVENT_LIMIT = 64;
     private static final ArrayDeque<String> events = new ArrayDeque<>();
     private static boolean recording;
@@ -36,7 +47,7 @@ public final class CrashReports extends Application {
                 : action + " · " + bounded.replace("\n", "↵").replace("\r", "↵"));
     }
 
-    private static boolean canRecord(EditorInfo editor) {
+    static boolean canRecord(EditorInfo editor) {
         if (editor == null || (editor.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0
                 || (editor.inputType & InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT) return false;
         switch (editor.inputType & InputType.TYPE_MASK_VARIATION) {
@@ -71,6 +82,10 @@ public final class CrashReports extends Application {
         ContentChannel.start(this);
         // Only the original keyboard/settings process has diagnostic events to save.
         if (!isKeyboardProcess()) return;
+        if (BuildConfig.DEFAULT_BACKSPACE_TRACE &&
+                getSharedPreferences("keyboard", MODE_PRIVATE).getBoolean(TRACE_ENABLED, true)) {
+            backspaces.start(true);
+        }
         setRecording(KeyboardSettings.crashRecording(this));
         Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
         if (previous == null) return;
