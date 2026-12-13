@@ -4,6 +4,10 @@
  * Never apply this to Ye, Brassett or POJ romanization.
  */
 const IPA_TONE_SUPERSCRIPTS='⁰¹²³⁴⁵⁶⁷⁸⁹';
+// Representative Longshan pitch. Source transcriptions retain their original tone values.
+function longshanDisplayIPA(text){
+ return text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu,tone=>tone==='²⁴'?'³⁵':tone);
+}
 // Tian 1986 southern STEDT uses barred/underlined h for the sound written ħ here.
 function normalizeTianSouthern(value){return String(value??'').normalize('NFC').replaceAll('h̄','ħ').replaceAll('ẖ','ħ')}
 function isTianSouthern(record){return record?.source==='stedt-cb523fc3dc'&&record?.dialect==='南部'}

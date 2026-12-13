@@ -3,6 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../site'));
 const read=n=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'prepared',n+'.json.gz'))));
 const core=read('core');
+const rising=core.words.find(w=>w.id==='w1579');
+for(const key of ['mu35tɕiɛn35','mu24tɕiɛn24','mu24tɕiɛn55'])assert(rising._search.forms.includes(key),key);
 const wheelHead=core.words.find(w=>w.id==='baojing-shilu-1482');
 assert.equal(wheelHead._display.accent[0].text,'cākōbǎ');
 assert.equal(wheelHead._display.ye[0].text,'caxkoxbar');

@@ -17,7 +17,7 @@ const convert = vm.runInContext(`text => {
     if (!token || token === ' ' || token === '-') { output.push(token); continue; }
     const candidates = [...new Set(reverseYe(token).map(standardBrassettIPA).filter(Boolean))];
     if (candidates.length !== 1) return null;
-    output.push(candidates[0]);
+    output.push(longshanDisplayIPA(candidates[0]));
   }
   return output.join('');
 }`, runtime);

@@ -13,15 +13,19 @@ const Homophones=(()=>{
   if(!map.has(key))map.set(key,new Set());
   map.get(key).add(g);
  }
- function numbered(row){
-  const tones=clean(row[0]).match(/\d+/g);
-  return tones?.length===1&&row[1]?untoned(row[1])+tones[0]:'';
- }
- for(const g of HOMOPHONE_GROUPS)for(const [,forms,items] of g){
-  for(const row of forms){
-   for(const value of row)add(bySound,clean(value),g);
-   add(bySound,untoned(row[1]),g);add(bySound,numbered(row),g);
+ // Stored readings still identify old links and remain valid search keys.
+ const readingIPA=(row,p)=>p===0?longshanDisplayIPA(row[0]):row[0];
+ function searchKeys(row,p){
+  const values=new Set([clean(row[1]),clean(row[2]),untoned(row[1])]);
+  for(const ipa of new Set([row[0],readingIPA(row,p)])){
+   const value=clean(ipa),tones=value.match(/\d+/g);
+   values.add(value);
+   if(tones?.length===1&&row[1])values.add(untoned(row[1])+tones[0]);
   }
+  return values;
+ }
+ for(const g of HOMOPHONE_GROUPS)for(const [p,forms,items] of g){
+  for(const row of forms)for(const value of searchKeys(row,p))add(bySound,value,g);
   for(const [ids] of items)for(const id of ids)add(byId,id,g);
  }
  for(const alias of ['suo53','suɔ53','suo55'])for(const g of byId.get('w2181')||[])if(g[0][0]!==3)add(bySound,alias,g);
@@ -41,12 +45,12 @@ const Homophones=(()=>{
   const south=g[0][0]===3,pt=g[0][0],first=g[0][1][0];
   const matches=new Map();
   if(q)for(const [p,forms] of g)for(const row of forms){
-   if(!row.some(s=>clean(s)===q)&&untoned(row[1])!==q&&numbered(row)!==q)continue;
+   if(!searchKeys(row,p).has(q))continue;
    const k=untoned(row[1])===q?clean(row[1]):q;
    if(!matches.has(k))matches.set(k,[row,p]);
   }
   const displayed=matches.size?[...matches.values()]:[[first,pt]];
-  const reading=displayed.map(([row,p])=>E(name(row,p))+' /'+E(row[0])+'/').join(' · ');
+  const reading=displayed.map(([row,p])=>E(name(row,p))+' /'+E(readingIPA(row,p))+'/').join(' · ');
   const total=size(g)-g.filter(b=>b[2].some(x=>x[0].includes(id))).length;
   if(id&&!total)return byId.get(id)?.size>1?link(g):'';
   const text=id?label('其他同音义项','Other senses'):label('同音总览','Homophones');
@@ -83,7 +87,7 @@ const Homophones=(()=>{
   if(!g)return '';
   const current=origin&&byId.get(origin)?.has(g)?origin:'';
   const blocks=g.map(([pt,forms,items])=>{
-   const sounds=forms.map(row=>`<span class="sense-reading" data-ui-content>${E(name(row,pt))} <span data-script="ipa">/${E(row[0])}/</span></span>`).join('');
+   const sounds=forms.map(row=>`<span class="sense-reading" data-ui-content>${E(name(row,pt))} <span data-script="ipa">/${E(readingIPA(row,pt))}/</span></span>`).join('');
    let last='';
    const body=ranked(items).map(({ids,pos,tentative,words,scope})=>{
     const badge=scope?wordLoanBadge({_loan:{scope}}):'';

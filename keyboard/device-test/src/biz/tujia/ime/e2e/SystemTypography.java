@@ -126,17 +126,17 @@ final class SystemTypography {
             Paint form = new Paint();
             form.setTypeface(Typeface.DEFAULT_BOLD);
             form.setTextSize(sp(16, metrics));
-            for (String word : new String[]{"ai⁵⁵", "ŋa²⁴"}) {
+            for (String word : new String[]{"ai⁵⁵", "ŋa³⁵"}) {
                 KeyboardTest.Card card = test.visibleForm(word);
                 Rect line = card.lineBounds.get(card.lineBounds.size() - 1);
                 if (form.measureText(word) > line.width() - 12 * metrics.density)
                     throw new AssertionError("IPA candidate has no room for its full tone: " + word + " " + line);
             }
-            boolean thirdFits = test.pollNode("补全 kuɔ²⁴", false, 250) != null;
-            boolean fourthFits = test.pollNode("补全 ȵi²⁴", false, 250) != null;
+            boolean thirdFits = test.pollNode("补全 kuɔ³⁵", false, 250) != null;
+            boolean fourthFits = test.pollNode("补全 ȵi³⁵", false, 250) != null;
             test.press("下一页候选");
             test.waitAbsent("补全 那，ai⁵⁵");
-            test.waitForNode("补全 " + (fourthFits ? "kai²⁴" : thirdFits ? "ȵi²⁴" : "kuɔ²⁴"), false);
+            test.waitForNode("补全 " + (fourthFits ? "kai³⁵" : thirdFits ? "ȵi³⁵" : "kuɔ³⁵"), false);
             test.press("上一页候选");
             test.waitForNode("补全 那，ai⁵⁵", false);
             Rect symbols = test.waitForNode("字母或符号", false), done = test.waitForNode("完成", false);

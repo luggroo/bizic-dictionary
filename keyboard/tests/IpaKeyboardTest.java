@@ -78,7 +78,7 @@ public final class IpaKeyboardTest {
             List<CandidateEngine.Candidate> ranked = engine.ipaOpenings();
             List<IpaKeyboard.Entry> opening = keyboard.starters(ranked, both);
             check(opening.size() > 4, "IPA sentence starters should support a second page");
-            String[] first = {"ai⁵⁵", "ŋa²⁴", "kuɔ²⁴", "ȵi²⁴"};
+            String[] first = {"ai⁵⁵", "ŋa³⁵", "kuɔ³⁵", "ȵi³⁵"};
             for (int i = 0; i < first.length; i++)
                 check(first[i].equals(opening.get(i).ipa), "wrong frequency order in the IPA starter page");
             contains(keyboard.starters(ranked, south), "ŋo³³", "我");

@@ -7,7 +7,7 @@ from collections import defaultdict
 from zlib import crc32
 
 from ime_dictionary_index import REVIEWED_LINKS
-from tag_ipa_completions import glosses, ipa_key
+from tag_ipa_completions import glosses, ipa_key, source_ipa_key
 
 
 def preview_assets(files, dictionary):
@@ -60,27 +60,33 @@ def preview_assets(files, dictionary):
         if len({record[5] for record in options.values()}) > 1:
             put('form:' + written, list(options.values()))
 
-    # IPA completions have a surface and gloss but no source ID. Attach only a unique match.
+    # Resolve each original pitch separately so a unique source link survives display normalization.
     shortlist = defaultdict(list)
     for line in rows('ipa-completions.tsv'):
         if not line.strip() or line.startswith('#'):
             continue
         _, form, gloss = line.rstrip('\n').split('\t', 2)
         shortlist[ipa_key(form), gloss].append('ipa:' + form + ':' + gloss)
-    matches = defaultdict(set)
+    matches = defaultdict(lambda: defaultdict(set))
     for key, entry in entries.items():
         for form in entry.get('notations', {}).get('ipa', []):
             surface = ipa_key(form['text'])
             for meaning in glosses(entry.get('zh', '')):
                 for lookup in shortlist.get((surface, meaning), []):
-                    matches[lookup].add(key)
-    for lookup, ids in matches.items():
-        if len(ids) != 1:
-            continue
-        key, = ids
+                    matches[lookup][source_ipa_key(form['text'])].add(key)
+    for lookup, readings in matches.items():
         form = lookup.split(':', 2)[1]
-        record = list(by_entry.get(key, [key, '', '', '', '', entries[key].get('zh', '')]))
-        record[3] = form
-        put(lookup, record)
+        options = {}
+        for ids in readings.values():
+            if len(ids) != 1:
+                continue
+            key, = ids
+            record = list(by_entry.get(key, [key, '', '', '', '', entries[key].get('zh', '')]))
+            record[3] = form
+            options.setdefault(tuple(record[1:]), record)
+        if options:
+            # Preserve the first six fields for installed keyboards.
+            first, *rest = options.values()
+            put(lookup, first + rest)
     return {f'candidate-previews/{bucket}.json': json.dumps(shard, sort_keys=True, ensure_ascii=False,
             separators=(',', ':')).encode() for bucket, shard in shards.items()}
