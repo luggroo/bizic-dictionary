@@ -11,6 +11,73 @@ const server=http.createServer((req,res)=>{
     res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':'application/octet-stream'}).end(data);
   }catch{return res.writeHead(404).end();}
 });
+async function testEmbeddedKeyboard(browser){
+  const page=await browser.newPage({viewport:{width:1280,height:720}});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  let release;
+  const gate=new Promise(resolve=>{release=resolve});
+  try{
+    const host='http://127.0.0.1:'+server.address().port+'/host';
+    await page.route(host,route=>route.fulfill({contentType:'text/html',body:
+      '<!doctype html><iframe width="800" height="1500" src="/keyboard/"></iframe>'}));
+    let attempts=0;
+    await page.route('**/engine-data.js*',async route=>{
+      if(++attempts===1)return route.fulfill({status:503,body:''});
+      await gate;
+      await route.continue();
+    });
+    await page.goto(host);
+    const frame=page.frameLocator('iframe');
+    const click=id=>frame.locator('#'+id).click({timeout:5000});
+    const switchTo=async (id,panel)=>{
+      await click(id);
+      assert.equal(await frame.locator('#'+id).getAttribute('aria-pressed'),'true');
+      assert(await frame.locator('#'+panel).isVisible());
+    };
+    const wheel=async selector=>{
+      await frame.locator(selector).hover();
+      const before=await page.evaluate(()=>scrollY);
+      await page.mouse.wheel(0,95);
+      await page.waitForFunction(y=>scrollY>y,before,{timeout:3000});
+    };
+    await frame.locator('#retryEngine').waitFor();
+    await switchTo('ipaMode','ipaKeys');
+    await page.keyboard.type('p');
+    await frame.locator('#ipaKeys [data-symbol="i"]').click();
+    await frame.locator('#ipaKeys [data-symbol="³⁵"]').click();
+    assert.equal(await frame.locator('#draft').inputValue(),'pi³⁵');
+    await wheel('#ipaKeys [data-symbol="p"]');
+    await switchTo('typeMode','keys');
+    await page.keyboard.type('ga');
+    assert.equal(await frame.locator('#draft').inputValue(),'ga');
+    await wheel('#keys [data-letter="a"]');
+    await switchTo('handMode','hand');
+    await click('retryEngine');
+    await wheel('#canvas');
+    const pad=frame.locator('#canvas');
+    await pad.scrollIntoViewIfNeeded();
+    const {x,y,width,height}=await pad.boundingBox();
+    await page.mouse.move(x+width*.2,y+height*.5);
+    await page.mouse.down();
+    await page.mouse.move(x+width*.8,y+height*.5,{steps:5});
+    await page.mouse.up();
+    assert.equal(await frame.locator('#han button').count(),0);
+    release();
+    await frame.locator('#engineLoad').waitFor({state:'hidden'});
+    const match=frame.locator('#han button').filter({hasText:'一'}).first();
+    await match.waitFor({timeout:5000});
+    await match.click();
+    assert.equal(await frame.locator('#result').textContent(),'一');
+    await switchTo('ipaMode','ipaKeys');
+    assert.equal(await frame.locator('#draft').inputValue(),'pi³⁵');
+    await switchTo('typeMode','keys');
+    assert.equal(await frame.locator('#draft').inputValue(),'ga');
+    await wheel('#candidates');
+    assert.deepEqual(errors,[]);
+    console.log('PASS: embedded mode switching, keyboard focus, wheel scrolling, stroke and draft recovery');
+  }finally{release();await page.close()}
+}
 async function run(browser,mobile){
   const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -293,5 +360,5 @@ async function run(browser,mobile){
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||'/usr/bin/google-chrome',args:['--no-sandbox']});
-  try{await run(browser,false);await run(browser,true)}finally{await browser.close();server.close()}
+  try{await testEmbeddedKeyboard(browser);await run(browser,false);await run(browser,true)}finally{await browser.close();server.close()}
 })().catch(error=>{console.error(error);server.close();process.exitCode=1});

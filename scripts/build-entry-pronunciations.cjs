@@ -36,7 +36,9 @@ const atlas={};for(const point of ['60756','60823','60824']){
  for(const [s,v] of Object.entries(freq))tab[s]=Object.keys(v).sort((a,b)=>v[b]-v[a]||(a<b?-1:a>b?1:0))[0];
 }
 atlas.longshan={};
-for(const [ipa,ye,accent,brassett] of ctx.BizicSpellingRules){
+for(const [,,accent,brassett] of ctx.BizicSpellingRules){
+ // Reuse the converter's spelling aliases, but retain Brassett's source pitches.
+ const ipa=ctx.standardBrassettIPA(brassett).replaceAll('f','ɸ');
  atlas.longshan[accent]??=ipa;
  const raw=brassett.slice(0,-1);
  atlas.longshan[ctx.accentSyllable(raw,brassett.slice(-1))]??=ipa;

@@ -236,6 +236,6 @@
     markRecorded();
     paintNasal();
   }
-  $('ipaMode').onclick=()=>{choose(3);rebuild();candidates()};
+  $('ipaMode').onclick=event=>{switchInputMode(3,event);rebuild()};
   draft.addEventListener('select',paintNasal);
 })();

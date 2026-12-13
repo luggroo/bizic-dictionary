@@ -23,13 +23,16 @@ for (const [source, from] of schemes.entries()) {
 
 const result = (text, from, to) =>
   convert(text, from, to).map(part => part.value ?? part.literal ?? part.source).join('');
-assert.equal(result('bifzixkax，\nkax-i', 'ye', 'ipa'), 'pi²⁴tsɿ⁵⁵kʰa⁵⁵，\nkʰa⁵⁵-i');
+assert.equal(result('bifzixkax，\nkax-i', 'ye', 'ipa'), 'pi³⁵tsɿ⁵⁵kʰa⁵⁵，\nkʰa⁵⁵-i');
+assert.equal(result('bixbifbirbiv', 'ye', 'ipa'), 'pi⁵⁵pi³⁵pi²¹pi⁵¹');
+assert.equal(result('bí', 'accent', 'ipa'), 'pi³⁵');
+assert.equal(result('pi35pi³⁵pi˧˥pi24pi²⁴pi˨˦', 'ipa', 'ye'), 'bif'.repeat(6));
 assert.equal(result("pi24tsɿ55k'a55", 'ipa', 'ye'), 'bifzixkax');
 assert.equal(result('bi\u0301zi\u0304ka\u0304', 'accent', 'brassett'), 'bi2zi1ka1');
 assert.equal(result('kʰa˥˥', 'ipa', 'accent'), 'kā');
-assert.equal(result('huf huix', 'ye', 'ipa'), 'ɸu²⁴ ɸuei⁵⁵');
+assert.equal(result('huf huix', 'ye', 'ipa'), 'ɸu³⁵ ɸuei⁵⁵');
 assert.equal(result('fu24 ɸuei55', 'ipa', 'ye'), 'huf huix');
-assert.equal(result('hu²', 'brassett', 'ipa'), 'ɸu²⁴');
+assert.equal(result('hu²', 'brassett', 'ipa'), 'ɸu³⁵');
 assert.equal(result('yix yī', 'ye', 'ipa'), 'ji⁵⁵ yī');
 assert.equal(result('yī', 'accent', 'ipa'), 'ji⁵⁵');
 assert.equal(result('rev', 'ye', 'ipa'), 'zɤ⁵¹');

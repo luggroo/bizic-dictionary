@@ -267,6 +267,8 @@ body.keyboard-open #play {padding-bottom: 0}
 #menuOutputs .formChoice[aria-pressed=true] {border-color: #a9c7b4; background: #fff; color: var(--red)}
 #menuOutputs .formChoice[aria-pressed=true]::after {display: none}
 #wordOptions {display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; margin-top: 6px}
+/* IPA hides the output heading that normally reserves room for load status. */
+#outputOptions[hidden] + #wordOptions {margin-top: 1rem}
 :is(#wordOptions,#chineseInputDialog) .word-option {display: inline-flex; gap: 5px; align-items: center; min-height: 32px; font-size: .82rem}
 #wordOptions .word-option-group {display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center}
 #wordOptions .remembered-word-controls {margin-inline-start: auto; justify-content: flex-end}

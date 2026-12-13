@@ -16,7 +16,9 @@ const rows = vm.runInContext(`Object.values(NOTATION_CONFIG.yeSyllables).flat().
     if (!ipa) return null;
     const spelling = pinyinPalatalCore(normalizeNorthernSibilantRime(displayBrassettCore(core)));
     const direct = NOTATION_CONFIG.yeSyllables[spelling]?.includes(core) ?? false;
-    return { direct, row: [ipa.replaceAll('f', 'ɸ'), spelling + NOTATION_CONFIG.tones[tone].ye,
+    // The converter writes the rising tone as 35. Brassett source records retain 24.
+    const output = ipa.replaceAll('f', 'ɸ').replace(/²⁴$/, '³⁵');
+    return { direct, row: [output, spelling + NOTATION_CONFIG.tones[tone].ye,
       accentSyllable(spelling, tone), core + tone] };
   }).filter(Boolean)).sort((left, right) => Number(right.direct) - Number(left.direct))`, context);
 
