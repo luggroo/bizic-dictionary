@@ -23,6 +23,14 @@
   <string name="setup_cancel">Cancel</string>
   <string name="setup_clear">Clear</string>
   <string name="setup_personal_cleared">Personal dictionary cleared</string>
+  <string name="setup_backspace">Backspace diagnostics</string>
+  <string name="setup_backspace_continuous">This diagnostic build keeps the source, timing and request lengths of the last %1$d backspace actions in memory by default. It skips sensitive fields and never records text or touch coordinates in this report. Nothing is uploaded. Stop, copy or delete the report under Backspace diagnostics.</string>
+  <string name="setup_backspace_detail">Record for %1$d minutes. The last %2$d backspace actions stay in memory with their source, timing and request lengths. Sensitive fields are skipped. No text or touch coordinates. Return here to copy the report. Starting again clears it.</string>
+  <string name="setup_backspace_summary">Touches %1$d · Callbacks %2$d · Requests %3$d\nTimes in ms, lengths in UTF-16 units. Requests do not measure actual text changes.</string>
+  <string name="setup_trace_start">Start</string>
+  <string name="setup_trace_stop">Stop</string>
+  <string name="setup_trace_started">Backspace recording started</string>
+  <string name="setup_trace_stopped">Backspace recording stopped</string>
   <string name="setup_diagnostics_title">Privacy and crash reports</string>
   <string name="setup_record_actions">Attach keyboard actions</string>
   <string name="setup_sensitive_fields">The keyboard skips sensitive fields based on Android field flags. Similar content in ordinary fields may still be recorded.</string>

@@ -1,5 +1,6 @@
 package biz.tujia.ime;
 
+import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -13,6 +14,15 @@ final class KeyboardTap implements View.OnTouchListener, View.OnAttachStateChang
     private Flick flick;
     private float downX, downY;
 
+    private Backspace backspace;
+    private BackspaceTrace.Entry touch, dispatched;
+
+    interface Backspace extends Runnable {
+        BackspaceTrace.Entry down(long delay);
+        void click(BackspaceTrace.Entry entry);
+        @Override default void run() { click(null); }
+    }
+
     interface Flick {
         default void start(float x, float y) { }
         void move(float dx, float dy);
@@ -21,8 +31,13 @@ final class KeyboardTap implements View.OnTouchListener, View.OnAttachStateChang
     }
 
     static void bind(View key, Runnable click) {
-        key.setOnClickListener(v -> click.run());
         KeyboardTap gesture = new KeyboardTap(key);
+        if (click instanceof Backspace) {
+            gesture.backspace = (Backspace) click;
+            key.setOnClickListener(v -> gesture.backspace.click(gesture.dispatched));
+        } else {
+            key.setOnClickListener(v -> click.run());
+        }
         key.setOnTouchListener(gesture);
         key.addOnAttachStateChangeListener(gesture);
     }
@@ -44,6 +59,7 @@ final class KeyboardTap implements View.OnTouchListener, View.OnAttachStateChang
             case MotionEvent.ACTION_DOWN:
                 cancel();
                 if (!key.isEnabled()) return false;
+                if (backspace != null) touch = backspace.down(SystemClock.uptimeMillis() - event.getEventTime());
                 pointer = event.getPointerId(0);
                 downX = event.getX();
                 downY = event.getY();
@@ -67,8 +83,18 @@ final class KeyboardTap implements View.OnTouchListener, View.OnAttachStateChang
                     boolean click = !held && key.isShown() && key.isEnabled()
                             && inside(event.getX(up), event.getY(up));
                     if (held && flick != null) flick.finish(event.getX(up) - downX, event.getY(up) - downY);
+                    if (touch != null) touch.release(SystemClock.uptimeMillis() - event.getEventTime());
+                    // performClick also serves accessibility. Only attribute synchronous
+                    // callbacks from this release to the physical touch.
+                    if (click) {
+                        dispatched = touch;
+                        touch = null;
+                    }
                     cancel();
-                    if (click) key.performClick();
+                    if (click) {
+                        try { key.performClick(); }
+                        finally { dispatched = null; }
+                    }
                 }
                 return true;
             case MotionEvent.ACTION_CANCEL:
@@ -92,6 +118,10 @@ final class KeyboardTap implements View.OnTouchListener, View.OnAttachStateChang
     }
 
     private void cancel() {
+        if (touch != null) {
+            touch.cancel();
+            touch = null;
+        }
         key.removeCallbacks(this);
         pointer = -1;
         held = false;

@@ -58,6 +58,9 @@ public final class PrivacyActivity extends Activity {
         TextView detail = findViewById(R.id.privacy_diagnostic_detail);
         detail.setText(strings.getString(BuildConfig.KEYBOARD_ONLY ? R.string.keyboard_privacy_diagnostic
                 : R.string.privacy_diagnostic, CrashReports.EVENT_LIMIT));
+        if (BuildConfig.DEFAULT_BACKSPACE_TRACE) {
+            detail.append("\n\n" + strings.getString(R.string.setup_backspace_continuous, BackspaceTrace.LIMIT));
+        }
         CheckBox record = findViewById(R.id.privacy_diagnostics);
         // The Android view hierarchy restores unsaved edits after a configuration change.
         record.setChecked(KeyboardSettings.crashRecording(this));

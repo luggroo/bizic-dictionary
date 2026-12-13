@@ -96,6 +96,7 @@ public final class KeyboardTest extends Instrumentation {
                 new SystemCompatibility(this).trialEditor();
             }
             if (suite.equals("setup-guide")) testSetupGuide();
+            if (suite.equals("backspace-trace")) testBackspaceTrace();
             if (suite.equals("all") || suite.equals("ipa")) testIpaInput();
             if (suite.equals("candidate-layout") || suite.equals("typing-only")) testCandidateLayout();
             if (suite.equals("han-live")) {
@@ -1517,6 +1518,47 @@ public final class KeyboardTest extends Instrumentation {
         } finally { root.recycle(); }
         if (!Boolean.valueOf(expected).equals(enabled))
             throw new AssertionError(caption + " should have enabled=" + expected + "; saw " + enabled);
+    }
+
+    private void testBackspaceTrace() {
+        stage("One cancelled touch and one IPA deletion, excluding a password field");
+        boolean en = englishSettings();
+        String title = en ? "Backspace diagnostics" : "退格诊断";
+        openKeyboardSettings();
+        launcherControl(title, false, true);
+        launcherControl(en ? "START" : "开始记录", false, true);
+        launcherControl(en ? "View last crash report" : "查看上次崩溃日志", false, false);
+        returnFromKeyboardSettings();
+
+        tapField(host.first);
+        press("音标");
+        press("m");
+        press("a");
+        expectText(host.first, "ma");
+        Rect key = waitForNode("退格", false);
+        long down = SystemClock.uptimeMillis();
+        inject(down, MotionEvent.ACTION_DOWN, key.centerX(), key.centerY());
+        inject(down, MotionEvent.ACTION_CANCEL, key.centerX(), key.centerY());
+        press("退格");
+        expectText(host.first, "m");
+        runOnMainSync(() -> host.nativeScenario(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD,
+                EditorInfo.IME_ACTION_DONE, false));
+        tapField(host.first);
+        waitForNode("英文直输", false);
+        press("a");
+        press("退格");
+        expectText(host.first, "");
+
+        openKeyboardSettings();
+        launcherControl(title, false, true);
+        String report = launcherControl(en ? "Record for " : "开启后记录", true, false);
+        String summary = en ? "Touches 2 · Callbacks 1 · Requests 1" : "触摸 2 次 · 退格回调 1 次 · 删除请求 1 次";
+        if (!report.contains(summary) || !report.contains("#1 IPA TOUCH") || !report.contains(" cancel")
+                || !report.contains("#2 IPA TOUCH") || !report.contains("request="))
+            throw new AssertionError("Unexpected backspace report: " + report);
+        launcherControl(en ? "DELETE" : "删除", false, true);
+        launcherControl(en ? "View last crash report" : "查看上次崩溃日志", false, false);
+        returnFromKeyboardSettings();
     }
 
     private void testCrashRecordingDefault() {
