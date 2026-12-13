@@ -13,6 +13,7 @@ globalThis.BizicSpelling = (() => {
     if (scheme !== 'ipa') return text;
     return text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, char => String(superscripts.indexOf(char)))
       .replace(/[˥˦˧˨˩]/g, char => String('˩˨˧˦˥'.indexOf(char) + 1))
+      .replace(/24/g, '35') // Accept older rising-tone transcriptions as input.
       .replace(/(t[͜͡]?[sɕ]|[ptk])h/g, '$1ʰ')
       .replace(/[͜͡]/g, '')
       .replace(/ɲ̟|ɲ/g, 'ȵ').replace(/ɑ/g, 'a').replace(/ɡ/g, 'g')

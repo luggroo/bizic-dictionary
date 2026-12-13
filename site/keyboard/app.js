@@ -137,8 +137,14 @@ function learnedChoices(value){
   if(!learningEnabled)return [];
   return learned.filter(x=>x.count>=2&&x.scheme===scheme&&x.key.startsWith(key)).sort((a,b)=>b.count-a.count).map(row=>({form:row.form,short:'',meaning:'',source:'learned',kind:0,consumed:value.length,commit:()=>submit(row.form)}));
 }
-$('typeMode').onclick=()=>choose(typingMode);
-$('handMode').onclick=()=>choose(2);
+function switchInputMode(next,event){
+  choose(next);
+  // Mouse users can start typing immediately. Keep keyboard navigation on the buttons.
+  if(next!==2 && event.detail)draft.focus({preventScroll:true});
+  if(next===2 && strokes.length && drawingPointer===null)recognizeInk(false);
+}
+$('typeMode').onclick=event=>switchInputMode(typingMode,event);
+$('handMode').onclick=event=>switchInputMode(2,event);
 addOutputChoices($('menuOutputs'),selectOutput);
 
 const learningControls=$('wordOptions'),learningLabel=node('label','','word-option'),learningToggle=document.createElement('input');
@@ -1072,6 +1078,12 @@ function acceptGlyph(glyph,correct=false){
   strokes=[];paint();candidates();
 }
 function glyphButtons(glyphs=[],correct=false){
+  // The pad can collect strokes before the recognizer is available.
+  $('han').setAttribute('aria-busy',String(!core));
+  if(!core){
+    $('han').replaceChildren(node('small','词库加载后可识别笔迹','hint'));
+    return;
+  }
   const sample=!glyphs.length;
   const options=sample?['嘎','尬','波','俐','木','三']:glyphs.slice(0,6);
   $('han').replaceChildren(...options.map(glyph=>{
@@ -1080,10 +1092,10 @@ function glyphButtons(glyphs=[],correct=false){
     return pick;
   }));
 }
-function recognizeInk(){
+function recognizeInk(autoCommit=true){
   clearTimeout(handTimer);
   const revision=++inkRevision;
-  if(!strokes.length){glyphButtons();return}
+  if(!core || !strokes.length){glyphButtons();return}
   const at=output.selectionStart,end=output.selectionEnd,revisionAtStart=editRevision;
   handTimer=setTimeout(async()=>{
     if(mode!==2||drawingPointer!==null||revision!==inkRevision)return;
@@ -1092,16 +1104,13 @@ function recognizeInk(){
     try{glyphs=await recognizeHand(paths,canvas.clientWidth,canvas.clientHeight)}catch{glyphs=core.recognize(paths)}
     if(mode!==2||revision!==inkRevision||revisionAtStart!==editRevision||at!==output.selectionStart||end!==output.selectionEnd)return;
     glyphButtons(glyphs);
-    if(glyphs.length)handTimer=setTimeout(()=>{
+    if(autoCommit && glyphs.length)handTimer=setTimeout(()=>{
       if(mode!==2||revision!==inkRevision||revisionAtStart!==editRevision||at!==output.selectionStart||end!==output.selectionEnd)return;
       acceptGlyph(glyphs[0]);glyphButtons(glyphs,true);
     },900);
   },150);
 }
 glyphButtons();
-$('keyboardPanel').addEventListener('wheel',e=>{
-  if(Math.abs(e.deltaY)>=Math.abs(e.deltaX) && !e.ctrlKey)e.preventDefault();
-},{passive:false});
 function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
 canvas.onpointerdown=e=>{
   if(!e.isPrimary || drawingPointer!==null)return;
@@ -1332,6 +1341,9 @@ async function startKeyboard(){
   }
   renderLibrary();
   core=engine;
+  glyphButtons();
+  // Show matches for existing ink without inserting text after a slow load or retry.
+  if(mode===2 && strokes.length && drawingPointer===null)recognizeInk(false);
   const trialWord=window.location && new URLSearchParams(window.location.search).get('try');
   if(trialWord && allWords.some(e=>e.word===trialWord || e.plain===trialWord || e.diacritic===trialWord)){
     choose(1,true);

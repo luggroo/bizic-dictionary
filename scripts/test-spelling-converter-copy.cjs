@@ -23,8 +23,8 @@ const { chromium } = require('playwright');
     const copy = page.locator('[data-copy]');
     assert.equal(await copy.isDisabled(), true);
     for (const [input, expected] of [
-      ['huf', 'ɸu²⁴'],
-      ['huf\nrie!', 'ɸu²⁴\nrie!'],
+      ['huf', 'ɸu³⁵'],
+      ['huf\nrie!', 'ɸu³⁵\nrie!'],
       ['rie\n?!', 'rie\n?!']
     ]) {
       await source.fill(input);
