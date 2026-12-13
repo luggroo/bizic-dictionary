@@ -93,6 +93,9 @@ let server,base=process.env.BASE_URL;
   }
   console.log('PASS: locale preference, reversible pretranslated text/attributes, mobile layout and shared assets');
   await p.goto(base+'en/#words?q='+encodeURIComponent('吃'));await p.waitForSelector('.word-card');await ready(p);
+  if(await p.locator('link[href*="desktop/theme.css"]').count()){
+   assert.match(await p.locator('body>aside').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.webp/);
+  }
   assert.equal(await p.title(),'Tujia Dictionary | Bizic Academy 毕兹学堂');
   await p.locator('.word-card-content').first().click();await p.waitForSelector('dialog[open] #detail-body h2');await ready(p);
   const id=new URL(p.url()).searchParams.get('id');assert(id);

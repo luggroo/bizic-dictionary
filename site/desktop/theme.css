@@ -5,6 +5,7 @@
   --wine:#5c3027; --ivory:#fffcf6; --border:#d7c6b4;
   --han:"Songti SC",STSong,"Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
   --mast:97px; --tools:203px; --inset:clamp(20px,3vw,56px);
+  --taitai:url("taitai.webp");
   --rule:var(--line); --page:var(--paper); --red:var(--accent); --active:#b74933;
   --quiet:var(--muted); --apricot:var(--selected); --key-rule:var(--border);
 }
@@ -54,7 +55,7 @@ body>aside {
   position:sticky;inset:0 0 auto;z-index:45;box-sizing:border-box;width:100%;height:var(--mast);
   padding:0 var(--tools) 16px var(--inset);display:flex;flex-direction:row;
   align-items:center;gap:clamp(15px,2.6vw,48px);overflow:visible;
-  background:var(--ivory) url("taitai.svg") repeat-x center bottom;border:0
+  background:var(--ivory) var(--taitai) repeat-x center bottom / 91px 16px;border:0
 }
 body>aside>.brand {flex:none;gap:9px;color:var(--ink);text-decoration:none}
 body>aside .brand-logo {width:50px;height:36px}
@@ -160,7 +161,7 @@ body[data-view=words] #detail:has(.word-entry-form) #close {order:-1;font-size:0
 body[data-view=words] #detail:has(.word-entry-form) #close:before {content:"‹  返回搜索结果";font-size:14px}
 html[lang=en] body[data-view=words] #detail:has(.word-entry-form) #close:before {content:"‹  Back to results"}
 body[data-entry-page] :is(#detail[open],footer) {max-width:920px;margin-inline:auto;background:var(--paper)}
-body[data-entry-page] #detail[open] {border-top:16px solid transparent;border-image:url(taitai.svg) 16 0 0 repeat}
+body[data-entry-page] #detail[open] {border-top:16px solid transparent;border-image:var(--taitai) 100% 0 0 repeat}
 /* shared dictionary */
 body #detail #detail-body .word-entry-form .entry-heading {display:flex;align-items:baseline;gap:8px 14px}
 body #detail #detail-body .entry-heading>:is(.variety-pill,.localities) {order:-2}
@@ -327,7 +328,6 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   body:has(#main .academy-destinations) {
     --bar:clamp(60px,11svh,86px);--inset:clamp(14px,5vw,20px);--paper:#fffcf5;--ivory:var(--paper)
   }
-  body:has(#main .academy-destinations)>aside {background-image:url("taitai.webp")}
   body:has(#main .academy-destinations) .brand-logo {width:clamp(32px,12vw - 6px,42px)}
   html[lang=zh-CN] body:has(#main .academy-destinations)>aside>.brand .bilingual-label>.ui-secondary {
     font:700 clamp(18px,5.6vw,21px)/1.35 var(--han);letter-spacing:.08em

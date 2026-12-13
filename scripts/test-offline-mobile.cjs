@@ -194,14 +194,25 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
     assert(await coach.getByText('跟着教程开始用土家语打字').isVisible());
     const [yes, no, tip, entry] = await Promise.all([enable,later,coach,invite].map(el => el.boundingBox()));
     assert(yes.x + yes.width <= no.x && tip.y + tip.height <= entry.y);
+    const pointsToEntry = () => invite.evaluate(button => {
+      const arrow = getComputedStyle(button, '::before');
+      const box = button.getBoundingClientRect();
+      const x = box.left + parseFloat(arrow.left);
+      const y = box.top + box.height / 2;
+      return arrow.content !== 'none' && Math.abs(x - box.left - box.width / 2) < 1 &&
+        button.contains(document.elementFromPoint(x, y));
+    });
+    assert(await pointsToEntry(), 'The tutorial points at the keyboard activation button');
     await later.click();
     assert(await coach.isHidden() && await invite.isVisible());
+    assert.equal(await invite.evaluate(el => getComputedStyle(el, '::before').content), 'none');
     await page.reload();
     await ready(page, 'home');
     await invite.waitFor();
     assert(await coach.isHidden());
     await invite.click();
     await coach.waitFor();
+    assert(await pointsToEntry(), 'Reopening the tutorial restores its pointer');
     assert(await home.locator('#academy-home-search').isVisible());
     await simulateIme({enabled: true, selected: false});
     await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/switch');
@@ -248,6 +259,7 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
   await home.waitFor();
   await home.locator('[data-view="knowledge"]').click();
   await ready(page, 'knowledge');
+  assert.match(await page.locator('.academy-toolbar').evaluate(el => getComputedStyle(el).backgroundImage), /taitai\.webp/);
   const knowledge = page.locator('#academy-knowledge');
   assert.equal(await knowledge.locator('h1').innerText(), '语言知识');
   assert.deepEqual(await knowledge.locator('button strong [data-ui-source]').allTextContents(), ['语法', '记音', '历史比较']);

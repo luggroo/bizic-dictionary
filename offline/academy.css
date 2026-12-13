@@ -124,7 +124,7 @@ html[data-edition] body.academy-app { --ink:var(--academy-ink); --muted:var(--ac
 html[data-edition] .academy-app .shell > header,
 html[data-academy-guide] body > aside, html[data-academy-guide] .shell > header { display:none; }
 html[data-edition] .academy-app #main {
-  box-sizing:border-box; margin:0 auto; max-width:1000px; min-height:0; padding:22px 20px 44px;
+  box-sizing:border-box; margin:0 auto; max-width:1000px; min-height:0; padding:10px 20px 44px;
   background:var(--academy-canvas); color:var(--academy-ink);
 }
 html[data-edition] .academy-app #main:has(#academy-home) { padding-top:0; }
@@ -142,12 +142,18 @@ html[data-edition] #academy-update-progress {
 }
 html[data-edition][data-theme="dark"] #academy-update-progress { color:#bfbfbf; }
 #academy-update-progress[hidden] { display:none; }
+/* The 13px band uses the old 1px rule and 12px of the space above the content. */
 html[data-edition] .academy-toolbar, html[data-edition] .academy-guide-bar {
   position:sticky; z-index:20; top:0; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;
   width:100%; height:auto; min-height:54px; padding:4px 12px; background:var(--academy-canvas); color:var(--academy-ink);
-  border:0; border-bottom:1px solid var(--academy-line);
+  border:0;
 }
-html[data-edition] .academy-app[data-academy-home="yes"] .academy-toolbar { position:relative; max-width:550px; margin:auto; border-bottom:0; padding:14px 12px 0; }
+html[data-edition] .academy-app[data-academy-home="no"] .academy-toolbar,
+html[data-edition] .academy-guide-bar {
+  min-height:66px; padding-bottom:17px;
+  background:var(--academy-canvas) url("taitai.webp") repeat-x center bottom / 74px 13px;
+}
+html[data-edition] .academy-app[data-academy-home="yes"] .academy-toolbar { position:relative; max-width:550px; margin:auto; padding:14px 12px 0; }
 .academy-toolbar-logo { display:none; width:88px; height:61px; object-fit:contain; }
 html[data-edition] .academy-app[data-academy-home="yes"] .academy-toolbar-logo { display:block; }
 html[data-edition] .academy-icon-button, html[data-edition] .academy-guide-back {
@@ -243,8 +249,10 @@ html[data-edition] .academy-knowledge-list button {
   .academy-knowledge-list button > svg { width:16px; margin-left:4px; }
 }
 html[data-edition] #academy-home .academy-ime-card {
+  --coach-bg:#e6efff; --coach-ink:#18345c;
   flex:0 0 auto; margin:4px 0 0; color:var(--academy-ink);
 }
+html[data-edition][data-theme="dark"] #academy-home .academy-ime-card { --coach-bg:#263e61; --coach-ink:#f0f5ff; }
 .academy-ime-entry { display:flex; align-items:center; flex-wrap:wrap; padding:4px 8px; border-radius:12px; background:var(--ime-fill,transparent); }
 .academy-ime-card[data-state="enabled"] { --ime-fill:#fff3ce; --ime-action:#83561f; }
 html[data-theme="dark"] .academy-ime-card[data-state="enabled"] { --ime-fill:#42371e; --ime-action:#eac48f; }
@@ -258,12 +266,14 @@ html[data-edition] #academy-home #academy-ime-invite {
 .academy-ime-status-icon { margin-right:8px; }
 html[data-theme="dark"] .academy-ime-icon { content:url(tujia-keyboard-dark.svg); }
 html[data-edition] #academy-ime-coach {
-  --coach-bg:#e6efff; --coach-ink:#18345c;
-  position:relative; margin:0 4px 12px; padding:12px 14px 10px; border-radius:14px;
+  margin:0 4px 12px; padding:12px 14px 10px; border-radius:14px;
   background:var(--coach-bg); color:var(--coach-ink); box-shadow:0 3px 12px #0002;
 }
-html[data-edition][data-theme="dark"] #academy-ime-coach { --coach-bg:#263e61; --coach-ink:#f0f5ff; }
-#academy-ime-coach::after { content:""; position:absolute; top:100%; left:calc(50% + 20px); transform:translateX(-50%); border:10px solid transparent; border-top-color:var(--coach-bg); border-bottom:0; }
+#academy-ime-invite[aria-expanded="true"] { position:relative; }
+#academy-ime-invite[aria-expanded="true"]::before {
+  content:""; position:absolute; bottom:calc(100% + 3px); left:50%; transform:translateX(-50%); pointer-events:none;
+  border:10px solid transparent; border-top-color:var(--coach-bg); border-bottom:0;
+}
 .academy-ime-copy { max-height:25vh; overflow:auto; }
 html[data-edition] #academy-home #academy-ime-question, html[data-edition] #academy-home #academy-ime-hint { margin:0; color:inherit; font-size:16px; line-height:1.4; }
 html[data-edition] #academy-home #academy-ime-question { font-weight:650; }
