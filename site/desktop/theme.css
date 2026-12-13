@@ -119,7 +119,7 @@ body .word-card {background:transparent}
 body .word-card .word-card-content {display:flex;min-height:84px;align-items:center;padding:10px 13px}
 body .word-card-heading {flex:0 1 max-content;min-width:min(40%,12rem);max-width:62%;align-self:center}
 body .word-card-definition {flex:1 1 max-content;min-width:0;gap:4px;padding-right:12px}
-#word-results .word-card-meaning {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.word-card .word-card-meaning {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 body .word-card-dialect .localities {min-width:0}
 .pill.variety-baojing-both {color:#794218;background:linear-gradient(65deg,#fff6ca 52%,#ffedd5 52%)}
 body .word-card .word-card-title {color:var(--wine);font-size:26px}
@@ -262,10 +262,10 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   html[lang=en] .hero .academy-search-scope {width:310px}
   .hero .academy-search-scope>div {height:100%;margin:0 -4px}
   html #main .hero .academy-search-scope button {
-    background:var(--green);color:white;border:0;border-radius:5px;min-height:48px;
+    border-radius:5px;min-height:48px;
     margin:0 4px;padding:5px 3px;font-family:inherit;font-size:14px;line-height:1.2
   }
-  #main .hero .academy-search-scope button:hover {background:var(--wine)}
+  #main .hero .academy-search-scope button:hover {filter:brightness(.94)}
 }
 @media(max-width:900px) {
   html:root {--mast:0px;--inset:16px;--bar:60px}
