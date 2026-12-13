@@ -15,7 +15,7 @@ const mount = '/bizic-dictionary/';
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon',
   '.woff2': 'font/woff2', '.gz': 'application/gzip', '.webmanifest': 'application/manifest+json'
 };
 const badId = 'han-tujia-50-687921d332ba95';
@@ -175,6 +175,9 @@ async function compareSharedEntry(context, sidebar, base) {
     await ready(sidebar, 'w2087');
     await sidebar.waitForFunction(() => !wordIndexPartial());
     await shared.locator('.entry-heading').waitFor();
+    if (await shared.locator('link[href*="desktop/theme.css"]').count()) {
+      assert.match(await shared.locator('#detail').evaluate(el => getComputedStyle(el).borderImageSource), /taitai\.webp/);
+    }
     for (const mode of ['accent', 'ye']) {
       for (const page of [sidebar, shared]) {
         await page.locator('#detail-spelling-control select').selectOption(mode);
