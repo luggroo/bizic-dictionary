@@ -14,7 +14,7 @@ const start = origin + '/index.html';
 const contentTypes = {
   '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.gz': 'application/octet-stream', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.woff': 'font/woff', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json'
+  '.png': 'image/png', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json'
 };
 const csp = "default-src 'none'; base-uri 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'; child-src 'none'";
 
@@ -138,6 +138,8 @@ async function checkHomeActions(page, {firstPaint = false, android = false} = {}
   const bird = page.locator('.academy-toolbar-logo');
   assert(await bird.isVisible());
   assert(await bird.evaluate(img => img.complete && img.naturalWidth > 0));
+  assert.match(await bird.getAttribute('src'), /yangque-logo\.svg$/);
+  assert.equal(await home.locator('.academy-search-scope button > svg[aria-hidden="true"]').count(), 2);
   const keyboardMark = home.locator('.academy-ime-card img.academy-ime-icon[src="tujia-keyboard.svg"]:visible');
   assert(await keyboardMark.isVisible());
   assert(await keyboardMark.evaluate(img => img.complete && img.naturalWidth > 0));
@@ -192,14 +194,25 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
     assert(await coach.getByText('跟着教程开始用土家语打字').isVisible());
     const [yes, no, tip, entry] = await Promise.all([enable,later,coach,invite].map(el => el.boundingBox()));
     assert(yes.x + yes.width <= no.x && tip.y + tip.height <= entry.y);
+    const pointsToEntry = () => invite.evaluate(button => {
+      const arrow = getComputedStyle(button, '::before');
+      const box = button.getBoundingClientRect();
+      const x = box.left + parseFloat(arrow.left);
+      const y = box.top + box.height / 2;
+      return arrow.content !== 'none' && Math.abs(x - box.left - box.width / 2) < 1 &&
+        button.contains(document.elementFromPoint(x, y));
+    });
+    assert(await pointsToEntry(), 'The tutorial points at the keyboard activation button');
     await later.click();
     assert(await coach.isHidden() && await invite.isVisible());
+    assert.equal(await invite.evaluate(el => getComputedStyle(el, '::before').content), 'none');
     await page.reload();
     await ready(page, 'home');
     await invite.waitFor();
     assert(await coach.isHidden());
     await invite.click();
     await coach.waitFor();
+    assert(await pointsToEntry(), 'Reopening the tutorial restores its pointer');
     assert(await home.locator('#academy-home-search').isVisible());
     await simulateIme({enabled: true, selected: false});
     await page.waitForFunction(() => document.querySelector('#academy-ime-action')?.getAttribute('href') === '/_app/keyboard/switch');
@@ -246,6 +259,7 @@ async function checkEntryJourney(page, capture, report, simulateIme, android) {
   await home.waitFor();
   await home.locator('[data-view="knowledge"]').click();
   await ready(page, 'knowledge');
+  assert.match(await page.locator('.academy-toolbar').evaluate(el => getComputedStyle(el).backgroundImage), /taitai\.webp/);
   const knowledge = page.locator('#academy-knowledge');
   assert.equal(await knowledge.locator('h1').innerText(), '语言知识');
   assert.deepEqual(await knowledge.locator('button strong [data-ui-source]').allTextContents(), ['语法', '记音', '历史比较']);
@@ -403,12 +417,11 @@ async function exerciseLearningUI(page, {capture = async () => {}, report = cons
   const source = await page.locator('#detail-body').innerText();
   assert.match(source, /Brassett/);
   assert.match(source, /2006/);
-  const original = page.locator('#detail-body a[href^="https://theswissbay.ch/"][href$=".pdf"]').first();
-  await original.waitFor({state: 'attached'});
-  assert.equal(await original.getAttribute('target'), null);
+  assert.equal(await page.locator('#detail-body a[href^="http"][href*=".pdf"]').count(), 0);
+  assert(await page.locator('#detail-body .grammar-summary [data-chapter]').first().isVisible());
   await capture('bibliography');
   await close();
-  report('Bibliography, original publication link and a page-specific grammar citation');
+  report('Bibliography with local grammar chapters and no external book PDF');
 
   await navigateFromDrawer(page, 'knowledge');
   await page.locator('#academy-knowledge [data-view="notation"]').click();

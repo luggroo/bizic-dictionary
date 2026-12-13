@@ -29,6 +29,7 @@ public final class LearningOriginTest {
         equal(true, LearningOrigin.isPreparedJson("prepared/words-0.json.gz"));
         equal(false, LearningOrigin.isPreparedJson("prepared/words.gz"));
         equal("application/javascript", LearningOrigin.mime("page-loader.js"));
+        equal("image/webp", LearningOrigin.mime("taitai.webp"));
         equal("font/woff2", LearningOrigin.mime("fonts/GentiumPlus-Regular.woff2"));
         System.out.println("Local origin, reserved native paths and asset MIME types passed.");
     }

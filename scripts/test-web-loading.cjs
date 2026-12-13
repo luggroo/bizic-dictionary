@@ -15,7 +15,7 @@ assert(dryForms[0].examples.some(e=>e.zh==='口干'));
 assert(dryForms[1].examples.some(e=>e.zh==='干柴'));
 assert(!dryForms[0].examples.some(e=>dryForms[1].examples.some(other=>other.zh===e.zh)));
 let restGate;
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html',file=path.resolve(root,name);
  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}
@@ -90,7 +90,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(order[0],'han-tujia-640-1157158f6b8876');
     assert(await phone.locator('.match-heading').first().isVisible());
     assert.equal(await phone.locator('aside>nav').evaluate(nav=>getComputedStyle(nav).scrollbarWidth),'none');
-    assert.match(await phone.locator('body>aside').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.svg/);
+    assert.match(await phone.locator('body>aside').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.webp/);
    }
    assert.deepEqual(await ids(),order.slice(0,16));
    assert.equal(await phone.locator('.pager span').innerText(),'1 / '+Math.ceil(expected.length/16));

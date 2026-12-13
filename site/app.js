@@ -935,7 +935,7 @@ document.addEventListener('click',async e=>{
  }
  if(b.dataset.copy){
   const id=b.dataset.copy,w=W[id],c=C[id],s=S[id];
-  const str=w?wordEntryCopy(w):c?corpusCitation(c):`${s.title}. ${s.url}`;
+  const str=w?wordEntryCopy(w):c?corpusCitation(c):[s.title,s.url].filter(Boolean).join('. ');
   try{await navigator.clipboard.writeText(str);toast(w?'词条已复制':'引用已复制')}catch{toast(w?'复制失败，请手动复制':'复制不可用，请从原件链接获取出处')}
  }
 });

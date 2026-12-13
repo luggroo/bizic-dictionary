@@ -2838,4 +2838,4 @@ const BRASSETT_GRAMMAR={
     "examples": []
   }
 };
-const BRASSETT_META={"title": "The Tujia Language", "authors": ["Cecilia Brassett", "Philip Brassett", "Meiyan Lu"], "year": 2006, "pdfPages": 115, "printedPagesOCR": 221, "sha256": "a18efab2e6cae6b7cf5300ad1b0fdad4119154e64e04391585dd800fed9a76fe", "checkedScanPages": [24, 48, 75, 83, 84, 90, 93, 96, 100, 102, 106, 132, 136, 139, 141, 147, 151, 156, 161], "grammarSections": 78, "checkedExamples": 29, "url": "https://theswissbay.ch/pdf/Books/Linguistics/Mega%20linguistics%20pack/Sino-Tibetan/Tujia%20Language%20%28Brassett%2C%20Brassett%20%26%20Lu%29.pdf"};
+const BRASSETT_META={"title": "The Tujia Language", "authors": ["Cecilia Brassett", "Philip Brassett", "Meiyan Lu"], "year": 2006, "pdfPages": 115, "printedPagesOCR": 221, "sha256": "a18efab2e6cae6b7cf5300ad1b0fdad4119154e64e04391585dd800fed9a76fe", "checkedScanPages": [24, 48, 75, 83, 84, 90, 93, 96, 100, 102, 106, 132, 136, 139, 141, 147, 151, 156, 161], "grammarSections": 78, "checkedExamples": 29};

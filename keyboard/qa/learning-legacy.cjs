@@ -195,6 +195,17 @@ async function exerciseLegacyUI({adb, shell, socket, info, capture, keyboardRoun
     await visit('#grammar/north/101/1', 'grammar');
     assert(await value('/声母|韵母/.test(document.querySelector(".grammar-article").innerText)'));
     await capture('grammar-north');
+    // Exercise the native confirmation on an existing grammar citation.
+    const citation = '.grammar-article a[href^="https://www.isw.unibe.ch/"][href$=".pdf#page=64"]';
+    const externalUrl = await value(`(function () {
+      var link = document.querySelector(${JSON.stringify(citation)});
+      for (var el = link.parentNode; el; el = el.parentNode) {
+        if (el.tagName === 'DETAILS') el.open = true;
+      }
+      return link.href;
+    })()`);
+    await click(citation, true);
+    await cancelExternal(info, externalUrl);
     await click('[data-grammar-dialect="south"]');
     await wait('state.grammarDialect === "south" && document.querySelector(".grammar-article").innerText.length > 100',
       'southern grammar');
@@ -213,12 +224,9 @@ async function exerciseLegacyUI({adb, shell, socket, info, capture, keyboardRoun
     await visit('?id=brassett-2006#sources', 'sources');
     await wait('!!document.querySelector("#detail[open] .grammar-summary")', 'bibliography');
     assert(await value('/2006/.test(document.querySelector("#detail-body").innerText)'));
-    const publication = '#detail-body a[href^="https://theswissbay.ch/"][href$=".pdf"]';
-    assert(await value('!!document.querySelector(' + JSON.stringify(publication) + ')'));
+    assert(await value(`!document.querySelector('#detail-body a[href^="http"][href*=".pdf"]')`));
+    assert(await value(`!!document.querySelector('#detail-body .grammar-summary [data-chapter]')`));
     await capture('bibliography');
-    const externalUrl = await value('document.querySelector(' + JSON.stringify(publication) + ').href');
-    await click(publication, true);
-    await cancelExternal(info, externalUrl);
 
     await click('#close');
     await wait('!document.querySelector("#detail[open]")', 'close source');
@@ -276,7 +284,7 @@ async function exerciseLegacyUI({adb, shell, socket, info, capture, keyboardRoun
       'document.querySelector("#notation-input").value="kei21"');
     await click('#notation-converter button');
     await wait('!!notationState.result', 'notation conversion');
-    passed('Bibliographic metadata, external publication link and local notation converter');
+    passed('Bibliographic metadata, local grammar chapters and local notation converter');
 
     await click('.academy-menu-toggle', true);
     await click('#academy-drawer [data-view="settings"]', true);
