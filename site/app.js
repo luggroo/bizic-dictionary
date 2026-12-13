@@ -200,6 +200,14 @@ function indexedWord(w){
  if(w._search){if(Array.isArray(w._search.englishWords))w._search.englishWords=new Set(w._search.englishWords);return w._search;}
  if(wordSearchIndex.has(w))return wordSearchIndex.get(w);
  const rawForms=wordForms(w).filter(Boolean);
+ // Index the representative Longshan reading alongside the source transcriptions.
+ if(w.notations&&wordVarietyInfo(w).kind==='longshan'){
+  for(const {text} of w.notations.ipa||[])if(text.includes('²⁴'))rawForms.push(longshanDisplayIPA(text));
+  if(typeof ENTRY_PHONES!=='undefined'){
+   const main=entryPronunciation(w,completeSpellings(w));
+   if(main.includes('³⁵'))rawForms.push(main,main.replaceAll('³⁵','²⁴'));
+  }
+ }
  const forms=[...new Set(rawForms.map(searchNormalize))];
  const explicitSouthern=[];
  if(typeof southernSpelling==='function')for(const a of w.attestations||[]){

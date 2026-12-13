@@ -69,6 +69,8 @@ const entry=vm.createContext({});
 for(const file of ['entry-pronunciations.js','word-entry.js'])vm.runInContext(read(file),entry);
 assert.equal(entry.entryRepresentative('sīnǐgǎ','longshan'),'sɿ⁵⁵ȵi²¹ka²¹');
 assert.equal(entry.entryRepresentative("sīn'ǐgǎ",'longshan'),'siŋ⁵⁵i²¹ka²¹');
+assert.equal(entry.entryRepresentative('búzú','longshan'),'pu³⁵tsu³⁵');
+assert.equal(entry.entryRepresentative('gá','60823'),'ka¹³');
 assert.equal(entry.entryRepresentative('āngāi','longshan'),'a⁵⁵ŋai⁵⁵');
 assert.equal(entry.entryRepresentative("ān'gāi",'longshan'),'ɛn⁵⁵kai⁵⁵');
 assert.equal(entry.entryRepresentative('cóngáo','60823'),'tsʰo¹³ŋau¹³');

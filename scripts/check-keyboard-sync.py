@@ -43,12 +43,15 @@ KEYBOARD_FILES = (
     'tools/import_northern_words.py', 'tools/sync_display_glosses.py',
     'tools/keyboard_gloss.py', 'tools/ime_dictionary_index.py',
     'tools/data/reviewed-gloss-links.tsv', 'app/src/main/assets/ipa-completions.tsv',
+    'app/src/main/assets/handwriting-ipa.tsv', 'app/src/main/assets/handwriting-tones.tsv',
+    'tools/handwriting_ipa.cjs', 'tools/import_handwriting_tones.py', 'tools/tag_ipa_completions.py',
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
     'keyboard/chinese-input-settings.js',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
+    'entry-pronunciations.js', 'word-entry.js', 'homophones.js',
     'editorial-notes.js', 'semantic-gloss-reviews.js', 'lexical-reviews.js', 'spelling-boundaries.js', 'lexical-form-reviews.js','word-merge.js',
     'han-tujia-cross-source-groups.js', 'lexical-variant-groups.js', 'semantic-gloss-reviews.js','longshan-sense-groups.js',
     *(f'spelling-converter/{name}' for name in CONVERTER_FILES),

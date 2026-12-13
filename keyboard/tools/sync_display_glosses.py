@@ -7,7 +7,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from tag_ipa_completions import ipa_key
+from tag_ipa_completions import candidate_ipa, ipa_key
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'shared/bundle/Assets'
@@ -115,6 +115,8 @@ def sync(site):
     comments, result, seen = [], [], set()
 
     def add(mask, ipa, text):
+        if mask == 1:
+            ipa = candidate_ipa(ipa)
         key = mask, ipa_key(ipa), text
         if key not in seen:
             seen.add(key)

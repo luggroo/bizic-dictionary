@@ -229,10 +229,10 @@ public final class KeyboardTest extends Instrumentation {
         assertEditorAboveKeyboard(host.first, "音标");
         captureFrame("ipa-layout.png");
         waitForNode("补全 那，ai⁵⁵", false);
-        waitForNode("补全 我，ŋa²⁴", false);
-        waitForNode("补全 kuɔ²⁴", false);
-        waitForNode("补全 ȵi²⁴", false);
-        if (card("补全 kuɔ²⁴").bounds.width() <= card("补全 那，ai⁵⁵").bounds.width())
+        waitForNode("补全 我，ŋa³⁵", false);
+        waitForNode("补全 kuɔ³⁵", false);
+        waitForNode("补全 ȵi³⁵", false);
+        if (card("补全 kuɔ³⁵").bounds.width() <= card("补全 那，ai⁵⁵").bounds.width())
             throw new AssertionError("The longer IPA form should be wider despite the shorter gloss");
         captureFrame("ipa-candidates.png");
         press("设置");
@@ -623,8 +623,8 @@ public final class KeyboardTest extends Instrumentation {
         drawStroke(pad, .22f,.14f, .30f,.19f, .33f,.23f);
         drawStroke(pad, .13f,.44f, .18f,.44f, .28f,.41f, .31f,.44f, .27f,.54f, .32f,.68f, .30f,.71f);
         drawStroke(pad, .12f,.76f, .16f,.78f, .30f,.74f, .67f,.85f, .75f,.87f, .92f,.83f);
-        expectText(host.second, "kuɔ²⁴", 90000);
-        assertHandTonePage("kuɔ²⁴", "kuɔ⁵⁵", "kuɔ⁵¹", "kuɔ²¹");
+        expectText(host.second, "kuɔ³⁵", 90000);
+        assertHandTonePage("kuɔ³⁵", "kuɔ⁵⁵", "kuɔ⁵¹", "kuɔ²¹");
         captureFrame("hand-tones-ipa.png");
         tapForm("kuɔ²¹");
         expectText(host.second, "kuɔ²¹");
@@ -1248,7 +1248,7 @@ public final class KeyboardTest extends Instrumentation {
         visibleForm("bifzixkar");
         String[][] outputs = {
                 {"调号拼音", "bízīkǎ"}, {"汉字谐音", "秘兹佧"},
-                {"音标", "pi²⁴tsɿ⁵⁵kʰa²¹"}, {"叶氏拼音", "bifzixkar"}
+                {"音标", "pi³⁵tsɿ⁵⁵kʰa²¹"}, {"叶氏拼音", "bifzixkar"}
         };
         for (String[] output : outputs) {
             chooseLauncherOutput(false, output[0]);
@@ -1388,7 +1388,7 @@ public final class KeyboardTest extends Instrumentation {
                 case 4:
                     waitSelectedControl("拼音");
                     type("bizika");
-                    openReader(visibleForm("pi²⁴tsɿ⁵⁵kʰa²¹"));
+                    openReader(visibleForm("pi³⁵tsɿ⁵⁵kʰa²¹"));
                     waitForReaderText("释义");
                     waitForReaderText("bifzixkar");
                     waitForNode("查看学堂词条", false);
@@ -1606,7 +1606,7 @@ public final class KeyboardTest extends Instrumentation {
         String shown = label.substring(prefix.length());
         String[] styles = {"调号拼音", "叶氏拼音", "汉字谐音", "音标"};
         String[] names = english ? new String[]{"Tone-marked spelling", "Ye spelling", "Phonetic Han characters", "IPA"} : styles;
-        String[] examples = {"bízīkǎ", "bifzixkar", "秘兹佧", "pi²⁴tsɿ⁵⁵kʰa²¹"};
+        String[] examples = {"bízīkǎ", "bifzixkar", "秘兹佧", "pi³⁵tsɿ⁵⁵kʰa²¹"};
         int current = java.util.Arrays.asList(names).indexOf(shown);
         if (current < 0) throw new AssertionError("Unknown output style: " + shown);
         String previous = styles[current];

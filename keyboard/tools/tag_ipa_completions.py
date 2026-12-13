@@ -13,8 +13,16 @@ import unicodedata
 VARIETIES = {"北部": 1, "南部": 2}
 
 
-def ipa_key(text):
+def candidate_ipa(text):
+    return re.sub(r"(?<![⁰¹²³⁴⁵⁶⁷⁸⁹])²⁴(?![⁰¹²³⁴⁵⁶⁷⁸⁹])", "³⁵", text)
+
+
+def source_ipa_key(text):
     return unicodedata.normalize("NFC", "".join(text.split()).replace("u̵", "ʉ").replace("g", "ɡ"))
+
+
+def ipa_key(text):
+    return source_ipa_key(candidate_ipa(text))
 
 
 def glosses(text):
@@ -55,6 +63,7 @@ def main():
     rows = ["# Dialect mask (1 north, 2 south, 3 both), IPA, Chinese gloss",
             "# https://github.com/luggroo/bizic-dictionary/blob/" + args.source_commit + "/site/dictionary.json.gz"]
     counts = Counter()
+    seen = set()
     for row in args.shortlist.read_text(encoding="utf-8").splitlines():
         if row.startswith("#") or not row:
             continue
@@ -67,6 +76,11 @@ def main():
                 mask = 3
                 for part in parts:
                     mask &= matches[ipa_key(form), part]
+        if mask == VARIETIES["北部"]:
+            form = candidate_ipa(form)
+        if (mask, form, gloss) in seen:
+            continue
+        seen.add((mask, form, gloss))
         counts[mask] += 1
         if mask:
             rows.append(f"{mask}\t{form}\t{gloss}")

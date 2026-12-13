@@ -10,7 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 MARKS = dict(zip("xfrv", "\u0304\u0301\u030c\u0300"))
-PITCH = dict(zip("xfrv", ("⁵⁵", "²⁴", "²¹", "⁵¹")))
+PITCH = dict(zip("xfrv", ("⁵⁵", "³⁵", "²¹", "⁵¹")))
 ORDER = {"x": "xvrf", "v": "vxrf", "r": "rxvf", "f": "fxvr"}
 
 
@@ -19,7 +19,7 @@ def rows(source):
     for row in csv.DictReader(source, delimiter="\t"):
         graph, marked, ipa = row["汉字"], unicodedata.normalize("NFD", row["调号拼音"]), row["IPA"]
         tone, = (t for t, accent in MARKS.items() if accent in marked)
-        if len(graph) != 1 or not ipa.endswith(PITCH[tone]):
+        if len(graph) != 1 or not ipa.endswith(("²⁴", "³⁵") if tone == "f" else PITCH[tone]):
             raise ValueError(f"Inconsistent reading: {row}")
         base = marked.replace(MARKS[tone], "")
         family = families[graph].setdefault(base, (marked.replace(MARKS[tone], "{}"), ipa[:-len(PITCH[tone])], []))

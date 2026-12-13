@@ -98,7 +98,7 @@ function entryPronunciation(w,groups){
  const accent=w._display?.accent||(!isSouthernWord(w)?groups.map(g=>({text:spellingDisplay==='ye'?yeToAccent(g.text):g.text})):groups);
  const point=entryPoint(wordVarietyInfo(w).label);
  const main=entryRepresentative(accent[0]?.text,point);
- return main||groups[0]?.ipa?.[0]||'';
+ return main||defaultWordIPA(w,groups[0]?.ipa?.[0]||'');
 }
 function entryHeadIPA(w,groups){
  const p=entryPronunciation(w,groups);
@@ -119,7 +119,7 @@ function wordEntryReadingsHTML(w,roles,groups){
    const rep=entryRepresentative(accent,point);
    if(rep&&!ipa.includes(rep))ipa.unshift(rep);
   }
-  if(head&&!ipa.some(p=>p!==main))return;
+  if(head&&ipa.length<=1&&(!ipa.length||defaultWordIPA(w,ipa[0])===main))return;
   const form=`<span class="notation-form" lang="tji" data-script="transliteration">${loanSpellingHTML(w,v)}</span>`;
   const readings=ipa.map(p=>ipaReadingHTML(p)+formHeadwordHTML(w,p)).join(' · ');
   items.push(`<div class="entry-pair">${form}${readings?` <span class="word-ipa" data-script="ipa">${readings}</span>`:''}</div>`);

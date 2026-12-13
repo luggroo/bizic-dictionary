@@ -44,6 +44,13 @@ class KeyboardAssetsTest(unittest.TestCase):
             self.assertNotIn(f"zh-{word}\t".encode(), typing["words.tsv"])
         self.assertIn("w2039\tsenr\t\t挨\t神".encode(), typing["northern-words.tsv"])
         self.assertIn("pʰu²¹sa²¹\t神".encode(), typing["ipa-completions.tsv"])
+        previews = {key: row for name, data in typing.items() if name.startswith("candidate-previews/")
+                    for key, row in json.loads(data).items()}
+        self.assertEqual(previews["w684"][3], "ka³⁵")
+        self.assertEqual(previews["ipa:ŋa³⁵:我"][:4], ["w1585", "ngá", "ngaf", "ŋa³⁵"])
+        self.assertEqual(typing["ipa-completions.tsv"].count("1\tŋa³⁵\t我\n".encode()), 1)
+        for name in ("ipa-completions.tsv", "handwriting-ipa.tsv", "handwriting-tones.tsv"):
+            self.assertNotIn("²⁴".encode(), handwriting[name])
         self.assertIn("w158\taxyer".encode(), typing["northern-words.tsv"])
         self.assertIn("biif\t杀".encode(), typing["syllable_senses.tsv"])
         self.assertTrue(any(row[2] == "保留梯玛" for row in audit))

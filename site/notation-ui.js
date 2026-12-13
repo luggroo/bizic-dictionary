@@ -149,7 +149,10 @@ function loanSpellingHTML(w,value){
  for(const [a,b] of ranges){html+=E(text.slice(start,a))+'<span class="loan-spelling">'+E(text.slice(a,b))+'</span>';start=b;}
  return html+E(text.slice(start));
 }
-function notationHead(w){return completeSpellings(w)[0]?.text||wordIPA(w)[0]||phon(w.term)}
+function defaultWordIPA(w,ipa=wordIPA(w)[0]||''){
+ return ipa.includes('²⁴')&&wordVarietyInfo(w).kind==='longshan'?longshanDisplayIPA(ipa):ipa;
+}
+function notationHead(w){return completeSpellings(w)[0]?.text||defaultWordIPA(w)||phon(w.term)}
 // Delimit whole readings only. Spaces inside a transcription mark syllable
 // or word boundaries, while ~ and / separate alternatives in source data.
 function ipaReadingHTML(text){
@@ -162,12 +165,12 @@ function ipaReadingHTML(text){
 function notationHeadHTML(w){
  const value=completeSpellings(w)[0];
  if(value)return '<span data-script="transliteration">'+loanSpellingHTML(w,value)+'</span>';
- const first=wordIPA(w)[0];
+ const first=defaultWordIPA(w);
  return first?'<span data-script="ipa">'+ipaReadingHTML(first)+'</span>':E(phon(w.term));
 }
 function formHeadwordHTML(w,ipa){
  if(!w.formHeadwords?.length)return '';
- const key=text=>normalizeIPA(text).replace(/[\s|｜◦/]/gu,'');
+ const key=text=>defaultWordIPA(w,normalizeIPA(text)).replace(/[\s|｜◦/]/gu,'');
  const names=[...new Set(w.formHeadwords.filter(form=>key(form.ipa)===key(ipa)).map(form=>form.zh))];
  return names.length?` <small class="word-form-lexeme" lang="zh" data-script="source" translate="no">〔${names.map(E).join('；')}〕</small>`:'';
 }
@@ -186,7 +189,7 @@ function wordCardNotation(w,pos=''){
  if(!head)return title;
  // Prefer the same regional reading as the detail heading. Source records
  // without a convertible spelling keep a single attested pronunciation.
- const main=(typeof entryPronunciation==='function'&&typeof ENTRY_PHONES!=='undefined'&&entryPronunciation(w,values))||wordIPA(w)[0];
+ const main=(typeof entryPronunciation==='function'&&typeof ENTRY_PHONES!=='undefined'&&entryPronunciation(w,values))||defaultWordIPA(w);
  if(!main)return title;
  const ipa=main.split(/[~～/／]/u).find(p=>p.trim());
  return ipa?title+`<span class="word-ipa" data-script="ipa">${ipaReadingHTML(ipa)}${formHeadwordHTML(w,ipa)}</span>`:title;

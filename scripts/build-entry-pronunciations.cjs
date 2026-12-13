@@ -59,6 +59,7 @@ for(const onset of Object.keys(cfg.onsets))for(const rime of Object.keys(cfg.rim
 }
 // A written toneless particle has no pitch to infer.
 for(const [form,ipa] of Object.entries(atlas.longshan)){
+ atlas.longshan[form]=ctx.longshanDisplayIPA(ipa);
  const core=form.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC');
  atlas.longshan[core]??=ipa.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/,'');
 }

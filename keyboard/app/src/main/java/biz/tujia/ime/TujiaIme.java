@@ -2938,7 +2938,15 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                         }
                     }
                     if (entries.isEmpty()) entries.addAll(partial);
-                } else if (seen.add(entry.toString())) entries.add(entry);
+                } else if (seen.add(entry.toString())) {
+                    entries.add(entry);
+                    if (id.startsWith("ipa:")) {
+                        for (int i = 6; i < entry.length(); i++) {
+                            org.json.JSONArray other = entry.optJSONArray(i);
+                            if (other != null && seen.add(other.toString())) entries.add(other);
+                        }
+                    }
+                }
             }
             return entries;
         }, entries -> {
