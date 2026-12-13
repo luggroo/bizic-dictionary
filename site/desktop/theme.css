@@ -250,16 +250,20 @@ html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space
 }
 
 /* home-controls */
-.hero {--home-soft:var(--selected);--home-surface:var(--ivory)}
+.hero {--home-soft:var(--selected)}
 #search-form .academy-search-scope .tujia-ui {margin:0 0 3px;font-size:12px;line-height:1.2;opacity:1}
 body>aside>nav>.sections,.academy-destinations {display:none}
 @media(min-width:901px) {
+  .hero .academy-query-icon,.hero .academy-search-scope svg {display:none}
   .hero .academy-search {display:flex;gap:10px;margin:23px 0 10px}
   .hero .academy-search-field {flex:1;min-width:0;margin:0}
   .hero .academy-search-scope {margin:0;width:216px}
   html[lang=en] .hero .academy-search-scope {width:310px}
-  .hero .academy-search-scope>div {height:100%}
-  #main .hero .academy-search-scope button {border-radius:5px}
+  .hero .academy-search-scope>div {height:100%;margin:0 -4px}
+  html #main .hero .academy-search-scope button {
+    background:var(--green);color:white;border:0;border-radius:5px;min-height:48px;
+    margin:0 4px;padding:5px 3px;font-family:inherit;font-size:14px;line-height:1.2
+  }
   #main .hero .academy-search-scope button:hover {background:var(--wine)}
 }
 @media(max-width:900px) {
@@ -320,18 +324,32 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   #main:has(.academy-destinations)>:not(.hero),
   #main:has(.academy-destinations)~.site-footer,
   #main>.hero>:not(form,.academy-destinations) {display:none}
-  body:has(#main .academy-destinations) {--bar:clamp(60px,9svh,86px)}
-  #main>.hero {padding:clamp(0px,10svh - 60px,32px) 0 0}
+  body:has(#main .academy-destinations) {
+    --bar:clamp(60px,11svh,86px);--inset:clamp(14px,5vw,20px);--paper:#fffcf5;--ivory:var(--paper)
+  }
+  body:has(#main .academy-destinations)>aside {background-image:url("taitai.webp")}
+  body:has(#main .academy-destinations) .brand-logo {width:clamp(32px,12vw - 6px,42px)}
+  html[lang=zh-CN] body:has(#main .academy-destinations)>aside>.brand .bilingual-label>.ui-secondary {
+    font:700 clamp(18px,5.6vw,21px)/1.35 var(--han);letter-spacing:.08em
+  }
+  body .shell>main:has(.academy-destinations) {padding-block:19px 16px}
+  #main>.hero {padding:0}
   #main .academy-destinations {display:flex}
-  #main .academy-search-field {border-radius:11px;margin:0}
+  #main .academy-search-field {border-radius:7px;margin:0;min-height:52px;gap:0;background:#fffefa;border-color:#c5a68f}
+  #main .academy-search-field input {min-width:0;padding-left:12px}
+  #main .academy-search-field input::placeholder {color:#887b70}
   #main .academy-destinations .nav-icon {display:block}
-  #main .academy-destinations .tujia-ui {margin:0 0 3px;font-size:13px;line-height:1.25}
-  html[lang=zh-CN] #main .academy-destinations>* {font:600 16px/1.25 var(--han)}
+  #main .academy-destinations>* {min-height:clamp(68px,25svh - 73px,114px)}
   @media(max-height:600px) {
-    #main .academy-destinations>* {padding-block:4px}
+    body .shell>main:has(.academy-destinations) {padding-block:10px}
+    #main .academy-search-field {min-height:46px}
+    #main .academy-search-scope {margin-top:7px}
+    #main .academy-destinations {margin-top:6px}
+    #main .academy-destinations>* {padding-block:4px;min-height:clamp(57px,25svh - 67px,84px)}
   }
   @media(min-width:680px) {
-    #main .academy-destinations>* {flex-basis:calc(25% - 8px)}
+    #main .academy-destinations>* {flex-basis:calc(25% - 20px)}
+    #main .academy-destinations>:nth-child(-n+4) {border:0}
   }
   body .shell>.site-footer {padding-inline:var(--inset)}
   body .grammar-toc-wrap {max-height:none}
@@ -360,11 +378,16 @@ body>aside>nav>.sections,.academy-destinations {display:none}
 /* end dictionary */
 @media(max-width:370px) {
   html:root {--inset:12px}
+  html[lang=en] #main .academy-search-scope button {font-size:12px;padding-inline:3px}
+  html[lang=en] .academy-search-scope button>svg {width:21px;margin-right:4px}
   body>aside .brand-logo {width:26px}
   html:root body>aside>.brand .bilingual-label>.ui-secondary {font-size:16px}
 }
 @media(max-width:420px) {
   html[lang=en] .sections>div {grid-template-columns:repeat(2,minmax(0,1fr))}
   html[lang=en] body>aside .brand-logo {display:none}
+  html[lang=en] body:has(#main .academy-destinations)>aside .brand-logo {display:block;width:clamp(23px,12vw - 15px,35px)}
+  html[lang=en] body:has(#main .academy-destinations)>aside .brand {gap:4px;margin-left:12px}
+  html[lang=en] body:has(#main .academy-destinations)>aside>.brand .bilingual-label>.ui-secondary {font-size:clamp(12px,4vw - 1px,16px)}
   html[lang=en] body>aside>.brand .bilingual-label>.ui-secondary {font-size:clamp(13px,4vw,16px);letter-spacing:0}
 }

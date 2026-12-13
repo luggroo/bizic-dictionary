@@ -31,6 +31,8 @@ def check(site, archive):
         android = manifest.get('profile') == 'android-offline-v1'
         branding = Path(__file__).resolve().parents[1] / 'keyboard/artwork/learning-brand' if android else site
         assert bundle.read('yangque-logo.svg') == (branding / 'yangque-logo.svg').read_bytes()
+        for name in ('taitai.webp', 'bagou.webp'):
+            assert bundle.read(name) == (site / 'desktop' / name).read_bytes()
         if android:
             assert not any(p.lower().endswith('.pdf') or re.fullmatch(r'prepared/source-[0-9]+\.json\.gz', p) for p in paths)
             assert {'translation.html', 'translation-en.html'}.isdisjoint(paths)
@@ -64,6 +66,9 @@ def check(site, archive):
         # loan scopes, glosses, location data, citations and both language editions' notes.
         for name in ('home','history','notation-pairs','catalogue','corpus-index','corpus-search','corpus-readings','corpus'):
             expected = production(name)
+            if name in ('home', 'catalogue'):
+                publication = next(row for row in expected['sources'] if row['id'] == 'brassett-2006')
+                assert publication['title'] and not publication.get('url')
             if android and name == 'catalogue':
                 for row in [*expected['sources'], *expected['sourceVariants']]:
                     if row.pop('_textChunk', None) or row.get('text'):

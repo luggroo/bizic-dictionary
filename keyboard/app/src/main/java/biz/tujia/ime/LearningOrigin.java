@@ -49,6 +49,7 @@ final class LearningOrigin {
         if (name.endsWith(".webmanifest")) return "application/manifest+json";
         if (name.endsWith(".svg")) return "image/svg+xml";
         if (name.endsWith(".png")) return "image/png";
+        if (name.endsWith(".webp")) return "image/webp";
         if (name.endsWith(".woff2")) return "font/woff2";
         if (name.endsWith(".woff")) return "font/woff";
         if (name.endsWith(".ttf")) return "font/ttf";

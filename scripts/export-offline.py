@@ -52,7 +52,7 @@ def category(path):
         return 'corpus'
     if name in ('research.js', 'comparison-merge.js'):
         return 'bibliography'
-    if path.suffix in ('.js', '.html', '.css', '.svg', '.webmanifest'):
+    if path.suffix in ('.js', '.html', '.css', '.svg', '.webp', '.webmanifest'):
         return 'frontend'
     return 'other'
 
@@ -162,6 +162,8 @@ def build_reader(root, output):
     copy('fonts/NotoSerifTibetan-OFL.txt', REPO / 'offline/NotoSerifTibetan-OFL.txt')
     for name in ('academy.css', 'academy.js', 'tujia-keyboard.svg', 'tujia-keyboard-dark.svg'):
         copy(name, REPO / 'offline' / name)
+    for name in ('bagou.webp', 'taitai.webp'):
+        copy(name, root / 'desktop' / name)
     sheet = output / 'academy.css'
     # Use a top-level script so the Android compatibility pass compiles it for old WebViews.
     copy('dictionary-reader.js', root / 'desktop/reader.js')
