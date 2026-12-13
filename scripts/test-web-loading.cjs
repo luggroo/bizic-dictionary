@@ -129,6 +129,10 @@ const server=http.createServer((req,res)=>{
    assert.equal(await desktop.locator('#search-form button').count(),2);
    const left=await dictionary.boundingBox(),right=await global.boundingBox();
    assert(left.x+left.width<right.x&&left.y===right.y&&left.width===right.width);
+   const colors=btn=>btn.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color]});
+   assert.notEqual((await colors(dictionary))[0],(await colors(global))[0],'global search is visually primary');
+   assert.equal((await colors(global))[1],'rgb(255, 255, 255)');
+   assert.notEqual((await colors(dictionary))[1],'rgb(255, 255, 255)');
    await desktop.locator('#query').fill('牛');
    await dictionary.click();
    await complete();
@@ -144,6 +148,19 @@ const server=http.createServer((req,res)=>{
     assert.equal(await desktop.inputValue('#query'),'水');
     await desktop.goBack();
    }
+   // Full-site search uses the same compact gloss as dictionary results.
+   await desktop.goto(base);
+   await global.waitFor();
+   await desktop.locator('#query').fill('好');
+   await desktop.locator('#query').press('Enter');
+   await desktop.locator('#global-words .word-card-meaning').first().waitFor();
+   assert(await desktop.locator('#global-words .word-card-meaning').evaluateAll(cards=>cards.every(el=>getComputedStyle(el).webkitLineClamp==='2')));
+   assert(await desktop.evaluate(()=>{
+    const w=D.words.find(w=>chineseGlossItems(w.zh).length>6&&chineseGlossItems(w.zh).includes('好'));
+    if(!w)return false;
+    const preview=wordCardGloss(w);
+    return preview.startsWith('好')&&preview.includes('…')&&preview.length<w.zh.length;
+   }),'global results retain the matching meaning without listing every sense');
    await desktop.goto(base+'?id=w323#words?q=船');
    await complete();
    const tags=desktop.locator('#detail[open] .entry-heading .localities .variety-pill');
