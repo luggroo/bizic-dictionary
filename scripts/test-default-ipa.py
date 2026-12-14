@@ -92,7 +92,7 @@ assert.equal(table.longshan['ngá'], 'ɴa⁴⁵');
             guide = z.read("Bizic-README.md").decode()
             assert "|音标词典|ngaf|ɴa⁴⁵|我|" in guide
             assert "chirou-lie 得 sɿ²¹ ka⁴⁵liɛ⁵⁵" in guide
-            assert "nga35 或 Na35|ŋa³⁵" in guide
+            assert "|IPA 直打|nga35|ŋa³⁵|" in guide
     print("PASS: changing one Longshan profile updates all default outputs, preserving direct and source IPA")
 
 

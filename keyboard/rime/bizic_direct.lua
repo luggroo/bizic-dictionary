@@ -1,6 +1,5 @@
 -- Direct IPA. The parser and the menu share the same set of shortcuts.
 local codes = require("bizic_codes")
-local shift = {A="ɑ",B="β",C="ɕ",D="ð",E="ɛ",F="ɸ",G="ɣ",H="ʰ",I="ɨ",J="ʑ",K="ʔ",L="ɬ",M="ɯ",N="ŋ",O="ɔ",P="ʉ",Q="ȵ",R="ɿ",S="ʂ",T="ʈ",U="ʊ",V="ə",W="ɤ",X="ħ",Y="ʕ",Z="ʐ"}
 local digits = {"¹","²","³","⁴","⁵"}
 local vowels = {}
 for v in ("iyɨʉɯueəɤoɛɔæaɑɿ"):gmatch("[^\128-\191][\128-\191]*") do vowels[v] = true end
@@ -21,10 +20,12 @@ end
 local function register(key, value)
   longest = math.max(longest, #key)
   keys[key] = value
+  -- Digits commit pitch directly. Only show the mobile spelling on zz.
+  if tonumber(key) then return end
   aliases[value] = aliases[value] or {}
   table.insert(aliases[value], key)
-  if not tonumber(key) then offer(key, value) end
-  if shift[key] then offer(key:lower(), value) end
+  offer(key, value)
+  if key:match("^[A-Z]$") then offer(key:lower(), value) end
 end
 for i = 97, 122 do
   local letter = string.char(i)
@@ -36,9 +37,11 @@ for key in pairs(codes) do
 end
 table.sort(shortcuts, function(a,b) return #a < #b or (#a == #b and a < b) end)
 for _,key in ipairs(shortcuts) do register(key, codes[key]) end
+-- Offer the standalone aspiration mark after hh without a second shortcut.
+offer("h", codes["^h"])
 for i = 65, 90 do
   local letter = string.char(i)
-  register(letter, shift[letter])
+  if codes[letter] then register(letter, codes[letter]) end
 end
 for i,key in ipairs(mobile) do
   register(tostring(i), digits[i])

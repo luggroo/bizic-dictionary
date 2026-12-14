@@ -28,7 +28,7 @@ python3 keyboard/rime/package.py "$work"
 "$cxx" -std=c++17 keyboard/rime/probe.cc -Wl,--no-as-needed -lrime "$plugin/librime-lua.so" -o "$work/probe"
 for target in iOS Desktop; do
   user="$work/$target"
-  unzip -q "$work/Bizic-$target-0.1.3.zip" -d "$user"
+  unzip -q "$work/Bizic-$target-0.1.4.zip" -d "$user"
   if [[ "$target" == iOS ]]; then
     test ! -e "$user/default.custom.yaml"
     cp keyboard/rime/default.custom.yaml "$user/"

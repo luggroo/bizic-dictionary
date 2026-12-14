@@ -215,10 +215,15 @@ ascii_js = (
     .split("const codes =", 1)[1]
     .split("});", 1)[0]
 )
-codes = re.findall(r"'?([a-z:^]+)'?:'([^']+)'", ascii_js)
-assert ("ng", "ŋ") in codes
+codes = dict(re.findall(r"'?([a-z:^]+)'?:'([^']+)'", ascii_js))
+# Prefer the shared ASCII spelling. Keep C as the shape cue for sj; the
+# other capital keys supply symbols that have no shared spelling.
+capitals = {"B": "β", "C": "ɕ", "D": "ð", "L": "ɬ", "S": "ʂ", "T": "ʈ", "U": "ʊ", "Z": "ʐ"}
+assert codes["ng"] == "ŋ" and codes["sj"] == capitals["C"]
+assert set(codes.values()) & set(capitals.values()) == {"ɕ"}
+codes.update(capitals)
 (lua / "bizic_codes.lua").write_text(
-    "return {\n" + "".join("[" + q(k) + "]=" + q(v) + ",\n" for k, v in codes) + "}\n"
+    "return {\n" + "".join("[" + q(k) + "]=" + q(v) + ",\n" for k, v in codes.items()) + "}\n"
 )
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
@@ -230,7 +235,8 @@ for mode, title in [
 ]:
     direct = mode == "bizic_ipa"
     letters = "abcdefghijklmnopqrstuvwxyz"
-    alphabet = letters + ("ABCDEFGHIJKLMNOPQRSTUVWXYZ12345~:|^" if direct else "-")
+    initials = letters + ("".join(capitals) + "^" if direct else "-")
+    alphabet = initials + ("12345~:|" if direct else "")
     # The digits are tones in direct IPA, not candidate labels.
     menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
     navigation = """
@@ -240,7 +246,7 @@ for mode, title in [
 schema:
   schema_id: {mode}
   name: "土家语 · {title}"
-  version: "0.1.3"
+  version: "0.1.4"
   author: [luggroo]
 switches:
   - name: ascii_mode
@@ -261,7 +267,7 @@ menu:
   {menu}
 speller:
   alphabet: "{alphabet}"
-  initials: "{letters + letters.upper() + "^" if direct else alphabet}"
+  initials: "{initials}"
   delimiter: ""
 ascii_composer:
   switch_key:

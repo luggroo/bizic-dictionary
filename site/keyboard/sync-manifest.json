@@ -59,7 +59,7 @@
     "tools/data/ipa/ipa-completions.tsv": "638f4d7974d6b6c88044340ea161f6473d98ab7fba9a2af587d6cb5981896df1",
     "tools/data/ipa/handwriting-ipa.tsv": "ce1f5cfb46194e395f557b103e71f30c7c0a62fcf25281328fe9bb0b68834136",
     "tools/data/ipa/handwriting-tones.tsv": "93b9d119567316cb5d24cf88023b5c73cc32dfd1000d8307b41d722cba6e204f",
-    "rime/build.py": "8c2ff15b6397205276f9848d6839611fb49b4b63276b672874620313104fb30c",
+    "rime/build.py": "0397b3e46bb7e4915d0843190414a185e9f08ff65526e0dae74fceb0f15fcdf4",
     "rime/check_ipa.py": "fdcb120517f3996b1565f1dd74e2cbffb58865d91542ad7f35310d225376a099",
     "rime/bizic_lookup.lua": "e2f2a5c9ffdc867950a96ceed54b5a09d797dc81d81ba1c17a86ab1a0bbc8d85"
   },

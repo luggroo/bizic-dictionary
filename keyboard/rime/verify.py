@@ -135,7 +135,7 @@ chifan|tsɿ²¹ ka³⁵|吃饭
 add(
     "bizic_ipa",
     """
-n|n|ng / N|nj / Q|ng:
+n|n|ng|nj|ng:
 n>|ŋ
 n]]|ȵ
 n]][|ŋ
@@ -146,26 +146,28 @@ tj>|tɕʰ
 nga35n>|ŋa³⁵ŋ
 nga35n]]|ŋa³⁵ȵ
 n!g>|nɣ
-ng<|n|nj / Q
+ng<|n|nj
 nga35|ŋa³⁵
 ngazzdzzg|ŋa³⁵
 e|e|ɛ|ə|ɤ|ɛ̃|ɤ̃
 zz|zz|zza|zzs|zzd|zzf|zzg
 ^h|ʰ
 nga24|ŋa²⁴
-Na24|ŋa²⁴
-tCHa55|tɕʰa⁵⁵
 tjha55|tɕʰa⁵⁵
 sjih21|ɕɨ²¹
-CI21|ɕɨ²¹
-Qa51|ȵa⁵¹
+Cih21|ɕɨ²¹
+c>|ɕ|sj / C
+s>|ɕ|sj / C
+s]]|ʂ
+S|ʂ
+h]]|ʰ|^h
 nja51|ȵa⁵¹
 ngazzszzf|ŋa²⁴
 kha~35|kʰã³⁵
 nga:55|ŋa⁵⁵
 na24<|na²
 n!g|nɡ
-tCHa55Na24|tɕʰa⁵⁵ŋa²⁴
+tjha55nga24|tɕʰa⁵⁵ŋa²⁴
 m:|m̩
 ng:|ŋ̍
 nga24sa55|ŋa²⁴sa⁵⁵
@@ -214,17 +216,29 @@ print(f"{len(cases)} cases passed")
 codes = dict(re.findall(r'\["([^"]+)"\]="([^"]+)"', (
     Path(sys.argv[3]) / "lua/bizic_codes.lua"
 ).read_text(encoding="utf8")))
-codes.update(zip(string.ascii_uppercase, "ɑβɕðɛɸɣʰɨʑʔɬɯŋɔʉȵɿʂʈʊəɤħʕʐ", strict=True))
+capitals = {k:v for k,v in codes.items() if k.isupper()}
+assert capitals == dict(zip("BCDLSTUZ", "βɕðɬʂʈʊʐ", strict=True)), capitals
+aliases = {}
+for key, value in codes.items():
+    aliases.setdefault(value, []).append(key)
+assert {v:k for v,k in aliases.items() if len(k)>1} == {"ɕ":["sj","C"]}, aliases
+guide = Path(__file__).with_name("README.md").read_text(encoding="utf8")
+chart = guide.split("## IPA 直打键位", 1)[1].split("```")[1].split()
+assert dict(zip(chart[::2], chart[1::2], strict=True)) == codes
 codes.update(zip(("zza", "zzs", "zzd", "zzf", "zzg"), "¹²³⁴⁵", strict=True))
 assert codes["ng"] == "ŋ" and codes["tjh"] == "tɕʰ"
 letters = string.ascii_lowercase
-queries = sorted(set(letters) | {k[:i] for k in codes for i in range(1, len(k)+1)})
+retired = set(string.ascii_uppercase) - capitals.keys()
+queries = sorted(set(letters) | retired | {k[:i] for k in codes for i in range(1, len(k)+1)})
 result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
                         input="".join("bizic_ipa " + key + "\n" for key in queries))
 check_stderr(result.stderr)
 menus = {}
 for key, line in zip(queries, result.stdout.splitlines(), strict=True):
     before, actual = line.rsplit("\t=", 1)
+    if key in retired:
+        assert actual in ("", key) and "\t" not in before, line
+        continue
     assert actual == codes.get(key, key), line
     rows = [item.split("|", 1) for item in before.split("\t")[1:]]
     assert len(rows) == len(dict(rows)), line
@@ -235,9 +249,15 @@ for key, value in codes.items():
         hints = menus[prefix][value].strip().split(" / ")
         assert key in hints, (key, prefix, value, hints)
 assert list(menus["n"]) == ["n", "ŋ", "ȵ", "ŋ̍"]
+assert menus["n"]["ŋ"].strip() == "ng" and menus["n"]["ȵ"].strip() == "nj"
+assert menus["s"]["ɕ"].strip() == menus["c"]["ɕ"].strip() == "sj / C"
+assert menus["s"]["ʂ"].strip() == "S" and menus["h"]["ʰ"].strip() == "^h"
+for menu in menus.values():
+    for symbol, hint in menu.items():
+        assert " / " not in hint or symbol == "ɕ", (symbol, hint)
 assert list(menus["ng"]) == ["ŋ", "ŋ̍"]
 assert set(menus["e"]) == set("eɛəɤ") | {c + "̃" for c in "eɛəɤ"}
-print(f"{len(letters)} letter menus and {len(codes)} direct shortcuts passed")
+print(f"{len(letters)} letter menus, {len(codes)} direct shortcuts and {len(retired)} retired aliases passed")
 
 picks = [("nga35" + letter + "]" * i, "ŋa³⁵" + form)
          for letter in letters for i, form in enumerate(menus[letter])]
