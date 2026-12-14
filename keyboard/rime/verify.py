@@ -9,6 +9,21 @@ import sys
 cases = []
 
 
+def check_stderr(stderr):
+    # Squirrel's Lua plugin logs its registration before glog is initialized.
+    # There is no global rime.lua in our profile. Schemas load their own Lua.
+    if sys.platform == "darwin":
+        stderr = re.sub(
+            r"^WARNING: Logging before InitGoogleLogging\(\) is written to STDERR\n"
+            r"I\d{8} [\d:.]+ 0x[0-9a-f]+ modules\.cc:\d+\] registering components from module 'lua'\.\n"
+            r"I\d{8} [\d:.]+ 0x[0-9a-f]+ modules\.cc:\d+\] rime\.lua info: rime\.lua should be "
+            r"either in the rime user data directory or in the rime shared data directory\n",
+            "", stderr, count=1,
+        )
+    if stderr:
+        raise RuntimeError(stderr)
+
+
 def add(schema, rows):
     for line in rows.strip().splitlines():
         key, expected, *comments = line.split("|")
@@ -165,8 +180,7 @@ result = subprocess.run(
     capture_output=True,
     check=True,
 )
-if result.stderr:
-    raise RuntimeError(result.stderr)
+check_stderr(result.stderr)
 for (m, k, expected, comments), line in zip(
     cases, result.stdout.splitlines(), strict=True
 ):
@@ -207,7 +221,7 @@ letters = string.ascii_lowercase
 queries = sorted(set(letters) | {k[:i] for k in codes for i in range(1, len(k)+1)})
 result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
                         input="".join("bizic_ipa " + key + "\n" for key in queries))
-assert not result.stderr, result.stderr
+check_stderr(result.stderr)
 menus = {}
 for key, line in zip(queries, result.stdout.splitlines(), strict=True):
     before, actual = line.rsplit("\t=", 1)
@@ -229,7 +243,7 @@ picks = [("nga35" + letter + "]" * i, "ŋa³⁵" + form)
          for letter in letters for i, form in enumerate(menus[letter])]
 result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
                         input="".join("bizic_ipa " + key + "\n" for key, _ in picks))
-assert not result.stderr, result.stderr
+check_stderr(result.stderr)
 for (key, expected), line in zip(picks, result.stdout.splitlines(), strict=True):
     assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
 print(f"{len(picks)} IPA selections with preceding text passed")
