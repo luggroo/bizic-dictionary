@@ -35,18 +35,11 @@ def deploy(work, base):
     subprocess.run(["rime_deployer", "--build", "profile", "shared", "profile/build"],
                    cwd=work, env=diff.ENV, check=True)
     subprocess.run([diff.CXX, "-O2", "-std=c++17", "-DNATIVE", diff.HERE / "rime.cpp",
-                    "-Wl,--no-as-needed", "-lrime", work / "librime-bizic.so", "-o", "native"],
+                    "-Wl,--no-as-needed", "-Wl,-rpath,$ORIGIN", "-lrime", work / "librime-bizic.so", "-o", "native"],
                    cwd=work, env=diff.ENV, check=True)
 
 
-def memory(pid):
-    values = {}
-    for file in ("smaps_rollup", "status"):
-        for line in Path(f"/proc/{pid}/{file}").read_text().splitlines():
-            name, _, rest = line.partition(":")
-            if name in ("Rss", "Pss", "Pss_File", "Private_Dirty", "VmHWM"):
-                values[name] = int(rest.split()[0])
-    return values
+memory = diff.memory
 
 
 def replay(work, name, output, base, tests, passes):

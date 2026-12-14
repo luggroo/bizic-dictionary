@@ -293,3 +293,19 @@ check_stderr(result.stderr)
 for (key, expected), line in zip(picks, result.stdout.splitlines(), strict=True):
     assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
 print(f"{len(picks)} IPA selections with preceding text passed")
+
+# Physical key streams with independent expected commits. Keep the 142-case
+# baseline separate so extra coverage cannot change the historical denominator.
+traces = [line.split("\t") for line in Path(__file__).with_name("ipa-typing.tsv")
+          .read_text(encoding="utf8").splitlines()]
+pairs = [(a + "|" + b, x + y) for a, x in codes.items() for b, y in codes.items()]
+tones = [(key + str(i) + str(j), value + "¹²³⁴⁵"[i-1] + "¹²³⁴⁵"[j-1])
+         for key, value in codes.items() for i in range(1, 6) for j in range(1, 6)]
+streams = traces + pairs + tones
+result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
+                        input="".join("bizic_ipa " + key + "\n" for key, _ in streams))
+check_stderr(result.stderr)
+for (key, expected), line in zip(streams, result.stdout.splitlines(), strict=True):
+    assert line.split("\t", 1)[0] == "bizic_ipa " + key, line
+    assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
+print(f"IPA streams: {len(traces)} edits and spellings, {len(pairs)} separated pairs, {len(tones)} contours")

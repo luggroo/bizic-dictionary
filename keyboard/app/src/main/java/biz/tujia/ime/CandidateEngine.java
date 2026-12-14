@@ -30,7 +30,7 @@ public final class CandidateEngine implements AutoCloseable {
     public enum Kind { TUJIA, CHINESE, LITERAL, PUNCTUATION, USER }
     public enum Orthography { YE, DIACRITIC, IPA }
 
-    /** Source and ranking information from a debug session, never embedded in the gloss. */
+    /** Session metadata. IDs and ranking information stay separate from the gloss. */
     static final class SessionInfo {
         final String history, source, pos, dialect, rankReason, verbHost, chain, allowedTones, fixedTone;
         final String[] nextEndings;
@@ -110,6 +110,13 @@ public final class CandidateEngine implements AutoCloseable {
         static Candidate ending(String form, String gloss) {
             return new Candidate("~" + form, gloss, gloss, Kind.TUJIA.ordinal(), 0, new int[0],
                     false, "", "", false, "", 0, false, false);
+        }
+
+        // Only the selected sense can license its decomposed verb. A merged
+        // card with conflicting source IDs keeps the surface-based fallback.
+        String endingHost(String selectedIds) {
+            return session != null && !session.verbHost.isEmpty() && selectedIds.equals(lexemeIds)
+                    ? session.verbHost : selectedIds;
         }
 
         int displayPrefixEnd() {
@@ -262,9 +269,16 @@ public final class CandidateEngine implements AutoCloseable {
 
     synchronized List<Candidate> typingMatches(String draft, Mode output, Orthography orthography,
                                                 String recentWords, ChineseInputOptions chinese) {
-        // Preserve partial spelling edits, syllables and Chinese fallback. A
-        // Rime-style whole-segment query would discard these Android choices.
-        List<Candidate> exact = candidates(draft, output, orthography, 0, NativeCore.SESSION ? recentWords : null);
+        if (NativeCore.SESSION) {
+            if (model == 0) throw new IllegalStateException("Dictionary closed");
+            if (draft == null || draft.isEmpty() || output == null || orthography == null)
+                return Collections.emptyList();
+            int flags = chinese != null && chinese.hasPronunciation() ? chinese.flags() : 0;
+            return results(NativeCore.lookup(model, NativeCore.encode(draft), output.ordinal(),
+                    nativeStyle(orthography), 12, NativeCore.encode(recentWords == null ? "" : recentWords),
+                    flags), output, orthography);
+        }
+        List<Candidate> exact = candidates(draft, output, orthography, 0);
         if (chinese == null || !chinese.hasPronunciation()) return exact;
         List<Candidate> reverse = reverseChinese(draft, output, orthography, recentWords, false,
                 chinese.flags());

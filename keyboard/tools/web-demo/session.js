@@ -13,6 +13,14 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
     return menu.slice();
   }
   return {
+    personalOrder(counts){
+      if(!handle||!counts.length)return [];
+      const values=new Int32Array(counts);
+      return withBuffers([new Uint8Array(values.buffer)],([s])=>{
+        const length=api.tji_rank_personal(s.addr,values.length);
+        return Array.from(new Int32Array(api.memory.buffer,s.addr,length));
+      });
+    },
     setInputPolicy({allowReverse=true,preferSpelling=false}={}){
       menu=[];
       if(handle)api.tji_session_set_input_policy(handle,+allowReverse,+preferSpelling);
@@ -77,6 +85,7 @@ function openSessionKeyboard(data) {
       }));
   }
   return {...engine,
+    rankPersonal:rows=>session.personalOrder(rows.map(row=>row.count)).map(i=>rows[i]),
     lookup:(input,mode,style)=>query(input,mode,style,'lookup'),
     nextWords:(ids,mode,style)=>query('',mode,style,'next',ids),
     nextSounds:(sound,mode,style)=>query(sound,mode,style,'syllable'),

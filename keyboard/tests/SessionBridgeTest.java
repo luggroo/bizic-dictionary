@@ -21,9 +21,69 @@ public final class SessionBridgeTest {
             .findFirst().orElseThrow(() -> new AssertionError(text + " missing for " + id));
     }
 
+    private static void endingActions() {
+        // Compare order before the per-device frequency adjustment, including
+        // the two tones with a single marked variant and the modal shortcuts.
+        for (String chain : new String[]{"", "bo", "bo-la", "ji", "mo", "xi", "lie", "la", "ji-liao"}) {
+            for (String prefix : new String[]{"", "l", "la", "b", "li", "ni", "niex", "do", "def", "m", "t", "z", "?"}) {
+                for (boolean ye : new boolean[]{true, false}) {
+                    VerbEndings.Option[] expected = VerbEndings.legacyOptions(chain, prefix, ye);
+                    VerbEndings.Option[] actual = VerbEndings.options(chain, prefix, ye);
+                    String witness = chain + "/" + prefix + "/" + ye;
+                    check(actual.length == expected.length, "Missing ending actions " + witness);
+                    for (int i = 0; i < actual.length; i++) {
+                        VerbEndings.Option a = actual[i], b = expected[i];
+                        check(a.base.equals(b.base) && a.gloss.equals(b.gloss) && a.form.equals(b.form)
+                                && a.separator.equals(b.separator) && a.order == b.order && a.modal == b.modal,
+                                "Ending action " + i + " differs for " + witness);
+                    }
+                }
+            }
+        }
+    }
+
+    // These are ungrouped Android candidates. The UI can combine homonyms
+    // and move a verbatim draft ahead of dictionary results.
+    private static void audit(CandidateEngine engine, Path file, boolean regressions) throws java.io.IOException {
+        ChineseInputOptions options = new ChineseInputOptions(true, true, 255, new int[0]);
+        int n = 0, first = 0, topSix = 0, total = 0, idFirst = 0, idSix = 0, ids = 0;
+        for (String line : Files.readAllLines(file)) {
+            String[] row = line.split("\t");
+            if (row[0].equals("key") && row[1].equals("target")) continue;
+            List<Candidate> menu = engine.typingMatches(row[0], Mode.PINYIN, Orthography.DIACRITIC, "", options);
+            int rank = 0, source = 0;
+            for (int i = 0; i < menu.size(); ++i) {
+                Candidate c = menu.get(i);
+                if (!c.text.equals(row[1]) || c.consumed != row[0].length()) continue;
+                if (rank == 0) rank = i + 1;
+                if (c.lexemeIds.equals(row[2])) { source = i + 1; break; }
+            }
+            if (regressions && NativeCore.SESSION) {
+                check(rank > 0 && rank <= Integer.parseInt(row[3]) && source > 0,
+                        "Mobile regression " + row[0] + "/" + row[2] + " rank=" + rank + " id=" + source);
+            }
+            n++;
+            if (rank == 1) first++;
+            if (rank > 0 && rank <= 6) topSix++;
+            if (rank > 0) total++;
+            if (source == 1) idFirst++;
+            if (source > 0 && source <= 6) idSix++;
+            if (source > 0) ids++;
+        }
+        if (regressions) check(n == 32, "All historical regression targets must be present");
+        System.out.printf("Host JNI session=%s n=%d form=%d/%d/%d ID=%d/%d/%d%n",
+                NativeCore.SESSION, n, first, topSix, total, idFirst, idSix, ids);
+    }
+
     // Host-only timing. This includes completion, native lookup and JNI marshalling,
     // excluding Android's editor, preference reads, layout and frame scheduling.
-    private static void benchmark(CandidateEngine engine, ChineseInputOptions options) {
+    private static void benchmark(CandidateEngine engine, ChineseInputOptions options, long loadNs)
+            throws java.io.IOException {
+        long first = System.nanoTime();
+        List<Candidate> initial = engine.typingMatches("ngaf", Mode.PINYIN, Orthography.DIACRITIC, "w309", options);
+        long firstNs = System.nanoTime() - first;
+        check(!initial.isEmpty(), "The first query must return candidates");
+        System.out.printf("Host JNI lexicon=%dns firstCandidate=%dns%n", loadNs, firstNs);
         String[] input = {"ngaf", "ga", "gaf", "gaf-bo-la", "chifan", "chirou", "chidongxi",
                 "gahu", "mairou", "xiexin", "ngafyer", "qihuan", "bifzixkar", "bánrīcāi"};
         int keys = Arrays.stream(input).mapToInt(String::length).sum();
@@ -39,6 +99,12 @@ public final class SessionBridgeTest {
         Arrays.sort(ns);
         System.out.printf("Host JNI session=%s n=%d P50=%dns P95=%dns P99=%dns%n",
                 NativeCore.SESSION, n, ns[(n+1)/2-1], ns[(95*n+99)/100-1], ns[(99*n+99)/100-1]);
+        Path memory = Paths.get("/proc/self/smaps_rollup");
+        if (Files.isReadable(memory)) {
+            for (String line : Files.readAllLines(memory)) {
+                if (line.startsWith("Rss:") || line.startsWith("Pss:")) System.out.println(line);
+            }
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -47,13 +113,19 @@ public final class SessionBridgeTest {
         check(NativeCore.SESSION == enabled, "JNI build switch did not take effect");
         ChineseInputOptions mandarin = new ChineseInputOptions(true, false, 0, new int[0]);
         Orthography marked = Orthography.DIACRITIC;
+        long start = System.nanoTime();
         try (CandidateEngine engine = new CandidateEngine(new SequenceInputStream(
                     Files.newInputStream(dir.resolve("words.tsv")), Files.newInputStream(dir.resolve("northern-words.tsv"))),
                     Files.newInputStream(dir.resolve("ngrams.tsv")), null, null,
                     Files.newInputStream(dir.resolve("handwriting-readings.tsv")), null, null,
                     Files.newInputStream(args.length > 2 ? Paths.get(args[2]) : dir.resolve("gloss-pinyin.tsv")))) {
             if (Boolean.getBoolean("bizic.benchmark")) {
-                benchmark(engine, mandarin);
+                benchmark(engine, mandarin, System.nanoTime() - start);
+                return;
+            }
+            audit(engine, Paths.get("shared/tests/plain-ranking.tsv"), true);
+            if (System.getProperty("bizic.audit") != null) {
+                audit(engine, Paths.get(System.getProperty("bizic.audit")), false);
                 return;
             }
             // The legacy spelling card merges several senses of gaf, including
@@ -67,7 +139,43 @@ public final class SessionBridgeTest {
             check(engine.handwrittenWords("前˻阿", Mode.HAN, marked).isEmpty(), "Caret inside joined Han");
             List<Candidate> reverseOff = engine.typingMatches("chirou", Mode.PINYIN, marked, "", null);
             check(reverseOff.stream().noneMatch(c -> c.chineseReverse), "Reverse disabled");
+            String sentence = "ngafyergaf。";
+            Candidate partial = engine.typingMatches(sentence, Mode.PINYIN, Orthography.YE, "", null)
+                    .stream().filter(c -> c.text.equals("ngaf") && c.consumed == 4).findFirst().get();
+            check(CandidateEngine.suffixAfterChoice(sentence, partial.consumed).equals("yergaf。"),
+                    "An alternate prefix remains editable after a complete sentence");
+            check(engine.typingMatches("nihao", Mode.HAN, Orthography.YE, "", null).stream()
+                    .anyMatch(c -> c.kind == CandidateEngine.Kind.CHINESE && c.text.equals("你好")),
+                    "Chinese fallback remains selectable with reverse lookup off");
             if (enabled) {
+                endingActions();
+                int[] uses = {2, 1, 7, 2, Integer.MAX_VALUE, 0, 7};
+                check(Arrays.equals(NativeCore.rankPersonal(uses), new int[]{4, 2, 6, 0, 3}),
+                        "The personal threshold, descending counts and stable ties match the existing dictionary");
+                check(NativeCore.rankPersonal(new int[0]).length == 0, "No private suggestions without counts");
+                Candidate wo = engine.typingMatches("wo", Mode.PINYIN, marked, "", mandarin).get(0);
+                check(wo.text.equals("wō") && wo.lexemeIds.equals("w2373")
+                        && wo.session.source.equals("dictionary"), "Prefer a direct spelling in the mobile profile");
+                Candidate hand = find(engine.handwritingSuggestions("玻", Mode.HAN, Orthography.YE), "波俐", "w309");
+                check(hand.session != null && hand.consumed == 1, "Handwriting suggestions use Session");
+                String chained = "chirouzzbozzla";
+                Candidate suffix = engine.typingMatches(chained, Mode.PINYIN, marked, "w309", mandarin)
+                        .stream().filter(c -> c.lexemeIds.equals("w2059 w684") && c.session.chain.equals("bo-la"))
+                        .findFirst().orElseThrow(() -> new AssertionError("No mixed OV+suffix candidate"));
+                check(suffix.session.composed && suffix.session.source.equals("suffix")
+                        && suffix.session.start == 0 && suffix.session.end == chained.length()
+                        && suffix.consumed == chained.length() && suffix.session.history.equals("w309")
+                        && suffix.text.equals("sǐ gá-bola"), "Suffix range, surface, host and history");
+                check(engine.typingMatches(chained, Mode.PINYIN, marked, "", null).stream()
+                        .noneMatch(c -> c.chineseReverse || c.session.composed), "Disable reverse lookup on stems too");
+                check(engine.typingMatches(chained, Mode.PINYIN, marked, "",
+                        mandarin.withMandarin(false).withSouthwestern(true)).stream()
+                        .noneMatch(c -> c.lexemeIds.equals("w2059 w684")), "Regional selection applies to suffix stems");
+                check(engine.typingMatches("chihuan", Mode.PINYIN, marked, "",
+                        mandarin.withFuzzyRule(1, true)).stream().anyMatch(c -> c.shortMeaning.equals("吃饭")),
+                        "The mixed query honors f / hu");
+                check(engine.typingMatches("chihuan", Mode.PINYIN, marked, "", mandarin).stream()
+                        .noneMatch(c -> c.shortMeaning.equals("吃饭")), "Fuzzy pairs remain opt-in");
                 check(eat.session.history.equals("w309"), "Spelling has the same history as reverse lookup");
                 Candidate predicted = find(engine.nextWords("w2548", Mode.HAN, Orthography.YE), "架", "w684");
                 check(predicted.session.history.equals("w2548") && predicted.session.start == 0
@@ -90,6 +198,8 @@ public final class SessionBridgeTest {
                 check(!alias.session.composed && alias.session.history.isEmpty()
                         && alias.session.verbHost.equals("w684") && alias.session.nextEndings.length > 0,
                         "Alias retains one dictionary ID and no previous editor history");
+                check(alias.endingHost(alias.lexemeIds).equals("w684") && alias.endingHost("").isEmpty(),
+                        "Ambiguous merged cards must not inherit an arbitrary verb");
                 check(ov.session.verbHost.equals("w684") && ov.session.nextEndings.length > 0,
                         "Verb host and available endings are determined by the final object-verb ID");
             }

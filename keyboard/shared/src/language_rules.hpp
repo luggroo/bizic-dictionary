@@ -195,20 +195,18 @@ inline int ipaMatch(std::string_view prefix, std::string_view entry, int dialect
 // keys after Backspace also undoes an unfinished multi-key shortcut.
 struct DirectOption { std::string text; std::string_view label; };
 inline std::string directIpa(std::string_view input, std::vector<DirectOption>* menu = nullptr) {
-    std::string keys, result;
-    for (size_t i = 0; i < input.size(); ++i) {
-        char c = input[i];
-        if (c == ':' && i+1 < input.size() && input[i+1] >= '1' && input[i+1] <= '5') continue;
-        if (c < 32 || c > 126) return {};
-        keys += c;
-    }
+    std::string result;
+    for (unsigned char c : input) if (c < 32 || c > 126) return {};
     std::vector<std::string_view> tokens;
     std::vector<size_t> vowels;
     std::vector<bool> nasal;
     std::string_view prefix;
     size_t split = 0;
-    for (std::string_view rest = keys; !rest.empty();) {
-        if (rest.front() == '~' || rest.front() == '|') {
+    for (auto rest = input; !rest.empty();) {
+        // Parse a tone separator only at a token boundary. Removing every
+        // colon first would destroy the syllabic consonants in m:35, ng:55.
+        const bool tone = rest.size() > 1 && rest[0] == ':' && rest[1] >= '1' && rest[1] <= '5';
+        if (rest.front() == '~' || rest.front() == '|' || tone) {
             if (rest.front() == '~' && !vowels.empty()) {
                 nasal[vowels.back()] = true;
                 vowels.pop_back();

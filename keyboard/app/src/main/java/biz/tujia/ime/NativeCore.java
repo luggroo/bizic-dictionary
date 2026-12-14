@@ -27,6 +27,7 @@ final class NativeCore {
     private static native boolean sessionEnabled();
     static final boolean SESSION = sessionEnabled();
 
+    static native int[] rankPersonal(int[] counts);
     static native long loadLexicon(byte[] data, byte[] ngrams, byte[] syllableBigrams, byte[] syllableSenses,
                                   byte[] readings, byte[] glossPinyin) throws IOException;
     static native int handwritingContextLength(long model);

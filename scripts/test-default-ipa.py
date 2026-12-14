@@ -101,6 +101,9 @@ assert.equal(table.longshan['bà'], 'pa⁵⁴');
     native = (sandbox / "keyboard/shared/src/language_rules_data.hpp").read_text()
     for syllable, ipa in (("bav", "pa⁵⁴"), ("ngaf", "ɴa⁴⁵")):
         assert f'"{syllable}", "{ipa}"' in native
+    # Physical keys remain literal when the Longshan display profile changes.
+    cases = (sandbox / "keyboard/rime/ipa-typing.tsv").read_text(encoding="utf8").splitlines()
+    assert "ng:55\tŋ̍⁵⁵" in cases and "tjha55nga24\ttɕʰa⁵⁵ŋa²⁴" in cases
     run(sys.executable, "keyboard/rime/package.py", "packages")
     for platform in ("iOS", "Desktop"):
         with zipfile.ZipFile(next((sandbox / "packages").glob(f"Bizic-{platform}-*.zip"))) as z:

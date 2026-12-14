@@ -1,0 +1,191 @@
+"""Smoke-test a disposable WeaselServer via its 0.17.4 IPC protocol on hosted CI.
+
+The installer is read as an archive. No TSF/IME registration, edits to an
+installed client, system directories or input-method preferences are needed.
+"""
+
+import ctypes as ct
+from ctypes import wintypes as wt
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+
+HERE = Path(__file__).resolve().parent
+INSTALLER = "weasel-0.17.4.0-installer.exe"
+SHA256 = "cf509534a8f5f8af9c98ed7cbb8f135439f145a8cbe7e50ede42bb5b5ab45c29"
+
+
+def require_disposable_host():
+    # WeaselServer tries to shut down an existing server when it starts.
+    if (sys.platform != "win32" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
+            or os.environ.get("GITHUB_ACTIONS") != "true"):
+        raise SystemExit("This check is only for disposable GitHub-hosted Windows VMs")
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Rime\Weasel"):
+            raise SystemExit("Existing Weasel configuration")
+    except FileNotFoundError:
+        pass
+    if "weaselserver.exe" in subprocess.check_output(
+            ["tasklist", "/FI", "IMAGENAME eq WeaselServer.exe"], encoding="ascii",
+            errors="replace").lower():
+        raise SystemExit("Existing Weasel process")
+
+
+def capture(pid, dest):
+    """Save only the owning process's visible candidate window when available."""
+    from PIL import ImageGrab
+    gui = ct.windll.user32
+    bounds = []
+
+    @ct.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
+    def collect(window, _):
+        owner, rect = wt.DWORD(), wt.RECT()
+        gui.GetWindowThreadProcessId(wt.HWND(window), ct.byref(owner))
+        if (owner.value == pid and gui.IsWindowVisible(wt.HWND(window))
+                and gui.GetWindowRect(wt.HWND(window), ct.byref(rect))
+                and 40 <= rect.right - rect.left <= 1200 and 20 <= rect.bottom - rect.top <= 900):
+            bounds.append((rect.left, rect.top, rect.right, rect.bottom))
+        return True
+
+    gui.EnumWindows(collect, 0)
+    if bounds:
+        image = ImageGrab.grab(bbox=bounds[0], include_layered_windows=True)
+        image.save(dest)
+        print("Captured Weasel window", bounds[0])
+    else:
+        print("No visible Weasel window on this runner")
+
+
+def exercise(server, shot, schema):
+    # Match GetPipeName, PipeMessage and KeyEvent from rime/weasel 0.17.4.
+    import msvcrt
+    name = rf"\\.\pipe\{os.environ['USERNAME']}\WeaselNamedPipe"
+    for _ in range(100):
+        if server.poll() is not None:
+            raise RuntimeError(f"WeaselServer exited with {server.returncode}")
+        try:
+            pipe = open(name, "r+b", buffering=0)
+            break
+        except OSError:
+            time.sleep(.2)
+    else:
+        raise TimeoutError("WeaselServer pipe not ready")
+
+    with pipe:
+        handle = wt.HANDLE(msvcrt.get_osfhandle(pipe.fileno()))
+        owner = wt.DWORD()
+        kernel = ct.windll.kernel32
+        if (not kernel.GetNamedPipeServerProcessId(handle, ct.byref(owner))
+                or owner.value != server.pid):
+            raise RuntimeError("Wrong WeaselServer process")
+        if not kernel.SetNamedPipeHandleState(handle, ct.byref(wt.DWORD(2)), None, None):
+            raise ct.WinError()
+
+        def send(command, key=0, session=0, body=""):
+            packet = struct.pack("<III", 0x8000 + command, key, session)
+            if body:
+                packet = (packet + body.encode("utf-16-le")).ljust(65536, b"\0")
+            assert pipe.write(packet) == len(packet)
+            reply = pipe.read(65536)
+            status, = struct.unpack("<I", reply[:4])
+            return status, reply[4:].decode("utf-16-le").split("\0", 1)[0]
+
+        session, init = send(2, body="action=session\nsession.client_app=bizic.exe\n"
+                                    "session.client_type=ime\n.\n")
+        assert session and f"status.schema_id={schema}\n" in init, init
+        send(6, 0, session)
+        send(8, (24 << 24) | (100 << 12) | 100, session)
+        cases = [("mairou", "sǐ pū"), ("gaf-bo-la", "gá-bola"), ("ngaf", "ngá")]
+        if schema.endswith("_ipa"):
+            vectors = json.loads(subprocess.check_output(
+                [sys.executable, "-X", "utf8", HERE.parent / "verify.py", "--cases"]))
+            cases = [(keys, result) for mode, keys, result, _ in vectors if mode == "bizic_ipa"]
+            assert len(cases) >= 52
+        keycodes = {"<": 0xff08, ">": 0xff09, "]": 0xff54, "[": 0xff52}
+        for keys, expected in cases:
+            for char in keys:
+                shift = int(char.isupper() or char == "?")
+                _, reply = send(4, keycodes.get(char, ord(char)) | (shift << 16), session)
+            assert "status.composing=1\n" in reply, reply
+            if keys in ("mairou", "nga35n>"):
+                time.sleep(.5)
+                capture(server.pid, shot)
+            _, reply = send(4, ord(" "), session)
+            assert f"commit={expected}\n" in reply, reply
+            print("WeaselServer IPC", keys, "=>", expected)
+        print(f"{schema}: {len(cases)} WeaselServer IPC commits passed")
+        send(3, 0, session)
+
+
+def test(build, temp, shot):
+    archive = temp / INSTALLER
+    subprocess.run(["curl.exe", "-fSL", "--retry", "3", "-o", archive,
+                    "https://github.com/rime/weasel/releases/download/0.17.4/" + INSTALLER], check=True)
+    host, data, user = stage_server(archive, temp)
+    binaries = build / "bin/Release"
+    shutil.copyfile(binaries / "rime.dll", host / "rime.dll")
+    (data / "default.yaml").write_text("config_version: '1.0'\nschema_list: []\n", encoding="utf8")
+    compiler = build / "plugins/bizic/Release/bizic-compile.exe"
+    subprocess.run([sys.executable, "-B", HERE / "stage.py", user, "--compiler", compiler], check=True)
+    subprocess.run([binaries / "bizic-probe.exe", data, user, "--deploy"], check=True, cwd=host)
+    run_server(host, data, user, shot, "bizic_native")
+
+
+def test_official(archive, folder, shot):
+    """Use a copy of the official DLL and already-deployed Desktop ZIP."""
+    require_disposable_host()
+    with TemporaryDirectory() as root:
+        host, data, user = stage_server(archive, Path(root))
+        shutil.copyfile(folder / "rime.dll", host / "rime.dll")
+        shutil.copyfile(folder / "shared/default.yaml", data / "default.yaml")
+        shutil.copytree(folder / "Desktop", user, ignore=shutil.ignore_patterns("user.yaml"))
+        run_server(host, data, user, shot, "bizic")
+
+
+def stage_server(archive, temp):
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != SHA256:
+        raise RuntimeError("Weasel installer checksum mismatch")
+    host = temp / "host"
+    # Extract just the server, its UI dependency and its style. Do not
+    # extract rime.dll. Each trial copies exactly one engine into the sandbox.
+    subprocess.run(["7z", "x", "-aou", "-o" + str(host), archive, "WeaselServer.exe",
+                    "WinSparkle.dll", "data/weasel.yaml"], check=True)
+    server = host / "WeaselServer.exe"
+    if hashlib.sha256(server.read_bytes()).hexdigest() != (
+            "fef5af4516092a1ca26e4e307d118583ad3ff5df547a35fb66cb490ff99ef35b"):
+        raise RuntimeError("Expected the x64 Weasel server")
+    return host, host / "data", temp / "profile/Rime"
+
+
+def run_server(host, data, user, shot, schema):
+    server = host / "WeaselServer.exe"
+    temp = host.parent
+    shutil.copyfile(data / "weasel.yaml", user / "build/weasel.yaml")
+    ipa = temp / "ipa-profile/Rime"
+    shutil.copytree(user, ipa)
+    (ipa / "user.yaml").write_text(f"var:\n  previously_selected_schema: {schema}_ipa\n",
+                                   encoding="utf8")
+    for profile, mode, image in ((user, schema, shot),
+                                 (ipa, schema + "_ipa", shot.with_stem(shot.stem + "-ipa"))):
+        env = dict(os.environ, APPDATA=str(profile.parent), TEMP=str(temp), TMP=str(temp))
+        with subprocess.Popen([server], cwd=host, env=env) as proc:
+            try:
+                time.sleep(1)  # The IPC listener starts before the engine initializes.
+                exercise(proc, image, mode)
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+
+
+if __name__ == "__main__":
+    require_disposable_host()
+    with TemporaryDirectory() as root:
+        test(Path(sys.argv[1]).resolve(), Path(root), Path(sys.argv[2]))

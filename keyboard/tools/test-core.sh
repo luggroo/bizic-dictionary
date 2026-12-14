@@ -31,7 +31,7 @@ fi
     "$jni" "${core[@]}" -o "$work/libtujia_core.$extension"
 src=app/src/main/java/biz/tujia/ime
 "$JAVA_HOME/bin/javac" -encoding UTF-8 -d "$work" \
-    "$src/NativeCore.java" "$src/CandidateEngine.java" "$src/ChineseInputOptions.java" "$src/HanChoice.java" "$src/HanUnitBrackets.java" "$src/StrokeRecognizer.java" "$src/IpaKeyboard.java" "$src/Punctuation.java" "$src/IpaContext.java" "$src/BackspaceTrace.java" \
+    "$src/NativeCore.java" "$src/VerbEndings.java" "$src/CandidateEngine.java" "$src/ChineseInputOptions.java" "$src/HanChoice.java" "$src/HanUnitBrackets.java" "$src/StrokeRecognizer.java" "$src/IpaKeyboard.java" "$src/Punctuation.java" "$src/IpaContext.java" "$src/BackspaceTrace.java" \
     tests/CandidateEngineTest.java tests/SessionBridgeTest.java tests/ChineseInputOptionsTest.java tests/HanChoiceTest.java tests/HanUnitStyleTest.java tests/StrokeRecognizerTest.java tests/IpaKeyboardTest.java tests/IpaEditingTest.java tests/PunctuationTest.java
 java=("$JAVA_HOME/bin/java" -Xcheck:jni "-Djava.library.path=$work" -cp "$work")
 if [[ "$suite" != strokes ]]; then
@@ -43,6 +43,13 @@ if [[ "$suite" != strokes ]]; then
         bridge+=("$work/glosses.tsv")
     fi
     "${java[@]}" "${bridge[@]}"
+    android_jar="${ANDROID_HOME:-}/platforms/android-35/android.jar"
+    if [[ -r "$android_jar" ]]; then
+        "$JAVA_HOME/bin/javac" -encoding UTF-8 -cp "$work:$android_jar" -d "$work" \
+            "$src/UserDictionary.java" tests/UserDictionaryTest.java
+        "$JAVA_HOME/bin/java" -Xcheck:jni "-Djava.library.path=$work" -cp "$work:$android_jar" \
+            biz.tujia.ime.UserDictionaryTest
+    fi
     if [[ "${BIZIC_BENCHMARK:-0}" == 1 ]]; then
         "$JAVA_HOME/bin/java" "-Djava.library.path=$work" -Dbizic.benchmark=true -cp "$work" "${bridge[@]}"
     fi

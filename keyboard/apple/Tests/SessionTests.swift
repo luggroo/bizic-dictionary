@@ -5,6 +5,8 @@ import TujiaInput
 
 final class SessionTests: XCTestCase {
     func testSession() throws {
+        XCTAssertEqual(InputSession.personalOrder([0, 2, 1, 8, 2]), [3, 1, 4])
+        XCTAssertEqual(InputSession.personalOrder([]), [])
         let path = try XCTUnwrap(ProcessInfo.processInfo.environment["BIZIC_GLOSSES"],
                                  "Set BIZIC_GLOSSES to the output of tools/session_glosses.py")
         let dictionary = try TujiaDictionary(sessionGlosses: Data(contentsOf: URL(fileURLWithPath: path)))
@@ -41,6 +43,20 @@ final class SessionTests: XCTestCase {
         XCTAssertNil(try session.ipaKey(.next))
         XCTAssertEqual(try session.ipaKey(.character("C"))?.selected?.text, "ɕ")
         XCTAssertEqual(try session.ipaKey(.cancel)?.items.count, 0)
+        let traces = try String(contentsOf: root.appendingPathComponent("rime/ipa-typing.tsv"), encoding: .utf8)
+        let controls: [Character: InputSession.IPAKey] = [
+            "<": .backspace, ">": .next, "]": .next, "[": .previous
+        ]
+        for line in traces.split(separator: "\n") {
+            let pair = line.components(separatedBy: "\t")
+            var result: SessionChoice?
+            for key in pair[0] {
+                result = try session.ipaKey(controls[key] ?? .character(key))?.selected
+            }
+            let actual = try XCTUnwrap(result, pair[0])
+            XCTAssertEqual(Array(actual.text.utf8), Array(pair[1].utf8), pair[0])
+            XCTAssertTrue(session.commit(actual))
+        }
         let wo = try XCTUnwrap(session.query("wo").first)
         XCTAssertEqual(wo.text, "ngá")
         session.setInputPolicy(preferSpelling: true)

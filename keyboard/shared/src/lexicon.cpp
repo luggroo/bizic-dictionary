@@ -2589,7 +2589,14 @@ std::vector<Candidate> SessionAccess::exact(const Lexicon& lexicon, const std::s
     // boundary. Keep those alternatives, after the ordinary spelling
     // matches. Reuse the same marked index as Lexicon::lookup (including
     // its nasal variants), with no second normalization or stem parser.
-    if (ids.size() > 1 && mode == Mode::Pinyin && !explicitTone) {
+    // A final r may belong to the spelling itself (e.g. -er). Protect a
+    // fully typed Ye/marked form before checking the alternative readings.
+    const auto fullTone = [&] {
+        if (!explicitTone) return false;
+        const auto& first = db.entries[ids.front()];
+        return first.word == q.folded || first.diacritic == q.folded;
+    };
+    if (ids.size() > 1 && mode == Mode::Pinyin && !fullTone()) {
         auto spelled = db.match(q, 0, q.scalars.size(), mode, Orthography::Diacritic);
         if (!spelled.empty() && spelled.size() != ids.size()) {
             const std::unordered_set<size_t> ordinary(spelled.begin(), spelled.end());

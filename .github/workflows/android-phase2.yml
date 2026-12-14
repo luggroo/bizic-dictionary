@@ -1,0 +1,85 @@
+name: Android Session experiment
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'keyboard/app/**'
+      - 'keyboard/shared/**'
+      - 'keyboard/tests/SessionBridgeTest.java'
+      - 'keyboard/qa/verify-apk.py'
+      - '.github/workflows/android-phase2.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: keyboard
+
+jobs:
+  session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install toolchain
+        run: >-
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35'
+          'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
+      - name: Test Android candidate actions and handwriting on the Linux JVM
+        env:
+          BIZIC_EXPERIMENT: '1'
+        run: |
+          bash tools/test-core.sh
+          curl --retry 3 -fsSL -o "$RUNNER_TEMP/ort.jar" https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.20.0/onnxruntime-1.20.0.jar
+          bash tools/test-ismantic.sh "$RUNNER_TEMP/ort.jar"
+      - name: Build and inspect unsigned Session APKs
+        run: |
+          ./gradlew --no-daemon -PpinnedReader=true -PbizicSessionBuild=true :app:assembleTypingOnlySession :app:assembleHandwritingSession
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          for flavor in handwriting typingOnly; do
+            args=()
+            if [[ "$flavor" == typingOnly ]]; then args+=(--typing-only); fi
+            apk="app/build/outputs/apk/$flavor/session/app-$flavor-session-unsigned.apk"
+            python3 qa/verify-apk.py --bizic-experiment --reader learning-content --aapt "$tools/aapt" "${args[@]}" "$apk"
+            "$tools/zipalign" -c -P 16 4 "$apk"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-session-unsigned
+          path: keyboard/app/build/outputs/apk/*/session/*-unsigned.apk
+          if-no-files-found: error
+      - name: Prepare ephemeral emulator fixtures
+        run: |
+          export TUJIA_DEBUG_KEYSTORE="$RUNNER_TEMP/fixture.keystore"
+          bash tools/build-apk.sh --device-test build/fixture.apk
+          bash tools/build-apk.sh --performance-test build/perf.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$TUJIA_DEBUG_KEYSTORE" --ks-key-alias androiddebugkey \
+            --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false \
+            --out build/qa-keyboard.apk app/build/outputs/apk/handwriting/session/app-handwriting-session-unsigned.apk
+          sudo chown "$USER" /dev/kvm
+      - name: Exercise actual IME and capture input on a fresh emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: cd keyboard && bash qa/session-emulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-session-device-evidence
+          path: keyboard/build/device-qa/
+          if-no-files-found: warn

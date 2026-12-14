@@ -1,0 +1,25 @@
+name: Windows x64 official Rime engines
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['keyboard/rime/**', 'keyboard/shared/**', 'keyboard/tools/**', '.github/workflows/windows-rime.yml']
+permissions:
+  contents: read
+jobs:
+  original-dll:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --only-binary=:all: Pillow==12.1.1
+      - name: Replay Desktop ZIP using unmodified Weasel and librime x64 DLLs
+        run: python -B -X utf8 keyboard/rime/windows/official.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weasel-lua-candidates
+          path: weasel-lua*.png
+          if-no-files-found: ignore
+          retention-days: 7

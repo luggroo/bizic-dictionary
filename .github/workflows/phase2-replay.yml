@@ -1,0 +1,60 @@
+name: Session and Rime replay
+on:
+  pull_request:
+    paths:
+      - 'keyboard/shared/**'
+      - 'keyboard/rime/**'
+      - 'keyboard/tools/**'
+      - 'keyboard/experiment/diff/**'
+      - 'keyboard/experiment/memory/features/**'
+      - '.github/workflows/phase2-replay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim
+    timeout-minutes: 35
+    steps:
+      - name: Install the Linux Rime, Lua and C++ toolchain
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends ca-certificates git python3 nodejs g++ cmake make \
+            librime-dev librime-bin librime-plugin-lua rime-prelude libboost-dev libgoogle-glog-dev x11proto-dev
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned reference Lexicon
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f099983b639a8e76c949a78e26cb5890f6dad0cd
+          path: reference
+          sparse-checkout: keyboard/shared/src
+          persist-credentials: false
+      - name: Replay 4,753 historical requests and 142 current assertions
+        env:
+          ROUNDS: ${{ github.event_name == 'workflow_dispatch' && '3' || '1' }}
+          BIZIC_BASE_GIT: reference
+        run: |
+          python3 -B keyboard/experiment/diff/run.py traces --rounds "$ROUNDS"
+      - name: Measure mapped feature costs in three fresh processes
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          cmake -S keyboard/experiment/memory -B index -DCMAKE_BUILD_TYPE=Release
+          cmake --build index --target compile-index
+          index/bin/Release/compile-index traces/profile/bizic-assets traces/bizic.idx
+          python3 -B keyboard/experiment/memory/features/runtime.py traces/bizic.idx > traces/features.json
+      - name: Retain diagnostics without user profiles or dictionaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: session-replay
+          path: |
+            traces/build.json
+            traces/features.json
+            traces/results*/*.log
+            traces/results*/*.json
+          if-no-files-found: warn

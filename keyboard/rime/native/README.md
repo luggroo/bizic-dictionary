@@ -1,10 +1,10 @@
 # librime 原生适配实验
 
-通过开发者可加载的 C++ 模块调用共享 `tujia::Session`。Linux 测试使用 Debian 13、librime 1.13.1 和 C++17。模块与宿主的 librime C++ ABI、标准库及编译选项需要匹配。其余平台的二进制加载能力未验证。鼠须管、小狼毫和仓输入法的常规导入步骤见[标准兼容包](../README.md)。
+通过开发者可加载的 C++ 模块调用共享 `tujia::Session`。模块与宿主的 librime C++ ABI、标准库及编译选项需要匹配。Windows、macOS 和 Linux 的构建、实测分层及客户端限制见[跨平台验证](PLATFORMS.md)。鼠须管、小狼毫和仓输入法的常规导入步骤见[标准兼容包](../README.md)。
 
 ## 构建和回退
 
-从仓库根目录运行。Debian 需要 Python 3、g++、librime-dev、librime-bin、rime-prelude、libboost-dev、libgoogle-glog-dev 和 x11proto-dev。语言数据变化后先按[规则说明](../BUILD.md)更新生成物和 `keyboard/tools/generate_session_index.py` 的索引。
+以下为 Linux 差分回放和桌面测试的快捷命令，从仓库根目录运行。Debian 13 需要 CMake 3.25+、make、Python 3.10+、Node.js、g++、librime-dev、librime-bin、rime-prelude、libboost-dev、libgoogle-glog-dev 和 x11proto-dev。语言数据变化后先按[规则说明](../BUILD.md)更新生成物和 `keyboard/tools/generate_session_index.py` 的索引。
 
 ```sh
 out=$(mktemp -d)
@@ -52,7 +52,7 @@ patch:
 
 ```sh
 python3 keyboard/rime/package.py "$out"
-bash keyboard/rime/native/desktop.sh "$out" "$out/Bizic-Desktop-0.1.2.zip" "$out/shots"
+bash keyboard/rime/native/desktop.sh "$out" "$out/Bizic-Desktop-0.1.5.zip" "$out/shots"
 ```
 
 脚本为每种方案独立启动 Xvfb、D-Bus、Fcitx 5 和 Mousepad。先输入 `chidongxi` 确认首选，再输入 `mairou` 选第二项，最后输入 `gaf-bo-la` 确认首选。截图保留候选和提交状态，测试从虚拟显示中的临时剪贴板回读编辑器全文并断言三行内容。输入建议的语言适切性仍需独立核验。

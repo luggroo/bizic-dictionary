@@ -71,6 +71,8 @@ if(standalone)
   if(APPLE)
     set_property(TARGET rime-bizic APPEND PROPERTY BUILD_RPATH "@loader_path/..")
   elseif(UNIX)
+    # The historical Linux replay drivers link an absolute plugin path.
+    set_target_properties(rime-bizic PROPERTIES NO_SONAME ON)
     target_link_options(rime-bizic PRIVATE LINKER:-z,defs)
   endif()
 else()

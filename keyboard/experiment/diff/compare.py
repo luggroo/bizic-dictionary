@@ -34,8 +34,11 @@ def cases(samples):
                 yield line.split("\t")
 
     pr = json.loads(subprocess.check_output([sys.executable, RIME / "verify.py", "--cases"]))
+    # Preserve the pre-#118 targets verbatim so the deliberate IPA changes
+    # remain visible. Current authoritative expectations are checked separately.
+    old = [json.loads(line) for line in (HERE / "pr117.jsonl").read_text().splitlines()]
     checks = [Case("pr115", schema, key, [(text, "")], notes=tuple(notes))
-              for schema, key, text, notes in pr]
+              for schema, key, text, notes in old]
     baseline = (RIME / "comparison-keys.txt").read_text().splitlines()
     assets = KEYBOARD / "shared/bundle/Assets"
     records = {r[0]: r for name in ("words", "northern-words")
@@ -46,7 +49,7 @@ def cases(samples):
         pair = (render(p, records, 11), p.label)
         if pair not in targets[p.code]:
             targets[p.code].append(pair)
-    assert (len(pr), len(targets), len(baseline)) == (99, 480, 60)
+    assert (len(old), len(pr), len(targets), len(baseline)) == (99, 142, 480, 60)
     checks += [Case("ov", "bizic", key, pairs) for key, pairs in targets.items()]
     checks += [Case("baseline", "bizic", key, []) for key in baseline]
     checks += [Case("manual", mode, key, [(word, "")], ref)
@@ -60,6 +63,12 @@ def cases(samples):
         row = records[rid]
         checks.append(Case("ye", "bizic_ye", row[1], [(row[1], "")], rid))
         checks.append(Case("plain", "bizic", row[10], [(row[11], "")], rid))
+    if samples == 2048:
+        original = "".join(f"{t.schema} {t.key}\n" for t in checks)
+        assert len(checks) == 4753
+        assert sha256(original.encode()).hexdigest() == "0742f4e42c7d6acdb98d4adcf9b15594b887afaf3a662e741eb8d7408b8b520f"
+    checks += [Case("pr118", schema, key, [(text, "")], notes=tuple(notes))
+               for schema, key, text, notes in pr]
     return checks
 
 
@@ -84,7 +93,7 @@ def read_traces(folder, engine, tests):
             trace["rank"] = min(filter(bool, ranks), default=0)
             trace["covered"] = all(ranks)
             trace["selected"] = any(commit == t for t, _ in case.targets)
-            if case.suite == "pr115":
+            if case.suite in ("pr115", "pr118"):
                 before = "\t".join(t + "|" + g for t, g in menu)
                 trace["pr_check"] = trace["selected"] and all(s in before for s in case.notes)
             if engine == "legacy" and schema in ("bizic_phone", "bizic_ipa"):
@@ -120,6 +129,14 @@ def classify(a, b):
     return "unverified"
 
 
+def inspect_pages(tests, traces):
+    # A first-page hit proves reachability. Always enumerate complete OV
+    # menus, plus every nontrivial miss, in a separate, untimed process.
+    return [case for case, trace in zip(tests, traces, strict=True)
+            if case.suite == "ov" or (case.suite in ("manual", "ye", "plain")
+                                      and not trace.get("unsupported") and not trace["covered"])]
+
+
 def compare(folder, tests):
     engines = ("legacy", "session", "lua", "native")
     traces, metrics = {}, {}
@@ -137,19 +154,29 @@ def compare(folder, tests):
                 counts["top6"] += trace["rank"] > 0
                 counts["covered"] += trace["covered"]
                 counts["selected"] += trace["selected"]
-                if case.suite == "pr115":
+                if case.suite in ("pr115", "pr118"):
                     counts["pr_check"] += trace["pr_check"]
     # Exact homophones can fill the six visible slots. Require all targets on
     # the actual menus and detect any new displacement beyond the first page.
-    ov = [case for case in tests if case.suite == "ov"]
-    for name in ("session", "native", "lua"):
-        full, _ = read_traces(folder / "all-pages", name, ov)
-        visible = [trace for case, trace in zip(tests, traces[name]) if case.suite == "ov"]
-        for case, short, long in zip(ov, visible, full, strict=True):
+    full_ranks = {}
+    for name in engines:
+        extra = inspect_pages(tests, traces[name])
+        pages, _ = read_traces(folder / "all-pages", name, extra)
+        by_id = {id(c): p for c, p in zip(extra, pages, strict=True)}
+        full_ranks[name] = []
+        for case, short in zip(tests, traces[name], strict=True):
+            long = by_id.get(id(case), short)
+            full_ranks[name].append(long.get("rank"))
+            if case.suite not in ("ov", "manual", "ye", "plain") or short.get("unsupported"):
+                continue
             assert short["menu"] == long["menu"][:6], (name, case.key)
-            if not short["covered"]:
+            if name != "legacy" and case.suite == "ov" and not short["covered"]:
                 assert len(short["menu"]) == 6 and all("‹组›" not in g for _, g in short["menu"]), (name, case.key)
-        scores[name]["ov"]["all_pages"] = sum(t["covered"] for t in full)
+            counts = scores[name][case.suite]
+            counts["all_pages"] += long["covered"]
+            counts["any_page"] += long["rank"] > 0
+    history = defaultdict(Counter)
+    regressions = []
     with (folder / "details.jsonl").open("w") as out:
         for i, case in enumerate(tests):
             record = {name: traces[name][i] for name in engines}
@@ -158,18 +185,33 @@ def compare(folder, tests):
                 pair = f"{a}-{b}"
                 labels[pair] = classify(record[a], record[b])
                 changes[pair][labels[pair]] += 1
+                if case.suite != "pr118":
+                    history[pair][labels[pair]] += 1
+            if case.suite == "plain" and labels["legacy-session"] == "regressed":
+                regressions.append((case.key, case.ref, record["session"]["rank"]))
+            if case.suite in ("ov", "manual", "ye", "plain"):
+                for name in engines:
+                    record[name]["full_rank"] = full_ranks[name][i]
             print(json.dumps(dict(case=asdict(case), labels=labels, **record), ensure_ascii=False), file=out)
     old, new = [(folder / f"{name}.metadata.tsv").read_text().splitlines() for name in engines[:2]]
     errors = [a.split("\t")[0] for a, b in zip(old, new, strict=True) if a != b]
     metadata = dict(cases=len(old), candidates=sum(int(a.split("\t")[1]) for a in old), differences=errors)
-    report = dict(scores=scores, changes=changes, metrics=metrics, metadata=metadata)
+    report = dict(scores=scores, changes=changes, historic_changes=history,
+                  plain_regressions=regressions, metrics=metrics, metadata=metadata)
     (folder / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     for k, v in report.items():
         print(k, json.dumps(v))
     # Write the diagnostics before failing so a new discrepancy can be replayed.
     assert metadata["cases"] == 18 and not errors, errors
     for name in ("lua", "session", "native"):
-        assert scores[name]["pr115"]["pr_check"] == 99, (name, "pr115")
+        # #118 replaced the seven dictionary-IPA targets and retired
+        # five uppercase key sequences. Fail on any other historical miss.
+        old_misses = {(c.schema, c.key) for c, t in zip(tests, traces[name])
+                      if c.suite == "pr115" and not t["pr_check"]}
+        expected = {("bizic_phone", k) for k in ("ngaf", "chidongxi", "chirou", "chirou-lie", "gaf", "chi", "chifan")}
+        expected.update(("bizic_ipa", k) for k in ("Na24", "tCHa55", "CI21", "Qa51", "tCHa55Na24"))
+        assert old_misses == expected, (name, "pr115", old_misses ^ expected)
+        assert scores[name]["pr118"]["pr_check"] == 142, (name, "pr118")
         assert scores[name]["ov"]["all_pages"] == 480, (name, "all-pages")
         later = {"chitang", "naxie", "zhaoji"}
         if name != "lua":
@@ -179,3 +221,14 @@ def compare(folder, tests):
     for name in ("session", "native"):
         assert scores[name]["manual"]["selected"] == 18, (name, "manual")
     assert changes["session-native"]["same"] == len(tests), changes["session-native"]
+    # "wo" is deliberately ambiguous. The fixed reverse case requires
+    # ngá first. Keep measuring the plain target wō and require it second.
+    assert set(regressions) <= {("wo", "stedt-rn-288979", 2)}, regressions
+    if scores["session"]["plain"]["total"] == 2048:
+        before = json.loads((HERE / "integration-summary.json").read_text())["scores"]
+        for name in engines:
+            for suite in ("ye", "plain", "ov", "manual"):
+                for metric in ("top1", "top6", "covered", "selected"):
+                    assert scores[name][suite][metric] >= before[name][suite][metric], (name, suite, metric)
+        assert scores["session"]["plain"]["top1"] >= 1259
+        assert scores["session"]["plain"]["top6"] >= 2039

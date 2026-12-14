@@ -25,6 +25,8 @@ int main(int argc,char** argv) {
  a->setup(&t);a->initialize(&t);
 #endif
  if(deploy){
+   cout<<"librime "<<a->get_version()<<", lua="<<!!a->find_module("lua")
+       <<", bizic="<<!!a->find_module("bizic")<<endl;
    if(a->start_maintenance(true))a->join_maintenance_thread();
    a->finalize();
    return 0;

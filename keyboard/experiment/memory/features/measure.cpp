@@ -4,14 +4,11 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
-#include <malloc.h>
-#include <new>
 #include <string_view>
 
-namespace {
-size_t live = 0, peak = 0, blocks = 0;
-size_t current() { return live; }
+#include "allocations.hpp"
 
+namespace {
 std::string_view variant;
 bool omit(std::string_view name) {
     if (variant == "prefix") return name == "optional_prefix" || name == "literal_prefix" || name == "marked_prefix";
@@ -20,25 +17,6 @@ bool omit(std::string_view name) {
     return variant == name;
 }
 }
-
-void* operator new(std::size_t n) {
-    void* p = std::malloc(n ? n : 1);
-    if (!p) throw std::bad_alloc();
-    live += malloc_usable_size(p);
-    ++blocks;
-    if (live > peak) peak = live;
-    return p;
-}
-void operator delete(void* p) noexcept {
-    if (!p) return;
-    live -= malloc_usable_size(p);
-    --blocks;
-    std::free(p);
-}
-void operator delete(void* p, size_t) noexcept { ::operator delete(p); }
-void* operator new[](size_t size) { return ::operator new(size); }
-void operator delete[](void* p) noexcept { ::operator delete(p); }
-void operator delete[](void* p, size_t) noexcept { ::operator delete(p); }
 
 #include "lexicon.cpp" // Inspect the actual Impl while the temporary copy is alive.
 #include "session.hpp"

@@ -105,7 +105,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private VerbEndings verbEndings;
     private String verbSurface = "", verbKey = "", endingChain = "";
     private double verbConfidence;
-    private final Map<CandidateEngine.Candidate, String> endingActions = new HashMap<>();
+    private final Map<CandidateEngine.Candidate, VerbEndings.Option> endingActions = new HashMap<>();
     private boolean pendingWordSeparator;
     private int punctuationSpaceAt = -1;
     private List<CandidateEngine.Candidate> candidates = Collections.emptyList();
@@ -1046,7 +1046,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void remember(String history, CandidateEngine.Candidate c, String ids, String syllable) {
-        setVerbHost(c == null ? "" : c.text, ids);
+        setVerbHost(c == null ? "" : c.text, ids, c == null ? ids : c.endingHost(ids));
         if (c != null && c.session != null && !c.session.chain.isEmpty()) endingChain = c.session.chain;
         else if (c != null && c.chineseReverse) endingChain = VerbEndings.convertedChain(c.text);
         recentWords = historyWith(history, ids);
@@ -1185,6 +1185,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (hasCompletedHandMeaning(c)) {
             return gloss.isEmpty() || c.meaning.codePointCount(0, c.meaning.length()) <= 6 ? c.meaning : gloss;
         }
+        if (c.session != null && c.session.composed) return gloss + " ‹组›";
         return gloss.equals(c.text) ? "" : gloss;
     }
 
@@ -2507,8 +2508,9 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
                 KeyboardSettings.chineseReverse(this) ? KeyboardSettings.chineseInputOptions(this) : null);
     }
 
-    private void setVerbHost(String text, String ids) {
-        verbConfidence = verbEndings == null ? 0 : verbEndings.confidence(text, ids);
+    private void setVerbHost(String text, String ids, String host) {
+        // Keep existing frequency keys even for decomposable whole words.
+        verbConfidence = verbEndings == null ? 0 : verbEndings.confidence(text, host);
         verbSurface = verbConfidence > 0 ? text : "";
         verbKey = ids.isEmpty() ? "form/" + text : ids.substring(ids.lastIndexOf(' ') + 1);
         endingChain = "";
@@ -2536,30 +2538,21 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (mode == HAND && !handAsHan() && strokeAnchor == null) style = handStyle();
         else if (mode != SPELL) return;
         if (style == CandidateEngine.Orthography.IPA) return;
-        String[][] options = VerbEndings.following(endingChain);
         List<CandidateEngine.Candidate> endings = new ArrayList<>();
         Map<CandidateEngine.Candidate, Double> scores = new HashMap<>();
         android.content.SharedPreferences usage = getSharedPreferences("ending-frequency", MODE_PRIVATE);
         String prefix = draft.startsWith("-") ? draft.substring(1) : draft;
-        boolean showModals = !prefix.isEmpty() && endingChain.isEmpty();
-        for (int i = 0; i < options.length + (showModals ? VerbEndings.MODALS.length : 0); i++) {
-            boolean modal = i >= options.length;
-            String[] option = modal ? VerbEndings.MODALS[i-options.length] : options[i];
-            String base = option[0];
-            int learned = canLearnWords() ? usage.getInt(verbKey + "/" + endingChain + "/" + base, 0) : 0;
-            boolean ye = style == CandidateEngine.Orthography.YE;
-            String[] spellings = modal ? new String[]{option[ye ? 2 : 3]} : VerbEndings.spellings(option, ye);
-            for (String spelling : spellings) {
-                if (!VerbEndings.matchesPrefix(prefix, option, spelling, modal)) continue;
-                CandidateEngine.Candidate choice = CandidateEngine.Candidate.ending(spelling, option[1]);
-                double score = 1.0 / (1 + i) + Math.log1p(learned);
-                for (int j = 0; j < merged.size(); j++) {
-                    if (merged.get(j).text.equals(spelling)) { score += 1.0 / (1+j); break; }
-                }
-                scores.put(choice, score * verbConfidence + (prefix.isEmpty() ? 0 : modal ? 4 : 2));
-                endingActions.put(choice, base);
-                endings.add(choice);
+        boolean ye = style == CandidateEngine.Orthography.YE;
+        for (VerbEndings.Option option : VerbEndings.options(endingChain, prefix, ye)) {
+            int learned = canLearnWords() ? usage.getInt(verbKey + "/" + endingChain + "/" + option.base, 0) : 0;
+            CandidateEngine.Candidate choice = CandidateEngine.Candidate.ending(option.form, option.gloss);
+            double score = 1.0 / (1 + option.order) + Math.log1p(learned);
+            for (int j = 0; j < merged.size(); j++) {
+                if (merged.get(j).text.equals(option.form)) { score += 1.0 / (1+j); break; }
             }
+            scores.put(choice, score * verbConfidence + (prefix.isEmpty() ? 0 : option.modal ? 4 : 2));
+            endingActions.put(choice, option);
+            endings.add(choice);
         }
         for (int i = 0; i < merged.size(); i++) scores.put(merged.get(i), 0.8 / (1+i));
         merged.addAll(endings);
@@ -3312,10 +3305,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (!inputViewActive || direct || !candidates.contains(c)) return;
         closeMore();
         closeReading();
-        String ending = endingActions.get(c);
-        if (ending != null) {
+        VerbEndings.Option option = endingActions.get(c);
+        if (option != null) {
+            String ending = option.base;
             if (!atVerb()) { verbSurface = ""; updateCandidates(); return; }
-            String append = VerbEndings.separator(endingChain, ending) + c.text.substring(1);
+            String append = option.separator + option.form;
             if (draft.isEmpty()) {
                 if (!commit(append, false)) return;
             } else {
@@ -3377,7 +3371,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void commitRaw() {
         if (!draft.isEmpty() && (draftInEditor || commit(draft, false))) {
-            setVerbHost(draft, "");
+            setVerbHost(draft, "", "");
             recordAction("确认原拼写", draft);
             if (mode == SPELL) rememberUserWord(spellingForm(), draft);
             recentWords = previousSyllable = sentenceEnd(draft.charAt(draft.length() - 1)) ? "<s>" : "";

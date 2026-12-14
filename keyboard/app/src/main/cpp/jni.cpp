@@ -3,6 +3,11 @@
 #include "lexicon.hpp"
 #ifdef BIZIC_EXPERIMENT
 #include "session.hpp"
+#include "language_rules.hpp"
+#include "personal.hpp"
+#include <set>
+#include <tuple>
+#include <utility>
 #endif
 #include "strokes.hpp"
 #include "edit.hpp"
@@ -84,6 +89,7 @@ bool sessionQuery(const tujia::Lexicon& lexicon, const std::string& input, tujia
     using tujia::Intent;
     switch (operation) {
         case 0: request.intent = Intent::Lookup; break;
+        case 1: request.intent = Intent::HandwritingSuggestions; break;
         case 2:
             request.intent = Intent::Next;
             request.input.clear(); // The IDs travel as context, never as editor offsets.
@@ -93,11 +99,38 @@ bool sessionQuery(const tujia::Lexicon& lexicon, const std::string& input, tujia
         case 5: case 8: request.intent = Intent::Handwritten; break;
         case 6: request.intent = Intent::NextGlyph; break;
         case 10: case 11: request.intent = Intent::Reverse; break;
+        case 12:
+            request.intent = Intent::Mixed;
+            // ChineseInputOptions always includes at least one flag when enabled.
+            request.allowReverse = chineseInput != 0;
+            request.preferSpelling = true;
+            break;
         default: return false; // stroke/readings/space helpers retain their native entry points
     }
     tujia::Session session(lexicon);
     session.reset(operation == 2 ? input : history);
     choices = session.query(request);
+    if (operation == 12) {
+        // Mixed consumes a whole segment. Keep shorter edits, syllable cards,
+        // verbatim Han and other mobile-only actions from the SAME lexicon.
+        // Never drop a distinct source ID or a different consumption range.
+        request.intent = Intent::Lookup;
+        auto mobile = session.query(request);
+        auto identity = [](const tujia::Choice& c) {
+            return std::tie(c.kind, c.syllableOnly, c.consumed, c.lexemeIds, c.text,
+                            c.meaning, c.hanSenseId, c.lastSyllable);
+        };
+        using Key = decltype(identity(std::declval<const tujia::Choice&>()));
+        // The keys borrow the existing choices. Appending must not relocate them.
+        choices.reserve(choices.size() + mobile.size());
+        std::set<Key> whole;
+        for (const auto& c : choices) whole.insert(identity(c));
+        for (auto& c : mobile) {
+            if (whole.count(identity(c))) continue;
+            c.rank = static_cast<int>(choices.size());
+            choices.push_back(std::move(c));
+        }
+    }
     return true;
 }
 
@@ -136,6 +169,74 @@ Java_biz_tujia_ime_NativeCore_sessionEnabled(JNIEnv*, jclass) {
     return JNI_FALSE;
 #endif
 }
+
+#ifdef BIZIC_EXPERIMENT
+extern "C" JNIEXPORT jintArray JNICALL
+Java_biz_tujia_ime_NativeCore_rankPersonal(JNIEnv* env, jclass, jintArray input) {
+    return guarded<jintArray>(env, CALL_ERROR, [&]() -> jintArray {
+        if (!input) throw std::invalid_argument("Missing personal counts");
+        const auto size = env->GetArrayLength(input);
+        std::vector<int32_t> counts(size);
+        if (size) env->GetIntArrayRegion(input, 0, size, counts.data());
+        if (env->ExceptionCheck()) return nullptr;
+        const auto order = tujia::rankPersonal(counts.data(), counts.size());
+        auto result = env->NewIntArray(lengthOf(order.size()));
+        if (result && !order.empty()) env->SetIntArrayRegion(result, 0, lengthOf(order.size()), order.data());
+        return result;
+    });
+}
+
+// Read the same generated rules as Session. The editor owns the anchor and
+// learned frequency. Neither should change which endings the host permits.
+extern "C" JNIEXPORT jobjectArray JNICALL
+Java_biz_tujia_ime_VerbEndings_endings(JNIEnv* env, jclass, jbyteArray rawChain,
+                                      jbyteArray rawPrefix, jboolean ye) {
+    return guarded<jobjectArray>(env, CALL_ERROR, [&]() -> jobjectArray {
+        using namespace tujia::rules;
+        const auto chain = bytes(env, rawChain);
+        const auto prefix = bytes(env, rawPrefix);
+        jclass type = env->FindClass("biz/tujia/ime/VerbEndings$Option");
+        if (!type) return nullptr;
+        auto init = env->GetMethodID(type, "<init>",
+                "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V");
+        if (!init) return nullptr;
+        std::vector<std::pair<const Ending*, int>> menu;
+        int order = -1;
+        std::string_view previous;
+        for (const auto& e : endings) {
+            if ((e.modal && prefix.empty()) || !follows(chain, e.base)) continue;
+            if (e.base != previous) { ++order; previous = e.base; }
+            auto form = ye ? e.ye : e.marked;
+            // The Android popup only matches the chosen orthography. In
+            // marked mode a Ye tone letter must not open another ending.
+            auto visible = e;
+            visible.ye = form;
+            if (!form.empty() && matchesPrefix(visible, prefix)) menu.emplace_back(&e, order);
+        }
+        auto result = env->NewObjectArray(lengthOf(menu.size()), type, nullptr);
+        if (!result) return nullptr;
+        for (size_t i = 0; i < menu.size(); ++i) {
+            const auto& e = *menu[i].first;
+            if (env->PushLocalFrame(5) < 0) return nullptr;
+            auto base = stringToJava(env, std::string(e.base));
+            if (!base) return nullptr;
+            auto form = stringToJava(env, std::string(ye ? e.ye : e.marked));
+            if (!form) return nullptr;
+            auto label = stringToJava(env, gloss(chain, e));
+            if (!label) return nullptr;
+            auto join = stringToJava(env, separator(chain, e.base));
+            if (!join) return nullptr;
+            auto item = env->NewObject(type, init, base, form, label, join,
+                                       menu[i].second, static_cast<jboolean>(e.modal));
+            if (!item) return nullptr;
+            env->SetObjectArrayElement(result, static_cast<jsize>(i), item);
+            env->PopLocalFrame(nullptr);
+            if (env->ExceptionCheck()) return nullptr;
+        }
+        return result;
+    });
+}
+#endif
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_biz_tujia_ime_NativeCore_loadLexicon(JNIEnv* env, jclass, jbyteArray data, jbyteArray ngrams, jbyteArray syllableBigrams,

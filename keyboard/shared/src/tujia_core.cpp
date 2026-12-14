@@ -224,6 +224,15 @@ void tji_text_free(char *value) { std::free(value); }
 #include "tujia_session.h"
 #include "session.hpp"
 #include "physical_keys.hpp"
+#include "personal.hpp"
+
+size_t tji_rank_personal(int32_t *counts, size_t count) {
+    try {
+        auto order = tujia::rankPersonal(counts, count);
+        if (!order.empty()) std::copy(order.begin(), order.end(), counts);
+        return order.size();
+    } catch (...) { return 0; }
+}
 
 struct TJISession {
     tujia::Session model;

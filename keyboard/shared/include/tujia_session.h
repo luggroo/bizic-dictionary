@@ -17,6 +17,9 @@ const char *tji_session_query(TJISession *session, const char *input, int32_t mo
                               int32_t output, int32_t intent, uint32_t chinese_input,
                               int32_t handwritten, int32_t caret_utf16, int32_t dialects,
                               int32_t extensions, int32_t learn);
+/* Replace usage counts with the matching row indices. No text or history
+   leaves the host. Return the length of the resulting prefix of the array. */
+size_t tji_rank_personal(int32_t *counts, size_t count);
 /* Optional keyboard policy. Defaults preserve mixed Rime ranking. */
 void tji_session_set_input_policy(TJISession *session, int32_t allow_reverse, int32_t prefer_spelling);
 /* ASCII character, Backspace (8), Tab (9), Up (-1), Down (-2) or Escape (27).

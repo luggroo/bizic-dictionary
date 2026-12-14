@@ -1,0 +1,65 @@
+# 原生 Rime 跨平台验证与回退
+
+日常使用请导入[标准兼容包](../README.md)。原生适配实验面向能控制宿主构建的开发者。两条路径共用词典、宾动框架、后缀和 IPA 规则源，以及 [schemas.py](../schemas.py) 生成的键位配置。来源一致不保证菜单相同。
+
+| 功能 | 标准 Desktop / iOS ZIP | 原生模块 |
+| --- | --- | --- |
+| 客户端前提 | 支持 librime-lua，可导入配置和生成的 Lua 索引 | 与模块同构建的 librime 或经验证匹配的开发 SDK |
+| 调号、叶式、词典 IPA、IPA 直打 | Lua 查询和菜单 | C++ Session 查询和菜单 |
+| 宾动、后缀、‹组› | 投影表和 Lua 组合，受索引和排序限制 | 共享核心生成，保留词条 ID、组合来源和消费边界 |
+| 上下文和个人短语 | 不接入 Session 学习 | 根据提交跟踪历史，按配置开启会话内学习和预设短语 |
+| 手写、编辑器外部光标、Android 个人库 | 不提供 | 不提供 |
+| 分发 | 无本地可执行文件，Desktop 与 iOS 使用不同导入方式 | 本次仅隔离测试，未打包进日常客户端 |
+
+## 在独立目录复现
+
+使用 CMake 3.25+、C++17、Python 3.10+ 和当前检出的生成物。三种测试都通过真实 Rime API 部署临时配置、送键并读取提交。探针只链接 librime。Linux 和 macOS 另查内部候选 ID、学习、取消和跨会话隔离。Windows 不导出内部 Session 接口，改用 C API 验证短语和降级。启用映射时还执行索引格式、替换和并发读测试。所有平台都检查缺失词库时保留原输入。
+
+### 已安装匹配的开发 SDK
+
+在 Debian 13 安装[依赖](README.md)。SDK 必须提供私有头文件和同版本的库，普通客户端内置的公共 C 头文件不够。以下测试通过绝对路径显式加载共享库，再指定模块列表。不要与客户端自动发现混淆。
+
+```sh
+out=$(mktemp -d)
+cmake -S keyboard/rime/native -B "$out" -DCMAKE_BUILD_TYPE=Release -DBIZIC_PACKED=ON
+cmake --build "$out" --parallel 2
+ctest --test-dir "$out" -V --no-tests=error
+```
+
+去掉 `-DBIZIC_PACKED=ON` 可在另一个新目录验证 TSV 模式。可用 `RIME_INCLUDE_DIR`、`RIME_LIBRARY` 明确指定同一 SDK 的私有头和动态库。请勿混配不同版本。
+
+### 由上游构建插件
+
+[完整 CI](../../../.github/workflows/rime-native.yml) 固定 librime 1.18.0，包含依赖、校验值和每个平台的参数。以下是 Linux / macOS 的自动发现路径。依赖为 Boost、yaml-cpp、LevelDB、Marisa 和 OpenCC，Linux 还需要 Boost.Regex。使用全新临时检出。连接脚本只创建一个新的插件子目录，已存在时拒绝写入，无需维护上游分支。
+
+```sh
+out=$(mktemp -d)
+git clone --depth=1 -b 1.18.0 https://github.com/rime/librime.git "$out/src"
+git -C "$out/src" submodule update --init --depth=1 deps/spdlog
+python3 keyboard/rime/native/connect.py "$out/src"
+cmake -S "$out/src" -B "$out/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_TEST=OFF \
+  -DBUILD_MERGED_PLUGINS=OFF -DENABLE_EXTERNAL_PLUGINS=ON \
+  -DBIZIC_PACKED=ON -DBIZIC_TESTS=ON
+cmake --build "$out/build" --parallel 3
+ctest --test-dir "$out/build/plugins/bizic" -C Release -V --no-tests=error
+```
+
+Windows 推荐先验证合并构建。使用与上游相同的 MSVC 运行库和架构，按 CI 解压经校验的依赖并连接插件。保留 `BUILD_SHARED_LIBS=ON`，使用 `BUILD_MERGED_PLUGINS=ON`、`ENABLE_EXTERNAL_PLUGINS=OFF`。上游将对象和模块名写入同一份 `rime.dll`。探针不指定模块列表，验证宿主的默认初始化路径。
+
+独立 DLL 实验使用 `BUILD_MERGED_PLUGINS=OFF`、`ENABLE_EXTERNAL_PLUGINS=OFF`、`BIZIC_TEST_DLL=ON`。仅此隔离构建给 `rime` 目标启用 CMake 的 `WINDOWS_EXPORT_ALL_SYMBOLS`，显式加载绝对路径下的 `rime-bizic.dll`。这个额外导出面仅用于判断可行性，不能据此推荐给现有客户端。不会搜索当前工作目录中的插件。
+
+## 为什么普通用户不能直接复制插件
+
+2026-12-14 对照 GitHub 最新稳定发行版及各仓库默认分支。以下判断包含源码检查与归档静态检查，运行证据另列。
+
+* **librime** [1.18.0](https://github.com/rime/librime/tree/1.18.0) 与 [master 12a8cdf](https://github.com/rime/librime/tree/12a8cdf511487b318d503d75f800b48f85048799) 使用相同的[插件构建约定](https://github.com/rime/librime/blob/1.18.0/plugins/CMakeLists.txt)。`RIME_REGISTER_MODULE` 在加载时注册，`RimeTraits.modules` 选择初始化的模块。公开的 [C API](https://github.com/rime/librime/blob/1.18.0/src/rime_api.h) 不能替代 Translator、Context、Segment、Registry 等 C++ 组件接口。升级后应使用匹配的头文件、Boost、标准库、运行库和编译器重新构建并回放。
+* **自动发现** 依赖 [plugins_module.cc](https://github.com/rime/librime/blob/1.18.0/plugins/plugins_module.cc)。POSIX 上由 `dladdr` 定位 librime，再在其旁边查找 `rime-plugins` 和相应平台后缀，去掉 `librime-` 前缀得到模块名。Windows 的 `current_module_path` 仍是返回空路径的待办实现。打开开关无法建立可靠的 DLL 搜索路径。
+* **鼠须管** [1.1.2](https://github.com/rime/squirrel/blob/1.1.2/action-install.sh) 构建脚本选用 librime 1.16.0，[master 5304e30](https://github.com/rime/squirrel/blob/5304e300cf5c57eb25b0541440aaf3c9921168b6/action-install.sh) 选用 1.17.0。两版 [Swift 启动逻辑](https://github.com/rime/squirrel/blob/1.1.2/sources/SquirrelApplicationDelegate.swift) 使用默认模块。[Xcode 工程](https://github.com/rime/squirrel/blob/1.1.2/Squirrel.xcodeproj/project.pbxproj) 复制并签署指定插件。核对过官方 1.1.2 PKG 的 SHA-256 和载荷，应用及引擎都有 arm64、x86_64 切片，主程序引用 `@rpath/librime.1.dylib`，搜索 `@executable_path/../Frameworks`，插件位于 `Contents/Frameworks/rime-plugins`。其中只有 Lua、Octagram、Predict。用户资料目录不会被当作此目录。不得往已签名应用中塞入二进制、修改权限声明、关闭安全检查或替换系统文件。CI 对独立测试目录执行 `lipo`、`otool`、`codesign -dv` 检查，本次不做正式签名或公证。
+* **小狼毫** [0.17.4](https://github.com/rime/weasel/blob/0.17.4/RimeWithWeasel/RimeWithWeasel.cpp) 与 [master fc26b97](https://github.com/rime/weasel/blob/fc26b97b35d44a3bc425119378e4297b37a280ed/RimeWithWeasel/RimeWithWeasel.cpp) 的服务端调用 `initialize(NULL)`。版本由构建时实际使用的 DLL 决定。核对官方安装包校验值，提取出的两个 `rime.dll` 分别为 x64、x86，均含 1.13.1 和 `lua_translator`。检查官方 x64 版本及 librime 1.18.0 MSVC x64 的 PE 导出表，二者都导出 `RimeRegisterModule`，但均缺少适配器所需的 `Segment::GetSelectedCandidate`、`ConfigMap::begin/end`。仅向词库目录放一个 DLL 无法解决加载和符号问题。
+* **Windows ARM64** 上游提供原生依赖，可用 ARM64 MSVC 和独立运行器测试合并库。0.17.4 中的 ARM64 输入法组件不能证明服务端使用 ARM64 原生引擎。不能在 x64 进程中加载 arm64 DLL。
+
+[WeaselServer 客户端测试](weasel.py) 只在一次性 GitHub 托管 Windows 虚拟机运行。先拒绝已有服务或配置，再从校验过的安装包解出 x64 服务端和 UI 依赖。每种构建使用单独目录、空白用户配置和一份 DLL。通过[公开源码定义的 IPC](https://github.com/rime/weasel/blob/0.17.4/include/WeaselIPC.h) 检查会话、当前方案、组字和提交，尝试捕获本进程的候选窗。IPC 提交只能证明服务端处理了按键。验证真实编辑器仍需检查 TSF/IME 注册、应用焦点、字符上屏和光标。
+
+## 回退
+
+退出隔离宿主，弃用对应构建和临时配置即可。常规客户端继续使用原来的程序和资料目录。需要回退词库时保留上一个版本的整组插件、方案和索引，在退出进程后切换到该组，勿原地截断正在映射的文件。不要混合使用旧原生组件和新索引。

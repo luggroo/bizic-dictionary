@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Linux host benchmark. Read the Android release-shaped data from two offline
-# debug APKs, using the same Java driver and independent host JVMs per sample.
+# handwriting APKs, using the same Java driver and independent host JVMs per sample.
 set -euo pipefail
 if [[ $# != 2 || "$(uname)" != Linux ]]; then
     echo "Usage on Linux: bash tests/benchmark-android-jni.sh legacy-handwriting.apk experiment-handwriting.apk" >&2
@@ -46,4 +46,27 @@ done
 for mode in 0 1 1 0 0 1; do
     "$timer" -f 'host peak KiB %M' "$JAVA_HOME/bin/java" "-Djava.library.path=$work/$mode" \
         -Dbizic.benchmark=true -cp "$work" biz.tujia.ime.SessionBridgeTest "$work/$mode" "$mode"
+done
+
+# Sample before checking the Android package. Disclose each filtered ID.
+python3 -B - "$work" <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import sys
+sys.path.insert(0, "experiment/diff")
+from plain import eligible
+work = Path(sys.argv[1])
+ids = {line.split("\t")[0] for name in ("words", "northern-words")
+       for line in (work / "0" / f"{name}.tsv").read_text(encoding="utf8").splitlines()}
+sample = sorted(eligible(), key=lambda row: sha256(row[2].encode()).digest())[:2048]
+with (work / "sample.tsv").open("w", encoding="utf8") as f:
+    for row in sample:
+        if row[2] in ids:
+            print(*row, sep="\t", file=f)
+        else:
+            print("ID excluded by Android asset projection", row[2])
+PY
+for mode in 0 1; do
+    "$JAVA_HOME/bin/java" "-Djava.library.path=$work/$mode" "-Dbizic.audit=$work/sample.tsv" \
+        -cp "$work" biz.tujia.ime.SessionBridgeTest "$work/$mode" "$mode"
 done

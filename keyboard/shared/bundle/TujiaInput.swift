@@ -318,6 +318,15 @@ public final class InputSession {
         return try snapshot(ptr)
     }
 
+    /// Order the matching prefix rows from the host's existing personal dictionary.
+    public static func personalOrder(_ counts: [Int32]) -> [Int] {
+        var indices = counts
+        let size = indices.withUnsafeMutableBufferPointer {
+            tji_rank_personal($0.baseAddress, $0.count)
+        }
+        return indices.prefix(size).map(Int.init)
+    }
+
     public func setInputPolicy(allowReverse: Bool = true, preferSpelling: Bool = false) {
         menu = []
         tji_session_set_input_policy(handle, allowReverse ? 1 : 0, preferSpelling ? 1 : 0)
