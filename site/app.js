@@ -202,7 +202,8 @@ function indexedWord(w){
  const rawForms=wordForms(w).filter(Boolean);
  // Index the representative Longshan reading alongside the source transcriptions.
  if(w.notations&&wordVarietyInfo(w).kind==='longshan'){
-  for(const {text} of w.notations.ipa||[])rawForms.push(...longshanSearchForms(text));
+  // Apply the same lexical reviews as the displayed readings before adding tone aliases.
+  for(const text of wordIPA(w))rawForms.push(...longshanSearchForms(text));
   if(typeof ENTRY_PHONES!=='undefined'){
    const main=entryPronunciation(w,completeSpellings(w));
    if(main)rawForms.push(...longshanSearchForms(main));
