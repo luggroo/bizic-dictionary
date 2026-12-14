@@ -20,9 +20,9 @@
 | Debian 13 x86_64，1.13.1 独立 .so，映射 | 通过 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
 | Debian 13 x86_64，1.13.1 标准包 | 已生成 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
 | Ubuntu 24.04 x86_64，1.18.0 自动发现 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076949) | 此测试未覆盖 | 此测试未覆盖 |
-| macOS 26 x86_64，1.18.0 独立 dylib | 通过 | [自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820) | 未验证 | 未验证 |
-| macOS 26 x86_64，鼠须管 1.1.2 原引擎 1.16.0，独立 dylib | 通过 | [自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820) | 未验证 | 未验证 |
-| macOS 26 x86_64，鼠须管 1.1.2 原引擎 1.16.0，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820) | 未验证 | 未验证 |
+| macOS 26，1.18.0 独立 dylib | 通过 | [Intel 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820)，[arm64 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | 未验证 | 未验证 |
+| macOS 26，鼠须管 1.1.2 原引擎 1.16.0，独立 dylib | 通过 | [Intel 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820)，[arm64 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | 未验证 | 未验证 |
+| macOS 26，鼠须管 1.1.2 原引擎 1.16.0，标准包 | 已生成 | [Intel 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820)，[arm64 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | [Intel 上命令行部署通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375254)，未验证图形界面 | 未验证 |
 | Windows x64，0.17.4 原包中的 1.13.1，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413093/job/152034106143) | 原装服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
 | Windows x64，上游 1.18.0 原版，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413093/job/152034106143) | 此测试未覆盖 | 此测试未覆盖 |
 | Windows x64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413056/job/152034107026) | 小狼毫 0.17.4 服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
@@ -33,11 +33,21 @@ Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，I
 
 最初一轮 `1757d2b` 在 Windows 三种配置均部署了 22,445,602 字节的映射索引。142 项固定用例、26 个字母菜单、40 个快捷码、21 个已撤销别名、71 次带前文选词、480 个宾动串和 418 个后缀串通过。宾动首选命中 457/480。显式 DLL 构建出现 LNK4197 重复导出警告。合并方式能避免加宽 DLL 导出范围。第二轮 `efe0f04` 增加 42 项 IPA 拼写与编辑、1,600 项分隔组合、1,000 项调值序列，进入此轮测试的版本包含音节化辅音连调修复，旧轮结果不包含这 2,642 项。Windows 的三种原生配置及 Ubuntu 均已通过第二轮测试。
 
-Intel Mac 在 `8b93893` 上通过 1.18.0 和鼠须管内置 1.16.0 两轮独立 dylib 测试。每轮均覆盖 142 项固定用例、2,642 串新增 IPA 输入、480 个宾动串和 418 个后缀串，宾动首选各命中 457 个。鼠须管内置 1.16.0 及随附 Lua 通过 142 项固定用例和 2,642 串新增 IPA 输入。此次未在鼠须管中注册或启用方案。
+[六项 CI](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745) 在 `8b93893` 均通过。Intel 与 arm64 Mac 各自完成 1.18.0 和鼠须管内置 1.16.0 两轮独立 dylib 测试。每轮均覆盖 142 项固定用例、2,642 串新增 IPA 输入、480 个宾动串和 418 个后缀串，宾动首选各命中 457 个。鼠须管内置 1.16.0 及随附 Lua 通过 142 项固定用例和 2,642 串新增 IPA 输入。原始应用签名完整。arm64 动态库检查显示链接器自动附带的 `adhoc` 本机签名，无正式签名。此次未在鼠须管中注册或启用方案。
+
+在 [Intel Mac 的第二次核对](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375254)中，原版鼠须管 1.1.2 执行 `--build`，从标准包生成四个方案。部署前后应用签名均通过验证，随后原版 1.16.0 引擎读取这份部署，通过 142 项固定用例和 2,642 串 IPA 输入。另在原版 Lua 上核对了 480 个宾动串和 418 个后缀串，宾动首选命中 458 个。该测试未经过桌面输入法切换或编辑器上屏。
+
+### 真实词表 IPA 直打
+
+`293f285` 的[词表回放](../ipa_corpus.py)从南北部真实转写反向构造键串，逐键送进 librime，按 Unicode NFD 核对每次提交。Debian 13 x86_64 上的 1.13.1 标准包、原生 TSV、原生映射，以及 [Windows x64 上的 1.13.1 和 1.18.0 原版 DLL 加标准包](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385602/job/152048281899)，均通过 5,745 种不同键串，共 61,810 个输入键，另按空格提交。这里计的是引擎层回放，单独报告，不与编辑器或固定用例累加。
+
+7,188 条来源记录中，6,464 条有可验证的键串，去重后对应上述 5,745 种。另有 472 条含空格或连字符，不参与这一轮单段输入，252 条不能用当前快捷码完整表示，主要包含 ɜ、ɘ 等字符。这些行保留在来源数据中。
 
 ### Windows 输入证据
 
-`d8d6154` 的 [Windows 标准包对照](../windows/official.py) 用两份原版 DLL 分别回放，均通过上述固定用例和 2,642 串新增 IPA 输入。480 个宾动串全部覆盖，458 个首选命中。418 个后缀串均通过。原装小狼毫 0.17.4 服务端收到 3 串常规输入和 94 串 IPA 输入，全部核对提交文本，候选截图包括[买肉、卖肉](../../experiment/phase2/weasel-0174-lua-mairou.png)和[IPA 选词](../../experiment/phase2/weasel-0174-lua-ipa.png)。
+下文的 94 次 IPA 输入由 52 次固定直打和 42 次拼写编辑组成，两张表均含 `tjha55nga24`，合计 93 种不同键串。每轮按原顺序保留这次重复。这些输入也与引擎层样本重叠，不能按独立样本相加。
+
+`d8d6154` 的 [Windows 标准包对照](../windows/official.py) 用两份原版 DLL 分别回放，均通过上述固定用例和 2,642 串新增 IPA 输入。480 个宾动串全部覆盖，458 个首选命中。418 个后缀串均通过。原装小狼毫 0.17.4 服务端收到 3 串常规输入和 94 次 IPA 输入，全部核对提交文本，候选截图包括[买肉、卖肉](../../experiment/phase2/weasel-0174-lua-mairou.png)和[IPA 选词](../../experiment/phase2/weasel-0174-lua-ipa.png)。
 
 另由[一次性测试进程](../windows/imm.py)创建有焦点的 Win32 EDIT 控件和专用输入上下文，调用原版 `weaselx64.ime` 的 `ImeSelect`、`ImeSetActiveContext`、`ImeProcessKey`。从控件逐次读取上屏字符串与预期对比，测试代码不向控件直接写入文本。
 
@@ -48,9 +58,18 @@ Intel Mac 在 `8b93893` 上通过 1.18.0 和鼠须管内置 1.16.0 两轮独立 
 
 这些证据限于此次隔离测试的 IMM 客户端和 EDIT 控件。未安装输入法，未向整个桌面发送按键，也未验证系统输入法切换、TSF 或其他应用。
 
-在另一个空白目录中使用 `d8d6154` 构建的 1.18.0 合并库与原版小狼毫服务端和 x64 IMM 客户端。上述 3+94 串服务端提交和 3+6 串 EDIT 回读[全部通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413056/job/152034107026)。另有来自 `efe0f04` 的[原生组合候选窗](../../experiment/phase2/weasel-0174-merged-mairou.png)和[原生 IPA 选词窗](../../experiment/phase2/weasel-0174-merged-ipa.png)。
+在另一个空白目录中使用 `d8d6154` 构建的 1.18.0 合并库与原版小狼毫服务端和 x64 IMM 客户端。上述 3+94 次服务端提交和 3+6 次 EDIT 回读[全部通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413056/job/152034107026)。另有来自 `efe0f04` 的[原生组合候选窗](../../experiment/phase2/weasel-0174-merged-mairou.png)和[原生 IPA 选词窗](../../experiment/phase2/weasel-0174-merged-ipa.png)。
 
-`9fa204f` 将标准包的 Win32 EDIT 核对扩展到 3 串常规输入和 94 串 IPA 输入，[全部通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238140/job/152037050416)。另有一组连续编辑，先通过原版 IMM 组件提交 `tɕʰa⁵⁵ŋa²⁵`，在第 6 个 UTF-16 码元后插入 `m̩³⁵`，再选中这 4 个码元替换为 `ŋ̍⁵⁵`，读回 `tɕʰa⁵⁵ŋ̍⁵⁵ŋa²⁵`，插入点位于第 10 个码元后。
+`9fa204f` 将 Win32 EDIT 核对扩展到 3 次常规输入和 94 次 IPA 输入，[标准包](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238140/job/152037050416)及[原生合并库](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238085/job/152037050990)全部通过。另有一组连续编辑，先通过原版 IMM 组件提交 `tɕʰa⁵⁵ŋa²⁵`，在第 6 个 UTF-16 码元后插入 `m̩³⁵`，再选中这 4 个码元替换为 `ŋ̍⁵⁵`，读回 `tɕʰa⁵⁵ŋ̍⁵⁵ŋa²⁵`，插入点位于第 10 个码元后。
+
+`25e34bf` 复测时仅捕获 EDIT 客户区。以下两轮来自不同作业，同一编辑器读回相同文字、相同插入点，两张 IPA 光标图的 PNG 字节一致。判断使用了哪个引擎请查各自日志和产物编号。
+
+| 配置 | 作业与截图归档号 | 回读 |
+| --- | --- | --- |
+| 原厂 DLL 和标准包 | [152040374409](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177202/job/152040374409)，16812067944 | [IPA 光标](../../experiment/phase2/weasel-0174-lua-ipa-caret.png) |
+| 隔离合并库 | [152040375379](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375379)，16813114966 | [常规上屏](../../experiment/phase2/weasel-0174-merged-edit.png)、[IPA 光标](../../experiment/phase2/weasel-0174-merged-ipa-caret.png) |
+
+同次检出的 Windows [ARM64 合并测试包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375140)、[x64 合并测试包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375379)和 [x64 独立 DLL 测试包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040374685)先在构建目录运行，再迁移到路径含空格的目录，重新构建索引并全量回放。两处均通过，测试包不含小狼毫或用户词库。
 
 ## 在独立目录复现
 

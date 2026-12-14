@@ -122,9 +122,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: Pillow==12.1.1
           if ($LASTEXITCODE) { throw 'Pillow failed to install' }
-          python -B keyboard/rime/native/weasel.py build-rime weasel-candidates.png
-          if ($LASTEXITCODE) { throw 'Merged engine failed' }
-          python -B -X utf8 keyboard/rime/windows/official.py
+          python -B -X utf8 keyboard/rime/windows/official.py --compare-merged build-rime
       - uses: actions/upload-artifact@v4
         if: always() && runner.os == 'Windows' && matrix.arch == 'x64' && matrix.mode == 'merged'
         with:

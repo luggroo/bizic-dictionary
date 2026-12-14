@@ -22,15 +22,21 @@ INSTALLER = "weasel-0.17.4.0-installer.exe"
 SHA256 = "cf509534a8f5f8af9c98ed7cbb8f135439f145a8cbe7e50ede42bb5b5ab45c29"
 
 
-def require_disposable_host():
+def require_disposable_host(*, first=True):
     # WeaselServer tries to shut down an existing server when it starts.
     if (sys.platform != "win32" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
             or os.environ.get("GITHUB_ACTIONS") != "true"):
         raise SystemExit("This check is only for disposable GitHub-hosted Windows VMs")
     import winreg
     try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Rime\Weasel"):
-            raise SystemExit("Existing Weasel configuration")
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Rime\Weasel") as key:
+            if first:
+                raise SystemExit("Existing Weasel configuration")
+            # The first service creates its own WinSparkle Updates key.
+            # Never allow a configured profile to override this trial's
+            # temporary APPDATA, even after the clean-host preflight.
+            winreg.QueryValueEx(key, "RimeUserDir")
+            raise SystemExit("Unexpected Weasel user directory")
     except FileNotFoundError:
         pass
     if "weaselserver.exe" in subprocess.check_output(
@@ -136,10 +142,7 @@ def exercise(server, shot, schema):
         send(3, 0, session)
 
 
-def test(build, temp, shot):
-    archive = temp / INSTALLER
-    subprocess.run(["curl.exe", "-fSL", "--retry", "3", "-o", archive,
-                    "https://github.com/rime/weasel/releases/download/0.17.4/" + INSTALLER], check=True)
+def test(build, temp, shot, archive):
     host, data, user = stage_server(archive, temp)
     binaries = build / "bin/Release"
     shutil.copyfile(binaries / "rime.dll", host / "rime.dll")
@@ -150,9 +153,12 @@ def test(build, temp, shot):
     run_server(host, data, user, shot, "bizic_native")
 
 
-def test_official(archive, folder, shot):
-    """Use a copy of the official DLL and already-deployed Desktop ZIP."""
+def test_official(archive, folder, shot, merged=None):
+    """One strict preflight for a paired run in separate temporary profiles."""
     require_disposable_host()
+    if merged is not None:
+        with TemporaryDirectory() as directory:
+            test(merged, Path(directory), shot.with_name("weasel-candidates.png"), archive)
     with TemporaryDirectory() as root:
         host, data, user = stage_server(archive, Path(root))
         shutil.copyfile(folder / "rime.dll", host / "rime.dll")
@@ -187,6 +193,7 @@ def run_server(host, data, user, shot, schema):
     for profile, mode, image in ((user, schema, shot),
                                  (ipa, schema + "_ipa", shot.with_stem(shot.stem + "-ipa"))):
         env = dict(os.environ, APPDATA=str(profile.parent), TEMP=str(temp), TMP=str(temp))
+        require_disposable_host(first=False)
         with subprocess.Popen([server], cwd=host, env=env) as proc:
             try:
                 time.sleep(1)  # The IPC listener starts before the engine initializes.
@@ -207,4 +214,7 @@ def run_server(host, data, user, shot, schema):
 if __name__ == "__main__":
     require_disposable_host()
     with TemporaryDirectory() as root:
-        test(Path(sys.argv[1]).resolve(), Path(root), Path(sys.argv[2]))
+        archive = Path(root) / INSTALLER
+        subprocess.run(["curl.exe", "-fSL", "--retry", "3", "-o", archive,
+                        "https://github.com/rime/weasel/releases/download/0.17.4/" + INSTALLER], check=True)
+        test(Path(sys.argv[1]).resolve(), Path(root), Path(sys.argv[2]), archive)

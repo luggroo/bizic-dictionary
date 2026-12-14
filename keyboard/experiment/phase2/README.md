@@ -67,6 +67,19 @@ taskset -c 4 python3 -B keyboard/experiment/memory/residency.py /tmp/bizic-diff 
 
 [32 项无调逐案记录](../diff/RANKING.md)中，Android 拼写优先均恢复原基准或更好，`biao` 的两个词形只能有一个排第 1。默认混排恢复 31 条。`wo` 必须同时容纳汉语“我”和音节 wō，混排首选 ngá，wō 第 2。35,417 个符合筛选条件的词条 ID 均可到达，混排仍有 43 个目标相对旧版下降。主机 JNI 的 32 条中只有 16 项目标 ID 为首选。首屏词形改善不能替代词义准确性。
 
+## 跨端输入证据
+
+| 环境 | 编译或打包 | 引擎 | 客户端 | 输入及回读 |
+| --- | --- | --- | --- | --- |
+| Android Session | 8 种未签名 APK | 主机 JNI、模拟器通过 IPA | API 35 IME 通过 IPA | [实体键序注入](android-ipa-traces.png)、[触屏候选](android-ipa-candidates.png)、[调值和光标](android-ipa-physical.png)，无实体手机 |
+| Web 实验副本 | WASM 通过 | Node 回放通过 | Chromium 桌面与触摸环境 | 42 条编辑轨迹，另有 58 项常规编辑检查 |
+| Swift 原生桥 | Linux、macOS 通过 | Swift Package 测试 | 未测 iOS 客户端 | 未测外接键盘 |
+| Linux x64 | 动态库、标准包通过 | 1.13.1、1.18.0 | Fcitx 5 通过 | Mousepad 自动送键回读 |
+| macOS x64、arm64 | 独立 dylib 通过 | 1.18.0、鼠须管内置 1.16.0 | [Intel 官方命令行部署标准包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375254) | 未测输入法切换与前台应用 |
+| 仓输入法 | iOS 标准 ZIP 生成通过 | 在 Linux 测同包的 librime-lua | 未测仓客户端 | 未测手机上屏 |
+
+Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/actions/runs/49398985309/job/152045877528) 上将 42 条编辑轨迹的 382 键送到输入法。测试还覆盖触屏长按、WebView、大字号和四向调号。设备测试按分项列证据，不能据 IPA 通过推定升级或所有输入流程通过。Windows 各层见本文首表。
+
 ## 架构与平台边界
 
 - `Lexicon` 持有词库，`Session` 承担整段拼写、语义与反查合并、动词后缀链、宾动、学习和历史。每个选择保留来源、词条 ID、消费与编辑区间。实体键缓冲和个人频次排序由多端复用。规则表继续从同一[结构化来源](../../tools/data/language-rules.json)生成。标准 Lua 必须运行自己的匹配代码，平台持久化、手势、编辑器和展示也仍有单独逻辑。本轮代码总量增加。
@@ -75,6 +88,21 @@ taskset -c 4 python3 -B keyboard/experiment/memory/residency.py /tmp/bizic-diff 
 - [真实安装包与更新](../compat/README.md)覆盖 0.4.13、0.4.14 的 #117 及 #118 两批，每批 8 个 APK。历史版与实验版读取器逐成员交叉读取 `content-v1`，签名 786→789 补丁还原成功，Gitee 与 GitHub 的清单、补丁、整包分别逐字节相同。人工校订的“山路”“每年”及 ID 保留。断网、进度、损坏和失败回滚在 JVM 或本地更新脚本验证。签名和读包校验不能证明实体手机已原地升级成功。
 
 已在本地主机运行 `make test`、`make test-session`、Rime 两种 ZIP、两种 JNI 构建、Web 实验页和 Swift Release。Linux 和 [Apple Silicon 的 Swift 运行器](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433780/job/152027075200)均通过默认 12 项和实验 13 项测试。Chromium 桌面与触摸上下文的 58 项编辑检查重跑全部通过，先前并发构建期间有一次触摸页面重载超时。对预先完整生成的站点和离线读本执行 `make -o data -o offline check-sync`，一次 Node 子进程异常退出，原命令重试通过。离线一致性复核 30,801 个词、27,087 个别名、5,240 条语料及 263 个文件。
+
+## 持续驻留
+
+[持续回放](residency.json)沿用四路对照的输入和 Linux 进程，另加两个 v2 映射构建。每种构建独立启动三次，每次进程内连续六遍，每遍 4,895 次请求，每个进程共 29,370 次。按各自的首轮参考输出复核提交、首屏文字和注释。三次中位数，单位 MiB。PSS 会受同机其他进程共享文件页的影响。
+
+| 引擎 | RSS 第一遍 → 第六遍 | PSS 第一遍 → 第六遍 | 进程峰值 |
+| --- | ---: | ---: | ---: |
+| 旧 Lexicon | 213.44 → 213.44 | 212.37 → 212.37 | 220.23 |
+| Session | 140.63 → 140.63 | 139.47 → 139.58 | 147.24 |
+| 原生 Rime | 144.91 → 148.14 | 143.79 → 147.01 | 151.59 |
+| 标准 Lua | 17.91 → 25.24 | 16.78 → 24.09 | 25.24 |
+| 映射 Session | 30.87 → 30.88 | 29.66 → 29.83 | 30.99 |
+| 映射原生 Rime | 36.61 → 43.73 | 35.46 → 42.32 | 43.73 |
+
+混合回放在每串输入前重新选择方案，避免把历史学习带到下一例。独立映射版第一至第六遍 RSS 中位数增加 8 KiB。Rime 的 TSV、映射和 Lua 分别增长 3.24、7.12、7.33 MiB，均有私有脏页增长。只连续输入 IPA 并保持同一方案时未见相同增长。两组输入与切换方式都不同，尚不能据此认定泄漏或排除长期增长。没有测整日后台、休眠或系统内存压力。
 
 ## 四个选择
 

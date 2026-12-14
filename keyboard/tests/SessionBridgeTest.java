@@ -176,6 +176,12 @@ public final class SessionBridgeTest {
             Candidate append = engine.nextHandwrittenGlyphs("前波").get(0);
             check(append.text.equals("俐") && append.consumed == 0 && append.shortMeaning.equals(child.shortMeaning)
                     && append.meaning.equals(child.meaning), "Append the next glyph without replacing the existing stem");
+            List<Candidate> handMatches = engine.handwrittenWordsAndExtensions("前树稀步李");
+            Candidate chestnut = find(handMatches, "树希布里", "w2169");
+            Candidate star = find(handMatches, "希布里", "w2432");
+            check(chestnut.consumed == 4 && chestnut.shortMeaning.equals("板栗")
+                    && star.consumed == 3 && star.shortMeaning.equals("星"),
+                    "Handwriting must preserve both replacement lengths");
             // The legacy spelling card merges several senses of gaf, including
             // non-verbs. Its surface cannot be used to infer an arbitrary ID.
             Candidate eat = engine.typingMatches("gaf", Mode.PINYIN, Orthography.YE, "w309", null)

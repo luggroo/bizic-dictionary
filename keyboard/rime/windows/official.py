@@ -95,12 +95,16 @@ def check(root, options):
         sys.path.insert(0, str(RIME / "native"))
         import weasel
         weasel.test_official((options.cache or root) / WEASEL, root / "test-weasel",
-                             Path("weasel-lua.png").resolve())
+                             Path("weasel-lua.png").resolve(), options.compare_merged)
+    elif options.compare_merged:
+        raise RuntimeError("Paired IMM requires a disposable GitHub-hosted Windows runner")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=lambda p: Path(p).resolve(), help="existing archive directory")
+    parser.add_argument("--compare-merged", type=lambda p: Path(p).resolve(strict=True),
+                        help="CI only, paired Weasel IMM comparison using a local MSVC build")
     parser.add_argument("--wine", help="optional absolute wine64 path on Linux")
     parser.add_argument("--extract", default="7z")
     args = parser.parse_args()

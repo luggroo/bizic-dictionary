@@ -1103,9 +1103,16 @@ public final class KeyboardTest extends Instrumentation {
 
     private void testPersonalLearningControls() {
         stage("Disabling personal words preserves them, re-enabling restores them, clearing removes them");
+        boolean en = englishSettings();
+        String learn = en ? "Learn and use personal words" : "学习并使用个人词语";
+        String view = en ? "View personal dictionary" : "查看个人词库";
+        String delete = en ? "Delete" : "删除";
+        String close = en ? "Close" : "关闭";
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
-        launcherControl("学习并使用个人词语", false, true);
+        assertSettingChecked(learn, true);
+        launcherControl(learn, false, true);
+        assertSettingChecked(learn, false);
         returnFromKeyboardSettings();
         checkPersonalIpa("qvq", "qvqvqv", false);
         newPredictionEditor();
@@ -1116,22 +1123,24 @@ public final class KeyboardTest extends Instrumentation {
         }
         expectText(host.first, "qzxqzx qzxqzx ");
         openKeyboardSettings();
-        launcherControl("学习并使用个人词语", false, true);
+        assertSettingChecked(learn, false);
+        launcherControl(learn, false, true);
+        assertSettingChecked(learn, true);
         returnFromKeyboardSettings();
         checkPersonalIpa("qzx", "qzxqzx", false);
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
-        launcherControl("查看个人词库", false, true);
-        launcherControl("删除 qvqvqv", false, true);
-        launcherControl("取消", false, true);
-        launcherControl("关闭", false, true);
+        launcherControl(view, false, true);
+        launcherControl(delete + " qvqvqv", false, true);
+        launcherControl(en ? "Cancel" : "取消", false, true);
+        launcherControl(close, false, true);
         returnFromKeyboardSettings();
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
-        launcherControl("查看个人词库", false, true);
-        launcherControl("删除 qvqvqv", false, true);
-        launcherControl("删除", false, true);
-        launcherControl("关闭", false, true);
+        launcherControl(view, false, true);
+        launcherControl(delete + " qvqvqv", false, true);
+        launcherControl(delete, false, true);
+        launcherControl(close, false, true);
         returnFromKeyboardSettings();
         checkPersonalIpa("qvq", "qvqvqv", false);
     }
@@ -1935,6 +1944,25 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.second, expectedSecond);
     }
 
+    // Handwriting shares four columns among reverse lookup, replacements,
+    // extensions and continuations. A replacement may be on another page.
+    private Card handCard(String form) {
+        awaitKeyboardAtRest();
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        while (findNode("上一页候选", false) != null) {
+            if (SystemClock.uptimeMillis() >= deadline)
+                throw new AssertionError("Cannot return to first page for " + form);
+            press("上一页候选");
+            awaitKeyboardAtRest();
+        }
+        return findPagedCard(form, false);
+    }
+
+    private void tapHandCard(String form) {
+        Card item = handCard(form);
+        tap(item.bounds.centerX(), item.bounds.centerY());
+    }
+
     private void tapForm(String value) {
         Card item = visibleForm(value);
         tap(item.bounds.centerX(), item.bounds.centerY());
@@ -2039,13 +2067,22 @@ public final class KeyboardTest extends Instrumentation {
 
         stage("Choose a complete visible match and preserve the text around the cursor");
         runOnMainSync(() -> { host.first.setText("前树稀步李以后"); host.first.setSelection(5); });
-        tapForm("希布里");
+        // With reverse lookup enabled, 李 and the 4-character match occupy
+        // the first two replacement slots. Select the distinct 3-character
+        // suffix and require that the existing 树 remains on its left.
+        Card chestnut = findPagedCard("树希布里", false);
+        if (!chestnut.lines.equals(Arrays.asList("板栗", "树希布里")))
+            throw new AssertionError("Wrong full match: " + chestnut.lines);
+        Card star = findPagedCard("希布里", false);
+        if (!star.lines.equals(Arrays.asList("星", "希布里")))
+            throw new AssertionError("Wrong shorter match: " + star.lines);
+        tap(star.bounds.centerX(), star.bounds.centerY());
         expectText(host.first, "前树希布里以后");
 
         stage("Apply a dictionary extension at the caret in one tap");
         runOnMainSync(() -> { host.first.setText("前波粒后"); host.first.setSelection(3); });
-        visibleForm("波俐");
-        Card longer = findPagedCard("波立垄", false);
+        handCard("波俐");
+        Card longer = handCard("波立垄");
         if (!longer.lines.equals(Arrays.asList("生孩子", "波立垄"))) throw new AssertionError("Wrong full-word gloss: " + longer.lines);
         if (suite.equals("hand-ux")) {
             stage("Mixed extension bounds: " + longer.lineBounds);
@@ -2054,15 +2091,15 @@ public final class KeyboardTest extends Instrumentation {
         tap(longer.bounds.centerX(), longer.bounds.centerY());
         expectText(host.first, "前波立垄后");
         runOnMainSync(() -> { host.first.setText("前波立后"); host.first.setSelection(3); });
-        visibleForm("波立");
-        Card unchangedPrefix = findPagedCard("～庆爹", false);
+        handCard("波立");
+        Card unchangedPrefix = handCard("～庆爹");
         if (!unchangedPrefix.lines.equals(Arrays.asList("子女", "～庆爹"))) throw new AssertionError("Wrong two-character ending: " + unchangedPrefix.lines);
         tap(unchangedPrefix.bounds.centerX(), unchangedPrefix.bounds.centerY());
         expectText(host.first, "前波立庆爹后");
 
         stage("A grouped candidate applies its longest visible match and joined spelling");
         runOnMainSync(() -> { host.first.setText("前阿安后"); host.first.setSelection(3); });
-        tapForm("˻阿安˼");
+        tapHandCard("˻阿安˼");
         expectText(host.first, "前˻阿安˼后");
         assertJoinedRanges(host.first, 2, 4);
     }
@@ -2096,13 +2133,18 @@ public final class KeyboardTest extends Instrumentation {
         runOnMainSync(() -> host.first.setSelection(5));
         Rect pad = waitForNode("汉字手写区", false);
         Card longest = visibleForm("树希布里");
+        // Check the Chinese 李 suggestion independently of the ordered
+        // Tujia replacements. Its presence takes one replacement slot.
+        Card plum = card("打汉语出土家语 李子；李，沙咧使");
+        if (!"沙咧使".equals(outputLine(plum))) throw new AssertionError("Missing reverse match for 李");
         List<String> forms = new ArrayList<>();
         AccessibilityNodeInfo row = candidateRow(longest);
         try {
             do {
                 for (Card item : rowCards(row)) {
                     String form = outputLine(item);
-                    if (!item.name.startsWith("续写 ") && !item.name.startsWith("更正并续写 ")
+                    if (!item.name.startsWith("打汉语出土家语 ") && !item.name.startsWith("续写 ")
+                            && !item.name.startsWith("更正并续写 ")
                             && !item.name.startsWith("联想 ") && !item.name.startsWith("下一音节 ")) forms.add(form);
                 }
             } while (forms.size() < 4 && advanceCandidatePage(row));
@@ -2116,17 +2158,17 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "前树xìbúlī以后");
         if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Handwriting panel resized");
         runOnMainSync(() -> { host.first.setText("前波粒后"); host.first.setSelection(3); });
-        visibleForm("波立");
-        tapForm("波俐");
+        handCard("波立");
+        tapHandCard("波俐");
         expectText(host.first, "前波俐后");
         runOnMainSync(() -> { host.first.setText("借米提卡铺"); host.first.setSelection(5); });
-        visibleForm("卡铺");
+        handCard("卡铺");
         waitAbsent("指甲花，借米提卡铺");
         runOnMainSync(() -> { host.first.setText("树稀。步李"); host.first.setSelection(5); });
-        visibleForm("布里");
+        handCard("布里");
         waitAbsent("板栗，树希布里");
         runOnMainSync(() -> { host.first.setText("前阿安后"); host.first.setSelection(3); });
-        Card pronoun = visibleForm("˻阿安˼");
+        Card pronoun = handCard("˻阿安˼");
         if (pageCards("阿安").size() != 1) throw new AssertionError("The two suffix boundaries must share a card");
         longPressHandForm("˻阿安˼");
         waitForNode("已写「阿安」", false);

@@ -68,7 +68,17 @@ RSS、PSS 读取自最后一次查询后的 /proc/self/smaps_rollup，包含整�
 [Android Session 工作流](../../.github/workflows/android-phase2.yml)在一次性 API 35 x86_64 模拟器中安装临时测试证书的副本，使用独立编辑器进程和实际 IME。四个独立任务分别检查 IPA 与声调、连续编辑、手写与学习、性能与覆盖安装。设备端截图和日志保存在 android-session-device-*，未签名 APK 保存在 android-session-unsigned。模拟器计时包括框架与绘制，受虚拟机负载影响。未测实体手机或真实蓝牙键盘。
 
 
-[8b93893 的按键和触屏证据](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123635/artifacts/16810159395)中，物理按键分项通过。跨进程向真实编辑框注入 `nga35` 得 ŋa³⁵，退格为 ŋa³，继续输入 n 并按 Tab 得 ŋa³ŋ。还检查了触屏插入后断开快捷码、移动光标后原文不被覆盖。截图在双调绘制完成前抓到了 ŋa³，完整文本由编辑框断言验证。该轮尚未加入后续的 42 组设备回放。
+### 实际 IPA 输入
+
+[26cca9f 的模拟器日志与截图](https://github.com/luggroo/bizic-dictionary/actions/runs/49398985309/artifacts/16814340149)中，`ipa-physical`、`ipa`、`tone` 三个分项均返回 PASS。模拟器通过 Android 按键事件向运行中的输入法输入 42 条共 382 键，在独立编辑框中逐条核对已提交的整段文本。另查退格、Tab、触屏混输、光标和编辑器切换。触屏套件验证长按、选调、南北词库开关、个人词组、隐私字段、WebView 和不同字号。
+
+|实体按键事件输入 nga35|第二个编辑框保留的第 42 条结果|触屏输入时查看候选|
+|---|---|---|
+|[![ŋa³⁵ 与补全](phase2/android-ipa-physical.png)](phase2/android-ipa-physical.png)|[![切换和退格后的整段末尾](phase2/android-ipa-traces.png)](phase2/android-ipa-traces.png)|[![插入点两侧的原文](phase2/android-ipa-candidates.png)](phase2/android-ipa-candidates.png)|
+
+第一幅图的首选为“我”，其他三个候选为“我自己”“我们俩”“我们”。第二幅图最后一条为 `nga35hh<]]` → ŋa³⁵ʰ。这里的输入验证检查实际写入，允许末尾的测试音标串没有对应的词典补全。
+
+[同轮连续编辑证据](https://github.com/luggroo/bizic-dictionary/actions/runs/49398985309/artifacts/16812153624)显示，`ga` 首屏与多义详情通过。随后输入 `zhongguo` 并选择“中”时，编辑器保留了 `guo`。测试在第 8 次翻页后退出，截图中已显示“国”。脚本现使用真实翻页控件查找“汉语，国”，还要求卡片只显示“国”，保留完整提交文本的断言。
 
 ### 从设备失败定位到修正
 
