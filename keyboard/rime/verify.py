@@ -118,6 +118,9 @@ add(
 ngaf|ŋa³⁵|我
 wo|ŋa³⁵|我
 duf|tu³⁵|毒
+bav|pa⁵³|看
+kan|pa⁵³|看
+bav-lie|pa⁵³liɛ⁵⁵|了
 yif|ji³⁵|走
 chidongxi|jɤ²¹ ka³⁵|吃东西
 chirou|sɿ²¹ ka³⁵|吃肉 · 组合
@@ -149,7 +152,21 @@ n!g>|nɣ
 ng<|n|nj
 nga35|ŋa³⁵
 ngazzdzzg|ŋa³⁵
-e|e|ɛ|ə|ɤ|ɛ̃|ɤ̃
+e|e|ɛ|ə|ɤ
+ee~|ɛ̃
+?|ʔ|?h
+?>|ʕ
+?h|ʕ
+?h<|ʔ|?h
+?!h|ʔh
+?a21|ʔa²¹
+?ha13|ʕa¹³
+nga35?h|ŋa³⁵ʕ
+qq|qq
+qh|qh
+ae|æ
+a53|a⁵³
+a51|a⁵¹
 zz|zz|zza|zzs|zzd|zzf|zzg
 ^h|ʰ
 nga24|ŋa²⁴
@@ -217,7 +234,7 @@ codes = dict(re.findall(r'\["([^"]+)"\]="([^"]+)"', (
     Path(sys.argv[3]) / "lua/bizic_codes.lua"
 ).read_text(encoding="utf8")))
 capitals = {k:v for k,v in codes.items() if k.isupper()}
-assert capitals == dict(zip("BCDLSTUZ", "βɕðɬʂʈʊʐ", strict=True)), capitals
+assert capitals == dict(zip("CSTUZ", "ɕʂʈʊʐ", strict=True)), capitals
 aliases = {}
 for key, value in codes.items():
     aliases.setdefault(value, []).append(key)
@@ -256,11 +273,14 @@ for menu in menus.values():
     for symbol, hint in menu.items():
         assert " / " not in hint or symbol == "ɕ", (symbol, hint)
 assert list(menus["ng"]) == ["ŋ", "ŋ̍"]
-assert set(menus["e"]) == set("eɛəɤ") | {c + "̃" for c in "eɛəɤ"}
+assert set(menus["e"]) == set("eɛəɤ") | {"ẽ"}
+assert list(menus["?"]) == ["ʔ", "ʕ"]
+assert list(menus["q"]) == ["q"]
+assert not any(v in {"β", "ð", "ɬ"} for menu in menus.values() for v in menu)
 print(f"{len(letters)} letter menus, {len(codes)} direct shortcuts and {len(retired)} retired aliases passed")
 
 picks = [("nga35" + letter + "]" * i, "ŋa³⁵" + form)
-         for letter in letters for i, form in enumerate(menus[letter])]
+         for letter in letters + "?" for i, form in enumerate(menus[letter])]
 result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
                         input="".join("bizic_ipa " + key + "\n" for key, _ in picks))
 check_stderr(result.stderr)

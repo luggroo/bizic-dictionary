@@ -209,19 +209,13 @@ with (lua / "bizic_endings.lua").open("w") as fp:
     print("}", file=fp)
 check_generated_ipa(lua, rules)
 
-ascii_js = (
-    (root / "site/keyboard/ipa.js")
-    .read_text(encoding="utf-8")
-    .split("const codes =", 1)[1]
-    .split("});", 1)[0]
+# Share the browser's exact key table, including non-letter keys and case.
+ascii_js = (root / "site/keyboard/ipa.js").read_text(encoding="utf-8")
+codes, _ = json.JSONDecoder().raw_decode(
+    ascii_js.split("const codes = Object.assign(Object.create(null),", 1)[1].lstrip()
 )
-codes = dict(re.findall(r"'?([a-z:^]+)'?:'([^']+)'", ascii_js))
-# Prefer the shared ASCII spelling. Keep C as the shape cue for sj; the
-# other capital keys supply symbols that have no shared spelling.
-capitals = {"B": "β", "C": "ɕ", "D": "ð", "L": "ɬ", "S": "ʂ", "T": "ʈ", "U": "ʊ", "Z": "ʐ"}
-assert codes["ng"] == "ŋ" and codes["sj"] == capitals["C"]
-assert set(codes.values()) & set(capitals.values()) == {"ɕ"}
-codes.update(capitals)
+assert codes["ng"] == "ŋ" and codes["sj"] == codes["C"] == "ɕ"
+assert codes["?"] == "ʔ" and codes["?h"] == "ʕ"
 (lua / "bizic_codes.lua").write_text(
     "return {\n" + "".join("[" + q(k) + "]=" + q(v) + ",\n" for k, v in codes.items()) + "}\n"
 )
@@ -235,7 +229,7 @@ for mode, title in [
 ]:
     direct = mode == "bizic_ipa"
     letters = "abcdefghijklmnopqrstuvwxyz"
-    initials = letters + ("".join(capitals) + "^" if direct else "-")
+    initials = letters + ("".join(sorted({key[0] for key in codes} - set(letters))) if direct else "-")
     alphabet = initials + ("12345~:|" if direct else "")
     # The digits are tones in direct IPA, not candidate labels.
     menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
@@ -246,7 +240,7 @@ for mode, title in [
 schema:
   schema_id: {mode}
   name: "土家语 · {title}"
-  version: "0.1.4"
+  version: "0.1.5"
   author: [luggroo]
 switches:
   - name: ascii_mode

@@ -47,10 +47,11 @@ KEYBOARD_FILES = (
     'tools/handwriting_ipa.cjs', 'tools/import_handwriting_tones.py', 'tools/tag_ipa_completions.py',
     'tools/default_ipa.py', 'tools/data/ipa/ipa-completions.tsv', 'tools/data/ipa/handwriting-ipa.tsv',
     'tools/data/ipa/handwriting-tones.tsv', 'rime/build.py', 'rime/check_ipa.py', 'rime/bizic_lookup.lua',
+    'rime/bizic_direct.lua',
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
-    'keyboard/chinese-input-settings.js',
+    'keyboard/chinese-input-settings.js', 'keyboard/ipa.js',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
     'entry-pronunciations.js', 'word-entry.js', 'homophones.js',

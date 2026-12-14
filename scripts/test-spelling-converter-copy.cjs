@@ -24,6 +24,7 @@ const { chromium } = require('playwright');
     assert.equal(await copy.isDisabled(), true);
     for (const [input, expected] of [
       ['huf', 'ɸu³⁵'],
+      ['ngaf bav', 'ŋa³⁵ pa⁵³'],
       ['gaf-lie', 'ka³⁵liɛ⁵⁵'],
       ['gaf-liex', 'ka³⁵liɛ⁵⁵'],
       ['huf\nrie!', 'ɸu³⁵\nrie!'],
@@ -54,8 +55,13 @@ const { chromium } = require('playwright');
       }
       const submit = page.locator('[data-convert]');
       assert.equal(await submit.isVisible(), android);
-      assert.match(await page.locator('[data-label="tones"]').textContent(), /55、35、21、51/);
+      assert.match(await page.locator('[data-label="tones"]').textContent(), /55、35、21、53/);
       assert.match(await page.locator('[data-label="details"]').textContent(), /ka³⁵liɛ⁵⁵/);
+      await source.fill('bav');
+      if (android) await submit.click();
+      assert.equal(await page.locator('.spl-output').textContent(), 'pa⁵³');
+      await copy.click();
+      assert.equal(await page.evaluate(() => globalThis.copiedText), 'pa⁵³');
       for (const [scheme, text] of [['ye','gaf-lie'], ['accent','gá-lie'], ['brassett','ga2-lie1']]) {
         await page.locator('[data-from]').selectOption(scheme);
         await source.fill(text);

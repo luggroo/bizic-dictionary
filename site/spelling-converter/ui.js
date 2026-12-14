@@ -30,7 +30,7 @@ globalThis.BizicConverter = (() => {
     noMatch: ['请输入带声调的土家语音节。', 'Enter Tujia syllables with tones.'],
     about: ['转换规则', 'Conversion rules'],
     details: [`可用空格、连字符或撇号分隔音节。IPA 中词内连写，词间留空格。已收录的动词后，简写后缀用输入法的首选读音，gaf-lie 转为 ${suffixExample}。要指定另一声调，可写 gaf-lier。IPA 可输入普通数字或上标数字。`, `Separate syllables with spaces, hyphens or apostrophes. IPA joins syllables within words and keeps spaces between words. After a known verb, an unmarked suffix uses the keyboard’s first reading. For example, gaf-lie becomes ${suffixExample}. Write gaf-lier to specify the other tone. IPA tones accept regular or superscript digits.`],
-    tones: [`叶氏 x、f、r、v 对应 Brassett 1、2、3、4。IPA 默认调值依次为 ${tones.join('、')}。升调也接受文献中的其他记法。`, `Ye x, f, r and v correspond to Brassett 1, 2, 3 and 4. Default IPA tones are ${tones.join(', ')}. Other documented rising-tone spellings are also accepted.`],
+    tones: [`叶氏 x、f、r、v 对应 Brassett 1、2、3、4。IPA 默认调值依次为 ${tones.join('、')}。升调和降调也接受文献中的其他记法。`, `Ye x, f, r and v correspond to Brassett 1, 2, 3 and 4. Default IPA tones are ${tones.join(', ')}. Other documented spellings of the rising and falling tones are also accepted.`],
     limit: ['已达到 6,000 字符上限。', 'The source has reached the 6,000-character limit.']
   };
   const maxLength = 6000;

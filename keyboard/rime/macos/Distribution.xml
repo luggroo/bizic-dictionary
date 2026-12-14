@@ -38,5 +38,5 @@
     <pkg-ref id="biz.tujia.rime.bizic"/>
   </choice>
   <pkg-ref id="im.rime.inputmethod.Squirrel" version="1.1.2" onConclusion="RequireLogout">#Squirrel.pkg</pkg-ref>
-  <pkg-ref id="biz.tujia.rime.bizic" version="0.1.4">#Bizic.pkg</pkg-ref>
+  <pkg-ref id="biz.tujia.rime.bizic" version="0.1.5">#Bizic.pkg</pkg-ref>
 </installer-gui-script>

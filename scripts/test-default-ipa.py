@@ -40,6 +40,7 @@ def check(sandbox):
     rules, n = json.JSONDecoder().raw_decode(suffix.lstrip())
     # Artificial values used only in the private fixture, never in the checkout.
     rules["tones"]["f"].insert(0, "45")
+    rules["tones"]["v"].insert(0, "54")
     rules["symbols"]["ŋ"] = "ɴ"
     profile.write_text(prefix + "const LONGSHAN_IPA = " + json.dumps(rules, ensure_ascii=False)
                        + suffix.lstrip()[n:], encoding="utf8")
@@ -56,6 +57,12 @@ require('./site/spelling-converter/rules.js');
 require('./site/spelling-converter/engine.js');
 const ipa = s => BizicSpelling.convert(s, 'ye', 'ipa').map(p => p.value ?? p.literal).join('');
 assert.equal(ipa('ngaf'), 'ɴa⁴⁵');
+assert.equal(ipa('bav'), 'pa⁵⁴');
+assert.equal(longshanDisplayIPA('pa⁵¹ pa⁵³'), 'pa⁵⁴ pa⁵⁴');
+assert.equal(normalizeIPA('pa⁵¹'), 'pa⁵¹');
+for(const pitch of ['51','53','54']){
+ assert.equal(BizicSpelling.convert('pa'+pitch,'ipa','ye')[0].value,'bav');
+}
 assert.equal(ipa('gaf-liex'), 'ka⁴⁵liɛ⁵⁵');
 assert.equal(ipa('gaf-lie'), 'ka⁴⁵liɛ⁵⁵');
 for(const [input,from] of [['gá-lie','accent'],['gá-liē','accent'],['ga2-lie1','brassett']]){
@@ -70,11 +77,15 @@ assert.equal(normalizeIPA('ŋa²⁴'), 'ŋa²⁴');
 assert.equal(longshanDisplayIPA('a²⁴³'), 'a²⁴³');
 const table = vm.runInNewContext(fs.readFileSync('site/entry-pronunciations.js','utf8')+';ENTRY_PHONES');
 assert.equal(table.longshan['ngá'], 'ɴa⁴⁵');
+assert.equal(table.longshan['bà'], 'pa⁵⁴');
 """)
     app = sandbox / "keyboard/app/src/main"
     web = (sandbox / "site/keyboard/ipa-completions.tsv").read_bytes()
     assert web == (app / "assets/ipa-completions.tsv").read_bytes()
     assert "1\tɴa⁴⁵\t我\n".encode() in web
+    assert "1\tpa⁵⁴\t看\n".encode() in web
+    assert "bav\tpa⁵⁴\n" in (app / "assets/handwriting-ipa.tsv").read_text()
+    assert "ai⁵⁴" in (app / "assets/handwriting-tones.tsv").read_text()
     assert "2\tŋo³³\t我\n".encode() in web
     assert "ngaf\tɴa⁴⁵\n" in (app / "assets/handwriting-ipa.tsv").read_text()
     assert "ai⁴⁵" in (app / "assets/handwriting-tones.tsv").read_text()
@@ -91,6 +102,8 @@ assert.equal(table.longshan['ngá'], 'ɴa⁴⁵');
             assert '["ng"]="ŋ"'.encode() in z.read("lua/bizic_codes.lua")
             guide = z.read("Bizic-README.md").decode()
             assert "|音标词典|ngaf|ɴa⁴⁵|我|" in guide
+            assert "|音标词典|bav|pa⁵⁴|看|" in guide
+            assert "bav|bà|pa⁵⁴|看|".encode() in z.read("lua/bizic_idx_b.lua")
             assert "chirou-lie 得 sɿ²¹ ka⁴⁵liɛ⁵⁵" in guide
             assert "|IPA 直打|nga35|ŋa³⁵|" in guide
     print("PASS: changing one Longshan profile updates all default outputs, preserving direct and source IPA")

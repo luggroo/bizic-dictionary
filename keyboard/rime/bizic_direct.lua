@@ -33,7 +33,7 @@ for i = 97, 122 do
 end
 local shortcuts = {}
 for key in pairs(codes) do
-  if #key > 1 then table.insert(shortcuts, key) end
+  if #key > 1 or not key:match("^[a-zA-Z]$") then table.insert(shortcuts, key) end
 end
 table.sort(shortcuts, function(a,b) return #a < #b or (#a == #b and a < b) end)
 for _,key in ipairs(shortcuts) do register(key, codes[key]) end
@@ -51,7 +51,7 @@ end
 for _,list in pairs(menus) do
   for i = 1, #list do
     local value = list[i]
-    if vowels[value] then
+    if value:match("^[aeiouy]$") then
       local nasal = value.."̃"
       if not aliases[nasal] then
         aliases[nasal] = {}

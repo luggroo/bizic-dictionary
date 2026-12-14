@@ -24,7 +24,7 @@ int main(int argc,char** argv) {
    if(!a->select_schema(s,schema.c_str()))return 3;
    string out;
    auto key=[&](int k){
-     a->process_key(s,k,(k>='A'&&k<='Z')?1:0);
+     a->process_key(s,k,((k>='A'&&k<='Z')||k=='?')?1:0);
      RIME_STRUCT(RimeCommit,c);
      if(a->get_commit(s,&c)){out+=c.text;a->free_commit(&c);}
    };

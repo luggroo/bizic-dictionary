@@ -1,8 +1,8 @@
-# 毕兹土家语输入法 · Rime 0.1.4 试用版
+# 毕兹土家语输入法 · Rime 0.1.5 试用版
 
 适用于带 librime-lua 的鼠须管、小狼毫和仓输入法。安装后先选「土家语 · 调号」，在备忘录输入 ngaf，看到 ngá 和汉义「我」后按空格或点选。正文只应出现 ngá。
 
-Mac 试装可直接打开「毕兹土家语输入法.pkg」。它会保留已有的鼠须管，补齐输入方案。以下手动导入步骤供 ZIP 包使用者参考。[旧版 0.1.2 下载](https://github.com/luggroo/bizic-keyboard/releases/tag/rime-v0.1.2)不含本版的音标候选提示和升调修正。
+Mac 试装可直接打开「毕兹土家语输入法.pkg」。它会保留已有的鼠须管，补齐输入方案。以下手动导入步骤供 ZIP 包使用者参考。[下载 0.1.5 安装包和 ZIP](https://github.com/luggroo/bizic-keyboard/releases/tag/rime-v0.1.5)。
 
 ## iPhone / iPad
 
@@ -58,6 +58,7 @@ Mac 试装可直接打开「毕兹土家语输入法.pkg」。它会保留已有
 |叶式|chi|gaf|吃|
 |叶式|ga-hu|gaf-hux|第二项为 gaf-hur|
 |音标词典|ngaf|ŋa³⁵|我|
+|音标词典|bav|pa⁵³|看|
 |IPA 直打|nga35|ŋa³⁵|直接转写|
 |IPA 直打|tjha55|tɕʰa⁵⁵|直接转写|
 |IPA 直打|sjih21 或 Cih21|ɕɨ²¹|按读音或字形输入|
@@ -68,18 +69,20 @@ Mac 试装可直接打开「毕兹土家语输入法.pkg」。它会保留已有
 
 输入一个字母就能选音标。输入 n 会看到 n、ŋ、ȵ、ŋ̍，旁边的 ng、nj、ng: 提示各自的按法。继续打 ng，只剩 ŋ 和 ŋ̍。输入 e 还能看到 ɛ、ə、ɤ 和鼻化形式。用上下方向键或 Tab 选择，空格确认，也可以直接点选。快捷键提示不会写进正文。
 
+输入 ? 得 ʔ，继续打 h 得 ʕ。要把 ʔ 和 h 分开写，输入 ?|h。输入 ae 得 æ，输入 ng: 得 ŋ̍。
+
 先用小写字母组合。ɕ 既可以按读音打 sj，也可以按字形打 C，按 s 或 c 都能找到它。ʂ 等扩展符号用大写键，按 s 也能看到 S 对应的 ʂ。单独的送气符号 ʰ 用 ^h，按 h 也可以选到。
 
 按键按最长组合转换。1–5 表示调值，~ 给前面的元音加鼻化符号，竖线阻止组合。ng 表示 ŋ，n|g 表示 nɡ。退格按原始键次撤销。音标词典按龙山默认值 35 显示升调。IPA 直打保留手动输入的调值，例如 nga24 仍得 ŋa²⁴。音标词典中动词和后缀直接连写，例如 gaf-lie 得 ka³⁵liɛ⁵⁵，chirou-lie 得 sɿ²¹ ka³⁵liɛ⁵⁵。
 
 ```
 ph pʰ   th tʰ   kh kʰ   tsh tsʰ   tj tɕ   tjh tɕʰ   dj dʑ
-sj ɕ    zj ʑ    nj ȵ    ng ŋ      gh ɣ    hh ħ      qh ʕ
-pf ɸ    qq ʔ    ih ɨ    uy ʉ      uh ɯ    ee ɛ      eh ə
+sj ɕ    zj ʑ    nj ȵ    ng ŋ      gh ɣ    hh ħ      ?h ʕ
+pf ɸ    ?  ʔ    ih ɨ    uy ʉ      uh ɯ    ee ɛ      eh ə
 eo ɤ    oo ɔ    aa ɑ    ae æ      ii ɿ    m: m̩      ng: ŋ̍
 g ɡ     ^h ʰ    C ɕ
 
-B β     D ð     L ɬ     S ʂ       T ʈ     U ʊ       Z ʐ
+S ʂ     T ʈ     U ʊ     Z ʐ
 ```
 
 ## 范围和排错

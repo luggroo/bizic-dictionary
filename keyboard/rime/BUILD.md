@@ -1,4 +1,4 @@
-# Rime 0.1.4
+# Rime 0.1.5
 
 Build from the repository root with Python 3.10 or newer. Use an empty output directory.
 

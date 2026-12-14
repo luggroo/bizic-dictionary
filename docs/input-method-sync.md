@@ -21,7 +21,7 @@
 
 ## 默认 IPA
 
-唯一编辑入口是 [site/ipa-normalize.js](../site/ipa-normalize.js) 的 `LONGSHAN_IPA`。调值列表的首项用于输出，其余为可接受的输入。改默认调值时将新值置于首位，保留原值作为别名。当前 f 调默认输出 ³⁵，兼容 ²⁴。`symbols` 可按最长匹配替换音标，`suffixSeparator` 控制 IPA 词内连接。现在 gaf-liex 输出 ka³⁵liɛ⁵⁵，调号拼音仍为 gá-liē。
+唯一编辑入口是 [site/ipa-normalize.js](../site/ipa-normalize.js) 的 `LONGSHAN_IPA`。调值列表的首项用于输出，其余为可接受的输入。改默认调值时将新值置于首位，保留原值作为别名。当前 f 调默认输出 ³⁵，兼容 ²⁴，v 调默认输出 ⁵³，兼容 ⁵¹。`symbols` 可按最长匹配替换音标，`suffixSeparator` 控制 IPA 词内连接。现在 gaf-liex 输出 ka³⁵liɛ⁵⁵，调号拼音仍为 gá-liē。
 
 修改后运行 `make default-ipa`，一次生成转换器、词条代表音、Android 输入和手写候选、网页候选、示例、离线读本、同步清单与两个 Rime ZIP。Mac 安装包从同一版本源码构建。已经分发的客户端需要安装更新。原始记音、各调查点的调值和 IPA 直打中手动输入的数字各自保留。
 

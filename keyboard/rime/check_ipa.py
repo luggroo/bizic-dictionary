@@ -42,8 +42,8 @@ def check_generated_ipa(lua, rules):
             if candidate_ipa(phone) != phone:
                 raise ValueError(f"Non-default pitch or spelling in northern IPA candidate: {phone}")
             north.add((phone, gloss))
-    for ye, gloss in (("ngaf", "我"), ("gaf", "吃"), ("duf", "毒")):
+    for ye, gloss in (("ngaf", "我"), ("gaf", "吃"), ("duf", "毒"), ("bav", "看")):
         ipa = expected[ye]
         if (ipa, gloss) not in north or (ye, ipa, gloss) not in forms:
-            raise ValueError(f"Missing shared rising-tone example: {ye} {ipa} {gloss}")
+            raise ValueError(f"Missing shared IPA example: {ye} {ipa} {gloss}")
     print("IPA defaults agree across Rime, converter and Android/web examples")

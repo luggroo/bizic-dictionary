@@ -19,7 +19,7 @@ with TemporaryDirectory() as d:
     )
     for target in ["iOS", "Desktop"]:
         with ZipFile(
-            dest / f"Bizic-{target}-0.1.4.zip", "w", ZIP_DEFLATED, compresslevel=9
+            dest / f"Bizic-{target}-0.1.5.zip", "w", ZIP_DEFLATED, compresslevel=9
         ) as z:
             for p in sorted(src.rglob("*")):
                 if p.is_file():

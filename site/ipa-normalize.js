@@ -8,7 +8,7 @@ const IPA_TONE_SUPERSCRIPTS='⁰¹²³⁴⁵⁶⁷⁸⁹';
 // valid JSON for the Python builders. First pitch is output, others are
 // accepted inputs. Run make default-ipa after changing the profile.
 const LONGSHAN_IPA = {
- "tones": {"x":["55"], "f":["35","24"], "r":["21"], "v":["51"]},
+ "tones": {"x":["55"], "f":["35","24"], "r":["21"], "v":["53","51"]},
  "symbols": {},
  "suffixSeparator": ""
 };

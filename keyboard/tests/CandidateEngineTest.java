@@ -338,9 +338,9 @@ public final class CandidateEngineTest {
             for (Object[] sample : new Object[][]{
                     {"史", Orthography.YE, Arrays.asList("siv", "six", "sir", "sif")},
                     {"史", Orthography.DIACRITIC, Arrays.asList("sì", "sī", "sǐ", "sí")},
-                    {"史", Orthography.IPA, Arrays.asList("sɿ⁵¹", "sɿ⁵⁵", "sɿ²¹", "sɿ³⁵")},
+                    {"史", Orthography.IPA, Arrays.asList("sɿ⁵³", "sɿ⁵⁵", "sɿ²¹", "sɿ³⁵")},
                     {"过", Orthography.YE, Arrays.asList("gof", "gox", "gov", "gor")},
-                    {"三", Orthography.IPA, Arrays.asList("sã⁵⁵", "sã⁵¹", "sã²¹", "sã³⁵")}}) {
+                    {"三", Orthography.IPA, Arrays.asList("sã⁵⁵", "sã⁵³", "sã²¹", "sã³⁵")}}) {
                 List<Candidate> tones = dictionary.handwritingReadings((String)sample[0], (Orthography)sample[1]);
                 List<String> forms = new java.util.ArrayList<>();
                 for (Candidate tone : tones) forms.add(tone.text);

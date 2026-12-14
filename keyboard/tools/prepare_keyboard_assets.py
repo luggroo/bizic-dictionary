@@ -40,7 +40,7 @@ PATTERNS = {
 
 def is_tima(fields):
     """The documented 梯玛 forms also occur under 体马 and 体麻."""
-    return bool(set(fields) & {"tixmax", "tivmar", "tʰi⁵⁵ma⁵⁵", "tʰi⁵¹ma²¹", "梯玛", "梯瑪", "体马", "体麻"})
+    return bool(set(fields) & {"tixmax", "tivmar", "tʰi⁵⁵ma⁵⁵", "tʰi⁵¹ma²¹", "tʰi⁵³ma²¹", "梯玛", "梯瑪", "体马", "体麻"})
 
 
 def matches(fields):

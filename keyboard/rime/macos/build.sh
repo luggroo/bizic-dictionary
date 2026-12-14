@@ -17,12 +17,12 @@ fetch 'https://github.com/rime/squirrel/releases/download/1.1.2/Squirrel-1.1.2.p
     614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287
 /usr/sbin/pkgutil --check-signature packages/Squirrel.pkg
 python3 -X utf8 "$here/../package.py" "$stage"
-/usr/bin/unzip -q Bizic-Desktop-0.1.4.zip -d scripts/files
+/usr/bin/unzip -q Bizic-Desktop-0.1.5.zip -d scripts/files
 cp "$here/install.rb" "$here/postinstall" scripts/
 chmod 755 scripts/postinstall
 /usr/bin/ruby --disable-gems "$here/test.rb" "$stage/scripts/files"
 /usr/bin/pkgbuild --nopayload --scripts scripts --identifier biz.tujia.rime.bizic \
-    --version 0.1.4 packages/Bizic.pkg
+    --version 0.1.5 packages/Bizic.pkg
 pkg="$out/毕兹土家语输入法.pkg"
 /usr/bin/productbuild --distribution "$here/Distribution.xml" --resources "$here/resources" \
     --package-path packages "$pkg"
