@@ -23,7 +23,7 @@ KEYBOARD_FILES = (
     'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
     'shared/src/session_access.hpp', 'shared/src/session_index.hpp',
     'shared/src/session.cpp', 'shared/src/session.hpp', 'shared/include/tujia_session.h',
-    'shared/src/language_rules.hpp', 'shared/src/language_rules_data.hpp',
+    'shared/src/physical_keys.hpp', 'shared/src/language_rules.hpp', 'shared/src/language_rules_data.hpp',
     'tools/generate_language_rules.py', 'tools/language_rules.py', 'tools/data/language-rules.json',
     'tools/generate_session_index.py', 'tools/session_glosses.py',
     'tools/ov_phrases.py', 'tools/ov_evidence.py', 'tools/data/ov-frames.tsv', 'tools/data/mandarin.tsv',

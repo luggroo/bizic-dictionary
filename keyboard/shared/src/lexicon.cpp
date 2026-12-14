@@ -2585,6 +2585,17 @@ std::vector<Candidate> SessionAccess::exact(const Lexicon& lexicon, const std::s
         return x.frequency != y.frequency ? x.frequency > y.frequency : a < b;
     });
 #endif
+    // An optional Ye tone match may silently cross a word or affix
+    // boundary. Keep those alternatives, after the ordinary spelling
+    // matches. Reuse the same marked index as Lexicon::lookup (including
+    // its nasal variants), with no second normalization or stem parser.
+    if (ids.size() > 1 && mode == Mode::Pinyin && !explicitTone) {
+        auto spelled = db.match(q, 0, q.scalars.size(), mode, Orthography::Diacritic);
+        if (!spelled.empty() && spelled.size() != ids.size()) {
+            const std::unordered_set<size_t> ordinary(spelled.begin(), spelled.end());
+            std::stable_partition(ids.begin(), ids.end(), [&](size_t id) { return ordinary.count(id); });
+        }
+    }
     std::vector<Candidate> out;
     for (auto id : ids) out.push_back(db.lexical(id, mode, style, q.utf16At.back()));
     return out;

@@ -1,4 +1,7 @@
 // Exercise the real composition and commit notifications, not a mock engine.
+#ifdef BIZIC_TEST_LOADER
+#include "loader.hpp"
+#endif
 #include "candidate.hpp"
 #include <rime/context.h>
 #include <rime/key_event.h>
@@ -143,10 +146,14 @@ int main(int argc, char** argv) {
     traits.app_name = "rime.bizic";
     traits.log_dir = "";
     traits.min_log_level = 2;
+#ifdef BIZIC_TEST_LOADER
+    if (!initializeBizicTest(api, &traits)) return 4;
+#else
     RIME_MODULE_LIST(modules, "default", "bizic");
     traits.modules = modules;
     api->setup(&traits);
     api->initialize(&traits);
+#endif
     auto s = api->create_session();
     assert(api->select_schema(s, "bizic_native"));
     if (argc == 3) {

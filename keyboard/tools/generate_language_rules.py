@@ -6,7 +6,7 @@ import json
 import unicodedata
 
 from language_rules import (
-    IPA, PROFILE, ROOT, SUFFIX, conversions, direct_menus, endings, max_syllable, shortcuts, syllables,
+    IPA, PROFILE, ROOT, SUFFIX, conversions, direct_menus, endings, max_syllable, physical_alphabet, shortcuts, syllables,
 )
 
 
@@ -60,6 +60,9 @@ inline constexpr Pair converted[] = {table(conversions())};
 inline constexpr Pair prefixes[] = {table(prefixes)};
 struct Hint {{ std::string_view prefix, symbol, label; }};
 inline constexpr Hint hints[] = {table((prefix, *row) for prefix, menu in direct_menus().items() for row in menu)};
+inline constexpr std::string_view spellingKeys = {q(physical_alphabet(False)[0])};
+inline constexpr std::string_view ipaInitials = {q(physical_alphabet(True)[0])};
+inline constexpr std::string_view ipaKeys = {q(physical_alphabet(True)[1])};
 inline constexpr Pair codes[] = {table(shortcuts().items())};
 inline constexpr std::string_view vowels = {q(IPA["vowels"])};
 inline constexpr Pair decomposition[] = {table(ipa_decomposition())};

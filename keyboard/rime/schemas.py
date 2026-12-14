@@ -4,11 +4,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from language_rules import IPA
+from language_rules import physical_alphabet
 
 
 def write_schemas(out, native=False):
-    codes = {**IPA["codes"], **IPA["shift"]}
     modes = []
     for suffix, title in [
         ("", "调号"),
@@ -24,9 +23,7 @@ def write_schemas(out, native=False):
             translator = "bizic_translator"
         else:
             translator = "lua_translator@*" + ("bizic_direct" if direct else "bizic_lookup")
-        letters = "abcdefghijklmnopqrstuvwxyz"
-        initials = letters + ("".join(sorted({key[0] for key in codes} - set(letters))) if direct else "-")
-        alphabet = initials + ("12345~:|" if direct else "")
+        initials, alphabet = physical_alphabet(direct)
         # The digits are tones in direct IPA, not candidate labels.
         menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
         navigation = """

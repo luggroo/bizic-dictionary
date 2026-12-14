@@ -5,11 +5,12 @@
 // representations on disk. The reader borrows bytes from the Lexicon owner.
 #include <algorithm>
 #include <array>
+#include <atomic>
+#include <climits>
 #include <cstdint>
 #include <functional>
 #include <limits>
 #include <memory>
-#include <mutex>
 #include <optional>
 #include <type_traits>
 #include <stdexcept>
@@ -23,7 +24,12 @@
 namespace tujia::packed {
 using Ids = std::vector<size_t>;
 using Map = std::unordered_map<std::string, Ids>;
-constexpr std::string_view magic = "BIZICIDX\x01";
+// Offsets are byte counts in one table, never native addresses.
+// Both versions work on 32- and 64-bit readers without unaligned loads.
+static_assert(CHAR_BIT == 8 && sizeof(size_t) >= 4);
+constexpr std::string_view legacyMagic = "BIZICIDX\x01";
+constexpr std::string_view magic = "BIZICIDX\x02";
+constexpr uint32_t byteOrder = 0x01020304;
 [[noreturn]] inline void invalid() { throw std::invalid_argument("invalid Bizic index"); }
 
 inline uint32_t narrow(size_t n) {
@@ -51,8 +57,8 @@ inline uint32_t checksum(std::string_view bytes) {
 struct Writer {
     std::string data;
     void byte(uint8_t v) { data.push_back(static_cast<char>(v)); }
-    void fixed(uint32_t v) {
-        for (int i = 0; i < 4; ++i) { byte(v & 255); v >>= 8; }
+    void fixed(uint32_t v, unsigned width = 4) {
+        for (unsigned i = 0; i < width; ++i) { byte(v & 255); v >>= 8; }
     }
     void number(uint64_t v) {
         while (v >= 128) { byte((v & 127) | 128); v >>= 7; }
@@ -69,18 +75,25 @@ struct Writer {
     template<class Records, class Encode>
     void rows(const Records& records, Encode encode) {
         Writer payload;
+        std::vector<uint32_t> offsets;
         number(narrow(records.size()));
+        offsets.reserve(records.size());
         for (const auto& value : records) {
-            fixed(narrow(payload.data.size()));
+            offsets.push_back(narrow(payload.data.size()));
             encode(payload, value);
         }
-        fixed(narrow(payload.data.size()));
+        const auto end = narrow(payload.data.size());
+        const unsigned width = end <= UINT8_MAX ? 1 : end <= UINT16_MAX ? 2 : end <= 0xffffff ? 3 : 4;
+        byte(width);
+        for (auto offset : offsets) fixed(offset, width);
+        fixed(end, width);
         data += payload.data;
     }
 };
 
 struct Reader {
     std::string_view data;
+    bool legacy = false;
     std::string_view take(size_t n) {
         if (n > data.size()) invalid();
         auto result = data.substr(0, n);
@@ -100,7 +113,10 @@ struct Reader {
             uint8_t c = byte();
             if (shift == 63 && c > 1) invalid();
             result |= uint64_t(c & 127) << shift;
-            if (c < 128) return result;
+            if (c < 128) {
+                if (shift && !c) invalid(); // redundant terminating byte
+                return result;
+            }
         }
         invalid();
     }
@@ -125,20 +141,36 @@ struct Reader {
 // payload length. Decode only the bucket or record requested by the editor.
 class Rows {
     std::string_view offsets_, data_;
+    size_t count_ = 0;
+    unsigned width_ = 0;
+    uint32_t offset(size_t i) const {
+        const auto* p = reinterpret_cast<const unsigned char*>(offsets_.data() + i * width_);
+        uint32_t v = p[0];
+        if (width_ >= 2) v |= uint32_t(p[1]) << 8;
+        if (width_ >= 3) v |= uint32_t(p[2]) << 16;
+        if (width_ == 4) v |= uint32_t(p[3]) << 24;
+        return v;
+    }
 public:
-    size_t size() const { return offsets_.empty() ? 0 : offsets_.size() / 4 - 1; }
+    size_t size() const { return count_; }
     void read(Reader& r) {
-        size_t n = r.count();
-        if (r.data.size() < 4 || n > (r.data.size() - 4) / 4) invalid();
-        offsets_ = r.take((n + 1) * 4);
-        data_ = r.take(Reader{offsets_.substr(n * 4)}.fixed());
-        if (Reader{offsets_}.fixed()) invalid();
+        count_ = r.count();
+        width_ = r.legacy ? 4 : r.byte();
+        // Check before multiplying, including the extra sentinel on 32-bit.
+        if (width_ < 1 || width_ > 4 || count_ >= r.data.size() / width_) invalid();
+        offsets_ = r.take((count_ + 1) * width_);
+        data_ = r.take(offset(count_));
+        if (offset(0)) invalid();
+        uint32_t previous = 0;
+        for (size_t i = 1; i <= count_; ++i) {
+            auto next = offset(i);
+            if (next < previous) invalid();
+            previous = next;
+        }
     }
     Reader row(size_t i) const {
-        if (i >= size()) invalid();
-        Reader offsets{offsets_.substr(i * 4)};
-        auto start = offsets.fixed(), stop = offsets.fixed();
-        if (start > stop || stop > data_.size()) invalid();
+        if (i >= count_) invalid();
+        auto start = offset(i), stop = offset(i + 1);
         return {data_.substr(start, stop - start)};
     }
     // Variable-length keys shared with the lexical string pool. The
@@ -197,7 +229,14 @@ struct Index : Map {
         w.byte(narrowIds ? 2 : 4);
         w.rows(keys, [=](Writer& row, const auto* p) {
             row.block(p->first);
-            for (auto id : p->second) {
+            // The builder visits literal prefixes in unordered_map order.
+            // Use the same row ordering as a long-prefix range on every STL.
+            Ids sorted;
+            if (shortKeysOnly) {
+                sorted = p->second;
+                std::sort(sorted.begin(), sorted.end());
+            }
+            for (auto id : shortKeysOnly ? sorted : p->second) {
                 if (narrowIds) { row.byte(id & 255); row.byte(id >> 8); }
                 else row.fixed(narrow(id));
             }
@@ -312,7 +351,12 @@ struct KeySet : std::unordered_set<std::string> {
 // Rows are immutable after first use. References remain valid until the
 // lexicon is closed, including across queries from different input contexts.
 template<class T> struct Records : std::vector<T> {
-    struct Slot { std::once_flag ready; std::unique_ptr<const T> value; };
+    // Publish one immutable pointer per slot. Two simultaneous first
+    // readers may decode in parallel. Only the winning value is retained.
+    struct Slot {
+        std::atomic<const T*> value{nullptr};
+        ~Slot() { delete value.load(std::memory_order_relaxed); }
+    };
     using Base = std::vector<T>;
     using Decoder = std::function<T(Reader, size_t)>;
     Rows rows;
@@ -328,11 +372,14 @@ template<class T> struct Records : std::vector<T> {
     const T& operator[](size_t i) const {
         if (!decode) return Base::operator[](i);
         if (i >= rows.size()) invalid();
-        auto& slot = slots[i];
-        std::call_once(slot.ready, [&] {
-            slot.value = std::make_unique<const T>(decode(rows.row(i), rows.size()));
-        });
-        return *slot.value;
+        auto& slot = slots[i].value;
+        auto* value = slot.load(std::memory_order_acquire);
+        if (!value) {
+            auto next = std::make_unique<const T>(decode(rows.row(i), rows.size()));
+            if (slot.compare_exchange_strong(value, next.get(), std::memory_order_acq_rel))
+                value = next.release();
+        }
+        return *value;
     }
 };
 } // namespace tujia::packed

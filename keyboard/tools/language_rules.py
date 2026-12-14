@@ -67,6 +67,15 @@ def conversions():
             yield form, chain
 
 
+def physical_alphabet(direct):
+    """Rime and native keyboard adapters must accept the same ASCII keys."""
+    if not direct:
+        return (string.ascii_lowercase + "-",) * 2
+    codes = {**IPA["codes"], **IPA["shift"]}
+    initials = string.ascii_lowercase + "".join(sorted({k[0] for k in codes} - set(string.ascii_lowercase)))
+    return initials, initials + "12345~:|"
+
+
 def shortcuts():
     digits = list(IPA["digits"])
     entries = {**IPA["codes"], **IPA["shift"],

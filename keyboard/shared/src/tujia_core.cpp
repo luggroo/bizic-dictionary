@@ -223,12 +223,20 @@ void tji_text_free(char *value) { std::free(value); }
 #ifdef BIZIC_SESSION_BRIDGE
 #include "tujia_session.h"
 #include "session.hpp"
+#include "physical_keys.hpp"
 
 struct TJISession {
     tujia::Session model;
     std::vector<tujia::Choice> menu;
     std::string json;
     bool learn = false;
+    bool allowReverse = true, preferSpelling = false;
+    tujia::PhysicalKeys keys{true};
+
+    void invalidate() {
+        menu.clear();
+        keys.clear();
+    }
 };
 
 // One UTF-8 snapshot for Swift Decodable and JS. Keep native choices for
@@ -294,23 +302,53 @@ const char *tji_session_query(TJISession *s, const char *input, int32_t mode,
                               int32_t handwritten, int32_t caret, int32_t dialects,
                               int32_t extensions, int32_t learn) {
     if (!s) return nullptr;
-    s->menu.clear();
+    s->invalidate();
     if (!input || mode < TJI_PINYIN || mode > TJI_HANDWRITING ||
         output < 0 || output > static_cast<int>(tujia::Output::DirectIpa) ||
-        intent < 0 || intent > static_cast<int>(tujia::Intent::NextGlyph) ||
+        intent < 0 || intent > static_cast<int>(tujia::Intent::HandwritingSuggestions) ||
         dialects < 1 || dialects > 3 || caret < -1) return nullptr;
     try {
         s->learn = learn != 0;
-        s->menu = s->model.query({input, static_cast<tujia::Mode>(mode),
+        tujia::Request request{input, static_cast<tujia::Mode>(mode),
             static_cast<tujia::Output>(output), static_cast<tujia::Intent>(intent),
-            chineseInput, handwritten != 0, caret, dialects, extensions != 0, s->learn});
+            chineseInput, handwritten != 0, caret, dialects, extensions != 0, s->learn};
+        request.allowReverse = s->allowReverse;
+        request.preferSpelling = s->preferSpelling;
+        s->menu = s->model.query(request);
         encodeChoices(*s);
         return s->json.c_str();
-    } catch (...) { s->menu.clear(); return nullptr; }
+    } catch (...) { s->invalidate(); return nullptr; }
+}
+void tji_session_set_input_policy(TJISession *s, int32_t allowReverse, int32_t preferSpelling) {
+    if (!s) return;
+    s->invalidate();
+    s->allowReverse = allowReverse != 0;
+    s->preferSpelling = preferSpelling != 0;
+}
+const char *tji_session_ipa_key(TJISession *s, int32_t key) {
+    if (!s) return nullptr;
+    try {
+        if (key == 9 || key == -2 || key == -1) {
+            if (s->keys.input().empty() || s->menu.empty()) return nullptr;
+            s->keys.move(key == -1 ? -1 : 1, s->menu.size());
+            return s->json.c_str();
+        }
+        if (key == 27) s->keys.clear();
+        else if (key == 8) {
+            if (!s->keys.backspace()) return nullptr;
+        } else if (key < 32 || key > 126 || !s->keys.insert(static_cast<char>(key))) return nullptr;
+        s->learn = false;
+        s->menu = s->model.query({s->keys.input(), tujia::Mode::Pinyin, tujia::Output::DirectIpa});
+        encodeChoices(*s);
+        return s->json.c_str();
+    } catch (...) { s->invalidate(); return nullptr; }
+}
+size_t tji_session_ipa_index(const TJISession *s) {
+    return s ? s->keys.index() : 0;
 }
 int32_t tji_session_commit(TJISession *s, size_t index) {
     if (!s || index >= s->menu.size()) return 0;
-    try { s->model.commit(s->menu[index], s->learn); s->menu.clear(); return 1; }
+    try { s->model.commit(s->menu[index], s->learn); s->invalidate(); return 1; }
     catch (...) { return 0; }
 }
 const char *tji_session_history(const TJISession *s) {
@@ -318,12 +356,12 @@ const char *tji_session_history(const TJISession *s) {
 }
 int32_t tji_session_reset(TJISession *s, const char *history) {
     if (!s || !history) return 0;
-    try { s->menu.clear(); s->model.reset(history); return 1; }
+    try { s->invalidate(); s->model.reset(history); return 1; }
     catch (...) { return 0; }
 }
 int32_t tji_session_add_phrase(TJISession *s, const char *key, const char *text) {
     if (!s || !key || !text) return 0;
-    try { s->menu.clear(); return s->model.addPhrase(key, text); }
+    try { s->invalidate(); return s->model.addPhrase(key, text); }
     catch (...) { return 0; }
 }
 #endif

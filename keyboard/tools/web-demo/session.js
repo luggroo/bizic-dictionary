@@ -7,8 +7,25 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
   if(!handle)throw Error('Cannot open Bizic session');
   let menu=[];
   const outputs=['ye','marked','ipa','directIpa'];
-  const intents=['mixed','lookup','reverse','handwritten','next','completion','syllable','ipaPrefix','nextGlyph'];
+  const intents=['mixed','lookup','reverse','handwritten','next','completion','syllable','ipaPrefix','nextGlyph','handwritingSuggestions'];
+  function snapshot(json){
+    menu=JSON.parse(readString(json)).map(Object.freeze);
+    return menu.slice();
+  }
   return {
+    setInputPolicy({allowReverse=true,preferSpelling=false}={}){
+      menu=[];
+      if(handle)api.tji_session_set_input_policy(handle,+allowReverse,+preferSpelling);
+    },
+    ipaKey(key){
+      if(!handle||typeof key!=='string')return null;
+      const special={Backspace:8,Tab:9,ArrowUp:-1,ArrowDown:-2,Escape:27};
+      const code=Object.hasOwn(special,key)?special[key]:key.length===1?key.charCodeAt(0):0;
+      const json=api.tji_session_ipa_key(handle,code);
+      if(!json)return null;
+      const items=snapshot(json);
+      return {items,selected:items[api.tji_session_ipa_index(handle)]};
+    },
     query(input,{mode=0,output='marked',intent='mixed',chineseInput=0,
       handwritten=false,caret=-1,dialects=3,includeExtensions=true,learn=false}={}){
       menu=[];
@@ -17,8 +34,7 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
         outputs.indexOf(output),intents.indexOf(intent),chineseInput,+handwritten,
         caret,dialects,+includeExtensions,+learn));
       if(!json)return [];
-      menu=JSON.parse(readString(json)).map(Object.freeze);
-      return menu.slice();
+      return snapshot(json);
     },
     commit(choice){
       // Callers may sort or filter the menu. Never use its new index or displayed text.
@@ -62,6 +78,11 @@ function openSessionKeyboard(data) {
   }
   return {...engine,
     lookup:(input,mode,style)=>query(input,mode,style,'lookup'),
+    nextWords:(ids,mode,style)=>query('',mode,style,'next',ids),
+    nextSounds:(sound,mode,style)=>query(sound,mode,style,'syllable'),
+    spellingCompletions:(prefix,ids,mode,style)=>query(prefix,mode,style,'completion',ids),
+    handwrittenWords:(input,mode,style)=>query(input,mode,style,'handwritten'),
+    completions:(input,mode,style)=>query(input,mode,style,'handwritingSuggestions'),
     reverseChinese:(input,mode,style,...rest)=>query(input,mode,style,'reverse',...rest)
   };
 }

@@ -1,4 +1,7 @@
 #include <rime_api.h>
+#ifdef BIZIC_TEST_LOADER
+#include "native/loader.hpp"
+#endif
 #include <iostream>
 #include <string>
 using namespace std;
@@ -10,6 +13,9 @@ int main(int argc,char** argv) {
  RIME_STRUCT(RimeTraits,t);
  t.shared_data_dir=argv[1]; t.user_data_dir=argv[2]; t.app_name="rime.bizic";
  t.min_log_level=2;t.log_dir="";
+#ifdef BIZIC_TEST_LOADER
+ if(!initializeBizicTest(a,&t))return 4;
+#else
 #ifdef BIZIC_NATIVE
  const char* mods[]={"default","bizic",nullptr};
 #else
@@ -17,6 +23,7 @@ int main(int argc,char** argv) {
 #endif
  t.modules=mods;
  a->setup(&t);a->initialize(&t);
+#endif
  if(deploy){
    if(a->start_maintenance(true))a->join_maintenance_thread();
    a->finalize();
