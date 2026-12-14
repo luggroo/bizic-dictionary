@@ -381,6 +381,7 @@ var UI_TRANSLATIONS={
  "调号": "Tone mark",
  "龙山": "Longshan",
  "白话字": "POJ-style",
+ "中国语保龙山点第 1277 条「山路」原记 khau³³khu⁵⁵la⁵⁵（kāokūlā）。据录音，首音节应为 kʰan²¹，全词校为 kǎnkūlā（叶式拼音 kanrkuxlax）。": "The Longshan survey (item 1277, “mountain path”) transcribes the word as khau³³khu⁵⁵la⁵⁵ (kāokūlā). The recording gives kʰan²¹ for the first syllable, so the corrected form is kǎnkūlā (Ye spelling kanrkuxlax).",
  "原记音 xei³³dzẽ³³；据录音校订为 xuei³³dzẽ³³，首音节补记介音 u。": "Originally xei³³dzẽ³³; corrected from the recording to xuei³³dzẽ³³, adding medial u in the first syllable.",
  "原记音 ɕi³⁵di⁵⁵；据录音校订为 ɕi⁵⁵ti³⁵。第二音节声母为清不送气音 [t]，两音节声调分别为 55、35。": "Originally ɕi³⁵di⁵⁵; corrected from the recording to ɕi⁵⁵ti³⁵. The second onset is voiceless unaspirated [t]; the two tones are 55 and 35.",
  "原记音 dia²¹；据录音，声母为清不送气音 [t]，校订为 tia²¹。": "Originally dia²¹; the recording has voiceless unaspirated [t], giving tia²¹.",

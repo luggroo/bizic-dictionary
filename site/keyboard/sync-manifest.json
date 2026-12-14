@@ -29,7 +29,7 @@
     "app/src/main/assets/ismantic/characters.txt": "a5dbfb39b249b5ddf615b4841087ca1c67d5a1694a503b85c5749aa1eea9ef9d",
     "app/src/main/assets/verb-hosts.tsv": "0e216ca543845f332895f1fe15d2e30ed35124e9466f9f453e1a54f1e6f7c00f",
     "shared/bundle/Assets/words.tsv": "1e6b9c1358c6def17f340401d879186a919e0a507bfaef004f50140cd3cf6916",
-    "shared/bundle/Assets/northern-words.tsv": "ec0050ed4c6bc5623e3760b559dab708e34770b83ece13383f8d11f719f05424",
+    "shared/bundle/Assets/northern-words.tsv": "de14e5342b4dae8b21ae6f7eba65d06e7c3c5911a0e6706fbc5f9a656f0a12d3",
     "shared/bundle/Assets/gloss-pinyin.tsv": "20b7c095aa6312312f9dd1ca829f12b4ff254e3884726023203dd6cf84b5c293",
     "shared/bundle/Assets/ngrams.tsv": "ebf162ef3d314fe5268ab68105db404bd7e727eb50117551e15229e8ef8a95b9",
     "shared/bundle/Assets/syllable_bigrams.tsv": "be7c9bce576dcfda5fa2bb4c61440a929c0d0b7b0cdef8e7891682dbd594458e",
@@ -60,7 +60,7 @@
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
     "data.json.gz": "69030c6fff9a93fa57ea617285d75ebf7f816cf567407be445abd40cc13130be",
     "dictionary.json.gz": "cbd2c12aa203a5f4370ddd84036293640fdec562cc5d3b2f0f0041a5c95fb912",
-    "editorial-notes.js": "6a98ee5029b287c277f705483398d8238438f92ba0f251f9a9fab5704ef2367b",
+    "editorial-notes.js": "1197966dda6ac25513a4fc4be2354ed4c7134c27cb82b0858abf08c0bdaca15b",
     "entry-pronunciations.js": "5ac9f124dd07a758f9554a197bf907cefe72ef1b6113ba6d1bb2fcbbc4e953c8",
     "gloss-reviews.json": "eb249409d445da3350ea900c6e0f96de00f8d6d37e03b20bbd1aa98ac6308b03",
     "grammar-notation.js": "455993460a54cfed1cdc51193524c2ba60b2d81f7bd6fa9b5eceb1f94fbacd00",
@@ -110,7 +110,7 @@
     "yubao-60824-5.json": "239e744c26c0e32b70587b059fb8e8fc92a36ec3fbac9ae5f09ad44ac5841ddb",
     "yubao-english.json": "93403ed5900aca1dcc367638b838cb4505df9b1d202ce2a0719a996d12cfd184",
     "yubao-manifest.json": "cb29eed737f9a085840c1cb0507da8cf97402bbf2989bb5e92dd6d7b55dfbcc0",
-    "yubao.js": "0d725f4910236d611a149b52be610c0d4eed8369e8b89cb22e0a7db23222db9a"
+    "yubao.js": "4338dcdfbcf2969347251b2b9d248fb547a294a97fe70f3f6a02bf57f82f03d3"
   },
   "wasmSHA256": "b13b6a5377ff0a314d244fef297502546042b88c33935bf9e4c828465502afff"
 }
