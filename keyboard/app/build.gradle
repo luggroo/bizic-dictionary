@@ -41,7 +41,7 @@ android {
         minSdk 24
         targetSdk 35
         buildConfigField 'boolean', 'KEYBOARD_ONLY', keyboardOnly.toString()
-        buildConfigField 'boolean', 'DEFAULT_BACKSPACE_TRACE', 'false'
+        buildConfigField 'boolean', 'IPA_DIAGNOSTICS', 'false'
         if (autoUpdate) {
             buildConfigField 'int', 'CONTENT_REVISION', revision
         }
@@ -70,7 +70,7 @@ android {
             dimension 'input'
             if (autoUpdate) applicationIdSuffix '.typing'
             if (ipaDiagnostics) {
-                buildConfigField 'boolean', 'DEFAULT_BACKSPACE_TRACE', 'true'
+                buildConfigField 'boolean', 'IPA_DIAGNOSTICS', 'true'
                 versionNameSuffix '-ipa-diagnostics'
             }
         }

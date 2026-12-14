@@ -107,6 +107,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private double verbConfidence;
     private final Map<CandidateEngine.Candidate, String> endingActions = new HashMap<>();
     private boolean pendingWordSeparator;
+    private int punctuationSpaceAt = -1;
     private List<CandidateEngine.Candidate> candidates = Collections.emptyList();
     private final Map<CandidateEngine.Candidate, HanChoice> hanChoices = new HashMap<>();
     private List<String> glyphs = Collections.emptyList();
@@ -145,8 +146,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private FrameLayout keyAlternatives;
     private TextView[] toneFlickKeys;
     private int toneFlickEdge;
-    private Rect ipaFlickBounds;
-    private TextView[] ipaFlickKeys;
+    private Rect alternativeFlickBounds;
+    private TextView[] alternativeFlickKeys;
     private HandwritingPad pad;
     private HandAnchor strokeAnchor;
     private String handSeparators = "";
@@ -463,6 +464,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void resetDraft() {
+        punctuationSpaceAt = -1;
         verbSurface = "";
         selectionRevision++;
         closeKeyAlternatives();
@@ -1401,10 +1403,9 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         bottom.addView(right, new LinearLayout.LayoutParams(0, -1, sideWeight));
         boolean han = handAsHan();
         handIconKey(left, ToolbarIcon.Mark.GLOBE, "切换输入法", KeyLook.UTILITY, this::pickIme);
-        handIconKey(left, ToolbarIcon.Mark.COMMA, "逗号", KeyLook.UTILITY, () -> typeHandSeparator(han ? "，" : ","));
+        punctuationKey(left, han ? '，' : ',', "逗号", 1, KeyLook.UTILITY);
         key(center, "空格", "空格", 1, KeyLook.SPACE, false, this::space);
-        handIconKey(right, han ? ToolbarIcon.Mark.CIRCLE_STOP : ToolbarIcon.Mark.DOT, "句号", KeyLook.UTILITY,
-                () -> typeHandSeparator(han ? "。" : "."));
+        punctuationKey(right, han ? '。' : '.', "句号", 1, KeyLook.UTILITY);
         handIconKey(right, ToolbarIcon.Mark.MORE, "更多标点", KeyLook.UTILITY, () -> showHandPunctuation(bottom));
         showGlyphs();
     }
@@ -1417,7 +1418,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         for (String[] group : marks) {
             LinearLayout line = row();
             menu.addView(line, new LinearLayout.LayoutParams(-1, 0, 1));
-            for (String mark : group) key(line, mark, mark, 1, KeyLook.SPACE, false, () -> typeHandSeparator(mark));
+            for (String mark : group) {
+                if (mark.length() == 1 && Punctuation.paired(mark.charAt(0)))
+                    punctuationKey(line, mark.charAt(0), mark, 1, KeyLook.SPACE);
+                else key(line, mark, mark, 1, KeyLook.SPACE, false, () -> typeHandSeparator(mark));
+            }
         }
         Rect bounds = keyBounds(bottom);
         int width = Math.min(bounds.width(), dp(4 * 54)), height = Math.min(2 * handEditRowHeight, bounds.top);
@@ -1437,9 +1442,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void insertHandSeparators(String text) {
-        if (!commit(text, false)) return;
+        if (!commitPunctuation(text)) return;
         discardHandWork();
-        readSentenceBoundary();
+        if (sentenceEnd(text.charAt(text.length() - 1))) beginSentence();
+        else readSentenceBoundary();
         refreshHandCandidates();
     }
 
@@ -1877,32 +1883,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             alternative.setVisibility(!shown.isEmpty() ? View.VISIBLE : View.INVISIBLE);
         });
         KeyboardTap.bind(key, tap);
-        if (alternatives.length > 0) {
-            key.setHapticFeedbackEnabled(false);
-            key.setOnLongClickListener(v -> {
-                showIpaAlternatives(key, alternatives);
-                return true;
-            });
-            KeyboardTap.bindFlick(key, new KeyboardTap.Flick() {
-                private float startX, startY;
-                @Override public void start(float x, float y) { startX = x; startY = y; }
-                private int choice(float dx, float dy) {
-                    if (ipaFlickBounds == null) return -1;
-                    Rect anchor = keyBounds(key);
-                    int x = Math.round(anchor.left + startX + dx);
-                    int y = Math.round(anchor.top + startY + dy);
-                    if (!ipaFlickBounds.contains(x, y)) return -1;
-                    return Math.min(alternatives.length - 1,
-                            (x - ipaFlickBounds.left) * alternatives.length / ipaFlickBounds.width());
-                }
-                @Override public void move(float dx, float dy) { highlightIpaChoice(choice(dx, dy)); }
-                @Override public void finish(float dx, float dy) {
-                    int selectedIndex = choice(dx, dy);
-                    if (selectedIndex >= 0) typeIpa(alternatives[selectedIndex]);
-                }
-                @Override public void cancel() { closeKeyAlternatives(); }
-            });
-        }
+        if (alternatives.length > 0) bindAlternatives(key, alternatives, this::typeIpa);
         line.addView(key, weighted(weight));
         return key;
     }
@@ -1925,11 +1906,38 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         keyboardFrame.removeView(keyAlternatives);
         keyAlternatives = null;
         toneFlickKeys = null;
-        ipaFlickBounds = null;
-        ipaFlickKeys = null;
+        alternativeFlickBounds = null;
+        alternativeFlickKeys = null;
     }
 
-    private void showIpaAlternatives(View anchor, String[] alternatives) {
+    private void bindAlternatives(View key, String[] alternatives, Consumer<String> choose) {
+        key.setHapticFeedbackEnabled(false);
+        key.setOnLongClickListener(v -> {
+            showAlternatives(key, alternatives, choose);
+            return true;
+        });
+        KeyboardTap.bindFlick(key, new KeyboardTap.Flick() {
+            private float startX, startY;
+            @Override public void start(float x, float y) { startX = x; startY = y; }
+            private int choice(float dx, float dy) {
+                if (alternativeFlickBounds == null) return -1;
+                Rect anchor = keyBounds(key);
+                int x = Math.round(anchor.left + startX + dx);
+                int y = Math.round(anchor.top + startY + dy);
+                if (!alternativeFlickBounds.contains(x, y)) return -1;
+                return Math.min(alternatives.length - 1,
+                        (x - alternativeFlickBounds.left) * alternatives.length / alternativeFlickBounds.width());
+            }
+            @Override public void move(float dx, float dy) { highlightAlternative(choice(dx, dy)); }
+            @Override public void finish(float dx, float dy) {
+                int selectedIndex = choice(dx, dy);
+                if (selectedIndex >= 0) choose.accept(alternatives[selectedIndex]);
+            }
+            @Override public void cancel() { closeKeyAlternatives(); }
+        });
+    }
+
+    private void showAlternatives(View anchor, String[] alternatives, Consumer<String> choose) {
         closeKeyAlternatives();
         if (keyboardFrame.getWidth() == 0) return;
         Rect position = keyBounds(anchor);
@@ -1949,20 +1957,20 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         for (int i = 0; i < alternatives.length; i++) {
             String value = alternatives[i];
             keys[i] = key(menu, IpaKeyboard.display(value), IpaKeyboard.description(value), 1, KeyLook.SPACE, false,
-                    () -> typeIpa(value));
+                    () -> choose.accept(value));
         }
         openKeyAlternatives(menu, width, height, left, top);
         int menuLeft = Math.max(0, Math.min(room - width, left));
         int menuTop = Math.max(0, Math.min(availableHeight - height, top));
-        ipaFlickBounds = new Rect(menuLeft, menuTop, menuLeft + width, menuTop + height);
-        ipaFlickKeys = keys;
+        alternativeFlickBounds = new Rect(menuLeft, menuTop, menuLeft + width, menuTop + height);
+        alternativeFlickKeys = keys;
     }
 
-    private void highlightIpaChoice(int selected) {
-        if (ipaFlickKeys == null) return;
-        for (int i = 0; i < ipaFlickKeys.length; i++) {
-            ipaFlickKeys[i].setBackground(pressable(shape(i == selected ? RED : PAPER, 8), 8));
-            ipaFlickKeys[i].setTextColor(pressColors(i == selected ? WHITE : INK));
+    private void highlightAlternative(int selected) {
+        if (alternativeFlickKeys == null) return;
+        for (int i = 0; i < alternativeFlickKeys.length; i++) {
+            alternativeFlickKeys[i].setBackground(pressable(shape(i == selected ? RED : PAPER, 8), 8));
+            alternativeFlickKeys[i].setTextColor(pressColors(i == selected ? WHITE : INK));
         }
     }
 
@@ -2145,6 +2153,12 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (destroyed || !inputViewActive || !inIpaMode() || choices == null) return;
         clearIpaCandidates();
         int dialects = KeyboardSettings.ipaDialects(this);
+        if (BuildConfig.IPA_DIAGNOSTICS && dialects == 0) {
+            // Isolate typing and backspace from suggestion reads, including the verbatim card.
+            // Keep the recent-key anchor for one-character backspaces.
+            ipaEdited = false;
+            return;
+        }
         if (dialects != 0 && ipaLexicon == null && !ipaLoading && !ipaLoadFailed) loadIpaLexicon();
         InputConnection editor = getCurrentInputConnection();
         if (editor == null || selStart != selEnd) {
@@ -2296,7 +2310,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             return;
         }
         body.removeAllViews();
-        String[] rows = symbols ? new String[]{"1234567890", "@#$%&*-+/", direct ? ",.:;?!()" : "，。：；？！（）"}
+        String marks = !direct && mode == HAN ? Punctuation.HAN : Punctuation.LATIN;
+        String[] rows = symbols ? new String[]{"1234567890", "@#$%&*-+/", marks}
                 : new String[]{"qwertyuiop", "asdfghjkl", "zxcvbnm"};
         for (int i = 0; i < rows.length; i++) {
             LinearLayout r = row();
@@ -2309,7 +2324,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             for (char raw : rows[i].toCharArray()) {
                 char c = shifted && !symbols ? Character.toUpperCase(raw) : raw;
                 String shown = String.valueOf(c);
-                TextView letter = key(r, shown, String.valueOf(c), 1, KeyLook.LETTER, false, () -> typeChar(c));
+                if (symbols && Punctuation.paired(c)) {
+                    punctuationKey(r, c, shown, 1, KeyLook.LETTER);
+                    continue;
+                }
+                TextView letter = key(r, shown, shown, 1, KeyLook.LETTER, false, () -> typeChar(c));
                 if (!direct && !symbols && (mode == HAN
                         || mode == SPELL && orthography == CandidateEngine.Orthography.DIACRITIC)) {
                     String tones = toneChoices(c);
@@ -2346,9 +2365,9 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             symbols = !symbols; shifted = false; buildKeys();
         });
         iconKey(r, ToolbarIcon.Mark.GLOBE, "切换输入法", .9f, this::pickIme);
-        key(r, direct ? "," : "，", "逗号", .8f, KeyLook.PLAIN, false, () -> typeChar(direct ? ',' : '，'));
+        punctuationKey(r, marks.charAt(0), "逗号", .8f, KeyLook.PLAIN);
         key(r, "空格", "空格", 2.35f, KeyLook.SPACE, false, this::space);
-        key(r, direct ? "." : "。", "句号", .8f, KeyLook.PLAIN, false, () -> typeChar(direct ? '.' : '。'));
+        punctuationKey(r, marks.charAt(1), "句号", .8f, KeyLook.PLAIN);
         String action = enterLabel();
         key(r, action, action, 1.3f, true, this::enter);
     }
@@ -2389,6 +2408,34 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         return Character.isUpperCase(vowel) ? tones.toUpperCase(Locale.ROOT) : tones;
     }
 
+    private void punctuationKey(LinearLayout row, char mark, String description, float weight, KeyLook look) {
+        String value = String.valueOf(mark);
+        Consumer<String> input = mode == HAND && !direct ? this::typeHandSeparator : s -> typeChar(s.charAt(0));
+        TextView button = key(row, value, description, weight, look, false, () -> input.accept(value));
+        if (direct) return;
+        String other = String.valueOf(Punctuation.alternate(mark));
+        bindAlternatives(button, new String[]{other}, input);
+        labelAccessibleActions(button, "输入 " + value, "选择 " + other);
+    }
+
+    private boolean atPunctuationSpace() {
+        return punctuationSpaceAt >= 0 && selStart == punctuationSpaceAt && selEnd == selStart;
+    }
+
+    private boolean commitPunctuation(String text) {
+        InputConnection editor = getCurrentInputConnection();
+        if (editor == null || text.isEmpty()) return false;
+        char last = text.charAt(text.length() - 1);
+        boolean addSpace = Punctuation.spaced(last) && Punctuation.needsSpace(editor.getTextAfterCursor(1, 0));
+        String output = addSpace ? text + " " : text;
+        // Only replace a trailing space inserted by this keyboard at the same caret.
+        // replaceTypedText also checks the live cursor and actual text before writing.
+        boolean combine = atPunctuationSpace() && Punctuation.closes(text.charAt(0));
+        boolean accepted = combine ? replaceTypedText(editor, " ", output) : commit(output, false);
+        if (accepted) punctuationSpaceAt = addSpace ? selEnd : -1;
+        return accepted;
+    }
+
     private void typeChar(char c) {
         closeKeyAlternatives();
         String text = String.valueOf(c);
@@ -2397,10 +2444,11 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
             appendDraft(text);
             return;
         }
-        if (!direct && mode == SPELL && !IpaKeyboard.continuesWord(text) && !Character.isDigit(c)) commitRaw();
+        if (!direct && (mode == SPELL || Punctuation.spaced(c))
+                && !IpaKeyboard.continuesWord(text) && !Character.isDigit(c)) commitRaw();
         if (direct) commit(text, false);
         else if (Character.isLetter(c) || !draft.isEmpty()) appendDraft(text);
-        else if (commit(text, false)) {
+        else if (Punctuation.paired(c) ? commitPunctuation(text) : commit(text, false)) {
             if (sentenceEnd(c)) beginSentence();
             else recentWords = previousSyllable = "";
             updateCandidates();
@@ -3382,6 +3430,10 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         verbSurface = "";
         recordAction("空格", "");
         if (inIpaMode()) { typeIpa(" "); return; }
+        if (!direct && atPunctuationSpace()) {
+            punctuationSpaceAt = -1;
+            return;
+        }
         if (mode == HAND && !direct) { typeHandSeparator(" "); return; }
         if (selectingTone) { updateCandidates(); return; }
         if (mode == SPELL) {
@@ -3533,6 +3585,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void expect(int pos) {
+        punctuationSpaceAt = -1;
         selectionRevision++;
         selStart = selEnd = pos;
         expectedSelections.add(pos);
