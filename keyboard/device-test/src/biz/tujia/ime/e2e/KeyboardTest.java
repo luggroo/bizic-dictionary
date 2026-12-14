@@ -225,6 +225,8 @@ public final class KeyboardTest extends Instrumentation {
         sendKeyDownUpSync(KeyEvent.KEYCODE_3);
         sendKeyDownUpSync(KeyEvent.KEYCODE_5);
         expectText(host.first, "ŋa³⁵");
+        // EditText can publish the new string a frame before it is drawn.
+        awaitKeyboardAtRest();
         captureFrame("ipa-physical.png");
         sendKeyDownUpSync(KeyEvent.KEYCODE_DEL);
         expectText(host.first, "ŋa³");
@@ -273,6 +275,7 @@ public final class KeyboardTest extends Instrumentation {
         }
         if (count < 42) throw new AssertionError("Missing IPA typing traces");
         expectText(host.first, "nŋa³nɡ");
+        awaitKeyboardAtRest();
         captureFrame("ipa-physical-traces.png");
     }
 
@@ -1364,6 +1367,9 @@ public final class KeyboardTest extends Instrumentation {
         tapSetupTrial();
         waitSelectedControl("拼音");
         type("bizika");
+        // Cold startup on the API 28 emulator can exceed the normal 15 s UI
+        // timeout. Wait for the exact lexical card without sending another key.
+        card("土家族，bifzixkar", 90_000);
         visibleForm("bifzixkar");
         String[][] outputs = {
                 {"调号拼音", "bízīkǎ"}, {"汉字谐音", "秘兹佧"},

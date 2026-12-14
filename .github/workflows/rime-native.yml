@@ -116,17 +116,20 @@ jobs:
           path: test kit/
           if-no-files-found: error
           retention-days: 7
-      - name: Exercise an isolated WeaselServer 0.17.4 through its IPC client interface
+      - name: Replay Win32 IMM on the same x64 VM with the merged engine and the stock Lua control
         if: runner.os == 'Windows' && matrix.arch == 'x64' && matrix.mode == 'merged'
-        timeout-minutes: 4
+        timeout-minutes: 9
         run: |
           python -m pip install --only-binary=:all: Pillow==12.1.1
+          if ($LASTEXITCODE) { throw 'Pillow failed to install' }
           python -B keyboard/rime/native/weasel.py build-rime weasel-candidates.png
+          if ($LASTEXITCODE) { throw 'Merged engine failed' }
+          python -B -X utf8 keyboard/rime/windows/official.py
       - uses: actions/upload-artifact@v4
         if: always() && runner.os == 'Windows' && matrix.arch == 'x64' && matrix.mode == 'merged'
         with:
           name: weasel-candidates
-          path: weasel-candidates*.png
+          path: weasel-*.png
           if-no-files-found: ignore
           retention-days: 7
       - name: Replay Lua and a native dylib using the engine extracted from Squirrel 1.1.2

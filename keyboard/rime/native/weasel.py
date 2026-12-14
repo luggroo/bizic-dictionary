@@ -194,7 +194,7 @@ def run_server(host, data, user, shot, schema):
                 result = subprocess.run(
                     [sys.executable, "-B", "-X", "utf8", HERE.parent / "windows/imm.py",
                      host / "weaselx64.ime", mode, image.with_stem(image.stem + "-edit").resolve()],
-                    cwd=host, env=env, timeout=25)
+                    cwd=host, env=env, timeout=90)
                 if result.returncode == 77:
                     print(f"::warning::{mode} Win32 EDIT unavailable. IPC only.")
                 else:

@@ -7,6 +7,8 @@ Run only from native/weasel.py on a new Windows runner.
 import ctypes as ct
 from ctypes import wintypes as wt
 import hashlib
+import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -64,10 +66,13 @@ def test(client, schema, shot):
         vk &= 255
         state[vk] = 0x80
         data = 1 | (ui.MapVirtualKeyW(vk, 0) << 16)
+        start = time.perf_counter_ns()
         accepted = module.ImeProcessKey(imc, vk, wt.LPARAM(data), state)
         pump()
+        elapsed = time.perf_counter_ns() - start
         if not accepted:
             raise RuntimeError(f"Weasel rejected {key!r}")
+        return elapsed
 
     cases = typing_cases(schema)
     if not module.ImeSelect(imc, True):
@@ -79,24 +84,44 @@ def test(client, schema, shot):
         module.ImeSetActiveContext(imc, True)
         pump()
 
-        def compose(keys, expected, start=0, end=-1):
+        def compose(keys, expected, start=0, end=-1, timing=None):
             ui.SendMessageW(hwnd, 0xB1, start, end)  # EM_SETSEL
-            for key in keys + " ":
-                press(key)
+            for key in keys:
+                sample = press(key)
+                if timing is not None:
+                    timing["keys"].append(sample)
+            commit = press(" ")
+            if timing is not None:
+                timing["commits"].append(commit)
             actual = ct.create_unicode_buffer(512)
-            for _ in range(20):
-                time.sleep(.025)
+            for attempt in range(21):
+                if attempt or timing is None:
+                    time.sleep(.025)
                 pump()
                 ui.GetWindowTextW(hwnd, actual, len(actual))
                 if actual.value == expected:
                     break
-            print(schema, "Win32 EDIT", keys, repr(actual.value), flush=True)
+            if timing is None:
+                print(schema, "Win32 EDIT", keys, repr(actual.value), flush=True)
             if actual.value != expected:
                 raise AssertionError((keys, actual.value, expected))
         for keys, expected in cases:
             compose(keys, expected)
         print(schema, len(cases), "Win32 EDIT commits passed", flush=True)
         if schema.endswith("_ipa"):
+            # Warm IMM service and edit control, same vectors and order.
+            # Exclude GetWindowText polling, selection changes and screenshots.
+            for trial in range(1, 4):
+                samples = {"keys": [], "commits": []}
+                for keys, expected in cases:
+                    compose(keys, expected, timing=samples)
+                report = {"schema": schema, "trial": trial}
+                for name, values in samples.items():
+                    values.sort()
+                    report[name] = {"count": len(values), **{
+                        f"p{q}_us": values[math.ceil(q * len(values) / 100) - 1] / 1000
+                        for q in (50, 95, 99)}}
+                print("Weasel IMM timing", json.dumps(report), flush=True)
             # The following positions count UTF-16 units including combining
             # marks. Seed the field only through the official input client.
             compose("tjha55nga24<5", "tɕʰa⁵⁵ŋa²⁵")
