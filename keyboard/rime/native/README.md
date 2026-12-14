@@ -48,16 +48,19 @@ patch:
 
 ## Linux 桌面复现
 
-额外安装 Node.js 18+、librime-plugin-lua、unzip、fcitx5-rime、fcitx5-frontend-gtk3、mousepad、xvfb、xauth、xdotool、xclip、dbus-daemon、imagemagick 和 fonts-noto-cjk。非系统路径可指定 `RIME_DATA_DIR`、`RIME_PLUGIN_DIR`，后者的上级目录应包含 `librime.so.1`。沿用上文的临时目录。
+额外安装 Node.js 18+、librime-plugin-lua、unzip、fcitx5-rime、fcitx5-frontend-gtk3、mousepad、xvfb、xauth、xdotool、xclip、dbus-daemon、imagemagick 和 fonts-noto-cjk。非系统路径可指定 `RIME_DATA_DIR`、`RIME_PLUGIN_DIR`，后者的上级目录应包含 `librime.so.1`。映射方案沿用上文的 `$mapped` 目录，TSV 验证沿用 `$out`。以下示例与本轮截图一样使用映射方案。
 
 ```sh
+out="$mapped"
 python3 keyboard/rime/package.py "$out"
 bash keyboard/rime/native/desktop.sh "$out" "$out/Bizic-Desktop-0.1.5.zip" "$out/shots"
 ```
 
-脚本为每种方案独立启动 Xvfb、D-Bus、Fcitx 5 和 Mousepad。先输入 `chidongxi` 确认首选，再输入 `mairou` 选第二项，最后输入 `gaf-bo-la` 确认首选。截图保留候选和提交状态，测试从虚拟显示中的临时剪贴板回读编辑器全文并断言三行内容。输入建议的语言适切性仍需独立核验。
+脚本为四种方案分别启动 Xvfb、D-Bus、Fcitx 5 和 Mousepad。常规方案输入 `chidongxi` 确认首选、`mairou` 选第二项、`gaf-bo-la` 确认首选。IPA 方案输入 `nga35n` 用 Tab 选词，分别输入 `m:35` 和 `ng:55`，再输入 `tjha55nga24`，退格后改为 `5`。每个窗口都从虚拟显示的临时剪贴板回读编辑器全文并逐字断言。截图记录候选和提交状态。输入建议的语言适切性仍需独立核验。
 
-| 方案 | 同音候选 | 三次提交 |
+| 方案 | 候选窗 | 编辑器回读 |
 | --- | --- | --- |
-| 兼容 | [买肉和卖肉](shots/bizic-candidates.png) | [编辑器内容](shots/bizic-commit.png) |
-| 原生 | [买肉和卖肉](shots/bizic_native-candidates.png) | [编辑器内容](shots/bizic_native-commit.png) |
+| 标准包 | [买肉和卖肉](../../experiment/phase2/bizic-candidates.png) | [三次提交](../../experiment/phase2/bizic-commit.png) |
+| 原生模块 | [买肉和卖肉](../../experiment/phase2/bizic_native-candidates.png) | [三次提交](../../experiment/phase2/bizic_native-commit.png) |
+| 标准包 IPA | [Tab 选词](../../experiment/phase2/bizic_ipa-candidates.png) | [四次提交](../../experiment/phase2/bizic_ipa-commit.png) |
+| 原生模块 IPA | [Tab 选词](../../experiment/phase2/bizic_native_ipa-candidates.png) | [四次提交](../../experiment/phase2/bizic_native_ipa-commit.png) |

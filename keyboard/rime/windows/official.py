@@ -71,7 +71,8 @@ def check(root, options):
         (folder / "shared/default.yaml").write_text("config_version: '1.0'\nschema_list: []\n", encoding="utf8")
         # Keep argv ASCII even when the isolated native working directory contains spaces.
         probe = ([options.wine] if options.wine else []) + [
-            str(Path(folder.name) / "probe.exe"), str(Path(folder.name) / "shared"),
+            str((Path(folder.name) if options.wine else folder) / "probe.exe"),
+            str(Path(folder.name) / "shared"),
             str(Path(folder.name) / "Desktop")]
         status = run(*probe, "--deploy", stdout=subprocess.PIPE).stdout.strip()
         print(target, sha, status, flush=True)

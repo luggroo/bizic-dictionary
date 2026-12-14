@@ -84,7 +84,11 @@ function openSessionKeyboard(data) {
         ranges:c.joinedHanRanges,sessionChoice:c
       }));
   }
+  // The editor may query predictions while a physical key sequence is
+  // active. Isolate that draft, sharing the same WASM instance and Lexicon.
+  let physical;
   return {...engine,
+    ipaKey:key=>(physical??=engine.openSession()).ipaKey(key),
     rankPersonal:rows=>session.personalOrder(rows.map(row=>row.count)).map(i=>rows[i]),
     lookup:(input,mode,style)=>query(input,mode,style,'lookup'),
     nextWords:(ids,mode,style)=>query('',mode,style,'next',ids),

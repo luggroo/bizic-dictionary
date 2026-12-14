@@ -11,6 +11,25 @@
 | 手写、编辑器外部光标、Android 个人库 | 不提供 | 不提供 |
 | 分发 | 无本地可执行文件，Desktop 与 iOS 使用不同导入方式 | 本次仅隔离测试，未打包进日常客户端 |
 
+## 已取得的运行证据
+
+“引擎”指测试进程通过真实 librime API 组字、选词、提交。“客户端”另需确认输入法进程实际接受该方案。“编辑器”要求输入焦点在独立程序且能读回上屏文本。下面列出具体检出记录，后续提交应重新运行对应检查。
+
+| 平台与加载方式 | 构建 | 引擎 | 客户端 | 编辑器 |
+| --- | --- | --- | --- | --- |
+| Debian 13 x86_64，1.13.1 独立 .so，映射 | 通过 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
+| Debian 13 x86_64，1.13.1 标准包 | 已生成 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
+| Ubuntu 24.04 x86_64，1.18.0 自动发现 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076949) | 此测试未覆盖 | 此测试未覆盖 |
+| Windows x64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076603) | 小狼毫 0.17.4 服务端，通过 | 未验证 |
+| Windows x64，1.18.0 显式加载独立 DLL | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076676) | 官方客户端无此导出配置 | 未验证 |
+| Windows ARM64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076720) | 未验证 | 未验证 |
+
+Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，IPA 方案回读 4 行，结果含 Tab 选词、音节化辅音带调和退格修改。另用 TSV 加载时，高负载下首行有一次读到 `yě gám`，多出下一个词的首字母 `m`。降低负载后通过。尚未排除首屏按键延迟，不能据此承诺高负载下的连续输入稳定性。
+
+最初一轮 `1757d2b` 在 Windows 三种配置均部署了 22,445,602 字节的映射索引。142 项固定用例、26 个字母菜单、40 个快捷码、21 个已撤销别名、71 次带前文选词、480 个宾动串和 418 个后缀串通过。宾动首选命中 457/480。显式 DLL 构建出现 LNK4197 重复导出警告。合并方式能避免加宽 DLL 导出范围。第二轮 `efe0f04` 增加 42 项 IPA 拼写与编辑、1,600 项分隔组合、1,000 项调值序列，进入此轮测试的版本包含音节化辅音连调修复，旧轮结果不包含这 2,642 项。表中的 Windows 三种配置及 Ubuntu 均已通过第二轮测试。
+
+`efe0f04` 的隔离小狼毫服务端接收了 3 串常规输入和 52 串 IPA 输入，全部核对提交文本。可检查[原生组合候选窗](../../experiment/phase2/weasel-0174-merged-mairou.png)以及[原生 IPA 选词窗](../../experiment/phase2/weasel-0174-merged-ipa.png)。这是服务端候选窗截图，不能证明编辑器已接收文本。
+
 ## 在独立目录复现
 
 使用 CMake 3.25+、C++17、Python 3.10+ 和当前检出的生成物。三种测试都通过真实 Rime API 部署临时配置、送键并读取提交。探针只链接 librime。Linux 和 macOS 另查内部候选 ID、学习、取消和跨会话隔离。Windows 不导出内部 Session 接口，改用 C API 验证短语和降级。启用映射时还执行索引格式、替换和并发读测试。所有平台都检查缺失词库时保留原输入。
@@ -47,6 +66,10 @@ ctest --test-dir "$out/build/plugins/bizic" -C Release -V --no-tests=error
 Windows 推荐先验证合并构建。使用与上游相同的 MSVC 运行库和架构，按 CI 解压经校验的依赖并连接插件。保留 `BUILD_SHARED_LIBS=ON`，使用 `BUILD_MERGED_PLUGINS=ON`、`ENABLE_EXTERNAL_PLUGINS=OFF`。上游将对象和模块名写入同一份 `rime.dll`。探针不指定模块列表，验证宿主的默认初始化路径。
 
 独立 DLL 实验使用 `BUILD_MERGED_PLUGINS=OFF`、`ENABLE_EXTERNAL_PLUGINS=OFF`、`BIZIC_TEST_DLL=ON`。仅此隔离构建给 `rime` 目标启用 CMake 的 `WINDOWS_EXPORT_ALL_SYMBOLS`，显式加载绝对路径下的 `rime-bizic.dll`。这个额外导出面仅用于判断可行性，不能据此推荐给现有客户端。不会搜索当前工作目录中的插件。
+
+### 鼠须管原始引擎
+
+在 macOS 运行 `bash keyboard/rime/native/squirrel.sh`。脚本核对 1.1.2 安装包哈希、签名和架构，解包到临时目录。Lua 试验用原框架和随附 Lua 插件。原生试验对照同一版 SDK 和 Boost 1.89，将原始引擎按字节复制到另一临时目录，测试自动发现新的独立 dylib。两个试验都不启动、安装或更改鼠须管。即使两次回放都通过，结论仍限于引擎层。
 
 ## 为什么普通用户不能直接复制插件
 

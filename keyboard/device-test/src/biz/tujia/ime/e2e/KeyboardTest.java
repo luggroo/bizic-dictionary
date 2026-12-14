@@ -3276,10 +3276,20 @@ public final class KeyboardTest extends Instrumentation {
         long deadline = SystemClock.uptimeMillis() + WAIT_MS;
         long lastChange = SystemClock.uptimeMillis(), previous = Long.MIN_VALUE;
         Rect header = null;
+        long nextOverlayCheck = lastChange + 500;
+        boolean waited = false;
         while (SystemClock.uptimeMillis() < deadline) {
             header = findNode("隐藏键盘", false);
             if (header == null || host.imeAnimating) {
                 lastChange = SystemClock.uptimeMillis();
+                // On the API 35 emulator the launcher can show its ANR dialog
+                // again after the editor gains focus. Keep the original timeout
+                // and never dismiss an IME failure or change expected candidates.
+                if (header == null && !waited && lastChange >= nextOverlayCheck
+                        && android.os.Build.PRODUCT.startsWith("sdk_gphone")) {
+                    waited = waitForUnrelatedSystemApp();
+                    nextOverlayCheck = lastChange + 500;
+                }
                 SystemClock.sleep(35);
                 continue;
             }
@@ -3447,7 +3457,7 @@ public final class KeyboardTest extends Instrumentation {
                 for (AccessibilityNodeInfo wait : root.findAccessibilityNodeInfosByViewId("android:id/aerr_wait")) {
                     try {
                         if (!wait.isVisibleToUser() || !wait.performAction(AccessibilityNodeInfo.ACTION_CLICK)) continue;
-                        stage("Chose Wait on an unrelated Android launcher/System UI ANR before focusing the test editor");
+                        stage("Chose Wait on an unrelated Android launcher/System UI ANR");
                         return true;
                     } finally { wait.recycle(); }
                 }

@@ -75,7 +75,15 @@
       if(rest[0]==='|'){i++;continue;}
       if(rest[0]==='~'){output=toggleNasal(output);i++;continue;}
       const token=shortcutAt(rest);
-      if(token){output+=codes[token]??superscript(token.slice(1));i+=token.length;continue;}
+      if(token){
+        output+=codes[token]??superscript(token.slice(1));
+        i+=token.length;
+        // In m:35 and ng:55 the colon belongs to the syllabic consonant.
+        if(token.endsWith(':') && /^[1-5]{2}/.test(raw.slice(i))){
+          output+=superscript(raw.slice(i,i+2));i+=2;
+        }
+        continue;
+      }
       output+=raw[i++];
     }
     return output.normalize('NFC');

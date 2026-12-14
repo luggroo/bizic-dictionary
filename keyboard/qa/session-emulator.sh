@@ -18,8 +18,12 @@ for suite in ipa-physical core learning-ime tone hand-words ipa chinese-input; d
     TUJIA_E2E_SUITE="$suite" TUJIA_E2E_EVIDENCE="$dir" \
         bash device-test/run.sh build/qa-keyboard.apk build/fixture.apk 2>&1 | tee "$dir/guest.log" || failed=1
 done
-adb install build/qa-keyboard.apk
-for round in 1 2 3; do
-    bash qa/measure-android.sh build/perf.apk "$out/perf-$round" || failed=1
+# Both builds use the handwriting flavor, the pinned reader, debuggable=true
+# and CMake Debug with -O2. Alternate processes and start clean each time.
+for sample in legacy-1 keyboard-1 keyboard-2 legacy-2 legacy-3 keyboard-3; do
+    adb install "build/qa-${sample%-*}.apk"
+    COLD_ROUNDS=1 WARM_ROUNDS=2 KEY_ROUNDS=32 \
+        bash qa/measure-android.sh build/perf.apk "$out/perf-$sample" || failed=1
+    adb uninstall biz.tujia.ime
 done
 exit "$failed"

@@ -93,7 +93,8 @@ def exercise(server, shot, schema):
             packet = struct.pack("<III", 0x8000 + command, key, session)
             if body:
                 packet = (packet + body.encode("utf-16-le")).ljust(65536, b"\0")
-            assert pipe.write(packet) == len(packet)
+            if pipe.write(packet) != len(packet):
+                raise OSError("Incomplete Weasel IPC write")
             reply = pipe.read(65536)
             status, = struct.unpack("<I", reply[:4])
             return status, reply[4:].decode("utf-16-le").split("\0", 1)[0]
@@ -109,6 +110,9 @@ def exercise(server, shot, schema):
                 [sys.executable, "-X", "utf8", HERE.parent / "verify.py", "--cases"]))
             cases = [(keys, result) for mode, keys, result, _ in vectors if mode == "bizic_ipa"]
             assert len(cases) >= 52
+            edits = (HERE.parent / "ipa-typing.tsv").read_text(encoding="utf8").splitlines()
+            assert len(edits) >= 42
+            cases.extend(line.split("\t") for line in edits)
         keycodes = {"<": 0xff08, ">": 0xff09, "]": 0xff54, "[": 0xff52}
         for keys, expected in cases:
             for char in keys:
@@ -154,9 +158,9 @@ def stage_server(archive, temp):
     if hashlib.sha256(archive.read_bytes()).hexdigest() != SHA256:
         raise RuntimeError("Weasel installer checksum mismatch")
     host = temp / "host"
-    # Extract just the server, its UI dependency and its style. Do not
+    # Extract the client, server, UI dependency and style. Do not
     # extract rime.dll. Each trial copies exactly one engine into the sandbox.
-    subprocess.run(["7z", "x", "-aou", "-o" + str(host), archive, "WeaselServer.exe",
+    subprocess.run(["7z", "x", "-aou", "-o" + str(host), archive, "weaselx64.ime", "WeaselServer.exe",
                     "WinSparkle.dll", "data/weasel.yaml"], check=True)
     server = host / "WeaselServer.exe"
     if hashlib.sha256(server.read_bytes()).hexdigest() != (
@@ -180,6 +184,14 @@ def run_server(host, data, user, shot, schema):
             try:
                 time.sleep(1)  # The IPC listener starts before the engine initializes.
                 exercise(proc, image, mode)
+                result = subprocess.run(
+                    [sys.executable, "-B", "-X", "utf8", HERE.parent / "windows/imm.py",
+                     host / "weaselx64.ime", mode, image.with_stem(image.stem + "-edit").resolve()],
+                    cwd=host, env=env, timeout=25)
+                if result.returncode == 77:
+                    print(f"::warning::{mode} Win32 EDIT unavailable. IPC only.")
+                else:
+                    result.check_returncode()
             finally:
                 if proc.poll() is None:
                     proc.terminate()

@@ -6,6 +6,9 @@ on:
       - 'keyboard/app/**'
       - 'keyboard/shared/**'
       - 'keyboard/tests/SessionBridgeTest.java'
+      - 'keyboard/rime/ipa-typing.tsv'
+      - 'keyboard/device-test/**'
+      - 'keyboard/qa/session-emulator.sh'
       - 'keyboard/qa/verify-apk.py'
       - '.github/workflows/android-phase2.yml'
 
@@ -45,7 +48,7 @@ jobs:
           bash tools/test-ismantic.sh "$RUNNER_TEMP/ort.jar"
       - name: Build and inspect unsigned Session APKs
         run: |
-          ./gradlew --no-daemon -PpinnedReader=true -PbizicSessionBuild=true :app:assembleTypingOnlySession :app:assembleHandwritingSession
+          ./gradlew --no-daemon -PpinnedReader=true -PbizicSessionBuild=true :app:assembleTypingOnlySession :app:assembleHandwritingSession :app:assembleHandwritingDebug
           tools="$ANDROID_HOME/build-tools/35.0.0"
           for flavor in handwriting typingOnly; do
             args=()
@@ -67,6 +70,8 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$TUJIA_DEBUG_KEYSTORE" --ks-key-alias androiddebugkey \
             --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false \
             --out build/qa-keyboard.apk app/build/outputs/apk/handwriting/session/app-handwriting-session-unsigned.apk
+          # On this disposable runner Gradle creates a fresh debug key for the legacy control.
+          cp app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk build/qa-legacy.apk
           sudo chown "$USER" /dev/kvm
       - name: Exercise actual IME and capture input on a fresh emulator
         uses: reactivecircus/android-emulator-runner@v2

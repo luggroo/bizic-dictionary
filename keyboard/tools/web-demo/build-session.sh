@@ -8,6 +8,7 @@ web="$work/keyboard"
 mkdir -p "$web"
 bash "$tools/build-core.sh" "$work/session.wasm" --session
 cp site/keyboard/*.{js,css,html,tsv} "$web/"
+cat "$tools/physical-ipa.js" >> "$web/ipa.js"
 python3 "$tools/embed-core.py" --session "$work/session.wasm" "$web/engine-data.js"
 {
   echo 'const openTujiaCore=(()=>{'
