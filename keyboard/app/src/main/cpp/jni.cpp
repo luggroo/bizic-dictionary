@@ -1,6 +1,9 @@
 #include <jni.h>
 
 #include "lexicon.hpp"
+#ifdef BIZIC_EXPERIMENT
+#include "session.hpp"
+#endif
 #include "strokes.hpp"
 #include "edit.hpp"
 
@@ -65,9 +68,74 @@ T guarded(JNIEnv* env, const char* error, Function operation) {
     return T{};
 }
 
+#ifdef BIZIC_EXPERIMENT
+// LexiconStore shares one dictionary across editors. Rehydrate transient
+// session state from the caller's editor context, never a process-wide history.
+bool sessionQuery(const tujia::Lexicon& lexicon, const std::string& input, tujia::Mode mode,
+                  tujia::Orthography style, int operation, const std::string& history,
+                  uint32_t chineseInput, std::vector<tujia::Choice>& choices) {
+    tujia::Request request;
+    request.input = input;
+    request.mode = mode;
+    request.output = style == tujia::Orthography::Ye ? tujia::Output::Ye : tujia::Output::Marked;
+    request.chineseInput = chineseInput;
+    request.handwritten = operation == 11;
+    request.includeExtensions = operation == 8;
+    using tujia::Intent;
+    switch (operation) {
+        case 0: request.intent = Intent::Lookup; break;
+        case 2:
+            request.intent = Intent::Next;
+            request.input.clear(); // The IDs travel as context, never as editor offsets.
+            break;
+        case 3: request.intent = Intent::Syllable; break;
+        case 4: request.intent = Intent::Completion; break;
+        case 5: case 8: request.intent = Intent::Handwritten; break;
+        case 6: request.intent = Intent::NextGlyph; break;
+        case 10: case 11: request.intent = Intent::Reverse; break;
+        default: return false; // stroke/readings/space helpers retain their native entry points
+    }
+    tujia::Session session(lexicon);
+    session.reset(operation == 2 ? input : history);
+    choices = session.query(request);
+    return true;
+}
+
+bool attachSession(JNIEnv* env, jobject item, jmethodID method, jclass strings, jstring empty, const tujia::Choice& c) {
+    // Keep field order in sync with CandidateEngine.SessionInfo.
+    const std::string* fields[] = {&c.history, &c.source, &c.pos, &c.dialect, &c.rankReason,
+                                   &c.verbHost, &c.chain, &c.allowedTones, &c.fixedTone};
+    const size_t count = sizeof(fields) / sizeof(fields[0]);
+    jobjectArray data = env->NewObjectArray(lengthOf(count + c.nextEndings.size()), strings, empty);
+    if (!data) return false;
+    for (size_t j = 0; j < count + c.nextEndings.size(); ++j) {
+        const auto& field = j < count ? *fields[j] : c.nextEndings[j - count];
+        if (field.empty()) continue;
+        jstring part = stringToJava(env, field);
+        if (!part) return false;
+        env->SetObjectArrayElement(data, static_cast<jsize>(j), part);
+        env->DeleteLocalRef(part);
+        if (env->ExceptionCheck()) return false;
+    }
+    env->CallVoidMethod(item, method, data, c.start, c.end, c.rank, static_cast<jboolean>(c.composed),
+                        static_cast<jboolean>(c.loan));
+    env->DeleteLocalRef(data);
+    return !env->ExceptionCheck();
+}
+#endif
+
 constexpr auto LOAD_ERROR = "java/io/IOException";
 constexpr auto CALL_ERROR = "java/lang/IllegalStateException";
 } // namespace
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_biz_tujia_ime_NativeCore_sessionEnabled(JNIEnv*, jclass) {
+#ifdef BIZIC_EXPERIMENT
+    return JNI_TRUE;
+#else
+    return JNI_FALSE;
+#endif
+}
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_biz_tujia_ime_NativeCore_loadLexicon(JNIEnv* env, jclass, jbyteArray data, jbyteArray ngrams, jbyteArray syllableBigrams,
@@ -92,6 +160,12 @@ Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArr
         const auto form = static_cast<tujia::Mode>(mode);
         const auto style = static_cast<tujia::Orthography>(orthography);
         std::vector<tujia::Candidate> found;
+#ifdef BIZIC_EXPERIMENT
+        std::vector<tujia::Choice> choices;
+        const bool session = sessionQuery(*lexicon, input, form, style, operation, history ? bytes(env, history) : "",
+                                          static_cast<uint32_t>(chineseInput), choices);
+        if (!session)
+#endif
         switch (operation) {
             case 0: found = lexicon->lookup(input, form, style); break;
             case 1: found = lexicon->handwritingSuggestions(input, form, style); break;
@@ -111,10 +185,24 @@ Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArr
         if (!item) return nullptr;
         jmethodID init = env->GetMethodID(item, "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II[IZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IZZ)V");
         if (!init) return nullptr;
-        jobjectArray result = env->NewObjectArray(lengthOf(found.size()), item, nullptr);
+        auto count = found.size();
+#ifdef BIZIC_EXPERIMENT
+        if (session) count = choices.size();
+        jmethodID attach = env->GetMethodID(item, "attachSession", "([Ljava/lang/String;IIIZZ)V");
+        if (!attach) return nullptr;
+        jclass strings = env->FindClass("java/lang/String");
+        if (!strings) return nullptr;
+        jstring empty = env->NewStringUTF("");
+        if (!empty) return nullptr;
+#endif
+        jobjectArray result = env->NewObjectArray(lengthOf(count), item, nullptr);
         if (!result) return nullptr;
-        for (size_t i = 0; i < found.size(); ++i) {
+        for (size_t i = 0; i < count; ++i) {
+#ifdef BIZIC_EXPERIMENT
+            const tujia::Candidate& candidate = session ? static_cast<const tujia::Candidate&>(choices[i]) : found[i];
+#else
             const auto& candidate = found[i];
+#endif
             jstring text = stringToJava(env, candidate.text);
             if (!text) return nullptr;
             jstring meaning = stringToJava(env, candidate.meaning);
@@ -142,6 +230,9 @@ Java_biz_tujia_ime_NativeCore_lookup(JNIEnv* env, jclass, jlong handle, jbyteArr
                                             static_cast<jboolean>(candidate.exactHandCompletion),
                                             static_cast<jboolean>(candidate.chineseReverse));
             if (!value) return nullptr;
+#ifdef BIZIC_EXPERIMENT
+            if (session && !attachSession(env, value, attach, strings, empty, choices[i])) return nullptr;
+#endif
             env->SetObjectArrayElement(result, static_cast<jsize>(i), value);
             env->DeleteLocalRef(value);
             env->DeleteLocalRef(ids);

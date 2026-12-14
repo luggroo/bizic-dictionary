@@ -18,6 +18,13 @@ CONVERTER_FILES = ('engine.js', 'rules.js', 'ui.css', 'ui.js')
 KEYBOARD_FILES = (
     'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp', 'shared/src/lexicon.hpp',
     'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
+    'shared/src/session_access.hpp', 'shared/src/session_index.hpp',
+    'shared/src/session.cpp', 'shared/src/session.hpp', 'shared/include/tujia_session.h',
+    'shared/src/language_rules.hpp', 'shared/src/language_rules_data.hpp',
+    'tools/generate_language_rules.py', 'tools/language_rules.py', 'tools/data/language-rules.json',
+    'tools/generate_session_index.py', 'tools/session_glosses.py',
+    'tools/ov_phrases.py', 'tools/data/ov-frames.tsv', 'tools/data/mandarin.tsv',
+    'tools/web-demo/session.js', 'shared/bundle/TujiaInput.swift',
     'tools/web-demo/embed-core.py', 'tools/web-demo/ui/core-runtime.js',
     'app/src/main/cpp/jni.cpp', 'app/src/main/java/biz/tujia/ime/NativeCore.java',
     'app/src/main/java/biz/tujia/ime/TujiaIme.java', 'app/src/main/java/biz/tujia/ime/CandidateEngine.java',
@@ -28,6 +35,7 @@ KEYBOARD_FILES = (
     'app/src/main/java/biz/tujia/ime/KeyboardGuide.java',
     'app/src/main/java/biz/tujia/ime/ChineseLookupControls.java',
     'app/src/main/java/biz/tujia/ime/VerbEndings.java',
+    'app/src/main/java/biz/tujia/ime/IpaKeyboard.java',
     'app/src/main/java/biz/tujia/ime/KeyboardSettings.java',
     'app/src/main/assets/ismantic/mobilenet-v2.onnx.0', 'app/src/main/assets/ismantic/mobilenet-v2.onnx.1',
     'app/src/main/assets/ismantic/characters.txt', 'app/src/main/assets/verb-hosts.tsv',
@@ -48,7 +56,7 @@ KEYBOARD_FILES = (
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',
-    'keyboard/chinese-input-settings.js',
+    'keyboard/chinese-input-settings.js', 'keyboard/ipa.js', 'keyboard/verb-endings.js',
     'longshan-texts.json', 'longshan-texts.js', 'ipa-normalize.js', 'notation-profiles.js',
     'notation-ui.js', 'southern-notation.js', 'yubao.js', 'grammar-notation.js',
     'entry-pronunciations.js', 'word-entry.js', 'homophones.js',

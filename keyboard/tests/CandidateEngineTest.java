@@ -48,7 +48,7 @@ public final class CandidateEngineTest {
     public static void main(String[] args) throws Exception {
         Path asset = Paths.get(args[0]);
         checkHandwrittenSuffixes(asset);
-        checkChineseReverse(asset);
+        checkChineseReverse(asset, args.length > 1 && "1".equals(args[1]));
         try (CandidateEngine all = new CandidateEngine(new SequenceInputStream(new FileInputStream(asset.toFile()),
                      new FileInputStream(asset.resolveSibling("northern-words.tsv").toFile())))) {
             Candidate split = all.spellingOnSpace("ngafyer", Orthography.YE);
@@ -246,7 +246,7 @@ public final class CandidateEngineTest {
         System.out.println("Passed all " + words + " words, keys, handwritten forms, segmentation, homophones, and sentence checks.");
     }
 
-    private static void checkChineseReverse(Path asset) throws Exception {
+    private static void checkChineseReverse(Path asset, boolean session) throws Exception {
         try (CandidateEngine dictionary = new CandidateEngine(new SequenceInputStream(Files.newInputStream(asset),
                      Files.newInputStream(asset.resolveSibling("northern-words.tsv"))),
                      Files.newInputStream(asset.resolveSibling("ngrams.tsv")), null, null, null,
@@ -306,7 +306,15 @@ public final class CandidateEngineTest {
                     "Handwriting IPA output preserves the selected lexical identity");
             check(dictionary.scoreHandwritingPrefix("织布", true) > 0,
                     "Successive glyphs can reach a Chinese gloss in phonetic handwriting");
-            check(dictionary.reverseChinese("chidongxi", Mode.PINYIN, Orthography.YE, "", false).isEmpty(),
+            List<Candidate> alias = dictionary.reverseChinese("chidongxi", Mode.PINYIN, Orthography.YE, "", false);
+            if (session) {
+                check(alias.size() == 1 && alias.get(0).lexemeIds.equals("han-tujia-85-f8914bb80cee28")
+                        && alias.get(0).consumed == "chidongxi".length() && alias.get(0).shortMeaning.equals("吃东西"),
+                        "Experimental alias uses the attested 吃食 ID, without partial roman matches");
+            } else {
+                check(alias.isEmpty(), "The legacy engine has no 吃东西 alias");
+            }
+            check(dictionary.reverseChinese("chidongxizzz", Mode.PINYIN, Orthography.YE, "", false).isEmpty(),
                     "A missing Chinese phrase is not translated by partial roman matches");
             check(dictionary.lookup("chi", Mode.HAN).stream().noneMatch(c -> c.chineseReverse),
                     "The standard lookup still runs with reverse matching off");

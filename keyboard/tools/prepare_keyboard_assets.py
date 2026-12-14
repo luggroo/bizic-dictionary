@@ -5,6 +5,7 @@ import re
 import shutil
 import unicodedata
 from pathlib import Path
+from session_glosses import annotated
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ROOT / "shared/bundle/Assets"
@@ -88,7 +89,7 @@ def project(shards):
     return output, audit, omitted_ids - retained_ids
 
 
-def asset_files(typing_only):
+def asset_files(typing_only, *, experimental=False):
     paths = {p.relative_to(SHARED).as_posix(): p for p in SHARED.rglob("*") if p.is_file()}
     paths.update({p.relative_to(ANDROID).as_posix(): p for p in ANDROID.rglob("*") if p.is_file()})
     for name in CONVERTER_FILES:
@@ -104,9 +105,12 @@ def asset_files(typing_only):
     projected, audit, removed_ids = project({name: paths[name].read_text()
                                              for name in (*WORD_FILES, "ipa-completions.tsv", "syllable_senses.tsv",
                                                           "gloss-pinyin.tsv")})
-    hosts = paths["verb-hosts.tsv"].read_text().splitlines()
-    verb_ids = [row.split("\t", 1)[0] for row in hosts if row.split("\t")[3] == "1"]
-    projected["gloss-pinyin.tsv"] += "".join(f"@verb\t{key}\n" for key in verb_ids).encode()
+    glosses = annotated(projected["gloss-pinyin.tsv"].decode(), paths["verb-hosts.tsv"].read_text(), experimental)
+    if experimental:
+        # POS comes from the reviewed source. Do not reintroduce filtered IDs.
+        glosses = "".join(line for line in glosses.splitlines(keepends=True)
+                          if not line.startswith("@pos/") or line[5:].split("\t", 1)[0] not in removed_ids)
+    projected["gloss-pinyin.tsv"] = glosses.encode()
     ngrams = paths["ngrams.tsv"].read_text().splitlines(keepends=True)
     projected["ngrams.tsv"] = "".join(
         line for line in ngrams if not removed_ids.intersection(
@@ -123,8 +127,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--typing-only", action="store_true")
+    parser.add_argument("--bizic-experiment", action="store_true")
     args = parser.parse_args()
-    files, _ = asset_files(args.typing_only)
+    files, _ = asset_files(args.typing_only, experimental=args.bizic_experiment)
     if args.output.exists():
         shutil.rmtree(args.output)
     for name, data in files.items():

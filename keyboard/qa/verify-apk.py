@@ -84,8 +84,8 @@ def verify_component_icons(apk, aapt, manifest, keyboard_only=False):
     print(f"{apk.name}: launcher and IME use their individual artwork")
 
 
-def verify(apk, typing_only, keyboard_only=False, reader=None, online=False):
-    expected, _ = asset_files(typing_only)
+def verify(apk, typing_only, keyboard_only=False, reader=None, online=False, experimental=False):
+    expected, _ = asset_files(typing_only, experimental=experimental)
     learning = {}
     if not keyboard_only:
         folder = reader or ROOT / 'build/platform-reader'
@@ -143,10 +143,11 @@ if __name__ == "__main__":
     parser.add_argument("--keyboard-only", action="store_true")
     parser.add_argument("--aapt", type=Path, help="Verify the offline manifest with Android Build Tools aapt")
     parser.add_argument("--reader", type=Path, help="Directory containing the exact learning.zip and pin used to build the APK")
+    parser.add_argument("--bizic-experiment", action="store_true", help="Check offline debug POS annotations")
     args = parser.parse_args()
     if args.aapt:
         manifest = verify_channel_manifest(args.apk, args.aapt, args.online, args.keyboard_only, args.typing_only)
         verify_component_icons(args.apk, args.aapt, manifest, args.keyboard_only)
         if args.keyboard_only and 'biz.tujia.ime.LearningActivity' in manifest:
             raise ValueError("Standalone keyboard unexpectedly registers the learning activity")
-    verify(args.apk, args.typing_only, args.keyboard_only, args.reader, args.online)
+    verify(args.apk, args.typing_only, args.keyboard_only, args.reader, args.online, args.bizic_experiment)
