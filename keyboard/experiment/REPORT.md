@@ -1,5 +1,7 @@
 # 独立土家语核心与 Rime 适配实验报告
 
+> 本文记录 [0d91b29](https://github.com/luggroo/bizic-dictionary/commit/0d91b2988f8dca7562a95b90dbeeb46a8d043e6e) 的第一轮结果。此后的[内存优化与功能取舍报告](memory/README.md)另测了两种索引、启动、尾延迟、安装和单词订正成本。下文的 225.19 MiB 为优化前的插件峰值。
+
 **建议近期保留 Android、Web 和 Swift 原引擎，先采用共享规则。** 原生插件能够完整转交本次测试的会话候选，特别适合需要多词 ID、部分标调和后缀链的桌面实验。普通用户继续用标准包。暂时没有足够的设备数据和首选质量收益支持替换移动端引擎。
 
 基线是 [PR #115 的 f099983](https://github.com/luggroo/bizic-dictionary/commit/f099983b639a8e76c949a78e26cb5890f6dad0cd)。[第一笔提交](https://github.com/luggroo/bizic-dictionary/commit/44a8c1d3a1389a6bd52e68d8d35473cd7751f8bf)将规则提取与标准包单列，便于独立审阅。其后才引入 Session、原生插件和各端开发开关。[架构与兼容性矩阵](README.md)列出数据来源、尚未迁移的部分、构建命令和回退步骤。

@@ -3,7 +3,8 @@
 
 // Link either the standard Lua plugin or the native module, never both.
 int main(int argc, char** argv) {
-    if (argc != 3) return 2;
+    const bool continuous = argc == 4 && std::string(argv[3]) == "--continuous";
+    if (argc != 3 && !continuous) return 2;
     auto start = Clock::now();
     auto api = rime_get_api();
     RIME_STRUCT(RimeTraits, t);
@@ -25,10 +26,13 @@ int main(int argc, char** argv) {
     auto session = api->create_session();
     if (!session) return 3;
     bool cold = true;
-    std::string schema, keys;
+    std::string schema, keys, active;
     while (std::cin >> schema >> keys) {
         api->clear_composition(session);
-        if (!api->select_schema(session, (prefix + schema.substr(5)).c_str())) return 4;
+        if (!continuous || schema != active) {
+            if (!api->select_schema(session, (prefix + schema.substr(5)).c_str())) return 4;
+            active = schema;
+        }
         if (cold) std::cerr << "ready_us " << micros(start) << '\n';
         Replay replay;
         auto send = [&](int k) {

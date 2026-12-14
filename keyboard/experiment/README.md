@@ -1,5 +1,7 @@
 # 独立土家语核心与 Rime 适配实验
 
+后续的[内存分项实验](memory/README.md)保留完整规则，给开发会话提供紧凑前缀表，并为 Linux 原生 Rime 增加可选的文件映射词库。
+
 基线为 [PR #115](https://github.com/luggroo/bizic-dictionary/pull/115) 的 [f099983](https://github.com/luggroo/bizic-dictionary/commit/f099983b639a8e76c949a78e26cb5890f6dad0cd)。本分支只做对照实验。默认 APK、站点与 Swift 包继续调用原引擎。实验使用同一份词库和 C++17 源码。详见[中文测试报告与决策](REPORT.md)。
 
 ## 最小复现
