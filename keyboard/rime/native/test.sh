@@ -25,9 +25,21 @@ patch:
     qwerty: "ngá gá"
 YAML
 (cd "$work" && rime_deployer --build "$user" "$data" "$user/build")
-"${CXX:-c++}" -std=c++17 -DBIZIC_EXPERIMENT=1 -Ishared/src rime/native/test.cc \
+flags=(-DBIZIC_EXPERIMENT=1)
+if [[ -f "$user/bizic-assets/bizic.idx" ]]; then flags+=(-DBIZIC_PACKED=1); fi
+"${CXX:-c++}" -std=c++17 "${flags[@]}" -Ishared/src rime/native/test.cc \
     -Wl,--no-as-needed -lrime "$work/librime-bizic.so" -o "$work/test"
 "$work/test" "$data" "$user"
-mv "$user/bizic-assets/words.tsv" "$work/"
+if [[ -e "$user/bizic-assets/bizic.idx" ]]; then
+    file="$user/bizic-assets/bizic.idx"
+    printf 'x' >>"$file"
+    "$work/test" "$data" "$user" missing 2>"$work/corrupt.log"
+    grep -q 'invalid Bizic index' "$work/corrupt.log"
+    mv "$file" "$work/"
+    expected='cannot open Bizic index'
+else
+    mv "$user/bizic-assets/words.tsv" "$work/"
+    expected='missing or empty words.tsv'
+fi
 "$work/test" "$data" "$user" missing 2>"$work/failure.log"
-grep -q 'missing or empty words.tsv' "$work/failure.log"
+grep -q "$expected" "$work/failure.log"

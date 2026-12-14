@@ -17,6 +17,9 @@ MANIFEST = SITE / 'keyboard/sync-manifest.json'
 CONVERTER_FILES = ('engine.js', 'rules.js', 'ui.css', 'ui.js')
 KEYBOARD_FILES = (
     'shared/include/tujia_core.h', 'shared/src/tujia_core.cpp', 'shared/src/lexicon.cpp', 'shared/src/lexicon.hpp',
+    'shared/src/handwords.hpp', 'shared/src/packed_index.hpp', 'shared/src/packed_entries.inc',
+    'shared/src/lexicon_packed.inc', 'shared/src/mapped_index.hpp',
+    'app/src/handwriting/java/biz/tujia/ime/IsmanticRecognizer.java',
     'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
     'shared/src/session_access.hpp', 'shared/src/session_index.hpp',
     'shared/src/session.cpp', 'shared/src/session.hpp', 'shared/include/tujia_session.h',

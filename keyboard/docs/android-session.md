@@ -29,6 +29,12 @@ python3 qa/verify-apk.py app/build/outputs/apk/handwriting/debug/app-handwriting
 - `Candidate` 保留原字段。额外的 `SessionInfo` 包含查询历史、来源、词性、方言、排序、词形边界、借词、声调和后缀信息。投影为 IPA 和手写追加候选时保留原始查询元数据。范围以传给核心的输入为坐标系，写回以当前编辑器锚点和 `consumed` 为准。旧拼写卡片合并多个义项后可能没有唯一 ID，保留空值。宾动组合按宾语、动词顺序携带真实 ID。
 - 离线实验仅向过滤后的 `gloss-pinyin.tsv` 加词性标签，原有词条过滤仍然生效。在线构建保留更新所需的既有词库和签名清单，词性标签可能缺失。两种构建共用原来的资源读取路径。
 
+## 手写识别内存实验
+
+打开同一 Debug 开关后，手写版将两份 ONNX 模型分片连续读入直接缓冲区，并关闭 ONNX Runtime 的 CPU 内存池。打字版不加载该模型。默认和 Release 继续使用原来的字节数组加载。只有首次写入笔迹时才创建识别器，笔画模板、候选处理和现有 Android 用户学习保持不变。
+
+[功能内存表和复现脚本](../experiment/memory/extras/README.md)分别测量手写、笔画模板、南北部 IPA 补全和会话学习。手写数据以未加载主词库的 Linux JVM 为基线，不计入下方词库 JNI 计时或桌面插件内存。
+
 ## 测量说明
 
 `BIZIC_BENCHMARK=1` 在独立宿主 JVM 里计时，逐键调用拼写补全和拼写加反查，包含 JNI 编解码。使用 14 个固定输入的全部前缀，预热 3 轮，再测 10 轮。按最邻近上秩计算 P50、P95、P99。该数字不包含图形绘制和编辑器交互。真机端可使用现有 `qa/measure-android.sh`，设备界面回归见 `device-test/run.sh`。

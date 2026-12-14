@@ -9,6 +9,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,10 +43,37 @@ final class IsmanticRecognizer implements AutoCloseable {
         try (OrtSession.SessionOptions options = new OrtSession.SessionOptions()) {
             options.setIntraOpNumThreads(1);
             options.setInterOpNumThreads(1);
-            session = environment.createSession(NativeCore.readAsset(model), options);
+            if (NativeCore.SESSION) {
+                // Debug experiment. Do not retain an ORT memory arena between drawings.
+                options.setCPUArenaAllocator(false);
+                session = environment.createSession(readDirect(model), options);
+            } else {
+                session = environment.createSession(NativeCore.readAsset(model), options);
+            }
         } catch (IOException | OrtException ex) {
             templates.close();
             throw new IOException("Unable to load Ismantic handwriting model", ex);
+        }
+    }
+
+    private static ByteBuffer readDirect(InputStream source) throws IOException {
+        // Two bundled shards total just under 16 MiB. A SequenceInputStream's
+        // available() only describes the current shard. Read through EOF.
+        try (InputStream input = source) {
+            ByteBuffer model = ByteBuffer.allocateDirect(16 * 1024 * 1024);
+            byte[] block = new byte[8192];
+            for (int n; (n = input.read(block)) != -1;) {
+                if (n > model.remaining()) {
+                    if (model.capacity() > Integer.MAX_VALUE / 2) throw new IOException("Handwriting model too large");
+                    ByteBuffer larger = ByteBuffer.allocateDirect(model.capacity() * 2);
+                    model.flip();
+                    larger.put(model);
+                    model = larger;
+                }
+                model.put(block, 0, n);
+            }
+            model.flip();
+            return model;
         }
     }
 

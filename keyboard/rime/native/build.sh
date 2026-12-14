@@ -12,8 +12,22 @@ if [[ $# -eq 2 ]]; then
 fi
 cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+flags=(-std=c++17 -DBIZIC_EXPERIMENT=1 -O2 -fPIC -Ishared/src)
+if [[ ${BIZIC_PACKED:-0} == 1 ]]; then flags+=(-DBIZIC_PACKED=1); fi
+compiler="${CXX:-c++}"
+"$compiler" "${flags[@]}" -c shared/src/lexicon.cpp -o "$tmp/lexicon.o"
 python3 -X utf8 rime/native/stage.py "$user" "${mixed[@]}"
-python3 -X utf8 tools/session_glosses.py "$user/bizic-assets/gloss-pinyin.tsv"
-"${CXX:-c++}" -std=c++17 -DBIZIC_EXPERIMENT=1 -O2 -fPIC -shared -Wl,-z,defs -Ishared/src \
-    rime/native/adapter.cc shared/src/lexicon.cpp shared/src/session.cpp \
-    -lrime -o "$out/librime-bizic.so"
+assets="$user/bizic-assets"
+python3 -X utf8 tools/session_glosses.py "$assets/gloss-pinyin.tsv"
+if [[ ${BIZIC_PACKED:-0} == 1 ]]; then
+    # stage.py exclusively creates bizic-assets in a fresh profile.
+    # Install only the compiled file. The TSV inputs stay in the build dir.
+    "$compiler" "${flags[@]}" experiment/memory/compile.cpp "$tmp/lexicon.o" -o "$tmp/compiler"
+    mv "$assets" "$tmp/source"
+    mkdir "$assets"
+    "$tmp/compiler" "$tmp/source" "$assets/bizic.idx"
+fi
+"$compiler" "${flags[@]}" -shared -Wl,-z,defs rime/native/adapter.cc "$tmp/lexicon.o" \
+    shared/src/session.cpp -lrime -o "$out/librime-bizic.so"

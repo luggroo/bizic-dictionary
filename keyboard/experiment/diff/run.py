@@ -20,7 +20,9 @@ CXX = os.getenv("CXX", "g++")
 TARGET = subprocess.check_output([CXX, "-dumpmachine"], text=True).strip()
 PLUGIN = Path(os.getenv("RIME_PLUGIN_DIR", f"/usr/lib/{TARGET}/rime-plugins"))
 DATA = Path(os.getenv("RIME_DATA_DIR", "/usr/share/rime-data"))
-ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
+# This four-way comparison always needs TSV for the pinned Lexicon.
+# memory/measure.py builds the mapped probe in a separate directory.
+ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", BIZIC_PACKED="0",
            LD_LIBRARY_PATH=os.pathsep.join(filter(None, [str(PLUGIN), os.getenv("LD_LIBRARY_PATH")])))
 
 

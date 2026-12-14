@@ -1,5 +1,8 @@
 #include "replay.hpp"
 #include "lexicon.hpp"
+#ifdef BIZIC_PACKED
+#include "mapped_index.hpp"
+#endif
 #include <algorithm>
 #include <fstream>
 #include <iterator>
@@ -42,6 +45,9 @@ static std::vector<Choice> query(const Lexicon& dict, const std::string& input,
 int main(int argc, char** argv) {
     if (argc != 3) return 2;
     auto start = Clock::now();
+#ifdef BIZIC_PACKED
+    Lexicon dict(mapIndex((std::string(argv[1]) + "/bizic.idx").c_str()));
+#else
     auto read = [&](const std::string& name) {
         std::ifstream f(std::string(argv[1]) + "/" + name + ".tsv");
         if (!f) throw std::runtime_error(name);
@@ -49,6 +55,7 @@ int main(int argc, char** argv) {
     };
     Lexicon dict(read("words") + read("northern-words"), read("ngrams"),
                  read("syllable_bigrams"), read("syllable_senses"), {}, read("gloss-pinyin"));
+#endif
     std::cerr << "ready_us " << micros(start) << '\n';
     std::string schema, keys;
     bool cold = true;

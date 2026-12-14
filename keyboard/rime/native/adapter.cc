@@ -1,4 +1,7 @@
 #include "candidate.hpp"
+#ifdef BIZIC_PACKED
+#include "mapped_index.hpp"
+#endif
 #include <rime/context.h>
 #include <rime/engine.h>
 #include <rime/key_event.h>
@@ -15,12 +18,15 @@
 namespace bizic {
 namespace {
 
+#ifndef BIZIC_PACKED
 std::string read(const rime::path& path) {
     std::ifstream file(path, std::ios::binary);
     if (!file || file.peek() == std::ifstream::traits_type::eof())
         throw std::runtime_error("missing or empty " + path.filename().string());
     return {std::istreambuf_iterator<char>(file), {}};
 }
+
+#endif
 
 class Translator final : public rime::Translator {
 public:
@@ -109,10 +115,14 @@ public:
         try {
             std::call_once(init_, [this] {
                 auto dir = rime::Service::instance().deployer().user_data_dir / "bizic-assets";
+#ifdef BIZIC_PACKED
+                words_ = std::make_shared<tujia::Lexicon>(tujia::mapIndex((dir / "bizic.idx").c_str()));
+#else
                 words_ = std::make_shared<tujia::Lexicon>(
                     read(dir / "words.tsv") + read(dir / "northern-words.tsv"),
                     read(dir / "ngrams.tsv"), read(dir / "syllable_bigrams.tsv"),
                     read(dir / "syllable_senses.tsv"), "", read(dir / "gloss-pinyin.tsv"));
+#endif
             });
             return new Translator(ticket, words_);
         } catch (const std::exception& e) {

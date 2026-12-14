@@ -1,6 +1,7 @@
 // Independent examples pinned to the checked-in dictionary, not derived
 // from the OV frame generator, learning counts or candidate display text.
 #include "session.hpp"
+#include "fixture.hpp"
 #include <algorithm>
 #include <cassert>
 #include <fstream>
@@ -124,7 +125,7 @@ int main(int argc, char** argv) {
     assert(argc == 2);
     const std::string dir = "shared/bundle/Assets/";
     auto words = read(dir + "words.tsv");
-    const Lexicon lexicon(words + read(dir + "northern-words.tsv"), read(dir + "ngrams.tsv"),
+    const TestLexicon lexicon(words + read(dir + "northern-words.tsv"), read(dir + "ngrams.tsv"),
                           read(dir + "syllable_bigrams.tsv"), read(dir + "syllable_senses.tsv"),
                           read(dir + "handwriting-readings.tsv"), read(argv[1]));
     Session s(lexicon), another(lexicon);
@@ -135,7 +136,7 @@ int main(int argc, char** argv) {
     for (auto& c : another.query({"xxqa"})) assert(c.source != "personal");
     // An installed subset may omit either member. A generated rule alone
     // must never serve the word missing from the active data.
-    const Lexicon subset(words.substr(0, words.find('\n', words.find('\n') + 1)));
+    const TestLexicon subset(words.substr(0, words.find('\n', words.find('\n') + 1)));
     Session narrow(subset);
     assert(narrow.query({"chirou", Mode::Pinyin, Output::Marked, Intent::Reverse}).empty());
     std::cout << "Session identity, morphology, learning, dialect and edit checks passed\n";
