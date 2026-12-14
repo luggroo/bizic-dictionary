@@ -25,6 +25,10 @@
   <string name="setup_personal_cleared">Personal dictionary cleared</string>
   <string name="setup_backspace">Backspace diagnostics</string>
   <string name="setup_backspace_continuous">This diagnostic build keeps the source, timing and request lengths of the last %1$d backspace actions in memory by default. It skips sensitive fields and never records text or touch coordinates in this report. Nothing is uploaded. Stop, copy or delete the report under Backspace diagnostics.</string>
+  <string name="setup_trace_copy">Copy backspace log</string>
+  <string name="setup_trace_empty">No backspace events yet.</string>
+  <string name="setup_trace_inactive">No log yet. Start recording in Backspace diagnostics.</string>
+  <string name="setup_trace_copied">Backspace log copied</string>
   <string name="setup_backspace_detail">Record for %1$d minutes. The last %2$d backspace actions stay in memory with their source, timing and request lengths. Sensitive fields are skipped. No text or touch coordinates. Return here to copy the report. Starting again clears it.</string>
   <string name="setup_backspace_summary">Touches %1$d · Callbacks %2$d · Requests %3$d\nTimes in ms, lengths in UTF-16 units. Requests do not measure actual text changes.</string>
   <string name="setup_trace_start">Start</string>

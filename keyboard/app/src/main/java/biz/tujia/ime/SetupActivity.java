@@ -185,7 +185,16 @@ public final class SetupActivity extends Activity {
         settingsContent = section(body, 0);
         settingsContent.setVisibility(View.GONE);
         settingsContent.addView(action(strings.getString(R.string.guide_start), false, v -> guide.start()));
-        LinearLayout editor = section(settingsContent, 24);
+        LinearLayout traceActions = new LinearLayout(this);
+        traceActions.setGravity(Gravity.CENTER_VERTICAL);
+        traceActions.addView(action(strings.getString(R.string.setup_backspace), false, v -> showBackspaces()),
+                new LinearLayout.LayoutParams(0, -2, 1));
+        Button copyTrace = action(strings.getString(R.string.setup_trace_copy), false, v -> copyBackspaces());
+        copyTrace.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        copyTrace.setPadding(dp(8), dp(4), 0, dp(4));
+        traceActions.addView(copyTrace, new LinearLayout.LayoutParams(0, -2, 1));
+        addSpaced(settingsContent, traceActions, 4);
+        LinearLayout editor = section(settingsContent, 8);
         trial = new EditText(this) {
             @Override public boolean onPrivateIMECommand(String action, Bundle data) {
                 if (KeyboardGuide.COMMAND.equals(action) && guide != null && data != null) {
@@ -259,7 +268,6 @@ public final class SetupActivity extends Activity {
             addSpaced(diagnostics, label(strings.getString(R.string.setup_backspace_continuous,
                     BackspaceTrace.LIMIT), SettingsText.NOTE, MUTED), 8);
         }
-        addSpaced(diagnostics, action(strings.getString(R.string.setup_backspace), false, v -> showBackspaces()), 8);
         if (BuildConfig.KEYBOARD_ONLY) addSpaced(diagnostics,
                 action(strings.getString(R.string.privacy_title), false,
                         v -> startActivity(new Intent(this, PrivacyActivity.class))), 8);
@@ -293,6 +301,25 @@ public final class SetupActivity extends Activity {
                 false, imeStateObserver);
     }
 
+    private String backspaceReport() {
+        BackspaceTrace trace = CrashReports.backspaces;
+        String events = trace.report();
+        if (events.isEmpty()) return "";
+        return strings.getString(R.string.setup_backspace_summary, trace.touches(), trace.callbacks(),
+                trace.requests()) + "\n" + events;
+    }
+
+    private void copyBackspaces() {
+        String report = backspaceReport();
+        if (report.isEmpty()) {
+            int message = CrashReports.backspaces.enabled() ? R.string.setup_trace_empty : R.string.setup_trace_inactive;
+            Toast.makeText(this, strings.getString(message), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String title = strings.getString(R.string.setup_backspace);
+        copyReport(title, title + " · Android " + Build.VERSION.RELEASE + "\n" + report, R.string.setup_trace_copied);
+    }
+
     private void showBackspaces() {
         BackspaceTrace trace = CrashReports.backspaces;
         boolean active = trace.enabled();
@@ -300,24 +327,20 @@ public final class SetupActivity extends Activity {
         String message = BuildConfig.DEFAULT_BACKSPACE_TRACE
                 ? strings.getString(R.string.setup_backspace_continuous, BackspaceTrace.LIMIT)
                 : strings.getString(R.string.setup_backspace_detail, BackspaceTrace.MINUTES, BackspaceTrace.LIMIT);
-        String events = trace.report();
-        String report = strings.getString(R.string.setup_backspace_summary, trace.touches(), trace.callbacks(),
-                trace.requests()) + "\n" + events;
+        String report = backspaceReport();
         AlertDialog.Builder dialog = new AlertDialog.Builder(this)
                 .setTitle(title)
-                .setMessage(events.isEmpty() ? message : message + "\n\n" + report)
+                .setMessage(report.isEmpty() ? message : message + "\n\n" + report)
                 .setPositiveButton(strings.getString(active ? R.string.setup_trace_stop : R.string.setup_trace_start),
                         (d, w) -> {
                             CrashReports.setBackspaceTracing(this, !active);
                             Toast.makeText(this, strings.getString(active ? R.string.setup_trace_stopped
                                     : R.string.setup_trace_started), Toast.LENGTH_SHORT).show();
                         });
-        if (events.isEmpty()) {
+        if (report.isEmpty()) {
             dialog.setNegativeButton(strings.getString(R.string.setup_close), null);
         } else {
-            dialog.setNegativeButton(strings.getString(R.string.setup_copy), (d, w) ->
-                    copyReport(title, title + " · Android " + Build.VERSION.RELEASE + "\n" + report,
-                            R.string.setup_trial_copied));
+            dialog.setNegativeButton(strings.getString(R.string.setup_copy), (d, w) -> copyBackspaces());
             dialog.setNeutralButton(strings.getString(R.string.setup_delete), (d, w) -> {
                 CrashReports.setBackspaceTracing(this, false);
                 trace.clear();

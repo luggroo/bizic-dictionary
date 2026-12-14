@@ -148,6 +148,7 @@ public final class KeyboardTest extends Instrumentation {
             if (suite.equals("all") || suite.equals("window")) new HostCompatibility(this, host).window();
             if (suite.equals("outputs")) testOutputButtons();
             if (suite.equals("live-output")) testLiveOutputSettings();
+            if (suite.equals("punctuation")) testPunctuation();
             if (suite.equals("chinese-input")) testChineseInputSettings();
             if (suite.equals("tone")) testDirectionalTones();
             if (suite.equals("compact")) testCompactControls();
@@ -1204,7 +1205,7 @@ public final class KeyboardTest extends Instrumentation {
                 if (!word.name.contains("土家族")) throw new AssertionError("Missing meaning: " + word.name);
                 tap(word.bounds.centerX(), word.bounds.centerY());
                 press("句号");
-                expected += form[1] + "。";
+                expected += form[1] + (form[0].equals("汉字谐音") ? "。" : ". ");
                 expectText(host.first, expected);
             }
             captureFrame("three-output-commits.png");
@@ -1233,6 +1234,52 @@ public final class KeyboardTest extends Instrumentation {
                 waitSelectedControl("手写");
             }
         } finally { setStyleFromLauncher(previous); }
+    }
+
+    private void testPunctuation() {
+        stage("Pinyin and Han punctuation, alternate marks, symbol keys and direct input");
+        newPredictionEditor();
+        press("叶氏拼音");
+        type("ma");
+        press("逗号");
+        expectText(host.first, "ma, ");
+        press("空格");
+        type("ga");
+        press("句号");
+        expectText(host.first, "ma, ga. ");
+        holdKey("逗号");
+        waitForNode("，", false);
+        expectText(host.first, "ma, ga. ");
+        press("，");
+        expectText(host.first, "ma, ga.，");
+        press("调号拼音");
+        type("ma");
+        press("句号");
+        expectText(host.first, "ma, ga.，ma. ");
+        press("字母或符号");
+        press("!");
+        expectText(host.first, "ma, ga.，ma.! ");
+        press("字母或符号");
+        press("汉字谐音");
+        runOnMainSync(() -> { host.first.setText("汉"); host.first.setSelection(1); });
+        press("逗号");
+        press("句号");
+        expectText(host.first, "汉，。");
+        holdKey("句号");
+        press(".");
+        expectText(host.first, "汉，。. ");
+        press("逗号");
+        expectText(host.first, "汉，。.，");
+        press("字母或符号");
+        press("？");
+        expectText(host.first, "汉，。.，？");
+        runOnMainSync(() -> host.nativeScenario(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD,
+                EditorInfo.IME_ACTION_DONE, false));
+        tapField(host.first);
+        waitForNode("英文直输", false);
+        press("句号");
+        press("逗号");
+        expectText(host.first, ".,");
     }
 
     private void testLiveOutputSettings() {
@@ -1279,7 +1326,7 @@ public final class KeyboardTest extends Instrumentation {
         press("句号");
         type("ga");
         pressCandidate("吃、咬，gaf", false);
-        String prefix = "麻麻爹诶及bifzixkar。gaf。";
+        String prefix = "麻麻爹诶及bifzixkar. gaf. ";
         press("句号");
         expectText(host.first, prefix);
 
@@ -1550,9 +1597,17 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "");
 
         openKeyboardSettings();
+        launcherControl(en ? "Copy backspace log" : "复制退格日志", false, true);
+        returnFromKeyboardSettings();
+        android.content.ClipboardManager clipboard = host.getSystemService(android.content.ClipboardManager.class);
+        android.content.ClipData clip = clipboard.getPrimaryClip();
+        String copied = clip == null ? "" : String.valueOf(clip.getItemAt(0).getText());
+        String summary = en ? "Touches 2 · Callbacks 1 · Requests 1" : "触摸 2 次 · 退格回调 1 次 · 删除请求 1 次";
+        if (!copied.contains(summary) || !copied.contains("#2 IPA TOUCH") || !copied.contains("request="))
+            throw new AssertionError("One-tap copy should include the latest gesture and request");
+        openKeyboardSettings();
         launcherControl(title, false, true);
         String report = launcherControl(en ? "Record for " : "开启后记录", true, false);
-        String summary = en ? "Touches 2 · Callbacks 1 · Requests 1" : "触摸 2 次 · 退格回调 1 次 · 删除请求 1 次";
         if (!report.contains(summary) || !report.contains("#1 IPA TOUCH") || !report.contains(" cancel")
                 || !report.contains("#2 IPA TOUCH") || !report.contains("request="))
             throw new AssertionError("Unexpected backspace report: " + report);

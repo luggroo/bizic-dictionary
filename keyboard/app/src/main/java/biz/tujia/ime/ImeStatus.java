@@ -43,7 +43,7 @@ final class ImeStatus {
             return context.getPackageManager().getServiceInfo(service, 0)
                     .loadLabel(context.getPackageManager()).toString();
         } catch (android.content.pm.PackageManager.NameNotFoundException missing) {
-            return context.getString(R.string.ime_name);
+            return context.getString(BuildConfig.KEYBOARD_ONLY ? R.string.standalone_keyboard_name : R.string.ime_name);
         }
     }
 

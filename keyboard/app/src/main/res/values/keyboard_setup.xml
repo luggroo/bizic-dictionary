@@ -25,6 +25,10 @@
   <string name="setup_personal_cleared">已清除个人词库</string>
   <string name="setup_backspace">退格诊断</string>
   <string name="setup_backspace_continuous">退格诊断版默认在本机内存保留最近 %1$d 组退格的来源、时间和请求长度。跳过敏感输入框，不记录正文或触摸坐标，不上传。可在「退格诊断」中停止、复制或删除记录。</string>
+  <string name="setup_trace_copy">复制退格日志</string>
+  <string name="setup_trace_empty">还没有退格记录</string>
+  <string name="setup_trace_inactive">暂无日志，请先在「退格诊断」中开始记录</string>
+  <string name="setup_trace_copied">已复制退格日志</string>
   <string name="setup_backspace_detail">开启后记录 %1$d 分钟，保留最近 %2$d 次退格的来源、时间和请求长度。仅存内存，跳过密码等敏感输入框，不含正文或触摸坐标。复现后回到这里复制日志。重新开始会清空记录。</string>
   <string name="setup_backspace_summary">触摸 %1$d 次 · 退格回调 %2$d 次 · 删除请求 %3$d 次\n时间单位为毫秒，长度按 UTF-16 计算。请求数不代表实际删字数。</string>
   <string name="setup_trace_start">开始记录</string>

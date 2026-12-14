@@ -55,6 +55,12 @@ def verify_channel_manifest(apk, aapt, online, keyboard_only, typing_only):
         raise ValueError(f"{apk.name} still registers the removed publication provider")
     if ("biz.tujia.ime.ContentUpdateJob" in tree) != online:
         raise ValueError("Update service is in the wrong channel")
+    if keyboard_only:
+        badging = subprocess.run([str(aapt), "dump", "badging", str(apk)],
+                                 check=True, capture_output=True, text=True).stdout
+        if ("application-label:'土家语输入法'" not in badging or
+                not re.search(r"^launchable-activity: name='biz\.tujia\.ime\.SetupActivity'\s+label='土家语输入法'", badging, re.M)):
+            raise ValueError("Standalone keyboard is missing its own app or launcher label")
     return tree
 
 
