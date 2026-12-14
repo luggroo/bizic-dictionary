@@ -1,0 +1,68 @@
+# category  dictionary_id  gloss  pinyin
+food w2059 肉 rou
+food w2139 鱼 yu
+food w2715 猪肉 zhurou
+food w2414 牛肉 niurou
+food w1895 鸡肉 jirou
+food w1960 羊肉 yangrou
+food w1986 鸭肉 yarou
+food w1889 鸡蛋 jidan
+food w130 蛋 dan
+food w616 豆腐 doufu
+food w2003 红薯 hongshu
+food w257 白菜 baicai
+food w1227 萝卜 luobo
+fruit w1737 苹果 pingguo
+fruit w341 水果 shuiguo
+peel w2462 香蕉 xiangjiao
+fruit w2245 桃子 taozi
+meal w2693 饭 fan
+meal w2104 米饭 mifan
+thing w2546 东西 dongxi
+drink w395 水 shui
+drink w1900 酒 jiu
+drink w2913 茶 cha
+drink w1474 奶 nai
+soup w823 汤 tang
+book w456 书 shu
+letter w2512 信 xin
+story w1678 故事 gushi
+screen w606 电视 dianshi
+film w607 电影 dianying
+text w2692 字 zi
+body w1019 手 shou
+body w957 脚 jiao
+body w776 脸 lian
+clothing w2068 衣服 yifu
+clothing w1167 裤子 kuzi
+clothing w970 袜子 wazi
+shoes w502 鞋 xie
+animal w828 狗 gou
+animal w2398 牛 niu
+animal w1459 马 ma
+animal w1878 鸡 ji
+animal w2694 猪 zhu
+animal w1951 羊 yang
+utensil w1833 碗 wan
+utensil w352 筷子 kuaizi
+item w2532 钥匙 yaoshi
+person w1421 人 ren
+child w309 孩子 haizi
+flower w1105 花 hua
+paper w454 纸 zhi
+grain w1529 米 mi
+# verb  dictionary_id  gloss  pinyin  allowed categories
+verb w684 吃 chi food,fruit,peel,meal
+verb w874 喝 he drink,soup,thing
+verb w1754 买 mai food,fruit,peel,meal,drink,book,screen,clothing,shoes,animal,utensil,flower,paper,grain
+verb w1411 卖 mai food,fruit,peel,meal,drink,book,screen,clothing,shoes,animal,utensil,flower,paper,grain
+verb w203 看 kan book,letter,screen,film,flower,person,child
+verb w2315 读 du book,letter,story
+verb w84 写 xie book,letter,story,text
+verb w510 穿 chuan clothing,shoes
+verb w2615 洗 xi clothing
+verb w2373 洗 xi body,fruit,utensil
+verb w88 喂 wei animal
+verb w1598 找 zhao person,child,item,book,animal
+verb w2619 拿 na item,book,letter,paper,utensil,clothing,shoes
+verb w2426 听 ting story
