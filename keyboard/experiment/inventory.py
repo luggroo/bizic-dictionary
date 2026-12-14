@@ -23,7 +23,7 @@ GROUPS = {
     "C API": [SRC + "tujia_core.cpp", "keyboard/shared/include/tujia_core.h",
               "keyboard/shared/include/tujia_session.h"],
     "TujiaIme": [JAVA + "TujiaIme.java"],
-    "Android bridge": [JAVA + f + ".java" for f in ("CandidateEngine", "NativeCore", "VerbEndings", "IpaKeyboard")]
+    "Android bridge": [JAVA + f + ".java" for f in ("CandidateEngine", "NativeCore", "VerbEndings", "IpaKeyboard", "UserDictionary")]
                       + ["keyboard/app/src/main/cpp/jni.cpp"],
     "Web": ["site/keyboard/" + f + ".js" for f in
             ("app", "candidate-ranking", "core-runtime", "ipa", "verb-endings", "chinese-input-settings")]

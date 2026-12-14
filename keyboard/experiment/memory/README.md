@@ -116,12 +116,13 @@
 
 ## 复现及回退
 
+本页的 4,364 组数据属于历史实验。当前使用[第二阶段的 4,895 组](../diff/PHASE2.md)，基线、探针和待测代码须使用同一版样本与方案。索引 v2 的格式、跨平台测试与回退见[单项记录](INDEX-V2.md)。
+
 使用 Linux、glibc、Git、Python 3.10+、GCC 14 和[原生插件所需的 librime、librime-lua 及数据](../../rime/native/README.md)。基准和待测代码均从本地仓库构建。保留 Git 历史，工作目录使用新路径。
 
 ```sh
 work=$(mktemp -d)
-git worktree add --detach "$work/reference" 0d91b2988f8dca7562a95b90dbeeb46a8d043e6e
-python3 -B "$work/reference/keyboard/experiment/diff/run.py" "$work/base"
+python3 -B keyboard/experiment/diff/run.py "$work/base"
 mem=keyboard/experiment/memory
 bash "$mem/check.sh"
 python3 -B "$mem/measure.py" "$work/base" "$work/test"
@@ -130,7 +131,6 @@ python3 -B "$mem/sections.py" "$work/test/mapped/user/bizic-assets/bizic.idx"
 g++ -std=c++17 -O2 -DBIZIC_EXPERIMENT=1 -DBIZIC_PACKED=1 -Ikeyboard/shared/src \
     "$mem/compile.cpp" keyboard/shared/src/lexicon.cpp -o "$work/compile-index"
 python3 -B "$mem/storage.py" "$work/base" "$work/test" "$work/compile-index"
-python3 -B keyboard/experiment/diff/run.py "$work/current"
 bash keyboard/rime/test.sh
 ```
 

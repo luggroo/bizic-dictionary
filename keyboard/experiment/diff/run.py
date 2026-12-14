@@ -11,7 +11,7 @@ import sys
 import time
 from zipfile import ZipFile
 
-from compare import cases, compare, inspect_pages, read_traces
+from compare import cases, compare, page_indices, read_traces
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -130,8 +130,7 @@ def run(work, tests, results, order):
     pages.mkdir()
     for name in order:
         traces, _ = read_traces(results, name, tests)
-        extra = inspect_pages(tests, traces)
-        keys = "".join(f"{t.schema} {t.key}\n" for t in extra)
+        keys = "".join(inputs[i] for i in page_indices(tests, traces))
         (pages / f"{name}.keys").write_text(keys)
         args = probe(work, name, pages) + ["--all"]
         with (pages / f"{name}.tsv").open("w") as out:

@@ -1,4 +1,4 @@
-"""Linux. Compare two builds against a trusted diff/run.py output at 0d91b29."""
+"""Linux. Compare TSV and mapped builds with a trusted current diff/run.py output."""
 import argparse
 import json
 from pathlib import Path
@@ -58,6 +58,7 @@ def replay(work, name, output, base, tests, passes):
         return schema, key, commit, pairs
 
     checkpoints = []
+    midpoint = None
     with subprocess.Popen(args, cwd=work, env=diff.ENV, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           text=True, stderr=subprocess.PIPE) as proc, trace.open("w") as out:
         try:
@@ -66,12 +67,16 @@ def replay(work, name, output, base, tests, passes):
                     proc.stdin.write(f"{test.schema} {test.key}\n")
                     proc.stdin.flush()
                     line = proc.stdout.readline()
-                    if not line or signature(line) != signature(want, reference=True):
-                        raise RuntimeError((output, iteration, n, want, line or proc.stderr.read()))
+                    if not line:
+                        raise RuntimeError((output, iteration, n, proc.stderr.read()))
+                    if signature(line) != signature(want, reference=True):
+                        raise RuntimeError((output, iteration, n, want, line))
                     if not iteration:
                         out.write(line)
                         if n == 0:
                             checkpoints.append(memory(proc.pid))
+                        elif n + 1 == len(tests) // 2:
+                            midpoint = memory(proc.pid)
                 checkpoints.append(memory(proc.pid))
         finally:
             proc.stdin.close()
@@ -83,7 +88,7 @@ def replay(work, name, output, base, tests, passes):
         if (output / file).read_bytes() != (base / "results" / file).read_bytes():
             raise RuntimeError(f"metadata mismatch in {output}")
     _, metrics = read_traces(output, name, tests)
-    return dict(metrics, first_and_passes_kib=checkpoints)
+    return dict(metrics, first_and_passes_kib=checkpoints, first_midpoint_kib=midpoint)
 
 
 def main():
@@ -91,25 +96,30 @@ def main():
     cli.add_argument("baseline", type=Path)
     cli.add_argument("work", type=Path)
     cli.add_argument("--reuse", action="store_true", help="reuse the built binaries in work")
+    cli.add_argument("--mapped-only", action="store_true",
+                     help="reuse the baseline TSV traces and only measure mapped native and Session")
     cli.add_argument("--output", default="measurements")
     cli.add_argument("--rounds", type=int, default=3)
     cli.add_argument("--passes", type=int, default=3, help="passes in the last round for each engine")
     args = cli.parse_args()
+    if args.rounds < 1 or args.passes < 1:
+        cli.error("rounds and passes must be positive")
     base = args.baseline.resolve()
     root = args.work.resolve()
     tests = cases(2048)
     if (base / "results/keys.txt").read_text() != "".join(f"{t.schema} {t.key}\n" for t in tests):
         raise ValueError("Run the unmodified reference with default sample count")
+    variants = ("mapped",) if args.mapped_only else ("portable", "mapped")
     if not args.reuse:
-        builds = {v: build(root / v, base, v == "mapped") for v in ("portable", "mapped")}
+        builds = {v: build(root / v, base, v == "mapped") for v in variants}
         (root / "build.json").write_text(json.dumps(builds))
     folder = root / args.output
     folder.mkdir()
     data = []
-    jobs = [("base", base, "lua")]
-    for mode in ("base", "portable", "mapped"):
-        for engine in ("native", "session"):
-            jobs.append((mode, base if mode == "base" else root / mode, engine))
+    jobs = []
+    if not args.mapped_only:
+        jobs.extend(("base", base, engine) for engine in ("lua", "native", "session"))
+    jobs.extend((mode, root / mode, engine) for mode in variants for engine in ("native", "session"))
     for i in range(1, args.rounds + 1):
         for mode, work, engine in jobs if i % 2 else reversed(jobs):
             item = f"{mode}-{engine}"

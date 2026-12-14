@@ -205,7 +205,7 @@ public final class KeyboardTest extends Instrumentation {
         } finally { shot.recycle(); }
     }
 
-    private void testPhysicalIpa() {
+    private void testPhysicalIpa() throws java.io.IOException {
         stage("Session IPA hardware input, caret movement, undo and touch boundaries");
         runOnMainSync(() -> host.nativeScenario(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE,
                 EditorInfo.IME_ACTION_NONE | EditorInfo.IME_FLAG_NO_ENTER_ACTION, true));
@@ -239,6 +239,40 @@ public final class KeyboardTest extends Instrumentation {
         waitForNode("输入音标查看候选", false);
         sendKeyDownUpSync(KeyEvent.KEYCODE_N);
         expectText(host.first, "nŋa³nɡ");
+
+        // Replay the same raw-key traces as JNI, WASM, Swift and Rime through
+        // Android dispatch. Keep the entire editor history to catch accidental
+        // rewriting across committed tokens and across editor changes.
+        tapField(host.second);
+        waitSelectedControl("音标");
+        int count = 0;
+        StringBuilder expected = new StringBuilder();
+        try (java.io.BufferedReader rows = new java.io.BufferedReader(new java.io.InputStreamReader(
+                getTargetContext().getAssets().open("ipa-typing.tsv"), "UTF-8"))) {
+            String row;
+            while ((row = rows.readLine()) != null) {
+                String[] fields = row.split("\t");
+                stage("Physical IPA " + (++count) + " " + fields[0] + " → " + fields[1]);
+                if (expected.length() != 0) {
+                    sendKeyDownUpSync(KeyEvent.KEYCODE_SPACE);
+                    expected.append(' ');
+                }
+                for (char c : fields[0].toCharArray()) {
+                    switch (c) {
+                        case '<': sendKeyDownUpSync(KeyEvent.KEYCODE_DEL); break;
+                        case '>': sendKeyDownUpSync(KeyEvent.KEYCODE_TAB); break;
+                        case '[': sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_UP); break;
+                        case ']': sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_DOWN); break;
+                        default: sendStringSync(String.valueOf(c));
+                    }
+                }
+                expected.append(fields[1]);
+                expectText(host.second, expected.toString());
+            }
+        }
+        if (count < 42) throw new AssertionError("Missing IPA typing traces");
+        expectText(host.first, "nŋa³nɡ");
+        captureFrame("ipa-physical-traces.png");
     }
 
     private void testIpaInput() {

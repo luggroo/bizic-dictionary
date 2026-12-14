@@ -13,20 +13,35 @@
 
 ## 已取得的运行证据
 
-“引擎”指测试进程通过真实 librime API 组字、选词、提交。“客户端”另需确认输入法进程实际接受该方案。“编辑器”要求输入焦点在独立程序且能读回上屏文本。下面列出具体检出记录，后续提交应重新运行对应检查。
+“引擎”指测试进程通过真实 librime API 组字、选词、提交。“客户端”另需确认输入法进程实际接受该方案。“编辑器”要求输入焦点在独立的编辑控件且能读回上屏文本，须注明控件类型和送键方式。下面列出具体检出记录，后续提交应重新运行对应检查。
 
 | 平台与加载方式 | 构建 | 引擎 | 客户端 | 编辑器 |
 | --- | --- | --- | --- | --- |
 | Debian 13 x86_64，1.13.1 独立 .so，映射 | 通过 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
 | Debian 13 x86_64，1.13.1 标准包 | 已生成 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
 | Ubuntu 24.04 x86_64，1.18.0 自动发现 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076949) | 此测试未覆盖 | 此测试未覆盖 |
+| Windows x64，0.17.4 原包中的 1.13.1，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413093/job/152034106143) | 原装服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
+| Windows x64，上游 1.18.0 原版，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413093/job/152034106143) | 此测试未覆盖 | 此测试未覆盖 |
 | Windows x64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076603) | 小狼毫 0.17.4 服务端，通过 | 未验证 |
 | Windows x64，1.18.0 显式加载独立 DLL | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076676) | 官方客户端无此导出配置 | 未验证 |
 | Windows ARM64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076720) | 未验证 | 未验证 |
 
 Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，IPA 方案回读 4 行，结果含 Tab 选词、音节化辅音带调和退格修改。另用 TSV 加载时，高负载下首行有一次读到 `yě gám`，多出下一个词的首字母 `m`。降低负载后通过。尚未排除首屏按键延迟，不能据此承诺高负载下的连续输入稳定性。
 
-最初一轮 `1757d2b` 在 Windows 三种配置均部署了 22,445,602 字节的映射索引。142 项固定用例、26 个字母菜单、40 个快捷码、21 个已撤销别名、71 次带前文选词、480 个宾动串和 418 个后缀串通过。宾动首选命中 457/480。显式 DLL 构建出现 LNK4197 重复导出警告。合并方式能避免加宽 DLL 导出范围。第二轮 `efe0f04` 增加 42 项 IPA 拼写与编辑、1,600 项分隔组合、1,000 项调值序列，进入此轮测试的版本包含音节化辅音连调修复，旧轮结果不包含这 2,642 项。表中的 Windows 三种配置及 Ubuntu 均已通过第二轮测试。
+最初一轮 `1757d2b` 在 Windows 三种配置均部署了 22,445,602 字节的映射索引。142 项固定用例、26 个字母菜单、40 个快捷码、21 个已撤销别名、71 次带前文选词、480 个宾动串和 418 个后缀串通过。宾动首选命中 457/480。显式 DLL 构建出现 LNK4197 重复导出警告。合并方式能避免加宽 DLL 导出范围。第二轮 `efe0f04` 增加 42 项 IPA 拼写与编辑、1,600 项分隔组合、1,000 项调值序列，进入此轮测试的版本包含音节化辅音连调修复，旧轮结果不包含这 2,642 项。Windows 的三种原生配置及 Ubuntu 均已通过第二轮测试。
+
+### Windows 输入证据
+
+`d8d6154` 的 [Windows 标准包对照](../windows/official.py) 用两份原版 DLL 分别回放，均通过上述固定用例和 2,642 串新增 IPA 输入。480 个宾动串全部覆盖，458 个首选命中。418 个后缀串均通过。原装小狼毫 0.17.4 服务端收到 3 串常规输入和 94 串 IPA 输入，全部核对提交文本，候选截图包括[买肉、卖肉](../../experiment/phase2/weasel-0174-lua-mairou.png)和[IPA 选词](../../experiment/phase2/weasel-0174-lua-ipa.png)。
+
+另由[一次性测试进程](../windows/imm.py)创建有焦点的 Win32 EDIT 控件和专用输入上下文，调用原版 `weaselx64.ime` 的 `ImeSelect`、`ImeSetActiveContext`、`ImeProcessKey`。从控件逐次读取上屏字符串与预期对比，测试代码不向控件直接写入文本。
+
+| 方案 | EDIT 验证通过的键串 | 最后一项回读截图 |
+| --- | --- | --- |
+| 标准包 | `mairou`、`gaf-bo-la`、`ngaf` | [ngá](../../experiment/phase2/weasel-0174-lua-edit.png) |
+| 标准包 IPA | `nga35n` 加 Tab、`m:35`、`ng:55`、`Cih21`、`kha~35`、`tjha55nga24` 退格后改为 `5` | [tɕʰa⁵⁵ŋa²⁵](../../experiment/phase2/weasel-0174-lua-ipa-edit.png) |
+
+这些证据限于此次隔离测试的 IMM 客户端和 EDIT 控件。未安装输入法，未向整个桌面发送按键，也未验证系统输入法切换、TSF 或其他应用。
 
 `efe0f04` 的隔离小狼毫服务端接收了 3 串常规输入和 52 串 IPA 输入，全部核对提交文本。可检查[原生组合候选窗](../../experiment/phase2/weasel-0174-merged-mairou.png)以及[原生 IPA 选词窗](../../experiment/phase2/weasel-0174-merged-ipa.png)。这是服务端候选窗截图，不能证明编辑器已接收文本。
 
@@ -81,7 +96,7 @@ Windows 推荐先验证合并构建。使用与上游相同的 MSVC 运行库和
 * **小狼毫** [0.17.4](https://github.com/rime/weasel/blob/0.17.4/RimeWithWeasel/RimeWithWeasel.cpp) 与 [master fc26b97](https://github.com/rime/weasel/blob/fc26b97b35d44a3bc425119378e4297b37a280ed/RimeWithWeasel/RimeWithWeasel.cpp) 的服务端调用 `initialize(NULL)`。版本由构建时实际使用的 DLL 决定。核对官方安装包校验值，提取出的两个 `rime.dll` 分别为 x64、x86，均含 1.13.1 和 `lua_translator`。检查官方 x64 版本及 librime 1.18.0 MSVC x64 的 PE 导出表，二者都导出 `RimeRegisterModule`，但均缺少适配器所需的 `Segment::GetSelectedCandidate`、`ConfigMap::begin/end`。仅向词库目录放一个 DLL 无法解决加载和符号问题。
 * **Windows ARM64** 上游提供原生依赖，可用 ARM64 MSVC 和独立运行器测试合并库。0.17.4 中的 ARM64 输入法组件不能证明服务端使用 ARM64 原生引擎。不能在 x64 进程中加载 arm64 DLL。
 
-[WeaselServer 客户端测试](weasel.py) 只在一次性 GitHub 托管 Windows 虚拟机运行。先拒绝已有服务或配置，再从校验过的安装包解出 x64 服务端和 UI 依赖。每种构建使用单独目录、空白用户配置和一份 DLL。通过[公开源码定义的 IPC](https://github.com/rime/weasel/blob/0.17.4/include/WeaselIPC.h) 检查会话、当前方案、组字和提交，尝试捕获本进程的候选窗。IPC 提交只能证明服务端处理了按键。验证真实编辑器仍需检查 TSF/IME 注册、应用焦点、字符上屏和光标。
+[WeaselServer 客户端测试](weasel.py) 只在一次性 GitHub 托管 Windows 虚拟机运行。先拒绝已有服务或配置，再从校验过的安装包解出 x64 服务端和 UI 依赖。每种构建使用单独目录、空白用户配置和一份 DLL。通过[公开源码定义的 IPC](https://github.com/rime/weasel/blob/0.17.4/include/WeaselIPC.h) 检查会话、当前方案、组字和提交，尝试捕获本进程的候选窗。IPC 提交只能证明服务端处理了按键。EDIT 回读另由 IMM 客户端执行。遇到运行器不提供输入上下文等情况会输出警告并明确标为仅 IPC，此时即使作业成功也不能记作 EDIT 通过。
 
 ## 回退
 

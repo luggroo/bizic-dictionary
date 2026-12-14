@@ -43,8 +43,10 @@ def measure(work, profile, compiler, rounds):
             subprocess.run([sys.executable, "-B", rime / "build.py"], env=dict(os.environ, BIZIC_OUT=str(work)),
                            check=True, stdout=sys.stderr)
         lua = (work if revision == 1 else profile) / "lua"
-        for label, files in (("tsv", assets.glob("*.tsv")), ("mapped", [index]), ("lua", lua.glob("*.lua"))):
-            zip_data(work / f"{label}{revision}.zip", {p.name: p for p in files}, revision)
+        for label, files in (("tsv", assets.glob("*.tsv")), ("mapped", [index]), ("lua", lua.glob("bizic_idx_*.lua"))):
+            members = {p.name: p for p in files}
+            assert len(members) == {"tsv": 6, "mapped": 1, "lua": 24}[label], (label, members.keys())
+            zip_data(work / f"{label}{revision}.zip", members, revision)
     # This uses the repository's Android ZIP delta format as a comparison
     # tool only. No Rime client is assumed to install that format.
     with redirect_stdout(sys.stderr):

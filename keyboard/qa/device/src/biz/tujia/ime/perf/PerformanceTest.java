@@ -229,7 +229,11 @@ public final class PerformanceTest extends Instrumentation {
 
     private void selectHan(Rect mode) {
         tap(mode);
-        if (find("更多") != null) {
+        if (find("设置") != null) {
+            tap(await("设置", true));
+            tap(await("汉字谐音", true));
+            await("汉字谐音", false);
+        } else if (find("更多") != null) {
             tap(await("更多", true));
             tap(await("汉字记音", true));
         }
@@ -353,10 +357,19 @@ public final class PerformanceTest extends Instrumentation {
             }
         }
         if (root == null) return null;
-        for (AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByText(label)) {
+        // The northern dictionary adds senses to the same action. Require
+        // both original meanings, the exact output and the actual editor commit.
+        boolean eat = label.equals("吃、咬，架");
+        for (AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByText(eat ? "，架" : label)) {
             try {
                 if (!n.refresh() || !n.isVisibleToUser()) continue;
-                if (!label.equals(String.valueOf(n.getContentDescription())) && !label.equals(String.valueOf(n.getText()))) continue;
+                String description = String.valueOf(n.getContentDescription());
+                if (eat) {
+                    if (!description.endsWith("，架")) continue;
+                    java.util.List<String> senses = java.util.Arrays.asList(
+                            description.substring(0, description.length() - 2).split("[、；]"));
+                    if (!senses.contains("吃") || !senses.contains("咬")) continue;
+                } else if (!label.equals(description) && !label.equals(String.valueOf(n.getText()))) continue;
                 Rect bounds = new Rect();
                 n.getBoundsInScreen(bounds);
                 if (!bounds.isEmpty()) return bounds;

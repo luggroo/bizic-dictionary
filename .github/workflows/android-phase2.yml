@@ -9,6 +9,8 @@ on:
       - 'keyboard/rime/ipa-typing.tsv'
       - 'keyboard/device-test/**'
       - 'keyboard/qa/session-emulator.sh'
+      - 'keyboard/qa/device/**'
+      - 'keyboard/qa/measure-android.sh'
       - 'keyboard/qa/verify-apk.py'
       - '.github/workflows/android-phase2.yml'
 

@@ -1,0 +1,753 @@
+{
+  "legacy": "f099983b639a8e76c949a78e26cb5890f6dad0cd",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cases": 4895,
+  "input_sha256": "052471ed322bcfb5e26152c915b2caa5085380b164d12400c5c164f566e6bd94",
+  "details_sha256": "21c122227bf04162de8206c92ce20827bcfca262ed465725d88cf15b5c3c27bc",
+  "size_bytes": {
+    "legacy": 483104,
+    "session": 875704,
+    "native": 33584,
+    "lua": 33584,
+    "librime-bizic.so": 1137712,
+    "Bizic-Desktop-0.1.5.zip": 1927752,
+    "Bizic-iOS-0.1.5.zip": 1927580,
+    "gloss-pinyin.tsv": 537864,
+    "ngrams.tsv": 29235,
+    "northern-words.tsv": 4598570,
+    "syllable_bigrams.tsv": 21331,
+    "syllable_senses.tsv": 419,
+    "words.tsv": 2179011
+  },
+  "quality": {
+    "scores": {
+      "legacy": {
+        "pr115": {
+          "total": 99,
+          "top1": 16,
+          "top6": 18,
+          "covered": 18,
+          "selected": 16,
+          "pr_check": 12,
+          "unsupported": 27
+        },
+        "ov": {
+          "total": 480,
+          "top1": 68,
+          "top6": 80,
+          "covered": 57,
+          "selected": 68,
+          "all_pages": 59,
+          "any_page": 80
+        },
+        "baseline": {
+          "total": 60
+        },
+        "manual": {
+          "total": 18,
+          "top1": 9,
+          "top6": 10,
+          "covered": 10,
+          "selected": 9,
+          "unsupported": 3,
+          "all_pages": 11,
+          "any_page": 11
+        },
+        "ye": {
+          "total": 2048,
+          "top1": 1999,
+          "top6": 2045,
+          "covered": 2045,
+          "selected": 1999,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "plain": {
+          "total": 2048,
+          "top1": 1260,
+          "top6": 1726,
+          "covered": 1726,
+          "selected": 1260,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "pr118": {
+          "total": 142,
+          "top1": 16,
+          "top6": 18,
+          "covered": 18,
+          "selected": 16,
+          "pr_check": 12,
+          "unsupported": 70
+        }
+      },
+      "session": {
+        "pr115": {
+          "total": 99,
+          "top1": 82,
+          "top6": 82,
+          "covered": 82,
+          "selected": 87,
+          "pr_check": 87
+        },
+        "ov": {
+          "total": 480,
+          "top1": 457,
+          "top6": 475,
+          "covered": 475,
+          "selected": 457,
+          "all_pages": 480,
+          "any_page": 480
+        },
+        "baseline": {
+          "total": 60
+        },
+        "manual": {
+          "total": 18,
+          "top1": 18,
+          "top6": 18,
+          "covered": 18,
+          "selected": 18,
+          "all_pages": 18,
+          "any_page": 18
+        },
+        "ye": {
+          "total": 2048,
+          "top1": 2048,
+          "top6": 2048,
+          "covered": 2048,
+          "selected": 2048,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "plain": {
+          "total": 2048,
+          "top1": 1259,
+          "top6": 2039,
+          "covered": 2039,
+          "selected": 1259,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "pr118": {
+          "total": 142,
+          "top1": 122,
+          "top6": 137,
+          "covered": 137,
+          "selected": 142,
+          "pr_check": 142
+        }
+      },
+      "lua": {
+        "pr115": {
+          "total": 99,
+          "top1": 82,
+          "top6": 82,
+          "covered": 82,
+          "selected": 87,
+          "pr_check": 87
+        },
+        "ov": {
+          "total": 480,
+          "top1": 458,
+          "top6": 477,
+          "covered": 477,
+          "selected": 458,
+          "all_pages": 480,
+          "any_page": 480
+        },
+        "baseline": {
+          "total": 60
+        },
+        "manual": {
+          "total": 18,
+          "top1": 14,
+          "top6": 14,
+          "covered": 14,
+          "selected": 14,
+          "all_pages": 14,
+          "any_page": 14
+        },
+        "ye": {
+          "total": 2048,
+          "top1": 2029,
+          "top6": 2048,
+          "covered": 2048,
+          "selected": 2029,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "plain": {
+          "total": 2048,
+          "top1": 1243,
+          "top6": 2043,
+          "covered": 2043,
+          "selected": 1243,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "pr118": {
+          "total": 142,
+          "top1": 122,
+          "top6": 137,
+          "covered": 137,
+          "selected": 142,
+          "pr_check": 142
+        }
+      },
+      "native": {
+        "pr115": {
+          "total": 99,
+          "top1": 82,
+          "top6": 82,
+          "covered": 82,
+          "selected": 87,
+          "pr_check": 87
+        },
+        "ov": {
+          "total": 480,
+          "top1": 457,
+          "top6": 475,
+          "covered": 475,
+          "selected": 457,
+          "all_pages": 480,
+          "any_page": 480
+        },
+        "baseline": {
+          "total": 60
+        },
+        "manual": {
+          "total": 18,
+          "top1": 18,
+          "top6": 18,
+          "covered": 18,
+          "selected": 18,
+          "all_pages": 18,
+          "any_page": 18
+        },
+        "ye": {
+          "total": 2048,
+          "top1": 2048,
+          "top6": 2048,
+          "covered": 2048,
+          "selected": 2048,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "plain": {
+          "total": 2048,
+          "top1": 1259,
+          "top6": 2039,
+          "covered": 2039,
+          "selected": 1259,
+          "all_pages": 2048,
+          "any_page": 2048
+        },
+        "pr118": {
+          "total": 142,
+          "top1": 122,
+          "top6": 137,
+          "covered": 137,
+          "selected": 142,
+          "pr_check": 142
+        }
+      }
+    },
+    "changes": {
+      "legacy-session": {
+        "unverified": 3872,
+        "improved": 916,
+        "same": 6,
+        "unsupported": 100,
+        "regressed": 1
+      },
+      "legacy-lua": {
+        "unverified": 3785,
+        "improved": 934,
+        "same": 6,
+        "unsupported": 100,
+        "regressed": 70
+      },
+      "legacy-native": {
+        "unverified": 3872,
+        "improved": 916,
+        "same": 6,
+        "unsupported": 100,
+        "regressed": 1
+      },
+      "session-lua": {
+        "unverified": 2439,
+        "same": 2312,
+        "improved": 56,
+        "regressed": 88
+      },
+      "session-native": {
+        "same": 4895
+      },
+      "lua-native": {
+        "unverified": 2439,
+        "same": 2312,
+        "regressed": 56,
+        "improved": 88
+      }
+    },
+    "historic_changes": {
+      "legacy-session": {
+        "unverified": 3861,
+        "improved": 856,
+        "same": 5,
+        "unsupported": 30,
+        "regressed": 1
+      },
+      "legacy-lua": {
+        "unverified": 3774,
+        "improved": 874,
+        "same": 5,
+        "unsupported": 30,
+        "regressed": 70
+      },
+      "legacy-native": {
+        "unverified": 3861,
+        "improved": 856,
+        "same": 5,
+        "unsupported": 30,
+        "regressed": 1
+      },
+      "session-lua": {
+        "unverified": 2420,
+        "same": 2189,
+        "improved": 56,
+        "regressed": 88
+      },
+      "session-native": {
+        "same": 4753
+      },
+      "lua-native": {
+        "unverified": 2420,
+        "same": 2189,
+        "regressed": 56,
+        "improved": 88
+      }
+    },
+    "plain_regressions": [
+      [
+        "wo",
+        "stedt-rn-288979",
+        2
+      ]
+    ],
+    "metadata": {
+      "cases": 18,
+      "candidates": 389,
+      "differences": []
+    }
+  },
+  "measurements": [
+    {
+      "round": 1,
+      "metrics": {
+        "legacy": {
+          "keys": 32924,
+          "p50_us": 208.962,
+          "p95_us": 673.213,
+          "p99_us": 903.878,
+          "ready_us": 2039500.0,
+          "first_us": 2042950.0,
+          "peak_kib": 225536.0
+        },
+        "session": {
+          "keys": 32924,
+          "p50_us": 35.868,
+          "p95_us": 410.239,
+          "p99_us": 1145.81,
+          "ready_us": 1620680.0,
+          "first_us": 1624900.0,
+          "peak_kib": 150908.0
+        },
+        "lua": {
+          "keys": 32924,
+          "p50_us": 149.663,
+          "p95_us": 284.801,
+          "p99_us": 451.93,
+          "ready_us": 5064.36,
+          "first_us": 7523.18,
+          "peak_kib": 18416.0
+        },
+        "native": {
+          "keys": 32924,
+          "p50_us": 55.806,
+          "p95_us": 493.135,
+          "p99_us": 1091.01,
+          "ready_us": 1239910.0,
+          "first_us": 1240070.0,
+          "peak_kib": 154968.0
+        }
+      },
+      "memory_kib": {
+        "legacy": {
+          "1": {
+            "Rss": 218560,
+            "Pss": 217331,
+            "Pss_File": 743,
+            "Private_Dirty": 216952,
+            "VmHWM": 225536
+          },
+          "2447": {
+            "Rss": 218560,
+            "Pss": 217261,
+            "Pss_File": 673,
+            "Private_Dirty": 216952,
+            "VmHWM": 225536
+          },
+          "4895": {
+            "Rss": 218560,
+            "Pss": 217260,
+            "Pss_File": 672,
+            "Private_Dirty": 216952,
+            "VmHWM": 225536
+          }
+        },
+        "session": {
+          "1": {
+            "Rss": 144004,
+            "Pss": 142774,
+            "Pss_File": 978,
+            "Private_Dirty": 142392,
+            "VmHWM": 150908
+          },
+          "2447": {
+            "Rss": 144004,
+            "Pss": 142907,
+            "Pss_File": 1111,
+            "Private_Dirty": 142392,
+            "VmHWM": 150908
+          },
+          "4895": {
+            "Rss": 144004,
+            "Pss": 142786,
+            "Pss_File": 990,
+            "Private_Dirty": 142392,
+            "VmHWM": 150908
+          }
+        },
+        "native": {
+          "1": {
+            "Rss": 148160,
+            "Pss": 146998,
+            "Pss_File": 4766,
+            "Private_Dirty": 143088,
+            "VmHWM": 154968
+          },
+          "2447": {
+            "Rss": 148224,
+            "Pss": 147057,
+            "Pss_File": 4825,
+            "Private_Dirty": 143088,
+            "VmHWM": 154968
+          },
+          "4895": {
+            "Rss": 148224,
+            "Pss": 147057,
+            "Pss_File": 4825,
+            "Private_Dirty": 143088,
+            "VmHWM": 154968
+          }
+        },
+        "lua": {
+          "1": {
+            "Rss": 8308,
+            "Pss": 7131,
+            "Pss_File": 5335,
+            "Private_Dirty": 1820,
+            "VmHWM": 8308
+          },
+          "2447": {
+            "Rss": 18104,
+            "Pss": 16927,
+            "Pss_File": 5335,
+            "Private_Dirty": 11616,
+            "VmHWM": 18104
+          },
+          "4895": {
+            "Rss": 18416,
+            "Pss": 17239,
+            "Pss_File": 5335,
+            "Private_Dirty": 11928,
+            "VmHWM": 18416
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "metrics": {
+        "legacy": {
+          "keys": 32924,
+          "p50_us": 214.371,
+          "p95_us": 694.924,
+          "p99_us": 1185.38,
+          "ready_us": 2148600.0,
+          "first_us": 2152000.0,
+          "peak_kib": 225540.0
+        },
+        "session": {
+          "keys": 32924,
+          "p50_us": 35.624,
+          "p95_us": 400.832,
+          "p99_us": 975.227,
+          "ready_us": 1314300.0,
+          "first_us": 1317890.0,
+          "peak_kib": 150800.0
+        },
+        "lua": {
+          "keys": 32924,
+          "p50_us": 154.804,
+          "p95_us": 293.968,
+          "p99_us": 483.196,
+          "ready_us": 8919.1,
+          "first_us": 10997.1,
+          "peak_kib": 18388.0
+        },
+        "native": {
+          "keys": 32924,
+          "p50_us": 58.185,
+          "p95_us": 507.526,
+          "p99_us": 1150.24,
+          "ready_us": 1459140.0,
+          "first_us": 1459400.0,
+          "peak_kib": 155228.0
+        }
+      },
+      "memory_kib": {
+        "session": {
+          "1": {
+            "Rss": 144004,
+            "Pss": 142573,
+            "Pss_File": 777,
+            "Private_Dirty": 142392,
+            "VmHWM": 150800
+          },
+          "2447": {
+            "Rss": 144004,
+            "Pss": 142734,
+            "Pss_File": 938,
+            "Private_Dirty": 142392,
+            "VmHWM": 150800
+          },
+          "4895": {
+            "Rss": 144008,
+            "Pss": 142738,
+            "Pss_File": 938,
+            "Private_Dirty": 142396,
+            "VmHWM": 150800
+          }
+        },
+        "native": {
+          "1": {
+            "Rss": 148308,
+            "Pss": 146888,
+            "Pss_File": 4640,
+            "Private_Dirty": 143104,
+            "VmHWM": 155228
+          },
+          "2447": {
+            "Rss": 148372,
+            "Pss": 146948,
+            "Pss_File": 4700,
+            "Private_Dirty": 143104,
+            "VmHWM": 155228
+          },
+          "4895": {
+            "Rss": 148372,
+            "Pss": 146948,
+            "Pss_File": 4700,
+            "Private_Dirty": 143104,
+            "VmHWM": 155228
+          }
+        },
+        "lua": {
+          "1": {
+            "Rss": 8280,
+            "Pss": 6845,
+            "Pss_File": 5049,
+            "Private_Dirty": 1820,
+            "VmHWM": 8340
+          },
+          "2447": {
+            "Rss": 18076,
+            "Pss": 16650,
+            "Pss_File": 5058,
+            "Private_Dirty": 11616,
+            "VmHWM": 18076
+          },
+          "4895": {
+            "Rss": 18388,
+            "Pss": 17027,
+            "Pss_File": 5123,
+            "Private_Dirty": 11928,
+            "VmHWM": 18388
+          }
+        },
+        "legacy": {
+          "1": {
+            "Rss": 218564,
+            "Pss": 217300,
+            "Pss_File": 708,
+            "Private_Dirty": 216956,
+            "VmHWM": 225540
+          },
+          "2447": {
+            "Rss": 218564,
+            "Pss": 217300,
+            "Pss_File": 708,
+            "Private_Dirty": 216956,
+            "VmHWM": 225540
+          },
+          "4895": {
+            "Rss": 218564,
+            "Pss": 217178,
+            "Pss_File": 586,
+            "Private_Dirty": 216956,
+            "VmHWM": 225540
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "metrics": {
+        "legacy": {
+          "keys": 32924,
+          "p50_us": 214.278,
+          "p95_us": 703.52,
+          "p99_us": 1004.03,
+          "ready_us": 2144610.0,
+          "first_us": 2147830.0,
+          "peak_kib": 225536.0
+        },
+        "session": {
+          "keys": 32924,
+          "p50_us": 37.369,
+          "p95_us": 433.133,
+          "p99_us": 1178.94,
+          "ready_us": 1269580.0,
+          "first_us": 1273560.0,
+          "peak_kib": 150776.0
+        },
+        "lua": {
+          "keys": 32924,
+          "p50_us": 155.705,
+          "p95_us": 299.999,
+          "p99_us": 479.339,
+          "ready_us": 4358.41,
+          "first_us": 6737.77,
+          "peak_kib": 18376.0
+        },
+        "native": {
+          "keys": 32924,
+          "p50_us": 57.207,
+          "p95_us": 527.609,
+          "p99_us": 1222.48,
+          "ready_us": 1290050.0,
+          "first_us": 1290210.0,
+          "peak_kib": 155116.0
+        }
+      },
+      "memory_kib": {
+        "native": {
+          "1": {
+            "Rss": 148316,
+            "Pss": 144604,
+            "Pss_File": 2360,
+            "Private_Dirty": 143100,
+            "VmHWM": 155116
+          },
+          "2447": {
+            "Rss": 148380,
+            "Pss": 146962,
+            "Pss_File": 4718,
+            "Private_Dirty": 143100,
+            "VmHWM": 155116
+          },
+          "4895": {
+            "Rss": 148380,
+            "Pss": 146961,
+            "Pss_File": 4717,
+            "Private_Dirty": 143100,
+            "VmHWM": 155116
+          }
+        },
+        "lua": {
+          "1": {
+            "Rss": 8268,
+            "Pss": 6843,
+            "Pss_File": 5047,
+            "Private_Dirty": 1820,
+            "VmHWM": 8392
+          },
+          "2447": {
+            "Rss": 18064,
+            "Pss": 16637,
+            "Pss_File": 5045,
+            "Private_Dirty": 11592,
+            "VmHWM": 18064
+          },
+          "4895": {
+            "Rss": 18376,
+            "Pss": 16952,
+            "Pss_File": 5048,
+            "Private_Dirty": 11904,
+            "VmHWM": 18376
+          }
+        },
+        "legacy": {
+          "1": {
+            "Rss": 218560,
+            "Pss": 217294,
+            "Pss_File": 706,
+            "Private_Dirty": 216588,
+            "VmHWM": 225536
+          },
+          "2447": {
+            "Rss": 218560,
+            "Pss": 217217,
+            "Pss_File": 629,
+            "Private_Dirty": 216588,
+            "VmHWM": 225536
+          },
+          "4895": {
+            "Rss": 218560,
+            "Pss": 217216,
+            "Pss_File": 628,
+            "Private_Dirty": 216588,
+            "VmHWM": 225536
+          }
+        },
+        "session": {
+          "1": {
+            "Rss": 144008,
+            "Pss": 142663,
+            "Pss_File": 863,
+            "Private_Dirty": 142396,
+            "VmHWM": 150776
+          },
+          "2447": {
+            "Rss": 144008,
+            "Pss": 142660,
+            "Pss_File": 860,
+            "Private_Dirty": 142396,
+            "VmHWM": 150776
+          },
+          "4895": {
+            "Rss": 144008,
+            "Pss": 142738,
+            "Pss_File": 938,
+            "Private_Dirty": 142396,
+            "VmHWM": 150776
+          }
+        }
+      }
+    }
+  ]
+}

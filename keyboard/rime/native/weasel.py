@@ -64,6 +64,19 @@ def capture(pid, dest):
         print("No visible Weasel window on this runner")
 
 
+def typing_cases(schema):
+    cases = [("mairou", "sǐ pū"), ("gaf-bo-la", "gá-bola"), ("ngaf", "ngá")]
+    if schema.endswith("_ipa"):
+        vectors = json.loads(subprocess.check_output(
+            [sys.executable, "-X", "utf8", HERE.parent / "verify.py", "--cases"]))
+        cases = [(keys, result) for mode, keys, result, _ in vectors if mode == "bizic_ipa"]
+        assert len(cases) >= 52
+        edits = (HERE.parent / "ipa-typing.tsv").read_text(encoding="utf8").splitlines()
+        assert len(edits) >= 42
+        cases.extend(line.split("\t") for line in edits)
+    return cases
+
+
 def exercise(server, shot, schema):
     # Match GetPipeName, PipeMessage and KeyEvent from rime/weasel 0.17.4.
     import msvcrt
@@ -104,15 +117,7 @@ def exercise(server, shot, schema):
         assert session and f"status.schema_id={schema}\n" in init, init
         send(6, 0, session)
         send(8, (24 << 24) | (100 << 12) | 100, session)
-        cases = [("mairou", "sǐ pū"), ("gaf-bo-la", "gá-bola"), ("ngaf", "ngá")]
-        if schema.endswith("_ipa"):
-            vectors = json.loads(subprocess.check_output(
-                [sys.executable, "-X", "utf8", HERE.parent / "verify.py", "--cases"]))
-            cases = [(keys, result) for mode, keys, result, _ in vectors if mode == "bizic_ipa"]
-            assert len(cases) >= 52
-            edits = (HERE.parent / "ipa-typing.tsv").read_text(encoding="utf8").splitlines()
-            assert len(edits) >= 42
-            cases.extend(line.split("\t") for line in edits)
+        cases = typing_cases(schema)
         keycodes = {"<": 0xff08, ">": 0xff09, "]": 0xff54, "[": 0xff52}
         for keys, expected in cases:
             for char in keys:

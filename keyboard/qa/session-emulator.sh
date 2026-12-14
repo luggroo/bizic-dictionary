@@ -11,6 +11,23 @@ mkdir -p "$out"
 adb shell getprop ro.build.fingerprint > "$out/fingerprint.txt"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+# Android 15 can report a completed boot while PackageManager is still
+# advertising a stale IME list after a fresh install. Wait for both keyboards.
+await_ime() {
+    local current methods attempt
+    for ((attempt = 0; attempt < 60; ++attempt)); do
+        current=$(adb shell settings get secure default_input_method | tr -d '\r')
+        methods=$(adb shell ime list -a -s | tr -d '\r')
+        if [[ -n "$current" && "$current" != null && "$current" != biz.tujia.ime/* ]] &&
+           grep -Fqx "$current" <<< "$methods" &&
+           grep -Fqx -e biz.tujia.ime/.TujiaIme -e biz.tujia.ime/biz.tujia.ime.TujiaIme <<< "$methods"; then
+            return 0
+        fi
+        sleep 1
+    done
+    echo "IME registration failed for $current and the test IME. Registered IMEs: $methods" >&2
+    return 1
+}
 failed=0
 for suite in ipa-physical core learning-ime tone hand-words ipa chinese-input; do
     dir="$out/$suite"
@@ -21,7 +38,9 @@ done
 # Both builds use the handwriting flavor, the pinned reader, debuggable=true
 # and CMake Debug with -O2. Alternate processes and start clean each time.
 for sample in legacy-1 keyboard-1 keyboard-2 legacy-2 legacy-3 keyboard-3; do
+    echo "Testing $sample"
     adb install "build/qa-${sample%-*}.apk"
+    await_ime
     COLD_ROUNDS=1 WARM_ROUNDS=2 KEY_ROUNDS=32 \
         bash qa/measure-android.sh build/perf.apk "$out/perf-$sample" || failed=1
     adb uninstall biz.tujia.ime

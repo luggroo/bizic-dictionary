@@ -129,10 +129,10 @@ def classify(a, b):
     return "unverified"
 
 
-def inspect_pages(tests, traces):
+def page_indices(tests, traces):
     # A first-page hit proves reachability. Always enumerate complete OV
     # menus, plus every nontrivial miss, in a separate, untimed process.
-    return [case for case, trace in zip(tests, traces, strict=True)
+    return [i for i, (case, trace) in enumerate(zip(tests, traces, strict=True))
             if case.suite == "ov" or (case.suite in ("manual", "ye", "plain")
                                       and not trace.get("unsupported") and not trace["covered"])]
 
@@ -160,12 +160,12 @@ def compare(folder, tests):
     # the actual menus and detect any new displacement beyond the first page.
     full_ranks = {}
     for name in engines:
-        extra = inspect_pages(tests, traces[name])
-        pages, _ = read_traces(folder / "all-pages", name, extra)
-        by_id = {id(c): p for c, p in zip(extra, pages, strict=True)}
+        extra = page_indices(tests, traces[name])
+        pages, _ = read_traces(folder / "all-pages", name, [tests[i] for i in extra])
+        by_index = dict(zip(extra, pages, strict=True))
         full_ranks[name] = []
-        for case, short in zip(tests, traces[name], strict=True):
-            long = by_id.get(id(case), short)
+        for i, (case, short) in enumerate(zip(tests, traces[name], strict=True)):
+            long = by_index.get(i, short)
             full_ranks[name].append(long.get("rank"))
             if case.suite not in ("ov", "manual", "ye", "plain") or short.get("unsupported"):
                 continue
@@ -232,3 +232,7 @@ def compare(folder, tests):
                     assert scores[name][suite][metric] >= before[name][suite][metric], (name, suite, metric)
         assert scores["session"]["plain"]["top1"] >= 1259
         assert scores["session"]["plain"]["top6"] >= 2039
+        for name in engines:
+            for suite in ("ye", "plain"):
+                assert scores[name][suite]["all_pages"] == 2048, (name, suite)
+        assert metadata["candidates"] == 389, metadata

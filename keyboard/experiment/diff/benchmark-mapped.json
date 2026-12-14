@@ -1,0 +1,206 @@
+[
+  {
+    "engine": "mapped-native",
+    "round": 1,
+    "keys": 32924,
+    "p50_us": 66.757,
+    "p95_us": 602.866,
+    "p99_us": 1351.98,
+    "ready_us": 143489.0,
+    "first_us": 148449.0,
+    "peak_kib": 37512.0,
+    "first_and_passes_kib": [
+      {
+        "Rss": 35484,
+        "Pss": 34337,
+        "Pss_File": 26897,
+        "Private_Dirty": 8360,
+        "VmHWM": 35484
+      },
+      {
+        "Rss": 37468,
+        "Pss": 36172,
+        "Pss_File": 26876,
+        "Private_Dirty": 10280,
+        "VmHWM": 37512
+      }
+    ],
+    "first_midpoint_kib": {
+      "Rss": 36760,
+      "Pss": 35613,
+      "Pss_File": 27025,
+      "Private_Dirty": 9572,
+      "VmHWM": 36888
+    }
+  },
+  {
+    "engine": "mapped-session",
+    "round": 1,
+    "keys": 32924,
+    "p50_us": 41.062,
+    "p95_us": 506.268,
+    "p99_us": 1241.01,
+    "ready_us": 90545.0,
+    "first_us": 90704.7,
+    "peak_kib": 31676.0,
+    "first_and_passes_kib": [
+      {
+        "Rss": 31132,
+        "Pss": 29916,
+        "Pss_File": 22952,
+        "Private_Dirty": 7644,
+        "VmHWM": 31132
+      },
+      {
+        "Rss": 31612,
+        "Pss": 30538,
+        "Pss_File": 23094,
+        "Private_Dirty": 8124,
+        "VmHWM": 31676
+      }
+    ],
+    "first_midpoint_kib": {
+      "Rss": 31568,
+      "Pss": 30352,
+      "Pss_File": 22952,
+      "Private_Dirty": 8080,
+      "VmHWM": 31628
+    }
+  },
+  {
+    "engine": "mapped-session",
+    "round": 2,
+    "keys": 32924,
+    "p50_us": 41.59,
+    "p95_us": 518.985,
+    "p99_us": 1245.98,
+    "ready_us": 62919.8,
+    "first_us": 63057.8,
+    "peak_kib": 31652.0,
+    "first_and_passes_kib": [
+      {
+        "Rss": 31068,
+        "Pss": 29994,
+        "Pss_File": 23034,
+        "Private_Dirty": 7580,
+        "VmHWM": 31068
+      },
+      {
+        "Rss": 31612,
+        "Pss": 30538,
+        "Pss_File": 23094,
+        "Private_Dirty": 8124,
+        "VmHWM": 31652
+      }
+    ],
+    "first_midpoint_kib": {
+      "Rss": 31568,
+      "Pss": 30494,
+      "Pss_File": 23094,
+      "Private_Dirty": 8080,
+      "VmHWM": 31604
+    }
+  },
+  {
+    "engine": "mapped-native",
+    "round": 2,
+    "keys": 32924,
+    "p50_us": 70.029,
+    "p95_us": 657.956,
+    "p99_us": 1667.17,
+    "ready_us": 125745.0,
+    "first_us": 134009.0,
+    "peak_kib": 37416.0,
+    "first_and_passes_kib": [
+      {
+        "Rss": 35492,
+        "Pss": 34345,
+        "Pss_File": 26901,
+        "Private_Dirty": 8428,
+        "VmHWM": 35492
+      },
+      {
+        "Rss": 37416,
+        "Pss": 36269,
+        "Pss_File": 26969,
+        "Private_Dirty": 10284,
+        "VmHWM": 37416
+      }
+    ],
+    "first_midpoint_kib": {
+      "Rss": 36708,
+      "Pss": 35561,
+      "Pss_File": 26969,
+      "Private_Dirty": 9576,
+      "VmHWM": 36760
+    }
+  },
+  {
+    "engine": "mapped-native",
+    "round": 3,
+    "keys": 32924,
+    "p50_us": 69.669,
+    "p95_us": 624.465,
+    "p99_us": 1396.06,
+    "ready_us": 74888.1,
+    "first_us": 75070.6,
+    "peak_kib": 37336.0,
+    "first_and_passes_kib": [
+      {
+        "Rss": 35352,
+        "Pss": 34205,
+        "Pss_File": 26765,
+        "Private_Dirty": 8360,
+        "VmHWM": 35352
+      },
+      {
+        "Rss": 37336,
+        "Pss": 36189,
+        "Pss_File": 26893,
+        "Private_Dirty": 10280,
+        "VmHWM": 37336
+      }
+    ],
+    "first_midpoint_kib": {
+      "Rss": 36628,
+      "Pss": 35481,
+      "Pss_File": 26893,
+      "Private_Dirty": 9572,
+      "VmHWM": 36684
+    }
+  },
+  {
+    "engine": "mapped-session",
+    "round": 3,
+    "keys": 32924,
+    "p50_us": 41.868,
+    "p95_us": 521.932,
+    "p99_us": 1231.89,
+    "ready_us": 65410.5,
+    "first_us": 65611.3,
+    "peak_kib": 31692.0,
+    "first_and_passes_kib": [
+      {
+        "Rss": 31068,
+        "Pss": 29994,
+        "Pss_File": 23034,
+        "Private_Dirty": 7580,
+        "VmHWM": 31068
+      },
+      {
+        "Rss": 31608,
+        "Pss": 30534,
+        "Pss_File": 23094,
+        "Private_Dirty": 8120,
+        "VmHWM": 31692
+      }
+    ],
+    "first_midpoint_kib": {
+      "Rss": 31564,
+      "Pss": 30490,
+      "Pss_File": 23094,
+      "Private_Dirty": 8076,
+      "VmHWM": 31644
+    }
+  }
+]

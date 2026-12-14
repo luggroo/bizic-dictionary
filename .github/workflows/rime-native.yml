@@ -16,7 +16,7 @@ jobs:
           - { os: windows-latest, mode: merged, arch: x64 }
           - { os: windows-latest, mode: dll, arch: x64 }
           - { os: windows-11-arm, mode: merged, arch: arm64 }
-          - { os: macos-26, mode: discovery, arch: arm64 }
+          - { os: macos-15, mode: discovery, arch: arm64 }
           - { os: macos-26-intel, mode: discovery, arch: x86_64 }
           - { os: ubuntu-24.04, mode: discovery, arch: x86_64 }
     runs-on: ${{ matrix.os }}

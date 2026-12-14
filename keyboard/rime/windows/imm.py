@@ -14,6 +14,9 @@ import time
 
 from PIL import ImageGrab
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "native"))
+from weasel import typing_cases
+
 
 def test(client, schema, shot):
     if (os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted" or
@@ -66,10 +69,7 @@ def test(client, schema, shot):
         if not accepted:
             raise RuntimeError(f"Weasel rejected {key!r}")
 
-    cases = [("mairou", "sǐ pū"), ("gaf-bo-la", "gá-bola"), ("ngaf", "ngá")]
-    if schema.endswith("_ipa"):
-        cases = [("nga35n>", "ŋa³⁵ŋ"), ("m:35", "m̩³⁵"), ("ng:55", "ŋ̍⁵⁵"),
-                 ("Cih21", "ɕɨ²¹"), ("kha~35", "kʰã³⁵"), ("tjha55nga24<5", "tɕʰa⁵⁵ŋa²⁵")]
+    cases = typing_cases(schema)
     if not module.ImeSelect(imc, True):
         raise RuntimeError("ImeSelect failed")
     try:
@@ -78,8 +78,9 @@ def test(client, schema, shot):
             return 77
         module.ImeSetActiveContext(imc, True)
         pump()
-        for keys, expected in cases:
-            ui.SendMessageW(hwnd, 0xB1, 0, -1)  # EM_SETSEL, replace previous result
+
+        def compose(keys, expected, start=0, end=-1):
+            ui.SendMessageW(hwnd, 0xB1, start, end)  # EM_SETSEL
             for key in keys + " ":
                 press(key)
             actual = ct.create_unicode_buffer(512)
@@ -92,6 +93,20 @@ def test(client, schema, shot):
             print(schema, "Win32 EDIT", keys, repr(actual.value), flush=True)
             if actual.value != expected:
                 raise AssertionError((keys, actual.value, expected))
+        for keys, expected in cases:
+            compose(keys, expected)
+        print(schema, len(cases), "Win32 EDIT commits passed", flush=True)
+        if schema.endswith("_ipa"):
+            # The following positions count UTF-16 units including combining
+            # marks. Seed the field only through the official input client.
+            compose("tjha55nga24<5", "tɕʰa⁵⁵ŋa²⁵")
+            compose("m:35", "tɕʰa⁵⁵m̩³⁵ŋa²⁵", 6, 6)
+            compose("ng:55", "tɕʰa⁵⁵ŋ̍⁵⁵ŋa²⁵", 6, 10)
+            start, end = wt.DWORD(), wt.DWORD()
+            ui.SendMessageW(hwnd, 0xB0, ct.addressof(start), ct.addressof(end))  # EM_GETSEL
+            if (start.value, end.value) != (10, 10):
+                raise AssertionError(("post-commit caret", start.value, end.value))
+            print(schema, "Win32 EDIT insertion, replacement and caret passed", flush=True)
         rect = wt.RECT()
         if ui.GetWindowRect(hwnd, ct.byref(rect)) and ui.GetForegroundWindow() == hwnd.value:
             ImageGrab.grab(bbox=(rect.left, rect.top, rect.right, rect.bottom)).save(shot)
