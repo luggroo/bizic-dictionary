@@ -1,5 +1,6 @@
 """Run real key events after deploying these schemas. Arguments: probe, shared_data_dir, user_data_dir."""
 
+import json
 import subprocess
 import sys
 
@@ -100,6 +101,10 @@ hhuy213|ħʉ²¹³
 nga24nga35|ŋa²⁴ŋa³⁵
 """,
 )
+if sys.argv[1:] == ["--cases"]:
+    print(json.dumps(cases, ensure_ascii=False))
+    sys.exit(0)
+
 result = subprocess.run(
     sys.argv[1:],
     input="".join(f"{m} {k}\n" for m, k, _, _ in cases),

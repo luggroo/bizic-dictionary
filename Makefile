@@ -1,4 +1,4 @@
-.PHONY: data lexicon web offline wasm android test check-sync
+.PHONY: data lexicon web offline wasm android test check-sync language-rules test-session
 data:
 	python3 scripts/build-platform-site.py --data-only
 
@@ -28,7 +28,17 @@ test:
 	node scripts/test-lexical-form-reviews.cjs
 	node scripts/test-baojing-examples.cjs
 
+language-rules:
+	python3 -B keyboard/tools/generate_language_rules.py
+	python3 -B keyboard/tools/generate_session_index.py
+
+test-session:
+	bash keyboard/tools/test-session.sh
+	python3 -B keyboard/tools/test_language_rules.py
+
 check-sync: data offline
+	python3 -B keyboard/tools/generate_language_rules.py --check
+	python3 -B keyboard/tools/generate_session_index.py --check
 	python3 scripts/check-keyboard-sync.py --site build/data --reader keyboard/build/platform-reader
 	python3 keyboard/tools/build_platform_lexicon.py build/data build/northern-words.tsv
 	cmp build/northern-words.tsv keyboard/shared/bundle/Assets/northern-words.tsv

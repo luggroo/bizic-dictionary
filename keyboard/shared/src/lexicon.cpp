@@ -1,5 +1,6 @@
 #include "lexicon.hpp"
 #include "handwords.hpp"
+#include "session_access.hpp"
 
 #include <algorithm>
 #include <array>
@@ -757,11 +758,24 @@ struct OptionalIndex {
         if (pattern.empty()) return;
         const size_t key = forms.size();
         auto& existing = exact[bucketKey(pattern)];
+#ifdef BIZIC_EXPERIMENT
+        // Each dictionary row supplies all its aliases before the next ID.
+        // Check only the current row in this potentially very large bucket.
+        for (auto i = existing.rbegin(); i != existing.rend() && forms[*i].id == id; ++i)
+            if (forms[*i].pattern == pattern) return;
+#else
         for (size_t index : existing) if (forms[index].id == id && forms[index].pattern == pattern) return;
+#endif
         existing.push_back(key);
         longest = std::max(longest, pattern.size() + static_cast<size_t>(std::count(pattern.begin(), pattern.end(), onsetFHu)));
-        if (complete) for (size_t end = 1; end < pattern.size(); ++end)
+        if (complete) for (size_t end = 1; end < pattern.size(); ++end) {
+#ifdef BIZIC_EXPERIMENT
+            auto& ids = prefixes[bucketKey(std::u32string_view(pattern).substr(0, end))];
+            if (ids.empty() || ids.back() != key) ids.push_back(key); // monotonic form index
+#else
             addUnique(prefixes[bucketKey(std::u32string_view(pattern).substr(0, end))], key);
+#endif
+        }
         forms.push_back({std::move(pattern), id});
     }
 
@@ -883,6 +897,9 @@ struct Lexicon::Impl {
         {"","了","","le","box-lur","bor-lur","bo-lu","啵录","过了"}
     };
     std::unordered_set<std::string> verbIds;
+#ifdef BIZIC_EXPERIMENT
+    std::unordered_map<std::string, std::string> partsOfSpeech;
+#endif
     WordIndex glossEntries;
     std::unordered_set<std::string> glossPrefixes;
     ChinesePronunciations chinesePronunciations;
@@ -1123,6 +1140,12 @@ struct Lexicon::Impl {
             while (readLine(rows, row)) {
                 readFields(row, 2, fields);
                 std::string han(fields[0]);
+#ifdef BIZIC_EXPERIMENT
+                if (han.compare(0, 5, "@pos/") == 0) {
+                    partsOfSpeech.emplace(han.substr(5), fields[1]);
+                    continue;
+                }
+#endif
                 if (han == "@verb") {
                     verbIds.emplace(fields[1]);
                     continue;
@@ -2342,5 +2365,107 @@ std::vector<Candidate> Lexicon::nextWords(const std::string& ids, Mode mode, Ort
     if (mode < Mode::Pinyin || mode > Mode::Handwriting || style < Orthography::Ye || style > Orthography::Diacritic) return {};
     return impl_->nextWords(ids, mode, style);
 }
+
+#ifdef BIZIC_EXPERIMENT
+SessionAccess::Info SessionAccess::info(const Lexicon& lexicon, const std::string& key) {
+    const auto& db = *lexicon.impl_;
+    auto found = db.lexicalIds.find(key);
+    if (found == db.lexicalIds.end()) return {};
+    const auto& row = db.entries[found->second];
+    auto pos = db.partsOfSpeech.find(row.id);
+    return {row.word, pos == db.partsOfSpeech.end() ? std::string_view{} : pos->second,
+            db.verbIds.count(row.id) != 0, row.plainHanLoan, row.frequency};
+}
+
+Candidate SessionAccess::compose(const Lexicon& lexicon, const std::string& ids, Mode mode,
+                                 Orthography style, int consumed) {
+    const auto& db = *lexicon.impl_;
+    WordIds selected;
+    for (const auto& key : split(ids, ' ')) {
+        auto found = db.lexicalIds.find(key);
+        if (found == db.lexicalIds.end() || db.entries[found->second].output(mode, style).empty()) return {};
+        selected.push_back(found->second);
+    }
+    if (selected.size() == 1) return db.lexical(selected.front(), mode, style, consumed);
+    return db.joined(selected, mode, style, consumed, "");
+}
+
+std::vector<Candidate> SessionAccess::exact(const Lexicon& lexicon, const std::string& input,
+                                             Mode mode, Orthography style) {
+    Query q;
+    if (!q.read(input) || q.scalars.empty()) return {};
+    const auto& db = *lexicon.impl_;
+    // Accept both toned Ye and marked input. Keep distinct lexical senses
+    // before the legacy compact strip merges their glosses and clears IDs.
+    auto ids = db.match(q, 0, q.scalars.size(), mode, Orthography::Ye);
+    const bool explicitTone = std::string_view("xfrv").find(q.folded.back()) != std::string_view::npos ||
+        q.folded.find_first_not_of("abcdefghijklmnopqrstuvwxyz -'") != std::string::npos;
+    std::stable_sort(ids.begin(), ids.end(), [&](size_t a, size_t b) {
+        const auto& x = db.entries[a];
+        const auto& y = db.entries[b];
+        bool aTone = x.word == q.folded || x.diacritic == q.folded;
+        bool bTone = y.word == q.folded || y.diacritic == q.folded;
+        if (explicitTone && aTone != bTone) return aTone;
+        return x.frequency != y.frequency ? x.frequency > y.frequency : a < b;
+    });
+    std::vector<Candidate> out;
+    for (auto id : ids) out.push_back(db.lexical(id, mode, style, q.utf16At.back()));
+    return out;
+}
+
+std::vector<Candidate> SessionAccess::shortPrefix(const Lexicon& lexicon, const std::string& folded,
+                                                   Mode mode, Orthography style, int consumed) {
+    // Physical keyboards need a few distinct completions at the first key.
+    // Use the existing literal prefix bucket, without expanding every fuzzy
+    // spelling and merging every homograph. Full Completion remains available.
+    const auto& db = *lexicon.impl_;
+    auto ids = bucket(db.spellingPrefixes, folded);
+    auto lower = [&](size_t a, size_t b) {
+        auto fa = db.rankedPredictions ? db.predictionFrequency[a] : db.entries[a].frequency;
+        auto fb = db.rankedPredictions ? db.predictionFrequency[b] : db.entries[b].frequency;
+        return fa != fb ? fa < fb : a > b;
+    };
+    std::make_heap(ids.begin(), ids.end(), lower);
+    std::vector<Candidate> out;
+    while (!ids.empty() && out.size() < 4) {
+        auto id = ids.front();
+        std::pop_heap(ids.begin(), ids.end(), lower);
+        ids.pop_back();
+        const auto& text = db.entries[id].output(mode, style);
+        if (text.empty() || std::any_of(out.begin(), out.end(),
+                [&](const auto& c) { return c.text == text; })) continue;
+        out.push_back(db.lexical(id, mode, style, consumed));
+    }
+    return out;
+}
+
+bool SessionAccess::prefix(const std::string& raw, int& caret, std::string& input, std::string& folded) {
+    if (raw.size() > 4096 || caret < -1) return false;
+    size_t boundary = 0;
+    int units = 0;
+    for (size_t pos = 0; pos < raw.size();) {
+        char32_t cp;
+        if (!nextScalar(raw, pos, cp) || !cp) return false;
+        if (units == caret && cp >= 0x300 && cp <= 0x36f) return false;
+        units += cp >= 0x10000 ? 2 : 1;
+        if (units == caret) boundary = pos;
+    }
+    if (caret < 0) { caret = units; boundary = raw.size(); }
+    if (caret && !boundary) return false;
+    input = raw.substr(0, boundary);
+    Query q;
+    if (!q.read(input)) return false;
+    folded = std::move(q.folded);
+    return true;
+}
+
+bool SessionAccess::rare(const std::string& han, std::u32string_view common) {
+    size_t pos = 0;
+    char32_t cp;
+    return !han.empty() && nextScalar(han, pos, cp) && pos == han.size() && hanCharacter(cp)
+        && !std::binary_search(common.begin(), common.end(), cp);
+}
+
+#endif
 
 } // namespace tujia

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# -gt 1 ]]; then echo "usage: $0 [standalone-build-directory]" >&2; exit 2; fi
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+if [[ $# -eq 1 ]]; then
+    # Optionally reuse a standalone build. Never alter the supplied profile.
+    cp "$1/librime-bizic.so" "$work/"
+    cp -R "$1/user" "$work/"
+fi
+cd "$(dirname "$0")/../.."
+if [[ $# -eq 0 ]]; then
+    bash rime/native/build.sh "$work"
+fi
+user="$work/user"
+data=${RIME_DATA_DIR:-/usr/share/rime-data}
+(cd "$work" && rime_deployer --build "$user" "$data" "$user/build")
+"${CXX:-c++}" -std=c++17 -DBIZIC_NATIVE rime/probe.cc \
+    -Wl,--no-as-needed -lrime "$work/librime-bizic.so" -o "$work/probe"
+python3 rime/verify.py "$work/probe" "$data" "$user"
+cat > "$user/bizic_native.custom.yaml" <<'YAML'
+patch:
+  "bizic/learn": true
+  "bizic/phrases":
+    qwerty: "ngá gá"
+YAML
+(cd "$work" && rime_deployer --build "$user" "$data" "$user/build")
+"${CXX:-c++}" -std=c++17 -DBIZIC_EXPERIMENT=1 -Ishared/src rime/native/test.cc \
+    -Wl,--no-as-needed -lrime "$work/librime-bizic.so" -o "$work/test"
+"$work/test" "$data" "$user"
+mv "$user/bizic-assets/words.tsv" "$work/"
+"$work/test" "$data" "$user" missing 2>"$work/failure.log"
+grep -q 'missing or empty words.tsv' "$work/failure.log"

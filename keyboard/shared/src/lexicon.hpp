@@ -83,6 +83,7 @@ public:
     std::vector<Candidate> nextWords(const std::string& previousIds, Mode output, Orthography style) const;
 
 private:
+    friend struct SessionAccess;
     struct Impl;
     std::unique_ptr<const Impl> impl_;
 };
