@@ -4,7 +4,7 @@
   --green:#923729; --gold:#975934; --accent:#923729; --link:#78392e; --selected:#f8ead6;
   --wine:#5c3027; --ivory:#fffcf6; --border:#d7c6b4;
   --han:"Songti SC",STSong,"Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
-  --mast:97px; --tools:203px; --inset:clamp(20px,3vw,56px);
+  --mast:76px; --sidebar:clamp(206px,16vw,248px); --inset:clamp(20px,3vw,56px);
   --taitai:url("taitai.webp");
   --rule:var(--line); --page:var(--paper); --red:var(--accent); --active:#b74933;
   --quiet:var(--muted); --apricot:var(--selected); --key-rule:var(--border);
@@ -49,13 +49,8 @@ body .search-languages button .tujia-ui {color:var(--muted)}
 body #toast {background:var(--wine);color:white}
 body dialog::backdrop {background:rgb(47 32 24 / 28%)}
 
-/* A single woven strip, below the title and navigation. All existing
-   destinations remain reachable, including on a narrow desktop. */
 body>aside {
-  position:sticky;inset:0 0 auto;z-index:45;box-sizing:border-box;width:100%;height:var(--mast);
-  padding:0 var(--tools) 16px var(--inset);display:flex;flex-direction:row;
-  align-items:center;gap:clamp(15px,2.6vw,48px);overflow:visible;
-  background:var(--ivory) var(--taitai) repeat-x center bottom / 91px 16px;border:0
+  z-index:45;box-sizing:border-box;width:100%;background:var(--ivory);border:0
 }
 body>aside>.brand {flex:none;gap:9px;color:var(--ink);text-decoration:none}
 body>aside .brand-logo {width:50px;height:36px}
@@ -80,13 +75,9 @@ body>aside>nav>:is(button,a)>.bilingual-label {align-self:flex-end}
 body>aside>nav :is(button,a.nav-entry,a.nav-repo-link):is(.active,:hover) {color:var(--accent);border-color:currentColor;background:none}
 body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.ui-secondary {font-size:15px;line-height:1.25}
 body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.tujia-ui {font-size:13px;line-height:1.25;color:var(--muted);margin:0}
-body>aside>.aside-foot {flex:none;font-size:0;border:0;margin:0;padding:0}
-body>aside>.aside-foot .dot {display:none}
-body>aside>.aside-foot a {display:block;margin:0;color:var(--muted);font-size:12px;white-space:nowrap}
 body>.shell {margin-left:0}
 body>.shell>header,body.word-detail-open>.shell>header {
-  position:fixed;inset:0 0 auto auto;z-index:46;box-sizing:border-box;width:var(--tools);height:81px;
-  min-height:0;padding:0 20px 0 8px;gap:8px;justify-content:flex-end;
+  z-index:46;box-sizing:border-box;min-height:0;gap:8px;justify-content:flex-end;
   background:var(--ivory);border:0
 }
 body .shell>header .display-settings>summary {padding-left:0}
@@ -143,7 +134,7 @@ body :is(.word-card-dialect,#detail-body .entry-heading) .localities .variety-pi
 .localities>.variety-pill:not(:first-child) {--l:var(--cut);margin-left:calc(3px - var(--cut))}
 /* end dictionary */
 @media (min-width:1180px) {
-  body.word-detail-open {--panel:55vw}
+  body.word-detail-open {--panel:min(55vw, 100% - var(--sidebar) - 380px)}
   body.word-detail-open .shell {margin-right:var(--panel)}
   body.word-detail-open .shell>main {max-width:800px;padding:30px var(--inset)}
   body.word-detail-open #word-results .word-grid {grid-template-columns:1fr}
@@ -220,34 +211,35 @@ body>aside>nav .bilingual-label>* {white-space:nowrap}
 
 html[lang=en] body>aside>.brand .bilingual-label>.ui-secondary {font-size:18px}
 html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>* {white-space:normal;font-size:13px;line-height:1.25}
-html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {max-width:98px;white-space:normal}
-html[lang=en] body>aside>nav {gap:10px}
-html[lang=en] body>aside {gap:18px}
-html[lang=en] body>.shell>header {gap:6px;padding-right:12px}
-html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space:nowrap}
-@media(max-width:1320px) {
-  body>aside {gap:16px;padding-left:18px}
-  body>aside>nav,body>aside>nav#site-nav {gap:13px}
-  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.ui-secondary {font-size:14px}
-  body>aside>nav :is(button,a.nav-entry,a.nav-repo-link,summary) .bilingual-label>.tujia-ui {font-size:12px}
-  body>aside>.brand .bilingual-label>.ui-secondary {font-size:19px}
-  body>aside .brand-logo {width:38px}
-}
-
-/* Give the complete bilingual navigation its own line when space is limited. */
-@media(min-width:901px) and (max-width:1530px) {
- html[lang=en]:has(body>aside) {--mast:146px}
- html[lang=en] body>aside {display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 63px;padding:0 var(--inset) 23px;gap:0}
- html[lang=en] body>aside>.aside-foot {margin-right:var(--tools);grid-column:2;grid-row:1}
- html[lang=en] body>aside>nav {grid-column:1/-1;grid-row:2;justify-content:space-between}
- html[lang=en] body>.shell>header {height:60px}
-}
-@media(min-width:901px) and (max-width:1180px) {
- html:root:has(body>aside) {--mast:146px}
- html:root body>aside {display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 63px;padding:0 var(--inset) 23px;gap:0}
- html:root body>aside>.aside-foot {margin-right:var(--tools);grid-column:2;grid-row:1}
- html:root body>aside>nav {grid-column:1/-1;grid-row:2;justify-content:space-between}
- html:root body>.shell>header {height:60px}
+@media(min-width:901px) {
+  html[lang=en] {--sidebar:clamp(232px,17vw,260px)}
+  html[lang=en] body>.shell>header :is(summary,select) {white-space:nowrap}
+  body>aside {
+    position:fixed;inset:0 auto 0 0;width:var(--sidebar);height:100dvh;
+    display:flex;flex-direction:column;gap:12px;padding:0 14px 16px;
+    border-right:1px solid var(--line);overflow-y:auto
+  }
+  body>aside>.brand {display:flex;align-items:center;min-height:var(--mast);margin:0;padding:0 6px}
+  body>aside .brand-logo {width:42px}
+  body>aside>nav,body>aside>nav#site-nav {
+    flex:none;flex-direction:column;align-items:stretch;gap:4px;
+    width:100%;height:auto;overflow:visible;padding:0
+  }
+  body>aside>nav>:is(button,a.nav-entry,a.nav-repo-link) {
+    justify-content:flex-start;text-align:left;max-width:none;height:auto;min-height:54px;
+    padding:7px 16px;border:0;border-radius:5px;box-shadow:none
+  }
+  body>aside>nav>:is(button,a)>.bilingual-label {align-items:flex-start;align-self:center}
+  body>aside>nav>:is(button,a.nav-entry,a.nav-repo-link):hover {background:var(--surface)}
+  body>aside>nav>:is(button,a.nav-entry,a.nav-repo-link).active {
+    background:var(--selected);box-shadow:inset 3px 0 var(--accent)
+  }
+  body>aside~.shell {margin-left:var(--sidebar);padding-top:var(--mast)}
+  body>aside~.shell>header,body.word-detail-open>aside~.shell>header {
+    position:fixed;inset:0 0 auto var(--sidebar);width:auto;height:var(--mast);
+    padding:0 var(--inset) 16px;gap:18px;
+    background:var(--ivory) var(--taitai) repeat-x center bottom / 91px 16px
+  }
 }
 
 /* home-controls */
@@ -268,16 +260,22 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   #main .hero .academy-search-scope button:hover {filter:brightness(.94)}
 }
 @media(max-width:900px) {
+  html[lang=en] body>aside>nav :is(button,a.nav-entry,a.nav-repo-link) {max-width:98px;white-space:normal}
+  html[lang=en] body>aside>nav {gap:10px}
+  html[lang=en] body>aside {gap:18px}
+  html[lang=en] body>.shell>header {gap:6px;padding-right:12px}
+  html[lang=en] body>.shell>header :is(summary,select) {font-size:11px;white-space:nowrap}
+
   html:root {--mast:0px;--inset:16px;--bar:60px}
   html:root body>aside {
     position:relative;display:block;height:auto;padding:0 0 13px;overflow:visible;
-    background-size:74px 13px
+    background:var(--ivory) var(--taitai) repeat-x center bottom / 74px 13px
   }
   html:root body>aside .brand {height:var(--bar);padding:0;margin:0 0 0 var(--inset);gap:7px}
   body>aside .brand-logo {width:34px;height:29px}
   html:root body>aside>.brand .bilingual-label>.ui-secondary {font-size:18px}
   html:root body>aside>.brand .bilingual-label>.tujia-ui {font-size:13px}
-  html:root body>aside :is(.brand-tagline,.aside-foot,.menu-toggle) {display:none}
+  html:root body>aside :is(.brand-tagline,.menu-toggle) {display:none}
   html:root body>aside>nav,html:root body>aside>nav#site-nav {
     width:100%;height:auto;padding:0 var(--inset) 8px;gap:clamp(22px,7vw,36px);
     margin:0;display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start
@@ -335,6 +333,12 @@ body>aside>nav>.sections,.academy-destinations {display:none}
   body .shell>main:has(.academy-destinations) {padding-block:19px 16px}
   #main>.hero {padding:0}
   #main .academy-destinations {display:flex}
+  html[lang=zh-CN] #main .academy-destinations>* {font-size:clamp(14px,4vw,16px)}
+  html[lang=en] #main .academy-destinations>* {font-size:14px}
+  #main .academy-destinations .tujia-ui {font-size:13px}
+  html[lang=zh-CN] #main .academy-search-scope button {font-size:14px}
+  #main .academy-search-field input::placeholder {font-size:14px}
+  body:has(#main .academy-destinations) .shell>header :is(select,.display-settings>summary) {font-size:12px}
   #main .academy-search-field {border-radius:7px;margin:0;min-height:52px;gap:0;background:#fffefa;border-color:#c5a68f}
   #main .academy-search-field input {min-width:0;padding-left:12px}
   #main .academy-search-field input::placeholder {color:#887b70}

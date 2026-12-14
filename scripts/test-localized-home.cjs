@@ -94,7 +94,14 @@ let server,base=process.env.BASE_URL;
   console.log('PASS: locale preference, reversible pretranslated text/attributes, mobile layout and shared assets');
   await p.goto(base+'en/#words?q='+encodeURIComponent('吃'));await p.waitForSelector('.word-card');await ready(p);
   if(await p.locator('link[href*="desktop/theme.css"]').count()){
-   assert.match(await p.locator('body>aside').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.webp/);
+   assert.equal(await p.locator('aside a[href*="drive.google.com/drive/folders"]').count(),0);
+   assert(await p.evaluate(()=>{
+    const sidebar=document.querySelector('body>aside').getBoundingClientRect();
+    const main=document.querySelector('.shell>main').getBoundingClientRect();
+    const items=[...document.querySelectorAll('aside>nav>button,aside>nav>a')].map(el=>el.getBoundingClientRect());
+    return sidebar.right<=main.left && items.length===9 && items.every((r,i)=>r.width>0 && (!i||r.top>=items[i-1].bottom));
+   }),'desktop navigation occupies its own column');
+   assert.match(await p.locator('.shell>header').evaluate(el=>getComputedStyle(el).backgroundImage),/taitai\.webp/);
   }
   assert.equal(await p.title(),'Tujia Dictionary | Bizic Academy 毕兹学堂');
   const dialects=p.locator('[data-filter=dialect] option');
