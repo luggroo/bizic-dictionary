@@ -14,7 +14,8 @@ FILES = (
     "site/ipa-normalize.js", "site/notation-*.js", "site/southern-notation.js",
     "site/yubao.js", "site/yubao-60*.json", "site/spelling-converter/*.js",
     "site/data.json.gz", "site/dictionary.json.gz", "site/keyboard/ipa.js",
-    "site/keyboard/verb-endings.js", "site/keyboard/ipa-completions.tsv",
+    "site/keyboard/verb-endings.js", "site/keyboard/ipa-completions.tsv", "site/keyboard/index.html",
+    "keyboard/rime/macos/resources/conclusion.html",
     "scripts/build-entry-pronunciations.cjs", "scripts/build-spelling-converter.cjs",
     "scripts/build-default-ipa.py", "keyboard/tools/*.py",
     "keyboard/tools/data/ipa/*.tsv", "keyboard/tools/data/ov-frames.tsv",
@@ -71,6 +72,9 @@ assert.equal(table.longshan['ngá'], 'ɴa⁴⁵');
     assert "ngaf\tɴa⁴⁵\n" in (app / "assets/handwriting-ipa.tsv").read_text()
     assert "ai⁴⁵" in (app / "assets/handwriting-tones.tsv").read_text()
     assert "pi⁴⁵" in (app / "java/biz/tujia/ime/OutputForm.java").read_text()
+    assert "ɤ⁴⁵" in (app / "java/biz/tujia/ime/ToolbarIcon.java").read_text()
+    assert "ɤ⁴⁵" in (sandbox / "site/keyboard/index.html").read_text()
+    assert "ɴa⁴⁵" in (sandbox / "keyboard/rime/macos/resources/conclusion.html").read_text()
     for example in (app / "res").glob("values*/keyboard_setup.xml"):
         assert "pi⁴⁵" in example.read_text()
     run(sys.executable, "keyboard/rime/package.py", "packages")
@@ -78,6 +82,10 @@ assert.equal(table.longshan['ngá'], 'ɴa⁴⁵');
         with zipfile.ZipFile(next((sandbox / "packages").glob(f"Bizic-{platform}-*.zip"))) as z:
             assert "ngaf|ngá|ɴa⁴⁵|我|".encode() in z.read("lua/bizic_idx_n.lua")
             assert '["ng"]="ŋ"'.encode() in z.read("lua/bizic_codes.lua")
+            guide = z.read("Bizic-README.md").decode()
+            assert "|音标词典|ngaf|ɴa⁴⁵|我|" in guide
+            assert "chirou-lie 得 sɿ²¹ ka⁴⁵liɛ⁵⁵" in guide
+            assert "nga35 或 Na35|ŋa³⁵" in guide
     print("PASS: changing one Longshan profile updates all default outputs, preserving direct and source IPA")
 
 
