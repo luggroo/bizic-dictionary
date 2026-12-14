@@ -29,7 +29,10 @@ pkg="$out/毕兹土家语输入法.pkg"
 /usr/sbin/pkgutil --expand-full "$pkg" expanded
 test -f expanded/Distribution
 test -x expanded/Bizic.pkg/Scripts/postinstall
-test -x "expanded/Squirrel.pkg/Payload/Squirrel.app/Contents/MacOS/Squirrel"
-test -f "expanded/Squirrel.pkg/Payload/Squirrel.app/Contents/Frameworks/rime-plugins/librime-lua.dylib"
+app="expanded/Squirrel.pkg/Payload/Squirrel.app/Contents"
+test -x "$app/MacOS/Squirrel"
+for binary in "$app/MacOS/Squirrel" "$app/Frameworks/librime.1.dylib" "$app/Frameworks/rime-plugins/librime-lua.dylib"; do
+    lipo "$binary" -verify_arch arm64 x86_64
+done
 diff -r scripts/files expanded/Bizic.pkg/Scripts/files
 shasum -a 256 "$pkg"
