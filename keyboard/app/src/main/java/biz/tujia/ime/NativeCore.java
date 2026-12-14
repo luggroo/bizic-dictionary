@@ -24,6 +24,9 @@ final class NativeCore {
         return text.getBytes(StandardCharsets.UTF_8);
     }
 
+    private static native boolean sessionEnabled();
+    static final boolean SESSION = sessionEnabled();
+
     static native long loadLexicon(byte[] data, byte[] ngrams, byte[] syllableBigrams, byte[] syllableSenses,
                                   byte[] readings, byte[] glossPinyin) throws IOException;
     static native int handwritingContextLength(long model);

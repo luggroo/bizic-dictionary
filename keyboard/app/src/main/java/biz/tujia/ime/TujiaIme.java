@@ -1047,7 +1047,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     private void remember(String history, CandidateEngine.Candidate c, String ids, String syllable) {
         setVerbHost(c == null ? "" : c.text, ids);
-        if (c != null && c.chineseReverse) endingChain = VerbEndings.convertedChain(c.text);
+        if (c != null && c.session != null && !c.session.chain.isEmpty()) endingChain = c.session.chain;
+        else if (c != null && c.chineseReverse) endingChain = VerbEndings.convertedChain(c.text);
         recentWords = historyWith(history, ids);
         previousSyllable = syllable;
         if (c != null && !c.text.isEmpty() && sentenceEnd(c.text.charAt(c.text.length() - 1))) {
@@ -2502,26 +2503,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private List<CandidateEngine.Candidate> typingMatches(CandidateEngine.Mode output) {
-        List<CandidateEngine.Candidate> exact = engine.lookup(draft, output, orthography);
-        if (!KeyboardSettings.chineseReverse(this)) return exact;
-        ChineseInputOptions chinese = KeyboardSettings.chineseInputOptions(this);
-        if (!chinese.hasPronunciation()) return exact;
-        List<CandidateEngine.Candidate> reverse = engine.reverseChinese(draft, output, orthography, recentWords, false,
-                chinese.flags());
-        if (reverse.isEmpty()) return exact;
-        reverse = CandidateEngine.diversifyChineseMeanings(reverse);
-        // Give the best exact Tujia spelling priority when both routes match.
-        int insert = 0;
-        for (int i = 0; i < exact.size(); i++) {
-            CandidateEngine.Candidate c = exact.get(i);
-            if (c.kind == CandidateEngine.Kind.TUJIA && !c.syllableOnly && c.consumed == draft.length()) {
-                insert = i + 1;
-                break;
-            }
-        }
-        ArrayList<CandidateEngine.Candidate> result = new ArrayList<>(exact);
-        result.addAll(insert, reverse);
-        return result;
+        return engine.typingMatches(draft, output, orthography, recentWords,
+                KeyboardSettings.chineseReverse(this) ? KeyboardSettings.chineseInputOptions(this) : null);
     }
 
     private void setVerbHost(String text, String ids) {

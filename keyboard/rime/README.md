@@ -31,9 +31,9 @@
 
 ## 整词反查
 
-先查完整词条。例如，输入 `chidongxi` 会找到《汉土家语词典》第 85 页的「吃食」。已有完整记录的汉义只显示词典中的表达。同音的其他汉义仍可选。输入 `maiyu`，先看到「卖鱼」，还可选「买鱼 · 组合」。输入 `mairou`，买肉和卖肉各有一项。
+先查完整词条。例如，输入 `chidongxi` 会找到《汉土家语词典》第 85 页的「吃食」。已有完整记录的汉义只显示词典中的表达。同音的其他汉义仍可选。输入 `maiyu`，先看到「卖鱼」，还可选「买鱼‹组›」。输入 `mairou`，买肉和卖肉各有一项。
 
-「组合」表示根据北部词典义项、语料例句或语法材料推测的输入建议，尚未逐条核实母语者用法。每个汉义最多一项。完整词条较多时，可以翻页查看组合。
+「‹组›」表示根据北部词典义项、语料例句或语法材料推测的输入建议，尚未逐条核实母语者用法。每个汉义最多一项。完整词条较多时，可以翻页查看组合。
 
 ## 试打
 
@@ -43,14 +43,14 @@
 |调号|gaf 或 chi|gá|吃|
 |调号|chifan|zǐ gá|吃饭|
 |调号|chidongxi|yě gá|吃东西，对应原词条「吃食」|
-|调号|chirou|sǐ gá|吃肉 · 组合|
-|调号|xiexin|xín á|写信 · 组合|
-|调号|jianjidan|rǎliě tá|煎鸡蛋 · 组合|
-|调号|zhongyumi|bāobū diàn|种玉米 · 组合|
-|调号|xikuzi|kǔ zá|洗裤子 · 组合|
-|调号|xipingguo|pǐn'gò wō|洗苹果 · 组合|
-|调号|chirou-lie|sǐ gá-lie|吃肉 · 组合 · 了|
-|调号|kandianshi|diánsí bà|看电视 · 组合|
+|调号|chirou|sǐ gá|吃肉‹组›|
+|调号|xiexin|xín á|写信‹组›|
+|调号|jianjidan|rǎliě tá|煎鸡蛋‹组›|
+|调号|zhongyumi|bāobū diàn|种玉米‹组›|
+|调号|xikuzi|kǔ zá|洗裤子‹组›|
+|调号|xipingguo|pǐn'gò wō|洗苹果‹组›|
+|调号|chirou-lie|sǐ gá-lie|吃肉‹组› · 了|
+|调号|kandianshi|diánsí bà|看电视‹组›|
 |调号|gahu|gá-hu|吃＋快要|
 |调号|galie|gá-lie|吃＋了|
 |调号|gaf-ma|gá-ma|名物化|
@@ -91,3 +91,5 @@ N ŋ  O ɔ  P ʉ  Q ȵ  R ɿ  S ʂ  T ʈ  U ʊ  V ə  W ɤ  X ħ  Y ʕ  Z ʐ
 汉语反查排序使用基于 wordfreq 3.1.1 的普通话词频数据（CC BY-SA 4.0），拼音检索键使用 pypinyin。完整署名与许可见压缩包内的 Bizic-mandarin-frequency.txt 和 Bizic-pypinyin-MIT.txt。
 
 [仓输入法导入说明](https://ihsiao.com/apps/hamster/docs/guides/input_schema/) · [新版方案管理](https://ihsiao.com/apps/hamster/v3/docs/guides/settings/rime/) · [Rime 用户目录](https://github.com/rime/home/wiki/UserData)
+
+[独立核心与原生适配实验](../experiment/README.md)提供可选的开发构建。标准导入包继续使用 Lua。

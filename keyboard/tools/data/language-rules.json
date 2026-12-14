@@ -1,0 +1,59 @@
+{
+  "suffixes": {
+    "root": [
+      ["liao", "过了", "", ""],
+      ["lie", "了", "", ""],
+      ["la", "正在", "", ""],
+      ["bo", "着", "", ""],
+      ["hu", "快要", "", ""],
+      ["mo", "着、同时", "r", "mǒ"],
+      ["ji", "完", "", ""],
+      ["duo", "得、要", "", ""],
+      ["da", "没", "", ""],
+      ["xi", "的、得", "", ""],
+      ["nie", "的、还", "", ""],
+      ["niexi", "的", "", ""],
+      ["ci", "……的东西", "", ""],
+      ["ma", "……的人", "", ""],
+      ["zo", "……的地方", "", ""],
+      ["lu", "去了", "r", "lǔ"],
+      ["ta", "不想", "x", "tā"]
+    ],
+    "nominal": ["xi", "nie", "niexi", "ci", "ma", "zo"],
+    "terminal": ["mo"],
+    "separators": {"mo": " "},
+    "special": [["bo", "la", "过", ""], ["ji", "liao", "了", "-"]],
+    "tones": ["x", "r"],
+    "alternates": {"niexi": ["niexxix", "nierxir"]},
+    "converted": ["hu", "la", "lie", "liao", "bo"],
+    "convertedChains": {
+      "bo-la": ["bola", "boxlax", "borlar"],
+      "bo-lu": ["bolu", "boxlur", "borlur"]
+    },
+    "modals": [
+      ["duohu", "可以……了", "duoxhur", "duohu"],
+      ["tihu", "该……了", "tixhur", "tihu"],
+      ["tiehu", "该……了", "tierhux", "tiehu"]
+    ],
+    "modalPrefixes": {"duohu": ["do"], "tihu": ["do", "def"], "tiehu": ["do", "def"]}
+  },
+  "ipa": {
+    "codes": {
+      "ph":"pʰ", "th":"tʰ", "kh":"kʰ", "tsh":"tsʰ", "tjh":"tɕʰ", "tj":"tɕ",
+      "dj":"dʑ", "sj":"ɕ", "zj":"ʑ", "nj":"ȵ", "ng":"ŋ", "g":"ɡ", "gh":"ɣ",
+      "hh":"ħ", "qh":"ʕ", "pf":"ɸ", "qq":"ʔ", "ih":"ɨ", "uy":"ʉ", "uh":"ɯ",
+      "ee":"ɛ", "eh":"ə", "eo":"ɤ", "oo":"ɔ", "aa":"ɑ", "ae":"æ", "ii":"ɿ",
+      "^h":"ʰ", "m:":"m̩", "ng:":"ŋ̍"
+    },
+    "shift": {
+      "A":"ɑ", "B":"β", "C":"ɕ", "D":"ð", "E":"ɛ", "F":"ɸ", "G":"ɣ", "H":"ʰ", "I":"ɨ",
+      "J":"ʑ", "K":"ʔ", "L":"ɬ", "M":"ɯ", "N":"ŋ", "O":"ɔ", "P":"ʉ", "Q":"ȵ", "R":"ɿ",
+      "S":"ʂ", "T":"ʈ", "U":"ʊ", "V":"ə", "W":"ɤ", "X":"ħ", "Y":"ʕ", "Z":"ʐ"
+    },
+    "mobileDigits": ["zza", "zzs", "zzd", "zzf", "zzg"],
+    "digits": "¹²³⁴⁵",
+    "vowels": "iyɨʉɯueəɤoɛɔæaɑɿ",
+    "optionalNasal": "aeiouyɑɐəɛɜɤɨɪɔʊʉɯøʌ",
+    "southern": {"weak": "h", "voiceless": "ħ", "voiced": "ʕ", "front": "iyeɪʏøɨʉ"}
+  }
+}

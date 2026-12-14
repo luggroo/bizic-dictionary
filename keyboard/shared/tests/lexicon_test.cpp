@@ -1,4 +1,4 @@
-#include "lexicon.hpp"
+#include "fixture.hpp"
 
 #include <algorithm>
 #include <climits>
@@ -11,7 +11,7 @@
 
 using tujia::Candidate;
 using tujia::CandidateKind;
-using tujia::Lexicon;
+using Lexicon = TestLexicon;
 using tujia::Mode;
 using tujia::Orthography;
 
