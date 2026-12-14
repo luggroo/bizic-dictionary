@@ -10,6 +10,7 @@ const EDITORIAL_NOTES=[{
  id:'luxi-transcription-'+serial,wordIds:['yubao-60824-v-'+serial],kind:'记音校订',text:c.note
 }))];
 EDITORIAL_NOTES.push(
+ {id:'longshan-shanlu',wordIds:['yubao-60757-v-1277'],kind:'记音校订',text:'中国语保龙山点第 1277 条「山路」原记 khau³³khu⁵⁵la⁵⁵（kāokūlā）。据录音，首音节由 kāo 校为 kǎn，全词读作 kǎnkūlā（叶式拼音 kanrkuxlax）。'},
  {id:'baojing-che-tou',wordIds:['baojing-shilu-1482'],kind:'记音校订',text:'《保靖县土家语实录》第 66 页「车头」记作「权科巴」，首音节原印 tʻa⁵⁵。同页「车柱」的「权」记作 tsʻa⁵⁵，据此将「车头」首音节校为 tsʰa⁵⁵。'},
  {id:'wanmipo-xiunao-fusion',wordIds:['yubao-60823-v-2733'],kind:'词干与后缀',text:'可分析为 xi•unao：后缀 -unao 的 u 与词干融合，拼写作 xiu-náo。• 标示形态分析中的边界，- 标示融合后的拼写分界。'},
  {id:'wanmipo-piunao-fusion',wordIds:['yubao-60823-v-2870'],kind:'词干与后缀',text:'可分析为 pi•unao：后缀 -unao 的 u 与词干融合，拼写作 piu-náo。• 标示形态分析中的边界，- 标示融合后的拼写分界。'}

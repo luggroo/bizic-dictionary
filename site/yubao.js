@@ -9,6 +9,7 @@ const YUBAO_LUXI_CORRECTIONS={
  '2168':{original:'lɨ21tɕi21',corrected:'li21tɕi21',note:'原记音 lɨ²¹tɕi²¹；据录音，首音节校订为 li²¹。'}
 };
 function surveyWordCorrection(raw,point,serial){
+ if(point==='60757'&&serial==='1277'&&raw==='khau33khu55la55')return {original:raw,corrected:'khan21khu55la55'};
  const correction=point==='60824'?YUBAO_LUXI_CORRECTIONS[serial]:point==='60757'&&serial==='2355'?{original:'pi24tsɿ33ka21',corrected:'pi24tsɿ33kha21',note:'原记音 pi²⁴tsɿ³³ka²¹；末音节声母校订为送气音 [kʰ]。'}:null;
  return correction&&raw.normalize('NFC')===correction.original.normalize('NFC')?correction:null;
 }
