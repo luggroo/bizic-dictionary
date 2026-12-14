@@ -17,3 +17,9 @@ python -B -X utf8 keyboard/rime/windows/kit.py "D:\Temp\bizic-win-x64-merged"
 x64 合并构建的工作流在同一台临时 Windows 主机上顺序测试合并版 1.18.0 和小狼毫随附的 1.13.1 + Lua。先跑完 IPC、输入法和编辑器正确性检查，再在已预热的同一个服务端、客户端和编辑控件中重复三轮。每轮包含 94 串、597 次组字键及 94 次空格提交。脚本逐次读取控件核对文字，按升序最近上位值输出 P50、P95、P99 微秒。
 
 计时自调用 `ImeProcessKey` 前至它返回并处理完当时已排队的窗口消息，分开记录组字和空格。排除选区设置、等待读回和截图。数据反映包含客户端、进程间通信、引擎和窗口消息的热路径。两组 librime 版本不同，不能将差值全部归因于 C++ 和 Lua，也不能由此推算实际屏幕刷新或首次弹出。
+
+### 含中文和空格的路径
+
+在 Wine 10 的英文环境下，使用 MSVC 测试包的 1.18.0 显式 DLL 和 MinGW-w64 探针，先将插件放在 `土家语 test kit`。宽字符绝对路径可加载，在纯 ASCII 的资料目录输入 `nga35n` 加 Tab 可提交 ŋa³⁵ŋ。再把工作目录换成 `试验 profile`，同一 DLL 能加载，部署和组建会话却报 `No Unicode translation`。上游 [资源路径](https://github.com/rime/librime/blob/1.18.0/src/rime/resource.cc)先取绝对路径，[YAML 读取](https://github.com/rime/librime/blob/1.18.0/src/rime/config/config_data.cc)又调用 `file_path.string()`，受进程代码页影响。
+
+实验探针用宽字符环境变量加载 DLL，并以 [manifest](utf8.manifest) 仅对本进程指定 UTF-8 代码页。重新构建探针后，保持两个中文路径不变，142 项固定用例、2,642 次直打和 5,745 种词表输入均通过。Wine 是交叉检查。MSVC CI 另在含中文和空格的目录中构建临时资料，解压目录和资料目录分别验证。本设置不会修改小狼毫、系统语言或用户的区域设置。老版本 Windows 如不支持进程级 UTF-8，可改用单独的 ASCII 临时目录进行这项测试。

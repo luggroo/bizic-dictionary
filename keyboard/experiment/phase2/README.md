@@ -8,15 +8,15 @@
 
 | 路径 | 编译或生成 | 实际引擎 | 客户端 | 实际编辑框 |
 | --- | --- | --- | --- | --- |
-| x64 原装小狼毫 0.17.4，标准包 | 通过 | 1.13.1 + Lua 通过 | WeaselServer、IMM 通过 | [普通 3 串、IPA 94 串、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238140/job/152037050416) |
+| x64 原装小狼毫 0.17.4，标准包 | 通过 | 1.13.1 + Lua 通过 | WeaselServer、IMM 通过 | [普通 3 串、IPA 94 次、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238140/job/152037050416) |
 | x64 官方 librime，标准包 | 通过 | 1.18.0 + Lua 通过 | 未测 | 未测 |
-| x64 合并插件 | MSVC 通过 | 1.18.0 通过 | 原版服务端、IMM 配隔离引擎通过 | [普通 3 串、IPA 6 串通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413056/job/152034107026) |
+| x64 合并插件 | MSVC 通过 | 1.18.0 通过 | 原版服务端、IMM 配隔离引擎通过 | [普通 3 串、IPA 94 次、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238085/job/152037050990) |
 | x64 独立 DLL | MSVC 通过 | [特制宿主显式加载通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076676) | 原装宿主缺少所需导出 | 未测 |
 | ARM64 合并插件 | 原生 MSVC 通过 | [Windows 11 ARM64 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076720) | 未测 | 未测 |
 
 这些记录来自 Windows 托管虚拟机。在 Linux 上还用 Wine 10 调用了两份官方 x64 DLL，计为交叉复核。原版和合并版分别运行在空配置下，测试进程没有注册输入法。先通过 IPC 验证服务端组字与提交，再由独立进程调用官方 `weaselx64.ime`，将虚拟键、Shift 状态和扫描码交给输入法。从有焦点的 Win32 EDIT 读出内容，测试程序没有把预期文字写入控件。此方法尚未覆盖 TSF 注册、记事本、Office、实际硬件键盘或系统升级。
 
-[标准包候选窗](weasel-0174-lua-ipa.png) · [原生候选窗](weasel-0174-merged-ipa.png) · [Win32 编辑框](weasel-0174-lua-ipa-edit.png) · [Linux 编辑器](bizic_native_ipa-commit.png) · [Chromium 直打](chromium-ipa.png)
+[标准包候选窗](weasel-0174-lua-ipa.png) · [原生候选窗](weasel-0174-merged-ipa.png) · [原装编辑框](weasel-0174-lua-ipa-caret.png) · [合并版编辑框](weasel-0174-merged-ipa-caret.png) · [Linux 编辑器](bizic_native_ipa-commit.png) · [Chromium 直打](chromium-ipa.png)
 
 小狼毫不能靠向用户词库目录复制 DLL 自动发现模块。上游 Windows 模块路径仍未实现，官方构建缺少部分 C++ 组件导出。显式 DLL 测试需要额外导出，出现 LNK4197 警告。建议优先用上游 `BUILD_MERGED_PLUGINS=ON`。macOS 的目录、依赖、架构、签名与其他平台的运行层次见[跨平台矩阵](../../rime/native/PLATFORMS.md)。不向已签名应用写入文件。
 
@@ -24,7 +24,7 @@
 
 - 之前先删调值前的冒号，导致 `m:35` 和 `ng:55` 丢失成音节标记。C++ 和 Lua 现在先识别完整音标码，再处理调值。网页组合键也保留了成音节标记后的上标。对应输出为 m̩³⁵、ŋ̍⁵⁵，`nga:55` 仍为 ŋa⁵⁵。
 - 输入 `nga35n` 后按 Tab 得 ŋa³⁵ŋ。用退格改变 `tjha55nga24` 末位，再键入 5，得到 tɕʰa⁵⁵ŋa²⁵。另在第 6 个 UTF-16 单位处插入 m̩³⁵，替换区间 [6, 10) 为 ŋ̍⁵⁵，回读 tɕʰa⁵⁵ŋ̍⁵⁵ŋa²⁵，光标折叠在 10。
-- [42 条编辑轨迹](../../rime/ipa-typing.tsv)由 Rime、主机 JNI、Swift、WASM 和 Chromium 共用。Rime 另跑 26 个字母菜单、40 个快捷码、21 个已取消别名、71 种带前文换选、1,600 种隔音组合和 1,000 种带调组合。94 串由当前固定用例中的 52 条直打加上 42 条编辑构成，不重复累计为独立测试集。
+- [42 条编辑轨迹](../../rime/ipa-typing.tsv)由 Rime、主机 JNI、Swift、WASM 和 Chromium 共用。Rime 另跑 26 个字母菜单、40 个快捷码、21 个已取消别名、71 种带前文换选、1,600 种隔音组合和 1,000 种带调组合。94 次由当前固定用例中的 52 条直打加上 42 条编辑构成。两组均有 `tjha55nga24`，共 93 种不同键串。
 - Fcitx 5.1.12 在 Debian 13 的 Xvfb 下向 Mousepad 输入，标准包和映射原生插件都读回 3 行普通输入和 4 行 IPA。高负载时 TSV 原生版有一次把下一串的 m 留在上一行，轻载复测通过。仍需评估繁忙桌面上的输入延迟。
 
 ### 真实词表逐键复核
@@ -38,9 +38,28 @@
 | 两地共用 | 7 | 7 | 0 | 0 |
 | 合计 | 7,188 | 6,464 | 472 | 252 |
 
-6,464 行去重得 **5,745 个提交串，61,810 键**。Linux 的原生映射、Desktop 和 iOS 两种标准包、主机 JNI、Swift、Node 中的 WASM 均通过。Wine 10 下对两份原版 Windows DLL 交叉复核也通过。此项统计引擎回放，客户端实打另计。分隔符涉及多次提交，单串检查未覆盖。其余 252 行按首个无法编码的字符计，ɜ 占 153，ɘ 占 71，拉丁 g 占 14，另有组合附标和非常规标点。直打 g 对应国际音标 ɡ，保留原表差异，未擅自增设键位或更改词库。
+6,464 行去重得 **5,745 个提交串，61,810 键**。Linux 的原生映射、Desktop 和 iOS 两种标准包、主机 JNI、Swift、Node 中的 WASM 均通过。[两份官方 x64 DLL 在 Windows 上分别通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385602/job/152048281899)。Wine 10 下对同两份 DLL 的交叉复核，以及[中文目录中的实验 DLL](../../rime/windows/README.md)也通过。此项统计引擎回放，客户端实打另计。分隔符涉及多次提交，单串检查未覆盖。其余 252 行按首个无法编码的字符计，ɜ 占 153，ɘ 占 71，拉丁 g 占 14，另有组合附标和非常规标点。直打 g 对应国际音标 ɡ，保留原表差异，未擅自增设键位或更改词库。
 
 执行 `python3 -B keyboard/rime/ipa_corpus.py --write /tmp/bizic-ipa.tsv` 可生成输入和期望值。设置环境变量 `BIZIC_IPA_TRACES` 为文件路径，可在实验版 Swift 测试中追加这批输入。Rime 的 verify.py、实验 JNI 的 test-core.sh 和 WASM 的 build-session.sh 自动执行。
+
+### IPA 连续输入
+
+[Linux 三轮逐遍数据](ipa-linux.json)取自与四路基准相同的二进制。每路三次新进程，轮换次序。每次固定到逻辑 CPU 1，在同一方案连续输入六遍上述词表，逐串核对提交。每进程 34,470 次提交、370,860 键。旧 Lexicon 没有直打接口。此处单独计三路，未给旧引擎填入虚拟数字。
+
+| Debian 13 路径 | 从启动到首键候选 ms | 第六遍每键 P50 / P95 / P99 微秒 | 首遍 → 第六遍 RSS MiB |
+| --- | ---: | ---: | ---: |
+| 映射 Session | 68.88 | 2.91 / 5.44 / 8.28 | 30.26 → 30.26 |
+| 映射原生 Rime | 123.08 | 5.43 / 9.13 / 30.87 | 34.65 → 34.65 |
+| 标准 Lua | 5.25 | 52.10 / 114.30 / 178.28 | 7.68 → 7.68 |
+
+表中列三次中位数。各键包含组字和读取候选，不计最终空格、控件绘制或文字回读。共享主机另有独立的驻留测试，PSS 受映射页与动态库共享影响。Lua 的首次候选较快，独立 C++ 的逐键耗时最低。可用以下命令复现，目录需尚未创建。
+
+```sh
+python3 -B keyboard/experiment/diff/run.py /tmp/bizic-diff
+python3 -B keyboard/experiment/memory/measure.py /tmp/bizic-diff /tmp/bizic-index --mapped-only
+taskset -c 1 python3 -B keyboard/experiment/memory/ipa_run.py /tmp/bizic-diff /tmp/bizic-index /tmp/bizic-ipa
+taskset -c 4 python3 -B keyboard/experiment/memory/residency.py /tmp/bizic-diff /tmp/bizic-index /tmp/bizic-stay
+```
 
 ## 语言结果
 

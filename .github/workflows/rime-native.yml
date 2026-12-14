@@ -108,12 +108,12 @@ jobs:
         run: |
           git -C upstream submodule update --init --depth=1 deps/leveldb deps/opencc deps/yaml-cpp deps/marisa-trie
           if ($LASTEXITCODE) { throw 'Failed to fetch pinned license files' }
-          python -B -X utf8 keyboard/rime/windows/kit.py 'test kit' --assemble ${{ matrix.mode }}
+          python -B -X utf8 keyboard/rime/windows/kit.py '土家语 test kit' --assemble ${{ matrix.mode }}
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'
         with:
           name: bizic-win-${{ matrix.arch }}-${{ matrix.mode }}
-          path: test kit/
+          path: 土家语 test kit/
           if-no-files-found: error
           retention-days: 7
       - name: Replay Win32 IMM on the same x64 VM with the merged engine and the stock Lua control

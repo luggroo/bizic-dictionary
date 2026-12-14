@@ -35,8 +35,10 @@ def check(args, root):
         stage.extend(["--compiler", args.compiler])
     run(*stage)
     if args.index_test:
-        run(args.index_test, assets, stdin=subprocess.DEVNULL)
-    probe = [args.probe, shared, user]
+        run(args.index_test, assets.relative_to(root), stdin=subprocess.DEVNULL)
+    # C probes start in root. Relative, ASCII profile names keep the
+    # Windows C runtime from narrowing a non-ASCII temporary path.
+    probe = [args.probe, shared.name, user.name]
     run(*probe, "--deploy")
     assert (user / "build/bizic_native.schema.yaml").is_file()
     run(sys.executable, RIME / "verify.py", *probe)
@@ -86,5 +88,5 @@ if __name__ == "__main__":
     for name in ("probe", "plugin", "compiler", "index-test", "metadata"):
         parser.add_argument("--" + name, type=Path, required=name == "probe")
     options = parser.parse_args()
-    with TemporaryDirectory(prefix="bizic-") as directory:
+    with TemporaryDirectory(prefix="bizic-词库 ") as directory:
         check(options, Path(directory))

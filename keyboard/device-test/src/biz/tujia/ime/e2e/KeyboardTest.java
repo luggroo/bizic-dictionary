@@ -882,7 +882,12 @@ public final class KeyboardTest extends Instrumentation {
         pressCandidate("汉语，中", false);
         expectText(host.second, "ngaf yer ga诶sanx中guo");
         waitForNode("待选拼写 guo", false);
-        pressCandidate("汉语，国", false);
+        // The full northern dictionary fills eight pages before the plain
+        // Mandarin 国. Traverse the actual pager and check the exact action.
+        Card country = findPagedCard("汉语，国", true);
+        if (!country.lines.equals(Collections.singletonList("国")))
+            throw new AssertionError("Unexpected Mandarin fallback: " + country.lines);
+        tap(country.bounds.centerX(), country.bounds.centerY());
         expectText(host.second, "ngaf yer ga诶sanx中国");
         waitForNode("待选拼写 ", false);
 

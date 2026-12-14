@@ -13,10 +13,16 @@
 #endif
 
 inline bool initializeBizicTest(RimeApi* api, RimeTraits* traits) {
-    if (const char* path = std::getenv("BIZIC_TEST_PLUGIN")) {
-        if (!std::filesystem::u8path(path).is_absolute()) return false;
 #ifdef _WIN32
-        auto module = LoadLibraryExW(std::filesystem::u8path(path).c_str(), nullptr,
+    // Do not round-trip the path through the active ANSI code page.
+    const wchar_t* path = _wgetenv(L"BIZIC_TEST_PLUGIN");
+#else
+    const char* path = std::getenv("BIZIC_TEST_PLUGIN");
+#endif
+    if (path) {
+        if (!std::filesystem::path(path).is_absolute()) return false;
+#ifdef _WIN32
+        auto module = LoadLibraryExW(path, nullptr,
                                      LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
         if (!module) {
             std::cerr << "LoadLibraryExW failed: " << GetLastError() << '\n';

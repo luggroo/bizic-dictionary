@@ -102,6 +102,11 @@ if(BIZIC_TESTS)
   endif()
   if(WIN32)
     target_compile_definitions(bizic-probe PRIVATE RIME_IMPORTS)
+    # YAML::LoadFile in librime 1.18 narrows the absolute path to the
+    # active code page. Set UTF-8 only on the isolated executable.
+    if(MSVC)
+      target_sources(bizic-probe PRIVATE "${bizic}/../windows/utf8.manifest")
+    endif()
     # Avoid relying on PATH when testing a locally built rime.dll.
     if(NOT standalone)
       set_target_properties(bizic-probe PROPERTIES
