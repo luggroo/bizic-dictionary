@@ -55,6 +55,12 @@ try {
   assert.equal(session.personalOrder([]).length, 0);
   assert.equal(session.ipaKey('2'), null);
   assert.equal(session.ipaKey('N'), null);
+  for (const reject of [()=>session.query('a',{caret:2}),()=>session.reset('a\0'),
+                         ()=>session.addPhrase('a','b\0')]){
+    assert.equal(session.ipaKey('n').selected.text,'n');
+    reject();
+    assert.equal(session.ipaKey('Tab'),null);
+  }
   const beforeMove = session.ipaKey('n');
   assert.deepEqual(Array.from(beforeMove.items, c => c.text), ['n', 'ŋ', 'ȵ', 'ŋ̍']);
   assert.equal(session.ipaKey('ArrowUp').selected.text, 'n');

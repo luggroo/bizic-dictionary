@@ -59,7 +59,7 @@ jobs:
           7z x -y -oupstream deps.7z
           if ($LASTEXITCODE) { throw 'Dependency extraction failed' }
           Get-Archive 'https://archives.boost.io/release/1.92.0/source/boost_1_92_0.7z' '57f2ded2390068a44d88748425067e01a8c285257a4d9611d04ade9d8ec68615' boost.7z
-          7z x -y boost.7z 'boost_1_92_0/boost/*' -r
+          7z x -y boost.7z 'boost_1_92_0/boost/*' 'boost_1_92_0/LICENSE_1_0.txt' -r
           if ($LASTEXITCODE -or !(Test-Path boost_1_92_0/boost/version.hpp)) { throw 'Missing Boost headers' }
           cmake -S upstream -B build-rime -A $arch -DBUILD_TEST=OFF -DBUILD_STATIC=ON `
             -DBUILD_SHARED_LIBS=ON -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
@@ -102,6 +102,20 @@ jobs:
           codesign -dv "$plugin" 2>&1 || echo 'No embedded signature'
       - name: Exercise registration, deployment, typing and commit through librime
         run: ctest --test-dir build-rime/plugins/bizic -C Release -V --no-tests=error
+      - name: Verify relocated Windows binaries against a fresh disposable profile
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git -C upstream submodule update --init --depth=1 deps/leveldb deps/opencc deps/yaml-cpp deps/marisa-trie
+          if ($LASTEXITCODE) { throw 'Failed to fetch pinned license files' }
+          python -B -X utf8 keyboard/rime/windows/kit.py 'test kit' --assemble ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: bizic-win-${{ matrix.arch }}-${{ matrix.mode }}
+          path: test kit/
+          if-no-files-found: error
+          retention-days: 7
       - name: Exercise an isolated WeaselServer 0.17.4 through its IPC client interface
         if: runner.os == 'Windows' && matrix.arch == 'x64' && matrix.mode == 'merged'
         timeout-minutes: 4

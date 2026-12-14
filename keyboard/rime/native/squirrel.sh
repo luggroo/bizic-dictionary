@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exercise an extracted Squirrel runtime. Never modify or launch Squirrel.app.
+# Exercise an extracted, unmodified Squirrel runtime without installing it.
 set -euo pipefail
 [[ $(uname -s) == Darwin ]]
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -41,11 +41,17 @@ cmake -S sdk -B headers -DBUILD_TEST=OFF -DBUILD_MERGED_PLUGINS=OFF \
 mkdir shared
 printf 'config_version: "1.0"\nschema_list: []\n' > shared/default.yaml
 python3 "$here/../package.py" "$temp"
-unzip -q Bizic-Desktop-*.zip -d profile
+unzip -q Bizic-Desktop-*.zip -d Desktop
 clang++ -std=c++17 -Isdk/src "$here/../probe.cc" "$lib/librime.1.dylib" \
     "$lib/rime-plugins/librime-lua.dylib" -Wl,-rpath,"$lib" -Wl,-rpath,"$lib/rime-plugins" -o lua-probe
-./lua-probe "$temp/shared" "$temp/profile" --deploy
-python3 "$here/../verify.py" "$temp/lua-probe" "$temp/shared" "$temp/profile"
+./lua-probe "$temp/shared" "$temp/Desktop" --deploy
+python3 "$here/../verify.py" "$temp/lua-probe" "$temp/shared" "$temp/Desktop"
+python3 "$here/../../tools/ov_preview.py" ov
+cut -f1 ov/ov.tsv | LC_ALL=C sort -u > ov/keys
+awk -F '\t' '$4 == "composed" {print $1}' ov/ov.tsv | LC_ALL=C sort -u > ov/composed
+{ cat ov/keys; sed 's/$/-lie/' ov/composed; } |
+    sed 's/^/bizic /' | ./lua-probe "$temp/shared" "$temp/Desktop" --all > ov/rime
+python3 "$here/../check_ov.py" ov --lua
 
 # Give an unmodified copy its own plugin directory. The C++ host loads the
 # default modules. Neither the application bundle nor its signature is changed.
@@ -63,3 +69,17 @@ otool -L "$plugin"
 python3 "$here/check.py" --probe "$temp/native/bizic-probe" --mode discovery --plugin "$plugin" \
     --metadata "$temp/native/bizic-metadata" --compiler "$temp/native/bizic-compile" \
     --index-test "$temp/native/bizic-index-test"
+
+# --build is Squirrel's one-shot current-directory deployer. It may request
+# provisional notifications, so run this part only on disposable hosted CI.
+if [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]; then
+    unzip -q Bizic-Desktop-*.zip -d cli
+    cp shared/default.yaml cli/
+    (cd cli && "$app/Contents/MacOS/Squirrel" --build)
+    for name in bizic bizic_ye bizic_phone bizic_ipa; do
+        test -s "cli/build/$name.schema.yaml"
+    done
+    echo 'Squirrel --build generated all four schemas. Replaying that profile through librime.'
+    python3 "$here/../verify.py" "$temp/lua-probe" "$temp/cli" "$temp/cli"
+    codesign --verify --verbose=2 "$app"
+fi

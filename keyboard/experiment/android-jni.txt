@@ -1,0 +1,50 @@
+Host JNI lexicon=11115827678ns firstCandidate=62165588ns
+Host JNI session=false n=860 P50=741719ns P95=21220968ns P99=40214373ns
+Rss:              297468 kB
+Pss:              278911 kB
+host peak KiB 296896
+Host JNI lexicon=6876743520ns firstCandidate=18083247ns
+Host JNI session=true n=860 P50=1019208ns P95=12048174ns P99=31481075ns
+Rss:              243524 kB
+Pss:              224950 kB
+host peak KiB 242924
+Host JNI lexicon=10808924707ns firstCandidate=10713944ns
+Host JNI session=true n=860 P50=1154146ns P95=18980468ns P99=35720172ns
+Rss:              243364 kB
+Pss:              225951 kB
+host peak KiB 242868
+Host JNI lexicon=9024887804ns firstCandidate=54295804ns
+Host JNI session=false n=860 P50=647943ns P95=23101294ns P99=38053616ns
+Rss:              297800 kB
+Pss:              280032 kB
+host peak KiB 297480
+Host JNI lexicon=12262343954ns firstCandidate=29900918ns
+Host JNI session=false n=860 P50=508651ns P95=13532071ns P99=33457992ns
+Rss:              297520 kB
+Pss:              280317 kB
+host peak KiB 296988
+Host JNI lexicon=6446201762ns firstCandidate=7947023ns
+Host JNI session=true n=860 P50=1049215ns P95=4953399ns P99=24309638ns
+Rss:              243700 kB
+Pss:              226180 kB
+host peak KiB 243296
+ID excluded by Android asset projection w1380
+ID excluded by Android asset projection yubao-60823-v-2195
+ID excluded by Android asset projection w2075
+ID excluded by Android asset projection li2021-238-28
+ID excluded by Android asset projection li2021-134-33
+ID excluded by Android asset projection stedt-rn-349868
+ID excluded by Android asset projection stedt-rn-453733
+ID excluded by Android asset projection yubao-60756-v-2175
+ID excluded by Android asset projection han-tujia-56-ecbe6ff189743e
+ID excluded by Android asset projection han-tujia-115-d7441dbd02888d
+ID excluded by Android asset projection yubao-60823-v-0569
+ID excluded by Android asset projection yubao-60756-v-0553
+ID excluded by Android asset projection yubao-60823-v-0570
+ID excluded by Android asset projection han-tujia-532-b6c1d99a3d3419
+ID excluded by Android asset projection stedt-rn-43386
+ID excluded by Android asset projection stedt-rn-288924
+Host JNI session=false n=32 form=31/31/32 ID=10/10/11
+Host JNI session=false n=2032 form=1251/1713/2032 ID=756/906/956
+Host JNI session=true n=32 form=31/32/32 ID=16/21/32
+Host JNI session=true n=2032 form=1251/2024/2032 ID=859/1393/2032

@@ -6,6 +6,7 @@
 #include "language_rules.hpp"
 #include "personal.hpp"
 #include "physical_keys.hpp"
+#include <algorithm>
 #include <set>
 #include <tuple>
 #include <utility>
@@ -112,6 +113,15 @@ bool sessionQuery(const tujia::Lexicon& lexicon, const std::string& input, tujia
     session.reset(operation == 2 ? input : history);
     choices = session.query(request);
     if (operation == 12) {
+        // Han cards group identical written forms. Keep one leading direct
+        // spelling, then expose distinct reverse senses before the remaining
+        // direct homophones, as on the legacy four-column Android strip.
+        if (mode == tujia::Mode::Han && !choices.empty() &&
+            choices.front().source == "dictionary" && !choices.front().chineseReverse) {
+            std::stable_partition(choices.begin() + 1, choices.end(),
+                [](const tujia::Choice& c) { return c.source == "reverse" && !c.composed; });
+            for (size_t i = 0; i < choices.size(); ++i) choices[i].rank = static_cast<int>(i);
+        }
         // Mixed consumes a whole segment. Keep shorter edits, syllable cards,
         // verbatim Han and other mobile-only actions from the SAME lexicon.
         // Never drop a distinct source ID or a different consumption range.

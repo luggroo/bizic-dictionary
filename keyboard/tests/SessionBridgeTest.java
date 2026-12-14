@@ -156,6 +156,22 @@ public final class SessionBridgeTest {
                 return;
             }
             physicalIpa(engine);
+            // Actual 0.4.14 data include the northern 安卡 between 架 and 坡.
+            // Require the same visible first four and IDs in both engines.
+            List<Candidate> ga = engine.typingMatches("ga", Mode.HAN, Orthography.YE, "",
+                    new ChineseInputOptions(true, true, 255, new int[0]));
+            String[] forms = {"架", "安卡", "坡", "石"};
+            String[] ids = {"w684", "stedt-rn-415461", "w1740", "w2059"};
+            for (int i = 0; i < forms.length; i++) {
+                check(ga.get(i).text.equals(forms[i]) && ga.get(i).lexemeIds.equals(ids[i]),
+                        "First Han page lost " + forms[i] + " / " + ids[i]);
+            }
+            Candidate child = find(engine.handwritingSuggestions("波", Mode.HAN, Orthography.YE), "波俐", "w309");
+            check(child.shortMeaning.equals("孩子") && child.meaning.contains("小孩"),
+                    "Short gloss and expanded sense on handwriting continuation");
+            Candidate append = engine.nextHandwrittenGlyphs("前波").get(0);
+            check(append.text.equals("俐") && append.consumed == 0 && append.shortMeaning.equals(child.shortMeaning)
+                    && append.meaning.equals(child.meaning), "Append the next glyph without replacing the existing stem");
             // The legacy spelling card merges several senses of gaf, including
             // non-verbs. Its surface cannot be used to infer an arbitrary ID.
             Candidate eat = engine.typingMatches("gaf", Mode.PINYIN, Orthography.YE, "w309", null)

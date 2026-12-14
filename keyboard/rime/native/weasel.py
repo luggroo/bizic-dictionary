@@ -57,7 +57,9 @@ def capture(pid, dest):
 
     gui.EnumWindows(collect, 0)
     if bounds:
-        image = ImageGrab.grab(bbox=bounds[0], include_layered_windows=True)
+        # Exclude transparent rounded edges around the candidate panel.
+        l, t, r, b = bounds[0]
+        image = ImageGrab.grab(bbox=(l+7, t+7, r-7, b-7), include_layered_windows=True)
         image.save(dest)
         print("Captured Weasel window", bounds[0])
     else:

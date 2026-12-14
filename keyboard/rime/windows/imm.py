@@ -107,9 +107,13 @@ def test(client, schema, shot):
             if (start.value, end.value) != (10, 10):
                 raise AssertionError(("post-commit caret", start.value, end.value))
             print(schema, "Win32 EDIT insertion, replacement and caret passed", flush=True)
-        rect = wt.RECT()
-        if ui.GetWindowRect(hwnd, ct.byref(rect)) and ui.GetForegroundWindow() == hwnd.value:
-            ImageGrab.grab(bbox=(rect.left, rect.top, rect.right, rect.bottom)).save(shot)
+        # Capture only our opaque client area. The non-client shadow can
+        # expose fragments of unrelated windows behind the editor.
+        rect, origin = wt.RECT(), wt.POINT()
+        if (ui.GetClientRect(hwnd, ct.byref(rect)) and ui.ClientToScreen(hwnd, ct.byref(origin))
+                and ui.GetForegroundWindow() == hwnd.value):
+            ImageGrab.grab(bbox=(origin.x, origin.y, origin.x + rect.right,
+                                origin.y + rect.bottom)).save(shot)
     finally:
         module.ImeSetActiveContext(imc, False)
         module.ImeSelect(imc, False)

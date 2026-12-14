@@ -117,6 +117,7 @@ public final class KeyboardTest extends Instrumentation {
                 testPrivateFieldHistory();
                 testPersonalLearningControls();
             }
+            if (suite.equals("upgrade-write")) testUserDictionary();
             if (suite.equals("upgrade-read")) {
                 stage("The upgraded keyboard completes the saved IPA word");
                 checkPersonalIpa("qvq", "qvqvqv", true);
@@ -1997,7 +1998,8 @@ public final class KeyboardTest extends Instrumentation {
 
         stage("Handwriting appends only the text after the wave mark, including through the reader");
         Card continuation = findPagedCard("～俐", false);
-        if (!continuation.lines.equals(Arrays.asList("小孩", "～俐")))
+        // w309 uses 孩子 above the card and keeps 小孩 in the full gloss.
+        if (!continuation.lines.equals(Arrays.asList("孩子", "～俐")) || !continuation.name.contains("小孩"))
             throw new AssertionError("Expected the completed word's meaning above its next character: " + continuation.lines);
         if (suite.equals("hand-ux")) {
             stage("Append glyph and gloss bounds: " + continuation.lineBounds);
@@ -3037,7 +3039,7 @@ public final class KeyboardTest extends Instrumentation {
         press("句号");
         type("zaolai");
         pressCandidate("早饭，早来", false);
-        waitForNode("联想 吃、咬，架", false);
+        waitForNode("联想 吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺，架", false);
         if (!pageCards("联想 中午，半日猜").isEmpty())
             throw new AssertionError("Private editor personalized a repeated continuation");
         expectText(host.first, "早来半日猜。早来");
@@ -3268,9 +3270,12 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private void assertMixedPage(List<Card> page) {
-        if (!page.get(0).lines.equals(Arrays.asList("吃", "架"))
-                || !page.get(1).lines.equals(Arrays.asList("嫁", "坡")))
-            throw new AssertionError("Published ga ranking changed: " + page.get(0).lines + ", " + page.get(1).lines);
+        // Use the complete 0.4.14 northern dictionary. SessionBridgeTest also
+        // checks these four source IDs on the old and new JNI routes.
+        String[][] expected = {{"吃", "架"}, {"夹", "安卡"}, {"嫁", "坡"}, {"肉", "石"}};
+        for (int i = 0; i < expected.length; ++i)
+            if (!page.get(i).lines.equals(Arrays.asList(expected[i])))
+                throw new AssertionError("0.4.14 ga rank " + (i + 1) + " changed: " + page.get(i).lines);
         AccessibilityNodeInfo row = candidateRow(page.get(0));
         int advances = 0;
         Card ambiguous = null;

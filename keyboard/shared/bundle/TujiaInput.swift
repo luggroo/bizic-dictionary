@@ -306,12 +306,18 @@ public final class InputSession {
 
     public var history: String { String(cString: tji_session_history(handle)) }
 
+    private func beginRequest(_ valid: Bool) -> Bool {
+        menu = []
+        // A rejected request must also discard the native physical composition.
+        if !valid { _ = tji_session_ipa_key(handle, 27) }
+        return valid
+    }
+
     public func query(_ input: String, form: InputForm = .spelling, output: Output = .marked,
                       intent: Intent = .mixed, chineseInput: UInt32 = 0, handwritten: Bool = false,
                       caret: Int32 = -1, dialects: Int32 = 3, includeExtensions: Bool = true,
                       learn: Bool = false) throws -> [SessionChoice] {
-        menu = []
-        guard !input.utf8.contains(0), caret >= -1, Int(caret) <= input.utf16.count,
+        guard beginRequest(!input.utf8.contains(0) && caret >= -1 && Int(caret) <= input.utf16.count),
               let ptr = tji_session_query(handle, input, form.rawValue, output.rawValue, intent.rawValue,
                                           chineseInput, handwritten ? 1 : 0, caret, dialects,
                                           includeExtensions ? 1 : 0, learn ? 1 : 0) else { return [] }
@@ -370,13 +376,11 @@ public final class InputSession {
     }
 
     public func reset(history: String = "") -> Bool {
-        menu = []
-        return !history.utf8.contains(0) && tji_session_reset(handle, history) != 0
+        return beginRequest(!history.utf8.contains(0)) && tji_session_reset(handle, history) != 0
     }
 
     public func addPhrase(key: String, text: String) -> Bool {
-        menu = []
-        return !key.utf8.contains(0) && !text.utf8.contains(0) && tji_session_add_phrase(handle, key, text) != 0
+        return beginRequest(!key.utf8.contains(0) && !text.utf8.contains(0)) && tji_session_add_phrase(handle, key, text) != 0
     }
 }
 #endif

@@ -8,6 +8,13 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
   let menu=[];
   const outputs=['ye','marked','ipa','directIpa'];
   const intents=['mixed','lookup','reverse','handwritten','next','completion','syllable','ipaPrefix','nextGlyph','handwritingSuggestions'];
+  function beginRequest(validInput){
+    menu=[];
+    // Local validation can bypass native query/reset. Never let a later
+    // Tab bring back the previous physical composition in that case.
+    if(handle&&!validInput)api.tji_session_ipa_key(handle,27);
+    return !!handle&&validInput;
+  }
   function snapshot(json){
     menu=JSON.parse(readString(json)).map(Object.freeze);
     return menu.slice();
@@ -36,8 +43,7 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
     },
     query(input,{mode=0,output='marked',intent='mixed',chineseInput=0,
       handwritten=false,caret=-1,dialects=3,includeExtensions=true,learn=false}={}){
-      menu=[];
-      if(!handle||!valid(input)||!Number.isInteger(caret)||caret< -1||caret>input.length)return [];
+      if(!beginRequest(valid(input)&&Number.isInteger(caret)&&caret>=-1&&caret<=input.length))return [];
       const json=withBuffers([input],([s])=>api.tji_session_query(handle,s.addr,mode,
         outputs.indexOf(output),intents.indexOf(intent),chineseInput,+handwritten,
         caret,dialects,+includeExtensions,+learn));
@@ -53,12 +59,10 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
     },
     get history(){return handle?readString(api.tji_session_history(handle)):''},
     reset(history=''){
-      menu=[];
-      return !!handle&&valid(history)&&withBuffers([history],([h])=>!!api.tji_session_reset(handle,h.addr));
+      return beginRequest(valid(history))&&withBuffers([history],([h])=>!!api.tji_session_reset(handle,h.addr));
     },
     addPhrase(key,text){
-      menu=[];
-      return !!handle&&valid(key)&&valid(text)&&withBuffers([key,text],([k,t])=>
+      return beginRequest(valid(key)&&valid(text))&&withBuffers([key,text],([k,t])=>
         !!api.tji_session_add_phrase(handle,k.addr,t.addr));
     },
     close(){

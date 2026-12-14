@@ -9,6 +9,7 @@ on:
       - 'keyboard/rime/ipa-typing.tsv'
       - 'keyboard/device-test/**'
       - 'keyboard/qa/session-emulator.sh'
+      - 'keyboard/tools/build-apk.sh'
       - 'keyboard/qa/device/**'
       - 'keyboard/qa/measure-android.sh'
       - 'keyboard/qa/verify-apk.py'
@@ -50,7 +51,7 @@ jobs:
           bash tools/test-ismantic.sh "$RUNNER_TEMP/ort.jar"
       - name: Build and inspect unsigned Session APKs
         run: |
-          ./gradlew --no-daemon -PpinnedReader=true -PbizicSessionBuild=true :app:assembleTypingOnlySession :app:assembleHandwritingSession :app:assembleHandwritingDebug
+          ./gradlew --no-daemon -PpinnedReader=true -PbizicSessionBuild=true :app:assembleTypingOnlySession :app:assembleHandwritingSession
           tools="$ANDROID_HOME/build-tools/35.0.0"
           for flavor in handwriting typingOnly; do
             args=()
@@ -64,18 +65,57 @@ jobs:
           name: android-session-unsigned
           path: keyboard/app/build/outputs/apk/*/session/*-unsigned.apk
           if-no-files-found: error
+  device:
+    needs: session
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ipa, core, features, performance]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        if: matrix.suite == 'performance'
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-session-unsigned
+          path: keyboard/build/unsigned
+      - name: Install SDK for the test editor
+        run: >-
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35'
+          'build-tools;35.0.0'
+      - name: Build the matching debug control on the disposable runner
+        if: matrix.suite == 'performance'
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358' 'cmake;3.22.1'
+          ./gradlew --no-daemon -PpinnedReader=true :app:assembleHandwritingDebug
       - name: Prepare ephemeral emulator fixtures
+        env:
+          SUITE: ${{ matrix.suite }}
         run: |
           export TUJIA_DEBUG_KEYSTORE="$RUNNER_TEMP/fixture.keystore"
           bash tools/build-apk.sh --device-test build/fixture.apk
-          bash tools/build-apk.sh --performance-test build/perf.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$TUJIA_DEBUG_KEYSTORE" --ks-key-alias androiddebugkey \
-            --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false \
-            --out build/qa-keyboard.apk app/build/outputs/apk/handwriting/session/app-handwriting-session-unsigned.apk
-          # On this disposable runner Gradle creates a fresh debug key for the legacy control.
-          cp app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk build/qa-legacy.apk
+          sign_fixture() {
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$TUJIA_DEBUG_KEYSTORE" --ks-key-alias androiddebugkey \
+              --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false --out "$2" "$1"
+          }
+          sign_fixture build/unsigned/handwriting/session/app-handwriting-session-unsigned.apk build/qa-keyboard.apk
+          if [[ "$SUITE" == performance ]]; then
+            bash tools/build-apk.sh --performance-test build/perf.apk
+            # The ordinary debug control and the Session copy must use the same throwaway key.
+            sign_fixture app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk build/qa-legacy.apk
+          fi
           sudo chown "$USER" /dev/kvm
-      - name: Exercise actual IME and capture input on a fresh emulator
+      - name: Exercise installed IME and capture input on a fresh emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -83,10 +123,10 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: cd keyboard && bash qa/session-emulator.sh
+          script: cd keyboard && bash qa/session-emulator.sh ${{ matrix.suite }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: android-session-device-evidence
+          name: android-session-device-${{ matrix.suite }}
           path: keyboard/build/device-qa/
           if-no-files-found: warn
