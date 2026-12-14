@@ -21,10 +21,10 @@ public final class CrashReports extends Application {
     private static final String TRACE_ENABLED = "diagnostic_backspace_enabled";
 
     static void setBackspaceTracing(Context context, boolean enabled) {
-        if (BuildConfig.DEFAULT_BACKSPACE_TRACE) {
+        if (BuildConfig.IPA_DIAGNOSTICS) {
             context.getSharedPreferences("keyboard", MODE_PRIVATE).edit().putBoolean(TRACE_ENABLED, enabled).apply();
         }
-        if (enabled) backspaces.start(BuildConfig.DEFAULT_BACKSPACE_TRACE);
+        if (enabled) backspaces.start(BuildConfig.IPA_DIAGNOSTICS);
         else backspaces.stop();
     }
 
@@ -82,7 +82,7 @@ public final class CrashReports extends Application {
         ContentChannel.start(this);
         // Only the original keyboard/settings process has diagnostic events to save.
         if (!isKeyboardProcess()) return;
-        if (BuildConfig.DEFAULT_BACKSPACE_TRACE &&
+        if (BuildConfig.IPA_DIAGNOSTICS &&
                 getSharedPreferences("keyboard", MODE_PRIVATE).getBoolean(TRACE_ENABLED, true)) {
             backspaces.start(true);
         }

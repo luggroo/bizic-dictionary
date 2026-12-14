@@ -264,7 +264,7 @@ public final class SetupActivity extends Activity {
                 SettingsText.OPTION, INK), 4);
         addSpaced(diagnostics, label(strings.getString(R.string.setup_diagnostics_detail, CrashReports.EVENT_LIMIT), SettingsText.NOTE, MUTED), 6);
         addSpaced(diagnostics, action(strings.getString(R.string.setup_view_crash), false, v -> showCrash()), 8);
-        if (BuildConfig.DEFAULT_BACKSPACE_TRACE) {
+        if (BuildConfig.IPA_DIAGNOSTICS) {
             addSpaced(diagnostics, label(strings.getString(R.string.setup_backspace_continuous,
                     BackspaceTrace.LIMIT), SettingsText.NOTE, MUTED), 8);
         }
@@ -324,7 +324,7 @@ public final class SetupActivity extends Activity {
         BackspaceTrace trace = CrashReports.backspaces;
         boolean active = trace.enabled();
         String title = strings.getString(R.string.setup_backspace);
-        String message = BuildConfig.DEFAULT_BACKSPACE_TRACE
+        String message = BuildConfig.IPA_DIAGNOSTICS
                 ? strings.getString(R.string.setup_backspace_continuous, BackspaceTrace.LIMIT)
                 : strings.getString(R.string.setup_backspace_detail, BackspaceTrace.MINUTES, BackspaceTrace.LIMIT);
         String report = backspaceReport();

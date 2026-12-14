@@ -2153,6 +2153,12 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         if (destroyed || !inputViewActive || !inIpaMode() || choices == null) return;
         clearIpaCandidates();
         int dialects = KeyboardSettings.ipaDialects(this);
+        if (BuildConfig.IPA_DIAGNOSTICS && dialects == 0) {
+            // Isolate typing and backspace from suggestion reads, including the verbatim card.
+            // Keep the recent-key anchor for one-character backspaces.
+            ipaEdited = false;
+            return;
+        }
         if (dialects != 0 && ipaLexicon == null && !ipaLoading && !ipaLoadFailed) loadIpaLexicon();
         InputConnection editor = getCurrentInputConnection();
         if (editor == null || selStart != selEnd) {

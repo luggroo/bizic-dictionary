@@ -6,7 +6,9 @@ import android.content.SharedPreferences;
 final class KeyboardSettings {
     private static final String FILE = "keyboard";
     private static final String TONE_MARKS = "spelling_tone_marks";
-    private static final String IPA_DIALECTS = "ipa_completion_dialects";
+    // Both builds can be installed over one another. Keep their dictionary choices independent.
+    private static final String IPA_DIALECTS = BuildConfig.IPA_DIAGNOSTICS
+            ? "diagnostic_ipa_completion_dialects" : "ipa_completion_dialects";
     private static final String CHINESE_REVERSE = "chinese_reverse_lookup";
     private static final String CHINESE_PRONUNCIATION = "chinese_pronunciation";
     private static final String CHINESE_FUZZY_RULES = "chinese_fuzzy_rules";
@@ -144,7 +146,7 @@ final class KeyboardSettings {
 
     static int ipaDialects(Context context) {
         return preferences(context)
-                .getInt(IPA_DIALECTS, IpaKeyboard.NORTH) & IpaKeyboard.ALL_DIALECTS;
+                .getInt(IPA_DIALECTS, BuildConfig.IPA_DIAGNOSTICS ? 0 : IpaKeyboard.NORTH) & IpaKeyboard.ALL_DIALECTS;
     }
 
     static void setIpaDialects(Context context, int dialects) {

@@ -58,7 +58,7 @@ public final class PrivacyActivity extends Activity {
         TextView detail = findViewById(R.id.privacy_diagnostic_detail);
         detail.setText(strings.getString(BuildConfig.KEYBOARD_ONLY ? R.string.keyboard_privacy_diagnostic
                 : R.string.privacy_diagnostic, CrashReports.EVENT_LIMIT));
-        if (BuildConfig.DEFAULT_BACKSPACE_TRACE) {
+        if (BuildConfig.IPA_DIAGNOSTICS) {
             detail.append("\n\n" + strings.getString(R.string.setup_backspace_continuous, BackspaceTrace.LIMIT));
         }
         CheckBox record = findViewById(R.id.privacy_diagnostics);
