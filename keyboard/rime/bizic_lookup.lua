@@ -14,10 +14,12 @@ local function lookup(key, col, partial)
   local row = data:sub(p+1,data:find("\n",p+1,true)-1)
   local exact,more = row:match("^([^#]*)#(.*)$")
   local function add(s,mark)
-    for ye,accent,ipa,gloss,v in s:gmatch("([^|\t]+)|([^|]+)|([^|]*)|([^|]*)|([vn])") do
+    for ye,accent,ipa,gloss,v,ids in s:gmatch("([^|\t]+)|([^|]+)|([^|]*)|([^|]*)|([vn])|([^|\t]*)") do
       local text = ({ye,accent,ipa})[col]
       if text~="" then
-        result[#result+1]={text=text,g=mark..gloss,verb=v=="v",ye=ye}
+        local object,verb=ids:match("(%S+) (%S+)$")
+        result[#result+1]={text=text,g=mark..gloss,ye=ye,ids=ids,object_id=object,verb_id=verb,
+                          verb=v=="v" or (verb and ov.hosts[verb])}
       end
     end
   end
@@ -43,9 +45,10 @@ end
 function M.func(input,seg,env)
   local col=env.col
   local seen={}
-  local function emit(text,note)
-    if seen[text] then return end
-    seen[text]=true
+  local function emit(text,note,sense)
+    local identity=sense and text.."\t"..sense or text
+    if seen[identity] then return end
+    seen[identity]=true
     yield(Candidate("bizic",seg.start,seg._end,text," "..note))
   end
   local key=input:gsub("zz","-")
@@ -55,22 +58,26 @@ function M.func(input,seg,env)
     local chain,rest=prefix:match("^([a-z]+)%-(.*)$")
     for _,word in ipairs(lookup(stem,col,false)) do
       if word.verb then
+        local function ending(form,gloss)
+          if word.ids~="" then emit(form,word.g.." · "..gloss,word.g)
+          else emit(form,gloss) end
+        end
         if chain then
           for _,e in ipairs(endings) do
             local b=e[1]
             if (chain==b or chain==e[3]) and not nominal[b] and b~="mo" and e[col+2]~="" then
-              suffixes(word.text.."-"..e[col+2],rest,col,emit,b)
+              suffixes(word.text.."-"..e[col+2],rest,col,ending,b)
             end
           end
-        else suffixes(word.text,prefix,col,emit) end
-        return
+        else suffixes(word.text,prefix,col,ending) end
+        if not ov.codes[stem] then return end
       end
     end
     return
   end
   local hits=lookup(key,col,true)
-  if ov[key] then
-    for _,r in ipairs(hits) do emit(r.text,r.g) end
+  if ov.codes[key] then
+    for _,r in ipairs(hits) do emit(r.text,r.g,r.ids~="" and r.g) end
     return
   end
   -- Predict a full suffix on a bare verb. An exact tone-coded word wins.
@@ -80,13 +87,18 @@ function M.func(input,seg,env)
       local b=e[1]
       if not tried[b] and #key>=#b+2 and key:sub(-#b)==b then
         tried[b]=true
-        local base=lookup(key:sub(1,#key-#b),col,false)[1]
-        if base and base.verb then
-          suffixes(base.text,b,col,function(form,gloss)
-            emit(form,base.g.." · "..gloss)
-          end)
-          break
+        local stem_key=key:sub(1,#key-#b)
+        local matched=false
+        for i,base in ipairs(lookup(stem_key,col,false)) do
+          if i>1 and not ov.codes[stem_key] then break end
+          if base.verb then
+            suffixes(base.text,b,col,function(form,gloss)
+              emit(form,base.g.." · "..gloss,base.ids~="" and base.g)
+              matched=true
+            end)
+          end
         end
+        if matched then break end
       end
     end
   end

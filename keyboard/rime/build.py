@@ -12,6 +12,7 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0, str(root / "keyboard/tools"))
+from ov_evidence import mandarin_readings
 from ov_phrases import compile_phrases, render
 
 assets = root / "keyboard/shared/bundle/Assets"
@@ -61,12 +62,7 @@ def trans(s):
 
 
 hosts = {r[0] for r in rows(app / "verb-hosts.tsv") if r[3] == "1"}
-han = defaultdict(dict)
-for p, h, w in rows(root / "keyboard/tools/data/mandarin.tsv"):
-    han[h][p] = int(w)
-for h, p in rows(assets / "gloss-pinyin.tsv"):
-    if h != "han":
-        han[h].setdefault(norm(p), 0)
+han = mandarin_readings()
 records = {}
 exact_phrases = set()
 index = defaultdict(dict)
@@ -92,7 +88,7 @@ for f in ("words.tsv", "northern-words.tsv"):
             - 55 * y.startswith("-")
             + 10 * (f == "words.tsv")
         )
-        rec = (y, a, gloss, id in hosts)
+        rec = (y, a, gloss, id in hosts, "")
         put(norm(y), rec, score + 3000)
         put(norm(plain), rec, score + 1900)
         records[id] = r
@@ -106,11 +102,11 @@ for f in ("words.tsv", "northern-words.tsv"):
                 if p:
                     put(
                         p,
-                        (y, a, h[:22], id in hosts),
+                        (y, a, h[:22], id in hosts, ""),
                         score + min(700, w) + (400 if not n else 0),
                     )
 # Shared phrase projection. Keep productive guesses out of prefix completions.
-projection = list(compile_phrases(records, hosts))
+projection = list(compile_phrases(records, hosts, readings=han))
 # Generate short completions only when there is room, without loading a large trie on iOS.
 best = defaultdict(list)
 for k, v in index.items():
@@ -122,29 +118,40 @@ for phrase in projection:
     label = phrase.label
     if phrase.source == "composed":
         label += " · 组合"
+    # A composed row has two IDs. A whole entry has its own ID first,
+    # optionally followed by the matching object and verb for suffixes.
+    ids = phrase.ids if phrase.source == "composed" else phrase.ids + phrase.components
     rec = (
         render(phrase, records, 1),
         render(phrase, records, 11),
         label,
-        phrase.source == "dictionary" and phrase.ids[0] in hosts,
+        phrase.ids[0] in hosts and not phrase.components,
+        " ".join(ids),
     )
-    prior = index[phrase.code].get(rec, 0)
-    put(phrase.code, rec, 4000 + prior if phrase.source != "composed" else 1800)
+    prior = index[phrase.code].get((*rec[:3], phrase.ids[0] in hosts, ""), 0)
+    # Keep even an unrelated exact homophone ahead of a guess.
+    put(phrase.code, rec, 6000 + prior if phrase.source != "composed" else -1000)
     exact_phrases.add(phrase.code)
 # A complete OV input must not be reinterpreted as a suffix on a shorter homophone.
 (lua / "bizic_ov.lua").write_text(
-    "return {\n"
+    "return {hosts={\n"
+    + "".join(
+        "[" + q(rid) + "]=true,\n"
+        for rid in sorted({p.components[-1] for p in projection if p.components})
+        if rid in hosts
+    )
+    + "},codes={\n"
     + "".join(
         "[" + q(code) + "]=true,\n" for code in sorted({x.code for x in projection})
     )
-    + "}\n"
+    + "}}\n"
 )
 buckets = defaultdict(list)
 
 
 def line(rec):
-    y, a, g, verb = rec
-    return "|".join([y, a, trans(y), g.replace("|", "/"), "v" if verb else "n"])
+    y, a, g, verb, ids = rec
+    return "|".join([y, a, trans(y), g.replace("|", "/"), "v" if verb else "n", ids])
 
 
 for k in sorted(index.keys() | best.keys()):

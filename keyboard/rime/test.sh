@@ -23,6 +23,7 @@ schema:
 engine:
   processors: [ascii_composer]
 YAML
+python3 keyboard/tools/test_ov_phrases.py
 python3 keyboard/rime/package.py "$work"
 "$cxx" -std=c++17 keyboard/rime/probe.cc -Wl,--no-as-needed -lrime "$plugin/librime-lua.so" -o "$work/probe"
 for target in iOS Desktop; do
@@ -44,6 +45,9 @@ ov="$work/ov"
 python3 keyboard/tools/ov_preview.py "$ov"
 "$cxx" -std=c++17 -O1 -Ikeyboard/shared/src keyboard/rime/core_probe.cpp keyboard/shared/src/lexicon.cpp -o "$work/core"
 cut -f1 "$ov/ov.tsv" | LC_ALL=C sort -u > "$ov/keys"
-"$work/core" "$ov/words.tsv" "$ov/gloss-pinyin.tsv" < "$ov/keys" > "$ov/core"
-sed 's/^/bizic /' "$ov/keys" | "$work/probe" "$shared" "$work/Desktop" > "$ov/rime"
+awk -F '\t' '$4 == "composed" {print $1}' "$ov/ov.tsv" | LC_ALL=C sort -u > "$ov/composed"
+{ cat "$ov/keys"; sed 's/$/le/' "$ov/composed"; } |
+  "$work/core" "$ov/words.tsv" "$ov/gloss-pinyin.tsv" > "$ov/core"
+{ cat "$ov/keys"; sed 's/$/-lie/' "$ov/composed"; } |
+  sed 's/^/bizic /' | "$work/probe" "$shared" "$work/Desktop" --all > "$ov/rime"
 python3 keyboard/rime/check_ov.py "$ov"

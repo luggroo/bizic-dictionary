@@ -27,15 +27,19 @@ def stage(dst):
     for p in compile_phrases(records, verbs):
         audit.append(
             "\t".join(
-                [p.code, p.label, render(p, records, 11), p.source, " ".join(p.ids)]
+                [p.code, p.label, render(p, records, 11), p.source,
+                 " ".join(p.ids), " ".join(p.evidence)]
             )
         )
         readings.append(p.label + "\t" + p.code)
+        if p.components and p.components[-1] in verbs:
+            readings.append("@verb\t" + " ".join(p.ids))
         if p.source == "dictionary":
             continue
         units = "|".join(records[i][12] for i in p.ids)
         fields = [
-            "ov-" + "-".join(p.ids),
+            # Candidate.lexemeIds uses spaces in Tujia selection order.
+            " ".join(p.ids),
             render(p, records, 1),
             "",
             p.label,

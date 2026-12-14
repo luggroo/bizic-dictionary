@@ -1,68 +1,125 @@
-# category  dictionary_id  gloss  pinyin
-food w2059 肉 rou
-food w2139 鱼 yu
-food w2715 猪肉 zhurou
-food w2414 牛肉 niurou
-food w1895 鸡肉 jirou
-food w1960 羊肉 yangrou
-food w1986 鸭肉 yarou
-food w1889 鸡蛋 jidan
-food w130 蛋 dan
-food w616 豆腐 doufu
-food w2003 红薯 hongshu
-food w257 白菜 baicai
-food w1227 萝卜 luobo
-fruit w1737 苹果 pingguo
-fruit w341 水果 shuiguo
-peel w2462 香蕉 xiangjiao
-fruit w2245 桃子 taozi
-meal w2693 饭 fan
-meal w2104 米饭 mifan
-thing w2546 东西 dongxi
-drink w395 水 shui
-drink w1900 酒 jiu
-drink w2913 茶 cha
-drink w1474 奶 nai
-soup w823 汤 tang
-book w456 书 shu
-letter w2512 信 xin
-story w1678 故事 gushi
-screen w606 电视 dianshi
-film w607 电影 dianying
-text w2692 字 zi
-body w1019 手 shou
-body w957 脚 jiao
-body w776 脸 lian
-clothing w2068 衣服 yifu
-clothing w1167 裤子 kuzi
-clothing w970 袜子 wazi
-shoes w502 鞋 xie
-animal w828 狗 gou
-animal w2398 牛 niu
-animal w1459 马 ma
-animal w1878 鸡 ji
-animal w2694 猪 zhu
-animal w1951 羊 yang
-utensil w1833 碗 wan
-utensil w352 筷子 kuaizi
-item w2532 钥匙 yaoshi
-person w1421 人 ren
-child w309 孩子 haizi
-flower w1105 花 hua
-paper w454 纸 zhi
-grain w1529 米 mi
-# verb  dictionary_id  gloss  pinyin  allowed categories
-verb w684 吃 chi food,fruit,peel,meal
-verb w874 喝 he drink,soup,thing
-verb w1754 买 mai food,fruit,peel,meal,drink,book,screen,clothing,shoes,animal,utensil,flower,paper,grain
-verb w1411 卖 mai food,fruit,peel,meal,drink,book,screen,clothing,shoes,animal,utensil,flower,paper,grain
-verb w203 看 kan book,letter,screen,film,flower,person,child
-verb w2315 读 du book,letter,story
-verb w84 写 xie book,letter,story,text
-verb w510 穿 chuan clothing,shoes
-verb w2615 洗 xi clothing
-verb w2373 洗 xi body,fruit,utensil
-verb w88 喂 wei animal
-verb w1598 找 zhao person,child,item,book,animal
-verb w2619 拿 na item,book,letter,paper,utensil,clothing,shoes
-verb w2426 听 ting story
+# Northern Brassett noun senses. Match the WHOLE gloss, never a substring.
+# noun  class  Chinese pattern  [English sense guard]
+noun meat (猪|牛|鸡|羊|鸭|鱼|瘦|肥)?肉
+noun fish 鱼 fish
+noun egg (鸡|鸭)?蛋
+noun bean 豆腐
+noun root 红薯|马铃薯|萝卜|芋头
+noun greens 白菜|苦菜|青菜|蔬菜|豆角
+noun vegetable 黄瓜|苦瓜|辣椒
+noun shoot 竹笋
+noun pome 苹果|梨子
+noun fruit 桃子|李子|柿子|葡萄|水果|柚子|柑子
+noun peel 香蕉
+noun snack 粽子|糍粑|糖|糖食|瓜子|板栗
+noun meal 饭|米饭
+noun mealtime 早饭|午饭|夜饭
+noun porridge 粥
+noun thing 东西
+noun drink 水|酒|茶|奶|茶水|甜酒
+noun water 开水|凉水
+noun soup 汤
+noun book 书 book
+noun letter 信 letter
+noun story 故事
+noun screen 电视
+noun film 电影
+noun text 字
+noun song (山|民)?歌
+noun body 手|脚|脸
+noun clothing 衣服|裤子|裙子|袜子|蓑衣
+noun shoes (凉|皮|草)?鞋
+noun hat 帽子
+noun cattle (公|母|小|水)?牛
+noun mount 马 horse
+noun domestic 猪|羊|狗|猫
+noun poultry (公|母)?鸡|鸭子|鹅
+noun utensil 碗|筷子|勺子|杯子|盘子
+noun item 钥匙
+noun person 人
+noun child 孩子
+noun flower 花 flower
+noun paper 纸 paper
+noun fabric 布|麻布
+noun grain 米|小米|糯米 rice.*|millet|glutinous.rice
+noun crop 稻谷|麦子|大麦|玉米|高粱|黄豆|棉花
+noun grass 草|牛草|茅草
+noun wood 柴
+noun tree (松|枫|柳|杉|柑子|梨子|李子)?树
+noun opening 门|大门|窗户
+
+# Prefer the reviewed keyboard sense in a tie. The other IDs and readings
+# are resolved from dictionary senses and the existing Mandarin tables.
+prefer 人 w1421
+prefer 红薯 w2003
+prefer 米饭 w2104
+prefer 饭 w2693
+prefer 书 w456
+prefer 故事 w1678
+prefer 字 w2692
+prefer 马 w1459
+prefer 茶 w2913
+prefer 孩子 w309
+prefer 袜子 w970
+prefer 花 w1105
+prefer 纸 w454
+
+# verb  transitive sense ID  gloss  licensed classes
+# A narrow frame can extend a witnessed use. Unlisted pairs require direct
+# aligned evidence and never license further combinations by analogy.
+verb w684 吃 meat,fish,egg,bean,root,greens,vegetable,shoot,pome,fruit,peel,snack,meal,mealtime,porridge,thing
+verb w874 喝 drink,water,soup,thing
+verb w1754 买 meat,fish,egg,bean,root,greens,vegetable,shoot,pome,fruit,peel,snack,meal,drink,book,screen,clothing,shoes,hat,cattle,mount,domestic,poultry,utensil,flower,paper,grain,crop,wood
+verb w1411 卖 meat,fish,egg,bean,root,greens,vegetable,shoot,pome,fruit,peel,snack,meal,drink,book,screen,clothing,shoes,hat,cattle,mount,domestic,poultry,utensil,flower,paper,grain,crop,wood
+verb w203 看 book,letter,screen,film,flower,person,child
+verb w2315 读 book,letter,story
+verb w84 写 book,letter,story,text
+verb w510 穿 clothing,shoes
+verb w2615 洗 clothing
+verb w2373 洗 body,pome,fruit,utensil,greens,vegetable,shoot,root
+verb w88 喂 cattle,mount,domestic,poultry
+verb w1598 找 person,child,item,book,cattle,mount,domestic,poultry
+verb w2619 拿 item,book,letter,paper,utensil,clothing,shoes,hat
+verb w2426 听 story,song
+# 北部参考语法「煮饭、煮菜」「鸡蛋…煎」；词典 w2710 及龙山例句。
+verb w1418 煮 meal,porridge,greens,egg,fish,meat,root,soup
+verb w5267 煎 egg,fish,bean
+verb w2297 蒸 meal,egg,fish,root
+verb w392 炒 greens,vegetable,shoot,meat,egg,bean
+verb w2183 切 greens,vegetable,shoot,root,meat,bean
+verb w2471 削 root,pome
+verb w2491 剥 peel,egg
+# 摘菜 w826、养鸡 w1890、骑马 w1462、脱衣服 w2071、唱歌 w805。
+verb w2281 摘 flower,pome,fruit,greens,vegetable
+verb w1393 养 cattle,mount,domestic,poultry
+verb w5191 牵 cattle,mount
+verb w960 骑 mount
+verb w865 脱 clothing,shoes
+verb w615 戴 hat
+verb w1220 缝 clothing
+verb w184 剪 paper,fabric
+verb w2200 织 fabric
+verb w2518 修 shoes
+verb w383 唱 song
+verb w998 讲 story
+verb w2293 开 opening
+verb w2457 关 opening,screen
+verb w598 种 crop,greens,vegetable,flower
+verb w1586 割 grass
+verb w2199 砍 tree,wood
+verb w2399 烧 wood
+
+# attested  gloss  classes. Resolve verb IDs from aligned examples only.
+attested 背 wood,child
+attested 做 bean,meal,clothing
+attested 纺 crop
+attested 生 egg
+attested 打 crop
+attested 看见 person,domestic,cattle,poultry
+attested 咬 person
+attested 烤 body,clothing
+attested 挑 drink,thing
+attested 装 drink
+attested 放 drink
+attested 劈 wood
+attested 送 person,letter,meal

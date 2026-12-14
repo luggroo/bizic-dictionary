@@ -3,7 +3,8 @@
 #include <string>
 using namespace std;
 int main(int argc,char** argv) {
- if(argc!=3)return 2;
+ const bool all=argc==4 && string(argv[3])=="--all";
+ if(argc!=3 && !all)return 2;
  RimeApi* a=rime_get_api();
  RIME_STRUCT(RimeTraits,t);
  t.shared_data_dir=argv[1]; t.user_data_dir=argv[2]; t.app_name="rime.bizic";
@@ -24,7 +25,15 @@ int main(int argc,char** argv) {
    for(auto k:input)key(k=='<'?0xff08:k);
    RIME_STRUCT(RimeContext,ctx);
    cout<<schema<<" "<<input;
-   if(a->get_context(s,&ctx)){
+   if(all){
+     RimeCandidateListIterator it{};
+     if(a->candidate_list_begin(s,&it)){
+       while(a->candidate_list_next(&it)){
+         auto c=it.candidate;cout<<"\t"<<c.text<<"|"<<(c.comment?c.comment:"");
+       }
+       a->candidate_list_end(&it);
+     }
+   }else if(a->get_context(s,&ctx)){
      for(int i=0;i<ctx.menu.num_candidates;i++){
        auto c=ctx.menu.candidates[i];cout<<"\t"<<c.text<<"|"<<(c.comment?c.comment:"");
      }

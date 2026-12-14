@@ -31,12 +31,40 @@ chizhurou|zīsǐgá|zīsǐyě
 heshui|cěhǔ|喝水|河水
 herou|herou
 mairou|sǐ pū|买肉 · 组合|卖肉 · 组合
-maiyu|sónglǔ|卖鱼
-maiji|rǎlǔ|卖鸡
-maima|mápū|买马
+maiyu|sónglǔ|卖鱼|买鱼 · 组合
+maiji|rǎlǔ|卖鸡|买鸡 · 组合
+maima|mápū|买马|卖马 · 组合
 kandianshi|diánsí bà|看电视 · 组合
 kandianying|diányīn bà|看电影 · 组合
 xiexin|xín á|写信 · 组合
+maimi|zǐhxě pū|买米 · 组合|卖米 · 组合
+maichai|kǎlǔ|卖柴|买柴 · 组合
+kanshu|cīpū bà|看书|砍树
+chizhou|kābiēliē gá|吃粥 · 组合
+jianjidan|rǎliě tá|煎鸡蛋 · 组合
+zhujidan|rǎliě ló|煮鸡蛋 · 组合
+chaobaicai|bécāi cào|炒白菜 · 组合
+zhaipingguo|pǐn'gò tié|摘苹果 · 组合
+zhongyumi|bāobū diàn|种玉米 · 组合
+zhongmianhua|miǎnhuǎ diàn|种棉花 · 组合
+yangniu|wú lòng|养牛 · 组合
+guanchuanghu|liáncuān xiǎn|关窗户 · 组合
+beichai|kǎ wò|背柴 · 组合
+zuodoufu|diēhī rī|做豆腐 · 组合
+xikuzi|kǔ zá|洗裤子 · 组合
+xipingguo|pǐn'gò wō|洗苹果 · 组合
+chitang|cěpǔ|池塘
+chuanshui|chuanshui
+chirou-hu|sǐ gá-hu|吃肉 · 组合 · 快要
+chiroulie|sǐ gá-lie|吃肉 · 组合 · 了
+chirouzzlie|sǐ gá-lie|吃肉 · 组合 · 了
+chirou-bo-la|sǐ gá-bola|吃肉 · 组合 · 过
+xiexin-ma|xín á-ma|写信 · 组合 · ……的人
+mairoulie|sǐ pū-lie|买肉 · 组合|sǐ lǔ-lie|卖肉 · 组合
+maiyu-lie|sónglǔ-lie|卖鱼 · 了|买鱼 · 组合 · 了
+chifan-lie|zǐ gá-lie|吃饭 · 了
+chidongxi-hu|yě gá-hu|吃东西 · 快要
+kanshu-lie|cīpū bà-lie|看书 · 了|砍树 · 了
 gaf-|gá-liao|过了|快要
 gahu|gá-hu|快要
 galie|gá-lie|了
@@ -58,6 +86,8 @@ add(
 ngaf|ngaf|我
 chidongxi|yer gaf|吃东西
 chirou|sir gaf|吃肉 · 组合
+chirou-hu|sir gaf-hux|sir gaf-hur|吃肉 · 组合 · 快要
+chirou-ji-liao|sir gaf-jix-liaox|sir gaf-jir-liaor
 chi|gaf|吃
 gaf-lie2|gaf-lier
 ga-hu|gaf-hux|gaf-hur
@@ -70,6 +100,7 @@ add(
 ngaf|ŋa²⁴|我
 chidongxi|jɤ²¹ ka²⁴|吃东西
 chirou|sɿ²¹ ka²⁴|吃肉 · 组合
+chirou-lie|sɿ²¹ ka²⁴-liɛ⁵⁵|吃肉 · 组合 · 了|sɿ²¹ ka²⁴-liɛ²¹
 gaf|ka²⁴|吃
 chi|ka²⁴|吃
 chifan|tsɿ²¹ ka²⁴|吃饭
@@ -113,7 +144,10 @@ for (m, k, expected, comments), line in zip(
     cases, result.stdout.splitlines(), strict=True
 ):
     before, actual = line.rsplit("\t=", 1)
-    if k in ("maiyu", "maiji", "maima", "chizhurou", "chifan", "hecha", "chidongxi"):
+    if k in ("maiyu", "maiji", "maima", "maichai"):
+        assert before.count("组合") == 1 and before.count("\t") == 2, before
+        assert "组合" not in before.split("\t")[1], before
+    if k in ("chizhurou", "chifan", "hecha", "chidongxi", "kanshu", "chifan-lie"):
         assert "组合" not in before and "↗" not in before, before
     if k in (
         "chidongxi",
@@ -122,9 +156,6 @@ for (m, k, expected, comments), line in zip(
         "chifan",
         "chirou",
         "chiyu",
-        "maiyu",
-        "maiji",
-        "maima",
         "xiexin",
     ):
         assert before.count("\t") == (2 if k == "chifan" else 1), before

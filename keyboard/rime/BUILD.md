@@ -12,6 +12,11 @@ indexes and archives out of Git. The builder consumes the keyboard assets, Manda
 readings, spelling converter, website IPA codes and verb endings. Changes to the
 JavaScript data format require checking the parser.
 
+OV compilation also reads site/dictionary.json.gz, site/data.json.gz and the
+northern tables in docs/reference-grammar.md. The Rime archives contain only
+the resulting input indexes. See [ARCHITECTURE.md](ARCHITECTURE.md) for the
+evidence rules and the temporary ov.tsv audit format.
+
 ## Local checks
 
 On Debian 13 install g++, unzip, librime-dev, librime-bin, librime-plugin-lua
@@ -24,8 +29,9 @@ bash keyboard/rime/test.sh
 
 The test builds and deploys both archives with librime and simulates enabling
 the schemes after iOS import. It checks candidate comments, selections and commits
-for both profiles. The second probe runs the existing C++ Lexicon against temporary
-TSVs with derived phrase entries and compares spellings and glosses. No Android
+for both profiles. The full comparison reads all Rime candidate pages, including
+guesses ranked below dictionary homophones. It also runs the existing C++ Lexicon
+against temporary TSVs and checks spelling, gloss, both lexical IDs and suffixes. No Android
 application assets are overwritten. The coverage set comes from the same phrase
 rules. See verify.py for independent examples and comparison-keys.txt for additional
 inputs to replay. These tests do not cover native installation, appearance or mobile
