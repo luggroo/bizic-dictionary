@@ -19,9 +19,11 @@ await_ime() {
         current=$(adb shell settings get secure default_input_method | tr -d '\r')
         methods=$(adb shell ime list -a -s | tr -d '\r')
         if [[ -n "$current" && "$current" != null && "$current" != biz.tujia.ime/* ]] &&
-           grep -Fqx "$current" <<< "$methods" &&
-           grep -Fqx -e biz.tujia.ime/.TujiaIme -e biz.tujia.ime/biz.tujia.ime.TujiaIme <<< "$methods"; then
-            return 0
+           grep -Fqx "$current" <<< "$methods"; then
+            if [[ "${1:-}" == baseline ]] ||
+               grep -Fqx -e biz.tujia.ime/.TujiaIme -e biz.tujia.ime/biz.tujia.ime.TujiaIme <<< "$methods"; then
+                return 0
+            fi
         fi
         sleep 1
     done
@@ -40,6 +42,9 @@ case "${1:-}" in
     *) echo "Specify ipa, core, features, editing, performance or upgrade." >&2; exit 2 ;;
 esac
 for suite in "${suites[@]}"; do
+    # run.sh records the previous IME before it installs either APK.
+    # Never take that snapshot while the default list is still empty.
+    await_ime baseline
     dir="$out/$suite"
     mkdir -p "$dir"
     TUJIA_E2E_SUITE="$suite" TUJIA_E2E_EVIDENCE="$dir" \

@@ -1388,7 +1388,11 @@ public final class KeyboardTest extends Instrumentation {
                 EditorInfo.IME_ACTION_DONE, false));
         tapField(host.first);
         waitForNode("英文直输", false);
+        // The direct keyboard slides down by a row. The old period
+        // coordinates hit the letter m after the transition.
+        awaitKeyboardAtRest();
         press("句号");
+        expectText(host.first, ".");
         press("逗号");
         expectText(host.first, ".,");
     }
@@ -2014,13 +2018,17 @@ public final class KeyboardTest extends Instrumentation {
         int minimum = Math.round(47 * host.getResources().getDisplayMetrics().density);
         if (findNode("改词", false) != null || findNode("续写", false) != null)
             throw new AssertionError("Handwriting still requires a tab switch");
-        // This may be a cold install. A loading label can occupy the row
-        // before the dictionary is ready. Require the actual replacement
-        // on this first page before checking for the separate append action.
-        card("小孩，波俐", 90_000);
+        // The cold-start label isn't an action. Wait for actual cards on
+        // the first page, then check append and replacement independently.
+        // Reverse lookups of 粒 can occupy the first two replacement slots.
         AccessibilityNodeInfo combinedRow = rowBesidePager();
         try {
             List<Card> cards = rowCards(combinedRow);
+            long readyBy = SystemClock.uptimeMillis() + 90_000;
+            while (cards.isEmpty() && SystemClock.uptimeMillis() < readyBy) {
+                SystemClock.sleep(80);
+                cards = rowCards(combinedRow);
+            }
             if (cards.stream().noneMatch(item -> item.name.startsWith("续写 ")
                     || item.name.startsWith("更正并续写 ") || item.name.startsWith("联想 ")
                     || item.name.startsWith("下一音节 ")))
@@ -2869,7 +2877,7 @@ public final class KeyboardTest extends Instrumentation {
         press("汉字谐音");
         runOnMainSync(() -> { host.first.setText("正文"); host.first.setSelection(2); });
         assertCompactToolbar();
-        for (String extra : new String[]{"叶氏拼音", "汉字谐音", "返回键盘", "确定拼写"}) waitAbsent(extra);
+        for (String extra : new String[]{"叶氏拼音", "汉字谐音", "返回键盘", "确定拼写", "输入原拼写"}) waitAbsent(extra);
         assertEditorAboveKeyboard(host.first, "拼音");
         waitForNode("待选拼写 ", false);
         for (AccessibilityNodeInfo node : imeRoot.findAccessibilityNodeInfosByText("待选拼写 ")) {
@@ -2914,11 +2922,13 @@ public final class KeyboardTest extends Instrumentation {
         waitSelectedControl("汉字谐音");
         waitForNode("叶氏拼音", false);
         waitForNode("返回键盘", false);
-        waitForNode("确定拼写", false);
+        // The existing settings footer labels the verbatim action 原文.
+        waitForClickableNode("输入原拼写");
+        waitForNode("原文", false);
         expectText(host.first, "正文ga");
         captureFrame("compact-more.png");
         tapControl("设置");
-        waitAbsent("确定拼写");
+        waitAbsent("输入原拼写");
         waitForNode("待选拼写 ga", false);
         pressCandidate("吃、咬，架", false);
         expectText(host.first, "正文架");
@@ -2939,6 +2949,7 @@ public final class KeyboardTest extends Instrumentation {
         Rect pad = waitForNode("汉字手写区", false);
         assertEditorAboveKeyboard(host.first, "手写");
         setHandwritingOutput(true);
+        awaitKeyboardAtRest();
         if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Output settings moved the handwriting pad");
         captureFrame("compact-handwriting.png");
         drawThree(pad);
@@ -3554,6 +3565,16 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     void pressCandidate(String label, boolean suffix, String... visibleLines) {
+        // A fresh installation buffers the first spelling until the dictionary
+        // is ready. Do not page through a loading message as if it were a menu.
+        if (findNode("正在加载词库，可先输入拼写", false) != null) {
+            long readyBy = SystemClock.uptimeMillis() + 90_000;
+            while (findNode("正在加载词库，可先输入拼写", false) != null) {
+                if (SystemClock.uptimeMillis() >= readyBy)
+                    throw new AssertionError("Dictionary did not load for " + label);
+                SystemClock.sleep(80);
+            }
+        }
         // Candidate controls can be repopulated after every key. Allow the UI time
         // to expose the current page before deciding the intended item is absent.
         for (int page = 0; page < 8; page++) {
