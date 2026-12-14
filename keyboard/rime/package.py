@@ -28,3 +28,6 @@ with TemporaryDirectory() as d:
                 z.write(here / "default.custom.yaml", "default.custom.yaml")
             z.write(here / "README.md", "Bizic-README.md")
             z.write(here.parents[1] / "LICENSE", "Bizic-GPL-3.0.txt")
+            licenses = here.parent / "shared/bundle/Assets/licenses"
+            for name in ("mandarin-frequency.txt", "pypinyin-MIT.txt"):
+                z.write(licenses / name, "Bizic-" + name)

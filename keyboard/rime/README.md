@@ -2,6 +2,8 @@
 
 适用于带 librime-lua 的鼠须管、小狼毫和仓输入法。安装后先选「土家语 · 调号」，在备忘录输入 ngaf，看到 ngá 和汉义「我」后按空格或点选。正文只应出现 ngá。
 
+[下载桌面版（macOS、Windows）](https://github.com/luggroo/bizic-keyboard/releases/download/rime-v0.1.2/Bizic-Desktop-0.1.2.zip) · [下载 iOS 版（iPhone、iPad）](https://github.com/luggroo/bizic-keyboard/releases/download/rime-v0.1.2/Bizic-iOS-0.1.2.zip) · [发布说明与 SHA-256 校验文件](https://github.com/luggroo/bizic-keyboard/releases/tag/rime-v0.1.2)
+
 ## iPhone / iPad
 
 1. 安装 [仓输入法](https://apps.apple.com/app/id6446617683)。在系统设置 → 通用 → 键盘 → 键盘 → 添加新键盘中添加仓输入法。
@@ -84,6 +86,8 @@ N ŋ  O ɔ  P ʉ  Q ȵ  R ɿ  S ʂ  T ʈ  U ʊ  V ə  W ɤ  X ħ  Y ʕ  Z ʐ
 
 ## 来源
 
-[毕兹词谱](https://tujia.biz/) · [仓库快照](https://github.com/luggroo/bizic-dictionary/tree/efa57e49c6de1cc973791e80e4550976ff4fbd3f)。原项目代码与本扩展代码采用 GPL-3.0-only，署名 luggroo。词典数据和第三方材料沿用各自权利条件。供私人试用，公开再分发前请核对数据授权。
+[毕兹词谱](https://tujia.biz/) · [词表来源快照](https://github.com/luggroo/bizic-dictionary/tree/efa57e49c6de1cc973791e80e4550976ff4fbd3f)。原项目代码与本扩展代码采用 GPL-3.0-only，署名 luggroo。词典数据和第三方材料沿用各自权利条件。供私人试用，公开再分发前请核对数据授权。
+
+汉语反查排序使用基于 wordfreq 3.1.1 的普通话词频数据（CC BY-SA 4.0），拼音检索键使用 pypinyin。完整署名与许可见压缩包内的 Bizic-mandarin-frequency.txt 和 Bizic-pypinyin-MIT.txt。
 
 [仓输入法导入说明](https://ihsiao.com/apps/hamster/docs/guides/input_schema/) · [新版方案管理](https://ihsiao.com/apps/hamster/v3/docs/guides/settings/rime/) · [Rime 用户目录](https://github.com/rime/home/wiki/UserData)
