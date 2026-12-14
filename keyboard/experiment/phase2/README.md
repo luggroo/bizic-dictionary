@@ -54,6 +54,8 @@
 | [x64 独立 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/artifacts/16821640730) | `baa9614272f774870a0b93a6a5937d7d6366f7dc3abb85c2120a7631c30da566` |
 | [ARM64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/artifacts/16821710891) | `8c261a8d3450b6c62aea61e197bc38e7d773d7f9864b5c77af84ee629af318e8` |
 
+[c2e5bd3 的同机对照](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455870/job/152112198709)出现反例。合并版与随附 Lua 的组字 P95 分别为 3.995、3.828 ms，空格 P95 为 3.714、3.477 ms。这一台运行器上原装两项都更低。另在 [b068144](https://github.com/luggroo/bizic-dictionary/actions/runs/49413729568/job/152095644270) 记录组字 3.344、3.939 ms，空格 3.050、3.734 ms。六组中五组合并版组字 P95 较低，一组相反。数据未跨机器合并。
+
 ### 实打发现
 
 - 之前先删调值前的冒号，导致 `m:35` 和 `ng:55` 丢失成音节标记。C++ 和 Lua 现在先识别完整音标码，再处理调值。网页组合键也保留了成音节标记后的上标。对应输出为 m̩³⁵、ŋ̍⁵⁵，`nga:55` 仍为 ŋa⁵⁵。
@@ -81,6 +83,8 @@
 在上述 5,745 串的每个位置，输入一个不同的合法键，退格，再输入正确键。包括首键撤销、改调和短暂组成 ng 等情况。每路 185,430 次操作，含 61,810 次退格，不含最后的提交。以原词表逐串核对最终文字。没有逐个断言错误键的中间菜单。Linux 上的原生映射、标准包、主机 JNI、Swift 和 Node WASM 都通过。Wine 10 下分别复核 75989d3 的 x64 合并版、独立 DLL 和两份官方 DLL，也通过。此处 Wine 不计作原生 Windows，客户端界面另测。
 
 `python3 -B keyboard/rime/ipa_corpus.py --write-with-edits /tmp/bizic-all.tsv` 生成直打和改错共 11,490 串。按 LF 写出的后 5,745 行 SHA-256 为 `0742000483c4f7fb1d2bf7f7197b06a4431415c410d03077dc525c61a5195457`。完整输入传入实验 JNI、Swift 和 WASM 测试，Rime 探针分组运行。
+
+[原装 x64 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455869/job/152112198112)、[Windows x64 独立插件](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455870/job/152112198297)、[x64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455870/job/152112198709)和 [Windows 11 ARM64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455870/job/152112198653)均已在 Windows 原生跑器通过每路 185,430 次改错操作。这是引擎测试。Win32 编辑框仍按固定 94 次和连续 463 行统计。
 
 ### 词组、空格与词缀
 
@@ -141,6 +145,8 @@ Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/action
 [第二台模拟器独立复测](../android-phase2.md#b068144-独立复测)的 384 次正式输入也全部通过。PSS 少 76.3 MiB，冷弹出由 2.00 增至 2.41 秒，选“架”至绘制的 P95 由 42.53 增至 51.03 ms。两台实验版均节省约 76–78 MiB PSS，冷启动中位耗时增加，绘制延迟未见一致改善。控制组和实验组的单次冷启动波动都很大。不能据此推算手机表现。
 
 [第三台 API 35 的复测和设备分项](../android-phase2.md#75989d3-设备回放)中，手写、学习、中文设置、七项独立编辑、IPA、覆盖升级和回退均通过。测试还确认了[点击后实际写入 mã²¹](android-ipa-commit.png)。连续操作中 jìn 预测的来源断言失败。三轮对照的 PSS 中位数减少 76.1 MiB，冷弹出从 1.73 增至 2.49 秒。三个模拟器结果独立统计。
+
+[第四台模拟器及手写预测证据](../android-phase2.md#c2e5bd3-的预测与覆盖测试)显示，jìn 按音节联想正确上屏。“波俐”后的手写测试仍要求显示已过滤的无释义音节，另一次旧引擎学习选词也失败。第四台的 PSS 减少 75.4 MiB，冷弹出增加约 0.54 秒，选词至绘制 P95 降低约 2 ms。四台方向一致的只有内存减少和冷弹出变慢。
 
 ## 架构与平台边界
 

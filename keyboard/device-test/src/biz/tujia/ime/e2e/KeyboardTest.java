@@ -1025,6 +1025,8 @@ public final class KeyboardTest extends Instrumentation {
             for (char letter : prefix.toCharArray()) press(String.valueOf(letter));
             expectText(host.first, word + " " + word + " " + prefix);
             waitForNode(completion, false);
+            // Refresh the target after the candidate row has finished replacing the literal.
+            awaitKeyboardAtRest();
             expectFirst(completion);
             pressCandidate(completion, false);
             expectText(host.first, word + " " + word + " " + word);
@@ -3060,22 +3062,24 @@ public final class KeyboardTest extends Instrumentation {
             drawLi(pad);
             expectText(host.first, "波俐");
             tapForm("波俐");
-            Card hand = nextSoundCard();
-            String afterChild = appendedText(hand);
-            if (!Character.isIdeographic(afterChild.codePointAt(0)))
-                throw new AssertionError("Handwriting produced a non-Han prediction: " + hand.name);
-            tap(hand.bounds.centerX(), hand.bounds.centerY());
-            expectText(host.first, "波俐" + afterChild);
+            // Every sound after lir lacks an independent gloss. The hand panel
+            // shows glossed predictions only. Verify the attested w309 → xu213-3-3
+            // word action here and the separate sentence-start sound below.
+            pressCandidate("联想 一，哪", false, "一", "哪");
+            expectText(host.first, "波俐哪");
+            captureFrame("prediction-hand-word.png");
 
             tapField(host.second);
             setHandwritingOutput("调号拼音");
             Card handSpelling = nextSoundCard();
             String startingForm = appendedText(handSpelling);
-            if (startingForm.matches("[a-z]+") || Character.isIdeographic(startingForm.codePointAt(0)))
-                throw new AssertionError("Handwriting spelling ignored the selected style: " + handSpelling.name);
+            if (!"下一音节 紧，jìn".equals(handSpelling.name)
+                    || !handSpelling.lines.equals(Arrays.asList("紧", "jìn")))
+                throw new AssertionError("Expected a marked hand prediction with its gloss: " + handSpelling.name);
             tap(handSpelling.bounds.centerX(), handSpelling.bounds.centerY());
             expectText(host.second, startingForm);
-            expectText(host.first, "波俐" + afterChild);
+            expectText(host.first, "波俐哪");
+            captureFrame("prediction-hand-spelling.png");
             setHandwritingOutput(true);
             press("汉字谐音");
 

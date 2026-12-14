@@ -167,6 +167,16 @@ RSS、PSS 读取自最后一次查询后的 /proc/self/smaps_rollup，包含整�
 - [第三台模拟器](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16821621787)完成 384 次正式计时。[逐轮数据](phase2/android-api35-third.json)同原始日志重算结果一致。旧与新输入法的 PSS 三轮中位数分别为 280,674、202,714 KiB，降幅约 76.1 MiB。冷弹出从 1.734 增至 2.486 秒，ga 首候选从 4.197 增至 5.112 秒，选“架”到绘制 P95 从 39.18 增至 48.56 毫秒。三台均显示实验构建的 PSS 较低，冷弹出较慢。
 - [连续操作](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16820722215)在预测项失败。测试输入 jì，查找“补全 紧，jìn”。分别调用旧和新 JNI，带入同一份完整北部词表、音节、词义和预测，句首及无上下文的四个词语补全依次均是 jìlǎtǒng、jìnjiàn、jìlǎ dě、jìnpàn。另查句首 175 项音节预测，两者第 120 项均为 jinv（jìn），短释和全释均为“紧”，对应 syllable_senses.tsv。词典中还有“常”的同音词条，不能据此给独立音节添加新义。后续恢复核验“下一音节 紧，jìn”这一操作来源，保留卡片两行与外部编辑器全文断言，另检查 jì 的实际前缀和 jí 的反例。未改排序或词库。
 
+### c2e5bd3 的预测与覆盖测试
+
+[连续操作截图](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455876/artifacts/16824211482)中，输入 jì 后，[候选](phase2/android-jin-before.png)显示“紧、jìn”，选择后[编辑框](phase2/android-jin-after.png)正确收到 jìn。随后测试要求波俐的下一项来自音节预测，在最后一页只看到“续写 铲土，铺”和“联想”的哪、架、夹，整组失败。
+
+新旧 JNI 在 lǐ（lir）后都给出 17 项下一音节，全部没有独立短释。手写板自 [18cec9f](https://github.com/luggroo/bizic-dictionary/commit/18cec9f1) 起过滤无释义的追加候选。词表另有 w309 → xu213-3-3 的词语联想“哪”（一）。后续主机分别锁定 17 项音节的零消费和词语联想的 ID、词形、短释。设备分开验证“波俐”后追加“哪”及第二个编辑框句首调号拼音 jìn，保留跨编辑器原文核对。没有修改手写候选过滤、预测算法或语言数据。
+
+[覆盖安装首次运行](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455876/artifacts/16824151193)中，旧引擎在学会个人词 qvqvqv 后已把它列为首选，点选后却仍是 qvq。这项失败。之后覆盖 Session、退回旧引擎两次均正确写入个人词且保留叶式设置。[本轮独立学习和手写](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455876/artifacts/16822617298)、[七项编辑](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455876/artifacts/16824696003)及 [IPA](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455876/artifacts/16824605953)均通过。后续在第一次学习选词时等待候选区稳定，再确认首选和最终正文。没有增加重复点击。
+
+[第四次独立计时](https://github.com/luggroo/bizic-dictionary/actions/runs/49418455876/artifacts/16824101545)的 384 项均通过回读和绘制校验。日志重算与[逐轮数据](phase2/android-api35-fourth.json)一致。PSS 从 276,697 降至 199,518 KiB，减少约 75.4 MiB，冷弹出由 1.926 增至 2.468 秒。选“架”到绘制 P95 由 52.05 降至 50.03 毫秒。这一项变化方向与前三台相反，不能断言每次切换都会更慢。
+
 ### 从设备失败定位到修正
 
 [efe0f04 的 Session 设备证据](https://github.com/luggroo/bizic-dictionary/actions/runs/49394434369/artifacts/16813085036)包括截图与逐项日志。四向选调、音标长按滑选和中文输入设置通过。IPA 专项完成了音标触摸输入及候选检查，随后在汉字卡片宽度检查时找不到首屏的“石”。这也影响连续编辑测试。该轮整体失败。
