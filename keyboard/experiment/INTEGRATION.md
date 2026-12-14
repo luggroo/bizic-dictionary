@@ -32,14 +32,14 @@
 
 下载并核验了四个已发布的 0.4.13 离线包。包名均为 `biz.tujia.ime`，versionCode 为 28，证书 SHA-256 为 `76a10e80a87bd4a6e5eab23767a303e5c8f7652eaaaa741df10f4c905f20773b`。
 
-用 Gradle 的本地初始化脚本在本轮试构建中将 versionName 临时设为 0.4.14，versionCode 临时设为 29。四种离线 Release 均通过 `verify-apk.py` 及 16 KiB 对齐检查。使用离线 Gradle 缓存和 `package*Release` 任务，未验证 Android Lint。仓库中的版本号仍为 0.4.13 / 28，没有占用新版本号。
+用 Gradle 的本地初始化脚本在本轮试构建中将 versionName 临时设为 0.4.14，versionCode 临时设为 29。四种离线 Release 均通过 `verify-apk.py` 及 16 KiB 对齐检查。使用离线 Gradle 缓存和 `package*Release` 任务，未验证 Android Lint。集成测试通过后，签名候选构建采用 0.4.14 / 29。
 
 | 未签名试构建 | 纯输入法 | 学堂 |
 | --- | ---: | ---: |
 | 无手写 | 7.47 MiB | 29.82 MiB |
 | 手写 | 71.08 MiB | 93.44 MiB |
 
-四个包的正式签名和覆盖安装尚未验证。测试证书不能覆盖正式版。不要为试包卸载已安装的正式版。
+上述试构建只检查包内容。正式签名和覆盖安装结果由独立的签名工作流记录。测试证书不能覆盖正式版。不要为试包卸载已安装的正式版。
 
 仓库的 `android-release` 环境只允许 main，`sign-android.yml` 要求 versionCode 高于已发布版本。手动签名工作流的 `publish=false` 只控制 APK 发布。推送本次改动到 main 还会触发独立的 Pages、语言数据发布及快照刷新流程。本次只在隔离分支测试，没有触发这些流程。
 

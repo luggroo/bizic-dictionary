@@ -41,7 +41,7 @@
     "app/src/main/java/biz/tujia/ime/ChineseInputConfig.java": "dcc729018d1fd0b541744d9e3349874de6dc638b26d3cfef7c318c650a4270dc",
     "app/src/main/java/biz/tujia/ime/ChineseInputOptions.java": "dda1e8d7471fda4af6da1eb2c84b57f3c4b3bd8623c09ee2191bbf8006be07f5",
     "app/src/main/java/biz/tujia/ime/SetupActivity.java": "90d38a876a673aa803f67bd0073031c5fe4e08966d225a02d36c69a474bc94fe",
-    "app/build.gradle": "e5bfccd5d4909918bae3356bae9b3f5df0be3829f8e97e99031361cd42559402",
+    "app/build.gradle": "84f43ad33e248fc10c06e50eb83c869f65ff9550975ce4d93236462c44ed056a",
     "tools/prepare_keyboard_assets.py": "b10cb78b634046cf6f3c42c1ca72dda7fcc437edd47dc0a6c35f3f18200f0739",
     "tools/candidate_previews.py": "a528493499817319b86974f9a895e26e13ff0701746034aa9e9b2a6fd90bed2c",
     "app/src/main/java/biz/tujia/ime/KeyboardGuide.java": "785eb49979fa1633e1c3128dc1c4e9af49824b7827df50db6a07e6e49f04cf98",
