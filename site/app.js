@@ -202,10 +202,10 @@ function indexedWord(w){
  const rawForms=wordForms(w).filter(Boolean);
  // Index the representative Longshan reading alongside the source transcriptions.
  if(w.notations&&wordVarietyInfo(w).kind==='longshan'){
-  for(const {text} of w.notations.ipa||[])if(text.includes('²⁴'))rawForms.push(longshanDisplayIPA(text));
+  for(const {text} of w.notations.ipa||[])rawForms.push(...longshanSearchForms(text));
   if(typeof ENTRY_PHONES!=='undefined'){
    const main=entryPronunciation(w,completeSpellings(w));
-   if(main.includes('³⁵'))rawForms.push(main,main.replaceAll('³⁵','²⁴'));
+   if(main)rawForms.push(...longshanSearchForms(main));
   }
  }
  const forms=[...new Set(rawForms.map(searchNormalize))];

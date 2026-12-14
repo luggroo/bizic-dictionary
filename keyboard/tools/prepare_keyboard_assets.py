@@ -89,6 +89,8 @@ def project(shards):
 
 
 def asset_files(typing_only):
+    from default_ipa import check_keyboard_tables
+    check_keyboard_tables()
     paths = {p.relative_to(SHARED).as_posix(): p for p in SHARED.rglob("*") if p.is_file()}
     paths.update({p.relative_to(ANDROID).as_posix(): p for p in ANDROID.rglob("*") if p.is_file()})
     for name in CONVERTER_FILES:

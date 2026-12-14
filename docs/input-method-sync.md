@@ -19,6 +19,16 @@
 
 汉语输入的模糊音分类及默认选项统一写在 `site/keyboard/chinese-input-settings.js`。网页直接加载，Android 的资产任务把同一文件打包到各 APK；选项改动需重建并发布对应平台，已保存的个人设置继续保留。
 
+## 默认 IPA
+
+唯一编辑入口是 [site/ipa-normalize.js](../site/ipa-normalize.js) 的 `LONGSHAN_IPA`。调值列表的首项用于输出，其余为可接受的输入。改默认调值时将新值置于首位，保留原值作为别名。当前 f 调默认输出 ³⁵，兼容 ²⁴。`symbols` 可按最长匹配替换音标，`suffixSeparator` 控制 IPA 词内连接。现在 gaf-liex 输出 ka³⁵liɛ⁵⁵，调号拼音仍为 gá-liē。
+
+修改后运行 `make default-ipa`，一次生成转换器、词条代表音、Android 输入和手写候选、网页候选、示例、离线读本、同步清单与两个 Rime ZIP。Mac 安装包从同一版本源码构建。已经分发的客户端需要安装更新。原始记音、各调查点的调值和 IPA 直打中手动输入的数字各自保留。
+
+新增组件请直接调用网页的 `longshanDisplayIPA`、Python 的 `default_ipa.candidate_ipa`，或读取 [转换表](../site/spelling-converter/rules.js) 的首选结果。保留原始数据和用户输入。按键输入的 24 仍得 ²⁴。新增产物须接入 [生成检查](../scripts/build-default-ipa.py) 与 [临时改值测试](../scripts/test-default-ipa.py)，后者在隔离副本里改动音标和调值，验证各端同时更新。运行 `make check-sync` 和 `bash keyboard/rime/test.sh` 检查结果。
+
+[排序与读音底表](../keyboard/tools/data/ipa/)保留迁移前已审订的候选次序、调类、词形和汉义。更新词表时修改底表，再运行生成命令。直接修改打包后的文件会触发差异检查。新增输出不要从上次发布的 ZIP 取数据。
+
 ## 数据责任
 
 保留 `keyboard/shared/bundle/Assets/words.tsv`、声调、字频、手写、汉读和 `keyboard/app/src/main/assets/ipa-completions.tsv` 中现有的键盘专用审订。北部词表从来源词条生成。同一辞谱条目可含多个文献义项；候选卡片沿用各自的汉字、释义及顺序。`keyboard/tools/data/northern-candidate-reviews.json` 保存已发行候选与生成值的逐字段差异。来源字段变更时，生成器报告冲突的词条和字段，供复核。

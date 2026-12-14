@@ -23,7 +23,10 @@ for (const [source, from] of schemes.entries()) {
 
 const result = (text, from, to) =>
   convert(text, from, to).map(part => part.value ?? part.literal ?? part.source).join('');
-assert.equal(result('bifzixkax，\nkax-i', 'ye', 'ipa'), 'pi³⁵tsɿ⁵⁵kʰa⁵⁵，\nkʰa⁵⁵-i');
+assert.equal(result('bifzixkax，\nkax-i', 'ye', 'ipa'), 'pi³⁵tsɿ⁵⁵kʰa⁵⁵，\nkʰa⁵⁵i');
+assert.equal(result('gaf-liex', 'ye', 'ipa'), 'ka³⁵liɛ⁵⁵');
+assert.equal(result('gaf - liex', 'ye', 'ipa'), 'ka³⁵ - liɛ⁵⁵');
+assert.equal(result('gaf-liex', 'ye', 'accent'), 'gá-liē');
 assert.equal(result('bixbifbirbiv', 'ye', 'ipa'), 'pi⁵⁵pi³⁵pi²¹pi⁵¹');
 assert.equal(result('bí', 'accent', 'ipa'), 'pi³⁵');
 assert.equal(result('pi35pi³⁵pi˧˥pi24pi²⁴pi˨˦', 'ipa', 'ye'), 'bif'.repeat(6));

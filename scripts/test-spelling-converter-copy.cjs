@@ -24,6 +24,7 @@ const { chromium } = require('playwright');
     assert.equal(await copy.isDisabled(), true);
     for (const [input, expected] of [
       ['huf', 'ɸu³⁵'],
+      ['gaf-liex', 'ka³⁵liɛ⁵⁵'],
       ['huf\nrie!', 'ɸu³⁵\nrie!'],
       ['rie\n?!', 'rie\n?!']
     ]) {

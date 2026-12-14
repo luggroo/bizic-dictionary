@@ -4,9 +4,30 @@
  * Never apply this to Ye, Brassett or POJ romanization.
  */
 const IPA_TONE_SUPERSCRIPTS='⁰¹²³⁴⁵⁶⁷⁸⁹';
-// Representative Longshan pitch. Source transcriptions retain their original tone values.
+// The single editable profile for generated Longshan IPA. Keep this literal
+// valid JSON for the Python builders. First pitch is output, others are
+// accepted inputs. Run make default-ipa after changing the profile.
+const LONGSHAN_IPA = {
+ "tones": {"x":["55"], "f":["35","24"], "r":["21"], "v":["51"]},
+ "symbols": {},
+ "suffixSeparator": ""
+};
+const ipaSuperscript=s=>[...s].map(d=>IPA_TONE_SUPERSCRIPTS[Number(d)]).join('');
+const defaultPitches=new Map(Object.values(LONGSHAN_IPA.tones).flatMap(values=>
+ values.map(v=>[ipaSuperscript(v),ipaSuperscript(values[0])])));
+const ipaSymbols=Object.keys(LONGSHAN_IPA.symbols).sort((a,b)=>b.length-a.length);
+const ipaSymbolPattern=ipaSymbols.length?new RegExp(ipaSymbols.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu'):null;
 function longshanDisplayIPA(text){
- return text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu,tone=>tone==='²⁴'?'³⁵':tone);
+ if(ipaSymbolPattern)text=text.replace(ipaSymbolPattern,unit=>LONGSHAN_IPA.symbols[unit]);
+ return text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu,tone=>defaultPitches.get(tone)??tone)
+   .replace(/([^\s-])-(?=[^\s-])/gu,(_,left)=>left+LONGSHAN_IPA.suffixSeparator);
+}
+function longshanSearchForms(text){
+ const main=longshanDisplayIPA(text),forms=new Set([main]);
+ for(const [source,output] of defaultPitches)if(source!==output&&main.includes(output)){
+  forms.add(main.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu,t=>t===output?source:t));
+ }
+ return [...forms];
 }
 // Tian 1986 southern STEDT uses barred/underlined h for the sound written ħ here.
 function normalizeTianSouthern(value){return String(value??'').normalize('NFC').replaceAll('h̄','ħ').replaceAll('ẖ','ħ')}
@@ -90,4 +111,4 @@ function normalizeIPAData(data){
  return data;
 }
 if(typeof module!=='undefined'&&module.exports)
- module.exports={normalizeTianSouthern,normalizeIPAAspiration,normalizeIPA,ipaIdentity,mergeIPANotations,normalizeIPAWord,normalizeIPAData};
+ module.exports={LONGSHAN_IPA,longshanDisplayIPA,longshanSearchForms,normalizeTianSouthern,normalizeIPAAspiration,normalizeIPA,ipaIdentity,mergeIPANotations,normalizeIPAWord,normalizeIPAData};

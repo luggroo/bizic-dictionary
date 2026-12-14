@@ -9,9 +9,12 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0, str(root / "keyboard/tools"))
+from check_ipa import check_generated_ipa
+from default_ipa import PROFILE, converter_rules
 from ov_evidence import mandarin_readings
 from ov_phrases import compile_phrases, render
 
@@ -35,14 +38,12 @@ def q(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-rules = json.loads(
-    (root / "site/spelling-converter/rules.js")
-    .read_text(encoding="utf-8")
-    .split(" = ", 1)[1]
-    .rstrip(";\n ")
-)
-# Desktop normalized rising tone. Literal IPA typing preserves any digits.
-ipa = {y: i.replace("³⁵", "²⁴") for i, y, _, _ in rules}
+rules = converter_rules()
+# Use the converter's public readings unchanged, including its first-choice
+# spelling where more than one source form maps to the same Ye syllable.
+ipa = {}
+for phone, ye, _, _ in rules:
+    ipa.setdefault(ye, phone)
 
 
 @lru_cache(None)
@@ -58,7 +59,9 @@ def trans(s):
         return d.get(0, "")
 
     parts = [word(t) if t.isalpha() else t for t in re.split("([ -])", s) if t]
-    return "".join(parts) if all(parts) else ""
+    if not all(parts):
+        return ""
+    return "".join(PROFILE["suffixSeparator"] if part == "-" else part for part in parts)
 
 
 hosts = {r[0] for r in rows(app / "verb-hosts.tsv") if r[3] == "1"}
@@ -183,7 +186,7 @@ print(count, "rows", len(index), "keys", len(buckets), "shards")
 # Read the same suffix definitions and ASCII codes used by the website.
 js = (root / "site/keyboard/verb-endings.js").read_text(encoding="utf-8")
 with (lua / "bizic_endings.lua").open("w") as fp:
-    print("return {", file=fp)
+    print("return {ipa_separator=" + q(PROFILE["suffixSeparator"]) + ",", file=fp)
     for block in ["root", "modals"]:
         items = re.search("const " + block + r"=\[(.*?)\];", js, re.S)[1]
         for b, g, f, a in re.findall(r"\['(.*?)','(.*?)','(.*?)','(.*?)'\]", items):
@@ -204,6 +207,8 @@ with (lua / "bizic_endings.lua").open("w") as fp:
                     file=fp,
                 )
     print("}", file=fp)
+check_generated_ipa(lua, rules)
+
 ascii_js = (
     (root / "site/keyboard/ipa.js")
     .read_text(encoding="utf-8")
@@ -226,11 +231,16 @@ for mode, title in [
     direct = mode == "bizic_ipa"
     letters = "abcdefghijklmnopqrstuvwxyz"
     alphabet = letters + ("ABCDEFGHIJKLMNOPQRSTUVWXYZ12345~:|^" if direct else "-")
+    # The digits are tones in direct IPA, not candidate labels.
+    menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
+    navigation = """
+    - { when: has_menu, accept: Tab, send: Down }
+    - { when: has_menu, accept: Shift+Tab, send: Up }""" if direct else ""
     (out / (mode + ".schema.yaml")).write_text(f'''# coding: utf-8
 schema:
   schema_id: {mode}
   name: "土家语 · {title}"
-  version: "0.1.2"
+  version: "0.1.3"
   author: [luggroo]
 switches:
   - name: ascii_mode
@@ -248,10 +258,10 @@ engine:
   translators:
     - lua_translator@*{"bizic_direct" if direct else "bizic_lookup"}
 menu:
-  page_size: 6
+  {menu}
 speller:
   alphabet: "{alphabet}"
-  initials: "{letters + letters.upper() if direct else alphabet}"
+  initials: "{letters + letters.upper() + "^" if direct else alphabet}"
   delimiter: ""
 ascii_composer:
   switch_key:
@@ -261,5 +271,5 @@ ascii_composer:
 key_binder:
   bindings:
     - {{ when: has_menu, accept: comma, send: Page_Up }}
-    - {{ when: has_menu, accept: period, send: Page_Down }}
+    - {{ when: has_menu, accept: period, send: Page_Down }}{navigation}
 ''')

@@ -4,13 +4,19 @@
 using namespace std;
 int main(int argc,char** argv) {
  const bool all=argc==4 && string(argv[3])=="--all";
- if(argc!=3 && !all)return 2;
+ const bool deploy=argc==4 && string(argv[3])=="--deploy";
+ if(argc!=3 && !all && !deploy)return 2;
  RimeApi* a=rime_get_api();
  RIME_STRUCT(RimeTraits,t);
  t.shared_data_dir=argv[1]; t.user_data_dir=argv[2]; t.app_name="rime.bizic";
  t.min_log_level=2;t.log_dir="";
  const char* mods[]={"default","lua",nullptr};t.modules=mods;
  a->setup(&t);a->initialize(&t);
+ if(deploy){
+   if(a->start_maintenance(true))a->join_maintenance_thread();
+   a->finalize();
+   return 0;
+ }
  auto s=a->create_session();
  string schema,input;
  while(cin>>schema>>input){
@@ -22,7 +28,13 @@ int main(int argc,char** argv) {
      RIME_STRUCT(RimeCommit,c);
      if(a->get_commit(s,&c)){out+=c.text;a->free_commit(&c);}
    };
-   for(auto k:input)key(k=='<'?0xff08:k);
+   for(auto k:input){
+     if(k=='<')key(0xff08);       // BackSpace
+     else if(k=='>')key(0xff09);  // Tab
+     else if(k==']')key(0xff54);  // Down
+     else if(k=='[')key(0xff52);  // Up
+     else key(k);
+   }
    RIME_STRUCT(RimeContext,ctx);
    cout<<schema<<" "<<input;
    if(all){

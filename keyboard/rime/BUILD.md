@@ -1,4 +1,4 @@
-# Rime 0.1.2
+# Rime 0.1.3
 
 Build from the repository root with Python 3.10 or newer. Use an empty output directory.
 
@@ -16,6 +16,19 @@ OV compilation also reads site/dictionary.json.gz, site/data.json.gz and the
 northern tables in docs/reference-grammar.md. The Rime archives contain only
 the resulting input indexes. See [ARCHITECTURE.md](ARCHITECTURE.md) for the
 evidence rules and the temporary ov.tsv audit format.
+
+## IPA parity and macOS packaging
+
+The generator reads the converter's first output for each Ye spelling. It
+checks the generated candidate and suffix data with `check_ipa.py`, including
+Longshan rising tones and shared Android/web examples. This check also runs
+under `make check-sync`. Direct IPA entry preserves explicitly typed tones.
+
+On macOS run `keyboard/rime/macos/build.sh` to build the PKG from this checkout.
+The script fetches the pinned Squirrel installer, verifies its digest and
+signature and tests the expanded product. The outer test package is unsigned.
+The macOS workflow also installs twice on an ephemeral Mac and replays
+keystrokes through the bundled librime and Lua libraries in an isolated profile.
 
 ## Local checks
 

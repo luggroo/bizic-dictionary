@@ -32,7 +32,7 @@ local function suffixes(host,prefix,col,emit,chain)
     local b,f=e[1],e[col+2]
     local ok=not chain or nominal[b] or (chain=="bo" and b=="la") or (chain=="ji" and b=="liao")
     if ok and f~="" and (b:sub(1,#prefix)==prefix or e[3]:sub(1,#prefix)==prefix) then
-      local sep=(chain=="bo" and b=="la") and "" or b=="mo" and " " or "-"
+      local sep=b=="mo" and " " or col==3 and endings.ipa_separator or (chain=="bo" and b=="la") and "" or "-"
       local gloss = chain=="bo" and b=="la" and "过" or chain=="ji" and b=="liao" and "了" or e[2]
       emit(host..sep..f,gloss)
     end
@@ -66,7 +66,7 @@ function M.func(input,seg,env)
           for _,e in ipairs(endings) do
             local b=e[1]
             if (chain==b or chain==e[3]) and not nominal[b] and b~="mo" and e[col+2]~="" then
-              suffixes(word.text.."-"..e[col+2],rest,col,ending,b)
+              suffixes(word.text..(col==3 and endings.ipa_separator or "-")..e[col+2],rest,col,ending,b)
             end
           end
         else suffixes(word.text,prefix,col,ending) end

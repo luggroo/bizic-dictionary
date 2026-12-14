@@ -4,6 +4,8 @@ globalThis.BizicSpelling = (() => {
   const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const schemes = ['ye', 'accent', 'ipa', 'brassett'];
   const columns = ['ipa', 'ye', 'accent', 'brassett'];
+  const defaults = globalThis.BizicDefaultIPA;
+  const pitch = new Map(Object.values(defaults.tones).flatMap(group => group.map(value => [value, group[0]])));
   const tables = new Map();
   const pinyinMarks = /[\u0300\u0301\u0304\u030c]/g;
 
@@ -13,7 +15,7 @@ globalThis.BizicSpelling = (() => {
     if (scheme !== 'ipa') return text;
     return text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, char => String(superscripts.indexOf(char)))
       .replace(/[˥˦˧˨˩]/g, char => String('˩˨˧˦˥'.indexOf(char) + 1))
-      .replace(/24/g, '35') // Accept older rising-tone transcriptions as input.
+      .replace(/[0-9]+/g, value => pitch.get(value) ?? value)
       .replace(/(t[͜͡]?[sɕ]|[ptk])h/g, '$1ʰ')
       .replace(/[͜͡]/g, '')
       .replace(/ɲ̟|ɲ/g, 'ȵ').replace(/ɑ/g, 'a').replace(/ɡ/g, 'g')
@@ -91,6 +93,14 @@ globalThis.BizicSpelling = (() => {
       offset = match.index + match[0].length;
     }
     if (offset < text.length) parts.push({ literal: text.slice(offset) });
+    // Omit only morpheme boundaries between two resolved IPA syllables.
+    // Unrecognized input, spaces, isolated dashes and other schemes stay literal.
+    if (to === 'ipa') {
+      for (let i = 1; i + 1 < parts.length; i++) {
+        if (parts[i].literal === '-' && parts[i-1].value && parts[i+1].value)
+          parts[i].literal = defaults.suffixSeparator;
+      }
+    }
     return parts;
   }
 

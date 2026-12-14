@@ -1,6 +1,9 @@
 """Run real key events after deploying these schemas. Arguments: probe, shared_data_dir, user_data_dir."""
 
+import re
+import string
 import subprocess
+from pathlib import Path
 import sys
 
 cases = []
@@ -97,18 +100,43 @@ ga-ji-liao|gaf-jix-liaox|gaf-jir-liaor
 add(
     "bizic_phone",
     """
-ngaf|ŋa²⁴|我
-chidongxi|jɤ²¹ ka²⁴|吃东西
-chirou|sɿ²¹ ka²⁴|吃肉 · 组合
-chirou-lie|sɿ²¹ ka²⁴-liɛ⁵⁵|吃肉 · 组合 · 了|sɿ²¹ ka²⁴-liɛ²¹
-gaf|ka²⁴|吃
-chi|ka²⁴|吃
-chifan|tsɿ²¹ ka²⁴|吃饭
+ngaf|ŋa³⁵|我
+wo|ŋa³⁵|我
+duf|tu³⁵|毒
+yif|ji³⁵|走
+chidongxi|jɤ²¹ ka³⁵|吃东西
+chirou|sɿ²¹ ka³⁵|吃肉 · 组合
+chirou-lie|sɿ²¹ ka³⁵liɛ⁵⁵|吃肉 · 组合 · 了|sɿ²¹ ka³⁵liɛ²¹
+gaf-lie|ka³⁵liɛ⁵⁵|了
+gaflie|ka³⁵liɛ⁵⁵|了
+gaf-bo-la|ka³⁵pɔ⁵⁵la⁵⁵|过
+gaf-ji-liao|ka³⁵tɕi⁵⁵liau⁵⁵|了
+gaf-mo|ka³⁵ mɔ²¹|同时
+gaf|ka³⁵|吃
+chi|ka³⁵|吃
+chifan|tsɿ²¹ ka³⁵|吃饭
 """,
 )
 add(
     "bizic_ipa",
     """
+n|n|ng / N|nj / Q|ng:
+n>|ŋ
+n]]|ȵ
+n]][|ŋ
+n]]]|ŋ̍
+ng>|ŋ̍
+ts>|tsʰ
+tj>|tɕʰ
+nga35n>|ŋa³⁵ŋ
+nga35n]]|ŋa³⁵ȵ
+n!g>|nɣ
+ng<|n|nj / Q
+nga35|ŋa³⁵
+ngazzdzzg|ŋa³⁵
+e|e|ɛ|ə|ɤ|ɛ̃|ɤ̃
+zz|zz|zza|zzs|zzd|zzf|zzg
+^h|ʰ
 nga24|ŋa²⁴
 Na24|ŋa²⁴
 tCHa55|tɕʰa⁵⁵
@@ -122,7 +150,6 @@ kha~35|kʰã³⁵
 nga:55|ŋa⁵⁵
 na24<|na²
 n!g|nɡ
-ng<|n
 tCHa55Na24|tɕʰa⁵⁵ŋa²⁴
 m:|m̩
 ng:|ŋ̍
@@ -159,9 +186,50 @@ for (m, k, expected, comments), line in zip(
         "xiexin",
     ):
         assert before.count("\t") == (2 if k == "chifan" else 1), before
+    if m == "bizic_phone":
+        assert all("-" not in c.split("|", 1)[0] for c in before.split("\t")[1:]), before
     assert actual == expected and all(note in before for note in comments), (
         line,
         expected,
         comments,
     )
 print(f"{len(cases)} cases passed")
+
+# Check the whole shortcut table as exposed to the user on page one. Check
+# every selectable row as well as the default, including after a typed syllable.
+codes = dict(re.findall(r'\["([^"]+)"\]="([^"]+)"', (
+    Path(sys.argv[3]) / "lua/bizic_codes.lua"
+).read_text(encoding="utf8")))
+codes.update(zip(string.ascii_uppercase, "ɑβɕðɛɸɣʰɨʑʔɬɯŋɔʉȵɿʂʈʊəɤħʕʐ", strict=True))
+codes.update(zip(("zza", "zzs", "zzd", "zzf", "zzg"), "¹²³⁴⁵", strict=True))
+assert codes["ng"] == "ŋ" and codes["tjh"] == "tɕʰ"
+letters = string.ascii_lowercase
+queries = sorted(set(letters) | {k[:i] for k in codes for i in range(1, len(k)+1)})
+result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
+                        input="".join("bizic_ipa " + key + "\n" for key in queries))
+assert not result.stderr, result.stderr
+menus = {}
+for key, line in zip(queries, result.stdout.splitlines(), strict=True):
+    before, actual = line.rsplit("\t=", 1)
+    assert actual == codes.get(key, key), line
+    rows = [item.split("|", 1) for item in before.split("\t")[1:]]
+    assert len(rows) == len(dict(rows)), line
+    menus[key] = dict(rows)
+for key, value in codes.items():
+    for length in range(1, len(key) + 1):
+        prefix = key[:length].lower()
+        hints = menus[prefix][value].strip().split(" / ")
+        assert key in hints, (key, prefix, value, hints)
+assert list(menus["n"]) == ["n", "ŋ", "ȵ", "ŋ̍"]
+assert list(menus["ng"]) == ["ŋ", "ŋ̍"]
+assert set(menus["e"]) == set("eɛəɤ") | {c + "̃" for c in "eɛəɤ"}
+print(f"{len(letters)} letter menus and {len(codes)} direct shortcuts passed")
+
+picks = [("nga35" + letter + "]" * i, "ŋa³⁵" + form)
+         for letter in letters for i, form in enumerate(menus[letter])]
+result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
+                        input="".join("bizic_ipa " + key + "\n" for key, _ in picks))
+assert not result.stderr, result.stderr
+for (key, expected), line in zip(picks, result.stdout.splitlines(), strict=True):
+    assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
+print(f"{len(picks)} IPA selections with preceding text passed")

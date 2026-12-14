@@ -14,7 +14,25 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-          sparse-checkout: keyboard/rime/macos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /keyboard/rime/
+            /keyboard/tools/ov*.py
+            /keyboard/tools/default_ipa.py
+            /site/ipa-normalize.js
+            /keyboard/tools/data/ov-frames.tsv
+            /keyboard/tools/data/mandarin.tsv
+            /keyboard/shared/bundle/Assets/
+            /keyboard/app/src/main/assets/verb-hosts.tsv
+            /keyboard/app/src/main/assets/ipa-completions.tsv
+            /docs/reference-grammar.md
+            /site/data.json.gz
+            /site/dictionary.json.gz
+            /site/spelling-converter/rules.js
+            /site/keyboard/ipa.js
+            /site/keyboard/verb-endings.js
+            /site/keyboard/ipa-completions.tsv
       - name: Build the offline product and verify the expanded components
         run: keyboard/rime/macos/build.sh "$RUNNER_TEMP/package"
       - name: Install twice on the disposable Mac

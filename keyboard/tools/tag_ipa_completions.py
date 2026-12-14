@@ -9,12 +9,10 @@ from pathlib import Path
 import re
 import unicodedata
 
+from default_ipa import RANKED, candidate_ipa
+
 
 VARIETIES = {"北部": 1, "南部": 2}
-
-
-def candidate_ipa(text):
-    return re.sub(r"(?<![⁰¹²³⁴⁵⁶⁷⁸⁹])²⁴(?![⁰¹²³⁴⁵⁶⁷⁸⁹])", "³⁵", text)
 
 
 def source_ipa_key(text):
@@ -76,7 +74,7 @@ def main():
                 mask = 3
                 for part in parts:
                     mask &= matches[ipa_key(form), part]
-        if mask == VARIETIES["北部"]:
+        if mask == VARIETIES["北部"] and args.output.resolve() != RANKED / "ipa-completions.tsv":
             form = candidate_ipa(form)
         if (mask, form, gloss) in seen:
             continue
