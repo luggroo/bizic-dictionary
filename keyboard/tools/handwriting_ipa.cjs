@@ -17,7 +17,7 @@ const convert = vm.runInContext(`text => {
     if (!token || token === ' ' || token === '-') { output.push(token); continue; }
     const candidates = [...new Set(reverseYe(token).map(standardBrassettIPA).filter(Boolean))];
     if (candidates.length !== 1) return null;
-    output.push(longshanDisplayIPA(candidates[0]));
+    output.push(candidates[0]);
   }
   return output.join('');
 }`, runtime);
@@ -41,5 +41,6 @@ for (const word of [...words].sort()) {
   const ipa = convert(word);
   if (ipa !== null) output.push(word + '\t' + ipa);
 }
-fs.writeFileSync('app/src/main/assets/handwriting-ipa.tsv', output.join('\n') + '\n');
+fs.writeFileSync(path.join(__dirname, 'data/ipa/handwriting-ipa.tsv'), output.join('\n') + '\n');
+console.log('Review the base readings, then run make default-ipa from the repository root.');
 console.log(output.length - 2 + ' resolved forms out of ' + words.size);

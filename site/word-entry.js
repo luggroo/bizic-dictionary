@@ -55,7 +55,7 @@ function entryReadingGroups(w,values,mode,ipa=wordIPA(w)){
  // Match a source-only transcription only when exactly one displayed form
  // has the same syllables and tone categories in the northern conventions.
  if(north){
-  const comparable=p=>key(p).replaceAll('³⁵','²⁴').replaceAll('⁵³','⁵¹').replaceAll('iɛ','ie').replace(/([sz]|tsʰ?)i(?=[⁰¹²³⁴⁵⁶⁷⁸⁹])/gu,'$1ɿ');
+  const comparable=p=>longshanDisplayIPA(key(p)).replaceAll('iɛ','ie').replace(/([sz]|tsʰ?)i(?=[⁰¹²³⁴⁵⁶⁷⁸⁹])/gu,'$1ɿ');
   for(const p of phones.values()){
    if(groups.some(g=>g.ipa.includes(p)))continue;
    const matches=groups.filter(g=>g.ipa.some(q=>comparable(q)===comparable(p)));

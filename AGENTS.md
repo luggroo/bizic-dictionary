@@ -37,6 +37,12 @@ examples and citations. Resolve disagreements from reviewed sources. Keep
 ranking, fuzzy search, Han recommendations and Android presentation policies
 in their product modules.
 
+For default Longshan IPA on every new or existing surface, use the
+LONGSHAN_IPA profile in site/ipa-normalize.js through the shared helpers or
+generated converter. Register the consumer in scripts/test-default-ipa.py.
+Keep literal input, regional forms and verbatim source evidence separate.
+See docs/input-method-sync.md for rebuilding the generated outputs.
+
 Change each shared implementation at its source. Generate runtime indexes,
 converter rules, browser engine bundles and offline snapshots with the
 documented tools. Inspect the resulting changes and test every consuming

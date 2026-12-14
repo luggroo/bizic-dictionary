@@ -625,7 +625,7 @@ public final class KeyboardTest extends Instrumentation {
         drawStroke(pad, .13f,.44f, .18f,.44f, .28f,.41f, .31f,.44f, .27f,.54f, .32f,.68f, .30f,.71f);
         drawStroke(pad, .12f,.76f, .16f,.78f, .30f,.74f, .67f,.85f, .75f,.87f, .92f,.83f);
         expectText(host.second, "kuɔ³⁵", 90000);
-        assertHandTonePage("kuɔ³⁵", "kuɔ⁵⁵", "kuɔ⁵¹", "kuɔ²¹");
+        assertHandTonePage("kuɔ³⁵", "kuɔ⁵⁵", "kuɔ⁵³", "kuɔ²¹");
         captureFrame("hand-tones-ipa.png");
         tapForm("kuɔ²¹");
         expectText(host.second, "kuɔ²¹");

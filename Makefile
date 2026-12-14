@@ -1,4 +1,4 @@
-.PHONY: data lexicon web offline wasm android test check-sync language-rules test-session
+.PHONY: data lexicon web offline wasm android test check-sync language-rules test-session default-ipa
 data:
 	python3 scripts/build-platform-site.py --data-only
 
@@ -36,8 +36,16 @@ test-session:
 	bash keyboard/tools/test-session.sh
 	python3 -B keyboard/tools/test_language_rules.py
 
+default-ipa:
+	python3 scripts/build-default-ipa.py --write
+	$(MAKE) data offline
+	python3 scripts/check-keyboard-sync.py --site build/data --reader keyboard/build/platform-reader --write
+	python3 -X utf8 keyboard/rime/package.py build/rime
+
 check-sync: data offline
-	python3 -B keyboard/tools/generate_language_rules.py --check
+	python3 scripts/build-default-ipa.py
+	python3 scripts/test-default-ipa.py
+	python3 -X utf8 keyboard/rime/package.py build/rime
 	python3 -B keyboard/tools/generate_session_index.py --check
 	python3 scripts/check-keyboard-sync.py --site build/data --reader keyboard/build/platform-reader
 	python3 keyboard/tools/build_platform_lexicon.py build/data build/northern-words.tsv

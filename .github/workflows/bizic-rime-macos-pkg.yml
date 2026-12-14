@@ -1,0 +1,48 @@
+name: Build and test the Bizic macOS installer
+on:
+  push:
+    branches: [build/bizic-rime-macos-pkg]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    if: github.repository == 'luggroo/bizic-dictionary' && github.actor == github.repository_owner
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /keyboard/rime/
+            /keyboard/tools/ov*.py
+            /keyboard/tools/default_ipa.py
+            /keyboard/tools/language_rules.py
+            /keyboard/tools/data/language-rules.json
+            /site/ipa-normalize.js
+            /keyboard/tools/data/ov-frames.tsv
+            /keyboard/tools/data/mandarin.tsv
+            /keyboard/shared/bundle/Assets/
+            /keyboard/app/src/main/assets/verb-hosts.tsv
+            /keyboard/app/src/main/assets/ipa-completions.tsv
+            /docs/reference-grammar.md
+            /site/data.json.gz
+            /site/dictionary.json.gz
+            /site/spelling-converter/rules.js
+            /site/keyboard/ipa.js
+            /site/keyboard/verb-endings.js
+            /site/keyboard/ipa-completions.tsv
+      - name: Build the offline product and verify the expanded components
+        run: keyboard/rime/macos/build.sh "$RUNNER_TEMP/package"
+      - name: Install twice on the disposable Mac
+        run: keyboard/rime/macos/test-installer.sh "$RUNNER_TEMP/package/毕兹土家语输入法.pkg"
+      - name: Save the standalone PKG
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/package/毕兹土家语输入法.pkg
+          archive: false
+          if-no-files-found: error
+          retention-days: 30

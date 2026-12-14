@@ -202,10 +202,11 @@ function indexedWord(w){
  const rawForms=wordForms(w).filter(Boolean);
  // Index the representative Longshan reading alongside the source transcriptions.
  if(w.notations&&wordVarietyInfo(w).kind==='longshan'){
-  for(const {text} of w.notations.ipa||[])if(text.includes('²⁴'))rawForms.push(longshanDisplayIPA(text));
+  // Apply the same lexical reviews as the displayed readings before adding tone aliases.
+  for(const text of wordIPA(w))rawForms.push(...longshanSearchForms(text));
   if(typeof ENTRY_PHONES!=='undefined'){
    const main=entryPronunciation(w,completeSpellings(w));
-   if(main.includes('³⁵'))rawForms.push(main,main.replaceAll('³⁵','²⁴'));
+   if(main)rawForms.push(...longshanSearchForms(main));
   }
  }
  const forms=[...new Set(rawForms.map(searchNormalize))];
@@ -683,7 +684,7 @@ function bindKeyboardTools(){
   converter.hidden=tool!=='converter';
   buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.keyboardTool===tool)));
   if(tool==='typing'&&!typing.firstElementChild){
-   typing.innerHTML='<iframe class="keyboard-frame" title="输入法" src="keyboard/index.html?v=input-modes-1"></iframe>';
+   typing.innerHTML='<iframe class="keyboard-frame" title="输入法" src="keyboard/index.html?v=ipa-keys-2"></iframe>';
   }
  }
  buttons.forEach(button=>button.onclick=()=>{

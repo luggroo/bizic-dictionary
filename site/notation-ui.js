@@ -150,7 +150,7 @@ function loanSpellingHTML(w,value){
  return html+E(text.slice(start));
 }
 function defaultWordIPA(w,ipa=wordIPA(w)[0]||''){
- return ipa.includes('²⁴')&&wordVarietyInfo(w).kind==='longshan'?longshanDisplayIPA(ipa):ipa;
+ return ipa&&wordVarietyInfo(w).kind==='longshan'?longshanDisplayIPA(ipa):ipa;
 }
 function notationHead(w){return completeSpellings(w)[0]?.text||defaultWordIPA(w)||phon(w.term)}
 // Delimit whole readings only. Spaces inside a transcription mark syllable

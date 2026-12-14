@@ -13,6 +13,7 @@ import unicodedata
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from default_ipa import candidate_ipa
 from language_rules import ROOT, SUFFIX, conversions, shortcuts, syllables, trans
 
 
@@ -25,7 +26,8 @@ CPP = r'''
 using namespace tujia::rules;
 int main() {
     assert(yeToIpa("yix") == "ji⁵⁵");
-    assert(yeToIpa("yer gaf") == "jɤ²¹ ka²⁴");
+    assert(yeToIpa("yer gaf") == "jɤ²¹ ka³⁵");
+    assert(yeToIpa("bav") == "pa⁵³" && yeToIpa("gaf-liex") == "ka³⁵liɛ⁵⁵");
     assert(yeToMarked("yer gaf") == "yě gá");
     assert(yeToIpa("gaf-?").empty() && splitYe("xx").empty());
     assert((splitYe("niexxix") == std::vector<std::string>{"niex", "xix"}));
@@ -207,7 +209,7 @@ def check_rules(work, baseline):
     fixtures = {"i"+y: trans(y) for y in sorted(forms | syllables().keys())}
     fixtures.update({"m"+y: marked for y, (_, marked) in syllables().items()})
     fixtures.update({"d"+k: v for k, v in shortcuts().items()})
-    fixtures.update({"dtCHa55Na24": "tɕʰa⁵⁵ŋa²⁴", "dkha~35": "kʰã³⁵", "dn|g": "nɡ",
+    fixtures.update({"dtjha55nga24": "tɕʰa⁵⁵ŋa²⁴", "dkha~35": "kʰã³⁵", "dn|g": "nɡ",
                      "dngazzszzf": "ŋa²⁴", "dnga:55": "ŋa⁵⁵"})
     fixtures.update({"cgaf-"+k: v for k, v in conversions()})
     fixtures.update({key: str(rank) for key, rank in IPA_CASES.items()})
@@ -274,12 +276,12 @@ def check_rime_diff(work, baseline):
                         continue
                     changed_rows += 1
                     assert u[:2] == v[:2] and u[3:] == v[3:] and v[2] == trans(v[0]), (u, v)
-                    assert v[2].replace("ji", "i") == u[2], (u, v)
+                    assert v[2] == candidate_ipa(u[2]) or v[2].replace("ji", "i") == candidate_ipa(u[2]), (u, v)
                     changed_forms.add(v[0])
             changed_keys += changed_rows > before
     if legacy:
         print(f"OV keys checked separately against the final PR projection: {len(changed_projection)}")
-    print(f"IPA-only yi correction: {changed_keys}/{keys} keys, {changed_rows}/{rows} records, "
+    print(f"Default IPA and yi corrections: {changed_keys}/{keys} keys, {changed_rows}/{rows} records, "
           f"{len(changed_forms)} distinct spellings")
 
 

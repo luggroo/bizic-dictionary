@@ -31,6 +31,7 @@ async function exercise(browser, url, mobile) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(30000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
 
@@ -505,6 +506,41 @@ async function exercise(browser, url, mobile) {
       await page.keyboard.type('kh');
       await physical();
       await expectDraft('k');
+    }],
+    ['IPA question keys, literal punctuation and keyboard-specific tone entry', async () => {
+      await seed('');
+      await click('#ipaMode');
+      await draft.fill('?');
+      await expectDraft('?');
+      await draft.fill('');
+      await click('#ipa-shortcuts');
+      for (const [symbol, code] of [['ʔ','?'],['ʕ','?h'],['æ','ae'],['ŋ̍','ng:']]) {
+        assert.equal(await page.locator(`#ipaKeys [data-symbol="${symbol}"] kbd`).textContent(), code);
+        await sound(symbol);
+        await expectDraft(code+'|', symbol);
+        await back();
+        await expectDraft('');
+      }
+      await note.focus();
+      await page.keyboard.type('?');
+      await expectDraft('?', 'ʔ');
+      await page.keyboard.type('h');
+      await expectDraft('?h', 'ʕ');
+      await physical();
+      await expectDraft('?', 'ʔ');
+      await page.keyboard.type('|ha:53');
+      await expectDraft('?|ha:53', 'ʔha⁵³');
+      await draft.fill('');
+      await note.focus();
+      await page.keyboard.type('CSTUZ');
+      await expectDraft('CSTUZ', 'ɕʂʈʊʐ');
+      await draft.fill('qq qh B D L');
+      await expectDraft('qq qh B D L');
+      await draft.fill('');
+      await draft.pressSequentially('nga:35pa:53');
+      await expectDraft('nga:35pa:53', 'ŋa³⁵pa⁵³');
+      await draft.press('1');
+      await expectNote('ŋa³⁵pa⁵³');
     }],
     ['IPA shortcuts use the same token boundaries for conversion and deletion', async () => {
       await seed('');

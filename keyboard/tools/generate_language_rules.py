@@ -6,7 +6,7 @@ import json
 import unicodedata
 
 from language_rules import (
-    IPA, ROOT, SUFFIX, conversions, endings, max_syllable, shortcuts, syllables,
+    IPA, PROFILE, ROOT, SUFFIX, conversions, direct_menus, endings, max_syllable, shortcuts, syllables,
 )
 
 
@@ -48,6 +48,8 @@ struct Ending {{
 inline constexpr Ending endings[] = {table(endings())};
 inline constexpr std::string_view optionalNasal = {q(IPA["optionalNasal"])};
 
+inline constexpr std::string_view ipaSeparator = {q(PROFILE["suffixSeparator"])};
+
 namespace detail {{
 struct Pair {{ std::string_view key, value; }};
 struct Link {{ std::string_view chain, base, gloss, separator; }};
@@ -56,6 +58,8 @@ inline constexpr std::string_view terminal[] = {{{", ".join(map(q, SUFFIX["termi
 inline constexpr Pair separators[] = {table(SUFFIX["separators"].items())};
 inline constexpr Pair converted[] = {table(conversions())};
 inline constexpr Pair prefixes[] = {table(prefixes)};
+struct Hint {{ std::string_view prefix, symbol, label; }};
+inline constexpr Hint hints[] = {table((prefix, *row) for prefix, menu in direct_menus().items() for row in menu)};
 inline constexpr Pair codes[] = {table(shortcuts().items())};
 inline constexpr std::string_view vowels = {q(IPA["vowels"])};
 inline constexpr Pair decomposition[] = {table(ipa_decomposition())};
@@ -137,7 +141,7 @@ def adapters():
             f'const digits={q(IPA["digits"])}, optionalNasal={q(IPA["optionalNasal"])};',
             f'const southern={q(IPA["southern"])};',
             'const vowelPattern=/[' + IPA["vowels"] + r']\p{M}*/gu;',
-            f'const codes=Object.assign(Object.create(null),{q(IPA["codes"])});',
+            f'const codes=Object.assign(Object.create(null),{q({**IPA["codes"], **IPA["shift"]})});',
         ]),
     ]:
         yield path, generated_block(path, rows)

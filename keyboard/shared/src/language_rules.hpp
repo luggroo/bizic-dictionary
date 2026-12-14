@@ -86,6 +86,7 @@ inline std::string convert(std::string_view ye, bool ipa) {
     std::string result;
     bool known = segment(ye, [&](const Syllable* row, char c) {
         if (row) result += ipa ? row->ipa : row->marked;
+        else if (ipa && c == '-') result += ipaSeparator;
         else result += c;
     });
     return known ? result : std::string{};
@@ -192,7 +193,8 @@ inline int ipaMatch(std::string_view prefix, std::string_view entry, int dialect
 
 // Direct Rime mode handles physical ASCII keys. Replaying the remaining raw
 // keys after Backspace also undoes an unfinished multi-key shortcut.
-inline std::string directIpa(std::string_view input) {
+struct DirectOption { std::string text; std::string_view label; };
+inline std::string directIpa(std::string_view input, std::vector<DirectOption>* menu = nullptr) {
     std::string keys, result;
     for (size_t i = 0; i < input.size(); ++i) {
         char c = input[i];
@@ -203,6 +205,8 @@ inline std::string directIpa(std::string_view input) {
     std::vector<std::string_view> tokens;
     std::vector<size_t> vowels;
     std::vector<bool> nasal;
+    std::string_view prefix;
+    size_t split = 0;
     for (std::string_view rest = keys; !rest.empty();) {
         if (rest.front() == '~' || rest.front() == '|') {
             if (rest.front() == '~' && !vowels.empty()) {
@@ -211,6 +215,15 @@ inline std::string directIpa(std::string_view input) {
             }
             rest.remove_prefix(1);
             continue;
+        }
+        // Only complete token boundaries can start a suggestion. In "ng",
+        // the "g" must never open the menu for a separate consonant.
+        if (menu && prefix.empty() && rest.size() <= 3) {
+            for (auto hint : detail::hints) if (hint.prefix == rest) {
+                prefix = rest;
+                split = tokens.size();
+                break;
+            }
         }
         auto symbol = rest.substr(0, 1);
         size_t consumed = 1;
@@ -226,6 +239,10 @@ inline std::string directIpa(std::string_view input) {
         rest.remove_prefix(consumed);
     }
     for (size_t i = 0; i < tokens.size(); ++i) {
+        if (menu && !prefix.empty() && i == split) {
+            for (auto hint : detail::hints) if (hint.prefix == prefix)
+                menu->push_back({result + std::string(hint.symbol), hint.label});
+        }
         result += tokens[i];
         if (nasal[i]) result += "\u0303";
     }

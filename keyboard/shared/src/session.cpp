@@ -62,7 +62,8 @@ void suffixes(Choices& out, const Choice& host, std::string_view prefix, Output 
         auto form = output == Output::Ye ? e.ye : output == Output::Ipa ? e.ipa : e.marked;
         if (form.empty()) continue;
         Choice c = host;
-        c.text += rules::separator(host.chain, e.base);
+        const auto separator = rules::separator(host.chain, e.base);
+        c.text += output == Output::Ipa && separator != " " ? rules::ipaSeparator : separator;
         c.text += form;
         c.chain += (host.chain.empty() ? "" : "-") + std::string(e.base);
         c.shortMeaning = rules::gloss(host.chain, e);
@@ -387,7 +388,8 @@ std::vector<Choice> Session::query(const Request& r) const {
         std::stable_sort(out.begin(), out.end(), [](const auto& a, const auto& b) { return a.rank < b.rank; });
     } else if (r.output == Output::DirectIpa) {
         Choice c{};
-        c.text = rules::directIpa(q.input);
+        std::vector<rules::DirectOption> menu;
+        c.text = rules::directIpa(q.input, &menu);
         if (c.text.empty()) return {};
         c.kind = CandidateKind::Literal;
         c.end = c.consumed = q.length;
@@ -395,6 +397,15 @@ std::vector<Choice> Session::query(const Request& r) const {
         c.history = history_;
         c.rankReason = "literal";
         out.push_back(std::move(c));
+        for (auto& option : menu) {
+            if (option.text != out.front().text) {
+                Choice alternative = out.front();
+                alternative.text = std::move(option.text);
+                alternative.rankReason = "shortcut";
+                out.push_back(std::move(alternative));
+            }
+            out.back().meaning = out.back().shortMeaning = option.label;
+        }
     } else switch (r.intent) {
         case Intent::Mixed:
             if (q.input.empty() || q.input.size() > 512) return {};

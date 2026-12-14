@@ -1,15 +1,15 @@
-# 毕兹土家语输入法 · Rime 0.1.2 试用版
+# 毕兹土家语输入法 · Rime 0.1.5 试用版
 
 适用于带 librime-lua 的鼠须管、小狼毫和仓输入法。安装后先选「土家语 · 调号」，在备忘录输入 ngaf，看到 ngá 和汉义「我」后按空格或点选。正文只应出现 ngá。
 
-[下载桌面版（macOS、Windows）](https://github.com/luggroo/bizic-keyboard/releases/download/rime-v0.1.2/Bizic-Desktop-0.1.2.zip) · [下载 iOS 版（iPhone、iPad）](https://github.com/luggroo/bizic-keyboard/releases/download/rime-v0.1.2/Bizic-iOS-0.1.2.zip) · [发布说明与 SHA-256 校验文件](https://github.com/luggroo/bizic-keyboard/releases/tag/rime-v0.1.2)
+Mac 试装可直接打开「毕兹土家语输入法.pkg」。它会保留已有的鼠须管，补齐输入方案。以下手动导入步骤供 ZIP 包使用者参考。[下载 0.1.5 安装包和 ZIP](https://github.com/luggroo/bizic-keyboard/releases/tag/rime-v0.1.5)。
 
 ## iPhone / iPad
 
 1. 安装 [仓输入法](https://apps.apple.com/app/id6446617683)。在系统设置 → 通用 → 键盘 → 键盘 → 添加新键盘中添加仓输入法。
 2. 保存 iOS ZIP 到「文件」，保留压缩状态。先备份已有方案。在仓的「输入方案设置」点右上角 + → 导入方案，选取 ZIP。也可以从「文件」分享 ZIP 到仓。若出现导入选项，选「覆盖并部署」，避免「替换并部署」清空原目录。方案内文件使用 bizic 前缀，没有全局配置。
 3. 在方案列表中启用「土家语 · 调号」等需要的方案并部署。若使用新版元书，在「输入方案 → ⋯ → 方案列表编辑」将方案加入已选列表，保存并等待部署。回到备忘录，长按地球键切换，使用 26 键键盘。
-4. 直打 IPA 如果数字会直接上屏，可用 zza、zzs、zzd、zzf、zzg 分别代替 1、2、3、4、5。例 ngazzszzf 得 ŋa²⁴。键盘的 Shift、数字和符号是否交给 Rime 由客户端键盘布局决定。
+4. 直打 IPA 如果数字会直接上屏，可用 zza、zzs、zzd、zzf、zzg 分别代替 1、2、3、4、5。例 ngazzdzzg 得 ŋa³⁵。键盘的 Shift、数字和符号是否交给 Rime 由客户端键盘布局决定。
 
 ## macOS 和 Windows
 
@@ -57,24 +57,32 @@
 |调号|gaf-bo-la|gá-bola|连续后缀|
 |叶式|chi|gaf|吃|
 |叶式|ga-hu|gaf-hux|第二项为 gaf-hur|
-|音标词典|ngaf|ŋa²⁴|我|
-|IPA 直打|nga24 或 Na24|ŋa²⁴|直接转写|
-|IPA 直打|tjha55 或 tCHa55|tɕʰa⁵⁵|直接转写|
+|音标词典|ngaf|ŋa³⁵|我|
+|音标词典|bav|pa⁵³|看|
+|IPA 直打|nga35|ŋa³⁵|直接转写|
+|IPA 直打|tjha55|tɕʰa⁵⁵|直接转写|
+|IPA 直打|sjih21 或 Cih21|ɕɨ²¹|按读音或字形输入|
 
 输入动词后先别按空格。用 gaf- 或 gafzz 展开后缀，继续输入 hu、lie、ma 等缩小范围。组合也能接后缀，例如输入 chirou-lie 或 chiroulie 得到 sǐ gá-lie。已提交词干可单独输入 -hu 或 zzhu。连打按排名靠前的动词分析，存在同形歧义时请核对。调号式保留原键盘中未定调的后缀，叶式列出可选调。候选旁的 ↗ 表示前缀补全。
 
 ## IPA 直打键位
 
-按键按最长组合转换。1–5 表示调值，~ 给前面的元音加鼻化符号，竖线阻止组合。ng 表示 ŋ，n|g 表示 nɡ。退格按原始键次撤销。直打保留 35 等任意输入调值，音标词典用 24 表示规范化升调。
+输入一个字母就能选音标。输入 n 会看到 n、ŋ、ȵ、ŋ̍，旁边的 ng、nj、ng: 提示各自的按法。继续打 ng，只剩 ŋ 和 ŋ̍。输入 e 还能看到 ɛ、ə、ɤ 和鼻化形式。用上下方向键或 Tab 选择，空格确认，也可以直接点选。快捷键提示不会写进正文。
+
+输入 ? 得 ʔ，继续打 h 得 ʕ。要把 ʔ 和 h 分开写，输入 ?|h。输入 ae 得 æ，输入 ng: 得 ŋ̍。
+
+先用小写字母组合。ɕ 既可以按读音打 sj，也可以按字形打 C，按 s 或 c 都能找到它。ʂ 等扩展符号用大写键，按 s 也能看到 S 对应的 ʂ。单独的送气符号 ʰ 用 ^h，按 h 也可以选到。
+
+按键按最长组合转换。1–5 表示调值，~ 给前面的元音加鼻化符号，竖线阻止组合。ng 表示 ŋ，n|g 表示 nɡ。退格按原始键次撤销。音标词典按龙山默认值 35 显示升调。IPA 直打保留手动输入的调值，例如 nga24 仍得 ŋa²⁴。音标词典中动词和后缀直接连写，例如 gaf-lie 得 ka³⁵liɛ⁵⁵，chirou-lie 得 sɿ²¹ ka³⁵liɛ⁵⁵。
 
 ```
 ph pʰ   th tʰ   kh kʰ   tsh tsʰ   tj tɕ   tjh tɕʰ   dj dʑ
-sj ɕ    zj ʑ    nj ȵ    ng ŋ      gh ɣ    hh ħ      qh ʕ
-pf ɸ    qq ʔ    ih ɨ    uy ʉ      uh ɯ    ee ɛ      eh ə
+sj ɕ    zj ʑ    nj ȵ    ng ŋ      gh ɣ    hh ħ      ?h ʕ
+pf ɸ    ?  ʔ    ih ɨ    uy ʉ      uh ɯ    ee ɛ      eh ə
 eo ɤ    oo ɔ    aa ɑ    ae æ      ii ɿ    m: m̩      ng: ŋ̍
+g ɡ     ^h ʰ    C ɕ
 
-A ɑ  B β  C ɕ  D ð  E ɛ  F ɸ  G ɣ  H ʰ  I ɨ  J ʑ  K ʔ  L ɬ  M ɯ
-N ŋ  O ɔ  P ʉ  Q ȵ  R ɿ  S ʂ  T ʈ  U ʊ  V ə  W ɤ  X ħ  Y ʕ  Z ʐ
+S ʂ     T ʈ     U ʊ     Z ʐ
 ```
 
 ## 范围和排错

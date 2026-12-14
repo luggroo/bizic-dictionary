@@ -1,4 +1,4 @@
-# Rime 0.1.2
+# Rime 0.1.5
 
 Build from the repository root with Python 3.10+ and Node.js 18+ in an empty
 output directory. The ZIP files still work with the standard librime-lua
@@ -19,24 +19,25 @@ nominal and terminal classes, chain exceptions, modal prefixes and IPA keys.
 Root rows contain a base, gloss, optional fixed tone letter and marked form.
 Modal rows provide the complete Ye and marked forms in the last two fields.
 An empty fixed tone permits the listed tones. The marked display keeps the
-unresolved base. The physical keyboard adds Shift letters and mobile number
-aliases to the Web shortcuts. Android keeps its touch layout and long presses.
+unresolved base. The desktop and Web keyboards share symbol shortcuts and Shift letters.
+Rime also accepts digits and mobile number aliases. Android keeps its touch
+layout and long presses.
 
-The converter projects the reviewed website notation profiles. Keyboard builders
-request JSON with `node scripts/build-spelling-converter.cjs --json`. The first
-mapping wins for each Ye syllable, including `yix` → `ji⁵⁵`. In PR #115 four
-`yi` mappings were overwritten by later aliases without the initial `j`.
-Rime dictionary IPA retains the 24 rising tone convention. The website converter
-uses 35. Literal IPA preserves the digits typed. Missing mappings such as
-`duox` stay empty in the dictionary IPA column.
+The converter projects the reviewed website notation profiles. Change
+`LONGSHAN_IPA` in `site/ipa-normalize.js` to adjust the default transcription.
+The standard Lua and optional native C++ adapters both read the generated
+converter table through `default_ipa.converter_rules()`. The first mapping
+wins for each Ye syllable, including `yix` → `ji⁵⁵`. The dictionary and
+converter use 35 for f and 53 for v. Literal IPA preserves the digits typed.
+Missing mappings such as `duox` stay empty in the dictionary IPA column.
 
 ```sh
-# After editing the notation profiles
-node scripts/build-spelling-converter.cjs
+# After editing suffixes, keyboard shortcuts or the OV frames
+make language-rules
+# After editing the notation profiles or the shared rules
+make default-ipa
 node scripts/test-spelling-converter.cjs
-# After editing the notation profiles or keyboard rules
-python3 keyboard/tools/generate_language_rules.py
-python3 keyboard/tools/generate_language_rules.py --check
+make check-sync
 ```
 
 The generator updates marked Java and Web data blocks and the optional C++17
@@ -74,14 +75,27 @@ and the experimental core. Each completion entry is also queried in C++ with
 decomposed vowels, omitted tones and optional nasalization. A missing IPA
 mapping counts as uncovered
 even when both implementations agree. The baseline comparison checks the
-original Java and JS menus and every Lua lookup record, allowing only the
-`yi` correction in IPA. The Lua translator also accepts the existing Web and
+original Java and JS menus and every Lua lookup record, allowing the shared
+Longshan profile and the `yi` correction in IPA. The Lua translator also accepts the existing Web and
 Android modal prefixes `do` and `def`.
 
 OV compilation also reads site/dictionary.json.gz, site/data.json.gz and the
 northern tables in docs/reference-grammar.md. The Rime archives contain only
 the resulting input indexes. See [ARCHITECTURE.md](ARCHITECTURE.md) for the
 evidence rules and the temporary ov.tsv audit format.
+
+## IPA parity and macOS packaging
+
+The generator reads the converter's first output for each Ye spelling. It
+checks the generated candidate and suffix data with `check_ipa.py`, including
+Longshan rising tones and shared Android/web examples. This check also runs
+under `make check-sync`. Direct IPA entry preserves explicitly typed tones.
+
+On macOS run `keyboard/rime/macos/build.sh` to build the PKG from this checkout.
+The script fetches the pinned Squirrel installer, verifies its digest and
+signature and tests the expanded product. The outer test package is unsigned.
+The macOS workflow also installs twice on an ephemeral Mac and replays
+keystrokes through the bundled librime and Lua libraries in an isolated profile.
 
 ## Local checks
 

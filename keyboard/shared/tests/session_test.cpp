@@ -93,7 +93,10 @@ void identity(Session& s) {
     assert(s.history().empty());
     assert(first(s, "ngafyergaf").lexemeIds == "w1585 w2548 w684");
     auto han = first(s, "chirou", Output::Ipa);
-    assert(han.text == "sɿ²¹ ka²⁴" && han.lexemeIds == "w2059 w684");
+    assert(han.text == "sɿ²¹ ka³⁵" && han.lexemeIds == "w2059 w684");
+    assert(first(s, "bav", Output::Ipa).text == "pa⁵³");
+    assert(first(s, "bav-lie", Output::Ipa).text == "pa⁵³liɛ⁵⁵");
+    assert(first(s, "gaf-mo", Output::Ipa).text == "ka³⁵ mɔ²¹");
     r = {"chirou", Mode::Han, Output::Marked, Intent::Reverse};
     find(s.query(r), "石架", "w2059 w684");
     r.chineseInput = ChineseNoMandarin | ChineseSouthwestern;

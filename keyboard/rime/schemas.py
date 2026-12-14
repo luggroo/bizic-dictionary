@@ -1,6 +1,14 @@
 """Both Rime adapters use the same key handling, segmentation and candidate menu."""
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from language_rules import IPA
+
+
 def write_schemas(out, native=False):
+    codes = {**IPA["codes"], **IPA["shift"]}
     modes = []
     for suffix, title in [
         ("", "调号"),
@@ -17,12 +25,18 @@ def write_schemas(out, native=False):
         else:
             translator = "lua_translator@*" + ("bizic_direct" if direct else "bizic_lookup")
         letters = "abcdefghijklmnopqrstuvwxyz"
-        alphabet = letters + ("ABCDEFGHIJKLMNOPQRSTUVWXYZ12345~:|^" if direct else "-")
+        initials = letters + ("".join(sorted({key[0] for key in codes} - set(letters))) if direct else "-")
+        alphabet = initials + ("12345~:|" if direct else "")
+        # The digits are tones in direct IPA, not candidate labels.
+        menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
+        navigation = """
+    - { when: has_menu, accept: Tab, send: Down }
+    - { when: has_menu, accept: Shift+Tab, send: Up }""" if direct else ""
         (out / (mode + ".schema.yaml")).write_text(f'''# coding: utf-8
 schema:
   schema_id: {mode}
   name: "土家语 · {title}"
-  version: "0.1.2"
+  version: "0.1.5"
   author: [luggroo]
 switches:
   - name: ascii_mode
@@ -40,10 +54,10 @@ engine:
   translators:
     - {translator}
 menu:
-  page_size: 6
+  {menu}
 speller:
   alphabet: "{alphabet}"
-  initials: "{letters + letters.upper() if direct else alphabet}"
+  initials: "{initials}"
   delimiter: ""
 ascii_composer:
   switch_key:
@@ -53,6 +67,6 @@ ascii_composer:
 key_binder:
   bindings:
     - {{ when: has_menu, accept: comma, send: Page_Up }}
-    - {{ when: has_menu, accept: period, send: Page_Down }}
+    - {{ when: has_menu, accept: period, send: Page_Down }}{navigation}
 ''', encoding='utf-8')
     return modes

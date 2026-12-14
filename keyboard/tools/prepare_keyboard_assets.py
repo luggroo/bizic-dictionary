@@ -41,7 +41,7 @@ PATTERNS = {
 
 def is_tima(fields):
     """The documented 梯玛 forms also occur under 体马 and 体麻."""
-    return bool(set(fields) & {"tixmax", "tivmar", "tʰi⁵⁵ma⁵⁵", "tʰi⁵¹ma²¹", "梯玛", "梯瑪", "体马", "体麻"})
+    return bool(set(fields) & {"tixmax", "tivmar", "tʰi⁵⁵ma⁵⁵", "tʰi⁵¹ma²¹", "tʰi⁵³ma²¹", "梯玛", "梯瑪", "体马", "体麻"})
 
 
 def matches(fields):
@@ -90,6 +90,8 @@ def project(shards):
 
 
 def asset_files(typing_only, *, experimental=False):
+    from default_ipa import check_keyboard_tables
+    check_keyboard_tables()
     paths = {p.relative_to(SHARED).as_posix(): p for p in SHARED.rglob("*") if p.is_file()}
     paths.update({p.relative_to(ANDROID).as_posix(): p for p in ANDROID.rglob("*") if p.is_file()})
     for name in CONVERTER_FILES:

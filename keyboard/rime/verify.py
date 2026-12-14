@@ -1,10 +1,28 @@
 """Run real key events after deploying these schemas. Arguments: probe, shared_data_dir, user_data_dir."""
 
 import json
+import re
+import string
 import subprocess
+from pathlib import Path
 import sys
 
 cases = []
+
+
+def check_stderr(stderr):
+    # Squirrel's Lua plugin logs its registration before glog is initialized.
+    # There is no global rime.lua in our profile. Schemas load their own Lua.
+    if sys.platform == "darwin":
+        stderr = re.sub(
+            r"^WARNING: Logging before InitGoogleLogging\(\) is written to STDERR\n"
+            r"I\d{8} [\d:.]+ 0x[0-9a-f]+ modules\.cc:\d+\] registering components from module 'lua'\.\n"
+            r"I\d{8} [\d:.]+ 0x[0-9a-f]+ modules\.cc:\d+\] rime\.lua info: rime\.lua should be "
+            r"either in the rime user data directory or in the rime shared data directory\n",
+            "", stderr, count=1,
+        )
+    if stderr:
+        raise RuntimeError(stderr)
 
 
 def add(schema, rows):
@@ -98,33 +116,76 @@ ga-ji-liao|gaf-jix-liaox|gaf-jir-liaor
 add(
     "bizic_phone",
     """
-ngaf|ŋa²⁴|我
-chidongxi|jɤ²¹ ka²⁴|吃东西
-chirou|sɿ²¹ ka²⁴|吃肉‹组›
-chirou-lie|sɿ²¹ ka²⁴-liɛ⁵⁵|吃肉‹组› · 了|sɿ²¹ ka²⁴-liɛ²¹
-gaf|ka²⁴|吃
-chi|ka²⁴|吃
-chifan|tsɿ²¹ ka²⁴|吃饭
+ngaf|ŋa³⁵|我
+wo|ŋa³⁵|我
+duf|tu³⁵|毒
+bav|pa⁵³|看
+kan|pa⁵³|看
+bav-lie|pa⁵³liɛ⁵⁵|了
+yif|ji³⁵|走
+chidongxi|jɤ²¹ ka³⁵|吃东西
+chirou|sɿ²¹ ka³⁵|吃肉‹组›
+chirou-lie|sɿ²¹ ka³⁵liɛ⁵⁵|吃肉‹组› · 了|sɿ²¹ ka³⁵liɛ²¹
+gaf-lie|ka³⁵liɛ⁵⁵|了
+gaflie|ka³⁵liɛ⁵⁵|了
+gaf-bo-la|ka³⁵pɔ⁵⁵la⁵⁵|过
+gaf-ji-liao|ka³⁵tɕi⁵⁵liau⁵⁵|了
+gaf-mo|ka³⁵ mɔ²¹|同时
+gaf|ka³⁵|吃
+chi|ka³⁵|吃
+chifan|tsɿ²¹ ka³⁵|吃饭
 """,
 )
 add(
     "bizic_ipa",
     """
+n|n|ng|nj|ng:
+n>|ŋ
+n]]|ȵ
+n]][|ŋ
+n]]]|ŋ̍
+ng>|ŋ̍
+ts>|tsʰ
+tj>|tɕʰ
+nga35n>|ŋa³⁵ŋ
+nga35n]]|ŋa³⁵ȵ
+n!g>|nɣ
+ng<|n|nj
+nga35|ŋa³⁵
+ngazzdzzg|ŋa³⁵
+e|e|ɛ|ə|ɤ
+ee~|ɛ̃
+?|ʔ|?h
+?>|ʕ
+?h|ʕ
+?h<|ʔ|?h
+?!h|ʔh
+?a21|ʔa²¹
+?ha13|ʕa¹³
+nga35?h|ŋa³⁵ʕ
+qq|qq
+qh|qh
+ae|æ
+a53|a⁵³
+a51|a⁵¹
+zz|zz|zza|zzs|zzd|zzf|zzg
+^h|ʰ
 nga24|ŋa²⁴
-Na24|ŋa²⁴
-tCHa55|tɕʰa⁵⁵
 tjha55|tɕʰa⁵⁵
 sjih21|ɕɨ²¹
-CI21|ɕɨ²¹
-Qa51|ȵa⁵¹
+Cih21|ɕɨ²¹
+c>|ɕ|sj / C
+s>|ɕ|sj / C
+s]]|ʂ
+S|ʂ
+h]]|ʰ|^h
 nja51|ȵa⁵¹
 ngazzszzf|ŋa²⁴
 kha~35|kʰã³⁵
 nga:55|ŋa⁵⁵
 na24<|na²
 n!g|nɡ
-ng<|n
-tCHa55Na24|tɕʰa⁵⁵ŋa²⁴
+tjha55nga24|tɕʰa⁵⁵ŋa²⁴
 m:|m̩
 ng:|ŋ̍
 nga24sa55|ŋa²⁴sa⁵⁵
@@ -143,8 +204,7 @@ result = subprocess.run(
     capture_output=True,
     check=True,
 )
-if result.stderr:
-    raise RuntimeError(result.stderr)
+check_stderr(result.stderr)
 for (m, k, expected, comments), line in zip(
     cases, result.stdout.splitlines(), strict=True
 ):
@@ -165,9 +225,71 @@ for (m, k, expected, comments), line in zip(
         "xiexin",
     ):
         assert before.count("\t") == (2 if k == "chifan" else 1), before
+    if m == "bizic_phone":
+        assert all("-" not in c.split("|", 1)[0] for c in before.split("\t")[1:]), before
     assert actual == expected and all(note in before for note in comments), (
         line,
         expected,
         comments,
     )
 print(f"{len(cases)} cases passed")
+
+# Check the whole shortcut table as exposed to the user on page one. Check
+# every selectable row as well as the default, including after a typed syllable.
+source = json.loads((Path(__file__).resolve().parents[1] /
+                     "tools/data/language-rules.json").read_text(encoding="utf8"))["ipa"]
+codes = {**source["codes"], **source["shift"]}
+capitals = {k:v for k,v in codes.items() if k.isupper()}
+assert capitals == dict(zip("CSTUZ", "ɕʂʈʊʐ", strict=True)), capitals
+aliases = {}
+for key, value in codes.items():
+    aliases.setdefault(value, []).append(key)
+assert {v:k for v,k in aliases.items() if len(k)>1} == {"ɕ":["sj","C"]}, aliases
+guide = Path(__file__).with_name("README.md").read_text(encoding="utf8")
+chart = guide.split("## IPA 直打键位", 1)[1].split("```")[1].split()
+assert dict(zip(chart[::2], chart[1::2], strict=True)) == codes
+codes.update(zip(("zza", "zzs", "zzd", "zzf", "zzg"), "¹²³⁴⁵", strict=True))
+assert codes["ng"] == "ŋ" and codes["tjh"] == "tɕʰ"
+letters = string.ascii_lowercase
+retired = set(string.ascii_uppercase) - capitals.keys()
+queries = sorted(set(letters) | retired | {k[:i] for k in codes for i in range(1, len(k)+1)})
+result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
+                        input="".join("bizic_ipa " + key + "\n" for key in queries))
+check_stderr(result.stderr)
+menus = {}
+for key, line in zip(queries, result.stdout.splitlines(), strict=True):
+    before, actual = line.rsplit("\t=", 1)
+    if key in retired:
+        assert actual in ("", key) and "\t" not in before, line
+        continue
+    assert actual == codes.get(key, key), line
+    rows = [item.split("|", 1) for item in before.split("\t")[1:]]
+    assert len(rows) == len(dict(rows)), line
+    menus[key] = dict(rows)
+for key, value in codes.items():
+    for length in range(1, len(key) + 1):
+        prefix = key[:length].lower()
+        hints = menus[prefix][value].strip().split(" / ")
+        assert key in hints, (key, prefix, value, hints)
+assert list(menus["n"]) == ["n", "ŋ", "ȵ", "ŋ̍"]
+assert menus["n"]["ŋ"].strip() == "ng" and menus["n"]["ȵ"].strip() == "nj"
+assert menus["s"]["ɕ"].strip() == menus["c"]["ɕ"].strip() == "sj / C"
+assert menus["s"]["ʂ"].strip() == "S" and menus["h"]["ʰ"].strip() == "^h"
+for menu in menus.values():
+    for symbol, hint in menu.items():
+        assert " / " not in hint or symbol == "ɕ", (symbol, hint)
+assert list(menus["ng"]) == ["ŋ", "ŋ̍"]
+assert set(menus["e"]) == set("eɛəɤ") | {"ẽ"}
+assert list(menus["?"]) == ["ʔ", "ʕ"]
+assert list(menus["q"]) == ["q"]
+assert not any(v in {"β", "ð", "ɬ"} for menu in menus.values() for v in menu)
+print(f"{len(letters)} letter menus, {len(codes)} direct shortcuts and {len(retired)} retired aliases passed")
+
+picks = [("nga35" + letter + "]" * i, "ŋa³⁵" + form)
+         for letter in letters + "?" for i, form in enumerate(menus[letter])]
+result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
+                        input="".join("bizic_ipa " + key + "\n" for key, _ in picks))
+check_stderr(result.stderr)
+for (key, expected), line in zip(picks, result.stdout.splitlines(), strict=True):
+    assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
+print(f"{len(picks)} IPA selections with preceding text passed")

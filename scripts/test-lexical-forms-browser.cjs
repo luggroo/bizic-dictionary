@@ -8,6 +8,9 @@ const path = require('node:path');
 const http = require('node:http');
 const zlib = require('node:zlib');
 const { chromium } = require('playwright');
+// Only the generated Longshan representatives follow the default profile.
+// Literal witness readings below must retain their published values.
+const { longshanDisplayIPA: representative } = require('../site/ipa-normalize.js');
 
 const root = path.resolve(process.argv[2] || path.join(__dirname, '../site'));
 const output = path.resolve(process.env.LEXICAL_FORM_QA_DIR || path.join(__dirname, '../build/lexical-form-qa'));
@@ -32,12 +35,20 @@ const entries = [
     id: 'w617', canonical: 'w617', query: '坏', related: badId,
     accent: ['diékālā', 'dékálà', 'dékàlà', 'dékálá', 'diékálá'],
     ye: ['diefkaxlax', 'defkaflav', 'defkavlav', 'defkaflaf', 'diefkaflaf'],
-    ipa: ['tiɛ³⁵kʰa³⁵la³⁵', 'tɤ³⁵kʰa³⁵la³⁵', 'tɤ³⁵kʰa³⁵la⁵¹', 'tɤ³⁵kʰa⁵¹la⁵¹', 'tiɛ²⁴kʰa⁵⁵la⁵⁵', 'tie³⁵kʰa⁵⁵la⁵⁵', 'tiɛ³⁵kʰa⁵⁵la⁵⁵', 'te³⁵kʰa³⁵la⁵³', 'te³⁵kʰa³⁵la³⁵', 'te³⁵kʰa⁵³la⁵³']
+    main: representative('tiɛ³⁵kʰa⁵⁵la⁵⁵'),
+    ipa: [
+      ...['tiɛ³⁵kʰa⁵⁵la⁵⁵', 'tiɛ³⁵kʰa³⁵la³⁵', 'tɤ³⁵kʰa³⁵la³⁵', 'tɤ³⁵kʰa³⁵la⁵³', 'tɤ³⁵kʰa⁵³la⁵³'].map(representative),
+      'tiɛ²⁴kʰa⁵⁵la⁵⁵', 'tie³⁵kʰa⁵⁵la⁵⁵', 'te³⁵kʰa³⁵la⁵³', 'te³⁵kʰa³⁵la³⁵', 'te³⁵kʰa⁵³la⁵³'
+    ]
   },
   {
     id: 'w369', canonical: badId, query: '坏', related: 'w617',
     accent: ['càhuò', 'cāhò', 'cāhō'], ye: ['cavhuov', 'caxhov', 'caxhox'],
-    ipa: ['tsʰa⁵¹ɸuɔ⁵¹', 'tsʰa⁵⁵ɸuɔ⁵⁵', 'tsʰa⁵³xo⁵³', 'tsʰa⁵⁵ɸuɔ⁵¹', 'tsʰa³³xuo⁵³', 'tsʰa⁵⁵xo⁵⁵']
+    main: representative('tsʰa⁵³ɸuɔ⁵³'),
+    ipa: [
+      ...['tsʰa⁵³ɸuɔ⁵³', 'tsʰa⁵⁵ɸuɔ⁵⁵', 'tsʰa⁵⁵ɸuɔ⁵³'].map(representative),
+      'tsʰa⁵³xo⁵³', 'tsʰa⁵⁵ɸuɔ⁵¹', 'tsʰa³³xuo⁵³', 'tsʰa⁵⁵xo⁵⁵'
+    ]
   }
 ];
 const byCanonical = new Map(entries.map(entry => [entry.canonical, entry]));
@@ -115,10 +126,12 @@ async function checkEntry(page, entry, mode, label) {
       copy.querySelectorAll('.word-form-lexeme').forEach(element => element.remove());
       return copy.textContent.split('·').map(text => text.trim().replace(/^\/|\/$/g, '')).filter(Boolean);
     });
-    return { heading, spellings, ipa };
+    const main = form.querySelector('.entry-main-ipa')?.textContent.trim().replace(/^\/|\/$/g, '');
+    return { heading, spellings, ipa, main };
   });
   assert.equal(observed.heading.normalize('NFC'), entry[mode][0].normalize('NFC'), label + ': primary title');
   assert.deepEqual(unique(observed.spellings), unique(entry[mode]), label + ': only this lexical family supplies spellings');
+  if (entry.main) assert.equal(observed.main, entry.main, label + ': representative IPA follows the Longshan profile');
   assert.deepEqual(unique(observed.ipa), unique(entry.ipa), label + ': only this lexical family supplies displayed IPA');
   assert.equal(await page.locator('#detail-spelling-control [data-spelling-display="north"]').inputValue(), mode, label + ': selected display');
   const dimensions = await page.evaluate(() => {

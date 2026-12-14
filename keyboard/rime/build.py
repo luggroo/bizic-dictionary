@@ -13,9 +13,11 @@ from schemas import write_schemas
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0, str(root / "keyboard/tools"))
+from check_ipa import check_generated_ipa
+from default_ipa import PROFILE, converter_rules
 from ov_evidence import mandarin_readings
 from ov_phrases import compile_phrases, render
-from language_rules import IPA, SUFFIX, endings, shortcuts, trans
+from language_rules import IPA, SUFFIX, direct_menus, endings, shortcuts, trans
 
 assets = root / "keyboard/shared/bundle/Assets"
 app = root / "keyboard/app/src/main/assets"
@@ -167,6 +169,7 @@ def lua_table(obj):
 
 
 suffixes = {
+    "ipa_separator": PROFILE["suffixSeparator"],
     "rows": [row[:5] for row in endings()],
     "nominal": dict.fromkeys(SUFFIX["nominal"], True),
     "terminal": dict.fromkeys(SUFFIX["terminal"], True),
@@ -174,11 +177,12 @@ suffixes = {
     "separators": SUFFIX["separators"],
     "prefixes": SUFFIX["modalPrefixes"],
 }
-keys = {"codes": shortcuts(), "vowels": IPA["vowels"]}
+keys = {"codes": shortcuts(), "vowels": IPA["vowels"], "menus": direct_menus()}
 for module, values in (("endings", suffixes), ("codes", keys)):
     (lua / f"bizic_{module}.lua").write_text(
         "return " + lua_table(values) + "\n", encoding="utf-8"
     )
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
+check_generated_ipa(lua, converter_rules())
 write_schemas(out)

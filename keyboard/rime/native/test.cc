@@ -121,9 +121,9 @@ void interactions(RimeSessionId s) {
     assert(committed(s) == "sir gaf");
     assert(api->select_schema(s, "bizic_native_phone"));
     type(s, "ngaf ");
-    assert(committed(s) == "ŋa²⁴");
+    assert(committed(s) == "ŋa³⁵");
     assert(api->select_schema(s, "bizic_native_ipa"));
-    type(s, "Na24");
+    type(s, "nga24");
     assert(api->process_key(s, XK_BackSpace, 0));
     type(s, " ");
     assert(committed(s) == "ŋa²");

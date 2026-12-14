@@ -955,7 +955,9 @@ $('raw').onclick=()=>{submit(draft.value)};
 output.addEventListener('keydown',event=>{
   if(event.isComposing||event.ctrlKey||event.metaKey||event.altKey||mode===2)return;
   if(mode===3 ? !(window.keyboardIPA?.acceptsKey(event.key)||/^[\p{Script=Latin}\p{M}¹²³⁴⁵'’-]$/u.test(event.key)) : !/^[A-Za-z'āáǎàēéěèīíǐìōóǒòūúǔù]$/u.test(event.key))return;
-  event.preventDefault();editKey(event.key.toLowerCase());draft.focus({preventScroll:true});
+  event.preventDefault();
+  editKey(mode===3 && window.keyboardIPA?.acceptsKey(event.key) ? event.key : event.key.toLowerCase());
+  draft.focus({preventScroll:true});
 });
 function deleteBackward(){
   if(demoActive)takeOver();

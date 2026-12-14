@@ -4,6 +4,12 @@ globalThis.BizicSpelling = (() => {
   const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const schemes = ['ye', 'accent', 'ipa', 'brassett'];
   const columns = ['ipa', 'ye', 'accent', 'brassett'];
+  const defaults = globalThis.BizicDefaultIPA;
+  const verbs = globalThis.BizicVerbIPA;
+  const hosts = {ye: new Set(verbs.ye), accent: new Set(verbs.accent)};
+  const suffixes = new Map(Object.entries(verbs.suffixes));
+  const explicit = new Map(Object.entries(verbs.explicit));
+  const pitch = new Map(Object.values(defaults.tones).flatMap(group => group.map(value => [value, group[0]])));
   const tables = new Map();
   const pinyinMarks = /[\u0300\u0301\u0304\u030c]/g;
 
@@ -13,7 +19,7 @@ globalThis.BizicSpelling = (() => {
     if (scheme !== 'ipa') return text;
     return text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, char => String(superscripts.indexOf(char)))
       .replace(/[˥˦˧˨˩]/g, char => String('˩˨˧˦˥'.indexOf(char) + 1))
-      .replace(/24/g, '35') // Accept older rising-tone transcriptions as input.
+      .replace(/[0-9]+/g, value => pitch.get(value) ?? value)
       .replace(/(t[͜͡]?[sɕ]|[ptk])h/g, '$1ʰ')
       .replace(/[͜͡]/g, '')
       .replace(/ɲ̟|ɲ/g, 'ȵ').replace(/ɑ/g, 'a').replace(/ɡ/g, 'g')
@@ -78,12 +84,35 @@ globalThis.BizicSpelling = (() => {
     const ipa = /(?:(?:t[͜͡]?[sɕ]|[ptk])['’](?=\p{Script=Latin})|[\p{Script=Latin}ʰʔ])(?:(?:t[͜͡]?[sɕ]|[ptk])['’](?=\p{Script=Latin})|[\p{Script=Latin}\p{M}ʰʔ0-9⁰¹²³⁴⁵⁶⁷⁸⁹˩˨˧˦˥])*/gu;
     const pattern = from === 'ipa' ? ipa : /[\p{Script=Latin}][\p{Script=Latin}\p{M}0-9⁰¹²³⁴⁵⁶⁷⁸⁹]*/gu;
     const parts = [];
-    let offset = 0;
+    let offset = 0, allowed = null;
     for (const match of text.matchAll(pattern)) {
-      if (match.index > offset) parts.push({ literal: text.slice(offset, match.index) });
+      const boundary = text.slice(offset, match.index);
+      if (boundary) parts.push({ literal: boundary });
       const token = from === 'ipa' ? match[0].replace(/['’]/g, 'h') : match[0];
+      const converted = segment(token, from, to, table);
+      if (to === 'ipa' && hosts[from]) {
+        const key = normalize(token, from);
+        const unmarked = converted[0].issue;
+        const ye = from === 'ye' || unmarked || !allowed || boundary !== '-' ? key :
+          segment(token, from, 'ye', lookup(from, 'ye')).map(p => p.value).join('');
+        const base = unmarked ? key : explicit.get(ye);
+        const suffix = suffixes.get(base);
+        // Never assign a default tone to an isolated or unknown syllable.
+        // Explicitly toned forms are already resolved and always win.
+        if (boundary === '-' && suffix && allowed?.has(base)) {
+          const reading = unmarked ? segment(suffix.ye, 'ye', 'ipa', lookup('ye', 'ipa')) : converted;
+          if (reading.every(part => part.value)) {
+            if (suffix.space) parts[parts.length-1].literal = ' ';
+            parts.push({source: match[0], offset: match.index, value: reading.map(p => p.value).join('')});
+            allowed = new Set(suffix.next);
+            offset = match.index + match[0].length;
+            continue;
+          }
+        }
+        allowed = !unmarked && hosts[from].has(key) ? suffixes : null;
+      }
       let start = 0;
-      for (const part of segment(token, from, to, table)) {
+      for (const part of converted) {
         const end = start + part.source.length;
         parts.push({ ...part, source: match[0].slice(start, end), offset: match.index + start });
         start = end;
@@ -91,6 +120,14 @@ globalThis.BizicSpelling = (() => {
       offset = match.index + match[0].length;
     }
     if (offset < text.length) parts.push({ literal: text.slice(offset) });
+    // Omit only morpheme boundaries between two resolved IPA syllables.
+    // Unrecognized input, spaces, isolated dashes and other schemes stay literal.
+    if (to === 'ipa') {
+      for (let i = 1; i + 1 < parts.length; i++) {
+        if (parts[i].literal === '-' && parts[i-1].value && parts[i+1].value)
+          parts[i].literal = defaults.suffixSeparator;
+      }
+    }
     return parts;
   }
 

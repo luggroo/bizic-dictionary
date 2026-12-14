@@ -1,7 +1,8 @@
 """Keyboard projections of the spelling converter and language-rules.json."""
 
 import json
-import subprocess
+import string
+from default_ipa import PROFILE, converter_rules
 from functools import lru_cache
 from pathlib import Path
 
@@ -13,13 +14,12 @@ IPA = DATA["ipa"]
 
 @lru_cache(None)
 def syllables():
-    rows = json.loads(subprocess.check_output(
-        ["node", str(ROOT / "scripts/build-spelling-converter.cjs"), "--json"]))
+    rows = converter_rules()
     result = {}
     for ipa, ye, marked, _ in rows:
         # The reader prefers the direct spelling over the modern alias
-        # (e.g. yi before i). Rime's dictionary mode writes the rise as 24.
-        result.setdefault(ye, (ipa.replace("³⁵", "²⁴"), marked))
+        # (e.g. yi before i). Keep its default IPA unchanged.
+        result.setdefault(ye, (ipa, marked))
     return result
 
 
@@ -31,7 +31,7 @@ def trans(ye):
     for i in reversed(range(len(ye))):
         if ye[i] in " -":
             if i+1 in pieces:
-                pieces[i] = ye[i] + pieces[i+1]
+                pieces[i] = (PROFILE["suffixSeparator"] if ye[i] == "-" else " ") + pieces[i+1]
             continue
         for j in range(i+1, min(len(ye), i+max_syllable())+1):
             if j in pieces and ye[i:j] in table:
@@ -75,3 +75,37 @@ def shortcuts():
     if not all(k.isascii() and 0 < len(k) <= 3 for k in entries):
         raise ValueError("Rime accepts ASCII shortcuts of one to three keys")
     return dict(sorted(entries.items(), key=lambda entry: -len(entry[0])))
+
+
+def direct_menus():
+    """Ordered IPA alternatives and key hints for both Rime adapters."""
+    codes = shortcuts()
+    aliases, menus = {}, {}
+
+    def offer(key, symbol):
+        for n in range(1, len(key) + 1):
+            menus.setdefault(key[:n], {})[symbol] = None
+
+    def register(key):
+        symbol = codes.get(key, key)
+        aliases.setdefault(symbol, []).append(key)
+        offer(key, symbol)
+        if key.isupper():
+            offer(key.lower(), symbol)
+
+    for key in string.ascii_lowercase:
+        register(key)
+    for key in sorted(IPA["codes"], key=lambda k: (len(k), k)):
+        if not (len(key) == 1 and key in string.ascii_lowercase):
+            register(key)
+    offer("h", codes["^h"])
+    for key in (*IPA["shift"], *IPA["mobileDigits"]):
+        register(key)
+    for menu in menus.values():
+        for symbol in list(menu):
+            if symbol in "aeiouy":
+                nasal = symbol + "\u0303"
+                aliases[nasal] = [key + "~" for key in aliases[symbol]]
+                menu[nasal] = None
+    return {prefix: [(symbol, "" if aliases[symbol] == [symbol] else " / ".join(aliases[symbol]))
+                     for symbol in menu] for prefix, menu in menus.items()}

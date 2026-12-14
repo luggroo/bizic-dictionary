@@ -2,14 +2,30 @@ name: Shared platform checks
 on:
   workflow_call:
   pull_request:
-    paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/tools/**', 'keyboard/app/src/main/assets/**', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
+    paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/rime/**', 'keyboard/tools/**', 'keyboard/app/src/main/**', 'keyboard/app/build.gradle', 'Makefile', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/tools/**', 'keyboard/app/src/main/assets/**', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
+    paths: ['site/**', 'scripts/**', 'offline/**', 'keyboard/shared/**', 'keyboard/rime/**', 'keyboard/tools/**', 'keyboard/app/src/main/**', 'keyboard/app/build.gradle', 'Makefile', 'keyboard/gradle/**', '.github/workflows/platform-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  rime:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim
+    timeout-minutes: 15
+    steps:
+      - name: Install the Rime engine and Lua input plugin
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends ca-certificates git python3 g++ unzip librime-dev librime-bin librime-plugin-lua rime-prelude libboost-dev libgoogle-glog-dev x11proto-dev
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay input through the desktop and iOS Rime packages
+        run: bash keyboard/rime/test.sh
+      - name: Replay the same inputs through the native adapter
+        run: bash keyboard/rime/native/test.sh
   lexical-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

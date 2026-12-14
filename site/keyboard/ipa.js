@@ -11,10 +11,10 @@
   const digits="¹²³⁴⁵", optionalNasal="aeiouyɑɐəɛɜɤɨɪɔʊʉɯøʌ";
   const southern={"weak":"h","voiceless":"ħ","voiced":"ʕ","front":"iyeɪʏøɨʉ"};
   const vowelPattern=/[iyɨʉɯueəɤoɛɔæaɑɿ]\p{M}*/gu;
-  const codes=Object.assign(Object.create(null),{"ph":"pʰ","th":"tʰ","kh":"kʰ","tsh":"tsʰ","tjh":"tɕʰ","tj":"tɕ","dj":"dʑ","sj":"ɕ","zj":"ʑ","nj":"ȵ","ng":"ŋ","g":"ɡ","gh":"ɣ","hh":"ħ","qh":"ʕ","pf":"ɸ","qq":"ʔ","ih":"ɨ","uy":"ʉ","uh":"ɯ","ee":"ɛ","eh":"ə","eo":"ɤ","oo":"ɔ","aa":"ɑ","ae":"æ","ii":"ɿ","^h":"ʰ","m:":"m̩","ng:":"ŋ̍"});
+  const codes=Object.assign(Object.create(null),{"ph":"pʰ","th":"tʰ","kh":"kʰ","tsh":"tsʰ","tjh":"tɕʰ","tj":"tɕ","dj":"dʑ","sj":"ɕ","zj":"ʑ","nj":"ȵ","ng":"ŋ","g":"ɡ","gh":"ɣ","hh":"ħ","?h":"ʕ","pf":"ɸ","?":"ʔ","ih":"ɨ","uy":"ʉ","uh":"ɯ","ee":"ɛ","eh":"ə","eo":"ɤ","oo":"ɔ","aa":"ɑ","ae":"æ","ii":"ɿ","^h":"ʰ","m:":"m̩","ng:":"ŋ̍","C":"ɕ","S":"ʂ","T":"ʈ","U":"ʊ","Z":"ʐ"});
   // End generated rules
   const symbolCodes=new Map();
-  for(const [key,value] of Object.entries(codes)) symbolCodes.set(value,key);
+  for(const [key,value] of Object.entries(codes)) if(!symbolCodes.has(value))symbolCodes.set(value,key);
   const tokens = Object.keys(codes).sort((a,b)=>b.length-a.length);
   const superscript=raw=>raw.replace(/[1-5]/g,digit=>digits[Number(digit)-1]);
   let lexicon=[],dialects=3,scheme='chart',nasal;
@@ -96,7 +96,7 @@
     return Math.max(start,previousGraphemeStart(value,end));
   }
   window.keyboardIPA={fromDraft,readingTone,backspaceStart,acceptsKey(key){
-    return scheme==='ascii' && (/^[~:|^]$/.test(key)||(/^[1-5]$/.test(key)&&readingTone(draft.value,draft.selectionEnd)));
+    return scheme==='ascii' && (Object.hasOwn(codes,key)||/^[~:|^]$/.test(key)||(/^[1-5]$/.test(key)&&readingTone(draft.value,draft.selectionEnd)));
   }};
   function paintNasal(){
     if(!nasal)return;
@@ -163,7 +163,7 @@
   const dictionaryLabel=node('label','');dictionaryLabel.append(node('span','音标补全词库'),dialectSelect);
   toolbar.append(shortcutLabel,dictionaryLabel,node('small','词库用于补全。灰字表示所选方言中少见或未见记录的音，仍可输入。','ipa-dictionary-note'));
   const hint=node('p','','ipa-hint');
-  for(const [keys,label] of [['zj',' → ʑ'],['eo',' → ɤ'],['kh',' → kʰ'],[':55',' → ⁵⁵'],['~','加鼻化'],['|','分隔组合']]){
+  for(const [keys,label] of [['?',' → ʔ'],['?h',' → ʕ'],['sj / C',' → ɕ'], ...['S','T','U','Z'].map(key=>[key,' → '+codes[key]]),[':55',' → ⁵⁵'],['~','加鼻化'],['|','分隔组合']]){
     const item=node('span','');item.append(node('kbd',keys),' ',node('span',label));hint.append(item);
   }
   const chart=node('div','','ipa-chart'),tones=node('div','','ipa-tones');

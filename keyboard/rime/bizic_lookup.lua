@@ -39,6 +39,7 @@ local function suffixes(host,prefix,col,emit,chain)
     end
     if (not chain or rules.nominal[b] or link) and f~="" and matches then
       local sep=link and link[2] or rules.separators[b] or "-"
+      if col==3 and sep~=" " then sep=rules.ipa_separator end
       emit(host..sep..f,link and link[1] or e[2])
     end
   end
@@ -71,7 +72,7 @@ function M.func(input,seg,env)
           for _,e in ipairs(endings) do
             local b=e[1]
             if (chain==b or chain==e[3]) and not rules.nominal[b] and not rules.terminal[b] and e[col+2]~="" then
-              suffixes(word.text.."-"..e[col+2],rest,col,ending,b)
+              suffixes(word.text..(col==3 and rules.ipa_separator or "-")..e[col+2],rest,col,ending,b)
             end
           end
         else suffixes(word.text,prefix,col,ending) end

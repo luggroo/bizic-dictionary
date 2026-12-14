@@ -14,7 +14,7 @@ bash keyboard/rime/native/test.sh "$out"
 
 构建生成 `$out/librime-bizic.so` 与 `$out/user`。后者是隔离的测试用户目录，含原生四方案和一套共享 TSV。这里的 `default.custom.yaml` 会指定测试方案列表，勿覆盖已有客户配置。原生目录不含 Lua 索引。标准包不含此共享库。四种方案共用 [schemas.py](../schemas.py) 的按键、分段和菜单设置。
 
-`test.sh` 省略路径时会自行在临时目录构建。脚本复用标准包的 68 项键盘断言，再检查同形不同词条、连选、多会话隔离、个性化、缺词库降级等。测试程序链接该库，指定 `RimeTraits.modules = {"default", "bizic", nullptr}`。支持上游动态加载器的 Linux 构建也可让宿主从其 librime 旁的 `rime-plugins/` 加载 `librime-bizic.so`。下文的桌面测试仅在临时目录进行此操作。退出隔离客户端即可回到原环境。更新资产后重启客户端以重建索引。
+`test.sh` 省略路径时会自行在临时目录构建。脚本复用标准包的按键和字母候选断言，再检查同形不同词条、连选、多会话隔离、个性化、缺词库降级等。测试程序链接该库，指定 `RimeTraits.modules = {"default", "bizic", nullptr}`。支持上游动态加载器的 Linux 构建也可让宿主从其 librime 旁的 `rime-plugins/` 加载 `librime-bizic.so`。下文的桌面测试仅在临时目录进行此操作。退出隔离客户端即可回到原环境。更新资产后重启客户端以重建索引。
 
 ### 可选的只读映射词库
 

@@ -7,11 +7,12 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from tag_ipa_completions import candidate_ipa, ipa_key
+from default_ipa import RANKED, table_bytes
+from tag_ipa_completions import ipa_key
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'shared/bundle/Assets'
-IPA = ROOT / 'app/src/main/assets/ipa-completions.tsv'
+IPA = RANKED / 'ipa-completions.tsv'
 
 
 def split_gloss(value, separators):
@@ -115,8 +116,6 @@ def sync(site):
     comments, result, seen = [], [], set()
 
     def add(mask, ipa, text):
-        if mask == 1:
-            ipa = candidate_ipa(ipa)
         key = mask, ipa_key(ipa), text
         if key not in seen:
             seen.add(key)
@@ -142,6 +141,8 @@ def sync(site):
         if (3, ipa_key(ipa), label) not in seen:
             add(mask, ipa, label)
     IPA.write_text('\n'.join([*comments, *result]) + '\n')
+    for path in (ROOT / 'app/src/main/assets', ROOT.parent / 'site/keyboard'):
+        (path / IPA.name).write_bytes(table_bytes(IPA.name))
     print(f'{len(by_word)} canonical entries, {changed} changed typing rows, {len(result)} IPA rows')
 
 

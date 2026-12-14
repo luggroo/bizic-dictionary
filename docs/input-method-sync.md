@@ -21,6 +21,22 @@
 
 汉语输入的模糊音分类及默认选项统一写在 `site/keyboard/chinese-input-settings.js`。网页直接加载，Android 的资产任务把同一文件打包到各 APK；选项改动需重建并发布对应平台，已保存的个人设置继续保留。
 
+## 默认 IPA
+
+唯一编辑入口是 [site/ipa-normalize.js](../site/ipa-normalize.js) 的 `LONGSHAN_IPA`。调值列表的首项用于输出，其余为可接受的输入。改默认调值时将新值置于首位，保留原值作为别名。当前 f 调默认输出 ³⁵，兼容 ²⁴，v 调默认输出 ⁵³，兼容 ⁵¹。`symbols` 可按最长匹配替换音标，`suffixSeparator` 控制 IPA 词内连接。现在 gaf-liex 输出 ka³⁵liɛ⁵⁵，调号拼音仍为 gá-liē。
+
+修改后运行 `make default-ipa`，一次生成转换器、词条代表音、Android 输入和手写候选、网页候选、C++ 转写表、示例、离线读本、同步清单与两个 Rime ZIP。Mac 安装包从同一版本源码构建。已经分发的客户端需要安装更新。原始记音、各调查点的调值和 IPA 直打中手动输入的数字各自保留。
+
+新增组件请直接调用网页的 `longshanDisplayIPA`、Python 的 `default_ipa.candidate_ipa`，或读取 [转换表](../site/spelling-converter/rules.js) 的首选结果。保留原始数据和用户输入。按键输入的 24 仍得 ²⁴。新增产物须接入 [生成检查](../scripts/build-default-ipa.py) 与 [临时改值测试](../scripts/test-default-ipa.py)，后者在隔离副本里改动音标和调值，验证各端同时更新。运行 `make check-sync` 和 `bash keyboard/rime/test.sh` 检查结果。
+
+[排序与读音底表](../keyboard/tools/data/ipa/)保留迁移前已审订的候选次序、调类、词形和汉义。更新词表时修改底表，再运行生成命令。直接修改打包后的文件会触发差异检查。新增输出不要从上次发布的 ZIP 取数据。
+
+### 拼音互转
+
+网页和 Android 离线「拼音互转」使用同一份 `site/spelling-converter/`。叶氏拼音 `gaf-liex`、调号拼音 `gá-liē` 和 Brassett 拼音 `ga2-lie1` 都转为 `ka³⁵liɛ⁵⁵`。反转得 `gafliex`，IPA 里没有保存原文的语素边界。
+
+对 `gaf-lie` 和 `gá-lie` 这样的输入，转换表从 `verb-hosts.tsv` 读取动词，从 `site/keyboard/verb-endings.js` 读取后缀首选拼法和可接的后缀。明确写出的声调优先，如 `gaf-lier` 得 `ka³⁵liɛ²¹`。单独的 `lie`、未识别词或不适用的后缀保留原文，提示核对。运行 `node scripts/test-spelling-converter.cjs` 和 `node scripts/test-spelling-converter-copy.cjs` 可验证互转方向、界面显示和复制结果。
+
 ## 数据责任
 
 保留 `keyboard/shared/bundle/Assets/words.tsv`、声调、字频、手写、汉读和 `keyboard/app/src/main/assets/ipa-completions.tsv` 中现有的键盘专用审订。北部词表从来源词条生成。同一辞谱条目可含多个文献义项；候选卡片沿用各自的汉字、释义及顺序。`keyboard/tools/data/northern-candidate-reviews.json` 保存已发行候选与生成值的逐字段差异。来源字段变更时，生成器报告冲突的词条和字段，供复核。
@@ -29,7 +45,7 @@ Swift Package 和 Android、浏览器的候选均使用 `keyboard/shared/` 的 C
 
 ## 实验分支的语言规则
 
-修改 `keyboard/tools/data/language-rules.json`、后缀资格、`ov-frames.tsv`、记音或词条后，先更新受影响的词表，再运行 `make language-rules`。生成器会写入标定的 Java 和 JS 区块以及 C++ 头文件。标准 Rime 构建从相同配置生成 Lua 和 YAML，构建期通过 `node scripts/build-spelling-converter.cjs --json` 读取转换表。修改后的规则要连同生成文件一起审查。同步检查使用两个生成器的 `--check`，最后再核对清单、候选词表和音节对。
+修改 `keyboard/tools/data/language-rules.json`、后缀资格、`ov-frames.tsv`、记音或词条后，先更新受影响的词表，再运行 `make language-rules`。生成器会写入标定的 Java 和 JS 区块以及 C++ 头文件。标准 Rime 构建从相同配置生成 Lua 和 YAML，标准版和可选的 C++ 版都通过 `default_ipa.converter_rules()` 读取同一份拼音互转表。网页和两种 Rime 共用 `language-rules.json` 的音标键位。修改规则后运行 `make default-ipa`，更新拼音互转和衍生文件。修改后的规则要连同生成文件一起审查。同步检查使用两个生成器的 `--check`，最后再核对清单、候选词表和音节对。
 
 本分支的会话接口只在开发构建中启用。[实验说明和兼容性矩阵](../keyboard/experiment/README.md)列出 JNI、Swift、WASM 及两种 Rime 的入口。实验 WASM 输出到隔离目录。普通构建仍用原引擎。更改生成的组合索引后要重新编译实验程序，内容增量只替换数据。实测见[对比报告](../keyboard/experiment/REPORT.md)。
 

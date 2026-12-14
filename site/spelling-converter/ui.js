@@ -5,7 +5,11 @@ globalThis.BizicConverter = (() => {
     ye: ['叶氏拼音', 'Ye Pinyin'], accent: ['调号拼音', 'Pinyin with tone marks'],
     ipa: ['国际音标 IPA', 'IPA'], brassett: ['Brassett 数字拼音', 'Brassett romanization']
   };
-  const examples = { ye: 'bifzixkax', accent: 'bízīkā', ipa: 'pi³⁵tsɿ⁵⁵kʰa⁵⁵', brassett: 'bi2zi1ka1' };
+  const tones = 'xfrv'.split('').map(t => globalThis.BizicDefaultIPA.tones[t][0]);
+  const examples = { ye: 'bifzixkax', accent: 'bízīkā', brassett: 'bi2zi1ka1' };
+  const asIPA = ye => engine.convert(ye, 'ye', 'ipa').map(p => p.value ?? p.literal ?? p.source).join('');
+  examples.ipa = asIPA(examples.ye);
+  const suffixExample = asIPA('gaf-lie');
   const copy = {
     manualDescription: ['选择格式，输入原文后点「转换」。', 'Choose the formats, enter the source text, then tap Convert.'],
     convert: ['转换', 'Convert'],
@@ -25,8 +29,8 @@ globalThis.BizicConverter = (() => {
     unresolvedHint: ['无法转换的片段保留原样，也会一并复制。', 'Unconverted text is carried through and included when copied.'],
     noMatch: ['请输入带声调的土家语音节。', 'Enter Tujia syllables with tones.'],
     about: ['转换规则', 'Conversion rules'],
-    details: ['可用空格、连字符或撇号分隔音节。IPA 可输入普通数字或上标数字，如 55 或 ⁵⁵；双唇擦音写作 ɸ。', 'Separate syllables with spaces, hyphens or apostrophes. IPA tones can use regular or superscript digits, such as 55 or ⁵⁵. The bilabial fricative is written ɸ.'],
-    tones: ['叶氏 x、f、r、v 对应 Brassett 1、2、3、4。转换器输出的 IPA 调值为 55、35、21、51，输入升调时也可写 24。', 'Ye x, f, r and v correspond to Brassett 1, 2, 3 and 4. The converter writes IPA tones as 55, 35, 21 and 51. It also accepts 24 for the rising tone.'],
+    details: [`可用空格、连字符或撇号分隔音节。IPA 中词内连写，词间留空格。已收录的动词后，简写后缀用输入法的首选读音，gaf-lie 转为 ${suffixExample}。要指定另一声调，可写 gaf-lier。IPA 可输入普通数字或上标数字。`, `Separate syllables with spaces, hyphens or apostrophes. IPA joins syllables within words and keeps spaces between words. After a known verb, an unmarked suffix uses the keyboard’s first reading. For example, gaf-lie becomes ${suffixExample}. Write gaf-lier to specify the other tone. IPA tones accept regular or superscript digits.`],
+    tones: [`叶氏 x、f、r、v 对应 Brassett 1、2、3、4。IPA 默认调值依次为 ${tones.join('、')}。升调和降调也接受文献中的其他记法。`, `Ye x, f, r and v correspond to Brassett 1, 2, 3 and 4. Default IPA tones are ${tones.join(', ')}. Other documented spellings of the rising and falling tones are also accepted.`],
     limit: ['已达到 6,000 字符上限。', 'The source has reached the 6,000-character limit.']
   };
   const maxLength = 6000;
