@@ -116,7 +116,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [ipa, core, features, performance, upgrade]
+        suite: [ipa, core, features, editing, performance, upgrade]
     steps:
       - uses: actions/checkout@v4
         with:

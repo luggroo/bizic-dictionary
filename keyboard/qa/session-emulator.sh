@@ -33,8 +33,11 @@ case "${1:-}" in
     ipa) suites=(ipa-physical ipa tone) ;;
     core) suites=(core) ;;
     features) suites=(learning-ime hand-words chinese-input) ;;
+    # Also exercise the editor in fresh installations, independently of
+    # earlier composition, handwriting, language and learning state.
+    editing) suites=(ipa-detail punctuation live-output joined apical han-senses compact) ;;
     performance|upgrade) suites=() ;;
-    *) echo "Specify ipa, core, features, performance or upgrade." >&2; exit 2 ;;
+    *) echo "Specify ipa, core, features, editing, performance or upgrade." >&2; exit 2 ;;
 esac
 for suite in "${suites[@]}"; do
     dir="$out/$suite"

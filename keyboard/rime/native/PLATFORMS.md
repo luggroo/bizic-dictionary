@@ -89,6 +89,10 @@ Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，I
 
 [Windows x64 同机对照](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738)通过。1.18.0 合并库和原厂 1.13.1 加 Lua 各在服务端 IPC 和 Win32 EDIT 上核对 3 次常规输入、94 次 IPA 输入，EDIT 另通过插入、选区替换和光标检查。归档 16815441559 中两张 IPA 编辑区截图都与上表的光标图逐字节相同。每种方案另计时三轮，每轮 597 个组字及编辑键、94 次空格提交，见[原始数据](../../experiment/phase2/weasel-imm.json)及[测试报告](../../experiment/phase2/README.md)。另一次[独立标准包作业](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603504/job/152056190731)也通过输入验证，计时未并入同机数据。
 
+### 多段 IPA 键入复核
+
+`cd5b337` 的[同机复测](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223716/job/152076084158)保留原装 Lua、合并引擎各三轮计时和 94 次固定输入，另外各从有焦点的 EDIT 读回 463 行含边界的 IPA。每行结束时还校验插入点。共 5,251 个组字键、1,005 次空格提交、644 个额外分隔键。输入法没有消费的分隔键由 Win32 TranslateMessage 处理，测试程序没有向控件复制预期文字。详见[第二轮记录](../../experiment/phase2/weasel-imm-repeat.json)。[ARM64 合并](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223716/job/152076084206)和 [x64 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223716/job/152076083496)各通过两次全部 1,005 段的引擎回放。
+
 ### Windows 测试包核对
 
 [70d4b8b 对应的构建](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692)使用 GitHub 为 PR 准备的临时测试提交 `449be0e96decad0c33344edea334819fc7d65839`，即 `kit.json` 中的 `source`，没有合入主线。[kit.py](../windows/kit.py) 在打包前验证每组文件迁移到独立目录后可运行。作业结束后另行下载归档，核对 ZIP 摘要、PE 架构及清单内每个二进制的 SHA-256。归档只有运行库、索引编译和测试程序、说明、许可和校验清单，不带小狼毫、词库或学习数据。CI 仅保留归档 7 天，过期后可按[构建说明](../windows/README.md)重建。下次构建的文件摘要可能改变。下表仅统计测试包和库文件大小。

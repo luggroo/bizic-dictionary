@@ -854,8 +854,8 @@ public final class KeyboardTest extends Instrumentation {
         List<Card> mixed = fourCards();
         assertMixedPage(mixed);
         expectText(host.second, "ngaf yer ga诶sanxga");
-        // Both 0.4.14 routes deduplicate 加 against reverse entry
-        // yubao-60823-v-2563. It stays before 肉, then 甲 is Mandarin-only.
+        // Inspect the actual actions after UI filtering and grouping. The
+        // raw reverse matches can include another entry with written form 加.
         List<String> mandarin = new ArrayList<>();
         int pages = 0;
         AccessibilityNodeInfo row = rowBesidePager();
@@ -870,8 +870,8 @@ public final class KeyboardTest extends Instrumentation {
             } while (pages < 100);
         } finally { row.recycle(); }
         if (mandarin.size() < 3 || !mandarin.subList(0, 3).equals(
-                Arrays.asList("打汉语出土家语 加", "汉语，肉", "汉语，甲")))
-            throw new AssertionError("Reverse and Mandarin alternatives out of order: " + mandarin);
+                Arrays.asList("汉语，加", "汉语，肉", "汉语，甲")))
+            throw new AssertionError("Mandarin alternatives out of order: " + mandarin);
         for (int i = 0; i < pages; i++) press("上一页候选");
         expectFirst(mixed.get(0).name);
         press("退格");
@@ -1138,16 +1138,28 @@ public final class KeyboardTest extends Instrumentation {
         launcherControl(view, false, true);
         launcherControl(delete + " qvqvqv", false, true);
         launcherControl(en ? "Cancel" : "取消", false, true);
-        launcherControl(close, false, true);
-        returnFromKeyboardSettings();
+        closePersonalDictionary(close, learn);
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
         launcherControl(view, false, true);
         launcherControl(delete + " qvqvqv", false, true);
         launcherControl(delete, false, true);
-        launcherControl(close, false, true);
-        returnFromKeyboardSettings();
+        closePersonalDictionary(close, learn);
         checkPersonalIpa("qvq", "qvqvqv", false);
+    }
+
+    private void closePersonalDictionary(String close, String learn) {
+        launcherControl(close, false, true);
+        // Wait for the settings activity to regain focus before sending Back.
+        // A still-closing AlertDialog can otherwise consume that key.
+        assertSettingChecked(learn, true);
+        try {
+            ui.waitForIdle(250, WAIT_MS);
+        } catch (java.util.concurrent.TimeoutException timeout) {
+            throw new AssertionError("Personal dictionary dialog did not settle", timeout);
+        }
+        assertSettingChecked(learn, true);
+        returnFromKeyboardSettings();
     }
 
     private void testLearningPredictions() {

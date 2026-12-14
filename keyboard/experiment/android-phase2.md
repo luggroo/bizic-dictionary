@@ -12,7 +12,7 @@
 
 ## APK 体积
 
-以下均为字节。基准是 0.4.14 的 [#117 签名产物](https://github.com/luggroo/bizic-dictionary/actions/runs/49378347789/artifacts/16804891014)，实验列为借词修正后，使用本地 Gradle 增量构建的未签名 Session 包。二者在调试信息、签名、读本和打包方式上有差异。最后一列累加 ZIP 各条目的压缩大小并相减，排除增量打包空隙和对齐填充。
+以下均为字节。基准是 0.4.14 的 [#117 签名产物](https://github.com/luggroo/bizic-dictionary/actions/runs/49378347789/artifacts/16804891014)，实验列为 cd5b337 的本地 Gradle 增量构建的未签名 Session 包。二者在调试信息、签名、读本和打包方式上有差异。最后一列累加 ZIP 各条目的压缩大小并相减，排除增量打包空隙和对齐填充。
 
 |版本|0.4.14|Session|条目合计增量|
 |---|---:|---:|---:|
@@ -73,10 +73,12 @@ RSS、PSS 读取自最后一次查询后的 /proc/self/smaps_rollup，包含整�
 
 ## 设备验证
 
-[Android Session 工作流](../../.github/workflows/android-phase2.yml)在一次性 API 35 x86_64 模拟器中安装临时测试证书的副本，使用独立编辑器进程和实际 IME。五个独立任务分别检查 IPA 与声调、连续编辑、手写与学习、性能、覆盖安装与回退。设备端截图和日志保存在 android-session-device-*，未签名 APK 保存在 android-session-unsigned。模拟器计时包括框架与绘制，受虚拟机负载影响。未测实体手机或真实蓝牙键盘。
+[Android Session 工作流](../../.github/workflows/android-phase2.yml)在一次性 API 35 x86_64 模拟器中安装临时测试证书的副本，使用独立编辑器进程和实际 IME。六个独立任务分别检查 IPA 与声调、连续编辑、手写与学习、独立编辑场景、性能、覆盖安装与回退。设备端截图和日志保存在 android-session-device-*，未签名 APK 保存在 android-session-unsigned。模拟器计时包括框架与绘制，受虚拟机负载影响。未测实体手机或真实蓝牙键盘。
 
 
-性能任务在同一模拟器交错安装旧 Debug 和 Session 手写版各三次，每次新进程测一次从系统键盘切换到测试键盘可见、一次切换至汉字模式并输入 `ga` 到首候选可见、两次暖启动及各 32 次选“架”和英文直输 `a`。丢键、写入或绘制超时均视为当轮失败。测试在每次直输前重新获取按键位置，连续三次超时保留诊断并结束该轮。升级和回退另在独立模拟器上执行，避免性能超时阻止迁移检查。
+性能任务在同一模拟器交错安装旧 Debug 和 Session 手写版各三次，每次新进程测一次从系统键盘切换到测试键盘可见、一次切换至汉字模式并输入 `ga` 到首候选可见、两次暖启动及各 32 次选“架”和英文直输 `a`。丢键、写入或绘制超时均视为当轮失败。测试在直输预热前等待按键坐标稳定 500 ms，在每次直输前重新获取按键位置，连续三次超时保留诊断并结束该轮。升级和回退另在独立模拟器上执行，避免性能超时阻止迁移检查。
+
+[9fa204f 的模拟器日志](https://github.com/luggroo/bizic-dictionary/actions/runs/49397237978/job/152037049515)记录了一个计时错误。切换至英文直输时，键盘下移一行。五轮夹具按旧坐标点击，向编辑器提交了 `q`，当时 `a` 键的垂直范围已从 1287–1423 变为 1429–1565 像素。日志中有 `lastClick=q`、`lastCommit=q` 和 `lastAccepted=true`。六轮选“架”各完成 32 次，英文直输仅旧引擎第二轮通过。该次工作流超时，整组不用于性能对比。
 
 ### 实际 IPA 输入
 
@@ -96,9 +98,19 @@ RSS、PSS 读取自最后一次查询后的 /proc/self/smaps_rollup，包含整�
 
 ### 70d4b8b 复测
 
-[IPA 任务](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/artifacts/16814328568)再次通过。[连续编辑日志](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/artifacts/16813329074)已显示“（夹）”“释义”“上”及“干；干燥；渴；枯；枯萎；凋；晞”，测试仍要求“汉义”。实际 UI 先画“汉义／待输入”，再用异步读取的词条替换。现在等待加载完成并逐条对照同一词形下的完整释义。0.4.13、0.4.14 和实验 APK 中对应释义一致。另核对两路 JNI 的“加”与反查同形合并，排在普通话“肉”“甲”之前，以及“过”的“歌”“讨”“过错”三义。
+[IPA 任务](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/artifacts/16814328568)再次通过。[连续编辑日志](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/artifacts/16813329074)已显示“（夹）”“释义”“上”及“干；干燥；渴；枯；枯萎；凋；晞”，测试仍要求“汉义”。实际 UI 先画“汉义／待输入”，再用异步读取的词条替换。现在等待加载完成并逐条对照同一词形下的完整释义。0.4.13、0.4.14 和实验 APK 中对应释义一致。另核对两路 JNI 里“加”的同形反查记录和“过”的“歌”“讨”“过错”三义。JNI 原始菜单尚未经过全部界面筛选。
 
 [手写与学习截图](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/artifacts/16814728330)中，手写先后选中了正确的候选长度，独立编辑器保留“前树”和“以后”，插入 `xìbúlī`。之后手写板坐标检查失败。现在在操作前后等候画面和系统动画稳定，再严格检查四边坐标并记录差值。个人词典的启用、关闭和恢复操作通过，点击已保存的 `qvqvqv` 后，系统弹窗显示 CANCEL 和 DELETE。旧测试寻找 Cancel，现只对按钮忽略大小写，仍要求词形及操作完全匹配。该轮个人词典删除流程和手写任务未通过，中文输入设置分项通过。
+
+### cd5b337 复测
+
+[IPA、触屏与四向声调](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/artifacts/16816159310)三个分项均成功。[覆盖安装及回退](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/artifacts/16816937166)也通过。旧引擎从界面确认两次 `qvqvqv` 后，覆盖安装 Session，在音标模式键入 `qvq` 得到该词并提交。再装回旧引擎，词组和叶氏拼音设置仍在。三次安装使用相同的临时证书，不能替代正式签名升级。
+
+[手写词和中文设置](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/artifacts/16818465262)通过。包括不同长度的词尾替换、撤销、保持手写区域位置不变、连续手写以及在两个输入框之间切换时保护原有正文。个人词分项在取消删除后停留在设置页。后续脚本在关掉词表对话框后，等待设置页的学习开关重新可见并确认勾选状态，再返回原编辑器。
+
+[连续编辑](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/artifacts/16816168989)中手写“尬”转“架”并退格成功。测试误把 JNI 中的反查“加”当成最终控件的名称。界面按顺序显示“汉语，加”“汉语，肉”“汉语，甲”。恢复原有“加、肉”的校验，并继续检查“甲”的位置。
+
+[第一次计时](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/artifacts/16815969884)完成五组，直输坐标均已稳定，另一次系统一直停在默认键盘，没有测到实验输入法。该批不作完整三轮比较。新的计时夹具会在计时前连续确认目标输入法在启用列表中、基准键盘仍在服务并且目标进程已退出，失败时记录系统选择结果。
 
 ### 从设备失败定位到修正
 

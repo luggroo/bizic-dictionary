@@ -209,10 +209,28 @@ public final class PerformanceTest extends Instrumentation {
             SystemClock.sleep(50);
         }
         if (!pid.isEmpty()) throw new AssertionError("Cold process still present: " + pid + ", switch=" + switched + ", stop=" + stopped);
+        // Package and force-stop broadcasts can rebuild Android's enabled
+        // list after pidof is already empty. Check readiness before the clock.
+        int ready = 0;
+        for (int attempt = 0; attempt < 30 && ready < 3; attempt++) {
+            SystemClock.sleep(200);
+            java.util.List<String> enabled = java.util.Arrays.asList(shell("ime list -s").trim().split("\\r?\\n"));
+            boolean found = enabled.contains(PKG + "/.TujiaIme") || enabled.contains(PKG + "/" + PKG + ".TujiaIme");
+            ready = found && basePackage.equals(imeWindowPackage()) ? ready + 1 : 0;
+        }
+        if (ready < 3 || !shell("pidof " + PKG).trim().isEmpty())
+            throw new AssertionError("Cold IME not ready, enabled=" + shell("ime list -s"));
         long start = System.nanoTime();
-        shell("ime set biz.tujia.ime/.TujiaIme");
+        String selected = shell("ime set biz.tujia.ime/.TujiaIme").trim();
         runOnMainSync(() -> host.show(host.words));
-        Rect mode = awaitTypingHeader();
+        Rect mode;
+        try {
+            mode = awaitTypingHeader();
+        } catch (AssertionError timeout) {
+            throw new AssertionError("Switch result=" + selected + ", default="
+                    + shell("settings get secure default_input_method").trim() + ", enabled="
+                    + shell("ime list -s").trim(), timeout);
+        }
         metric("cold_visible", i, System.nanoTime() - start);
         showKnownWord(mode);
         metric("cold_lexical", i, System.nanoTime() - start);
