@@ -36,7 +36,7 @@
     "shared/bundle/TujiaInput.swift": "1d0d73440f30fbc118a297582595fd8c88bd21bbbd26a1f0f067f7074d565993",
     "tools/web-demo/embed-core.py": "72790004751452c49fc68aeffd5ede292704b35a6c66236e9cfe811d3d0f003c",
     "tools/web-demo/ui/core-runtime.js": "dbb0d6d330847625696f14f219317cf0a3dc615e8e299410d4faa7ebc9d5de41",
-    "app/src/main/cpp/jni.cpp": "97f1647ed75d7ab20196ecf5f2dba14dd2516323d29803e34ff3314b4eb2985b",
+    "app/src/main/cpp/jni.cpp": "8140b7f15da1b6a1dd19d657f14aaf9ac3923f78c919ac0f91954e7bd4da714e",
     "app/src/main/java/biz/tujia/ime/NativeCore.java": "1ee4685e89641bcedd8943c15d86007cc1e8c9b3c7adf4e40588b3994bb161bc",
     "app/src/main/java/biz/tujia/ime/TujiaIme.java": "5596745bda2f29105c6c006eddee6a24bceb6307ff9ee78d33c5839f2c48ae60",
     "app/src/main/java/biz/tujia/ime/CandidateEngine.java": "5e3fde040495563f6e22dd471b5f61df27a299cca19eda743819ae4ccc367849",

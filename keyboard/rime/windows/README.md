@@ -18,6 +18,10 @@ x64 合并构建的工作流在同一台临时 Windows 主机上顺序测试合�
 
 计时自调用 `ImeProcessKey` 前至它返回并处理完当时已排队的窗口消息，分开记录组字和空格。排除选区设置、等待读回和截图。数据反映包含客户端、进程间通信、引擎和窗口消息的热路径。两组 librime 版本不同，不能将差值全部归因于 C++ 和 Lua，也不能由此推算实际屏幕刷新或首次弹出。
 
+### IPA 多段连续输入
+
+计时完成后，另在这两个客户端配置中逐行输入真实词表，含词间空格、内部连字符和词缀前的连字符。每行只在开头选中上一行文字，中途不挪动光标。每一段都通过小狼毫提交。额外的分隔键若未经输入法消费，交给 Windows 翻译虚拟键。以原始 IPA 为参照，按 Unicode NFD 核对整行，用实际 UTF-16 码元数核对选区折叠点。这部分不混入计时或 94 次固定输入。
+
 ### 含中文和空格的路径
 
 在 Wine 10 的英文环境下，使用 MSVC 测试包的 1.18.0 显式 DLL 和 MinGW-w64 探针，先将插件放在 `土家语 test kit`。宽字符绝对路径可加载，在纯 ASCII 的资料目录输入 `nga35n` 加 Tab 可提交 ŋa³⁵ŋ。再把工作目录换成 `试验 profile`，同一 DLL 能加载，部署和组建会话却报 `No Unicode translation`。上游 [资源路径](https://github.com/rime/librime/blob/1.18.0/src/rime/resource.cc)先取绝对路径，[YAML 读取](https://github.com/rime/librime/blob/1.18.0/src/rime/config/config_data.cc)又调用 `file_path.string()`，受进程代码页影响。

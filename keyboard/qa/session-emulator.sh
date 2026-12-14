@@ -33,8 +33,8 @@ case "${1:-}" in
     ipa) suites=(ipa-physical ipa tone) ;;
     core) suites=(core) ;;
     features) suites=(learning-ime hand-words chinese-input) ;;
-    performance) suites=() ;;
-    *) echo "Specify ipa, core, features or performance." >&2; exit 2 ;;
+    performance|upgrade) suites=() ;;
+    *) echo "Specify ipa, core, features, performance or upgrade." >&2; exit 2 ;;
 esac
 for suite in "${suites[@]}"; do
     dir="$out/$suite"
@@ -42,18 +42,24 @@ for suite in "${suites[@]}"; do
     TUJIA_E2E_SUITE="$suite" TUJIA_E2E_EVIDENCE="$dir" \
         bash device-test/run.sh build/qa-keyboard.apk build/fixture.apk 2>&1 | tee "$dir/guest.log" || failed=1
 done
-if [[ "$1" != performance ]]; then exit "$failed"; fi
+if (( ${#suites[@]} )); then exit "$failed"; fi
 
-# Both builds use the handwriting flavor, the pinned reader, debuggable=true
-# and CMake Debug with -O2. Alternate processes and start clean each time.
-for sample in legacy-1 keyboard-1 keyboard-2 legacy-2 legacy-3 keyboard-3; do
-    echo "Testing $sample"
-    adb install "build/qa-${sample%-*}.apk"
-    await_ime
-    COLD_ROUNDS=1 WARM_ROUNDS=2 KEY_ROUNDS=32 \
-        bash qa/measure-android.sh build/perf.apk "$out/perf-$sample" || failed=1
-    adb uninstall biz.tujia.ime
-done
+if [[ "$1" == performance ]]; then
+    # Both builds use the handwriting flavor, the pinned reader, debuggable=true
+    # and CMake Debug with -O2. Alternate processes and start clean each time.
+    for sample in legacy-1 keyboard-1 keyboard-2 legacy-2 legacy-3 keyboard-3; do
+        echo "Testing $sample"
+        adb install "build/qa-${sample%-*}.apk"
+        await_ime
+        COLD_ROUNDS=1 WARM_ROUNDS=2 KEY_ROUNDS=32 REFRESH_KEY_BOUNDS=true PERF_TIMEOUT_SECONDS=240 \
+            bash qa/measure-android.sh build/perf.apk "$out/perf-$sample" || failed=1
+        adb uninstall biz.tujia.ime
+    done
+    if (( failed == 0 )); then
+        python3 qa/compare-session.py "$out" | tee "$out/comparison.json"
+    fi
+    exit "$failed"
+fi
 
 # Exercise in-place migration and rollback with simulated data only. The
 # fixture's regular editor creates the word, without root, run-as or XML edits.

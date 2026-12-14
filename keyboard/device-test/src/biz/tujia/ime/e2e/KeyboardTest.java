@@ -854,19 +854,24 @@ public final class KeyboardTest extends Instrumentation {
         List<Card> mixed = fourCards();
         assertMixedPage(mixed);
         expectText(host.second, "ngaf yer ga诶sanxga");
-        // Completions can shift the Mandarin list onto a later page. Verify the
-        // leading Mandarin characters and first Tujia result irrespective of the page break.
+        // Both 0.4.14 routes deduplicate 加 against reverse entry
+        // yubao-60823-v-2563. It stays before 肉, then 甲 is Mandarin-only.
         List<String> mandarin = new ArrayList<>();
         int pages = 0;
-        while (pages < 8) {
-            for (Card item : pageCards("汉语，")) mandarin.add(item.name);
-            if (mandarin.size() >= 2) break;
-            press("下一页候选");
-            pages++;
-        }
-        // The published 0.4.6 candidate strip exposes 加 then 肉 as Mandarin-only alternatives.
-        if (mandarin.size() < 2 || !mandarin.subList(0, 2).equals(Arrays.asList("汉语，加", "汉语，肉")))
-            throw new AssertionError("Mandarin alternatives out of frequency order: " + mandarin);
+        AccessibilityNodeInfo row = rowBesidePager();
+        try {
+            do {
+                for (Card item : rowCards(row)) {
+                    if (item.name.startsWith("汉语，") || outputLine(item).equals("加"))
+                        mandarin.add(item.name);
+                }
+                if (mandarin.size() >= 3 || !advanceCandidatePage(row)) break;
+                pages++;
+            } while (pages < 100);
+        } finally { row.recycle(); }
+        if (mandarin.size() < 3 || !mandarin.subList(0, 3).equals(
+                Arrays.asList("打汉语出土家语 加", "汉语，肉", "汉语，甲")))
+            throw new AssertionError("Reverse and Mandarin alternatives out of order: " + mandarin);
         for (int i = 0; i < pages; i++) press("上一页候选");
         expectFirst(mixed.get(0).name);
         press("退格");
@@ -897,7 +902,7 @@ public final class KeyboardTest extends Instrumentation {
         if (!"架".equals(outputLine(eating)) || !eating.name.contains("吃"))
             throw new AssertionError("Unexpected brief sense or word: " + eating.lines);
         openReader(eating);
-        waitForReaderText("吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
+        expectPreview("架", "吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
         expectText(host.second, "ngaf yer ga诶sanx中国gafhxif");
         assertEditorAboveKeyboard(host.second, "返回候选");
         press("返回候选");
@@ -1793,7 +1798,11 @@ public final class KeyboardTest extends Instrumentation {
                                 if (!node.refresh()) continue;
                                 String value = node.getText() == null ? "" : node.getText().toString();
                                 String description = node.getContentDescription() == null ? "" : node.getContentDescription().toString();
-                                boolean matchesText = prefix ? value.startsWith(query) : value.equals(query);
+                                // AlertDialog uses the system all-caps button style on API 35.
+                                // Keep exact control names and word labels for the list itself.
+                                boolean button = "android.widget.Button".contentEquals(node.getClassName());
+                                boolean matchesText = prefix ? value.startsWith(query) :
+                                        button ? value.equalsIgnoreCase(query) : value.equals(query);
                                 boolean matchesDescription = prefix ? description.startsWith(query) : description.equals(query);
                                 if (!matchesText && !matchesDescription) continue;
                                 if (!matchesText) value = description;
@@ -2131,6 +2140,7 @@ public final class KeyboardTest extends Instrumentation {
         press("手写");
         setHandwritingOutput(true);
         runOnMainSync(() -> host.first.setSelection(5));
+        awaitKeyboardAtRest();
         Rect pad = waitForNode("汉字手写区", false);
         Card longest = visibleForm("树希布里");
         // Check the Chinese 李 suggestion independently of the ordered
@@ -2156,7 +2166,9 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "前树稀步李以后");
         press("用调号拼音");
         expectText(host.first, "前树xìbúlī以后");
-        if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Handwriting panel resized");
+        awaitKeyboardAtRest();
+        Rect restored = waitForNode("汉字手写区", false);
+        if (!pad.equals(restored)) throw new AssertionError("Handwriting panel moved or resized: " + pad + " -> " + restored);
         runOnMainSync(() -> { host.first.setText("前波粒后"); host.first.setSelection(3); });
         handCard("波立");
         tapHandCard("波俐");
@@ -2273,18 +2285,16 @@ public final class KeyboardTest extends Instrumentation {
         press("汉字谐音");
         type("go");
         Card pronoun = findPagedCard("过", false);
-        if (!pronoun.lines.equals(Arrays.asList("讨", "过")))
-            throw new AssertionError("Expected the current 讨／过 card: " + pronoun.lines);
+        // The northern entry stedt-rn-378744 adds 歌 before 讨 on both engines.
+        assertNumberedCard(pronoun, "¹歌²讨", "过");
         captureFrame("sense-go.png");
         openReader(pronoun);
-        String detail = visibleControls();
-        if (!detail.contains("汉义") || !detail.contains("讨") || !detail.contains("过错") || !detail.contains("待输入"))
-            throw new AssertionError("Both meanings must remain available in the reader: " + detail);
+        expectPreview("过", "歌", "讨；讨（讨饭）", "过错");
         expectText(host.first, "go");
         press("返回候选");
         press("退格"); press("退格"); type("go");
         int goPages = verifyUniqueFormsAcrossPages("过");
-        stage("Across all " + goPages + " go pages, one 过 card shows 讨, with the loan 过错 kept in the reader");
+        stage("Across all " + goPages + " go pages, one 过 card shows 歌 and 讨, with the loan 过错 kept in the reader");
         press("退格"); press("退格"); type("go");
         pronoun = findPagedCard("过", false);
         tap(pronoun.bounds.centerX(), pronoun.bounds.centerY());
@@ -2299,7 +2309,7 @@ public final class KeyboardTest extends Instrumentation {
         Card horse = visibleForm("马");
         if (!horse.name.contains("马年") || !horse.name.contains("马")) throw new AssertionError("Missing lexical meanings for 马: " + horse.name);
         openReader(horse);
-        if (!visibleControls().contains("马年") || !visibleControls().contains("待输入")) throw new AssertionError("Full lexical meaning of 马 gone: " + visibleControls());
+        expectPreview("马", "马年", "马");
         press("输入这个候选");
         expectText(host.first, "过郭马");
         stage("g + held o / ǒ gives 他／郭; 马 shows once on the card and retains its lexical meaning in the reader");
@@ -2335,7 +2345,7 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("The native ga reading lost its eating sense: " + eating.lines);
         captureFrame("sense-ga-native.png");
         openReader(eating);
-        if (!visibleControls().contains("吃；咬")) throw new AssertionError("Full ga sense missing");
+        expectPreview("架", "吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
         press("输入这个候选");
         expectText(host.first, "架");
 
@@ -2344,6 +2354,7 @@ public final class KeyboardTest extends Instrumentation {
         Card mandarin = findPlainHan("架");
         captureFrame("sense-jia-mandarin.png");
         openReader(mandarin);
+        waitForReaderText("汉语\n架");
         String detail = visibleControls();
         if (detail.contains("吃") || detail.contains("咬"))
             throw new AssertionError("jia inherited an unrelated ga meaning: " + detail);
@@ -2357,10 +2368,7 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("Loan should use its Chinese form alone: " + brother.lines);
         captureFrame("sense-gogo-loan.png");
         openReader(brother);
-        detail = visibleControls();
-        if (!detail.contains("待输入\n哥哥")
-                || (detail.contains("汉义") && !detail.contains("汉义\n哥哥\n\n待输入\n哥哥")))
-            throw new AssertionError("Unexpected reading for plain loan 哥哥: " + detail);
+        expectPreview("哥哥", "哥哥");
         press("输入这个候选");
         expectText(host.first, "架架哥哥");
 
@@ -3213,6 +3221,14 @@ public final class KeyboardTest extends Instrumentation {
         waitForNode("输入这个候选", false);
     }
 
+    // The initial 汉义/待输入 page is asynchronously replaced by dictionary
+    // previews. Match each entire sense against its own displayed Han form,
+    // not unrelated entries elsewhere in the same scroll view.
+    private void expectPreview(String form, String... meanings) {
+        for (String meaning : meanings)
+            waitForReaderText("（" + form + "）] [释义] [" + meaning + "]");
+    }
+
     private void waitForReaderText(String expected) {
         long deadline = SystemClock.uptimeMillis() + WAIT_MS;
         String shown;
@@ -3343,9 +3359,7 @@ public final class KeyboardTest extends Instrumentation {
         } finally { row.recycle(); }
         if (ambiguous == null) throw new AssertionError("Missing 夹 in ga candidates");
         openReader(ambiguous);
-        String detail = visibleControls();
-        if (!detail.contains("汉义") || !detail.contains("上") || !detail.contains("干") || !detail.contains("渴"))
-            throw new AssertionError("Merged 夹 lost a full sense: " + detail);
+        expectPreview("夹", "上", "干；干燥；渴；枯；枯萎；凋；晞");
         press("返回候选");
         waitAbsent("返回候选");
         awaitKeyboardAtRest();

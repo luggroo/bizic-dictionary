@@ -10,6 +10,8 @@ import java.nio.file.Paths;
 import java.text.Normalizer;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 /** Exercise the actual debug switch and the same candidate route used by the IME. */
 public final class SessionBridgeTest {
@@ -20,6 +22,30 @@ public final class SessionBridgeTest {
     private static Candidate find(List<Candidate> rows, String text, String id) {
         return rows.stream().filter(c -> c.text.equals(text) && c.lexemeIds.equals(id))
             .findFirst().orElseThrow(() -> new AssertionError(text + " missing for " + id));
+    }
+
+    // The project's reviewed plain-Han loans are explicitly tagged in words.tsv.
+    // Compare the spelling action with the first mixed result without loading a second engine.
+    private static void reviewedLoans(CandidateEngine engine, Path words, ChineseInputOptions mixed)
+            throws java.io.IOException {
+        Set<String> keys = new TreeSet<>();
+        for (String line : Files.readAllLines(words)) {
+            if (!line.endsWith("\tplainHanLoan")) continue;
+            String[] fields = line.split("\t", 4);
+            for (int i = 1; i <= 2; i++) if (fields[i].matches("[a-z]+")) keys.add(fields[i]);
+        }
+        int reviewed = 0;
+        for (String key : keys) {
+            Candidate spelling = engine.lookup(key, Mode.HAN).get(0);
+            if (!spelling.plainHanLoan) continue;
+            Candidate first = engine.typingMatches(key, Mode.HAN, Orthography.YE, "", mixed).get(0);
+            check(first.plainHanLoan && !first.chineseReverse && first.text.equals(spelling.text)
+                    && first.lexemeIds.equals(spelling.lexemeIds) && first.consumed == spelling.consumed,
+                    "Mixed input displaced reviewed loan for " + key + ": " + spelling.text + " -> " + first.text);
+            reviewed++;
+        }
+        check(keys.size() >= 141 && reviewed >= 111, "Reviewed loan corpus shrank");
+        System.out.printf("Han reviewed first choices preserved: %d (%d keys inspected)%n", reviewed, keys.size());
     }
 
     private static void physicalIpa(CandidateEngine engine, Path path, int minimum) throws java.io.IOException {
@@ -162,13 +188,37 @@ public final class SessionBridgeTest {
             if (args.length > 3) physicalIpa(engine, Paths.get(args[3]), 5745);
             // Actual 0.4.14 data include the northern 安卡 between 架 and 坡.
             // Require the same visible first four and IDs in both engines.
-            List<Candidate> ga = engine.typingMatches("ga", Mode.HAN, Orthography.YE, "",
-                    new ChineseInputOptions(true, true, 255, new int[0]));
+            ChineseInputOptions mixed = new ChineseInputOptions(true, true, 255, new int[0]);
+            List<Candidate> ga = engine.typingMatches("ga", Mode.HAN, Orthography.YE, "", mixed);
             String[] forms = {"架", "安卡", "坡", "石"};
             String[] ids = {"w684", "stedt-rn-415461", "w1740", "w2059"};
             for (int i = 0; i < forms.length; i++) {
                 check(ga.get(i).text.equals(forms[i]) && ga.get(i).lexemeIds.equals(ids[i]),
                         "First Han page lost " + forms[i] + " / " + ids[i]);
+            }
+            reviewedLoans(engine, dir.resolve("words.tsv"), mixed);
+            String[][] loans = {
+                    {"sanggo", "山歌", "xu213-2-1"}, {"xianzang", "乡长", "w2469"},
+                    {"sixian", "实现", "w2130"}, {"dangsi", "当时", "w557"}, {"didian", "地点", "w585"},
+                    {"mujian", "木匠", "w1579"}, {"sigai", "世界", "w2080"}, {"kucai", "苦菜", "w1170"},
+                    {"bangzang", "班长", "w235"}, {"xiaoxiao", "学校", "w2483"}
+            };
+            for (String[] loan : loans) {
+                Candidate first = engine.typingMatches(loan[0], Mode.HAN, marked, "", mixed).get(0);
+                check(first.plainHanLoan && !first.chineseReverse && first.text.equals(loan[1])
+                        && first.lexemeIds.equals(loan[2]) && first.consumed == loan[0].length(),
+                        "Reviewed Han spelling displaced: " + loan[0] + " -> " + first.text);
+            }
+            for (String[] prefix : new String[][]{{"zhongguo", "中", "guo"}, {"guo", "国", ""}}) {
+                check(engine.typingMatches(prefix[0], Mode.HAN, marked, "", mixed).stream().anyMatch(c ->
+                        c.kind == CandidateEngine.Kind.CHINESE && c.text.equals(prefix[1])
+                        && CandidateEngine.suffixAfterChoice(prefix[0], c.consumed).equals(prefix[2])),
+                        "Missing Mandarin edit " + prefix[1] + " with remainder " + prefix[2]);
+            }
+            if (enabled) for (String key : new String[]{"qima", "chifan"}) {
+                Candidate first = engine.typingMatches(key, Mode.HAN, marked, "", mixed).get(0);
+                check(first.chineseReverse && first.session.rankReason.equals("ov"),
+                        "Loan displaced the attested verb-object expression for " + key);
             }
             Candidate child = find(engine.handwritingSuggestions("波", Mode.HAN, Orthography.YE), "波俐", "w309");
             check(child.shortMeaning.equals("孩子") && child.meaning.contains("小孩"),

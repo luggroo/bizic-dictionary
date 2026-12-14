@@ -113,6 +113,23 @@ bool sessionQuery(const tujia::Lexicon& lexicon, const std::string& input, tujia
     session.reset(operation == 2 ? input : history);
     choices = session.query(request);
     if (operation == 12) {
+        // Mixed consumes a whole segment. Keep shorter edits, syllable cards,
+        // verbatim Han and other mobile-only actions from the SAME lexicon.
+        // Never drop a distinct source ID or a different consumption range.
+        request.intent = Intent::Lookup;
+        auto mobile = session.query(request);
+        // The direct lookup already resolves reviewed loan forms. Restore
+        // that same whole-word action ahead of its ordinary homophones and
+        // reverse duplicates, but never displace an attested OV expression.
+        if (mode == tujia::Mode::Han && !choices.empty() && !mobile.empty() &&
+                mobile.front().plainHanLoan && choices.front().rankReason != "ov") {
+            const auto& loan = mobile.front();
+            auto reviewed = std::find_if(choices.begin(), choices.end(), [&](const tujia::Choice& c) {
+                return c.source == "dictionary" && !c.chineseReverse && c.plainHanLoan &&
+                       c.lexemeIds == loan.lexemeIds && c.text == loan.text && c.consumed == loan.consumed;
+            });
+            if (reviewed != choices.end()) std::rotate(choices.begin(), reviewed, reviewed + 1);
+        }
         // Han cards group identical written forms. Keep one leading direct
         // spelling, then expose distinct reverse senses before the remaining
         // direct homophones, as on the legacy four-column Android strip.
@@ -122,11 +139,6 @@ bool sessionQuery(const tujia::Lexicon& lexicon, const std::string& input, tujia
                 [](const tujia::Choice& c) { return c.source == "reverse" && !c.composed; });
             for (size_t i = 0; i < choices.size(); ++i) choices[i].rank = static_cast<int>(i);
         }
-        // Mixed consumes a whole segment. Keep shorter edits, syllable cards,
-        // verbatim Han and other mobile-only actions from the SAME lexicon.
-        // Never drop a distinct source ID or a different consumption range.
-        request.intent = Intent::Lookup;
-        auto mobile = session.query(request);
         auto identity = [](const tujia::Choice& c) {
             return std::tie(c.kind, c.syllableOnly, c.consumed, c.lexemeIds, c.text,
                             c.meaning, c.hanSenseId, c.lastSyllable);

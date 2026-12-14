@@ -6,6 +6,7 @@ transcription, never the result of a forward shortcut conversion.
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import string
 import subprocess
 import sys
@@ -79,20 +80,71 @@ def targets():
     return seen
 
 
-def check(probe, check_stderr=None):
-    rows = targets()
+def phrases():
+    """Keep word boundaries, including the leading hyphen of a suffix."""
+    north_south = Counter()
+    missing = Counter()
+    rows = []
+    for line in (DATA / "ipa/ipa-completions.tsv").read_text(encoding="utf8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        mask, phone, _ = line.split("\t", 2)
+        if " " not in phone and "-" not in phone:
+            continue
+        normalized = unicodedata.normalize("NFD", phone)
+        tokens = []
+        for part in re.split("([- ])", normalized):
+            if not part:
+                continue
+            if part in ("-", " "):
+                tokens.append(part)
+                continue
+            keys, unknown = encode(part)
+            if unknown:
+                missing[unknown] += 1
+                break
+            tokens.append(keys)
+        else:
+            north_south[mask] += 1
+            rows.append((tokens, normalized))
+    if north_south["1"] < 320 or north_south["2"] < 143:
+        raise ValueError((north_south, missing))
+    print("IPA segmented rows", north_south, "first unencoded characters", missing)
+    return rows
+
+
+def replay(probe, check_stderr, keys):
     run = subprocess.run(probe, check=True, text=True, encoding="utf8", capture_output=True,
-                         input="".join(f"bizic_ipa {k}\n" for k in rows))
+                         input="".join(f"bizic_ipa {k}\n" for k in keys))
     if check_stderr:
         check_stderr(run.stderr)
     elif run.stderr:
         raise RuntimeError(run.stderr[:1500])
-    for (keys, expected), line in zip(rows.items(), run.stdout.splitlines(), strict=True):
-        actual = line.rsplit("\t=", 1)[-1]
-        if (line.split("\t", 1)[0] != f"bizic_ipa {keys}" or
-                unicodedata.normalize("NFD", actual) != expected):
+    commits = []
+    for key, line in zip(keys, run.stdout.splitlines(), strict=True):
+        if line.split("\t", 1)[0] != f"bizic_ipa {key}" or "\t=" not in line:
+            raise AssertionError((key, line))
+        commits.append(line.rsplit("\t=", 1)[-1])
+    return commits
+
+
+def check(probe, check_stderr=None):
+    rows = targets()
+    for (keys, expected), actual in zip(rows.items(), replay(probe, check_stderr, rows), strict=True):
+        if unicodedata.normalize("NFD", actual) != expected:
             raise AssertionError((keys, expected, actual))
     print(f"IPA corpus: {len(rows)} distinct commits ({sum(map(len, rows))} keys) passed")
+
+    # Each segment is a separate librime commit. The Windows editor test
+    # additionally sends the delimiters through a live input context.
+    segmented = phrases()
+    parts = [k for seq, _ in segmented for k in seq if k not in ("-", " ")]
+    output = iter(replay(probe, check_stderr, parts))
+    for seq, expected in segmented:
+        actual = "".join(k if k in ("-", " ") else next(output) for k in seq)
+        if unicodedata.normalize("NFD", actual) != expected:
+            raise AssertionError((seq, expected, actual))
+    print(f"IPA phrase parts: {len(parts)} commits ({sum(map(len, parts))} keys) passed")
 
 
 if __name__ == "__main__":

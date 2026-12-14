@@ -13,11 +13,14 @@ import os
 from pathlib import Path
 import sys
 import time
+import unicodedata
 
 from PIL import ImageGrab
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "native"))
 from weasel import typing_cases
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ipa_corpus import phrases
 
 
 def test(client, schema, shot):
@@ -56,7 +59,7 @@ def test(client, schema, shot):
             ui.TranslateMessage(ct.byref(event))
             ui.DispatchMessageW(ct.byref(event))
 
-    def press(key):
+    def press(key, *, boundary=False):
         vk = {"<": 8, ">": 9, "[": 38, "]": 40}.get(key, ui.VkKeyScanW(key))
         if vk < 0 or vk >> 8 > 1:
             raise ValueError("Expected a US-compatible keyboard layout")
@@ -70,7 +73,12 @@ def test(client, schema, shot):
         accepted = module.ImeProcessKey(imc, vk, wt.LPARAM(data), state)
         pump()
         elapsed = time.perf_counter_ns() - start
-        if not accepted:
+        if not accepted and boundary and key in ("-", " "):
+            event = wt.MSG(hwnd, 0x100, vk, data)  # WM_KEYDOWN
+            if not ui.TranslateMessage(ct.byref(event)):
+                raise RuntimeError(f"Could not translate delimiter {key!r}")
+            pump()
+        elif not accepted:
             raise RuntimeError(f"Weasel rejected {key!r}")
         return elapsed
 
@@ -122,6 +130,40 @@ def test(client, schema, shot):
                         f"p{q}_us": values[math.ceil(q * len(values) / 100) - 1] / 1000
                         for q in (50, 95, 99)}}
                 print("Weasel IMM timing", json.dumps(report), flush=True)
+            # Replace each prior line and leave the caret alone between
+            # segments. Only the IME can commit phonetic text. Forward an
+            # unconsumed Space or hyphen to normal Windows key translation.
+            segmented = phrases()
+            commits = keys = boundaries = 0
+            for seq, expected in segmented:
+                ui.SendMessageW(hwnd, 0xB1, 0, -1)
+                for part in seq:
+                    if part in ("-", " "):
+                        press(part, boundary=True)
+                        boundaries += 1
+                    else:
+                        for char in part:
+                            press(char)
+                        keys += len(part)
+                        press(" ")
+                        commits += 1
+                actual = ct.create_unicode_buffer(512)
+                for attempt in range(21):
+                    if attempt:
+                        time.sleep(.025)
+                    pump()
+                    ui.GetWindowTextW(hwnd, actual, len(actual))
+                    if unicodedata.normalize("NFD", actual.value) == expected:
+                        break
+                else:
+                    raise AssertionError((seq, actual.value, expected))
+                left, right = wt.DWORD(), wt.DWORD()
+                ui.SendMessageW(hwnd, 0xB0, ct.addressof(left), ct.addressof(right))
+                units = len(actual.value.encode("utf-16-le")) // 2
+                if left.value != units or right.value != units:
+                    raise AssertionError((seq, units, left.value, right.value))
+            print(schema, "Win32 EDIT segmented IPA passed:", len(segmented), "lines,",
+                  keys, "keys,", commits, "commits,", boundaries, "boundaries", flush=True)
             # The following positions count UTF-16 units including combining
             # marks. Seed the field only through the official input client.
             compose("tjha55nga24<5", "tɕʰa⁵⁵ŋa²⁵")

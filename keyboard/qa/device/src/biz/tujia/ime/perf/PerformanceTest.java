@@ -86,7 +86,11 @@ public final class PerformanceTest extends Instrumentation {
             shell("dumpsys gfxinfo " + PKG + " reset");
             if (checkGestures) verifyGestures();
             else if (!startupOnly) {
-                if (!onlyLetters) timeSelections();
+                if (!onlyLetters) {
+                    dump("stage", "Timing ga candidate commits");
+                    timeSelections();
+                }
+                dump("stage", "Timing direct letters, fresh=" + freshKeys + ", pace=" + pace);
                 timeDirectKeys();
             }
             dump("gfx", shell("dumpsys gfxinfo " + PKG));
@@ -272,16 +276,47 @@ public final class PerformanceTest extends Instrumentation {
         }
     }
 
+    // Android 15 publishes the direct-mode header while the IME window is
+    // still moving down by one row. The early "a" rectangle can hit "q".
+    // Wait before any warmup taps, outside the measured interval.
+    private Rect settledLetter() {
+        long until = SystemClock.uptimeMillis() + 15_000;
+        long since = 0;
+        Rect previous = null;
+        do {
+            Rect a = find("a");
+            long now = SystemClock.uptimeMillis();
+            if (a == null || !a.equals(previous)) {
+                previous = a;
+                since = now;
+            } else if (now - since >= 500) {
+                dump("directKey", "a " + a);
+                return a;
+            }
+            SystemClock.sleep(50);
+        } while (SystemClock.uptimeMillis() < until);
+        throw new AssertionError("Direct a key did not settle: " + previous);
+    }
+
     private void timeDirectKeys() throws Exception {
         runOnMainSync(() -> host.show(host.direct));
         await("英文直输", true);
-        Rect a = await("a", true);
+        Rect a = settledLetter();
         StringBuilder text = new StringBuilder();
+        int consecutiveMisses = 0;
         for (int i = -2; i < keys; i++) {
             text.append('a');
             if (pace > 0) SystemClock.sleep(pace);
             String observed = measure("letter", i, freshKeys ? await("a", true) : a, host.direct, text.toString());
-            if (observed != null) { text.setLength(0); text.append(observed); }
+            if (observed == null) {
+                consecutiveMisses = 0;
+            } else {
+                // Keep each diagnostic in the guest log. Three consecutive
+                // timeouts invalidate this run without wasting 34 * 15 s.
+                if (++consecutiveMisses >= 3) throw new AssertionError("Three consecutive letters missing");
+                text.setLength(0);
+                text.append(observed);
+            }
         }
     }
 

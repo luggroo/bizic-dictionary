@@ -10,10 +10,9 @@ on:
       - 'keyboard/rime/ipa_corpus.py'
       - 'keyboard/tools/data/ipa/**'
       - 'keyboard/tools/data/language-rules.json'
-      - 'keyboard/rime/ipa_corpus.py'
-      - 'keyboard/tools/data/ipa/ipa-completions.tsv'
       - 'keyboard/device-test/**'
       - 'keyboard/qa/session-emulator.sh'
+      - 'keyboard/qa/compare-session.py'
       - 'keyboard/tools/build-apk.sh'
       - 'keyboard/tools/test-ismantic.sh'
       - 'keyboard/tools/test-core.sh'
@@ -117,7 +116,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [ipa, core, features, performance]
+        suite: [ipa, core, features, performance, upgrade]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -127,7 +126,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: actions/setup-node@v4
-        if: matrix.suite == 'performance'
+        if: matrix.suite == 'performance' || matrix.suite == 'upgrade'
         with:
           node-version: '24'
       - uses: actions/download-artifact@v4
@@ -139,7 +138,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35'
           'build-tools;35.0.0'
       - name: Build the matching debug control on the disposable runner
-        if: matrix.suite == 'performance'
+        if: matrix.suite == 'performance' || matrix.suite == 'upgrade'
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;28.2.13676358' 'cmake;3.22.1'
           ./gradlew --no-daemon -PpinnedReader=true :app:assembleHandwritingDebug
@@ -156,6 +155,8 @@ jobs:
           sign_fixture build/unsigned/handwriting/session/app-handwriting-session-unsigned.apk build/qa-keyboard.apk
           if [[ "$SUITE" == performance ]]; then
             bash tools/build-apk.sh --performance-test build/perf.apk
+          fi
+          if [[ "$SUITE" == performance || "$SUITE" == upgrade ]]; then
             # The ordinary debug control and the Session copy must use the same throwaway key.
             sign_fixture app/build/outputs/apk/handwriting/debug/app-handwriting-debug.apk build/qa-legacy.apk
           fi

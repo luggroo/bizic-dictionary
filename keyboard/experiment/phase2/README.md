@@ -8,17 +8,32 @@
 
 | 路径 | 编译或生成 | 实际引擎 | 客户端 | 实际编辑框 |
 | --- | --- | --- | --- | --- |
-| x64 原装小狼毫 0.17.4，标准包 | 通过 | 1.13.1 + Lua 通过 | WeaselServer、IMM 通过 | [普通 3 串、IPA 94 次、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238140/job/152037050416) |
+| x64 原装小狼毫 0.17.4，标准包 | 通过 | 1.13.1 + Lua 通过 | WeaselServer、IMM 通过 | [普通 3 串、IPA 94 次、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738) |
 | x64 官方 librime，标准包 | 通过 | 1.18.0 + Lua 通过 | 未测 | 未测 |
-| x64 合并插件 | MSVC 通过 | 1.18.0 通过 | 原版服务端、IMM 配隔离引擎通过 | [普通 3 串、IPA 94 次、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49397238085/job/152037050990) |
-| x64 独立 DLL | MSVC 通过 | [特制宿主显式加载通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076676) | 原装宿主缺少所需导出 | 未测 |
-| ARM64 合并插件 | 原生 MSVC 通过 | [Windows 11 ARM64 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076720) | 未测 | 未测 |
+| x64 合并插件 | MSVC 通过 | 1.18.0 通过 | 原版服务端、IMM 配隔离引擎通过 | [普通 3 串、IPA 94 次、插入与选区通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738) |
+| x64 独立 DLL | MSVC 通过 | [特制宿主显式加载通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191826) | 原装宿主缺少所需导出 | 未测 |
+| ARM64 合并插件 | 原生 MSVC 通过 | [Windows 11 ARM64 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191641) | 未测 | 未测 |
 
-这些记录来自 Windows 托管虚拟机。在 Linux 上还用 Wine 10 调用了两份官方 x64 DLL，计为交叉复核。原版和合并版分别运行在空配置下，测试进程没有注册输入法。先通过 IPC 验证服务端组字与提交，再由独立进程调用官方 `weaselx64.ime`，将虚拟键、Shift 状态和扫描码交给输入法。从有焦点的 Win32 EDIT 读出内容，测试程序没有把预期文字写入控件。此方法尚未覆盖 TSF 注册、记事本、Office、实际硬件键盘或系统升级。
+[70d4b8b 的六项原生任务](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692)全部通过。上表来自 Windows 托管虚拟机。在 Linux 上还用 Wine 10 调用了两份官方 x64 DLL，计为交叉复核。原版和合并版分别运行在空配置下，测试进程没有注册输入法。先通过 IPC 验证服务端组字与提交，再由独立进程调用官方 `weaselx64.ime`，将虚拟键、Shift 状态和扫描码交给输入法。从有焦点的 Win32 EDIT 读出内容，测试程序没有把预期文字写入控件。此方法尚未覆盖 TSF 注册、记事本、Office、实际硬件键盘或系统升级。
 
 [标准包候选窗](weasel-0174-lua-ipa.png) · [原生候选窗](weasel-0174-merged-ipa.png) · [原装编辑框](weasel-0174-lua-ipa-caret.png) · [合并版编辑框](weasel-0174-merged-ipa-caret.png) · [Linux 编辑器](bizic_native_ipa-commit.png) · [Chromium 直打](chromium-ipa.png)
 
 小狼毫不能靠向用户词库目录复制 DLL 自动发现模块。上游 Windows 模块路径仍未实现，官方构建缺少部分 C++ 组件导出。显式 DLL 测试需要额外导出，出现 LNK4197 警告。建议优先用上游 `BUILD_MERGED_PLUGINS=ON`。macOS 的目录、依赖、架构、签名与其他平台的运行层次见[跨平台矩阵](../../rime/native/PLATFORMS.md)。不向已签名应用写入文件。
+
+### Windows 同机计时
+
+[三轮原始数据](weasel-imm.json)来自[同一台 x64 Windows 运行器](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738)，提交 `70d4b8b`。原装 WeaselServer 和 weaselx64.ime 分别配合合并库与随附 Lua。每组先预热并逐次检查 EDIT，再跑相同三轮，每轮 597 个组字键、94 次空格。每次均回读验证。表内为各轮百分位的中位数，单位毫秒。
+
+| 小狼毫 0.17.4 路径 | 组字键 P50 / P95 / P99 | 空格提交 P50 / P95 / P99 |
+| --- | ---: | ---: |
+| librime 1.18.0 合并原生 | 2.319 / 4.661 / 5.040 | 2.648 / 4.451 / 5.142 |
+| 随附 librime 1.13.1 + Lua | 2.488 / 5.000 / 5.666 | 2.703 / 4.156 / 5.940 |
+
+从调用 `ImeProcessKey` 到处理完当时队列里的消息，包含跨进程通信，排除轮询回读、重置选区、截图和最终显示刷新。合并版组字 P95 低约 0.34 ms，空格提交 P95 反而高约 0.30 ms。引擎版本不同，先测合并再测原装，虚拟机负载也会变化。差值不足以认定用户能感到更快，或将差异全部归因于语言实现。
+
+先前分两次启动时，第二次被第一轮小狼毫自己的更新记录挡住，该批结果未混入同机对照。本次同一流程在初次启动前确认没有任何小狼毫配置，各次启动再拒绝已有服务和指向其他资料的 RimeUserDir。每轮资料和程序都在独立临时目录，未删除注册表记录。
+
+**隔离测试归档**可选择 [x64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/artifacts/16815296406)、[x64 独立 DLL 版](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/artifacts/16813188696) 或 [ARM64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/artifacts/16815361123)。三种均通过中文与空格目录的迁移复测。归档保留 7 天，过期可用[同一流程](../../../.github/workflows/rime-native.yml)重建。测试程序不安装输入法，不含语言数据，运行时使用仓库已有的词表。
 
 ### 实打发现
 
@@ -38,9 +53,15 @@
 | 两地共用 | 7 | 7 | 0 | 0 |
 | 合计 | 7,188 | 6,464 | 472 | 252 |
 
-6,464 行去重得 **5,745 个提交串，61,810 键**。Linux 的原生映射、Desktop 和 iOS 两种标准包、主机 JNI、Swift、Node 中的 WASM 均通过。[两份官方 x64 DLL 在 Windows 上分别通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385602/job/152048281899)。Wine 10 下对同两份 DLL 的交叉复核，以及[中文目录中的实验 DLL](../../rime/windows/README.md)也通过。此项统计引擎回放，客户端实打另计。分隔符涉及多次提交，单串检查未覆盖。其余 252 行按首个无法编码的字符计，ɜ 占 153，ɘ 占 71，拉丁 g 占 14，另有组合附标和非常规标点。直打 g 对应国际音标 ɡ，保留原表差异，未擅自增设键位或更改词库。
+6,464 行去重得 **5,745 个提交串，61,810 键**。Linux 的原生映射、Desktop 和 iOS 两种标准包、主机 JNI、Swift、Node 中的 WASM 均通过。[两份官方 x64 DLL 在 Windows 上分别通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385602/job/152048281899)。Wine 10 下对同两份 DLL 的交叉复核，以及[中文目录中的实验 DLL](../../rime/windows/README.md)也通过。此项统计引擎回放，客户端实打另计。分隔符涉及多次提交，另按下节检查。其余 252 行按首个无法编码的字符计，ɜ 占 153，ɘ 占 71，拉丁 g 占 14，另有组合附标和非常规标点。直打 g 对应国际音标 ɡ，保留原表差异，未擅自增设键位或更改词库。
 
 执行 `python3 -B keyboard/rime/ipa_corpus.py --write /tmp/bizic-ipa.tsv` 可生成输入和期望值。设置环境变量 `BIZIC_IPA_TRACES` 为文件路径，可在实验版 Swift 测试中追加这批输入。Rime 的 verify.py、实验 JNI 的 test-core.sh 和 WASM 的 build-session.sh 自动执行。
+
+### 词组、空格与词缀
+
+另从 472 行带空格或连字符的词表中提取北部 320 行、南部 143 行，原样保留词缀开头的连字符。有 8 行含拉丁 g，另 1 行含 ɜ，没有整行可输入的键串。连同单段输入共覆盖 6,927/7,188 行，未覆盖 261 行。这个比例描述键码对原表的表达能力，不是词义准确率。
+
+463 行拆成 1,005 段、5,251 个组字键。Linux 原生映射、Desktop 和 iOS 标准包以及 Wine 下的 Windows x64 独立 DLL 均通过分段提交。该层由脚本连接各段再校验。Windows 专项还向同一编辑控件连续输入，每次空格上屏后再按分隔键。若小狼毫不消费空格或连字符，交给 Win32 的 TranslateMessage 处理。核对整行文字和最终插入点。覆盖 521 个空格和 123 个连字符。
 
 ### IPA 连续输入
 
@@ -75,19 +96,21 @@ taskset -c 4 python3 -B keyboard/experiment/memory/residency.py /tmp/bizic-diff 
 | Web 实验副本 | WASM 通过 | Node 回放通过 | Chromium 桌面与触摸环境 | 42 条编辑轨迹，另有 58 项常规编辑检查 |
 | Swift 原生桥 | Linux、macOS 通过 | Swift Package 测试 | 未测 iOS 客户端 | 未测外接键盘 |
 | Linux x64 | 动态库、标准包通过 | 1.13.1、1.18.0 | Fcitx 5 通过 | Mousepad 自动送键回读 |
-| macOS x64、arm64 | 独立 dylib 通过 | 1.18.0、鼠须管内置 1.16.0 | [Intel 官方命令行部署标准包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375254) | 未测输入法切换与前台应用 |
+| macOS x64、arm64 | 独立 dylib 通过 | 1.18.0、鼠须管内置 1.16.0 | 原装鼠须管 1.1.2 命令行部署标准包通过，[Intel](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060) 和 [Apple Silicon](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191638) | 未测输入法切换与前台应用 |
 | 仓输入法 | iOS 标准 ZIP 生成通过 | 在 Linux 测同包的 librime-lua | 未测仓客户端 | 未测手机上屏 |
 
-Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/actions/runs/49398985309/job/152045877528) 上将 42 条编辑轨迹的 382 键送到输入法。测试还覆盖触屏长按、WebView、大字号和四向调号。设备测试按分项列证据，不能据 IPA 通过推定升级或所有输入流程通过。Windows 各层见本文首表。
+Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/job/152062067119) 上将 42 条编辑轨迹的 382 键送到输入法。测试还覆盖触屏长按、WebView、大字号和四向调号。设备测试按分项列证据，不能据 IPA 通过推定升级或所有输入流程通过。[常规 Android 构建](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603576)的 API 28 和 35 共六项任务通过，API 28 的实时输出任务在 SDK 安装异常后重跑。Windows 各层见本文首表。
+
+[早期计时日志](https://github.com/luggroo/bizic-dictionary/actions/runs/49397237978/job/152037049515)揭示了模拟器测试中的坐标问题。切到邮箱输入框时，a 键顶边从 1287 移到 1429，脚本仍点击旧位置，编辑器收到 q。该轮到达任务时限，未用其结果作性能比较。将升级和回退单独验证，性能测试等布局稳定后逐键刷新坐标，测量从抬指开始。[汇总程序](../../qa/compare-session.py)校验同一模拟器、相同测试程序、两个不同的应用构建，每种构建三轮，每轮 32 次候选和 32 次直输。若缺测或写入错误，不生成整组结论。
 
 ## 架构与平台边界
 
 - `Lexicon` 持有词库，`Session` 承担整段拼写、语义与反查合并、动词后缀链、宾动、学习和历史。每个选择保留来源、词条 ID、消费与编辑区间。实体键缓冲和个人频次排序由多端复用。规则表继续从同一[结构化来源](../../tools/data/language-rules.json)生成。标准 Lua 必须运行自己的匹配代码，平台持久化、手势、编辑器和展示也仍有单独逻辑。本轮代码总量增加。
-- [Android](../android-phase2.md)只用一个 JNI 库和一份 Lexicon。实验构建用 Mixed 查询补充 Lookup 的移动端短编辑，不初始化第二套语言引擎。模拟器发现 `ga` 的“夹”从旧第 11 位升到第 2，挤掉“石”。按汉字模式保留首次拼写后优先显示反查义，主机核对恢复“架、安卡、坡、石”和原 ID。仍有后排次序差异，“夹”变为第 23 位。手写 w309 的短释“孩子”和 w684 扩展义经新旧同源词库核对后分别验证短释与完整义项。
+- [Android](../android-phase2.md)只用一个 JNI 库和一份 Lexicon。实验构建用 Mixed 查询补充 Lookup 的移动端短编辑，不初始化第二套语言引擎。模拟器发现 `ga` 的“夹”从旧第 11 位升到第 2，挤掉“石”。按汉字模式保留首次拼写后优先显示反查义，主机核对恢复“架、安卡、坡、石”和原 ID。仍有后排次序差异，“夹”变为第 23 位。又发现 `sanggo` 的借词“山歌”（xu213-2-1）从首选降到第 12。按同一词典中直接拼写的优先借词重排，要求 ID、文字和消费长度都相同，保留有依据的宾动首选。[141 个借词键串](android-loans.tsv)中，旧版有 111 个首选审核借词。实验版准确保留首选词形、词条 ID 和借词标记的数量从 9 提升到 111。手写 w309 的短释“孩子”和 w684 扩展义经新旧同源词库核对后分别验证短释与完整义项。
 - [Web 与 Swift](../../tools/web-demo/README.md)共用 C 接口，默认构建保留旧路径。Web 实验副本在同一 WASM 实例上分开保存直打与查询状态。原组合键保持数字选词，实体键直打用 1–5 标调。Swift 通过原生桥接测试，尚未验证 iOS 外接键盘。Android 与 Web 均不链接 librime。
 - [真实安装包与更新](../compat/README.md)覆盖 0.4.13、0.4.14 的 #117 及 #118 两批，每批 8 个 APK。历史版与实验版读取器逐成员交叉读取 `content-v1`，签名 786→789 补丁还原成功，Gitee 与 GitHub 的清单、补丁、整包分别逐字节相同。人工校订的“山路”“每年”及 ID 保留。断网、进度、损坏和失败回滚在 JVM 或本地更新脚本验证。签名和读包校验不能证明实体手机已原地升级成功。
 
-已在本地主机运行 `make test`、`make test-session`、Rime 两种 ZIP、两种 JNI 构建、Web 实验页和 Swift Release。Linux 和 [Apple Silicon 的 Swift 运行器](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433780/job/152027075200)均通过默认 12 项和实验 13 项测试。Chromium 桌面与触摸上下文的 58 项编辑检查重跑全部通过，先前并发构建期间有一次触摸页面重载超时。对预先完整生成的站点和离线读本执行 `make -o data -o offline check-sync`，一次 Node 子进程异常退出，原命令重试通过。离线一致性复核 30,801 个词、27,087 个别名、5,240 条语料及 263 个文件。
+已在本地主机运行 `make test`、`make test-session`、Rime 两种 ZIP、两种 JNI 构建、Web 实验页和 Swift Release。Linux 和 [Apple Silicon 的 Swift 运行器](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603787/job/152056191407)均通过默认 12 项和实验 13 项测试。Chromium 桌面与触摸上下文的 58 项编辑检查重跑全部通过，先前并发构建期间有一次触摸页面重载超时。[Web 自动化](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603500)的行数限制检查也曾失败，未改代码重跑通过。对预先完整生成的站点和离线读本执行 `make -o data -o offline check-sync`，Node 24 子进程曾间歇异常退出，重试通过。更新 JNI 后重现 SIGSEGV，设 `NODE_OPTIONS=--jitless` 后全程通过，尚未定位运行时原因。离线一致性复核 30,801 个词、27,087 个别名、5,240 条语料及 263 个文件。
 
 ## 持续驻留
 

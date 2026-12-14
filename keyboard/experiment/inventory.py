@@ -27,7 +27,7 @@ GROUPS = {
                       + ["keyboard/app/src/main/cpp/jni.cpp"],
     "Web": ["site/keyboard/" + f + ".js" for f in
             ("app", "candidate-ranking", "core-runtime", "ipa", "verb-endings", "chinese-input-settings")]
-           + ["keyboard/tools/web-demo/session.js"],
+           + ["keyboard/tools/web-demo/session.js", "keyboard/tools/web-demo/physical-ipa.js"],
     "Swift": ["keyboard/shared/bundle/TujiaInput.swift"],
     "Rime package": ["keyboard/rime/" + f for f in
                      ("build.py", "schemas.py", "package.py", "bizic_lookup.lua", "bizic_direct.lua")],

@@ -13,21 +13,27 @@
 
 ## 已取得的运行证据
 
-“引擎”指测试进程通过真实 librime API 组字、选词、提交。“客户端”另需确认输入法进程实际接受该方案。“编辑器”要求输入焦点在独立的编辑控件且能读回上屏文本，须注明控件类型和送键方式。下面列出具体检出记录，后续提交应重新运行对应检查。
+“引擎”指测试进程通过真实 librime API 组字、选词、提交。“客户端”另需确认输入法进程实际接受该方案。“编辑器”要求输入焦点在独立的编辑控件且能读回上屏文本，须注明控件类型和送键方式。
+
+`70d4b8b` 的[六项跨平台 CI](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692)全部通过。Ubuntu、Intel Mac、arm64 Mac、Windows x64 合并和独立 DLL、Windows ARM64 这六种配置都实际加载了 librime。各原生插件通过现行 142 项固定用例、2,642 串 IPA 扩展检查和 5,745 种词表键串。480 个宾动串全部覆盖，首选命中 457 个，418 个后缀串通过。
+
+表中通过指相应提交的现行用例。另在 Debian 上保留 [#117 的 99 条断言](../../experiment/diff/PHASE2.md)原样回放，Session、原生和 Lua 各符合 87 条。12 处差异包括 #118 校订的 7 条词典 IPA 和已取消的 5 组大写快捷码。
 
 | 平台与加载方式 | 构建 | 引擎 | 客户端 | 编辑器 |
 | --- | --- | --- | --- | --- |
 | Debian 13 x86_64，1.13.1 独立 .so，映射 | 通过 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
 | Debian 13 x86_64，1.13.1 标准包 | 已生成 | 本地通过 | Fcitx 5.1.12 通过 | [Mousepad 回读通过](README.md#linux-桌面复现) |
-| Ubuntu 24.04 x86_64，1.18.0 自动发现 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076949) | 此测试未覆盖 | 此测试未覆盖 |
-| macOS 26，1.18.0 独立 dylib | 通过 | [Intel 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820)，[arm64 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | 未验证 | 未验证 |
-| macOS 26，鼠须管 1.1.2 原引擎 1.16.0，独立 dylib | 通过 | [Intel 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820)，[arm64 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | 未验证 | 未验证 |
-| macOS 26，鼠须管 1.1.2 原引擎 1.16.0，标准包 | 已生成 | [Intel 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505820)，[arm64 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | [Intel 上命令行部署通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375254)，未验证图形界面 | 未验证 |
-| Windows x64，0.17.4 原包中的 1.13.1，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413093/job/152034106143) | 原装服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
-| Windows x64，上游 1.18.0 原版，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413093/job/152034106143) | 此测试未覆盖 | 此测试未覆盖 |
-| Windows x64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49396413056/job/152034107026) | 小狼毫 0.17.4 服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
-| Windows x64，1.18.0 显式加载独立 DLL | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076676) | 官方客户端无此导出配置 | 未验证 |
-| Windows ARM64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49394433989/job/152027076720) | 未验证 | 未验证 |
+| Ubuntu 24.04 x86_64，1.18.0 自动发现 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191743) | 此测试未覆盖 | 此测试未覆盖 |
+| macOS 26，1.18.0 独立 dylib | 通过 | [Intel 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060)，[arm64 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | 未验证 | 未验证 |
+| macOS 26，鼠须管 1.1.2 原引擎 1.16.0，独立 dylib | 通过 | [Intel 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060)，[arm64 自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | 未验证 | 未验证 |
+| macOS 26，鼠须管 1.1.2 原引擎 1.16.0，标准包 | 已生成 | [Intel 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060)，[arm64 通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49395123745/job/152029505729) | [Intel 上命令行部署通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060)，未验证图形界面 | 未验证 |
+| macOS 15 arm64，1.18.0 与鼠须管 1.1.2 内置的 1.16.0，独立 dylib | 通过 | [两版均自动发现通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191638) | 未验证 | 未验证 |
+| macOS 15 arm64，鼠须管 1.1.2 原引擎 1.16.0，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191638) | 命令行部署通过，未验证图形界面 | 未验证 |
+| Windows x64，0.17.4 原包中的 1.13.1，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603504/job/152056190731) | 原装服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
+| Windows x64，上游 1.18.0 原版，标准包 | 已生成 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603504/job/152056190731) | 此测试未覆盖 | 此测试未覆盖 |
+| Windows x64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738) | 小狼毫 0.17.4 服务端和 x64 IMM 客户端，通过 | [Win32 EDIT 回读通过](#windows-输入证据) |
+| Windows x64，1.18.0 显式加载独立 DLL | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191826) | 官方客户端无此导出配置 | 未验证 |
+| Windows ARM64，1.18.0 合并 | 通过 | [通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191641) | 未验证 | 未验证 |
 
 Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，IPA 方案回读 4 行，结果含 Tab 选词、音节化辅音带调和退格修改。另用 TSV 加载时，高负载下首行有一次读到 `yě gám`，多出下一个词的首字母 `m`。降低负载后通过。尚未排除首屏按键延迟，不能据此承诺高负载下的连续输入稳定性。
 
@@ -39,7 +45,9 @@ Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，I
 
 ### 真实词表 IPA 直打
 
-`293f285` 的[词表回放](../ipa_corpus.py)从南北部真实转写反向构造键串，逐键送进 librime，按 Unicode NFD 核对每次提交。Debian 13 x86_64 上的 1.13.1 标准包、原生 TSV、原生映射，以及 [Windows x64 上的 1.13.1 和 1.18.0 原版 DLL 加标准包](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385602/job/152048281899)，均通过 5,745 种不同键串，共 61,810 个输入键，另按空格提交。这里计的是引擎层回放，单独报告，不与编辑器或固定用例累加。
+`293f285` 的[词表回放](../ipa_corpus.py)从南北部真实转写反向构造键串，逐键送进 librime，按 Unicode NFD 核对每次提交。Debian 13 x86_64 上的 1.13.1 标准包、原生 TSV、原生映射，以及 [Windows x64 上的 1.13.1 和 1.18.0 原版 DLL 加标准包](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603504/job/152056190731)，均通过 5,745 种不同键串，共 61,810 个输入键，另按空格提交。这里计的是引擎层回放，单独报告，不与编辑器或固定用例累加。
+
+[Intel Mac](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060) 和 [macOS 15 arm64](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191638) 各完成这 5,745 种输入的四次回放，分别用 1.18.0 原生插件、鼠须管内置 1.16.0 与 Lua、1.16.0 与原生插件、1.16.0 与 Lua 读取鼠须管 `--build` 结果。后者验证官方命令行部署和引擎读取，送键过程仍由测试宿主执行。另在 [Ubuntu 24.04](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191743) 上通过独立原生插件回放。Windows [ARM64 合并库](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191641)、[x64 合并库](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738)和 [x64 独立 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191826)各完成两次，覆盖原编译目录和独立测试包。
 
 7,188 条来源记录中，6,464 条有可验证的键串，去重后对应上述 5,745 种。另有 472 条含空格或连字符，不参与这一轮单段输入，252 条不能用当前快捷码完整表示，主要包含 ɜ、ɘ 等字符。这些行保留在来源数据中。
 
@@ -71,9 +79,31 @@ Debian 的真实编辑器测试通过 Xvfb 送键。常规方案回读 3 行，I
 
 同次检出的 Windows [ARM64 合并测试包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375140)、[x64 合并测试包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040375379)和 [x64 独立 DLL 测试包](https://github.com/luggroo/bizic-dictionary/actions/runs/49398177108/job/152040374685)先在构建目录运行，再迁移到路径含空格的目录，重新构建索引并全量回放。两处均通过，测试包不含小狼毫或用户词库。
 
+在 `79f6746` 中进一步将临时目录和测试包目录改为含中文与空格的路径。Windows [ARM64 合并库](https://github.com/luggroo/bizic-dictionary/actions/runs/49401487373/job/152052229583)、[x64 独立 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49401487373/job/152052229510)、[x64 合并库](https://github.com/luggroo/bizic-dictionary/actions/runs/49401487373/job/152052229349)均通过原构建与迁移目录的两次引擎验证，含 5,745 种真实词表键串。x64 合并任务后续同机对照失败，见下节。处理方法见[探针专用 UTF-8 设置](../windows/README.md#含中文和空格的路径)。该设置仅涉及测试进程。
+
+### 同机对照的隔离检查
+
+`26cca9f` 的[首轮同机测试](https://github.com/luggroo/bizic-dictionary/actions/runs/49398985313/job/152043238677)完成原生合并库测试后，改用原版 DLL 时被已有配置检查拦截。[293f285](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385674/job/152048282332) 和 [79f6746](https://github.com/luggroo/bizic-dictionary/actions/runs/49401487373/job/152052229349) 复现同一问题。原版小狼毫的 [WinSparkle 更新组件](https://github.com/rime/weasel/blob/0.17.4/WeaselServer/WeaselServerApp.cpp)会在当前测试账户下使用 `Software\Rime\Weasel\Updates`。不将两台主机的独立计时拼成同机结果。
+
+`70d4b8b` 先检查测试环境，再由同一脚本依次启动两组独立的服务端和客户端。首次运行仍要求无小狼毫配置。每次启动前确认没有服务端进程，也没有指定自定义资料路径的 `RimeUserDir`。测试脚本不删除或改写注册表项。每个服务端只从自己的临时目录加载一份 DLL，进程退出后再启动下一组。
+
+[Windows x64 同机对照](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738)通过。1.18.0 合并库和原厂 1.13.1 加 Lua 各在服务端 IPC 和 Win32 EDIT 上核对 3 次常规输入、94 次 IPA 输入，EDIT 另通过插入、选区替换和光标检查。归档 16815441559 中两张 IPA 编辑区截图都与上表的光标图逐字节相同。每种方案另计时三轮，每轮 597 个组字及编辑键、94 次空格提交，见[原始数据](../../experiment/phase2/weasel-imm.json)及[测试报告](../../experiment/phase2/README.md)。另一次[独立标准包作业](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603504/job/152056190731)也通过输入验证，计时未并入同机数据。
+
+### Windows 测试包核对
+
+[70d4b8b 对应的构建](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692)使用 GitHub 为 PR 准备的临时测试提交 `449be0e96decad0c33344edea334819fc7d65839`，即 `kit.json` 中的 `source`，没有合入主线。[kit.py](../windows/kit.py) 在打包前验证每组文件迁移到独立目录后可运行。作业结束后另行下载归档，核对 ZIP 摘要、PE 架构及清单内每个二进制的 SHA-256。归档只有运行库、索引编译和测试程序、说明、许可和校验清单，不带小狼毫、词库或学习数据。CI 仅保留归档 7 天，过期后可按[构建说明](../windows/README.md)重建。下次构建的文件摘要可能改变。下表仅统计测试包和库文件大小。
+
+| 平台与作业 | 归档号 | ZIP 字节 | DLL 字节 | ZIP SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| [x64 合并](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191738) | 16815296406 | 2,409,848 | 3,653,120 | `f3a6df2edca03274a8e85ed3f1311b0a1f08c907d7a2fe481d3b41c065e99843` |
+| [x64 独立 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191826) | 16813188696 | 3,309,168 | 引擎 10,526,208，插件 775,680 | `43a858b6d4be457df78fb647c9d555b650eefed2f95823e2f050ba4935a79760` |
+| [ARM64 合并](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191641) | 16815361123 | 2,291,546 | 3,761,664 | `8c9b73d9369d8ab922a47b1b0e4bb88ab4ffe7d80ed99624b63cc3b7ece92e53` |
+
+同为 x64 时，合并库比独立插件及其扩展导出的宿主库合计少 7,648,768 字节，测试 ZIP 小 899,320 字节。两种构建的导出符号不同，不能从文件大小推算进程常驻内存。
+
 ## 在独立目录复现
 
-使用 CMake 3.25+、C++17、Python 3.10+ 和当前检出的生成物。三种测试都通过真实 Rime API 部署临时配置、送键并读取提交。探针只链接 librime。Linux 和 macOS 另查内部候选 ID、学习、取消和跨会话隔离。Windows 不导出内部 Session 接口，改用 C API 验证短语和降级。启用映射时还执行索引格式、替换和并发读测试。所有平台都检查缺失词库时保留原输入。
+使用 CMake 3.25+、C++17、Python 3.10+、Node.js 和当前检出的生成物。三种测试都通过真实 Rime API 部署临时配置、送键并读取提交。探针只链接 librime。Linux 和 macOS 另查内部候选 ID、学习、取消和跨会话隔离。Windows 不导出内部 Session 接口，改用 C API 验证短语和降级。启用映射时还执行索引格式、替换和并发读测试。所有平台都检查缺失词库时保留原输入。
 
 ### 已安装匹配的开发 SDK
 
