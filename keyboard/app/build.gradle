@@ -5,6 +5,7 @@ plugins {
     id 'com.android.application'
 }
 
+def experiment = providers.gradleProperty('bizicExperiment').getOrElse('false') == 'true'
 def keyboardOnly = providers.gradleProperty('keyboardOnly').map { it.toBoolean() }.getOrElse(false)
 
 def online = providers.gradleProperty('autoUpdate').getOrElse('false')
@@ -45,8 +46,8 @@ android {
         if (autoUpdate) {
             buildConfigField 'int', 'CONTENT_REVISION', revision
         }
-        versionCode 28
-        versionName '0.4.13'
+        versionCode 29
+        versionName '0.4.14'
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
@@ -55,6 +56,14 @@ android {
                 arguments '-DANDROID_STL=c++_static'
             }
         }
+    }
+    // Only the debug variant can opt into a different lookup engine. The
+    // choice is per build, never stored in IME preferences or user content.
+    buildTypes {
+        debug {
+            externalNativeBuild.cmake.arguments "-DBIZIC_EXPERIMENT=${experiment ? 'ON' : 'OFF'}"
+        }
+        release { externalNativeBuild.cmake.arguments '-DBIZIC_EXPERIMENT=OFF' }
     }
     buildFeatures { buildConfig true }
     externalNativeBuild {
@@ -111,7 +120,10 @@ androidComponents {
                 }
             }
             sourceFiles.from(rootProject.file('tools/candidate_previews.py'), rootProject.file('tools/ime_dictionary_index.py'), rootProject.file('tools/data/reviewed-gloss-links.tsv'), rootProject.file('tools/tag_ipa_completions.py'), rootProject.file('../site/dictionary.json.gz'), rootProject.file('../site/spelling-converter'), rootProject.file('../site/keyboard/chinese-input-settings.js'), rootProject.file('shared/bundle/Assets'), file('src/main/assets'), file('src/handwriting/assets'))
+            sourceFiles.from(rootProject.file('tools/session_glosses.py'))
             typing.set(typingOnly)
+            // Online builds must keep the exact update-compatible content archive.
+            annotatePos.set(experiment && variant.buildType == 'debug' && !autoUpdate)
         }
         variant.sources.assets.addGeneratedSourceDirectory(task, { it.outputDirectory })
     }
@@ -135,6 +147,9 @@ abstract class PrepareKeyboardAssets extends DefaultTask {
     abstract Property<Boolean> getTyping()
 
     @Input
+    abstract Property<Boolean> getAnnotatePos()
+
+    @Input
     abstract Property<String> getContentVersion()
 
     @Optional @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
@@ -155,6 +170,7 @@ abstract class PrepareKeyboardAssets extends DefaultTask {
             if (!reader.isPresent()) args.add('--keyboard-only')
         }
         if (typing.get()) args.add('--typing-only')
+        if (annotatePos.get()) args.add('--bizic-experiment')
         execOperations.exec { commandLine args }
     }
 }

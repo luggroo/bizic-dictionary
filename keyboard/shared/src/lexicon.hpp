@@ -61,6 +61,16 @@ public:
                      const std::string& syllableBigrams = {}, const std::string& syllableSenses = {},
                      const std::string& handwritingReadings = {}, const std::string& glossPinyin = {});
     ~Lexicon();
+#ifdef BIZIC_PACKED
+    // The host owns mapping or buffer allocation. Keep its bytes immutable
+    // for the entire lifetime of the lexicon and any sessions borrowing it.
+    struct Image {
+        std::shared_ptr<const char> data;
+        size_t size;
+    };
+    explicit Lexicon(Image image);
+    std::string pack() const;
+#endif
 
     std::vector<Candidate> lookup(const std::string& input, Mode mode,
                                   Orthography orthography = Orthography::Ye) const;
@@ -83,6 +93,7 @@ public:
     std::vector<Candidate> nextWords(const std::string& previousIds, Mode output, Orthography style) const;
 
 private:
+    friend struct SessionAccess;
     struct Impl;
     std::unique_ptr<const Impl> impl_;
 };
