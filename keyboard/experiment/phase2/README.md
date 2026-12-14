@@ -44,6 +44,16 @@
 
 **隔离测试归档**可选择 [x64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/artifacts/16815296406)、[x64 独立 DLL 版](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/artifacts/16813188696) 或 [ARM64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/artifacts/16815361123)。三种均通过中文与空格目录的迁移复测。这些链接对应 `70d4b8b`。[后续测试的三个归档](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223716)对应 `cd5b337`，增加了多段 IPA 输入验证。归档保留 7 天，过期可用[同一流程](../../../.github/workflows/rime-native.yml)重建。测试程序不安装输入法，不含语言数据，运行时使用仓库已有的词表。
 
+### 75989d3 的复测
+
+[Windows x64 同机三轮](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/job/152103515596)中，两套小狼毫引擎各通过 94 次 IPA 提交、463 行连续输入和光标验证。合并库与随附 Lua 的组字 P95 为 5.235、5.444 ms，空格 P95 为 4.322、4.595 ms。[截图](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/artifacts/16821471469)中的两份选区替换结果和上面的 IPA 光标图逐字节相同。[六项原生任务](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783)均通过。以下归档不含词库，可按[测试包说明](../../rime/windows/README.md)重建。下载后逐个检查了 ZIP、PE 架构和包内清单。归档的临时合并检出 69eb2eb 与 75989d3 的 Git 树相同。
+
+| 测试包 | ZIP SHA-256 |
+| --- | --- |
+| [x64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/artifacts/16821860591) | `fc505a5349809bd07e9b18096f8babcc6e7c2fc326ee1e666245e469b0af2abc` |
+| [x64 独立 DLL](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/artifacts/16821640730) | `baa9614272f774870a0b93a6a5937d7d6366f7dc3abb85c2120a7631c30da566` |
+| [ARM64 合并版](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982783/artifacts/16821710891) | `8c261a8d3450b6c62aea61e197bc38e7d773d7f9864b5c77af84ee629af318e8` |
+
 ### 实打发现
 
 - 之前先删调值前的冒号，导致 `m:35` 和 `ng:55` 丢失成音节标记。C++ 和 Lua 现在先识别完整音标码，再处理调值。网页组合键也保留了成音节标记后的上标。对应输出为 m̩³⁵、ŋ̍⁵⁵，`nga:55` 仍为 ŋa⁵⁵。
@@ -65,6 +75,12 @@
 6,464 行去重得 **5,745 个提交串，61,810 键**。Linux 的原生映射、Desktop 和 iOS 两种标准包、主机 JNI、Swift、Node 中的 WASM 均通过。[两份官方 x64 DLL 在 Windows 上分别通过](https://github.com/luggroo/bizic-dictionary/actions/runs/49400385602/job/152048281899)。Wine 10 下对同两份 DLL 的交叉复核，以及[中文目录中的实验 DLL](../../rime/windows/README.md)也通过。此项统计引擎回放，客户端实打另计。分隔符涉及多次提交，另按下节检查。其余 252 行按首个无法编码的字符计，ɜ 占 153，ɘ 占 71，拉丁 g 占 14，另有组合附标和非常规标点。直打 g 对应国际音标 ɡ，保留原表差异，未擅自增设键位或更改词库。
 
 执行 `python3 -B keyboard/rime/ipa_corpus.py --write /tmp/bizic-ipa.tsv` 可生成输入和期望值。设置环境变量 `BIZIC_IPA_TRACES` 为文件路径，可在实验版 Swift 测试中追加这批输入。Rime 的 verify.py、实验 JNI 的 test-core.sh 和 WASM 的 build-session.sh 自动执行。
+
+### 逐键改错
+
+在上述 5,745 串的每个位置，输入一个不同的合法键，退格，再输入正确键。包括首键撤销、改调和短暂组成 ng 等情况。每路 185,430 次操作，含 61,810 次退格，不含最后的提交。以原词表逐串核对最终文字。没有逐个断言错误键的中间菜单。Linux 上的原生映射、标准包、主机 JNI、Swift 和 Node WASM 都通过。Wine 10 下分别复核 75989d3 的 x64 合并版、独立 DLL 和两份官方 DLL，也通过。此处 Wine 不计作原生 Windows，客户端界面另测。
+
+`python3 -B keyboard/rime/ipa_corpus.py --write-with-edits /tmp/bizic-all.tsv` 生成直打和改错共 11,490 串。按 LF 写出的后 5,745 行 SHA-256 为 `0742000483c4f7fb1d2bf7f7197b06a4431415c410d03077dc525c61a5195457`。完整输入传入实验 JNI、Swift 和 WASM 测试，Rime 探针分组运行。
 
 ### 词组、空格与词缀
 
@@ -123,6 +139,8 @@ Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/action
 | 输入法 PSS | 273.48 MiB | 195.08 MiB |
 
 [第二台模拟器独立复测](../android-phase2.md#b068144-独立复测)的 384 次正式输入也全部通过。PSS 少 76.3 MiB，冷弹出由 2.00 增至 2.41 秒，选“架”至绘制的 P95 由 42.53 增至 51.03 ms。两台实验版均节省约 76–78 MiB PSS，冷启动中位耗时增加，绘制延迟未见一致改善。控制组和实验组的单次冷启动波动都很大。不能据此推算手机表现。
+
+[第三台 API 35 的复测和设备分项](../android-phase2.md#75989d3-设备回放)中，手写、学习、中文设置、七项独立编辑、IPA、覆盖升级和回退均通过。测试还确认了[点击后实际写入 mã²¹](android-ipa-commit.png)。连续操作中 jìn 预测的来源断言失败。三轮对照的 PSS 中位数减少 76.1 MiB，冷弹出从 1.73 增至 2.49 秒。三个模拟器结果独立统计。
 
 ## 架构与平台边界
 

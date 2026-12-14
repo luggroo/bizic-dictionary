@@ -3034,12 +3034,14 @@ public final class KeyboardTest extends Instrumentation {
             pressCandidate("吃、咬，gá", false);
             expectText(host.first, marked + " gá");
 
-            // 北部词典仅有“紧”这一独立义项。显式第四调前缀缩小句首联想，
-            // 完整词条现在优先显示为词语补全，保留汉义并一次写入外部编辑器。
+            // jì 的四个整词补全都比 jìn 长。句首音节表另有带短释“紧”的 jinv。
+            // 验证音节来源、候选两行和整个前缀的替换，不把同音词的其他义项混入。
             tapField(host.second);
             type("j");
             holdTone("i", "ì");
-            Card oneSense = findPagedCard("补全 紧，jìn", true);
+            expectText(host.second, "jì");
+            captureFrame("prediction-ji-prefix.png");
+            Card oneSense = findPagedCard("下一音节 紧，jìn", true);
             if (!oneSense.lines.equals(Arrays.asList("紧", "jìn")))
                 throw new AssertionError("Expected the verified sole sense above jìn: " + oneSense.lines);
             captureFrame("prediction-jin-before.png");

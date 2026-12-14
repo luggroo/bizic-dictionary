@@ -15,5 +15,5 @@ python3 "$tools/embed-core.py" --session "$work/session.wasm" "$web/engine-data.
   cat "$tools/ui/core-runtime.js" "$tools/session.js"
   echo 'return openSessionKeyboard;})();'
 } > "$web/core-runtime.js"
-python3 -B keyboard/rime/ipa_corpus.py --write "$work/ipa-traces.tsv"
+python3 -B keyboard/rime/ipa_corpus.py --write-with-edits "$work/ipa-traces.tsv"
 BIZIC_IPA_TRACES="$work/ipa-traces.tsv" node "$tools/test-session.cjs" "$web/engine-data.js"

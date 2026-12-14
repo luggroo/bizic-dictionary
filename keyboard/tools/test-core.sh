@@ -42,7 +42,7 @@ if [[ "$suite" != strokes ]]; then
         python3 tools/session_glosses.py "$work/glosses.tsv"
         # Derive raw keystrokes from the shared corpus. Expected text comes
         # from the actual dictionary transcription, never the JNI conversion.
-        python3 -B rime/ipa_corpus.py --write "$work/ipa-corpus.tsv"
+        python3 -B rime/ipa_corpus.py --write-with-edits "$work/ipa-corpus.tsv"
         bridge+=("$work/glosses.tsv" "$work/ipa-corpus.tsv")
     fi
     "${java[@]}" "${bridge[@]}"

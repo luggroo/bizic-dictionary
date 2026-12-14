@@ -80,6 +80,21 @@ def targets():
     return seen
 
 
+def corrected(keys):
+    """At every position, type a different valid key, undo it, then retype."""
+    def wrong(i, c):
+        if c in "12345":
+            return str(int(c) % 5 + 1)
+        # Force a transient digraph where the preceding key permits one.
+        if i and keys[i - 1] == "n" and c != "g":
+            return "g"
+        if i and keys[i - 1] in "tpksj" and c != "h":
+            return "h"
+        return "a" if c != "a" else "e"
+
+    return "".join(wrong(i, c) + "<" + c for i, c in enumerate(keys))
+
+
 def phrases():
     """Keep word boundaries, including the leading hyphen of a suffix."""
     north_south = Counter()
@@ -130,10 +145,13 @@ def replay(probe, check_stderr, keys):
 
 def check(probe, check_stderr=None):
     rows = targets()
-    for (keys, expected), actual in zip(rows.items(), replay(probe, check_stderr, rows), strict=True):
-        if unicodedata.normalize("NFD", actual) != expected:
-            raise AssertionError((keys, expected, actual))
-    print(f"IPA corpus: {len(rows)} distinct commits ({sum(map(len, rows))} keys) passed")
+    for label, traces in (("corpus", rows), ("retype", {corrected(k): v for k, v in rows.items()})):
+        if len(traces) != len(rows):
+            raise AssertionError("IPA edit trace collision")
+        for (keys, expected), actual in zip(traces.items(), replay(probe, check_stderr, traces), strict=True):
+            if unicodedata.normalize("NFD", actual) != expected:
+                raise AssertionError((keys, expected, actual))
+        print(f"IPA {label}: {len(traces)} distinct commits ({sum(map(len, traces))} keys) passed")
 
     # Each segment is a separate librime commit. The Windows editor test
     # additionally sends the delimiters through a live input context.
@@ -148,8 +166,10 @@ def check(probe, check_stderr=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--write":
+    if len(sys.argv) == 3 and sys.argv[1] in ("--write", "--write-with-edits"):
         rows = targets()
+        if sys.argv[1] == "--write-with-edits":
+            rows.update({corrected(k): v for k, v in rows.items()})
         Path(sys.argv[2]).write_text("".join(f"{k}\t{v}\n" for k, v in rows.items()), encoding="utf8")
         print(f"Wrote {len(rows)} IPA targets")
     else:

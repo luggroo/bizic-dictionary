@@ -158,6 +158,15 @@ RSS、PSS 读取自最后一次查询后的 /proc/self/smaps_rollup，包含整�
 
 [单独编辑任务](https://github.com/luggroo/bizic-dictionary/actions/runs/49413729604/artifacts/16820635393)中，三个普通字母键宽度各异，高度均为 136 px，与 420 dpi 下按布局逐项取整的结果一致。中文标点通过，切到密码框后第一次点句号却输入 m。后续在点击前等候单行下移完成，分别检查点和逗号。连写时还在载入词典，现等该提示消失。设置页的“原文”无障碍名称为“输入原拼写”，旧“确定拼写”名称自 #71 后已不存在。IPA 详情因启动时还没有可恢复的默认键盘而未启动，现先等候系统登记该键盘。
 
+### 75989d3 设备回放
+
+[官方构建路径的六项设备测试](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982828)通过。[实验路径](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806)完成八项，七项通过。其中手写推理和 JNI 构建在主机执行，其余六项运行在 API 35 模拟器。结果分开记录。
+
+- [IPA](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16820187659)及[七项独立编辑](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16821921338)通过。长按 ma 的“奶”查看释义不改写正文，返回后[提交 mã²¹](phase2/android-ipa-commit.png)。标点、即时切换、连写、舌尖元音、多义分组和紧凑布局也通过。
+- [个人学习、手写词和中文设置](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16821365996)通过。检查续写、替换、相邻文字、撤销、两字连续手写、切换光标和编辑器时丢弃未确认笔迹。另在[临时证书覆盖安装和回退](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16820637105)前后核对个人词和拼写设置。
+- [第三台模拟器](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16821621787)完成 384 次正式计时。[逐轮数据](phase2/android-api35-third.json)同原始日志重算结果一致。旧与新输入法的 PSS 三轮中位数分别为 280,674、202,714 KiB，降幅约 76.1 MiB。冷弹出从 1.734 增至 2.486 秒，ga 首候选从 4.197 增至 5.112 秒，选“架”到绘制 P95 从 39.18 增至 48.56 毫秒。三台均显示实验构建的 PSS 较低，冷弹出较慢。
+- [连续操作](https://github.com/luggroo/bizic-dictionary/actions/runs/49415982806/artifacts/16820722215)在预测项失败。测试输入 jì，查找“补全 紧，jìn”。分别调用旧和新 JNI，带入同一份完整北部词表、音节、词义和预测，句首及无上下文的四个词语补全依次均是 jìlǎtǒng、jìnjiàn、jìlǎ dě、jìnpàn。另查句首 175 项音节预测，两者第 120 项均为 jinv（jìn），短释和全释均为“紧”，对应 syllable_senses.tsv。词典中还有“常”的同音词条，不能据此给独立音节添加新义。后续恢复核验“下一音节 紧，jìn”这一操作来源，保留卡片两行与外部编辑器全文断言，另检查 jì 的实际前缀和 jí 的反例。未改排序或词库。
+
 ### 从设备失败定位到修正
 
 [efe0f04 的 Session 设备证据](https://github.com/luggroo/bizic-dictionary/actions/runs/49394434369/artifacts/16813085036)包括截图与逐项日志。四向选调、音标长按滑选和中文输入设置通过。IPA 专项完成了音标触摸输入及候选检查，随后在汉字卡片宽度检查时找不到首屏的“石”。这也影响连续编辑测试。该轮整体失败。

@@ -100,6 +100,11 @@ public final class CandidateEngineTest {
         check(!hanSounds.isEmpty() && hanSounds.stream().allMatch(c -> c.text.codePoints().allMatch(Character::isIdeographic)
               && c.consumed == 0 && !c.lastSyllable.isEmpty()), "Direct Han sound commits contain only approved Han units");
         check(startSounds.get(0).text.equals("gó") && hanSounds.stream().anyMatch(c -> c.meaning.isEmpty()), "Spelling and unknown senses");
+        Candidate jin = startSounds.stream().filter(c -> c.lastSyllable.equals("jinv")).findFirst().get();
+        check(jin.text.equals("jìn") && jin.shortMeaning.equals("紧") && jin.meaning.equals("紧")
+                && CandidateEngine.matchesSpellingPrefix("jì", jin.lastSyllable, jin.text, false)
+                && !CandidateEngine.matchesSpellingPrefix("jí", jin.lastSyllable, jin.text, false),
+              "Only the matching marked prefix should offer the sentence-start jìn sense");
         Candidate tight = hanSounds.stream().filter(c -> c.lastSyllable.equals("jinv")).findFirst().get();
         check(tight.text.equals("经") && tight.shortMeaning.equals("紧") && tight.consumed == 0,
               "Attested standalone sense on its commit-ready Han suggestion");

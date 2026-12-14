@@ -18,7 +18,7 @@ jobs:
       - name: Test the native Session with reviewed verb hosts
         run: |
           python3 -B keyboard/tools/session_glosses.py "$RUNNER_TEMP/glosses.tsv"
-          python3 -B keyboard/rime/ipa_corpus.py --write "$RUNNER_TEMP/ipa.tsv"
+          python3 -B keyboard/rime/ipa_corpus.py --write-with-edits "$RUNNER_TEMP/ipa.tsv"
           BIZIC_IPA_TRACES="$RUNNER_TEMP/ipa.tsv" \
           BIZIC_GLOSSES="$RUNNER_TEMP/glosses.tsv" BIZIC_EXPERIMENT=1 \
             swift test -c release --package-path keyboard --scratch-path "$RUNNER_TEMP/session"
