@@ -1,6 +1,36 @@
 # Android 实验版
 
-## 构建和回退
+## 第二阶段的未签名实验包
+
+在 `keyboard/` 中使用 JDK 17 或 21、Android SDK 35、NDK 28.2.13676358、CMake 3.22.1 和仓库中的 Gradle Wrapper。以下命令构建学堂离线版。增加 `-PkeyboardOnly=true` 可构建纯输入法，增加 `-PautoUpdate=true` 可构建联网版。不同版本会写入同一路径，做对照前需分别留存 APK。
+
+```sh
+./gradlew -PbizicSessionBuild=true -PpinnedReader=true :app:assembleTypingOnlySession :app:assembleHandwritingSession
+tools="$ANDROID_HOME/build-tools/35.0.0"
+for flavor in typingOnly handwriting; do
+    apk="app/build/outputs/apk/$flavor/session/app-$flavor-session-unsigned.apk"
+    args=()
+    if [[ "$flavor" == typingOnly ]]; then args+=(--typing-only); fi
+    python3 qa/verify-apk.py --reader learning-content --bizic-experiment --aapt "$tools/aapt" "${args[@]}" "$apk"
+    "$tools/zipalign" -c -P 16 4 "$apk"
+done
+BIZIC_EXPERIMENT=1 bash tools/test-core.sh
+BIZIC_EXPERIMENT=1 bash tools/test-ismantic.sh /path/to/onnxruntime-1.20.0.jar
+```
+
+校验纯输入法另加 `--keyboard-only`，联网版另加 `--online`。`qa/verify-apk.py` 逐 ABI 检查后缀、个人补全和 IPA 实体键盘专用 JNI 符号，核对原有资源、包名与权限。离线版带词性标注，联网版不改动 content-v1。实验包沿用包名和版本号，禁止用来覆盖正式安装。生产 Release 构建不启用 Session。未签名产物可供检查，不能直接安装。
+
+### 输入路径与回退
+
+- 普通调号拼音、叶氏拼音和汉字输入先用 Session 的 `Mixed` 查询排序，再以同一份 Lexicon 的 `Lookup` 补齐部分消费、单音节和汉字后备项。移动端拼写优先，关闭反查时词根和宾动后缀也停止反查。汉语设置继续传给核心。
+- `LexiconStore` 保持单例。每次请求使用编辑器送来的历史恢复轻量会话，不在进程级 Session 里再存学习记录。词典跳转、历史和后缀学习使用原词条 ID，分解得到的动词只判定后缀资格。后缀菜单调用 C++ 规则，Android 用已有使用次数和上下文调整显示次序。候选栏继续按编辑范围和同形词分组，推测组合带 ‹组› 标记。
+- 个人词表仍用 `user_dictionary`。只把当前前缀的次数传给 C++，用返回的下标取词。保留格式分区、精确输入排除、两次起显、同频顺序和私密输入限制。触屏音标布局、直接输入、长按符号、四向调号、IPA 补全表与 ONNX 手写模型沿用已有逻辑。
+- 在实验版音标面板可见时，实体键盘使用共享的 `PhysicalKeys` 和 `Session` 直打。例如 `nga35` 得 ŋa³⁵，`ng:55` 得 ŋ̍⁵⁵。Tab 或向下键浏览后一个快捷码，Shift+Tab 或向上键回看。退格撤销一个原始键。输入法在重写原文前核验当前光标和文本，触屏输入、重选候选、切换模式或编辑器后丢弃快捷码状态。普通 Debug 保留实体键盘逐字符直输。使用真实测试设备时需让系统接入实体键盘后仍显示屏幕键盘。
+- 回退时省略 `-PbizicSessionBuild=true` 和 `-PbizicExperiment=true`，在一次性模拟器里用相同测试证书构建的旧引擎 Debug 覆盖实验 Debug。无需改动用户数据、签名设置、系统文件或正式应用。测试工作流使用临时测试证书，只上传未签名 APK 和设备证据。
+
+[第二阶段测试记录](../experiment/android-phase2.md)列出本轮结果。下方保留第一阶段的历史数据和两条 Debug 对照命令。
+
+## 第一阶段的构建和回退
 
 在 `keyboard/` 下运行。这里选用同一份已校验离线快照，使两次测量使用同一个读本。需要重新导出读本时遵循[数据同步说明](../../docs/input-method-sync.md)。
 
@@ -21,7 +51,7 @@ python3 qa/verify-apk.py app/build/outputs/apk/handwriting/debug/app-handwriting
 
 实验构建没有新的设置项，开关仅供开发测试。Gradle 的 Release 始终传 OFF，CMake 再检查构建类型为 Debug。省略 `-PbizicExperiment=true` 重新构建即可恢复默认引擎。两次构建的 APK 输出位置相同，测量前需分别留存。离线版沿用应用 ID，测试应在独立设备或模拟器中完成。用相同 Debug 证书的旧引擎版本覆盖测试安装即可回退，无需清除数据。不要卸载正式版来安装 Debug 包。
 
-## 各层的职责
+## 第一阶段的职责分配
 
 - `LexiconStore` 在进程中持有一份词库。JNI 从传入的词条历史恢复轻量会话，查询结束后丢弃会话。重新打开编辑器、撤销、移动光标、输入密码等仍由 Android 的状态机决定上下文。Android 原有词频、个人词组和后缀学习继续由端侧存储，实验没有增加第二套持久化。
 - `TujiaIme` 继续处理按键、手势、候选条、选择、回退和 `InputConnection`。拼写与汉语反查的合并移至 `CandidateEngine.typingMatches`，由输入设置决定是否调用反查。实验经 JNI 分别查 `Lookup` 和 `Reverse`，保留前缀消费、拼写原文、同音义项、汉字候选与现有排序。Rime 的整段输入走 `Mixed`。Android 选择宿主后，按同源生成的规则提供后缀，继续使用本机学习分数和编辑器边界。
@@ -39,7 +69,7 @@ python3 qa/verify-apk.py app/build/outputs/apk/handwriting/debug/app-handwriting
 
 `BIZIC_BENCHMARK=1` 在独立宿主 JVM 里计时，逐键调用拼写补全和拼写加反查，包含 JNI 编解码。使用 14 个固定输入的全部前缀，预热 3 轮，再测 10 轮。按最邻近上秩计算 P50、P95、P99。该数字不包含图形绘制和编辑器交互。真机端可使用现有 `qa/measure-android.sh`，设备界面回归见 `device-test/run.sh`。
 
-## 本次实测
+## 第一阶段实测
 
 ### Debug 包与资源
 

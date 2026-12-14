@@ -21,6 +21,33 @@ public final class SessionBridgeTest {
             .findFirst().orElseThrow(() -> new AssertionError(text + " missing for " + id));
     }
 
+    private static void physicalIpa(CandidateEngine engine) throws java.io.IOException {
+        if (!NativeCore.SESSION) {
+            check(engine.physicalIpa(null, 'n') == null, "Legacy hardware IPA must pass through");
+            return;
+        }
+        int n = 0;
+        for (String line : Files.readAllLines(Paths.get("rime/ipa-typing.tsv"))) {
+            String[] test = line.split("\t");
+            CandidateEngine.PhysicalIpa state = null;
+            for (char c : test[0].toCharArray()) {
+                int key = c == '<' ? 8 : c == '>' ? 9 : c == ']' ? -2 : c == '[' ? -1 : c;
+                state = engine.physicalIpa(state, key);
+                check(state != null, "Unexpected physical IPA pass-through " + test[0] + " at " + c);
+            }
+            check(state != null && state.text.equals(test[1]), "Physical IPA " + test[0] + " expected "
+                    + test[1] + ", got " + (state == null ? "null" : state.text));
+            n++;
+        }
+        check(engine.physicalIpa(null, 8) == null && engine.physicalIpa(null, 9) == null
+                && engine.physicalIpa(null, ' ') == null && engine.physicalIpa(null, '³') == null,
+                "Do not consume unrelated editor keys");
+        CandidateEngine.PhysicalIpa initial = engine.physicalIpa(null, 'n');
+        check(engine.physicalIpa(initial, 8).raw.isEmpty(), "Last raw key is removable");
+        check(n >= 42, "Missing shared IPA traces");
+        System.out.println("Android JNI physical IPA passed " + n + " traces");
+    }
+
     private static void endingActions() {
         // Compare order before the per-device frequency adjustment, including
         // the two tones with a single marked variant and the modal shortcuts.
@@ -128,6 +155,7 @@ public final class SessionBridgeTest {
                 audit(engine, Paths.get(System.getProperty("bizic.audit")), false);
                 return;
             }
+            physicalIpa(engine);
             // The legacy spelling card merges several senses of gaf, including
             // non-verbs. Its surface cannot be used to infer an arbitrary ID.
             Candidate eat = engine.typingMatches("gaf", Mode.PINYIN, Orthography.YE, "w309", null)

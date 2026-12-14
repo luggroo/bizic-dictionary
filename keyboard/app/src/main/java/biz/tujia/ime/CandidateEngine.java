@@ -146,6 +146,23 @@ public final class CandidateEngine implements AutoCloseable {
         }
     }
 
+    /** Only the physical IPA draft lives in the editor. No process-wide key state. */
+    static final class PhysicalIpa {
+        final String raw, text;
+        final int selected;
+        PhysicalIpa(String raw, String text, int selected) {
+            this.raw = raw;
+            this.text = text;
+            this.selected = selected;
+        }
+    }
+
+    synchronized PhysicalIpa physicalIpa(PhysicalIpa previous, int key) {
+        if (!NativeCore.SESSION || model == 0) return null;
+        return NativeCore.physicalIpa(model, NativeCore.encode(previous == null ? "" : previous.raw),
+                previous == null ? 0 : previous.selected, key);
+    }
+
     private long model;
     private final Map<String, String> handwritingIpa;
     private final Map<Integer, HandTones> handwritingTones;

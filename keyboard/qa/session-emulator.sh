@@ -12,7 +12,7 @@ adb shell getprop ro.build.fingerprint > "$out/fingerprint.txt"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 failed=0
-for suite in core learning-ime tone hand-words ipa chinese-input; do
+for suite in ipa-physical core learning-ime tone hand-words ipa chinese-input; do
     dir="$out/$suite"
     mkdir -p "$dir"
     TUJIA_E2E_SUITE="$suite" TUJIA_E2E_EVIDENCE="$dir" \

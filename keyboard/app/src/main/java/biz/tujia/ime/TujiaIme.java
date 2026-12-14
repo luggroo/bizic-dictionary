@@ -139,6 +139,8 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     private IpaKeyboard ipaLexicon;
     private boolean ipaLoading, ipaLoadFailed, destroyed;
     private boolean ipaEdited;
+    private CandidateEngine.PhysicalIpa physicalIpa;
+    private int physicalIpaCaret;
     private String shownIpaPrefix;
     private int shownIpaDialects;
     private List<IpaKeyboard.Entry> ipaMatches = Collections.emptyList();
@@ -282,6 +284,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onStartInput(EditorInfo editor, boolean restarting) {
         super.onStartInput(editor, restarting);
+        physicalIpa = null;
         ipaSuggestions.reset();
         inputViewActive = false;
         boolean retain = restarting && sameReflowEditor(editor);
@@ -449,6 +452,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
 
     @Override public void onWindowHidden() {
         super.onWindowHidden();
+        physicalIpa = null;
         if (reflowEditor != null) return;
         ipaSuggestions.invalidate();
         mode = typingMode;
@@ -464,6 +468,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void resetDraft() {
+        physicalIpa = null;
         punctuationSpaceAt = -1;
         verbSurface = "";
         selectionRevision++;
@@ -880,6 +885,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void switchMode(int next) {
+        physicalIpa = null;
         recordAction("切换模式", next == HAND ? "手写" : next == IPA ? "音标"
                 : OutputForm.current(next == HAN, orthography).name);
         closeMore();
@@ -2064,6 +2070,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private boolean typeIpa(String text) {
+        physicalIpa = null;
         recordAction("输入音标", text);
         closeKeyAlternatives();
         boolean continues = IpaKeyboard.continuesWord(text);
@@ -2248,6 +2255,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void completeIpa(InputConnection editor, String prefix, String replacement) {
+        physicalIpa = null;
         if (!inputViewActive || !inIpaMode() || editor != getCurrentInputConnection()) return;
         if (selStart != selEnd || !prefix.equals(shownIpaPrefix) || !prefix.equals(ipaPrefix(editor))) return;
         recordAction(prefix.equals(replacement) ? "确认音标原文" : "选择音标补全", replacement);
@@ -3445,6 +3453,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     }
 
     private void enter() {
+        physicalIpa = null;
         recordAction("回车", "");
         if (selectingTone) { updateCandidates(); return; }
         if (!draft.isEmpty()) {
@@ -3587,6 +3596,7 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
     };
 
     private void backspace(BackspaceTrace.Entry trace) {
+        physicalIpa = null;
         if (trace != null) trace.callback(Math.abs(selEnd - selStart), inIpaMode() && ipaSuggestions.slow());
         try {
             deleteOnce(trace);
@@ -3694,6 +3704,30 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         afterBackspace();
     }
 
+    private boolean physicalIpaKey(int key) {
+        if (engine == null || selStart < 0 || selStart != selEnd) {
+            physicalIpa = null;
+            return false;
+        }
+        CandidateEngine.PhysicalIpa previous = physicalIpaCaret == selEnd ? physicalIpa : null;
+        physicalIpa = null;
+        CandidateEngine.PhysicalIpa next = engine.physicalIpa(previous, key);
+        if (next == null) return false;
+        if (previous == null) {
+            if (!typeIpa(next.text)) return false;
+        } else {
+            // Re-read the live caret and the exact original text before
+            // rewriting an earlier token, e.g. n → ŋ → ŋ̍ or a raw-key undo.
+            if (!replaceTypedText(getCurrentInputConnection(), previous.text, next.text)) return false;
+            ipaSuggestions.invalidate();
+            ipaEdited = !next.text.isEmpty();
+            showIpaCandidates();
+        }
+        physicalIpa = next.raw.isEmpty() ? null : next;
+        physicalIpaCaret = selEnd;
+        return true;
+    }
+
     private boolean hardwareBackspace(KeyEvent event) {
         backspace(traceBackspace(BackspaceTrace.Source.KEY, SystemClock.uptimeMillis() - event.getEventTime(),
                 event.getRepeatCount()));
@@ -3757,8 +3791,15 @@ public final class TujiaIme extends InputMethodService implements LexiconStore.L
         }
         if (isInputViewShown() && inIpaMode() &&
                 (ev.hasNoModifiers() || ev.hasModifiers(KeyEvent.META_SHIFT_ON))) {
-            if (code == KeyEvent.KEYCODE_DEL) return hardwareBackspace(ev);
             int c = ev.getUnicodeChar();
+            if (NativeCore.SESSION && !KeyEvent.isModifierKey(code)) {
+                int key = code == KeyEvent.KEYCODE_DEL ? 8
+                        : code == KeyEvent.KEYCODE_TAB ? (ev.isShiftPressed() ? -1 : 9)
+                        : code == KeyEvent.KEYCODE_DPAD_DOWN ? -2
+                        : code == KeyEvent.KEYCODE_DPAD_UP ? -1 : c;
+                if (physicalIpaKey(key)) return true;
+            }
+            if (code == KeyEvent.KEYCODE_DEL) return hardwareBackspace(ev);
             if (c > 0 && Character.isValidCodePoint(c) && !Character.isISOControl(c)) {
                 typeIpa(new String(Character.toChars(c)));
                 return true;

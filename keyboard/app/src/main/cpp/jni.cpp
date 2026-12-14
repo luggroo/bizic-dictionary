@@ -5,6 +5,7 @@
 #include "session.hpp"
 #include "language_rules.hpp"
 #include "personal.hpp"
+#include "physical_keys.hpp"
 #include <set>
 #include <tuple>
 #include <utility>
@@ -171,6 +172,40 @@ Java_biz_tujia_ime_NativeCore_sessionEnabled(JNIEnv*, jclass) {
 }
 
 #ifdef BIZIC_EXPERIMENT
+extern "C" JNIEXPORT jobject JNICALL
+Java_biz_tujia_ime_NativeCore_physicalIpa(JNIEnv* env, jclass, jlong handle, jbyteArray raw,
+                                        jint selected, jint key) {
+    return guarded<jobject>(env, CALL_ERROR, [&]() -> jobject {
+        tujia::PhysicalKeys keys;
+        for (char ch : bytes(env, raw)) if (!keys.insert(ch)) return nullptr;
+        // Same controls as tji_session_ipa_key. Replay is bounded to 512 raw
+        // ASCII keys. The editor can discard a segment without native cleanup.
+        const bool move = key == 9 || key == -2 || key == -1;
+        if (move) {
+            if (keys.input().empty()) return nullptr;
+        } else if (key == 8) {
+            if (!keys.backspace()) return nullptr;
+        } else if (key < 32 || key > 126 || !keys.insert(static_cast<char>(key))) return nullptr;
+        tujia::Session session(*model<tujia::Lexicon>(handle));
+        auto menu = session.query({keys.input(), tujia::Mode::Pinyin, tujia::Output::DirectIpa});
+        if (move) {
+            if (menu.size() < 2) return nullptr; // allow ordinary focus navigation
+            keys.move(selected, menu.size());
+            keys.move(key == -1 ? -1 : 1, menu.size());
+        }
+        if (menu.empty() && !keys.input().empty()) return nullptr;
+        auto type = env->FindClass("biz/tujia/ime/CandidateEngine$PhysicalIpa");
+        if (!type) return nullptr;
+        auto init = env->GetMethodID(type, "<init>", "(Ljava/lang/String;Ljava/lang/String;I)V");
+        if (!init) return nullptr;
+        auto input = stringToJava(env, keys.input());
+        if (!input) return nullptr;
+        auto output = stringToJava(env, menu.empty() ? "" : menu[keys.index()].text);
+        if (!output) return nullptr;
+        return env->NewObject(type, init, input, output, lengthOf(keys.index()));
+    });
+}
+
 extern "C" JNIEXPORT jintArray JNICALL
 Java_biz_tujia_ime_NativeCore_rankPersonal(JNIEnv* env, jclass, jintArray input) {
     return guarded<jintArray>(env, CALL_ERROR, [&]() -> jintArray {

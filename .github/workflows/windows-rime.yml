@@ -13,7 +13,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python -m pip install --only-binary=:all: Pillow==12.1.1
+      - run: |
+          python -m pip install --only-binary=:all: Pillow==12.1.1
       - name: Replay Desktop ZIP using unmodified Weasel and librime x64 DLLs
         run: python -B -X utf8 keyboard/rime/windows/official.py
       - uses: actions/upload-artifact@v4

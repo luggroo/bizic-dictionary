@@ -131,10 +131,12 @@ def verify(apk, typing_only, keyboard_only=False, reader=None, online=False, exp
         for lib in native:
             binary = archive.read(lib)
             if lib.endswith("/libtujia_core.so") and experimental:
-                # This JNI method only exists in a Session build. A POS table
+                # These JNI methods only exist in a Session build. A POS table
                 # alone cannot establish that the APK contains the new engine.
-                if b"Java_biz_tujia_ime_VerbEndings_endings\x00" not in binary:
-                    raise ValueError(f"Session bridge missing: {lib}")
+                for method in ("VerbEndings_endings", "NativeCore_physicalIpa", "NativeCore_rankPersonal"):
+                    symbol = f"Java_biz_tujia_ime_{method}\x00".encode("ascii")
+                    if symbol not in binary:
+                        raise ValueError(f"Session bridge missing {method}: {lib}")
             if binary[:4] != b"\x7fELF":
                 raise ValueError(f"Invalid native library: {lib}")
     print(f"{apk.name}: {len(required)} matching assets, {len(native)} native libraries across {len(packages)} ABIs")

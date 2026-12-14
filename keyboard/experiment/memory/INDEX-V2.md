@@ -4,7 +4,7 @@
 
 ## 收益与代价
 
-基线为 [5169502](https://github.com/luggroo/bizic-dictionary/commit/516950278e4ef8bf2fb2ccf417f973948baab465)。两次生成共用[相同输入表](portable/summary.json)和相同编译参数。原始字节数见 [v1](sections.tsv) 和 [v2](index-v2.tsv)。表内每项单位为字节。
+基线为 [5169502](https://github.com/luggroo/bizic-dictionary/commit/516950278e4ef8bf2fb2ccf417f973948baab465)。两次生成共用[相同输入表](portable/summary.json)和相同编译参数。Linux 上分别用三个新进程加载两版索引，三轮构造后的净堆字节数各自相同。原始字节数见 [v1](sections.tsv) 和 [v2](index-v2.tsv)。表内每项单位为字节。
 
 | 测量对象 | v1 | v2 | v2 变化 |
 | --- | ---: | ---: | ---: |
@@ -13,7 +13,7 @@
 | 强制访问所有汉语词和手写行后增加的净堆 | 10,382,024 | 10,382,024 | 0 |
 | 单独压缩 `bizic.idx` 的 ZIP | 11,122,460 | 12,129,713 | +9.06% |
 
-净堆用 [sections.py](sections.py) 在 Linux x86_64 上按 glibc 分配器实际可用字节统计，包含分配对齐，不含映射页、动态库和空闲块。结果不能直接当作 RSS 或 PSS。最后一行由 Python `zipfile` 单成员 Deflate 9 生成，不含插件、输入方案或宿主。新格式每张表按行数据长度选择 1 到 4 字节的偏移，并对短前缀行号排序。展开更小，但在这份数据上压缩效果变差。以整成员为单位更新时，改动一个词仍可能需要重新下载整个索引。后续可独立测量把偏移的高、低字节分栏存放对压缩率和查询延迟的影响。
+净堆用 [sections.py](sections.py) 在 Linux x86_64 上按 glibc 分配器实际可用字节统计，包含分配对齐，不含映射页、动态库和空闲块。结果不能直接当作 RSS 或 PSS。最后一行由 Python `zipfile` 单成员 Deflate 9 生成，分别压缩三次，文件大小各自相同，不含插件、输入方案或宿主。新格式每张表按行数据长度选择 1 到 4 字节的偏移，并对短前缀行号排序。展开更小，但在这份数据上压缩效果变差。以整成员为单位更新时，改动一个词仍可能需要重新下载整个索引。后续可独立测量把偏移的高、低字节分栏存放对压缩率和查询延迟的影响。
 
 35,925 行汉语词和 38,192 行手写记录按需解码。每个缓存槽只保留一个原子指针。首次并发读取同一行时允许临时重复解码，只有成功发布的一份对象会留到词库释放。逐行访问所有记录的最终缓存开销仍在。词义、原始 ID、调号、反查、手写匹配和补全均保留。
 
@@ -32,7 +32,9 @@ CRC 能发现意外损坏，不能认证来源。此流程没有模拟突然掉�
 
 ## 实测和复现
 
-在 Debian 13 x86_64 上，GCC 14.2 编译的 Linux 可执行文件和 MinGW-w64 GCC 14.2 交叉编译的 Windows x64 可执行文件分别写出相同字节，并能互读。Windows 可执行文件通过 Wine 10 运行。这一结果仅证明模拟环境下索引工具和读取器可以运行，不能证明真实 Windows、ARM64、macOS、小狼毫或鼠须管已加载插件。
+[efe0f04 的 Windows AMD64（MSVC）](https://github.com/luggroo/bizic-dictionary/actions/runs/49394434050/job/152027076182) 和 [Linux x86_64（GCC）](https://github.com/luggroo/bizic-dictionary/actions/runs/49394434050/job/152027075573) 真实运行器分别生成相同 SHA-256 的索引，并在各自系统上通过映射、替换、完整性检查和 9,144 个补全菜单回放。单独的索引测试没有调用桌面输入法客户端。
+
+另在 Debian 13 x86_64 上，GCC 14.2 编译的 Linux 程序和 MinGW-w64 GCC 14.2 交叉编译的 Windows x64 程序分别写出相同字节，并能互读。这里的 Windows 程序通过 Wine 10 运行，单独列为模拟环境测试。
 
 - v2 的 SHA-256 为 `d4809ff4aa826d60e795f705a10cba80c4768e2d5f399a759a3e42391132286a`。Win64 程序还读入了基线 GCC 生成的完整 v1 词库。
 - [测试](index_test.cpp)覆盖旧版样本、中文路径、替换前后的新旧映射、失败后保留旧库、截断、CRC、重算 CRC 后的错误版本和字节序、偏移表、变长整数、双宽度行号及六线程查询。3,048 个前缀输入分别走三种输出设置，9,144 个菜单按 LF 归一后的 SHA-256 为 `44b9cfa4dacc913988d9d8f4682e98927363808a04ef3aa5bfe0828c62fa6576`，与历史样本相同。
@@ -75,5 +77,5 @@ wine win/compile.exe inputs/bizic-assets win/bizic.idx
 cmp linux/bizic.idx win/bizic.idx
 linux/tests win </dev/null
 wine win/tests.exe linux </dev/null
-python3 -B "$root/experiment/memory/sections.py" "$work/linux/bizic.idx"
+python3 -B "$root/experiment/memory/sections.py" "$work/linux/bizic.idx" --rounds 3
 ```

@@ -27,6 +27,7 @@ final class NativeCore {
     private static native boolean sessionEnabled();
     static final boolean SESSION = sessionEnabled();
 
+    static native CandidateEngine.PhysicalIpa physicalIpa(long model, byte[] raw, int selected, int key);
     static native int[] rankPersonal(int[] counts);
     static native long loadLexicon(byte[] data, byte[] ngrams, byte[] syllableBigrams, byte[] syllableSenses,
                                   byte[] readings, byte[] glossPinyin) throws IOException;

@@ -98,6 +98,7 @@ public final class KeyboardTest extends Instrumentation {
             if (suite.equals("setup-guide")) testSetupGuide();
             if (suite.equals("backspace-trace")) testBackspaceTrace();
             if (suite.equals("all") || suite.equals("ipa")) testIpaInput();
+            if (suite.equals("ipa-physical")) testPhysicalIpa();
             if (suite.equals("candidate-layout") || suite.equals("typing-only")) testCandidateLayout();
             if (suite.equals("han-live")) {
                 tapField(host.first);
@@ -202,6 +203,42 @@ public final class KeyboardTest extends Instrumentation {
             Log.w("TujiaImeE2E", "Could not save " + name, e);
             return false;
         } finally { shot.recycle(); }
+    }
+
+    private void testPhysicalIpa() {
+        stage("Session IPA hardware input, caret movement, undo and touch boundaries");
+        runOnMainSync(() -> host.nativeScenario(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE,
+                EditorInfo.IME_ACTION_NONE | EditorInfo.IME_FLAG_NO_ENTER_ACTION, true));
+        tapField(host.first);
+        waitSelectedControl("拼音");
+        press("调号拼音");
+        if (pollNode("联想 那，āi", false, 45_000) == null)
+            throw new AssertionError("Dictionary did not initialize");
+        press("音标");
+        waitSelectedControl("音标");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_N);
+        expectText(host.first, "n");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_G);
+        expectText(host.first, "ŋ");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_A);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_3);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_5);
+        expectText(host.first, "ŋa³⁵");
+        captureFrame("ipa-physical.png");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_DEL);
+        expectText(host.first, "ŋa³");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_N);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_TAB);
+        expectText(host.first, "ŋa³ŋ");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_DEL);
+        expectText(host.first, "ŋa³");
+        press("n");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_G);
+        expectText(host.first, "ŋa³nɡ");
+        runOnMainSync(() -> host.first.setSelection(0));
+        waitForNode("输入音标查看候选", false);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_N);
+        expectText(host.first, "nŋa³nɡ");
     }
 
     private void testIpaInput() {

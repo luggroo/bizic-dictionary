@@ -115,3 +115,6 @@ jobs:
           path: weasel-candidates*.png
           if-no-files-found: ignore
           retention-days: 7
+      - name: Replay Lua and a native dylib using the engine extracted from Squirrel 1.1.2
+        if: runner.os == 'macOS'
+        run: bash keyboard/rime/native/squirrel.sh
