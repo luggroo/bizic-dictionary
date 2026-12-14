@@ -1,66 +1,9 @@
--- Direct IPA. The parser and the menu share the same set of shortcuts.
-local codes = require("bizic_codes")
-local digits = {"¹","²","³","⁴","⁵"}
-local vowels = {}
-for v in ("iyɨʉɯueəɤoɛɔæaɑɿ"):gmatch("[^\128-\191][\128-\191]*") do vowels[v] = true end
-
-local keys, aliases, menus = {}, {}, {}
-local mobile = {"zza","zzs","zzd","zzf","zzg"}
-local longest = 1
--- Index once. A shifted letter is also discoverable via the lowercase key.
--- Nasal forms are offered without changing how ~ acts on a preceding vowel.
-local function offer(key, value)
-  for n = 1, #key do
-    local prefix = key:sub(1,n)
-    local list = menus[prefix] or {}
-    menus[prefix] = list
-    table.insert(list, value)
-  end
-end
-local function register(key, value)
-  longest = math.max(longest, #key)
-  keys[key] = value
-  -- Digits commit pitch directly. Only show the mobile spelling on zz.
-  if tonumber(key) then return end
-  aliases[value] = aliases[value] or {}
-  table.insert(aliases[value], key)
-  offer(key, value)
-  if key:match("^[A-Z]$") then offer(key:lower(), value) end
-end
-for i = 97, 122 do
-  local letter = string.char(i)
-  register(letter, codes[letter] or letter)
-end
-local shortcuts = {}
-for key in pairs(codes) do
-  if #key > 1 or not key:match("^[a-zA-Z]$") then table.insert(shortcuts, key) end
-end
-table.sort(shortcuts, function(a,b) return #a < #b or (#a == #b and a < b) end)
-for _,key in ipairs(shortcuts) do register(key, codes[key]) end
--- Offer the standalone aspiration mark after hh without a second shortcut.
-offer("h", codes["^h"])
-for i = 65, 90 do
-  local letter = string.char(i)
-  if codes[letter] then register(letter, codes[letter]) end
-end
-for i,key in ipairs(mobile) do
-  register(tostring(i), digits[i])
-  register(key, digits[i])
-end
-
-for _,list in pairs(menus) do
-  for i = 1, #list do
-    local value = list[i]
-    if value:match("^[aeiouy]$") then
-      local nasal = value.."̃"
-      if not aliases[nasal] then
-        aliases[nasal] = {}
-        for _,key in ipairs(aliases[value]) do table.insert(aliases[nasal], key.."~") end
-      end
-      table.insert(list, nasal)
-    end
-  end
-end
+-- Lua and the optional native adapter consume the same ordered prefix menus.
+local rules = require("bizic_codes")
+local keys, menus = rules.codes, rules.menus
+local vowels, longest = {}, 1
+for key in pairs(keys) do longest = math.max(longest, #key) end
+for v in rules.vowels:gmatch("[^\128-\191][\128-\191]*") do vowels[v] = true end
 
 return function(input, seg)
   local s = input:gsub(":([1-5])", "%1")
@@ -92,20 +35,16 @@ return function(input, seg)
     end
   end
 
-  local seen = {}
-  local function emit(text, value)
-    if text == "" or seen[text] then return end
-    seen[text] = true
-    local tips = aliases[value]
-    local comment = ""
-    if tips and (#tips > 1 or tips[1] ~= value) then
-      comment = " "..table.concat(tips, " / ")
-    end
+  local exact = table.concat(buf)
+  local function emit(text, hint)
+    if text == "" then return end
+    local comment = hint and hint ~= "" and " "..hint or ""
     yield(Candidate("ipa", seg.start, seg._end, text, comment))
   end
-  local exact = table.concat(buf)
-  emit(exact, menu and exact:sub(#base+1) or nil)
-  if menu then
-    for _,value in ipairs(menu) do emit(base..value, value) end
+  local first = menu and menu[1]
+  emit(exact, first and base..first[1] == exact and first[2])
+  for _,row in ipairs(menu or {}) do
+    local text = base..row[1]
+    if text ~= exact then emit(text, row[2]) end
   end
 end

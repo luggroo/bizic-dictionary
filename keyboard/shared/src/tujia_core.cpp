@@ -219,3 +219,111 @@ char *tji_space_word(const char *text, uint16_t before, uint16_t after) {
     catch (...) { return nullptr; }
 }
 void tji_text_free(char *value) { std::free(value); }
+
+#ifdef BIZIC_SESSION_BRIDGE
+#include "tujia_session.h"
+#include "session.hpp"
+
+struct TJISession {
+    tujia::Session model;
+    std::vector<tujia::Choice> menu;
+    std::string json;
+    bool learn = false;
+};
+
+// One UTF-8 snapshot for Swift Decodable and JS. Keep native choices for
+// commit, even when two rendered forms or glosses are identical.
+static void appendJson(std::string& out, const std::string& value) {
+    constexpr char hex[] = "0123456789abcdef";
+    out += '"';
+    for (unsigned char c : value) {
+        if (c < 32) {
+            out += "\\u00";
+            out += hex[c >> 4];
+            out += hex[c & 15];
+        } else {
+            if (c == '"' || c == '\\') out += '\\';
+            out += static_cast<char>(c);
+        }
+    }
+    out += '"';
+}
+static void appendJson(std::string& out, int value) { out += std::to_string(value); }
+static void appendJson(std::string& out, bool value) { out += value ? "true" : "false"; }
+template<typename T>
+static void appendJson(std::string& out, const std::vector<T>& list) {
+    out += '[';
+    for (size_t i = 0; i < list.size(); ++i) {
+        if (i) out += ',';
+        appendJson(out, list[i]);
+    }
+    out += ']';
+}
+static void encodeChoices(TJISession& session) {
+    auto& out = session.json;
+    out = "[";
+    for (const auto& c : session.menu) {
+        if (out.size() > 1) out += ',';
+        out += "{\"kind\":";
+        appendJson(out, static_cast<int>(c.kind));
+#define FIELD(name) out += ",\"" #name "\":"; appendJson(out, c.name)
+        FIELD(text); FIELD(meaning); FIELD(shortMeaning); FIELD(consumed);
+        FIELD(joinedHanRanges); FIELD(syllableOnly); FIELD(lexemeIds);
+        FIELD(lastSyllable); FIELD(plainHanLoan); FIELD(hanSenseId);
+        FIELD(handPrefixLength); FIELD(exactHandCompletion); FIELD(chineseReverse);
+        FIELD(history); FIELD(source); FIELD(pos); FIELD(dialect); FIELD(rankReason);
+        FIELD(phraseGloss); FIELD(verbHost); FIELD(chain); FIELD(allowedTones); FIELD(fixedTone);
+        FIELD(nextEndings); FIELD(start); FIELD(end); FIELD(rank); FIELD(composed); FIELD(loan);
+#undef FIELD
+        out += '}';
+    }
+    out += ']';
+}
+
+TJISession *tji_session_open(const TJIWords *words, const char *ipa) {
+    if (!words) return nullptr;
+    try {
+        std::unique_ptr<TJISession> s(new TJISession{tujia::Session(words->model), {}, {}});
+        if (ipa && *ipa) s->model.setIpa(ipa);
+        return s.release();
+    } catch (...) { return nullptr; }
+}
+void tji_session_close(TJISession *s) { delete s; }
+const char *tji_session_query(TJISession *s, const char *input, int32_t mode,
+                              int32_t output, int32_t intent, uint32_t chineseInput,
+                              int32_t handwritten, int32_t caret, int32_t dialects,
+                              int32_t extensions, int32_t learn) {
+    if (!s) return nullptr;
+    s->menu.clear();
+    if (!input || mode < TJI_PINYIN || mode > TJI_HANDWRITING ||
+        output < 0 || output > static_cast<int>(tujia::Output::DirectIpa) ||
+        intent < 0 || intent > static_cast<int>(tujia::Intent::NextGlyph) ||
+        dialects < 1 || dialects > 3 || caret < -1) return nullptr;
+    try {
+        s->learn = learn != 0;
+        s->menu = s->model.query({input, static_cast<tujia::Mode>(mode),
+            static_cast<tujia::Output>(output), static_cast<tujia::Intent>(intent),
+            chineseInput, handwritten != 0, caret, dialects, extensions != 0, s->learn});
+        encodeChoices(*s);
+        return s->json.c_str();
+    } catch (...) { s->menu.clear(); return nullptr; }
+}
+int32_t tji_session_commit(TJISession *s, size_t index) {
+    if (!s || index >= s->menu.size()) return 0;
+    try { s->model.commit(s->menu[index], s->learn); s->menu.clear(); return 1; }
+    catch (...) { return 0; }
+}
+const char *tji_session_history(const TJISession *s) {
+    return s ? s->model.history().c_str() : nullptr;
+}
+int32_t tji_session_reset(TJISession *s, const char *history) {
+    if (!s || !history) return 0;
+    try { s->menu.clear(); s->model.reset(history); return 1; }
+    catch (...) { return 0; }
+}
+int32_t tji_session_add_phrase(TJISession *s, const char *key, const char *text) {
+    if (!s || !key || !text) return 0;
+    try { s->menu.clear(); return s->model.addPhrase(key, text); }
+    catch (...) { return 0; }
+}
+#endif

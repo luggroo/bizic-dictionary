@@ -23,6 +23,11 @@ const rows = vm.runInContext(`Object.values(NOTATION_CONFIG.yeSyllables).flat().
 
 // The original Brassett–Ye correspondence wins over a modern display alias.
 const unique = [...new Set(rows.map(({row}) => JSON.stringify(row)))];
+// Keyboard builds consume the same records without parsing or writing a JS bundle.
+if (process.argv.includes('--json')) {
+  process.stdout.write('[' + unique.join(',') + ']');
+  return;
+}
 
 // A keyboard spelling like gá-lie omits the tone on the suffix. Reuse the
 // keyboard's first choice, permitted chains and verb inventory. Store Ye

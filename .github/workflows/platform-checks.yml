@@ -18,12 +18,14 @@ jobs:
       - name: Install the Rime engine and Lua input plugin
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends ca-certificates git python3 g++ unzip librime-dev librime-bin librime-plugin-lua rime-prelude
+          apt-get install -y --no-install-recommends ca-certificates git python3 g++ unzip librime-dev librime-bin librime-plugin-lua rime-prelude libboost-dev libgoogle-glog-dev x11proto-dev
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Replay input through the desktop and iOS Rime packages
         run: bash keyboard/rime/test.sh
+      - name: Replay the same inputs through the native adapter
+        run: bash keyboard/rime/native/test.sh
   lexical-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

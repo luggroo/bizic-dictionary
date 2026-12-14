@@ -34,23 +34,26 @@ assert proof["种棉花"].startswith("corpus:")
 
 # Rime's public candidate API exposes only text and comment. Check both
 # source IDs in the packaged shards as well as testing the real Lua suffixes.
-indexed = {}
-for shard in (folder.parent / "Desktop/lua").glob("bizic_idx_*.lua"):
-    for line in shard.read_text(encoding="utf8").splitlines():
-        if " · 组合" not in line:
-            continue
-        exact, extra = line.split("#")
-        assert " · 组合" not in extra
-        key, *hits = exact.split("\t")
-        for hit in hits:
-            _, accent, _, note, _, ids = hit.split("|")
-            if note.endswith(" · 组合"):
-                label = note.removesuffix(" · 组合")
-                assert label not in indexed and (accent, label) in expected[key], hit
-                indexed[label] = ids
-assert indexed == composed
+native = sys.argv[2:] == ["--native"]
+if not native:
+    indexed = {}
+    for shard in (folder.parent / "Desktop/lua").glob("bizic_idx_*.lua"):
+        for line in shard.read_text(encoding="utf8").splitlines():
+            if "‹组›" not in line:
+                continue
+            exact, extra = line.split("#")
+            assert "‹组›" not in extra
+            key, *hits = exact.split("\t")
+            for hit in hits:
+                _, accent, _, note, _, ids = hit.split("|")
+                if note.endswith("‹组›"):
+                    label = note.removesuffix("‹组›")
+                    assert label not in indexed and (accent, label) in expected[key], hit
+                    indexed[label] = ids
+    assert indexed == composed
 
-for engine in ("core", "rime"):
+engines = ("native",) if native else ("core", "rime")
+for engine in engines:
     first = 0
     tested = set()
     suffixed = set()
@@ -71,12 +74,12 @@ for engine in ("core", "rime"):
                     continue
                 word = word.removesuffix("-lie")
                 gloss = gloss.removesuffix("了" if engine == "core" else " · 了")
-            label = gloss.removesuffix(" · 组合")
+            label = gloss.removesuffix("‹组›")
             if label in composed:
                 if engine == "core":
                     assert ids == [composed[label]], (label, ids)
                 else:
-                    assert gloss.endswith(" · 组合"), field
+                    assert gloss.endswith("‹组›"), field
             candidates.append((word, label))
         wanted = expected[key]
         if suffix:
@@ -85,7 +88,7 @@ for engine in ("core", "rime"):
         else:
             first += bool(candidates) and candidates[0] in wanted
             tested.add(key)
-            if engine == "rime":
+            if engine != "core":
                 # All exact hits, including unrelated homophones, precede guesses.
                 flags = [g in composed for _, g in candidates]
                 assert flags == sorted(flags), row

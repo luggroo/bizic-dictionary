@@ -1,4 +1,6 @@
 """Compare generated, northern Rime IPA against shared defaults, never source IPA."""
+import re
+
 from default_ipa import ROOT, PITCH, candidate_ipa
 
 
@@ -24,10 +26,11 @@ def check_generated_ipa(lua, rules):
                     raise ValueError(f"Rime IPA differs from converter: {key} {ye} → {ipa}")
                 forms.add((ye, ipa, gloss))
     endings = (lua / "bizic_endings.lua").read_text(encoding="utf8")
-    for row in endings.splitlines()[1:-1]:
-        ipa = row.rsplit('","', 1)[-1].removesuffix('"},')
-        if candidate_ipa(ipa) != ipa:
-            raise ValueError(f"Unexpected IPA ending: {ipa}")
+    # The rows of the generated Lua table have five JSON-quoted fields.
+    rows = re.findall(r'\{(?:"[^"]*",){2}"([^"]*)","[^"]*","([^"]*)"\}', endings)
+    if not rows or any(candidate_ipa(phone) != phone or expected.get(ye, phone) != phone
+                       for ye, phone in rows):
+        raise ValueError("Missing or non-default IPA in Rime verb endings")
 
     android = ROOT / "keyboard/app/src/main/assets/ipa-completions.tsv"
     web = ROOT / "site/keyboard/ipa-completions.tsv"

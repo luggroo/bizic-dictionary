@@ -1,5 +1,8 @@
 #pragma once
 
+#ifdef BIZIC_PACKED
+#include "packed_index.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -98,7 +101,12 @@ private:
         std::u32string canonical;
         std::vector<std::u32string> units, variants, aliases;
     };
+#ifdef BIZIC_PACKED
+    friend struct PackedHand;
+    packed::Records<Word> words;
+#else
     std::vector<Word> words;
+#endif
     std::unordered_map<char32_t, std::vector<size_t>> starts;
     static constexpr unsigned absent = 6;
 

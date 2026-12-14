@@ -30,7 +30,40 @@ public final class CandidateEngine implements AutoCloseable {
     public enum Kind { TUJIA, CHINESE, LITERAL, PUNCTUATION, USER }
     public enum Orthography { YE, DIACRITIC, IPA }
 
+    /** Source and ranking information from a debug session, never embedded in the gloss. */
+    static final class SessionInfo {
+        final String history, source, pos, dialect, rankReason, verbHost, chain, allowedTones, fixedTone;
+        final String[] nextEndings;
+        final int start, end, rank;
+        final boolean composed, loan;
+
+        // The first nine fields followed by the available endings are sent by jni.cpp.
+        SessionInfo(String[] fields, int start, int end, int rank, boolean composed, boolean loan) {
+            history = fields[0];
+            source = fields[1];
+            pos = fields[2];
+            dialect = fields[3];
+            rankReason = fields[4];
+            verbHost = fields[5];
+            chain = fields[6];
+            allowedTones = fields[7];
+            fixedTone = fields[8];
+            nextEndings = Arrays.copyOfRange(fields, 9, fields.length);
+            this.start = start;
+            this.end = end;
+            this.rank = rank;
+            this.composed = composed;
+            this.loan = loan;
+        }
+    }
+
     public static final class Candidate {
+        SessionInfo session;
+
+        private void attachSession(String[] fields, int start, int end, int rank, boolean composed, boolean loan) {
+            session = new SessionInfo(fields, start, end, rank, composed, loan);
+        }
+
         private static final Kind[] KINDS = Kind.values();
         public final String text;
         public final String meaning;
@@ -92,13 +125,17 @@ public final class CandidateEngine implements AutoCloseable {
             while (start < joinedHanRanges.length && joinedHanRanges[start] < handPrefixLength) start += 2;
             int[] ranges = Arrays.copyOfRange(joinedHanRanges, start, joinedHanRanges.length);
             for (int i = 0; i < ranges.length; i++) ranges[i] -= handPrefixLength;
-            return new Candidate(text.substring(handPrefixLength), meaning, shortMeaning, kind.ordinal(), 0,
+            Candidate suffix = new Candidate(text.substring(handPrefixLength), meaning, shortMeaning, kind.ordinal(), 0,
                     ranges, syllableOnly, lexemeIds, lastSyllable, plainHanLoan, hanSenseId, 0, true, chineseReverse);
+            suffix.session = session;
+            return suffix;
         }
 
         private Candidate withReading(String value) {
-            return new Candidate(value, meaning, shortMeaning, kind.ordinal(), consumed, new int[0], syllableOnly,
+            Candidate reading = new Candidate(value, meaning, shortMeaning, kind.ordinal(), consumed, new int[0], syllableOnly,
                     lexemeIds, lastSyllable, false, hanSenseId, 0, false, chineseReverse);
+            reading.session = session;
+            return reading;
         }
     }
 
@@ -221,6 +258,30 @@ public final class CandidateEngine implements AutoCloseable {
         if (input == null || input.isEmpty() || mode == null || style == null) return Collections.emptyList();
         return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(style),
                 handwritten ? 11 : 10, NativeCore.encode(previousIds == null ? "" : previousIds), chineseInput), mode, style);
+    }
+
+    synchronized List<Candidate> typingMatches(String draft, Mode output, Orthography orthography,
+                                                String recentWords, ChineseInputOptions chinese) {
+        // Preserve partial spelling edits, syllables and Chinese fallback. A
+        // Rime-style whole-segment query would discard these Android choices.
+        List<Candidate> exact = candidates(draft, output, orthography, 0, NativeCore.SESSION ? recentWords : null);
+        if (chinese == null || !chinese.hasPronunciation()) return exact;
+        List<Candidate> reverse = reverseChinese(draft, output, orthography, recentWords, false,
+                chinese.flags());
+        if (reverse.isEmpty()) return exact;
+        reverse = diversifyChineseMeanings(reverse);
+        // Give the best exact Tujia spelling priority when both routes match.
+        int insert = 0;
+        for (int i = 0; i < exact.size(); i++) {
+            Candidate c = exact.get(i);
+            if (c.kind == Kind.TUJIA && !c.syllableOnly && c.consumed == draft.length()) {
+                insert = i + 1;
+                break;
+            }
+        }
+        ArrayList<Candidate> result = new ArrayList<>(exact);
+        result.addAll(insert, reverse);
+        return result;
     }
 
     /** Show one candidate for each Chinese sense before repeating a sense. */
@@ -364,10 +425,16 @@ public final class CandidateEngine implements AutoCloseable {
                 : NativeCore.scoreHandwritingPrefix(model, NativeCore.encode(acceptedHan), includeChineseGlosses);
     }
 
-    private synchronized List<Candidate> candidates(String input, Mode mode, Orthography orthography, int operation) {
+    private List<Candidate> candidates(String input, Mode mode, Orthography orthography, int operation) {
+        return candidates(input, mode, orthography, operation, null);
+    }
+
+    private synchronized List<Candidate> candidates(String input, Mode mode, Orthography orthography, int operation,
+                                                    String history) {
         if (model == 0) throw new IllegalStateException("Dictionary closed");
         if (input == null || input.isEmpty() || mode == null || orthography == null) return Collections.emptyList();
-        return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(orthography), operation, null, 0),
+        return results(NativeCore.lookup(model, NativeCore.encode(input), mode.ordinal(), nativeStyle(orthography), operation,
+                history == null ? null : NativeCore.encode(history), 0),
                 mode, orthography);
     }
 

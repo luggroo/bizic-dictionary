@@ -6,9 +6,9 @@ import re
 import shutil
 import sys
 from collections import Counter, defaultdict
-from functools import lru_cache
 from pathlib import Path
 
+from schemas import write_schemas
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
@@ -17,6 +17,7 @@ from check_ipa import check_generated_ipa
 from default_ipa import PROFILE, converter_rules
 from ov_evidence import mandarin_readings
 from ov_phrases import compile_phrases, render
+from language_rules import IPA, SUFFIX, direct_menus, endings, shortcuts, trans
 
 assets = root / "keyboard/shared/bundle/Assets"
 app = root / "keyboard/app/src/main/assets"
@@ -36,32 +37,6 @@ def norm(s):
 
 def q(s):
     return json.dumps(s, ensure_ascii=False)
-
-
-rules = converter_rules()
-# Use the converter's public readings unchanged, including its first-choice
-# spelling where more than one source form maps to the same Ye syllable.
-ipa = {}
-for phone, ye, _, _ in rules:
-    ipa.setdefault(ye, phone)
-
-
-@lru_cache(None)
-def trans(s):
-    # Ye contains syllable-initial x/r. Use dynamic segmentation over full reviewed syllables.
-    def word(w):
-        d = {len(w): ""}
-        for i in reversed(range(len(w))):
-            for j in range(i + 1, min(len(w), i + 10) + 1):
-                if w[i:j] in ipa and j in d:
-                    d[i] = ipa[w[i:j]] + d[j]
-                    break
-        return d.get(0, "")
-
-    parts = [word(t) if t.isalpha() else t for t in re.split("([ -])", s) if t]
-    if not all(parts):
-        return ""
-    return "".join(PROFILE["suffixSeparator"] if part == "-" else part for part in parts)
 
 
 hosts = {r[0] for r in rows(app / "verb-hosts.tsv") if r[3] == "1"}
@@ -120,7 +95,7 @@ print("OV by origin", Counter(p.source for p in projection))
 for phrase in projection:
     label = phrase.label
     if phrase.source == "composed":
-        label += " · 组合"
+        label += "‹组›"
     # A composed row has two IDs. A whole entry has its own ID first,
     # optionally followed by the matching object and verb for suffixes.
     ids = phrase.ids if phrase.source == "composed" else phrase.ids + phrase.components
@@ -183,93 +158,31 @@ for letter, data in buckets.items():
         "return [===[\n" + raw + "]===]\n"
     )
 print(count, "rows", len(index), "keys", len(buckets), "shards")
-# Read the same suffix definitions and ASCII codes used by the website.
-js = (root / "site/keyboard/verb-endings.js").read_text(encoding="utf-8")
-with (lua / "bizic_endings.lua").open("w") as fp:
-    print("return {ipa_separator=" + q(PROFILE["suffixSeparator"]) + ",", file=fp)
-    for block in ["root", "modals"]:
-        items = re.search("const " + block + r"=\[(.*?)\];", js, re.S)[1]
-        for b, g, f, a in re.findall(r"\['(.*?)','(.*?)','(.*?)','(.*?)'\]", items):
-            ye = (
-                [f]
-                if block == "modals"
-                else [b + f]
-                if f
-                else ["niexxix", "nierxir"]
-                if b == "niexi"
-                else [b + "x", b + "r"]
-            )
-            for i, y in enumerate(ye):
-                print(
-                    "{"
-                    + ",".join(map(q, [b, g, y, (a or b) if i == 0 else "", trans(y)]))
-                    + "},",
-                    file=fp,
-                )
-    print("}", file=fp)
-check_generated_ipa(lua, rules)
+# Generate data only. Lua retains control of the Rime menu and key events.
+def lua_table(obj):
+    if isinstance(obj, dict):
+        rows = [f"[{q(k)}]={lua_table(v)}" for k, v in obj.items()]
+        return "{\n" + ",\n".join(rows) + "\n}"
+    if isinstance(obj, (list, tuple)):
+        return "{" + ",".join(map(lua_table, obj)) + "}"
+    return q(obj)
 
-# Share the browser's exact key table, including non-letter keys and case.
-ascii_js = (root / "site/keyboard/ipa.js").read_text(encoding="utf-8")
-codes, _ = json.JSONDecoder().raw_decode(
-    ascii_js.split("const codes = Object.assign(Object.create(null),", 1)[1].lstrip()
-)
-assert codes["ng"] == "ŋ" and codes["sj"] == codes["C"] == "ɕ"
-assert codes["?"] == "ʔ" and codes["?h"] == "ʕ"
-(lua / "bizic_codes.lua").write_text(
-    "return {\n" + "".join("[" + q(k) + "]=" + q(v) + ",\n" for k, v in codes.items()) + "}\n"
-)
+
+suffixes = {
+    "ipa_separator": PROFILE["suffixSeparator"],
+    "rows": [row[:5] for row in endings()],
+    "nominal": dict.fromkeys(SUFFIX["nominal"], True),
+    "terminal": dict.fromkeys(SUFFIX["terminal"], True),
+    "special": {a+"-"+b: [g, sep] for a, b, g, sep in SUFFIX["special"]},
+    "separators": SUFFIX["separators"],
+    "prefixes": SUFFIX["modalPrefixes"],
+}
+keys = {"codes": shortcuts(), "vowels": IPA["vowels"], "menus": direct_menus()}
+for module, values in (("endings", suffixes), ("codes", keys)):
+    (lua / f"bizic_{module}.lua").write_text(
+        "return " + lua_table(values) + "\n", encoding="utf-8"
+    )
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
-for mode, title in [
-    ("bizic", "调号"),
-    ("bizic_ye", "叶式"),
-    ("bizic_phone", "音标词典"),
-    ("bizic_ipa", "IPA 直打"),
-]:
-    direct = mode == "bizic_ipa"
-    letters = "abcdefghijklmnopqrstuvwxyz"
-    initials = letters + ("".join(sorted({key[0] for key in codes} - set(letters))) if direct else "-")
-    alphabet = initials + ("12345~:|" if direct else "")
-    # The digits are tones in direct IPA, not candidate labels.
-    menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
-    navigation = """
-    - { when: has_menu, accept: Tab, send: Down }
-    - { when: has_menu, accept: Shift+Tab, send: Up }""" if direct else ""
-    (out / (mode + ".schema.yaml")).write_text(f'''# coding: utf-8
-schema:
-  schema_id: {mode}
-  name: "土家语 · {title}"
-  version: "0.1.5"
-  author: [luggroo]
-switches:
-  - name: ascii_mode
-    reset: 0
-    states: [土, 英]
-engine:
-  processors:
-    - ascii_composer
-    - speller
-    - key_binder
-    - selector
-    - navigator
-    - express_editor
-  segmentors: [ascii_segmentor, abc_segmentor, fallback_segmentor]
-  translators:
-    - lua_translator@*{"bizic_direct" if direct else "bizic_lookup"}
-menu:
-  {menu}
-speller:
-  alphabet: "{alphabet}"
-  initials: "{initials}"
-  delimiter: ""
-ascii_composer:
-  switch_key:
-    Shift_L: noop
-    Shift_R: noop
-    Caps_Lock: clear
-key_binder:
-  bindings:
-    - {{ when: has_menu, accept: comma, send: Page_Up }}
-    - {{ when: has_menu, accept: period, send: Page_Down }}{navigation}
-''')
+check_generated_ipa(lua, converter_rules())
+write_schemas(out)

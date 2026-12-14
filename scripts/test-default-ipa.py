@@ -18,6 +18,9 @@ FILES = (
     "keyboard/rime/macos/resources/conclusion.html",
     "scripts/build-entry-pronunciations.cjs", "scripts/build-spelling-converter.cjs",
     "scripts/build-default-ipa.py", "keyboard/tools/*.py",
+    "keyboard/tools/data/language-rules.json", "keyboard/shared/src/language_rules_data.hpp",
+    "keyboard/app/src/main/java/biz/tujia/ime/VerbEndings.java",
+    "keyboard/app/src/main/java/biz/tujia/ime/IpaKeyboard.java",
     "keyboard/tools/data/ipa/*.tsv", "keyboard/tools/data/ov-frames.tsv",
     "keyboard/tools/data/mandarin.tsv", "keyboard/rime/*.*",
     "keyboard/shared/bundle/Assets/*.tsv", "keyboard/shared/bundle/Assets/licenses/*.txt",
@@ -95,6 +98,9 @@ assert.equal(table.longshan['bà'], 'pa⁵⁴');
     assert "ɴa⁴⁵" in (sandbox / "keyboard/rime/macos/resources/conclusion.html").read_text()
     for example in (app / "res").glob("values*/keyboard_setup.xml"):
         assert "pi⁴⁵" in example.read_text()
+    native = (sandbox / "keyboard/shared/src/language_rules_data.hpp").read_text()
+    for syllable, ipa in (("bav", "pa⁵⁴"), ("ngaf", "ɴa⁴⁵")):
+        assert f'"{syllable}", "{ipa}"' in native
     run(sys.executable, "keyboard/rime/package.py", "packages")
     for platform in ("iOS", "Desktop"):
         with zipfile.ZipFile(next((sandbox / "packages").glob(f"Bizic-{platform}-*.zip"))) as z:

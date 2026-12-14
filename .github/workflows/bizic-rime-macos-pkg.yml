@@ -20,6 +20,8 @@ jobs:
             /keyboard/rime/
             /keyboard/tools/ov*.py
             /keyboard/tools/default_ipa.py
+            /keyboard/tools/language_rules.py
+            /keyboard/tools/data/language-rules.json
             /site/ipa-normalize.js
             /keyboard/tools/data/ov-frames.tsv
             /keyboard/tools/data/mandarin.tsv

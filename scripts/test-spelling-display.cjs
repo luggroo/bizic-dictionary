@@ -22,6 +22,9 @@ async function choose(page,region,value,detail=false){
    assert.equal(await page.inputValue('#query'),'尚未提交的搜索');
    assert.equal(await page.evaluate(()=>state.q),'水');assert.equal(page.url(),url);assert.deepEqual(await ids(),initial);
   }
+  // On narrow screens the open notation panel covers the search buttons.
+  const headerMenu=page.locator('details[open]:has(#spelling-control)>summary');
+  if(await headerMenu.isVisible())await headerMenu.click();
   // A preserved draft must remain usable by the actual submit handler.
   await page.locator('#query').fill('here');await page.locator('[data-search-language="en"]').click();
   assert.equal(await page.evaluate(()=>state.q),'here');assert.equal(await page.evaluate(()=>state.searchLanguage),'en');

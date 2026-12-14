@@ -40,6 +40,9 @@ def build(write):
         if name == "ipa-completions.tsv":
             output(SITE / "keyboard" / name, text)
 
+    subprocess.run([sys.executable, "-B", str(ROOT / "keyboard/tools/generate_language_rules.py"),
+                    *([] if write else ["--check"])], check=True)
+
     # Static examples shown before any dictionary has loaded. Explicit direct
     # input examples such as nga35 and nga24 deliberately remain literal.
     table = {}

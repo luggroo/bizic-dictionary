@@ -1,5 +1,5 @@
 // A local WASI reactor. It uses no filesystem, network, clocks or environment.
-function openTujiaCore(data){
+function openTujiaCore(data,sessionFactory){
   const binary=Uint8Array.from(atob(data.wasm),c=>c.charCodeAt(0));
   const module=new WebAssembly.Module(binary);
   let api;
@@ -81,7 +81,10 @@ function openTujiaCore(data){
       choices(strong ? api.tji_recognize_strong(pen,a.addr,xy.length/2,b.addr,ends.length)
                      : api.tji_recognize(pen,a.addr,xy.length/2,b.addr,ends.length,8)).map(c=>c.form));
   }
-  return {lookup:(...p)=>words('tji_lookup_with_orthography',...p),
+  // Sessions share this reactor and its dictionary. The default build has no extension.
+  return {
+    ...(sessionFactory ? {openSession:ipa=>sessionFactory({api,dict,withBuffers,readString},ipa)} : {}),
+    lookup:(...p)=>words('tji_lookup_with_orthography',...p),
     reverseChinese:(input,mode,style,history,handwritten,chineseInput=0)=>withBuffers([input,history],([s,h])=>
       choices(chineseInput
         ?api.tji_reverse_chinese_with_input(dict,s.addr,mode,style,h.addr,handwritten?1:0,chineseInput)

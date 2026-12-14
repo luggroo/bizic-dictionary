@@ -10,7 +10,12 @@ int main(int argc,char** argv) {
  RIME_STRUCT(RimeTraits,t);
  t.shared_data_dir=argv[1]; t.user_data_dir=argv[2]; t.app_name="rime.bizic";
  t.min_log_level=2;t.log_dir="";
- const char* mods[]={"default","lua",nullptr};t.modules=mods;
+#ifdef BIZIC_NATIVE
+ const char* mods[]={"default","bizic",nullptr};
+#else
+ const char* mods[]={"default","lua",nullptr};
+#endif
+ t.modules=mods;
  a->setup(&t);a->initialize(&t);
  if(deploy){
    if(a->start_maintenance(true))a->join_maintenance_thread();
@@ -21,7 +26,11 @@ int main(int argc,char** argv) {
  string schema,input;
  while(cin>>schema>>input){
    a->clear_composition(s);
-   if(!a->select_schema(s,schema.c_str()))return 3;
+   string target=schema;
+#ifdef BIZIC_NATIVE
+   target.replace(0,5,"bizic_native");
+#endif
+   if(!a->select_schema(s,target.c_str()))return 3;
    string out;
    auto key=[&](int k){
      a->process_key(s,k,((k>='A'&&k<='Z')||k=='?')?1:0);

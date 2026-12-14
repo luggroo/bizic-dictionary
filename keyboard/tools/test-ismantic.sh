@@ -13,7 +13,7 @@ case "$(uname)" in Linux) platform=linux; extension=so; link=-shared;; Darwin) p
   app/src/main/cpp/jni.cpp shared/src/{lexicon,strokes,edit}.cpp -o "$work/libtujia_core.$extension"
 src=app/src/main/java/biz/tujia/ime
 hand=app/src/handwriting/java/biz/tujia/ime
-javac -encoding UTF-8 -cp "$jar_file" -d "$work" "$src/NativeCore.java" "$src/CandidateEngine.java" \
+javac -encoding UTF-8 -cp "$jar_file" -d "$work" "$src/NativeCore.java" "$src/CandidateEngine.java" "$src/ChineseInputOptions.java" \
   "$src/StrokeRecognizer.java" "$hand/HandwritingImage.java" "$hand/IsmanticRecognizer.java" tests/IsmanticRecognizerTest.java
 cat app/src/main/assets/ismantic/mobilenet-v2.onnx.{0,1} > "$work/model.onnx"
 java -Djava.library.path="$work" -cp "$work:$jar_file" biz.tujia.ime.IsmanticRecognizerTest \
