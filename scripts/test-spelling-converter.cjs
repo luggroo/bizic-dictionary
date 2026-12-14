@@ -25,6 +25,16 @@ const result = (text, from, to) =>
   convert(text, from, to).map(part => part.value ?? part.literal ?? part.source).join('');
 assert.equal(result('bifzixkax，\nkax-i', 'ye', 'ipa'), 'pi³⁵tsɿ⁵⁵kʰa⁵⁵，\nkʰa⁵⁵i');
 assert.equal(result('gaf-liex', 'ye', 'ipa'), 'ka³⁵liɛ⁵⁵');
+assert.equal(result('gaf-lie gaf-lier', 'ye', 'ipa'), 'ka³⁵liɛ⁵⁵ ka³⁵liɛ²¹');
+assert.equal(result('gá-lie gá-liē gá-liě', 'accent', 'ipa'), 'ka³⁵liɛ⁵⁵ ka³⁵liɛ⁵⁵ ka³⁵liɛ²¹');
+assert.equal(result('ga2-lie1', 'brassett', 'ipa'), 'ka³⁵liɛ⁵⁵');
+assert.equal(result('gaf-bo-la gaf-ji-liao gaf-box-la', 'ye', 'ipa'), 'ka³⁵pɔ⁵⁵la⁵⁵ ka³⁵tɕi⁵⁵liau⁵⁵ ka³⁵pɔ⁵⁵la⁵⁵');
+assert.equal(result('gaf-mo gaf-mor', 'ye', 'ipa'), 'ka³⁵ mɔ²¹ ka³⁵ mɔ²¹');
+assert.equal(result('ngaf-lie gaf - lie gaf-unknown gaf-bo-lie', 'ye', 'ipa'), 'ŋa³⁵-lie ka³⁵ - lie ka³⁵-unknown ka³⁵pɔ⁵⁵-lie');
+assert.equal(convert('ngaf-lie', 'ye', 'ipa').at(-1).issue, true);
+assert.equal(result('ka³⁵liɛ⁵⁵ ka²⁴liɛ⁵⁵', 'ipa', 'ye'), 'gafliex gafliex');
+assert.equal(result('ka³⁵liɛ⁵⁵', 'ipa', 'accent'), 'gáliē');
+assert.equal(result('ka³⁵liɛ⁵⁵', 'ipa', 'brassett'), 'ga2lie1');
 assert.equal(result('gaf - liex', 'ye', 'ipa'), 'ka³⁵ - liɛ⁵⁵');
 assert.equal(result('gaf-liex', 'ye', 'accent'), 'gá-liē');
 assert.equal(result('bixbifbirbiv', 'ye', 'ipa'), 'pi⁵⁵pi³⁵pi²¹pi⁵¹');

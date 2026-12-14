@@ -29,6 +29,12 @@
 
 [排序与读音底表](../keyboard/tools/data/ipa/)保留迁移前已审订的候选次序、调类、词形和汉义。更新词表时修改底表，再运行生成命令。直接修改打包后的文件会触发差异检查。新增输出不要从上次发布的 ZIP 取数据。
 
+### 拼音互转
+
+网页和 Android 离线「拼音互转」使用同一份 `site/spelling-converter/`。叶氏拼音 `gaf-liex`、调号拼音 `gá-liē` 和 Brassett 拼音 `ga2-lie1` 都转为 `ka³⁵liɛ⁵⁵`。反转得 `gafliex`，IPA 里没有保存原文的语素边界。
+
+对 `gaf-lie` 和 `gá-lie` 这样的输入，转换表从 `verb-hosts.tsv` 读取动词，从 `site/keyboard/verb-endings.js` 读取后缀首选拼法和可接的后缀。明确写出的声调优先，如 `gaf-lier` 得 `ka³⁵liɛ²¹`。单独的 `lie`、未识别词或不适用的后缀保留原文，提示核对。运行 `node scripts/test-spelling-converter.cjs` 和 `node scripts/test-spelling-converter-copy.cjs` 可验证互转方向、界面显示和复制结果。
+
 ## 数据责任
 
 保留 `keyboard/shared/bundle/Assets/words.tsv`、声调、字频、手写、汉读和 `keyboard/app/src/main/assets/ipa-completions.tsv` 中现有的键盘专用审订。北部词表从来源词条生成。同一辞谱条目可含多个文献义项；候选卡片沿用各自的汉字、释义及顺序。`keyboard/tools/data/northern-candidate-reviews.json` 保存已发行候选与生成值的逐字段差异。来源字段变更时，生成器报告冲突的词条和字段，供复核。

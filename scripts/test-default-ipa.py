@@ -57,6 +57,13 @@ require('./site/spelling-converter/engine.js');
 const ipa = s => BizicSpelling.convert(s, 'ye', 'ipa').map(p => p.value ?? p.literal).join('');
 assert.equal(ipa('ngaf'), 'ɴa⁴⁵');
 assert.equal(ipa('gaf-liex'), 'ka⁴⁵liɛ⁵⁵');
+assert.equal(ipa('gaf-lie'), 'ka⁴⁵liɛ⁵⁵');
+for(const [input,from] of [['gá-lie','accent'],['gá-liē','accent'],['ga2-lie1','brassett']]){
+ assert.equal(BizicSpelling.convert(input,from,'ipa').map(p=>p.value??p.literal).join(''),'ka⁴⁵liɛ⁵⁵');
+}
+for(const pitch of ['45','35','24']){
+ assert.equal(BizicSpelling.convert('ka'+pitch+'liɛ⁵⁵','ipa','ye').map(p=>p.value).join(''),'gafliex');
+}
 assert.equal(longshanDisplayIPA('ŋa²⁴'), 'ɴa⁴⁵');
 assert.equal(longshanDisplayIPA('ŋa³⁵'), 'ɴa⁴⁵');
 assert.equal(normalizeIPA('ŋa²⁴'), 'ŋa²⁴');
