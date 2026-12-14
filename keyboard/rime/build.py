@@ -6,13 +6,15 @@ import re
 import shutil
 import sys
 from collections import Counter, defaultdict
-from functools import lru_cache
 from pathlib import Path
+
+from schemas import write_schemas
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0, str(root / "keyboard/tools"))
 from ov_phrases import compile_phrases, render
+from language_rules import IPA, SUFFIX, endings, shortcuts, trans
 
 assets = root / "keyboard/shared/bundle/Assets"
 app = root / "keyboard/app/src/main/assets"
@@ -32,32 +34,6 @@ def norm(s):
 
 def q(s):
     return json.dumps(s, ensure_ascii=False)
-
-
-rules = json.loads(
-    (root / "site/spelling-converter/rules.js")
-    .read_text(encoding="utf-8")
-    .split(" = ", 1)[1]
-    .rstrip(";\n ")
-)
-# Desktop normalized rising tone. Literal IPA typing preserves any digits.
-ipa = {y: i.replace("³⁵", "²⁴") for i, y, _, _ in rules}
-
-
-@lru_cache(None)
-def trans(s):
-    # Ye contains syllable-initial x/r. Use dynamic segmentation over full reviewed syllables.
-    def word(w):
-        d = {len(w): ""}
-        for i in reversed(range(len(w))):
-            for j in range(i + 1, min(len(w), i + 10) + 1):
-                if w[i:j] in ipa and j in d:
-                    d[i] = ipa[w[i:j]] + d[j]
-                    break
-        return d.get(0, "")
-
-    parts = [word(t) if t.isalpha() else t for t in re.split("([ -])", s) if t]
-    return "".join(parts) if all(parts) else ""
 
 
 hosts = {r[0] for r in rows(app / "verb-hosts.tsv") if r[3] == "1"}
@@ -173,86 +149,29 @@ for letter, data in buckets.items():
         "return [===[\n" + raw + "]===]\n"
     )
 print(count, "rows", len(index), "keys", len(buckets), "shards")
-# Read the same suffix definitions and ASCII codes used by the website.
-js = (root / "site/keyboard/verb-endings.js").read_text(encoding="utf-8")
-with (lua / "bizic_endings.lua").open("w") as fp:
-    print("return {", file=fp)
-    for block in ["root", "modals"]:
-        items = re.search("const " + block + r"=\[(.*?)\];", js, re.S)[1]
-        for b, g, f, a in re.findall(r"\['(.*?)','(.*?)','(.*?)','(.*?)'\]", items):
-            ye = (
-                [f]
-                if block == "modals"
-                else [b + f]
-                if f
-                else ["niexxix", "nierxir"]
-                if b == "niexi"
-                else [b + "x", b + "r"]
-            )
-            for i, y in enumerate(ye):
-                print(
-                    "{"
-                    + ",".join(map(q, [b, g, y, (a or b) if i == 0 else "", trans(y)]))
-                    + "},",
-                    file=fp,
-                )
-    print("}", file=fp)
-ascii_js = (
-    (root / "site/keyboard/ipa.js")
-    .read_text(encoding="utf-8")
-    .split("const codes =", 1)[1]
-    .split("});", 1)[0]
-)
-codes = re.findall(r"'?([a-z:^]+)'?:'([^']+)'", ascii_js)
-assert ("ng", "ŋ") in codes
-(lua / "bizic_codes.lua").write_text(
-    "return {\n" + "".join("[" + q(k) + "]=" + q(v) + ",\n" for k, v in codes) + "}\n"
-)
+# Generate data only. Lua retains control of the Rime menu and key events.
+def lua_table(obj):
+    if isinstance(obj, dict):
+        rows = [f"[{q(k)}]={lua_table(v)}" for k, v in obj.items()]
+        return "{\n" + ",\n".join(rows) + "\n}"
+    if isinstance(obj, (list, tuple)):
+        return "{" + ",".join(map(lua_table, obj)) + "}"
+    return q(obj)
+
+
+suffixes = {
+    "rows": [row[:5] for row in endings()],
+    "nominal": dict.fromkeys(SUFFIX["nominal"], True),
+    "terminal": dict.fromkeys(SUFFIX["terminal"], True),
+    "special": {a+"-"+b: [g, sep] for a, b, g, sep in SUFFIX["special"]},
+    "separators": SUFFIX["separators"],
+    "prefixes": SUFFIX["modalPrefixes"],
+}
+keys = {"codes": shortcuts(), "vowels": IPA["vowels"]}
+for module, values in (("endings", suffixes), ("codes", keys)):
+    (lua / f"bizic_{module}.lua").write_text(
+        "return " + lua_table(values) + "\n", encoding="utf-8"
+    )
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
-for mode, title in [
-    ("bizic", "调号"),
-    ("bizic_ye", "叶式"),
-    ("bizic_phone", "音标词典"),
-    ("bizic_ipa", "IPA 直打"),
-]:
-    direct = mode == "bizic_ipa"
-    letters = "abcdefghijklmnopqrstuvwxyz"
-    alphabet = letters + ("ABCDEFGHIJKLMNOPQRSTUVWXYZ12345~:|^" if direct else "-")
-    (out / (mode + ".schema.yaml")).write_text(f'''# coding: utf-8
-schema:
-  schema_id: {mode}
-  name: "土家语 · {title}"
-  version: "0.1.2"
-  author: [luggroo]
-switches:
-  - name: ascii_mode
-    reset: 0
-    states: [土, 英]
-engine:
-  processors:
-    - ascii_composer
-    - speller
-    - key_binder
-    - selector
-    - navigator
-    - express_editor
-  segmentors: [ascii_segmentor, abc_segmentor, fallback_segmentor]
-  translators:
-    - lua_translator@*{"bizic_direct" if direct else "bizic_lookup"}
-menu:
-  page_size: 6
-speller:
-  alphabet: "{alphabet}"
-  initials: "{letters + letters.upper() if direct else alphabet}"
-  delimiter: ""
-ascii_composer:
-  switch_key:
-    Shift_L: noop
-    Shift_R: noop
-    Caps_Lock: clear
-key_binder:
-  bindings:
-    - {{ when: has_menu, accept: comma, send: Page_Up }}
-    - {{ when: has_menu, accept: period, send: Page_Down }}
-''')
+write_schemas(out)
