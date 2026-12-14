@@ -52,7 +52,12 @@ final class SessionTests: XCTestCase {
         XCTAssertNil(try session.ipaKey(.next))
         XCTAssertEqual(try session.ipaKey(.character("C"))?.selected?.text, "ɕ")
         XCTAssertEqual(try session.ipaKey(.cancel)?.items.count, 0)
-        let traces = try String(contentsOf: root.appendingPathComponent("rime/ipa-typing.tsv"), encoding: .utf8)
+        var traces = try String(contentsOf: root.appendingPathComponent("rime/ipa-typing.tsv"), encoding: .utf8)
+        if let corpus = ProcessInfo.processInfo.environment["BIZIC_IPA_TRACES"] {
+            let words = try String(contentsOfFile: corpus, encoding: .utf8)
+            XCTAssertGreaterThanOrEqual(words.split(separator: "\n").count, 5745)
+            traces += "\n" + words
+        }
         let controls: [Character: InputSession.IPAKey] = [
             "<": .backspace, ">": .next, "]": .next, "[": .previous
         ]

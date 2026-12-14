@@ -40,7 +40,10 @@ if [[ "$suite" != strokes ]]; then
     bridge=(biz.tujia.ime.SessionBridgeTest shared/bundle/Assets "${BIZIC_EXPERIMENT:-0}")
     if [[ "${BIZIC_EXPERIMENT:-0}" == 1 ]]; then
         python3 tools/session_glosses.py "$work/glosses.tsv"
-        bridge+=("$work/glosses.tsv")
+        # Derive raw keystrokes from the shared corpus. Expected text comes
+        # from the actual dictionary transcription, never the JNI conversion.
+        python3 -B rime/ipa_corpus.py --write "$work/ipa-corpus.tsv"
+        bridge+=("$work/glosses.tsv" "$work/ipa-corpus.tsv")
     fi
     "${java[@]}" "${bridge[@]}"
     android_jar="${ANDROID_HOME:-}/platforms/android-35/android.jar"

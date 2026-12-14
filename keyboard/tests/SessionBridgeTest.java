@@ -7,6 +7,7 @@ import java.io.SequenceInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.Normalizer;
 import java.util.Arrays;
 import java.util.List;
 
@@ -21,13 +22,13 @@ public final class SessionBridgeTest {
             .findFirst().orElseThrow(() -> new AssertionError(text + " missing for " + id));
     }
 
-    private static void physicalIpa(CandidateEngine engine) throws java.io.IOException {
+    private static void physicalIpa(CandidateEngine engine, Path path, int minimum) throws java.io.IOException {
         if (!NativeCore.SESSION) {
             check(engine.physicalIpa(null, 'n') == null, "Legacy hardware IPA must pass through");
             return;
         }
-        int n = 0;
-        for (String line : Files.readAllLines(Paths.get("rime/ipa-typing.tsv"))) {
+        int n = 0, keys = 0;
+        for (String line : Files.readAllLines(path)) {
             String[] test = line.split("\t");
             CandidateEngine.PhysicalIpa state = null;
             for (char c : test[0].toCharArray()) {
@@ -35,7 +36,9 @@ public final class SessionBridgeTest {
                 state = engine.physicalIpa(state, key);
                 check(state != null, "Unexpected physical IPA pass-through " + test[0] + " at " + c);
             }
-            check(state != null && state.text.equals(test[1]), "Physical IPA " + test[0] + " expected "
+            keys += test[0].length();
+            check(state != null && Normalizer.normalize(state.text, Normalizer.Form.NFD)
+                    .equals(Normalizer.normalize(test[1], Normalizer.Form.NFD)), "Physical IPA " + test[0] + " expected "
                     + test[1] + ", got " + (state == null ? "null" : state.text));
             n++;
         }
@@ -44,8 +47,8 @@ public final class SessionBridgeTest {
                 "Do not consume unrelated editor keys");
         CandidateEngine.PhysicalIpa initial = engine.physicalIpa(null, 'n');
         check(engine.physicalIpa(initial, 8).raw.isEmpty(), "Last raw key is removable");
-        check(n >= 42, "Missing shared IPA traces");
-        System.out.println("Android JNI physical IPA passed " + n + " traces");
+        check(n >= minimum, "Missing IPA cases in " + path.getFileName());
+        System.out.println("Android JNI physical IPA passed " + n + " traces / " + keys + " keys");
     }
 
     private static void endingActions() {
@@ -155,7 +158,8 @@ public final class SessionBridgeTest {
                 audit(engine, Paths.get(System.getProperty("bizic.audit")), false);
                 return;
             }
-            physicalIpa(engine);
+            physicalIpa(engine, Paths.get("rime/ipa-typing.tsv"), 42);
+            if (args.length > 3) physicalIpa(engine, Paths.get(args[3]), 5745);
             // Actual 0.4.14 data include the northern 安卡 between 架 and 坡.
             // Require the same visible first four and IDs in both engines.
             List<Candidate> ga = engine.typingMatches("ga", Mode.HAN, Orthography.YE, "",

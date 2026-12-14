@@ -1,0 +1,104 @@
+"""Round-trip existing northern and southern IPA targets through a real probe.
+
+This is an encoder for tests only. The checked value is always the dictionary
+transcription, never the result of a forward shortcut conversion.
+"""
+from collections import Counter
+import json
+from pathlib import Path
+import string
+import subprocess
+import sys
+import unicodedata
+
+DATA = Path(__file__).resolve().parents[1] / "tools/data"
+IPA = json.loads((DATA / "language-rules.json").read_text(encoding="utf8"))["ipa"]
+KEYS = {**IPA["codes"], **IPA["shift"]}
+REVERSE = {c: c for c in string.ascii_lowercase if c not in KEYS}
+for key, form in KEYS.items():
+    REVERSE.setdefault(form, key)
+REVERSE.update(zip(IPA["digits"], "12345", strict=True))
+SYMBOLS = sorted(REVERSE, key=len, reverse=True)
+
+
+def encode(phone):
+    # Prefer natural runs ("nga35"). Only insert a boundary when another
+    # shortcut would otherwise swallow part of the next token ("n|g").
+    tokens = []
+    at = 0
+    while at < len(phone):
+        if phone[at] == "\u0303" and at and phone[at - 1] in IPA["vowels"]:
+            tokens.append("~")
+            at += 1
+            continue
+        for symbol in SYMBOLS:
+            if phone.startswith(symbol, at):
+                tokens.append(REVERSE[symbol])
+                at += len(symbol)
+                break
+        else:
+            return None, phone[at]
+    if not tokens or tokens[0][0].isdigit():
+        return None, "initial"
+    keys = ""
+    for token in reversed(tokens):
+        if any(len(k) > len(token) and (token + keys).startswith(k)
+               for k in (*KEYS, *IPA["mobileDigits"])):
+            keys = "|" + keys
+        keys = token + keys
+    return keys, None
+
+
+def targets():
+    seen = {}
+    stats = {m: Counter() for m in "123"}
+    omitted = Counter()
+    for line in (DATA / "ipa/ipa-completions.tsv").read_text(encoding="utf8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        mask, phone, _ = line.split("\t", 2)
+        normalized = unicodedata.normalize("NFD", phone)
+        stats[mask]["rows"] += 1
+        if " " in phone or "-" in phone:
+            stats[mask]["boundary"] += 1
+            continue
+        keys, missing = encode(normalized)
+        if missing:
+            stats[mask]["unsupported"] += 1
+            omitted[missing] += 1
+            continue
+        stats[mask]["testable"] += 1
+        if seen.setdefault(keys, normalized) != normalized:
+            raise ValueError((keys, phone, seen[keys]))
+    # Pin coverage independently of the shortcut table. Dropping a code
+    # must not turn the rows that used it into silently skipped tests.
+    minimum = {"1": 5622, "2": 835, "3": 7}
+    if len(seen) < 5745 or any(stats[m]["testable"] < n for m, n in minimum.items()):
+        raise ValueError(stats)
+    print("IPA inventory", stats, "first unencoded characters", omitted)
+    return seen
+
+
+def check(probe, check_stderr=None):
+    rows = targets()
+    run = subprocess.run(probe, check=True, text=True, encoding="utf8", capture_output=True,
+                         input="".join(f"bizic_ipa {k}\n" for k in rows))
+    if check_stderr:
+        check_stderr(run.stderr)
+    elif run.stderr:
+        raise RuntimeError(run.stderr[:1500])
+    for (keys, expected), line in zip(rows.items(), run.stdout.splitlines(), strict=True):
+        actual = line.rsplit("\t=", 1)[-1]
+        if (line.split("\t", 1)[0] != f"bizic_ipa {keys}" or
+                unicodedata.normalize("NFD", actual) != expected):
+            raise AssertionError((keys, expected, actual))
+    print(f"IPA corpus: {len(rows)} distinct commits ({sum(map(len, rows))} keys) passed")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--write":
+        rows = targets()
+        Path(sys.argv[2]).write_text("".join(f"{k}\t{v}\n" for k, v in rows.items()), encoding="utf8")
+        print(f"Wrote {len(rows)} IPA targets")
+    else:
+        check(sys.argv[1:])

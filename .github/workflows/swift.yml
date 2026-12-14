@@ -2,10 +2,10 @@ name: Swift Package
 on:
   workflow_call:
   pull_request:
-    paths: ['keyboard/Package.swift', 'keyboard/shared/**', 'keyboard/apple/**', '.github/workflows/swift.yml']
+    paths: ['keyboard/Package.swift', 'keyboard/shared/**', 'keyboard/apple/**', 'keyboard/rime/ipa*', 'keyboard/tools/data/ipa/**', 'keyboard/tools/data/language-rules.json', '.github/workflows/swift.yml']
   push:
     branches: [main]
-    paths: ['keyboard/Package.swift', 'keyboard/shared/**', 'keyboard/apple/**', '.github/workflows/swift.yml']
+    paths: ['keyboard/Package.swift', 'keyboard/shared/**', 'keyboard/apple/**', 'keyboard/rime/ipa*', 'keyboard/tools/data/ipa/**', 'keyboard/tools/data/language-rules.json', '.github/workflows/swift.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,5 +18,7 @@ jobs:
       - name: Test the native Session with reviewed verb hosts
         run: |
           python3 -B keyboard/tools/session_glosses.py "$RUNNER_TEMP/glosses.tsv"
+          python3 -B keyboard/rime/ipa_corpus.py --write "$RUNNER_TEMP/ipa.tsv"
+          BIZIC_IPA_TRACES="$RUNNER_TEMP/ipa.tsv" \
           BIZIC_GLOSSES="$RUNNER_TEMP/glosses.tsv" BIZIC_EXPERIMENT=1 \
             swift test -c release --package-path keyboard --scratch-path "$RUNNER_TEMP/session"

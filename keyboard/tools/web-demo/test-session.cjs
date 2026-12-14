@@ -76,6 +76,11 @@ try {
   assert.equal(session.ipaKey('C').selected.text, 'ɕ');
   assert.equal(session.ipaKey('Escape').items.length, 0);
   const traces = read(path.join(__dirname,'../../rime/ipa-typing.tsv')).trim().split(/\r?\n/);
+  if(process.env.BIZIC_IPA_TRACES){
+    const words=read(process.env.BIZIC_IPA_TRACES).trim().split(/\r?\n/);
+    assert(words.length >= 5745);
+    traces.push(...words);
+  }
   const shortcuts = {'<':'Backspace','>':'Tab',']':'ArrowDown','[':'ArrowUp'};
   for(const row of traces){
     const [keys,expected]=row.split('\t');

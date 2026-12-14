@@ -309,3 +309,9 @@ for (key, expected), line in zip(streams, result.stdout.splitlines(), strict=Tru
     assert line.split("\t", 1)[0] == "bizic_ipa " + key, line
     assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
 print(f"IPA streams: {len(traces)} edits and spellings, {len(pairs)} separated pairs, {len(tones)} contours")
+
+
+# Kept separate from the historical assertions. Check dictionary IPA against
+# real key events, without using the forward shortcut algorithm as the oracle.
+import ipa_corpus
+ipa_corpus.check(sys.argv[1:], check_stderr)

@@ -7,9 +7,16 @@ on:
       - 'keyboard/shared/**'
       - 'keyboard/tests/SessionBridgeTest.java'
       - 'keyboard/rime/ipa-typing.tsv'
+      - 'keyboard/rime/ipa_corpus.py'
+      - 'keyboard/tools/data/ipa/**'
+      - 'keyboard/tools/data/language-rules.json'
+      - 'keyboard/rime/ipa_corpus.py'
+      - 'keyboard/tools/data/ipa/ipa-completions.tsv'
       - 'keyboard/device-test/**'
       - 'keyboard/qa/session-emulator.sh'
       - 'keyboard/tools/build-apk.sh'
+      - 'keyboard/tools/test-ismantic.sh'
+      - 'keyboard/tools/test-core.sh'
       - 'keyboard/qa/device/**'
       - 'keyboard/qa/measure-android.sh'
       - 'keyboard/qa/verify-apk.py'
@@ -23,6 +30,47 @@ defaults:
     working-directory: keyboard
 
 jobs:
+  # Keep the host inference gate mandatory but independent. A temporary Maven
+  # outage for the desktop JAR must not block the APK or the emulator jobs.
+  handwriting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ORT_SHA256: c46608681692b3693914defb42fa3119ad7cb6146870581ece247e0ed5793fe8
+      BIZIC_EXPERIMENT: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/onnxruntime-1.20.0.jar
+          key: ort-jvm-${{ env.ORT_SHA256 }}
+      - name: Verify ONNX Runtime and run handwriting inference on Linux
+        run: |
+          set -euo pipefail
+          jar="$RUNNER_TEMP/onnxruntime-1.20.0.jar"
+          verify_jar() {
+            [[ -f "$1" ]] && printf '%s  %s\n' "$ORT_SHA256" "$1" | sha256sum -c -
+          }
+          if ! verify_jar "$jar"; then
+            artifact="com/microsoft/onnxruntime/onnxruntime/1.20.0/onnxruntime-1.20.0.jar"
+            for source in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 \
+                          https://maven-central.storage-download.googleapis.com/maven2; do
+              if curl --retry 1 --connect-timeout 15 --max-time 90 -fsSL "$source/$artifact" -o "$jar.tmp" &&
+                 verify_jar "$jar.tmp"; then
+                mv "$jar.tmp" "$jar"
+                break
+              fi
+            done
+          fi
+          verify_jar "$jar"
+          bash tools/test-ismantic.sh "$jar"
+
   session:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
@@ -42,13 +90,10 @@ jobs:
         run: >-
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35'
           'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
-      - name: Test Android candidate actions and handwriting on the Linux JVM
+      - name: Test Android candidate actions and stroke matching on the Linux JVM
         env:
           BIZIC_EXPERIMENT: '1'
-        run: |
-          bash tools/test-core.sh
-          curl --retry 3 -fsSL -o "$RUNNER_TEMP/ort.jar" https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.20.0/onnxruntime-1.20.0.jar
-          bash tools/test-ismantic.sh "$RUNNER_TEMP/ort.jar"
+        run: bash tools/test-core.sh
       - name: Build and inspect unsigned Session APKs
         run: |
           ./gradlew --no-daemon -PpinnedReader=true -PbizicSessionBuild=true :app:assembleTypingOnlySession :app:assembleHandwritingSession
