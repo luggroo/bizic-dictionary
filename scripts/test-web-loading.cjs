@@ -154,7 +154,12 @@ const server=http.createServer((req,res)=>{
    await desktop.locator('#query').fill('好');
    await desktop.locator('#query').press('Enter');
    await desktop.locator('#global-words .word-card-meaning').first().waitFor();
-   assert(await desktop.locator('#global-words .word-card-meaning').evaluateAll(cards=>cards.every(el=>getComputedStyle(el).webkitLineClamp==='2')));
+   // Loading the remaining dictionary can replace all visible cards. Take
+   // one synchronous snapshot after that render and reject an empty list.
+   await desktop.waitForFunction(n=>state.q==='好'&&D.words.length===n&&!SitePages.pending,wordCount);
+   const clamps=await desktop.evaluate(()=>Array.from(document.querySelectorAll('#global-words .word-card-meaning'),
+    el=>getComputedStyle(el).webkitLineClamp));
+   assert(clamps.length>0&&clamps.every(value=>value==='2'), 'global gloss line clamps: '+JSON.stringify(clamps));
    assert(await desktop.evaluate(()=>{
     const w=D.words.find(w=>chineseGlossItems(w.zh).length>6&&chineseGlossItems(w.zh).includes('好'));
     if(!w)return false;

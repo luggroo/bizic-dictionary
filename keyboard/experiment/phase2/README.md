@@ -38,7 +38,7 @@
 | 合并原生 | 2.514 / 5.073 / 5.685 | 2.791 / 4.362 / 5.876 |
 | 随附 Lua | 2.740 / 5.483 / 6.136 | 3.033 / 4.546 / 5.437 |
 
-第二次组字 P95 仍是合并版更低，空格提交 P95 的次序反转。两次测量都先跑合并版，前后顺序对结果的影响仍未知。
+第二次组字 P95 仍是合并版更低，空格提交 P95 的次序反转。[第三次同机复测](https://github.com/luggroo/bizic-dictionary/actions/runs/49410809147/job/152085255211)再次各通过 94 次固定输入、463 行连续 IPA 和光标检查。[第三组的三轮数据](weasel-imm-third.json)中，原生与 Lua 的组字 P95 为 4.142、4.432 ms，空格 P95 为 3.994、4.029 ms。三次测量都先跑合并版，前后顺序对结果的影响仍未知。
 
 先前分两次启动时，第二次被第一轮小狼毫自己的更新记录挡住，该批结果未混入同机对照。本次同一流程在初次启动前确认没有任何小狼毫配置，各次启动再拒绝已有服务和指向其他资料的 RimeUserDir。每轮资料和程序都在独立临时目录，未删除注册表记录。
 
@@ -108,9 +108,21 @@ taskset -c 4 python3 -B keyboard/experiment/memory/residency.py /tmp/bizic-diff 
 | macOS x64、arm64 | 独立 dylib 通过 | 1.18.0、鼠须管内置 1.16.0 | 原装鼠须管 1.1.2 命令行部署标准包通过，[Intel](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191060) 和 [Apple Silicon](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603692/job/152056191638) | 未测输入法切换与前台应用 |
 | 仓输入法 | iOS 标准 ZIP 生成通过 | 在 Linux 测同包的 librime-lua | 未测仓客户端 | 未测手机上屏 |
 
-Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/job/152062067119) 上将 42 条编辑轨迹的 382 键送到输入法。测试还覆盖触屏长按、WebView、大字号和四向调号。[复测](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/job/152077979150)再次通过三个 IPA 分项。[模拟器上的覆盖安装与回退](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/job/152077979181)验证了个人音标词和叶氏拼音设置。两种构建使用同一临时证书。设备测试按分项列证据，初次计时未收齐三轮，连续编辑和学习仍须复查。[常规 Android 构建](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603576)的 API 28 和 35 共六项任务通过，API 28 的实时输出任务在 SDK 安装异常后重跑。Windows 各层见本文首表。
+Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603631/job/152062067119) 上将 42 条编辑轨迹的 382 键送到输入法。测试还覆盖触屏长按、WebView、大字号和四向调号。[复测](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/job/152077979150)再次通过三个 IPA 分项。[模拟器上的覆盖安装与回退](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223720/job/152077979181)验证了个人音标词和叶氏拼音设置。两种构建使用同一临时证书。设备测试按分项列证据，[连续编辑、手写和学习](../android-phase2.md)仍有部分 UI 检查失败。[常规 Android 构建](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603576)的 API 28 和 35 共六项任务通过，API 28 的实时输出任务在 SDK 安装异常后重跑。Windows 各层见本文首表。
 
 [早期计时日志](https://github.com/luggroo/bizic-dictionary/actions/runs/49397237978/job/152037049515)揭示了模拟器测试中的坐标问题。切到邮箱输入框时，a 键顶边从 1287 移到 1429，脚本仍点击旧位置，编辑器收到 q。该轮到达任务时限，未用其结果作性能比较。将升级和回退单独验证，性能测试等布局稳定后逐键刷新坐标，测量从抬指开始。[汇总程序](../../qa/compare-session.py)校验同一模拟器、相同测试程序、两个不同的应用构建，每种构建三轮，每轮 32 次候选和 32 次直输。若缺测或写入错误，不生成整组结论。
+
+[Android API 35 模拟器的完整三轮对照](../android-phase2.md#android-api-35-同机三轮)在 `2895cc4` 上完成，三轮均在同一台模拟器上的同一工作流中交替测量。重算[原始归档](https://github.com/luggroo/bizic-dictionary/actions/runs/49410809139/artifacts/16817693911)与[逐轮结果](android-api35.json)一致。每组 32 次选词、32 次直输，共 384 次均收到并绘制正确正文。以下是每轮统计量的中位数。
+
+| Android 15 x86_64 | 旧引擎 | Session |
+| --- | ---: | ---: |
+| 冷切换至键盘可见 | 2.41 秒 | 3.71 秒 |
+| 冷切换至 ga 首候选可用，含模式切换和自动化操作 | 6.05 秒 | 9.25 秒 |
+| 选“架”到正文更新 P95 | 38.84 ms | 31.54 ms |
+| 选“架”到绘制 P95 | 54.92 ms | 56.00 ms |
+| 输入法 PSS | 273.48 MiB | 195.08 MiB |
+
+实验版节省了约 78 MiB PSS，冷启动中位耗时增加，绘制延迟未见明显改善。控制组和实验组的单次冷启动波动都很大。不能据此推算手机表现。
 
 ## 架构与平台边界
 
@@ -119,7 +131,7 @@ Android 实验版在 [API 35](https://github.com/luggroo/bizic-dictionary/action
 - [Web 与 Swift](../../tools/web-demo/README.md)共用 C 接口，默认构建保留旧路径。Web 实验副本在同一 WASM 实例上分开保存直打与查询状态。原组合键保持数字选词，实体键直打用 1–5 标调。Swift 通过原生桥接测试，尚未验证 iOS 外接键盘。Android 与 Web 均不链接 librime。
 - [真实安装包与更新](../compat/README.md)覆盖 0.4.13、0.4.14 的 #117 及 #118 两批，每批 8 个 APK。历史版与实验版读取器逐成员交叉读取 `content-v1`，签名 786→789 补丁还原成功，Gitee 与 GitHub 的清单、补丁、整包分别逐字节相同。人工校订的“山路”“每年”及 ID 保留。断网、进度、损坏和失败回滚在 JVM 或本地更新脚本验证。签名和读包校验不能证明实体手机已原地升级成功。
 
-已在本地主机运行 `make test`、`make test-session`、Rime 两种 ZIP、两种 JNI 构建、Web 实验页和 Swift Release。Linux 和 [Apple Silicon 的 Swift 运行器](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603787/job/152056191407)均通过默认 12 项和实验 13 项测试。Chromium 桌面与触摸上下文的 58 项编辑检查重跑全部通过，先前并发构建期间有一次触摸页面重载超时。[Web 自动化](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603500)的行数限制检查也曾失败，未改代码重跑通过。对预先完整生成的站点和离线读本执行 `make -o data -o offline check-sync`，Node 24 子进程曾间歇异常退出，重试通过。更新 JNI 后重现 SIGSEGV，设 `NODE_OPTIONS=--jitless` 后全程通过，尚未定位运行时原因。离线一致性复核 30,801 个词、27,087 个别名、5,240 条语料及 263 个文件。
+已在本地主机运行 `make test`、`make test-session`、Rime 两种 ZIP、两种 JNI 构建、Web 实验页和 Swift Release。Linux 和 [Apple Silicon 的 Swift 运行器](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603787/job/152056191407)均通过默认 12 项和实验 13 项测试。Chromium 桌面与触摸上下文的 58 项编辑检查重跑全部通过，先前并发构建期间有一次触摸页面重载超时。[Web 自动化](https://github.com/luggroo/bizic-dictionary/actions/runs/49402603500)的行数限制检查也曾失败，未改代码重跑通过。`2895cc4` 再次出现该问题。测试现等待全词库就绪再同步取出所有控件样式，保留两行限制并拒绝空列表，本地 Chromium 通过。对预先完整生成的站点和离线读本执行 `make -o data -o offline check-sync`，Node 24 子进程曾间歇异常退出，重试通过。更新 JNI 后重现 SIGSEGV，设 `NODE_OPTIONS=--jitless` 后全程通过，尚未定位运行时原因。离线一致性复核 30,801 个词、27,087 个别名、5,240 条语料及 263 个文件。
 
 [Windows AMD64 与 Linux x64 的独立构建](https://github.com/luggroo/bizic-dictionary/actions/runs/49408223782)分别校验 9,144 个菜单、错误文件、更新替换和映射读取。MSVC 和 GCC 生成的 v2 索引 SHA-256 均为 `d4809ff4aa826d60e795f705a10cba80c4768e2d5f399a759a3e42391132286a`。
 

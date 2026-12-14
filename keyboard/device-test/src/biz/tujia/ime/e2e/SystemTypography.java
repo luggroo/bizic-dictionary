@@ -293,7 +293,7 @@ final class SystemTypography {
             if (Math.abs(ratio14 - ratio20) < .02f)
                 geometryErrors.add("API 34+ did not apply distinct system SP curves at 200%: " + ratio14 + ", " + ratio20);
         }
-        if (scale == 1f && cfg.screenHeightDp >= 600 && (keyDp < 43.5f || keyDp > 48.5f))
+        if (scale == 1f && cfg.screenHeightDp >= 600 && q.height() != KeyboardTest.ordinaryKeyPixels(dm.density))
             geometryErrors.add("Ordinary key height is " + keyDp + "dp at " + name);
         test.stage(String.format(Locale.ROOT, "Typography %s font=%.2f dpi=%d viewport=%ddp keyHeight=%.1fdp platform14sp=%.2fpx platform20sp=%.2fpx Qink=%dpx glossInk=%dpx wordInk=%dpx toolbarY=%dpx editorBottom=%dpx", name, cfg.fontScale, dm.densityDpi, cfg.screenWidthDp, keyDp, sp(14, dm), sp(20, dm), qInk, glossInk, wordInk, toolbar.top, hostField.bottom));
         test.captureFrame("typography-" + name + ".png");

@@ -1368,7 +1368,12 @@ public final class KeyboardTest extends Instrumentation {
         press("字母或符号");
         press("汉字谐音");
         runOnMainSync(() -> { host.first.setText("汉"); host.first.setSelection(1); });
+        // The previous Latin punctuation auto-inserted a space. Let the IME
+        // observe the external selection change before the very next tap.
+        awaitKeyboardAtRest();
+        expectText(host.first, "汉");
         press("逗号");
+        expectText(host.first, "汉，");
         press("句号");
         expectText(host.first, "汉，。");
         holdKey("句号");
@@ -2009,6 +2014,10 @@ public final class KeyboardTest extends Instrumentation {
         int minimum = Math.round(47 * host.getResources().getDisplayMetrics().density);
         if (findNode("改词", false) != null || findNode("续写", false) != null)
             throw new AssertionError("Handwriting still requires a tab switch");
+        // This may be a cold install. A loading label can occupy the row
+        // before the dictionary is ready. Require the actual replacement
+        // on this first page before checking for the separate append action.
+        card("小孩，波俐", 90_000);
         AccessibilityNodeInfo combinedRow = rowBesidePager();
         try {
             List<Card> cards = rowCards(combinedRow);
@@ -2132,15 +2141,22 @@ public final class KeyboardTest extends Instrumentation {
         waitForNode("补全 那，ai⁵⁵", false);
         if (suite.equals("ipa-detail")) captureFrame("ipa-ux-main.png");
         press("m");
+        expectText(host.first, "m");
+        awaitKeyboardAtRest();
         captureFrame("ipa-ux-m.png");
         press("a");
         expectText(host.first, "ma");
+        waitForNode("补全 奶，mã²¹", false);
+        awaitKeyboardAtRest();
         captureFrame("ipa-ux-ma.png");
         openReader(card("补全 奶，mã²¹"));
         expectText(host.first, "ma");
         if (!visibleControls().contains("奶")) throw new AssertionError("IPA detail omitted the meaning");
         if (suite.equals("ipa-detail")) captureFrame("ipa-ux-detail.png");
         press("输入这个候选");
+        expectText(host.first, "mã²¹");
+        waitAbsent("输入这个候选");
+        awaitKeyboardAtRest();
         expectText(host.first, "mã²¹");
         captureFrame("ipa-ux-committed.png");
     }
@@ -2841,6 +2857,12 @@ public final class KeyboardTest extends Instrumentation {
         captureFrame("compact-three-han-after.png");
     }
 
+    static int ordinaryKeyPixels(float density) {
+        // Since 0cc4ec32 the non-compact row is 54dp high. Its weighted
+        // buttons use 1dp margins, each independently rounded to pixels.
+        return Math.round(54 * density) - 2 * Math.round(density);
+    }
+
     private void testCompactControls() {
         stage("Compact toolbar, fixed host field, actual letter-key bounds and text size");
         newPredictionEditor();
@@ -2863,8 +2885,10 @@ public final class KeyboardTest extends Instrumentation {
         int minKeyHeight = Math.round(Math.min(q.height(), Math.min(a.height(), z.height())) / density);
         if (config.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
                 && config.screenHeightDp >= 600 && config.fontScale <= 1.15f) {
-            if (minKeyHeight < 44 || minKeyHeight > 48)
-                throw new AssertionError("Expected a standard 44–48dp letter key at ordinary scale, got " + minKeyHeight + "dp");
+            int expected = ordinaryKeyPixels(density);
+            if (q.height() != expected || a.height() != expected || z.height() != expected)
+                throw new AssertionError("Expected " + expected + "px letter keys, got "
+                        + q.height() + ", " + a.height() + ", " + z.height());
         }
         for (String letter : new String[]{"q", "w", "a", "z", "m"}) {
             waitForNode(letter, false);
@@ -3470,8 +3494,10 @@ public final class KeyboardTest extends Instrumentation {
             if (!isSelectedControl("拼音")) {
                 tapControl("拼音");
                 waitSelectedControl("拼音");
+                awaitKeyboardAtRest();
             }
             tapControl("设置");
+            waitSelectedControl("设置");
             // At larger system font sizes the output choice can be below the
             // visible settings viewport; scroll just as a user would.
             if (findNode(label, false) == null) scrollKeyboardTo(label, 1);
@@ -3794,9 +3820,18 @@ public final class KeyboardTest extends Instrumentation {
 
     Rect pollNode(String label, boolean suffix, long timeout) {
         long end = SystemClock.uptimeMillis() + timeout;
+        long check = SystemClock.uptimeMillis() + 500;
+        boolean waited = false;
         do {
             Rect r = findNode(label, suffix);
             if (r != null) return r;
+            // The disposable API 35 launcher may obscure even an already
+            // focused editor. Never acknowledge failures of either test app.
+            if (!waited && SystemClock.uptimeMillis() >= check
+                    && android.os.Build.PRODUCT.startsWith("sdk_gphone")) {
+                waited = waitForUnrelatedSystemApp();
+                check = SystemClock.uptimeMillis() + 500;
+            }
             SystemClock.sleep(60);
         } while (SystemClock.uptimeMillis() < end);
         return null;

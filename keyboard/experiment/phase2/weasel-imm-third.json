@@ -1,0 +1,105 @@
+{
+  "head": "2895cc4c9b726088d288a5520b16f58e1292702e",
+  "url": "https://github.com/luggroo/bizic-dictionary/actions/runs/49410809147/job/152085255211",
+  "client": "Weasel 0.17.4 IMM, Win32 EDIT, x64",
+  "bizic_native_ipa": "librime 1.18.0 merged, mapped v2",
+  "bizic_ipa": "librime 1.13.1 with Lua (bundled)",
+  "samples": [
+    {
+      "schema": "bizic_native_ipa",
+      "trial": 1,
+      "keys": {
+        "count": 597,
+        "p50_us": 2214.7,
+        "p95_us": 4186.4,
+        "p99_us": 4901.7
+      },
+      "commits": {
+        "count": 94,
+        "p50_us": 2509.1,
+        "p95_us": 3994,
+        "p99_us": 5116.6
+      }
+    },
+    {
+      "schema": "bizic_native_ipa",
+      "trial": 2,
+      "keys": {
+        "count": 597,
+        "p50_us": 2193.5,
+        "p95_us": 4089.3,
+        "p99_us": 4828.4
+      },
+      "commits": {
+        "count": 94,
+        "p50_us": 2572.7,
+        "p95_us": 3892.1,
+        "p99_us": 4906.2
+      }
+    },
+    {
+      "schema": "bizic_native_ipa",
+      "trial": 3,
+      "keys": {
+        "count": 597,
+        "p50_us": 2206.1,
+        "p95_us": 4142.1,
+        "p99_us": 4732.7
+      },
+      "commits": {
+        "count": 94,
+        "p50_us": 2559.5,
+        "p95_us": 4070.4,
+        "p99_us": 5052.4
+      }
+    },
+    {
+      "schema": "bizic_ipa",
+      "trial": 1,
+      "keys": {
+        "count": 597,
+        "p50_us": 2356.2,
+        "p95_us": 4431.8,
+        "p99_us": 5161.9
+      },
+      "commits": {
+        "count": 94,
+        "p50_us": 2551.9,
+        "p95_us": 3895.2,
+        "p99_us": 5772.9
+      }
+    },
+    {
+      "schema": "bizic_ipa",
+      "trial": 2,
+      "keys": {
+        "count": 597,
+        "p50_us": 2306.9,
+        "p95_us": 4520.4,
+        "p99_us": 5041
+      },
+      "commits": {
+        "count": 94,
+        "p50_us": 2518.9,
+        "p95_us": 4028.5,
+        "p99_us": 5737.5
+      }
+    },
+    {
+      "schema": "bizic_ipa",
+      "trial": 3,
+      "keys": {
+        "count": 597,
+        "p50_us": 2321.6,
+        "p95_us": 4393.4,
+        "p99_us": 5094
+      },
+      "commits": {
+        "count": 94,
+        "p50_us": 2469.2,
+        "p95_us": 4107.4,
+        "p99_us": 4921.1
+      }
+    }
+  ]
+}
