@@ -53,7 +53,7 @@ function openSessionKeyboard(data) {
     if(!session.reset(history))return [];
     return session.query(input,{mode,output:style===1?'marked':'ye',intent,handwritten,chineseInput})
       .map(c=>({
-        form:c.text,meaning:c.meaning,short:c.shortMeaning+(c.composed?' · 组合':''),
+        form:c.text,meaning:c.meaning,short:c.shortMeaning+(c.composed?'‹组›':''),
         ids:c.lexemeIds,sound:c.lastSyllable,hanSenseId:c.hanSenseId,kind:c.kind,
         syllable:c.syllableOnly,loan:c.plainHanLoan,length:c.consumed,
         ranges:c.joinedHanRanges,sessionChoice:c

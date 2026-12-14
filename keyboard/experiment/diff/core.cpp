@@ -80,7 +80,7 @@ int main(int argc, char** argv) {
                     if (replay.menu.size() == 6) break;
                     auto label = c.shortMeaning;
 #ifndef LEGACY
-                    if (c.composed) label += " · 组合";
+                    if (c.composed) label += "‹组›";
                     if (c.source == "completion") label = "↗ " + label;
 #endif
                     replay.menu.emplace_back(c.text, label);

@@ -46,9 +46,9 @@ bash keyboard/tools/web-demo/build-session.sh
 node keyboard/tools/web-demo/test-session-browser.cjs build/bizic-session/ov.png
 ```
 
-打开本地静态服务器的 `/keyboard/`，根目录选 `build/bizic-session`。该副本只有一份词库和一个 WASM 实例。试输 `chirou`，点选带「组合」的候选，再试 `chidongxi`。浏览器测试同时检查提交后的有序词条 ID。开发副本的查词和汉语反查经会话调用，网页继续负责菜单排序、学习存储、编辑历史和已提交词干的后缀菜单。主站及离线 HTML 的常规构建仍调用原接口。回退时直接使用原站点或常规构建产物。
+打开本地静态服务器的 `/keyboard/`，根目录选 `build/bizic-session`。该副本只有一份词库和一个 WASM 实例。试输 `chirou`，点选「吃肉‹组›」对应的 `sǐ gá`，再试 `chidongxi`。候选栏用「‹组›」标出自动组合，词典整词保持原样。浏览器测试同时检查内部组合标记和提交后的有序词条 ID。开发副本的查词和汉语反查经会话调用，网页继续负责菜单排序、学习存储、编辑历史和已提交词干的后缀菜单。主站及离线 HTML 的常规构建仍调用原接口。回退时直接使用原站点或常规构建产物。
 
-![Chromium 中输入 chirou，候选带有「吃肉 · 组合」标签](session-ov.png)
+![Chromium 中输入 chirou，候选 sǐ gá 上方显示「吃肉‹组›」](session-ov.png)
 
 直接试验 IPA、后缀链、手写范围或会话内学习时，调用开发副本的 `core.openSession()`，可传入 `ipa-completions.tsv` 文本启用分方言 IPA 补全。每个编辑上下文使用自己的会话。提交时传入同一次查询返回的原候选对象。重新查询、重置、修改个人词组或成功提交后，旧菜单失效。
 

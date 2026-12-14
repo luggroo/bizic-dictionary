@@ -37,12 +37,12 @@ void interactions(RimeSessionId s) {
     auto first = selected(s);
     assert(first->choice.lexemeIds == "w2059 w1754");
     assert(first->choice.composed && first->choice.history.empty());
-    assert(first->comment() == " 买肉 · 组合");
+    assert(first->comment() == " 买肉‹组›");
     assert(first->start() == 0 && first->end() == 6 && first->choice.consumed == 6);
     assert(api->highlight_candidate(s, 1));
     auto second = selected(s);
     assert(second->choice.lexemeIds == "w2059 w1411");
-    assert(second->comment() == " 卖肉 · 组合");
+    assert(second->comment() == " 卖肉‹组›");
     assert(api->select_candidate(s, 1));
     assert(committed(s) == "sǐ lǔ");
 

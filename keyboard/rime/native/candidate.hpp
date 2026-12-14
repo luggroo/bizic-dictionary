@@ -15,7 +15,7 @@ public:
     const std::string& text() const override { return choice.text; }
     std::string comment() const override {
         std::string label = choice.shortMeaning;
-        if (choice.composed) label += " · 组合";
+        if (choice.composed) label += "‹组›";
         if (choice.source == "completion") label = "↗ " + label;
         return label.empty() ? label : " " + label;
     }

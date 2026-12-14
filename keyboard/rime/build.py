@@ -97,7 +97,7 @@ print("OV by origin", Counter(p.source for p in projection))
 for phrase in projection:
     label = phrase.label
     if phrase.source == "composed":
-        label += " · 组合"
+        label += "‹组›"
     rec = (
         render(phrase, records, 1),
         render(phrase, records, 11),

@@ -26,18 +26,18 @@ chifan|zǐ gá|吃饭|zǐyě
 hecha|ácèhǔ|喝茶
 hejiu|ré hǔ|喝酒
 chidongxi|yě gá|吃东西
-chirou|sǐ gá|吃肉 · 组合
-chiyu|sóng gá|吃鱼 · 组合
+chirou|sǐ gá|吃肉‹组›
+chiyu|sóng gá|吃鱼‹组›
 chizhurou|zīsǐgá|zīsǐyě
 heshui|cěhǔ|喝水|河水
 herou|herou
-mairou|sǐ pū|买肉 · 组合|卖肉 · 组合
+mairou|sǐ pū|买肉‹组›|卖肉‹组›
 maiyu|sónglǔ|卖鱼
 maiji|rǎlǔ|卖鸡
 maima|mápū|买马
-kandianshi|diánsí bà|看电视 · 组合
-kandianying|diányīn bà|看电影 · 组合
-xiexin|xín á|写信 · 组合
+kandianshi|diánsí bà|看电视‹组›
+kandianying|diányīn bà|看电影‹组›
+xiexin|xín á|写信‹组›
 gaf-|gá-liao|过了|快要
 gahu|gá-hu|快要
 galie|gá-lie|了
@@ -58,7 +58,7 @@ add(
     """
 ngaf|ngaf|我
 chidongxi|yer gaf|吃东西
-chirou|sir gaf|吃肉 · 组合
+chirou|sir gaf|吃肉‹组›
 chi|gaf|吃
 gaf-lie2|gaf-lier
 ga-hu|gaf-hux|gaf-hur
@@ -70,7 +70,7 @@ add(
     """
 ngaf|ŋa²⁴|我
 chidongxi|jɤ²¹ ka²⁴|吃东西
-chirou|sɿ²¹ ka²⁴|吃肉 · 组合
+chirou|sɿ²¹ ka²⁴|吃肉‹组›
 gaf|ka²⁴|吃
 chi|ka²⁴|吃
 chifan|tsɿ²¹ ka²⁴|吃饭
@@ -118,8 +118,9 @@ for (m, k, expected, comments), line in zip(
     cases, result.stdout.splitlines(), strict=True
 ):
     before, actual = line.rsplit("\t=", 1)
+    assert " · 组合" not in before, before
     if k in ("maiyu", "maiji", "maima", "chizhurou", "chifan", "hecha", "chidongxi"):
-        assert "组合" not in before and "↗" not in before, before
+        assert "‹组›" not in before and "↗" not in before, before
     if k in (
         "chidongxi",
         "hecha",

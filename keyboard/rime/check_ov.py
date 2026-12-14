@@ -5,11 +5,16 @@ from collections import defaultdict
 from pathlib import Path
 
 folder = Path(sys.argv[1])
-expected = defaultdict(set)
+targets = defaultdict(set)
 for row in (folder / "ov.tsv").read_text().splitlines():
     key, gloss, word, source, ids = row.split("\t")
-    expected[key].add((word, gloss))
+    targets[key].add((word, gloss, source))
 for engine in ("core", "rime"):
+    expected = {
+        key: {(word, gloss + ("‹组›" if engine == "rime" and source == "composed" else ""))
+              for word, gloss, source in rows}
+        for key, rows in targets.items()
+    }
     first = 0
     tested = set()
     for row in (folder / engine).read_text().splitlines():
@@ -20,7 +25,7 @@ for engine in ("core", "rime"):
             if "|" not in field:
                 continue
             word, gloss, *_ = field.split("|")
-            candidates.append((word, gloss.strip().removesuffix(" · 组合")))
+            candidates.append((word, gloss.strip()))
         missing = expected[key].difference(candidates)
         if missing:
             raise AssertionError((engine, key, missing))

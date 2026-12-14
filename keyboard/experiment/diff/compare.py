@@ -77,7 +77,7 @@ def read_traces(folder, engine, tests):
         ranks = []
         for text, gloss in case.targets:
             rank = next((i for i, (t, g) in enumerate(menu, 1)
-                         if t == text and (not gloss or g.removesuffix(" · 组合") == gloss)), 0)
+                         if t == text and (not gloss or g.removesuffix("‹组›") == gloss)), 0)
             ranks.append(rank)
         trace = {"commit": commit, "menu": menu}
         if case.targets:

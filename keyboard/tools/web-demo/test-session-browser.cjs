@@ -24,15 +24,21 @@ const root = path.resolve(__dirname, '../../../build/bizic-session/keyboard');
     await draft.fill('chirou');
     const card = page.locator('#candidates .word').filter({hasText:'sǐ gá'}).first();
     await card.waitFor();
-    assert.match(await card.innerText(), /吃肉.*组合/);
-    assert(!/w2059|w684/.test(await card.innerText()));
+    assert.equal(await card.locator('small').innerText(), '吃肉‹组›');
+    assert.doesNotMatch(await card.innerText(), /组合|w2059|w684/);
     if (process.argv[2]) await page.screenshot({path:process.argv[2]});
     await card.click();
     assert.equal(await page.evaluate(() => output.value), 'sǐ gá');
     assert.equal(await page.evaluate(() => editorContext().ids.split(' ').slice(-2).join(' ')), 'w2059 w684');
     await draft.fill('chidongxi');
-    await page.locator('#candidates .word').filter({hasText:'yě gá'}).first().click();
+    const whole = page.locator('#candidates .word').filter({hasText:'yě gá'}).first();
+    assert.doesNotMatch(await whole.locator('small').innerText(), /‹组›/);
+    await whole.click();
     assert.equal(await page.evaluate(() => editorContext().ids.split(' ').at(-1)), 'han-tujia-85-f8914bb80cee28');
+    assert.deepEqual(await page.evaluate(() => {
+      const row = core.reverseChinese('chirou', 0, 1, '', false).find(c => c.ids === 'w2059 w684');
+      return [row.short, row.sessionChoice.shortMeaning, row.sessionChoice.composed, row.sessionChoice.lexemeIds];
+    }), ['吃肉‹组›', '吃肉', true, 'w2059 w684']);
     assert.deepEqual(errors, []);
     console.log('PASS: Chromium commit of generated and dictionary OV choices with exact source IDs');
   } finally {

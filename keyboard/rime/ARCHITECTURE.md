@@ -5,7 +5,7 @@
 ## 建议采用的结构
 
 1. 由 keyboard/tools/data/ov-frames.tsv 维护词条 ID、汉义、读音及允许的宾语类别。词形从现有北部词表读取。ov_phrases.py 在构建期依照整词记录、检索别名、类别组合生成候选。同一输入下的买卖若有已收录的宾动整词，优先只保留已收录的动宾义。没有整词时按汉义各生成一项。原有同音词继续能选。
-2. Rime 构建器把结果写入 Lua 索引，现场只需查表、处理按键和输出。组合显示「组合」，原词典没有新增义项。Android 和网页可接同一份规则输出。ov_preview.py 在隔离目录向 words.tsv 添加 kind=phrase，并附加 gloss-pinyin.tsv 检索键。现有 C++ Lexicon::reverseChinese 可以直接加载，适合验证候选覆盖。
+2. Rime 构建器把结果写入 Lua 索引，现场只需查表、处理按键和输出。生成组合在简释后显示「‹组›」，原词典没有新增义项。Android 和网页可接同一份规则输出。ov_preview.py 在隔离目录向 words.tsv 添加 kind=phrase，并附加 gloss-pinyin.tsv 检索键。现有 C++ Lexicon::reverseChinese 可以直接加载，适合验证候选覆盖。
 3. 正式接入时把生成步骤放在 prepare_keyboard_assets.py 和网页构建分支共同调用的位置，先在基础词表过滤后编译，再随版本化离线包一起发布。不要重复写回词典。需要把来源类型与排序同时传到 Android 和网页，避免组合看起来像词典原文。短语 ID 的预览方案无法把两次选择分别写入历史，正式实现可让 ReverseMatch.words 保存宾、动两个 ID，复用 joined() 和最后一个词的后缀判断。需另测后缀、汉字模式、标调、撤销、模糊音与个人学习。
 4. 后续将 Java 的 VerbEndings 与 site/keyboard/verb-endings.js 的规则表、拼写及 IPA 键码提取到统一数据文件，再分别生成两端及 Lua 的表。当前 build.py 仍读取 JS 字面量，网页重构时可能失效。Android 屏幕键盘、滑动选调、手写、光标和权限管理留在 Java。Rime 处理实体键盘和候选菜单。
 
