@@ -89,9 +89,9 @@
     "tools/data/ipa/handwriting-tones.tsv": "93b9d119567316cb5d24cf88023b5c73cc32dfd1000d8307b41d722cba6e204f",
     "rime/build.py": "db59704adb64adea0cf477f66783a7040b2fb5a1856941bdb30aa3648d4bd32f",
     "rime/check_ipa.py": "bddd19e57d7b844c76e5bc7f82e0c6af65c4828479cb75082f8bd82082908847",
-    "rime/bizic_lookup.lua": "068eb49d0cd3f17e0a2546248d079f71a486b680dcfa5984b10898964d548b46",
+    "rime/bizic_lookup.lua": "6446e59df67e4c094b8d533204ba9c91e5afbc2185a5ac4ba4c02433164b7490",
     "rime/bizic_direct.lua": "bdd11c31bb26e2fe167901349c85d9185c5a49da672ca08938c1bdffe11a497a",
-    "rime/schemas.py": "0e5336dcd68c7df98a6fcb202490bd6358397733389b8f968df3d436b034cce0"
+    "rime/schemas.py": "c9f8b6532e44adbc32c7b01dc038fcb0d521b50ca9f078829fd91cede584fc69"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
