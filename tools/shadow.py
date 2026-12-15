@@ -38,7 +38,30 @@ def emit_word(w, put, relations, examples):
     for att in w['attestations']:
         put('provenance', entry + '/' + att['id'], entryId=entry, attestationId=att['id'],
             sourceId=att.get('source'), witness=att)
-    for system, readings in w.get('notations', {}).items():
+    # A source may record pronunciation with Chinese characters only.
+    # Never detect this from the script of a gloss, or from other witnesses.
+    readings_by_system = w.get('notations', {})
+    covered = {aid for r in readings_by_system.get('han-phonetic', [])
+               if r.get('method') == 'source' for aid in r.get('attestationIds', [])}
+    for att in w['attestations']:
+        if att.get('scheme') != 'han-phonetic':
+            continue
+        text = att.get('term')
+        if not isinstance(text, str) or not text.strip() or not att.get('source'):
+            raise ValueError(f'Incomplete Han phonetic witness {att["id"]}')
+        if att['id'] in covered:
+            if not any(r.get('text') == text and r.get('method') == 'source'
+                       and att['id'] in r.get('attestationIds', [])
+                       for r in readings_by_system['han-phonetic']):
+                raise ValueError(f'Conflicting transcription for {att["id"]}')
+            continue
+        reading = {'text': text, 'method': 'source', 'attestationIds': [att['id']]}
+        for field in ('dialect', 'location', 'point', 'profile'):
+            if field in att:
+                reading[field] = att[field]
+        put('forms', f"{entry}/han-phonetic/witness/{att['id']}", entryId=entry,
+            notation='han-phonetic', reading=reading)
+    for system, readings in readings_by_system.items():
         for i, reading in enumerate(readings):
             put('forms', f'{entry}/{system}/{i}', entryId=entry, notation=system, reading=reading)
     for i, sense in enumerate(w.get('senses', [])):
