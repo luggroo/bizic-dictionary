@@ -57,7 +57,7 @@ def build(write):
     rime = ROOT / "keyboard/rime"
     replace(rime / "macos/resources/conclusion.html", r'(<b>ngaf</b> 可得 )[^。]+(。)', table["ngaf"])
     guide = rime / "README.md"
-    replace(guide, r'(\|毕兹语（音标）\|毕兹语（音标）\+汉查土\|)[^|]+(\|)', table["ngaf"])
+    replace(guide, r'(\|毕兹语·音标\|毕兹语·音标·汉查土\|)[^|]+(\|)', table["ngaf"])
     replace(guide, r'(\|音标\|ngaf\|)[^|]+(\|我\|)', table["ngaf"])
     replace(guide, r'(\|音标\|bav\|)[^|]+(\|看\|)', table["bav"])
     replace(guide, r'(音标按龙山默认值 )\d+( 显示升调)', PROFILE["tones"]["f"][0])

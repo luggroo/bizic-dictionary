@@ -16,7 +16,7 @@ def write_schemas(out, native=False):
     for suffix, title in variants + [("_ipa", "IPA 直打")]:
         direct = suffix == "_ipa"
         reverse = not direct and not suffix.endswith("_spell")
-        name = f"毕兹语（{title}）" + ("+汉查土" if reverse else "")
+        name = f"毕兹语·{title}" + ("·汉查土" if reverse else "")
         mode = ("bizic_native" if native else "bizic") + suffix
         modes.append(mode)
         if native:

@@ -367,9 +367,9 @@ def check_output_pairs(command):
     names = dict(row.split("\t", 1) for row in result.stdout.splitlines())
     prefix = "bizic_native" if "bizic_native" in names else "bizic"
     for suffix, title in [("", "调号"), ("_ye", "叶式"), ("_phone", "音标")]:
-        assert names[prefix + suffix] == f"毕兹语（{title}）+汉查土", names
-        assert names[prefix + suffix + "_spell"] == f"毕兹语（{title}）", names
-    assert names[prefix + "_ipa"] == "毕兹语（IPA 直打）", names
+        assert names[prefix + suffix] == f"毕兹语·{title}·汉查土", names
+        assert names[prefix + suffix + "_spell"] == f"毕兹语·{title}", names
+    assert names[prefix + "_ipa"] == "毕兹语·IPA 直打", names
     print("Deployed schemas:", list(names.values()))
     queries = []
     for mode in outputs:

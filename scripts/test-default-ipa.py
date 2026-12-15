@@ -110,7 +110,7 @@ assert.equal(table.longshan['bà'], 'pa⁵⁴');
             assert "ngaf|ngá|ɴa⁴⁵|我|".encode() in z.read("lua/bizic_idx_n.lua")
             assert '["ng"]="ŋ"'.encode() in z.read("lua/bizic_codes.lua")
             guide = z.read("Bizic-README.md").decode()
-            assert "|毕兹语（音标）|毕兹语（音标）+汉查土|ɴa⁴⁵|" in guide
+            assert "|毕兹语·音标|毕兹语·音标·汉查土|ɴa⁴⁵|" in guide
             assert "|音标|ngaf|ɴa⁴⁵|我|" in guide
             assert "|音标|bav|pa⁵⁴|看|" in guide
             assert "bav|bà|pa⁵⁴|看|".encode() in z.read("lua/bizic_idx_b.lua")
