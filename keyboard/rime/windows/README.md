@@ -1,4 +1,14 @@
-# Windows 独立集成测试
+# Windows 离线安装包
+
+使用 [Windows 测试工作流](https://github.com/luggroo/bizic-dictionary/actions/workflows/windows-rime.yml) 生成的 `Bizic-Weasel-Setup.exe`，适用于安装了 .NET Framework 4.7.2 或更高版本的 Windows 10/11 x64。测试包未正式签名。核对来源和校验值，在普通用户会话中启动。如系统策略阻止运行，请保留系统保护。
+
+首次安装会打开内置的官方小狼毫 0.17.4 安装程序。完成官方向导后，毕兹语安装器继续添加七个标准 Lua 方案并调用小狼毫重新部署。若已有小狼毫，则保留当前版本，只更新当前用户的方案。需要支持 librime-lua。不会替换现有客户端的 DLL。旧版或配置不完整时请先确认其兼容性。按 Win + 空格切到小狼毫，按 F4，选择「毕兹语·调号·汉查土」。[方案示例](../README.md)。
+
+备份在 `%LOCALAPPDATA%\Bizic\Backups`。变更或部署失败时尝试恢复此次写入的文件。小狼毫独立安装，方案失败不会卸载它。配置有冲突或是链接时停止，避免静默覆盖。手工撤回方法、来源和许可见[随包说明](setup/Windows.txt)。
+
+在 Windows x64 仓库根目录用 Python 3.10+ 和 Node.js 18+ 执行 `python -B -X utf8 keyboard/rime/windows/setup/build.py setup`。构建时校验官方安装程序和 YamlDotNet 包的 SHA-256，用系统 .NET 编译器嵌入原包、解析库和从同一份词表生成的 Desktop ZIP。生成的 EXE 可独立离线使用。只交付 `Bizic-Weasel-Setup.exe`。`Check.exe` 用临时目录测试合并、备份和回滚。仅一次性托管 Windows CI 在无既有安装的环境中运行实际安装测试。
+
+## Windows 原生插件独立集成测试
 
 仅用于开发验证。不要把测试 DLL 复制进小狼毫、系统目录或正在使用的 Rime 资料目录。没有安装程序，不需要管理员权限，不改注册表、输入法设置或安全策略。
 
