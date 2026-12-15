@@ -13,7 +13,7 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources
+from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources, source_files
 
 
 def digest(data):
@@ -286,10 +286,10 @@ def main():
     archive = options.archive.resolve()
     archive.parent.mkdir(parents=True, exist_ok=True)
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
-    inputs = subprocess.check_output(['git', 'ls-files', '-z', 'site', 'offline', 'scripts',
-                                      'keyboard/tools', 'keyboard/artwork/learning-brand'], cwd=REPO)
+    inputs = source_files('site', 'offline', 'scripts', 'keyboard/tools', 'keyboard/artwork/learning-brand')
     digest_inputs = hashlib.sha256()
-    for relative in sorted(filter(None, inputs.split(b'\0'))):
+    for name in inputs:
+        relative = name.encode()
         digest_inputs.update(relative + b'\0')
         digest_inputs.update(hashlib.sha256((REPO / relative.decode()).read_bytes()).digest())
     with tempfile.TemporaryDirectory(dir=archive.parent) as scratch:

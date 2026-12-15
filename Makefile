@@ -52,3 +52,9 @@ check-sync: data offline
 	cmp build/northern-words.tsv keyboard/shared/bundle/Assets/northern-words.tsv
 	python3 keyboard/tools/import_syllable_bigrams.py build/data --output build/syllable_bigrams.tsv
 	cmp build/syllable_bigrams.tsv keyboard/shared/bundle/Assets/syllable_bigrams.tsv
+
+.PHONY: inputs
+inputs:
+	python3 tools/pinned.py
+
+data offline web android test default-ipa: | inputs

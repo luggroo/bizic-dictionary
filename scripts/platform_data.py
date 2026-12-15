@@ -1,5 +1,6 @@
 """Prepare the reviewed Pages data in an independent output tree."""
 import gzip
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -14,11 +15,20 @@ def run(*args):
     subprocess.run(args, cwd=REPO, check=True)
 
 
+def source_files(*folders):
+    tracked = subprocess.check_output(['git', 'ls-files', '-z', *folders], cwd=REPO)
+    names = set(filter(None, tracked.decode().split(chr(0))))
+    lock = json.loads((REPO / 'inputs.lock.json').read_text(encoding='utf8'))
+    extras = [name for group in lock['inputs'] for name in group['files']]
+    extras.extend(lock['views'])
+    extras.extend(lock['pdfJson'])
+    prefixes = tuple(folder + '/' for folder in folders)
+    names.update(name for name in extras if name.startswith(prefixes))
+    return sorted(names)
+
+
 def stage_sources(root):
-    # A working checkout can also contain the generated multi-thousand-page SEO tree.
-    # Start from tracked Pages inputs, not from the contents of a previous build.
-    names = subprocess.check_output(['git', 'ls-files', '-z', 'site'], cwd=REPO).decode().split('\0')
-    for name in filter(None, names):
+    for name in source_files('site'):
         source = REPO / name
         destination = root / source.relative_to(SITE)
         destination.parent.mkdir(parents=True, exist_ok=True)
