@@ -32,6 +32,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   offline-installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flags: ''
+            exe: Bizic-Weasel-Setup.exe
+            screenshots: weasel-setup-screenshots
+          - flags: '--custom-ipa'
+            exe: Bizic-Weasel-Custom-IPA-Setup.exe
+            screenshots: weasel-custom-ipa-screenshots
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -39,24 +49,24 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the offline Windows installer and exercise profile rollback
-        run: python -B -X utf8 keyboard/rime/windows/setup/build.py setup
+        run: python -B -X utf8 keyboard/rime/windows/setup/build.py setup ${{ matrix.flags }}
       - name: Install on a fresh hosted VM and type through the installed Weasel client
         working-directory: setup
         run: |
           python -m pip install --only-binary=:all: Pillow==12.1.1
           if ($LASTEXITCODE) { throw 'Pillow failed to install' }
-          python -B -X utf8 ../keyboard/rime/windows/setup/installed.py
+          python -B -X utf8 ../keyboard/rime/windows/setup/installed.py ${{ matrix.flags }}
       - name: Keep only the self-contained test installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: setup/Bizic-Weasel-Setup.exe
+          path: setup/${{ matrix.exe }}
           archive: false
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: weasel-setup-screenshots
+          name: ${{ matrix.screenshots }}
           path: setup/*.png
           if-no-files-found: ignore
           retention-days: 7

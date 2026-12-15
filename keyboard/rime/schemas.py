@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from language_rules import physical_alphabet
 
 
-def write_schemas(out, native=False):
+def write_schemas(out, native=False, *, codes=None):
     modes = []
     outputs = [("", "调号"), ("_ye", "叶式"), ("_phone", "音标")]
     # Keep the original IDs for reverse lookup and the default selection.
@@ -23,7 +23,7 @@ def write_schemas(out, native=False):
             translator = "bizic_translator"
         else:
             translator = "lua_translator@*" + ("bizic_direct" if direct else "bizic_lookup")
-        initials, alphabet = physical_alphabet(direct)
+        initials, alphabet = physical_alphabet(direct, codes)
         # The digits are tones in direct IPA, not candidate labels.
         menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
         if reverse:

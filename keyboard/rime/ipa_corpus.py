@@ -22,7 +22,7 @@ REVERSE.update(zip(IPA["digits"], "12345", strict=True))
 SYMBOLS = sorted(REVERSE, key=len, reverse=True)
 
 
-def encode(phone):
+def encode(phone, *, explicit_h=False):
     # Prefer natural runs ("nga35"). Only insert a boundary when another
     # shortcut would otherwise swallow part of the next token ("n|g").
     tokens = []
@@ -33,8 +33,12 @@ def encode(phone):
             at += 1
             continue
         for symbol in SYMBOLS:
+            # In the personal package an aspirated phone is two tokens.
+            # The target IPA remains verbatim, including its superscript.
+            if explicit_h and len(symbol) > 1 and symbol.endswith("ʰ"):
+                continue
             if phone.startswith(symbol, at):
-                tokens.append(REVERSE[symbol])
+                tokens.append("H" if explicit_h and symbol == "ʰ" else REVERSE[symbol])
                 at += len(symbol)
                 break
         else:
@@ -50,7 +54,7 @@ def encode(phone):
     return keys, None
 
 
-def targets():
+def targets(*, explicit_h=False):
     seen = {}
     stats = {m: Counter() for m in "123"}
     omitted = Counter()
@@ -63,7 +67,7 @@ def targets():
         if " " in phone or "-" in phone:
             stats[mask]["boundary"] += 1
             continue
-        keys, missing = encode(normalized)
+        keys, missing = encode(normalized, explicit_h=explicit_h)
         if missing:
             stats[mask]["unsupported"] += 1
             omitted[missing] += 1
@@ -95,7 +99,7 @@ def corrected(keys):
     return "".join(wrong(i, c) + "<" + c for i, c in enumerate(keys))
 
 
-def phrases():
+def phrases(*, explicit_h=False):
     """Keep word boundaries, including the leading hyphen of a suffix."""
     north_south = Counter()
     missing = Counter()
@@ -114,7 +118,7 @@ def phrases():
             if part in ("-", " "):
                 tokens.append(part)
                 continue
-            keys, unknown = encode(part)
+            keys, unknown = encode(part, explicit_h=explicit_h)
             if unknown:
                 missing[unknown] += 1
                 break
@@ -143,8 +147,8 @@ def replay(probe, check_stderr, keys):
     return commits
 
 
-def check(probe, check_stderr=None):
-    rows = targets()
+def check(probe, check_stderr=None, *, explicit_h=False):
+    rows = targets(explicit_h=explicit_h)
     for label, traces in (("corpus", rows), ("retype", {corrected(k): v for k, v in rows.items()})):
         if len(traces) != len(rows):
             raise AssertionError("IPA edit trace collision")
@@ -155,7 +159,7 @@ def check(probe, check_stderr=None):
 
     # Each segment is a separate librime commit. The Windows editor test
     # additionally sends the delimiters through a live input context.
-    segmented = phrases()
+    segmented = phrases(explicit_h=explicit_h)
     parts = [k for seq, _ in segmented for k in seq if k not in ("-", " ")]
     output = iter(replay(probe, check_stderr, parts))
     for seq, expected in segmented:

@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ipa_corpus import phrases
 
 
-def test(client, schema, shot):
+def test(client, schema, shot, *, custom_ipa=False):
     if (os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted" or
             os.environ.get("GITHUB_ACTIONS") != "true" or ct.sizeof(ct.c_void_p) != 8):
         raise RuntimeError("Requires a disposable x64 GitHub host")
@@ -82,7 +82,11 @@ def test(client, schema, shot):
             raise RuntimeError(f"Weasel rejected {key!r}")
         return elapsed
 
-    cases = typing_cases(schema)
+    if custom_ipa and schema not in ("bizic", "bizic_spell"):
+        from test_custom_ipa import vectors
+        cases = vectors(schema)
+    else:
+        cases = typing_cases(schema)
     if not module.ImeSelect(imc, True):
         raise RuntimeError("ImeSelect failed")
     try:
@@ -133,7 +137,7 @@ def test(client, schema, shot):
             # Replace each prior line and leave the caret alone between
             # segments. Only the IME can commit phonetic text. Forward an
             # unconsumed Space or hyphen to normal Windows key translation.
-            segmented = phrases()
+            segmented = phrases(explicit_h=custom_ipa)
             commits = keys = boundaries = 0
             for seq, expected in segmented:
                 ui.SendMessageW(hwnd, 0xB1, 0, -1)
@@ -166,7 +170,7 @@ def test(client, schema, shot):
                   keys, "keys,", commits, "commits,", boundaries, "boundaries", flush=True)
             # The following positions count UTF-16 units including combining
             # marks. Seed the field only through the official input client.
-            compose("tjha55nga24<5", "tɕʰa⁵⁵ŋa²⁵")
+            compose("tjHa55nga24<5" if custom_ipa else "tjha55nga24<5", "tɕʰa⁵⁵ŋa²⁵")
             compose("m:35", "tɕʰa⁵⁵m̩³⁵ŋa²⁵", 6, 6)
             compose("ng:55", "tɕʰa⁵⁵ŋ̍⁵⁵ŋa²⁵", 6, 10)
             start, end = wt.DWORD(), wt.DWORD()
@@ -174,6 +178,8 @@ def test(client, schema, shot):
             if (start.value, end.value) != (10, 10):
                 raise AssertionError(("post-commit caret", start.value, end.value))
             print(schema, "Win32 EDIT insertion, replacement and caret passed", flush=True)
+            if custom_ipa:
+                compose("tjha55tjHa55", "tɕha⁵⁵tɕʰa⁵⁵")
         # Capture only our opaque client area. The non-client shadow can
         # expose fragments of unrelated windows behind the editor.
         rect, origin = wt.RECT(), wt.POINT()
@@ -192,4 +198,5 @@ def test(client, schema, shot):
 
 
 if __name__ == "__main__":
-    sys.exit(test(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
+    sys.exit(test(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]),
+                  custom_ipa=sys.argv[4:] == ["--custom-ipa"]))

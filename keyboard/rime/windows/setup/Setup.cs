@@ -161,13 +161,16 @@ namespace Bizic {
             title.SetBounds(28, 22, 490, 43);
             title.Font = new Font(Font.FontFamily, 17, FontStyle.Bold);
             title.ForeColor = Color.FromArgb(21, 86, 86);
-            title.Text = "毕兹语输入法";
+            title.Text = VersionInfo.CustomIPA ? "毕兹语输入法 · 个人音标版" : "毕兹语输入法";
             existing = Client.Find();
             details.SetBounds(30, 76, 485, 142);
             details.Text = (existing == null
                 ? "包含官方小狼毫 0.17.4。请先完成小狼毫安装向导，随后将自动添加毕兹语方案。"
                 : "已检测到小狼毫。将保留现有版本，只为当前用户添加毕兹语方案。")
-                + "\n\n调号、叶式和音标各有两种方案，可选择是否开启汉查土。另含 IPA 直打。\n\n安装前会备份需要更新的方案文件。";
+                + (VersionInfo.CustomIPA
+                    ? "\n\n将更新同名方案。两种音标方案使用个人写法。IPA 直打用 h 输入普通 h，用大写 H 输入上标 ʰ。"
+                    : "\n\n调号、叶式和音标各有两种方案，可选择是否开启汉查土。另含 IPA 直打。")
+                + "\n\n安装前会备份需要更新的方案文件。";
             status.SetBounds(30, 222, 482, 44);
             status.Text = "用户目录  " + Client.UserDirectory();
             status.AutoEllipsis = true;

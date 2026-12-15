@@ -24,7 +24,7 @@
     "shared/src/language_rules.hpp": "054e26d97ce720beb16a97da1f556016bd5e5f79832c208bc91dc6e1298d763a",
     "shared/src/language_rules_data.hpp": "1d31808a9192080272165c8d992db9ad29a7d2028077bb72af16395903b26023",
     "tools/generate_language_rules.py": "087afc05e8abcd5e989df58bfe09618fde9daa3cd7c55ee6765fb6fe54e167c2",
-    "tools/language_rules.py": "fa70813fdfbd02d6f037d541fd2bc761dea4bec41a14718693c75e704d21b1c3",
+    "tools/language_rules.py": "25cb708c40a678a9c833b046d500135b1383bdbe7fada9b7ba30ef72c19cafc7",
     "tools/data/language-rules.json": "576396b35f980489da081b6c73d9db0d8619caf13b18cd59730f55b219ba38f7",
     "tools/generate_session_index.py": "802aaf929d6f266783ffef76bddcf46b04ca7d0ecbe6e696f4e04d20a37d7da9",
     "tools/session_glosses.py": "f68da074d1b94adaca0646aa1c5e08ebd47f94c9dd45c4c6e49bf2c7e50d85a5",
@@ -87,11 +87,12 @@
     "tools/data/ipa/ipa-completions.tsv": "638f4d7974d6b6c88044340ea161f6473d98ab7fba9a2af587d6cb5981896df1",
     "tools/data/ipa/handwriting-ipa.tsv": "ce1f5cfb46194e395f557b103e71f30c7c0a62fcf25281328fe9bb0b68834136",
     "tools/data/ipa/handwriting-tones.tsv": "93b9d119567316cb5d24cf88023b5c73cc32dfd1000d8307b41d722cba6e204f",
-    "rime/build.py": "34d497d9bf5b961fcb6ec3b6d75734861d85813849b04ffff7f78ca0f13f16c0",
-    "rime/check_ipa.py": "bddd19e57d7b844c76e5bc7f82e0c6af65c4828479cb75082f8bd82082908847",
+    "rime/build.py": "522b1e4cb3ab3ca47ced2ce6031b2d62190e1727efe36a2c83a375b250434073",
+    "rime/check_ipa.py": "a6d14464643fd023a6404cea9e8c2fcad10e4e9762e6371cbe31363ca7cf57ef",
     "rime/bizic_lookup.lua": "ba32ed98c5bacbfe4fb0893957cb881a71afac1d3eed56877cff706668ca0b4f",
     "rime/bizic_direct.lua": "bdd11c31bb26e2fe167901349c85d9185c5a49da672ca08938c1bdffe11a497a",
-    "rime/schemas.py": "69dc8882f0a78cee7718750e65a9536177bb3f9123952f2bc78022b3bb06486c"
+    "rime/schemas.py": "c1437571762da8f49345e2b2822e58e8c8b7c6aeb6393ab927e21d61652c946b",
+    "rime/custom_ipa.py": "6ab14dc66ded0f4cb644c475a1e6f969ff2ce2502c14e14950eb14e398739b5f"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",

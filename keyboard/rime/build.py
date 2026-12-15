@@ -1,5 +1,6 @@
 """Build the standalone Rime files from the checked-out keyboard snapshot."""
 
+import argparse
 import json
 import os
 import re
@@ -9,16 +10,23 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from schemas import write_schemas
+import custom_ipa
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0, str(root / "keyboard/tools"))
 from check_ipa import check_generated_ipa
-from default_ipa import PROFILE, converter_rules
+from default_ipa import PITCH, PROFILE, converter_rules
 from ov_evidence import mandarin_readings
 from ov_phrases import compile_phrases, render
 from language_rules import IPA, SUFFIX, direct_menus, endings, shortcuts, trans
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--custom-ipa", action="store_true", help="use personal dictionary notation and explicit H")
+personal = parser.parse_args().custom_ipa
+if personal and PITCH != custom_ipa.PITCHES:
+    raise ValueError("The personal package requires x55, f35, r21, v53")
+display = custom_ipa.display if personal else lambda ipa: ipa
 assets = root / "keyboard/shared/bundle/Assets"
 app = root / "keyboard/app/src/main/assets"
 out = Path(os.environ.get("BIZIC_OUT", here / "dist"))
@@ -165,7 +173,7 @@ def encode(mixed, typed):
     # A reverse hit can mask a spelling or have different verb eligibility.
     def line(rec, flags):
         y, a, g, _, ids = rec
-        return "|".join([y, a, trans(y), g.replace("|", "/"), flags, ids])
+        return "|".join([y, a, display(trans(y)), g.replace("|", "/"), flags, ids])
 
     def status(rec):
         return "v" if rec[3] else "n"
@@ -199,22 +207,23 @@ def lua_table(obj):
 
 suffixes = {
     "ipa_separator": PROFILE["suffixSeparator"],
-    "rows": [row[:5] for row in endings()],
+    "rows": [(*row[:4], display(row[4])) for row in endings()],
     "nominal": dict.fromkeys(SUFFIX["nominal"], True),
     "terminal": dict.fromkeys(SUFFIX["terminal"], True),
     "special": {a+"-"+b: [g, sep] for a, b, g, sep in SUFFIX["special"]},
     "separators": SUFFIX["separators"],
     "prefixes": SUFFIX["modalPrefixes"],
 }
-keys = {"codes": shortcuts(), "vowels": IPA["vowels"], "menus": direct_menus()}
+codes = custom_ipa.explicit_aspiration(shortcuts()) if personal else shortcuts()
+keys = {"codes": codes, "vowels": IPA["vowels"], "menus": direct_menus(codes)}
 for module, values in (("endings", suffixes), ("codes", keys)):
     (lua / f"bizic_{module}.lua").write_text(
         "return " + lua_table(values) + "\n", encoding="utf-8"
     )
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
-check_generated_ipa(lua, converter_rules())
-modes = write_schemas(out)
+check_generated_ipa(lua, converter_rules(), display)
+modes = write_schemas(out, codes=codes)
 desktop = (here / "default.custom.yaml").read_text(encoding="utf8")
 if re.findall(r"- schema: (\w+)", desktop) != modes:
     raise ValueError("Desktop schema list differs from generated schemas")

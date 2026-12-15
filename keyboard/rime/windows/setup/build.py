@@ -31,18 +31,20 @@ def fetch(temp, cache, name, url, expected):
 def build(args, temp):
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    exe = out / NAME
+    exe = out / ("Bizic-Weasel-Custom-IPA-Setup.exe" if args.custom_ipa else NAME)
     project, version, expected = ARCHIVES[WEASEL]
     official = fetch(temp, args.cache, WEASEL,
                      f"https://github.com/rime/{project}/releases/download/{version}/{WEASEL}", expected)
     yaml = temp / "YamlDotNet.dll"
     with ZipFile(fetch(temp, args.cache, YAML, URL, YAML_HASH)) as z:
         yaml.write_bytes(z.read("lib/net47/YamlDotNet.dll"))
-    subprocess.run([sys.executable, "-B", "-X", "utf8", HERE.parents[1] / "package.py", temp], check=True)
+    subprocess.run([sys.executable, "-B", "-X", "utf8", HERE.parents[1] / "package.py", temp,
+                    *(["--custom-ipa"] if args.custom_ipa else [])], check=True)
     desktop, = temp.glob("Bizic-Desktop-*.zip")
     version_file = temp / "VersionInfo.cs"
     version_file.write_text(f'''namespace Bizic {{
     internal static class VersionInfo {{
+        internal const bool CustomIPA = {str(args.custom_ipa).lower()};
         internal const string Installer = "{WEASEL}";
         internal const string Weasel = "{expected}";
         internal const string Desktop = "{digest(desktop)}";
@@ -73,5 +75,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--cache", type=Path)
+    parser.add_argument("--custom-ipa", action="store_true")
     with TemporaryDirectory() as d:
         build(parser.parse_args(), Path(d))

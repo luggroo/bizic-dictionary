@@ -36,9 +36,14 @@ def check():
             time.sleep(.25)
         raise TimeoutError("Server did not exit")
 
+    schemes = ["bizic", "bizic_spell", "bizic_ipa"]
+    if sys.argv[1:] == ["--custom-ipa"]:
+        schemes.extend(["bizic_ye", "bizic_ye_spell", "bizic_phone", "bizic_phone_spell"])
+    elif sys.argv[1:]:
+        raise ValueError("Unknown profile")
     stop()
     try:
-        for scheme in ("bizic", "bizic_spell", "bizic_ipa"):
+        for scheme in schemes:
             settings.write_text(f"var:\n  previously_selected_schema: {scheme}\n", encoding="utf8")
             with subprocess.Popen([server], cwd=root) as proc:
                 try:
@@ -46,7 +51,7 @@ def check():
                     if proc.poll() is not None:
                         raise RuntimeError("Installed WeaselServer did not start")
                     subprocess.run([sys.executable, "-B", "-X", "utf8", HERE.parent / "imm.py",
-                                    client, scheme, scheme + "-edit.png"], timeout=180, check=True)
+                                    client, scheme, scheme + "-edit.png", *sys.argv[1:]], timeout=180, check=True)
                 finally:
                     stop()
     finally:

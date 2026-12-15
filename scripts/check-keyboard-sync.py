@@ -59,7 +59,7 @@ KEYBOARD_FILES = (
     'tools/handwriting_ipa.cjs', 'tools/import_handwriting_tones.py', 'tools/tag_ipa_completions.py',
     'tools/default_ipa.py', 'tools/data/ipa/ipa-completions.tsv', 'tools/data/ipa/handwriting-ipa.tsv',
     'tools/data/ipa/handwriting-tones.tsv', 'rime/build.py', 'rime/check_ipa.py', 'rime/bizic_lookup.lua',
-    'rime/bizic_direct.lua', 'rime/schemas.py',
+    'rime/bizic_direct.lua', 'rime/schemas.py', 'rime/custom_ipa.py',
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',

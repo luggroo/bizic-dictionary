@@ -8,6 +8,10 @@
 
 在 Windows x64 仓库根目录用 Python 3.10+ 和 Node.js 18+ 执行 `python -B -X utf8 keyboard/rime/windows/setup/build.py setup`。构建时校验官方安装程序和 YamlDotNet 包的 SHA-256，用系统 .NET 编译器嵌入原包、解析库和从同一份词表生成的 Desktop ZIP。生成的 EXE 可独立离线使用。只交付 `Bizic-Weasel-Setup.exe`。`Check.exe` 用临时目录测试合并、备份和回滚。仅一次性托管 Windows CI 在无既有安装的环境中运行实际安装测试。
 
+## 个人音标试用包
+
+选择 `Bizic-Weasel-Custom-IPA-Setup.exe`，或在安装器构建命令末尾加 `--custom-ipa`。独立标准包用 `python -B -X utf8 keyboard/rime/package.py packages --custom-ipa` 生成。参见[音标、四调与大写 H 用法](../CUSTOM-IPA.md)。同一用户目录中的两版共用方案 ID，重新运行通用版即可切回。请保留备份。
+
 ## Windows 原生插件独立集成测试
 
 仅用于开发验证。不要把测试 DLL 复制进小狼毫、系统目录或正在使用的 Rime 资料目录。没有安装程序，不需要管理员权限，不改注册表、输入法设置或安全策略。
