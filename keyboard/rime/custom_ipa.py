@@ -10,7 +10,7 @@ PITCH_PATTERN = re.compile("[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
 DISPLAY = (
     ("iɛn", "ian"), ("uɛn", "uan"), ("ɛn", "an"),
     ("aŋ", "an"), ("ɜŋ", "en"), ("ɔŋ", "uŋ"), ("iŋ", "in"),
-    ("iɛ", "ie"), ("ɔ", "o"), ("ʰ", "h"),
+    ("iɛ", "ie"), ("uɔ", "o"), ("ɔ", "o"), ("ɸ", "x"), ("ʰ", "h"),
 )
 PLAIN_H = frozenset(("ph", "th", "kh", "tsh", "tjh"))
 

@@ -10,6 +10,9 @@
 |---|---|---|---|
 |iɛ|ie|gaf-lie|ka³⁵lie⁵⁵|
 |ɔ|o|mo|mo²¹|
+|uɔ|o|dox|to⁵⁵|
+|ɸuɔ|xo|hox|xo⁵⁵|
+|ɸu|xu|hux|xu⁵⁵|
 |aŋ|an|sang|san⁵⁵|
 |ɜŋ|en|men|men²¹|
 |ɔŋ|uŋ|songf|suŋ³⁵|
@@ -18,7 +21,7 @@
 |iɛn|ian|tian|thian²¹|
 |uɛn|uan|kuan|khuan⁵⁵|
 
-送气用普通 h，如 ph、th、kh、tsh、tɕh。声母 ŋ 保留，如 ngaf 得 ŋa³⁵。调号和叶式方案保持原样。
+拼写 o 一律输出 o，例如 kox 得 kho⁵⁵。ong 仍写作 uŋ。叶式声母 h 统一写作 x。独立声母 hx 仍为 ɣ。送气用普通 h，如 ph、th、kh、tsh、tɕh。声母 ŋ 保留，如 ngaf 得 ŋa³⁵。调号和叶式方案保持原样。
 
 ## IPA 直打
 

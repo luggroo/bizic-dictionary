@@ -10,11 +10,15 @@ SPELL = [
     ("ngaf", "ŋa³⁵"), ("ngenx", "ŋen⁵⁵"), ("sangx", "san⁵⁵"), ("menr", "men²¹"),
     ("songf", "suŋ³⁵"), ("pinr", "phin²¹"), ("wanx", "wan⁵⁵"), ("tianr", "thian²¹"),
     ("kuanx", "khuan⁵⁵"), ("qianf", "tɕhian³⁵"), ("xiongr", "ɕiuŋ²¹"), ("cunx", "tshun⁵⁵"),
-    ("liex", "lie⁵⁵"), ("mor", "mo²¹"), ("pof", "pho³⁵"), ("ko", "khuo⁵⁵"),
+    ("liex", "lie⁵⁵"), ("mor", "mo²¹"), ("pof", "pho³⁵"), ("ko", "kho⁵⁵"),
+    ("dox", "to⁵⁵"), ("tox", "tho⁵⁵"), ("lox", "lo⁵⁵"), ("gox", "ko⁵⁵"), ("kox", "kho⁵⁵"),
+    ("hox", "xo⁵⁵"), ("hux", "xu⁵⁵"), ("huax", "xua⁵⁵"), ("huanr", "xuan²¹"),
+    ("huaix", "xuai⁵⁵"), ("huix", "xuei⁵⁵"), ("hax", "xa⁵⁵"), ("hxex", "ɣɤ⁵⁵"),
+    ("gaf-hu", "ka³⁵xu⁵⁵"), ("zox", "tso⁵⁵"), ("cox", "tsho⁵⁵"), ("sox", "so⁵⁵"), ("rox", "zo⁵⁵"),
     ("gaf-bo-la", "ka³⁵po⁵⁵la⁵⁵"), ("gaf-lie", "ka³⁵lie⁵⁵"),
 ]
 REVERSE = [
-    ("wo", "ŋa³⁵"), ("chiyu", "suŋ³⁵ ka³⁵"), ("kandianshi", "tian³⁵sɿ³⁵ pa⁵³"),
+    ("wo", "ŋa³⁵"), ("xipingguo", "phin²¹ko⁵³ wo⁵⁵"), ("chiyu", "suŋ³⁵ ka³⁵"), ("kandianshi", "tian³⁵sɿ³⁵ pa⁵³"),
     ("jianjidan", "za²¹lie²¹ tha³⁵"), ("chiyu-lie", "suŋ³⁵ ka³⁵lie⁵⁵"),
 ]
 DIRECT = [
@@ -22,7 +26,7 @@ DIRECT = [
     ("pH", "pʰ"), ("tH", "tʰ"), ("kH", "kʰ"), ("tsH", "tsʰ"), ("tjH", "tɕʰ"),
     ("h", "h"), ("H", "ʰ"), ("h]]", "ʰ"), ("ph>>", "pʰ"), ("tjh<", "tɕ"), ("tjH<h", "tɕh"),
     ("tjha55tjHa55", "tɕha⁵⁵tɕʰa⁵⁵"), ("kha~35", "khã³⁵"), ("kHa~35", "kʰã³⁵"),
-    ("nga24", "ŋa²⁴"), ("nga51", "ŋa⁵¹"), ("iee", "iɛ"), ("oo", "ɔ"), ("oong", "ɔŋ"), ("ang", "aŋ"), ("ing", "iŋ"),
+    ("nga24", "ŋa²⁴"), ("nga51", "ŋa⁵¹"), ("uo", "uo"), ("pf", "ɸ"), ("iee", "iɛ"), ("oo", "ɔ"), ("oong", "ɔŋ"), ("ang", "aŋ"), ("ing", "iŋ"),
     ("ng:55", "ŋ̍⁵⁵"), ("m:35", "m̩³⁵"), ("h|h", "hh"), ("nga35n>", "ŋa³⁵ŋ"),
 ]
 
@@ -55,7 +59,7 @@ def check(probe):
         if s.startswith("bizic_phone"):
             for candidate in menu:
                 text = candidate.split("|")[0]
-                assert not any(part in text for part in ("ʰ", "iɛ", "ɛn", "aŋ", "ɜŋ", "ɔ", "iŋ")), line
+                assert not any(part in text for part in ("ʰ", "iɛ", "ɛn", "aŋ", "ɜŋ", "ɔ", "uo", "iŋ", "ɸ")), line
         if s == "bizic_ipa":
             assert not {x.partition("|")[2].strip() for x in menu} & {"ph", "th", "kh", "tsh", "tjh", "^h"}
             if k == "h":

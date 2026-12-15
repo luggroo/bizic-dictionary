@@ -92,7 +92,7 @@
     "rime/bizic_lookup.lua": "ba32ed98c5bacbfe4fb0893957cb881a71afac1d3eed56877cff706668ca0b4f",
     "rime/bizic_direct.lua": "bdd11c31bb26e2fe167901349c85d9185c5a49da672ca08938c1bdffe11a497a",
     "rime/schemas.py": "c1437571762da8f49345e2b2822e58e8c8b7c6aeb6393ab927e21d61652c946b",
-    "rime/custom_ipa.py": "6ab14dc66ded0f4cb644c475a1e6f969ff2ce2502c14e14950eb14e398739b5f"
+    "rime/custom_ipa.py": "a4fdee240af801ec97815d812926fbc69975070dedd88367c91878d668be20e6"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
