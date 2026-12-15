@@ -1,0 +1,22 @@
+{"id":"ge-evidence-0001","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":8,"fragment":"ipa='/ka²⁴/'"}
+{"id":"ge-evidence-0002","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":8,"fragment":"text='ga²'"}
+{"id":"ge-evidence-0003","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":16,"fragment":"'/ŋa²⁴ [tɕĩ⁴⁴ xʊa⁴⁴ ka²⁴ tʰi⁴⁴ ɕi⁴⁴] ie²¹ ka²⁴=i⁴⁴/','我｜［金花｜吃｜不能｜名物化］｜东西｜吃＝将要','我要吃金花不能吃的东西。（中心语外置）'"}
+{"id":"ge-evidence-0004","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":17,"fragment":"'/ŋa²⁴ [tɕĩ⁴⁴ xʊa⁴⁴ ie²¹ ka²⁴ tʰi⁴⁴ ɕi⁴⁴] ka²⁴=i⁴⁴/','我｜［金花｜东西｜吃｜不能｜名物化］｜吃＝将要','我要吃金花不能吃的东西。（中心语内置）'"}
+{"id":"ge-evidence-0005","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":21,"fragment":"'/tɕĩ⁴⁴ xʊa⁴⁴ [sa⁴⁴ mi⁴⁴ ka²⁴ ɕi⁴⁴] pai⁴⁴ lʊo²¹ liaʊ²¹/','金花｜［食物｜吃｜名物化］｜孩子｜骂｜完成','金花骂了吃那种食物的孩子。'"}
+{"id":"ge-evidence-0006","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":22,"fragment":"'*/tɕĩ⁴⁴ xʊa⁴⁴ [pai⁴⁴ sa⁴⁴ mi⁴⁴ ka²⁴ ɕi⁴⁴] lʊo²¹ liaʊ²¹/','金花｜［孩子｜食物｜吃｜名物化］｜骂｜完成','意图表达同一意思，但内置的“孩子”是及物主语，原文判为不合语法。'"}
+{"id":"ge-evidence-0007","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":26,"fragment":"'/tɕĩ⁴⁴ xʊa⁴⁴ [ŋa²⁴ i²¹ (la²¹) ɕi²⁴] nie²⁴ pi⁴⁴ a⁴⁴ liaʊ⁴⁴/','金花｜［我｜看｜（未完成）｜名物化］｜鸟｜喂｜完成','金花喂了我经常看到的鸟。（外置式）'"}
+{"id":"ge-evidence-0008","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":27,"fragment":"'/tɕĩ⁴⁴ xʊa⁴⁴ [ŋa²⁴ nie²⁴ pi⁴⁴ i²¹ (*la²¹) ɕi²⁴] a⁴⁴ liaʊ⁴⁴/','金花｜［我｜鸟｜看｜（*未完成）｜名物化］｜喂｜完成','金花喂了我经常看到的鸟。（内置式；不能加入 /la²¹/）'"}
+{"id":"ge-evidence-0009","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":30,"fragment":"'/tɕĩ⁴⁴ xʊa⁴⁴ [ŋa²⁴ tie²⁴ [pai⁴⁴ tɕʰie²¹ pi²⁴ ta²⁴ liaʊ⁴⁴] ɕi⁴⁴] lʊo²¹ liaʊ²¹/','金花｜［我｜记得｜［孩子｜碗｜打破｜完成］｜名物化］｜骂｜完成','金花骂了我记得打破碗的那个孩子。'"}
+{"id":"ge-evidence-0010","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":34,"fragment":"'/pʰa²¹ pʰu³⁵ ŋa³⁵ po⁵⁵ tɕʰi³⁵ pu⁵⁵ ka⁵⁵ si⁵⁵ le³⁵ le⁵⁵/','爷爷｜我｜间接宾语｜黄豆｜几｜升｜给｜语助','爷爷给我几升黄豆。（龙山靛房）'"}
+{"id":"ge-evidence-0011","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":35,"fragment":"'/ŋo³¹ ɲi³¹ doŋ²¹ dzian²¹ ʕɯ¹³/','我｜你｜铜钱｜还','我还你钱。（泸溪且己）'"}
+{"id":"ge-evidence-0012","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":37,"fragment":"[['/lɯ⁵¹ bu⁵¹ ɲia⁵⁵/','石头｜打｜人','石匠。','向亮（2011），第40页。'],['/ɕi³³ ti²¹ lo¹³ ɲia⁵⁵/','衣服｜缝｜人','裁缝。','向亮（2011），第40页。']]"}
+{"id":"ge-evidence-0013","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":38,"fragment":"[['/ŋo³¹ ɲi³¹ doŋ²¹ dzian²¹ ʕɯ¹³/','我｜你｜铜钱｜还','我还你钱。（泸溪且己）','向亮（2019），第76页，例（27）。']]"}
+{"id":"ge-evidence-0014","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":39,"fragment":"[['/dzia²¹ bu²¹ mɛ²¹ su⁵³ ŋo¹³ gu²¹/','这｜个｜不｜是｜我｜的','这个不是我的。（泸溪且己）','向亮（2019），第73–74页，例（12）。']]"}
+{"id":"ge-evidence-0015","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":40,"fragment":"[['/dzia²¹ kan³¹ bi²¹ ŋo³¹ ɲi³¹ lie⁵³/','这｜杆｜笔｜我｜你｜送','这杆笔我送你。（泸溪且己）','向亮（2019），第76页，例（28）。']]"}
+{"id":"ge-evidence-0016","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":41,"fragment":"[['/dzia²¹ bu²¹ mɛ²¹ su⁵³ ŋo¹³ gu²¹/','这｜个｜不｜是｜我｜的','这个不是我的。（泸溪且己）','向亮（2019），第73–74页，例（12）。']]"}
+{"id":"ge-evidence-0017","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":42,"fragment":"[['/tɨ³³ pʰie³⁵/；/ti⁵⁵ pʰei⁵⁵/','下都；下且己','蛇。','Zhou（2020），第31页。']]"}
+{"id":"ge-evidence-0018","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":43,"fragment":"[['/bɯɛ²¹ tsʰɛ³⁵/','借词','白菜。','向亮（2011），第41页。']]"}
+{"id":"ge-evidence-0019","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":47,"fragment":"[['/tɨ³³pʰie³⁵/','蛇（下都）','Zhou 2020，第31页'],['/ti⁵⁵pʰei⁵⁵/','蛇（下且己）','Zhou 2020，第31页']]"}
+{"id":"ge-evidence-0020","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":53,"fragment":"['la¹xi³','什么（词表另列）'],['lei⁴qie³','怎么'],['qing³lie²','怎么'],['qing³mo¹nie³','为什么；怎么']"}
+{"id":"ge-evidence-0021","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":56,"fragment":"[['/tɨ³³pʰie³⁵/','蛇（下都）','Zhou 2020，第31页'],['/ti⁵⁵pʰei⁵⁵/','蛇（下且己）','Zhou 2020，第31页']]"}
+{"id":"ge-evidence-0022","scope":"grammar-only","legacyPath":"site/grammar-evidence.js","legacyLine":57,"fragment":"[['/mi²¹mi²¹/','血（下都）','Zhou 2020，表5-4'],['/ʔa¹³lie⁵⁵/','蛋（下都）','Zhou 2020，表5-7']]"}
