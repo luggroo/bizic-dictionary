@@ -20,7 +20,9 @@ static class Check {
     static void Profiles(string temp) {
         var files = Bundle.Files();
         var modes = Profile.Modes(files);
-        Require(modes.Length == 7 && modes[0] == "bizic" && modes[1] == "bizic_spell", "schema list");
+        var priority = Bundle.Personal ? new [] { "bizic_phone_spell", "bizic_phone", "bizic_ipa" }
+                                    : new [] { "bizic", "bizic_spell" };
+        Require(modes.Length == 7 && priority.SequenceEqual(modes.Take(priority.Length)), "schema list");
         Bundle.WithInstaller(path => Require(new FileInfo(path).Length > 10000000, "missing installer"));
         var samples = new [] {
             "", "# keep 中文\n", "patch:", "patch: {}\n", "customization:\n  generator: Weasel\n",
@@ -37,6 +39,8 @@ static class Check {
             var input = Encoding.UTF8.GetBytes(text);
             var merged = Config.Merge(input, modes);
             Require(merged.SequenceEqual(Config.Merge(merged, modes)), text);
+            if (Bundle.Personal && !text.Contains("bizic"))
+                Require(Config.Modes(merged).Take(3).SequenceEqual(priority), "priority");
             string actual = Encoding.UTF8.GetString(merged);
             foreach (string part in new [] { "luna_pinyin", "# 中文", "menu/page_size: 9", "保留", "元书", "\uFEFF" })
                 Require(!text.Contains(part) || actual.Contains(part), text);

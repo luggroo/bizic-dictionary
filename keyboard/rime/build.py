@@ -223,7 +223,7 @@ for module, values in (("endings", suffixes), ("codes", keys)):
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
 check_generated_ipa(lua, converter_rules(), display)
-modes = write_schemas(out, codes=codes)
+modes = write_schemas(out, codes=codes, personal=personal)
 desktop = (here / "default.custom.yaml").read_text(encoding="utf8")
 if re.findall(r"- schema: (\w+)", desktop) != modes:
     raise ValueError("Desktop schema list differs from generated schemas")

@@ -9,7 +9,8 @@ int main(int argc,char** argv) {
  const bool all=argc==4 && string(argv[3])=="--all";
  const bool deploy=argc==4 && string(argv[3])=="--deploy";
  const bool schemas=argc==4 && string(argv[3])=="--schemas";
- if(argc!=3 && !all && !deploy && !schemas)return 2;
+ const bool first_menu=argc==4 && string(argv[3])=="--first-menu";
+ if(argc!=3 && !all && !deploy && !schemas && !first_menu)return 2;
  RimeApi* a=rime_get_api();
  RIME_STRUCT(RimeTraits,t);
  t.shared_data_dir=argv[1]; t.user_data_dir=argv[2]; t.app_name="rime.bizic";
@@ -44,6 +45,22 @@ int main(int argc,char** argv) {
    return ok?0:5;
  }
  auto s=a->create_session();
+ if(first_menu){
+   bool ok=s && a->process_key(s,0xffc1,0); // F4 on a fresh profile
+   RIME_STRUCT(RimeContext,menu);
+   if(a->get_context(s,&menu)){
+     const char* names[]={"毕兹语·音标","毕兹语·音标·汉查土","毕兹语·IPA 直打"};
+     ok=ok && menu.menu.num_candidates>=3;
+     for(int i=0;i<menu.menu.num_candidates;i++){
+       string text=menu.menu.candidates[i].text;
+       cout<<i+1<<" "<<text<<endl;
+       if(i<3 && text!=names[i])ok=false;
+     }
+     a->free_context(&menu);
+   }else ok=false;
+   a->destroy_session(s);a->finalize();
+   return ok?0:6;
+ }
  string schema,input;
  while(cin>>schema>>input){
    a->clear_composition(s);

@@ -1,6 +1,8 @@
 """Run with Python 3.10+ in the bizic-dictionary checkout."""
 
 import argparse
+import re
+import custom_ipa
 import os
 import subprocess
 import sys
@@ -35,7 +37,12 @@ with TemporaryDirectory() as d:
                 if p.is_file():
                     z.write(p, p.relative_to(src))
             if target == "Desktop":
-                z.write(here / "default.custom.yaml", "default.custom.yaml")
+                default = here / "default.custom.yaml"
+                if args.custom_ipa:
+                    ids = re.findall(r"- schema: (\w+)", default.read_text(encoding="utf8"))
+                    z.writestr(default.name, custom_ipa.desktop_patch(ids))
+                else:
+                    z.write(default, default.name)
             z.writestr("Bizic-README.md", guide)
             z.write(here.parents[1] / "LICENSE", "Bizic-GPL-3.0.txt")
             licenses = here.parent / "shared/bundle/Assets/licenses"

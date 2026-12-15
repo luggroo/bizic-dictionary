@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from language_rules import physical_alphabet
 
 
-def write_schemas(out, native=False, *, codes=None):
+def write_schemas(out, native=False, *, codes=None, personal=False):
     modes = []
     outputs = [("", "调号"), ("_ye", "叶式"), ("_phone", "音标")]
     # Keep the original IDs for reverse lookup and the default selection.
@@ -28,6 +28,9 @@ def write_schemas(out, native=False, *, codes=None):
         menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
         if reverse:
             menu += "\nbizic:\n  first_page_variants: 2"
+        # Rime inserts labelled switches immediately after the active scheme.
+        # Keep Caps Lock and reset, but leave slots 1-3 for the three IPA modes.
+        states = "" if personal else "    states: [土, 英]\n"
         navigation = """
     - { when: has_menu, accept: Tab, send: Down }
     - { when: has_menu, accept: Shift+Tab, send: Up }""" if direct else ""
@@ -40,8 +43,7 @@ schema:
 switches:
   - name: ascii_mode
     reset: 0
-    states: [土, 英]
-engine:
+{states}engine:
   processors:
     - ascii_composer
     - speller

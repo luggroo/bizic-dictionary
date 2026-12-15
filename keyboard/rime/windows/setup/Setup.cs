@@ -22,6 +22,7 @@ using System.Windows.Forms;
 
 namespace Bizic {
     internal static class Bundle {
+        internal static bool Personal { get { return VersionInfo.CustomIPA; } }
         static byte[] Resource(string name) {
             using (var stream = typeof(Bundle).Assembly.GetManifestResourceStream(name))
             using (var buffer = new MemoryStream()) {
@@ -209,7 +210,11 @@ namespace Bizic {
                 status.Text = "正在备份并部署输入方案…";
                 string backup = await Task.Run(() => Client.Install(root, user, files));
                 title.Text = "七个毕兹语方案已部署";
-                details.Text = "按 Win + 空格切换到小狼毫，在文本框按 F4 打开方案菜单。\n\n选择「毕兹语·调号」，输入 ngaf 后按空格得到 ngá。\n选择「毕兹语·调号·汉查土」，也可以输入 wo 查“我”。\n\n如果输入法列表尚未更新，请注销后重新登录。";
+                details.Text = "按 Win + 空格切换到小狼毫，在文本框按 F4 打开方案菜单。\n\n"
+                    + (Bundle.Personal
+                       ? "选择「毕兹语·音标」，输入 hox 后按空格得到 xo⁵⁵。\n选择「毕兹语·音标·汉查土」，也可以输入 wo 查“我”。\n选择「毕兹语·IPA 直打」，输入 nga35 得到 ŋa³⁵。"
+                       : "选择「毕兹语·调号」，输入 ngaf 后按空格得到 ngá。\n选择「毕兹语·调号·汉查土」，也可以输入 wo 查“我”。")
+                    + "\n\n如果输入法列表尚未更新，请注销后重新登录。";
                 status.Text = backup == null ? "已是当前版本。" : "备份目录  " + backup;
             } catch (Exception error) {
                 title.Text = "安装未完成";

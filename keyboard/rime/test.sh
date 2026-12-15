@@ -43,9 +43,10 @@ done
 
 # The opt-in package reuses the same seven IDs in its own isolated profile.
 custom="$work/custom"
-BIZIC_OUT="$custom" python3 keyboard/rime/build.py --custom-ipa
-cp keyboard/rime/default.custom.yaml "$custom/"
+python3 keyboard/rime/package.py "$work" --custom-ipa
+unzip -q "$work/Bizic-Desktop-Custom-IPA-0.1.5.zip" -d "$custom"
 (cd "$work" && rime_deployer --build "$custom" "$shared" "$custom/build")
+"$work/probe" "$shared" "$custom" --first-menu
 python3 keyboard/rime/test_custom_ipa.py "$work/probe" "$shared" "$custom"
 
 ov="$work/ov"

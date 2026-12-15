@@ -2,6 +2,19 @@
 
 import re
 
+# Insert these before the stock schemes, preserving every other scheme.
+FIRST = ("bizic_phone_spell", "bizic_phone", "bizic_ipa")
+
+
+def desktop_patch(modes):
+    order = [*FIRST, *(s for s in modes if s not in FIRST)]
+    if sorted(order) != sorted(modes):
+        raise ValueError("Missing personal IPA schema")
+    return "patch:\n" + "".join(
+        f'  "schema_list/@before {i}": {{schema: {s}}}\n' for i, s in enumerate(order)
+    )
+
+
 PITCHES = {"x": "⁵⁵", "f": "³⁵", "r": "²¹", "v": "⁵³"}
 PITCH_PATTERN = re.compile("[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
 

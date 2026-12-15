@@ -34,6 +34,14 @@ namespace Bizic {
         static List<string> Ids(YamlMappingNode map, out YamlSequenceNode last) {
             var result = new List<string>();
             last = null;
+            // Read the same indexed insertions used in the standalone desktop ZIP.
+            for (int i = 0; i < 7; ++i) {
+                var inserted = Field(map, "schema_list/@before " + i);
+                if (inserted == null) continue;
+                var id = Field(inserted as YamlMappingNode, "schema") as YamlScalarNode;
+                if (id == null || String.IsNullOrEmpty(id.Value)) throw Unsupported();
+                result.Add(id.Value);
+            }
             foreach (var key in new [] { "schema_list", "schema_list/+" }) {
                 var node = Field(map, key);
                 if (node == null) continue;
@@ -102,14 +110,23 @@ namespace Bizic {
             if (missing.Length == 0) return input;
             var items = missing.Select(id => "{schema: " + id + "}").ToArray();
             string entry = "\"schema_list/+\": [" + String.Join(", ", items) + "]";
-            if (list != null) text = Append(text, list, items, nl);
-            else if (patch != null) text = Append(text, patch, new [] { entry }, nl);
+            // Prepend only on first use. Leave a user's existing Bizic order and
+            // positional customisations intact on repairs or partial installs.
+            bool prepend = modes[0] == "bizic_phone_spell" && missing.Length == modes.Length;
+            if (prepend && patch != null)
+                foreach (var key in patch.Children.Keys)
+                    if (key.ToString().StartsWith("schema_list/@", StringComparison.Ordinal)) prepend = false;
+            var entries = prepend ? items.Select((item, i) =>
+                "\"schema_list/@before " + i + "\": " + item).ToArray() : new [] { entry };
+            entry = String.Join(", ", entries);
+            if (!prepend && list != null) text = Append(text, list, items, nl);
+            else if (patch != null) text = Append(text, patch, entries, nl);
             else if (blank != null) text = text.Insert(checked((int)blank.Start.Index), " {" + entry + "}");
             else if (root != null) text = Append(text, root, new [] { "patch: {" + entry + "}" }, nl);
             else text += "patch: {" + entry + "}" + nl;
 
             var changed = Field(Parse(text), "patch") as YamlMappingNode;
-            if (!Ids(changed, out list).SequenceEqual(present.Concat(missing))) throw Unsupported();
+            if (!Ids(changed, out list).SequenceEqual(prepend ? missing.Concat(present) : present.Concat(missing))) throw Unsupported();
             return Utf8.GetBytes(bom + text);
         }
 
