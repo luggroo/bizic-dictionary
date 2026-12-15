@@ -2,7 +2,6 @@
 using Bizic;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -109,20 +108,28 @@ static class Check {
         Directory.CreateDirectory(user);
         if (!File.Exists(config)) File.WriteAllText(config, "patch:\n  menu/page_size: 7\n");
         Require(Client.Install(root, user, Bundle.Files()) != null, "first deployment");
-        using (var window = new Wizard()) {
-            window.Show();
-            Application.DoEvents();
-            Snapshot(window, "existing.png");
+        // Run the asynchronous installation on a real WinForms message loop.
+        // A DoEvents poll can observe a hidden button while the UI is still
+        // creating the final controls, then dispose the form on that thread.
+        using (var window = new Wizard())
+        using (var timer = new System.Windows.Forms.Timer { Interval = 100 }) {
+            bool completed = false;
             var install = window.Controls.OfType<Button>().Single(b => b.Text == "安装输入方案");
-            install.PerformClick();
-            var timer = Stopwatch.StartNew();
-            while (install.Visible && timer.Elapsed.TotalSeconds < 120) {
-                Application.DoEvents();
-                System.Threading.Thread.Sleep(50);
-            }
-            Application.DoEvents();
-            Snapshot(window, "finish.png");
-            Require(window.Controls.OfType<Label>().Any(l => l.Text == "七个毕兹语方案已部署"), "GUI deployment");
+            window.Shown += (sender, args) => {
+                Snapshot(window, "existing.png");
+                timer.Start();
+                install.PerformClick();
+            };
+            timer.Tick += (sender, args) => {
+                if (install.Visible) return;
+                timer.Stop();
+                Snapshot(window, "finish.png");
+                completed = window.Controls.OfType<Label>().Any(l => l.Text == "七个毕兹语方案已部署");
+                window.Close();
+            };
+            // The caller enforces the timeout even if a modal dialog appears.
+            Application.Run(window);
+            Require(completed, "GUI deployment");
         }
         Require(Client.Find() == root && File.ReadAllText(config).Contains("schema_list"), "profile");
         byte[] updated = File.ReadAllBytes(config);
