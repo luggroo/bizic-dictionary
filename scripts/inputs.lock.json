@@ -1,0 +1,284 @@
+{
+  "inputs": [
+    {
+      "repository": "bizic-apps",
+      "commit": "025299efc2a115976682e948c7fd274feee1f0fc",
+      "files": {
+        ".cache/grammar/grammar/brassett/grammar.json.in": [
+          "grammar/brassett/grammar.json.in",
+          "7a36b481af93972b4a606234dea8ca283d0679024eaba9359184ffc80fa8d631"
+        ],
+        ".cache/grammar/grammar/grammar-evidence.js.in": [
+          "grammar/grammar-evidence.js.in",
+          "2e72c24a1fe65a5813c072004c3d87c512df127900a039da1b1a17678ca32478"
+        ],
+        ".cache/grammar/grammar/grammar-reviewed-i18n.js.in": [
+          "grammar/grammar-reviewed-i18n.js.in",
+          "0ffac9b8dee77488f3c47612e61702ec9d0dd4bab6b42441b97b3afde692d886"
+        ],
+        ".cache/grammar/grammar/grammar-xiaren-data.js.in": [
+          "grammar/grammar-xiaren-data.js.in",
+          "397cfb4c5efd51db6a4806d72229ccefd999a548b6b0435979e3ab7d99bfee46"
+        ],
+        ".cache/grammar/grammar/reference-grammar.md": [
+          "grammar/reference-grammar.md",
+          "e8474f72ea1e8cbb23ff6a0090b73cc870d14f68ed56e9585543b70a55cec574"
+        ],
+        "offline/NotoSerifTibetan-OFL.txt": [
+          "offline/NotoSerifTibetan-OFL.txt",
+          "67c8bf6d6b5ffd94be4b9682e27b23acf293267e3b719750ab2573e72c99373f"
+        ],
+        "offline/academy.css": [
+          "offline/academy.css",
+          "955eb7e93bfa2d2b8a9edfebf9c6b477c7f709ec959566e40ade0ec68071eed8"
+        ],
+        "offline/academy.js": [
+          "offline/academy.js",
+          "cf60721fd40d0eb9d35a2be54bf3fed04ac0553cbe9416d02071a8337b521c1b"
+        ],
+        "offline/home-controls.css": [
+          "offline/home-controls.css",
+          "f2c5f6861386ed50f5b2a9f1ede36baa9347b8b587f390555f85143fcc12d9a8"
+        ],
+        "offline/home-controls.html": [
+          "offline/home-controls.html",
+          "65d2a9abca99ddb49bd91abfda38118fab2bedf9c5860f03374db0c0c70bd0cb"
+        ],
+        "offline/home.html": [
+          "offline/home.html",
+          "df9a9c79b9f803a8cdfd2de65881cb7b5fa59de96c9642bb7fd767da45a646e9"
+        ],
+        "offline/knowledge.html": [
+          "offline/knowledge.html",
+          "07e1a5d0f3695eb0648ee0fb1eae2796ad821a3d1b519a8c82489d5ccca2bbf2"
+        ],
+        "offline/navigation.html": [
+          "offline/navigation.html",
+          "6945f4c321fe3301cc5f8d3949a68e52792217862d5e39566fbd35ca4e9d5375"
+        ],
+        "offline/settings.html": [
+          "offline/settings.html",
+          "8048ef258d6e85439de50b3f6b1125249c4bd961cd3df78c3f1e5469f4ed1477"
+        ],
+        "offline/tujia-keyboard-dark.svg": [
+          "offline/tujia-keyboard-dark.svg",
+          "cffd63be019d15f9cc5096c1a725c415e5e73ded0ca60657a1a75d81b3d12b85"
+        ],
+        "offline/tujia-keyboard.svg": [
+          "offline/tujia-keyboard.svg",
+          "b7671575eb5b0e3e7fb4fedb300ab04bf7da40a9e7b9c5917f3e400dfd9f22c0"
+        ],
+        "site/brassett-grammar.js": [
+          "site/brassett-grammar.js",
+          "5668bffad0d7a0263b94ae90338ff3ea3327c0268ea76d6455fe6a87d3a98a23"
+        ],
+        "site/grammar-data.js": [
+          "site/grammar-data.js",
+          "adf27a773ad4c1a51030fe9c8d23debce3f4838409734d9bb1a7a954c40cb75c"
+        ],
+        "site/grammar-dialects.js": [
+          "site/grammar-dialects.js",
+          "5ae18c4cbf57a1f32abd10c49387af23a8365931a850a59f8b9c79fafcb46af3"
+        ],
+        "site/grammar-integrated.css": [
+          "site/grammar-integrated.css",
+          "ec58d4300ceeab2c590156a3332bce392010bd6470ae49b773d55f5aaa08fa54"
+        ],
+        "site/grammar-integrated.js": [
+          "site/grammar-integrated.js",
+          "f85ba0ab4507de36a5eff96d51e7daea792978d759b3251b3986baf92a6e60c0"
+        ],
+        "site/grammar-pages.js": [
+          "site/grammar-pages.js",
+          "d6575bb62d52561d9414f838e7ab7e596ab61c934c6b7919b861184f2cbcfdca"
+        ],
+        "site/grammar-reviewed.css": [
+          "site/grammar-reviewed.css",
+          "b77d30b3194a9f3a3cd4245cc27c65d099610cd1a7f9853d3989159da3d89f28"
+        ],
+        "site/grammar-reviewed.js": [
+          "site/grammar-reviewed.js",
+          "4b735019335b8e98cab060eefcc8037f985bd46b78d28dffa7a5cd36cbb9d4cf"
+        ],
+        "site/translation-gloss.js": [
+          "site/translation-gloss.js",
+          "33e0a9d904083182e87b200ac8c49984d12df374b9c99338c20cd02cf8d3d6bf"
+        ],
+        "site/translation-guide.css": [
+          "site/translation-guide.css",
+          "f2eacdb32fa18d57e677485f1715b1627fc43061aed10a83e28e73b6212597d3"
+        ],
+        "site/translation-guide.js": [
+          "site/translation-guide.js",
+          "45e227e512b56f3b3e1ef20fe1539d7c4fffbce331e71f676361004f460de322"
+        ],
+        "site/translation-runs-language.js": [
+          "site/translation-runs-language.js",
+          "75b446a60c6573c45ff11e41f5f154f2ce2006c1fde6b29c62c586bf6c8f40d6"
+        ]
+      }
+    },
+    {
+      "repository": "bizic-translator",
+      "commit": "becdfb99fa382299fa8607e80fd1f577ddb9e96f",
+      "files": {
+        "site/translation-en.html": [
+          "showcase/site/translation-en.html",
+          "ef65970cf05b711eb6b70485853f4dd116f9bcaa2d17cc74794c53af6dc23e55"
+        ],
+        "site/translation-pdfs/all-examples.pdf": [
+          "showcase/site/translation-pdfs/all-examples.pdf",
+          "3c3c30c1b142758d0ed82725c7bf05ca20d93ec847faaac2c806efc209b8be8c"
+        ],
+        "site/translation-pdfs/example-bo-crane.pdf": [
+          "showcase/site/translation-pdfs/example-bo-crane.pdf",
+          "e4eea2e417a620b76e31cfa03aee48c8c6271d3a6616a0b6e7cefa45947c24bd"
+        ],
+        "site/translation-pdfs/example-en-crow.pdf": [
+          "showcase/site/translation-pdfs/example-en-crow.pdf",
+          "ee449041de4fd7befdf11c3b9b3bb3c2b171cd2975deb65d88e9fe5de4c2f90c"
+        ],
+        "site/translation-pdfs/example-ja-jizo.pdf": [
+          "showcase/site/translation-pdfs/example-ja-jizo.pdf",
+          "a59f2c18e13a279e55ef58f74fcee431255d53d5cd04fc7586b49c193d9d1232"
+        ],
+        "site/translation-pdfs/example-reverse-song.pdf": [
+          "showcase/site/translation-pdfs/example-reverse-song.pdf",
+          "cfe25fc6dd8568a2009767f765c1aa7901ad3cc50f1084132615b3700f18a1a7"
+        ],
+        "site/translation-pdfs/example-zh-rabbit.pdf": [
+          "showcase/site/translation-pdfs/example-zh-rabbit.pdf",
+          "179802dfe1c58958931e299d8820186ef7b8fe8ed23b3d0acdd903a18a9368ba"
+        ],
+        "site/translation-runs-en.html": [
+          "showcase/site/translation-runs-en.html",
+          "2625a40c8ae03da2c81a445ee75725dacc79ec4a5ccbeba7563321fefc6558d6"
+        ],
+        "site/translation-runs.html": [
+          "showcase/site/translation-runs.html",
+          "e5cb5ff955fec110406f4cc45cbd8cea053d4602b845011251fb59097b5b1fe8"
+        ],
+        "site/translation-runs/all-translations.html": [
+          "showcase/site/translation-runs/all-translations.html",
+          "66c535e213a5b258ac0fef0ca0f35ceb0163e00329716eb827ac481f39cbaf54"
+        ],
+        "site/translation-runs/all-translations.pdf": [
+          "showcase/site/translation-runs/all-translations.pdf",
+          "26f0e3539b982822760ce4beee7296cfbd0d6eeabed1fc1175fa387beaee1cf7"
+        ],
+        "site/translation-runs/bo-crane.html": [
+          "showcase/site/translation-runs/bo-crane.html",
+          "658eef810820340ffbee7d5ac85fef44396f0a351fa327a053b368c855cd3657"
+        ],
+        "site/translation-runs/bo-crane.pdf": [
+          "showcase/site/translation-runs/bo-crane.pdf",
+          "7a620f2ebb7af7ab2b3bea82e3ba85d98846a634a2dcd90e633852016516c322"
+        ],
+        "site/translation-runs/en-crow.html": [
+          "showcase/site/translation-runs/en-crow.html",
+          "e2fa2d00294cef6594b6d595e4178c3de0f5d4502b71c5efa77ac844b165cafc"
+        ],
+        "site/translation-runs/en-crow.pdf": [
+          "showcase/site/translation-runs/en-crow.pdf",
+          "f6bcb68f315eb0a7a4f1e6c7f075e9f52c35752465361c1178c4755fd498e826"
+        ],
+        "site/translation-runs/five-translations.html": [
+          "showcase/site/translation-runs/five-translations.html",
+          "96257b76e13370aaf4381163fbfd1085b5f1df24c0b0da0ce085a829cd4c7be9"
+        ],
+        "site/translation-runs/five-translations.pdf": [
+          "showcase/site/translation-runs/five-translations.pdf",
+          "6d462b49fff6134f925f926bfcc842de1f3343d1d96f68c5c0aafbb530453296"
+        ],
+        "site/translation-runs/ja-jizo.html": [
+          "showcase/site/translation-runs/ja-jizo.html",
+          "8e85125bfd9b9ac7c5bc0d6c6b28385dd84f3f7e3384b8dc43c1a8f32e7495bf"
+        ],
+        "site/translation-runs/ja-jizo.pdf": [
+          "showcase/site/translation-runs/ja-jizo.pdf",
+          "29273cd84c67ad902e295d4c9605b471a2190110dedc8db4094e87af18327328"
+        ],
+        "site/translation-runs/ko-bandal.html": [
+          "showcase/site/translation-runs/ko-bandal.html",
+          "14db1b996122b6f9b4d75ab284b82933e34595798d7208696dd9a360fd3bacfa"
+        ],
+        "site/translation-runs/ko-bandal.pdf": [
+          "showcase/site/translation-runs/ko-bandal.pdf",
+          "68b79dfa14abb0267375df32da1dc2ec116ddd6512c58204512120cdc24996a7"
+        ],
+        "site/translation-runs/reverse-song.html": [
+          "showcase/site/translation-runs/reverse-song.html",
+          "82eab21d184d77890587c49d9183c679a641893ceb737fbf88b659d785ba1b8d"
+        ],
+        "site/translation-runs/reverse-song.pdf": [
+          "showcase/site/translation-runs/reverse-song.pdf",
+          "39cf187b3bfdcf8636a76df8459e7dd663df3e27131a3c889cd95c903eef8003"
+        ],
+        "site/translation-runs/zh-rabbit.html": [
+          "showcase/site/translation-runs/zh-rabbit.html",
+          "41c90c8c5c1a6e7b2b43360c2affef643e8464441d7f3e34ade2c15590a6be40"
+        ],
+        "site/translation-runs/zh-rabbit.pdf": [
+          "showcase/site/translation-runs/zh-rabbit.pdf",
+          "bbb916307e4d4f59153899cc5a7b72dcf4ffa00987136bcbc643bd4a95450318"
+        ],
+        "site/translation.html": [
+          "showcase/site/translation.html",
+          "210b6ed60190e8d1de351ce017bf56a0b81be5374721f9cbf8b5179bd9db43fd"
+        ]
+      }
+    }
+  ],
+  "views": {
+    "docs/reference-grammar.md": [
+      ".cache/grammar/grammar/reference-grammar.md",
+      "data/grammar-only/reference.jsonl",
+      "550ceb9b761dfce68a7070e5c8c6fe44a88fe07fb3d13a80e49490e496b1dd5e"
+    ],
+    "site/brassett/grammar.json": [
+      ".cache/grammar/grammar/brassett/grammar.json.in",
+      "data/grammar-only/grammar.jsonl",
+      "66d157d44630d47ee1f96887f475d24a5dd8aa2c23e2eb7c7ac1f8a3ddd086dc"
+    ],
+    "site/grammar-xiaren-data.js": [
+      ".cache/grammar/grammar/grammar-xiaren-data.js.in",
+      "data/grammar-only/xiaren-data.jsonl",
+      "ded6e7b97116c81e49240afcc5e6c5a3ed23b90d8544bd8d217894d27438885d"
+    ],
+    "site/grammar-evidence.js": [
+      ".cache/grammar/grammar/grammar-evidence.js.in",
+      "data/grammar-only/evidence.jsonl",
+      "a0b935c516dc62bf3b82be895079d61ef8b3663a6e7757e180b8ff549742b5a3"
+    ],
+    "site/grammar-reviewed-i18n.js": [
+      ".cache/grammar/grammar/grammar-reviewed-i18n.js.in",
+      "data/grammar-only/reviewed-i18n.jsonl",
+      "8fa49c82f6d27acd4e84ba32e3c4cd3f1294a0e4cafd02d338075befa05fadca"
+    ]
+  },
+  "pdfJson": {
+    "site/translation-pdfs/en-crow.json": [
+      "site/translation-pdfs/example-en-crow.pdf",
+      "98283d57ec49c5029c55f2d5e4a109b82018a6ec172b864932596b47c6becd0f"
+    ],
+    "site/translation-pdfs/zh-rabbit.json": [
+      "site/translation-pdfs/example-zh-rabbit.pdf",
+      "6f7b13b5b09d1b01f5b8be1df0642ac2c1e115c3712316e88ab255b5a2a67d5a"
+    ],
+    "site/translation-pdfs/bo-crane.json": [
+      "site/translation-pdfs/example-bo-crane.pdf",
+      "62710fde22165ac499c0b84c2bd892ae142086b11bf1c352695c57b79ede0eeb"
+    ],
+    "site/translation-pdfs/ja-jizo.json": [
+      "site/translation-pdfs/example-ja-jizo.pdf",
+      "f5ff9de683b8f89b856c0179aa805a0807b3d76c7bc4472971ffd92a29503e05"
+    ],
+    "site/translation-pdfs/reverse-song.json": [
+      "site/translation-pdfs/example-reverse-song.pdf",
+      "b09658c3610f17b0606281c6420df58f521ce13d5d8da733db284c2b3bf10534"
+    ]
+  },
+  "verifyOnly": [
+    "docs/reference-grammar.md"
+  ]
+}

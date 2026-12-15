@@ -40,6 +40,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare source snapshot with the production conversion steps
         run: |
+          make inputs
           find site -name '*.gz' -exec gzip -dk {} \;
           python3 scripts/prepare-webfonts.py site
           python3 scripts/apply-gloss-reviews.py site

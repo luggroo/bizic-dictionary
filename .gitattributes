@@ -1,0 +1,4 @@
+# Evidence is bound to the byte-for-byte legacy grammar projection.
+data/grammar-only/*.jsonl text eol=lf
+docs/reference-grammar.md text eol=lf
+research/loan-phonology/**/*.tsv -text -whitespace

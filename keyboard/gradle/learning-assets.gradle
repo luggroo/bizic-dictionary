@@ -56,6 +56,7 @@ def installReaderTools = tasks.register('installReaderTools', Exec) {
 }
 def exportReader = tasks.register('exportPlatformReader', Exec) {
     dependsOn(installReaderTools)
+    inputs.files(new File(platform, 'scripts/inputs.lock.json'), new File(platform, 'tools/pinned.py'))
     workingDir platform
     def tracked = providers.exec {
         workingDir platform
