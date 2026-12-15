@@ -93,6 +93,21 @@ void interactions(RimeSessionId s) {
     assert(selected(other)->choice.lexemeIds == "w1794");
     assert(selected(other)->choice.rankReason == "learned");
     api->destroy_session(other);
+
+    // Learning a riding variant must not bring back a page of six
+    // identical glosses. Use a separate history from the 起码 test.
+    auto repeat = api->create_session();
+    assert(api->select_schema(repeat, "bizic_native"));
+    type(repeat, "qima ");
+    assert(committed(repeat) == "jì");
+    type(repeat, "qima");
+    assert(selected(repeat)->choice.rankReason == "learned");
+    assert(selected(repeat)->text() == "jì");
+    assert(api->highlight_candidate(repeat, 2));
+    assert(selected(repeat)->choice.lexemeIds == "w1794");
+    assert(api->select_candidate(repeat, 2));
+    assert(committed(repeat) == "qīmā");
+    api->destroy_session(repeat);
     api->clear_composition(s);
 
     // An editor navigation key outside a composition invalidates history.
