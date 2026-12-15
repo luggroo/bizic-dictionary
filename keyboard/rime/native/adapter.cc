@@ -38,6 +38,7 @@ public:
         if (id.size() >= suffix.size() &&
             id.compare(id.size() - suffix.size(), suffix.size(), suffix) == 0) {
             request_.allowReverse = false;
+            request_.preferSpelling = true;
             id.resize(id.size() - suffix.size());
         }
         if (id == "bizic_native_ye") request_.output = tujia::Output::Ye;

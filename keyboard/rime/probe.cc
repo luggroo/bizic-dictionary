@@ -8,7 +8,8 @@ using namespace std;
 int main(int argc,char** argv) {
  const bool all=argc==4 && string(argv[3])=="--all";
  const bool deploy=argc==4 && string(argv[3])=="--deploy";
- if(argc!=3 && !all && !deploy)return 2;
+ const bool schemas=argc==4 && string(argv[3])=="--schemas";
+ if(argc!=3 && !all && !deploy && !schemas)return 2;
  RimeApi* a=rime_get_api();
  RIME_STRUCT(RimeTraits,t);
  t.shared_data_dir=argv[1]; t.user_data_dir=argv[2]; t.app_name="rime.bizic";
@@ -30,6 +31,17 @@ int main(int argc,char** argv) {
    if(a->start_maintenance(true))a->join_maintenance_thread();
    a->finalize();
    return 0;
+ }
+ if(schemas){
+   RimeSchemaList list{};
+   bool ok=a->get_schema_list(&list);
+   if(ok){
+     for(size_t i=0;i<list.size;i++)
+       cout<<list.list[i].schema_id<<"\t"<<list.list[i].name<<endl;
+     a->free_schema_list(&list);
+   }
+   a->finalize();
+   return ok?0:5;
  }
  auto s=a->create_session();
  string schema,input;

@@ -59,6 +59,8 @@ def check(root, options):
     run(sys.executable, RIME / "package.py", root)
     package, = root.glob("Bizic-Desktop-*.zip")
     print(package.name, package.stat().st_size, "bytes", flush=True)
+    sys.path.insert(0, str(RIME / "native"))
+    from weasel import write_test_defaults
     for target, sha in DLLS.items():
         dll, = [p for p in root.glob("**/*.dll") if digest(p) == sha]
         folder = root / ("test-" + target)
@@ -68,7 +70,7 @@ def check(root, options):
         with ZipFile(package) as z:
             z.extractall(folder / "Desktop")
         (folder / "shared").mkdir()
-        (folder / "shared/default.yaml").write_text("config_version: '1.0'\nschema_list: []\n", encoding="utf8")
+        write_test_defaults(folder / "shared")
         # Keep argv ASCII even when the isolated native working directory contains spaces.
         probe = ([options.wine] if options.wine else []) + [
             str((Path(folder.name) if options.wine else folder) / "probe.exe"),
@@ -92,7 +94,6 @@ def check(root, options):
 
 
     if not options.wine and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
-        sys.path.insert(0, str(RIME / "native"))
         import weasel
         weasel.test_official((options.cache or root) / WEASEL, root / "test-weasel",
                              Path("weasel-lua.png").resolve(), options.compare_merged)

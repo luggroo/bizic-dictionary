@@ -27,7 +27,7 @@ local function lookup(key, env, partial)
       end
       if text~="" and v~="" and v~="-" then
         local object,verb=ids:match("(%S+) (%S+)$")
-        local item={text=text,g=mark..gloss,ye=ye,ids=ids,object_id=object,verb_id=verb,
+        local item={text=text,g=mark..gloss,partial=mark~="",ye=ye,ids=ids,object_id=object,verb_id=verb,
                     verb=v=="v" or (verb and ov.hosts[verb])}
         if ordered then
           local pos=tonumber(flags:sub(3))
@@ -153,6 +153,14 @@ function M.func(input,seg,env)
   if not env.spell and ov.codes[key] then
     words()
     return
+  end
+  -- In spelling-only schemas keep whole words ahead of inferred suffixes.
+  -- The final words() pass skips these via take() and offers completions.
+  if env.spell then
+    for _,r in ipairs(hits) do
+      if r.partial then break end
+      emit(r.text,r.g)
+    end
   end
   -- Predict a full suffix on a bare verb. An exact tone-coded word wins.
   if not hits[1] or hits[1].ye:gsub("[ %-]","")~=key then

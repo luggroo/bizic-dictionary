@@ -86,7 +86,7 @@ module Bizic
               else
                 text + "patch: {#{key}}\n"
               end
-    # Verify that the result parses and that the four IDs actually landed in
+    # Verify that the result parses and that all scheme IDs actually landed in
     # the user's patch. Preserve all original entries, including their order.
     new_patch = mapping(mapping(Psych.parse(changed).root).fetch('patch'))
     after = new_patch.values_at('schema_list', 'schema_list/+').compact.flat_map do |seq|

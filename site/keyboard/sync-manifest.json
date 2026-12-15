@@ -89,7 +89,7 @@
     "tools/data/ipa/handwriting-tones.tsv": "93b9d119567316cb5d24cf88023b5c73cc32dfd1000d8307b41d722cba6e204f",
     "rime/build.py": "34d497d9bf5b961fcb6ec3b6d75734861d85813849b04ffff7f78ca0f13f16c0",
     "rime/check_ipa.py": "bddd19e57d7b844c76e5bc7f82e0c6af65c4828479cb75082f8bd82082908847",
-    "rime/bizic_lookup.lua": "e46d6a8f950ebe1e9ffe043f81f374e084d5be0ed19ebbce1fd5a7a183dfb1de",
+    "rime/bizic_lookup.lua": "ba32ed98c5bacbfe4fb0893957cb881a71afac1d3eed56877cff706668ca0b4f",
     "rime/bizic_direct.lua": "bdd11c31bb26e2fe167901349c85d9185c5a49da672ca08938c1bdffe11a497a",
     "rime/schemas.py": "1f85cc6969960930142e16d3fcb3df2e870457a672bb93f478b681439b54902e"
   },

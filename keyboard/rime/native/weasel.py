@@ -153,14 +153,38 @@ def exercise(server, shot, schema):
             assert f"commit={expected}\n" in reply, reply
             print("WeaselServer IPC", keys, "=>", expected)
         print(f"{schema}: {len(cases)} WeaselServer IPC commits passed")
+        if schema in ("bizic", "bizic_native"):
+            # Switch in the running client. F4 opens the menu, another F4
+            # highlights the next schema (skipping options), Space selects.
+            for target, expected in [(schema + "_spell", "wō"), (schema, "ngá")]:
+                _, menu = send(4, 0xffc1, session)
+                assert "status.composing=1\n" in menu, menu
+                if target.endswith("_spell"):
+                    time.sleep(.5)
+                    capture(server.pid, shot.with_stem(shot.stem + "-schemas"))
+                send(4, 0xffc1, session)
+                send(4, ord(" "), session)
+                send(4, ord("w"), session)
+                _, reply = send(4, ord("o"), session)
+                assert f"status.schema_id={target}\n" in reply, reply
+                _, reply = send(4, ord(" "), session)
+                assert f"commit={expected}\n" in reply, reply
+                print("Weasel F4 switch", target, "wo =>", expected)
         send(3, 0, session)
+
+
+def write_test_defaults(data):
+    # Only for disposable Windows hosts. Do not patch a user's hotkeys.
+    (data / "default.yaml").write_text(
+        "config_version: '1.0'\nschema_list: []\nswitcher: {hotkeys: [F4]}\n"
+        "menu: {page_size: 9}\n", encoding="utf8")
 
 
 def test(build, temp, shot, archive):
     host, data, user = stage_server(archive, temp)
     binaries = build / "bin/Release"
     shutil.copyfile(binaries / "rime.dll", host / "rime.dll")
-    (data / "default.yaml").write_text("config_version: '1.0'\nschema_list: []\n", encoding="utf8")
+    write_test_defaults(data)
     compiler = build / "plugins/bizic/Release/bizic-compile.exe"
     subprocess.run([sys.executable, "-B", HERE / "stage.py", user, "--compiler", compiler], check=True)
     subprocess.run([binaries / "bizic-probe.exe", data, user, "--deploy"], check=True, cwd=host)

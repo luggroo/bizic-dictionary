@@ -362,6 +362,15 @@ def check_output_pairs(command):
     outputs = {"bizic": ("ngá", "gá-bola"),
                "bizic_ye": ("ngaf", "gaf-boxlax"),
                "bizic_phone": ("ŋa³⁵", "ka³⁵pɔ⁵⁵la⁵⁵")}
+    result = subprocess.run([*command, "--schemas"], text=True, capture_output=True, check=True)
+    check_stderr(result.stderr)
+    names = dict(row.split("\t", 1) for row in result.stdout.splitlines())
+    prefix = "bizic_native" if "bizic_native" in names else "bizic"
+    for suffix, title in [("", "调号"), ("_ye", "叶式"), ("_phone", "音标")]:
+        assert names[prefix + suffix] == f"毕兹语（{title}）+汉查土", names
+        assert names[prefix + suffix + "_spell"] == f"毕兹语（{title}）", names
+    assert names[prefix + "_ipa"] == "毕兹语（IPA 直打）", names
+    print("Deployed schemas:", list(names.values()))
     queries = []
     for mode in outputs:
         queries.append(mode + " wo")
@@ -384,7 +393,8 @@ def check_output_pairs(command):
         if key == "wo":
             assert items and all(item.split("|")[0] != pronoun for item in items), line
         elif key == "qima":
-            assert "骑马" not in line and "怎么" in line, line
+            assert "骑马" not in line and "怎么" in line and "起码" in line, line
+            assert items[0].split("|")[1].strip() in ("怎么", "起码", "何不"), line
         elif key == "gaf-bo-la":
             assert commit[1:] == past, line
         else:
