@@ -28,6 +28,7 @@ static std::vector<Candidate> query(const Lexicon& dict, const std::string& inpu
     return hits;
 }
 #else
+#include "../../rime/native/first_page.hpp"
 #include "../../rime/native/label.hpp"
 
 static std::vector<Choice> query(const Lexicon& dict, const std::string& input,
@@ -91,6 +92,11 @@ int main(int argc, char** argv) {
                 if (k == '<') editor.backspace();
                 if (skipPrefixes && editor.input().size() < keys.size()) continue;
                 auto hits = query(dict, editor.input(), schema);
+#ifndef LEGACY
+                // Match the Rime schema for physical-key replays. Archive
+                // compatibility (--final-only) compares unpaged core data.
+                if (!direct && !finalOnly) bizic::diversify(hits, 6, 2);
+#endif
                 replay.menu.clear();
                 for (const auto& c : hits) {
                     if (!all && replay.menu.size() == 6) break;

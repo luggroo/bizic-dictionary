@@ -2,6 +2,8 @@
 
 通过开发者可加载的 C++ 模块调用共享 `tujia::Session`。模块与宿主的 librime C++ ABI、标准库及编译选项需要匹配。Windows、macOS 和 Linux 的构建、实测分层及客户端限制见[跨平台验证](PLATFORMS.md)。鼠须管、小狼毫和仓输入法的常规导入步骤见[标准兼容包](../README.md)。
 
+原生调号、叶式和音标词典与[标准包](../README.md)共用首页配置。如果首页六项的汉语简释相同，保留最前两项，优先补入其他完整词条的不同简释。`qima` 的“起码”和“怎么”在原生方案排第 3、4 位，在标准包排第 5、3 位。两者都保留全部“骑马”读法。原生候选移动时保留词条 ID、消费范围和学习信息。已有部署需同步更新生成的方案文件。要撤回此排序，在相应方案如 `bizic_native.custom.yaml` 的 `patch` 下设 `"bizic/first_page_variants": 0`，重新部署即可。
+
 ## 构建和回退
 
 以下为 Linux 差分回放和桌面测试的快捷命令，从仓库根目录运行。Debian 13 需要 CMake 3.25+、make、Python 3.10+、Node.js、g++、librime-dev、librime-bin、rime-prelude、libboost-dev、libgoogle-glog-dev 和 x11proto-dev。语言数据变化后先按[规则说明](../BUILD.md)更新生成物和 `keyboard/tools/generate_session_index.py` 的索引。

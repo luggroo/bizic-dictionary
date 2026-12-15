@@ -82,6 +82,13 @@ def typing_cases(schema):
         edits = (HERE.parent / "ipa-typing.tsv").read_text(encoding="utf8").splitlines()
         assert len(edits) >= 42
         cases.extend(line.split("\t") for line in edits)
+    else:
+        # Down selects the promoted readings and then crosses the page
+        # boundary. Check both Weasel IPC and the text in a Win32 EDIT.
+        native = schema == "bizic_native"
+        cases.extend([("qima", "jì"), ("qima]]", "qīmā" if native else "qímā"),
+                      ("qima]]]" if native else "qima]]]]", "qímā" if native else "qīmā"),
+                      ("qima]]]]]]", "jī")])
     return cases
 
 
@@ -135,6 +142,10 @@ def exercise(server, shot, schema):
             if keys in ("mairou", "nga35n>"):
                 time.sleep(.5)
                 capture(server.pid, shot)
+            if keys in ("qima", "qima]]]]]]"):
+                time.sleep(.5)
+                page = 1 if keys == "qima" else 2
+                capture(server.pid, shot.with_stem(f"{shot.stem}-qima-{page}"))
             _, reply = send(4, ord(" "), session)
             assert f"commit={expected}\n" in reply, reply
             print("WeaselServer IPC", keys, "=>", expected)

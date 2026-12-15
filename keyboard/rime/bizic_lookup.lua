@@ -44,17 +44,50 @@ local function suffixes(host,prefix,col,emit,chain)
     end
   end
 end
+-- Match native/first_page.hpp after removing duplicate visible choices.
+-- Promote only new glosses, keeping overflow in its original order.
+local function diversify(rows,page,variants)
+  if page<2 or variants<=0 or #rows<=page then return end
+  local first=rows[1].g
+  local function word(g)
+    return g~="" and not g:find("‹组›",1,true) and g:find("↗ ",1,true)~=1
+  end
+  if not word(first) then return end
+  for i=2,page do
+    if rows[i].g~=first then return end
+  end
+  local seen={[first]=true}
+  local slot=math.min(variants,page-1)+1
+  for i=page+1,#rows do
+    local g=rows[i].g
+    if word(g) and not seen[g] then
+      seen[g]=true
+      table.insert(rows,slot,table.remove(rows,i))
+      slot=slot+1
+      if slot>page then break end
+    end
+  end
+end
 function M.init(env)
   local id=env.engine.schema.schema_id
+  local config=env.engine.schema.config
+  env.page=config:get_int("menu/page_size") or 6
+  env.variants=config:get_int("bizic/first_page_variants") or 0
   env.col=id=="bizic_ye" and 1 or id=="bizic_phone" and 3 or 2
 end
 function M.func(input,seg,env)
   local col=env.col
   local seen={}
-  local function emit(text,note,sense)
+  local emitted=false
+  local function take(text,sense)
     local identity=sense and text.."\t"..sense or text
     if seen[identity] then return end
     seen[identity]=true
+    return true
+  end
+  local function emit(text,note,sense)
+    if not take(text,sense) then return end
+    emitted=true
     yield(Candidate("bizic",seg.start,seg._end,text," "..note))
   end
   local key=input:gsub("zz","-")
@@ -82,8 +115,22 @@ function M.func(input,seg,env)
     return
   end
   local hits=lookup(key,col,true)
+  local function words()
+    if emitted or #hits<=env.page or env.variants<=0 then
+      for _,r in ipairs(hits) do emit(r.text,r.g,r.ids~="" and r.g) end
+      return
+    end
+    local rows={}
+    for _,r in ipairs(hits) do
+      if take(r.text,r.ids~="" and r.g) then rows[#rows+1]=r end
+    end
+    diversify(rows,env.page,env.variants)
+    for _,r in ipairs(rows) do
+      yield(Candidate("bizic",seg.start,seg._end,r.text," "..r.g))
+    end
+  end
   if ov.codes[key] then
-    for _,r in ipairs(hits) do emit(r.text,r.g,r.ids~="" and r.g) end
+    words()
     return
   end
   -- Predict a full suffix on a bare verb. An exact tone-coded word wins.
@@ -109,7 +156,7 @@ function M.func(input,seg,env)
     end
   end
   -- Give the highest-ranked gloss priority for a compact candidate strip.
-  for _,r in ipairs(hits) do emit(r.text,r.g) end
+  words()
   if hits[1] and hits[1].verb and hits[1].ye==key then
     suffixes(hits[1].text,"",col,emit)
   end

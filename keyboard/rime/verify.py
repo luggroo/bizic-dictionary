@@ -315,3 +315,42 @@ print(f"IPA streams: {len(traces)} edits and spellings, {len(pairs)} separated p
 # real key events, without using the forward shortcut algorithm as the oracle.
 import ipa_corpus
 ipa_corpus.check(sys.argv[1:], check_stderr)
+
+# Keep the historical suite's denominator fixed. Both adapters put dictionary
+# alternatives on page one, but retain their own order among those readings.
+def check_first_page(command):
+    readings = {
+        "bizic": ("jì", "mà jì", "jī", "mōngjī", "māqī", "mādóng"),
+        "bizic_ye": ("jiv", "mav jiv", "jix", "mongxjix", "maxqix", "maxdongf"),
+        "bizic_phone": ("tɕi⁵³", "ma⁵³ tɕi⁵³", "tɕi⁵⁵", "mɔŋ⁵⁵tɕi⁵⁵",
+                        "ma⁵⁵tɕʰi⁵⁵", "ma⁵⁵tɔŋ³⁵"),
+    }
+    keys = ["qima", "qima.", "qima.1", "qima.4", "qima3", "qima4", "qima5"]
+    queries = [f"{schema} {key}" for schema in readings for key in keys]
+    queries += ["bizic pa", "bizic haizi", "bizic qima-lie"]
+    result = subprocess.run(command, input="".join(q + "\n" for q in queries),
+                            text=True, capture_output=True, check=True)
+    check_stderr(result.stderr)
+    menus, commits = {}, {}
+    for query, line in zip(queries, result.stdout.splitlines(), strict=True):
+        actual, *items, commit = line.split("\t")
+        assert actual == query and commit.startswith("="), line
+        menus[query] = [tuple(v.strip() for v in item.split("|", 1)) for item in items]
+        commits[query] = commit[1:]
+    for schema, expected in readings.items():
+        key = schema + " qima"
+        page, second = menus[key], menus[key + "."]
+        assert len(page) == 6 and commits[key] == expected[0], page
+        assert {g for _, g in page[2:]} == {"起码", "怎么", "何不", "气马"}, page
+        assert page[:2] + second[:4] == [(s, "骑马") for s in expected], (page, second)
+        for suffix, text in [(".1", expected[2]), (".4", expected[5]),
+                             ("3", page[2][0]), ("4", page[3][0]), ("5", page[4][0])]:
+            assert commits[key + suffix] == text, (key, suffix, text, commits[key + suffix])
+    # Mixed pages keep every original tone, including the third 把.
+    assert menus["bizic pa"][4] == ("pà", "把"), menus["bizic pa"]
+    assert [g for _, g in menus["bizic haizi"]] == ["孩子"] * 6, menus["bizic haizi"]
+    assert commits["bizic qima-lie"] == "jì-lie", menus["bizic qima-lie"]
+    print("First-page glosses, variant selection, single-gloss fallback and suffix passed")
+
+
+check_first_page(sys.argv[1:])

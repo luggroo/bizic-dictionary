@@ -26,6 +26,8 @@ def write_schemas(out, native=False):
         initials, alphabet = physical_alphabet(direct)
         # The digits are tones in direct IPA, not candidate labels.
         menu = 'page_size: 8\n  alternative_select_labels: ["", "", "", "", "", "", "", ""]' if direct else "page_size: 6"
+        if not direct:
+            menu += "\nbizic:\n  first_page_variants: 2"
         navigation = """
     - { when: has_menu, accept: Tab, send: Down }
     - { when: has_menu, accept: Shift+Tab, send: Up }""" if direct else ""

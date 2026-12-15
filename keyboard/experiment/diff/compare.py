@@ -172,6 +172,22 @@ def compare(folder, tests):
             assert short["menu"] == long["menu"][:6], (name, case.key)
             if name != "legacy" and case.suite == "ov" and not short["covered"]:
                 assert len(short["menu"]) == 6 and all("‹组›" not in g for _, g in short["menu"]), (name, case.key)
+            if case.suite == "ov":
+                # Record both coverage of every spelling and coverage of
+                # every requested sense by at least one attested target.
+                shown = {(t, g.removesuffix("‹组›")) for t, g in short["menu"]}
+                senses = {g for t, g in case.targets}
+                visible = {g for t, g in case.targets if (t, g) in shown}
+                scores[name]["ov"]["first_page_senses"] += senses == visible
+                if name != "legacy" and case.key == "qima":
+                    # Six riding variants cannot share six slots with the
+                    # four other readings. Check their exact places on both
+                    # pages, including their order and the space commit.
+                    menu = long["menu"]
+                    assert short["commit"] == "jì" and len(case.targets) == 6
+                    assert menu[:2] + menu[6:10] == case.targets, (name, menu)
+                    assert set(menu[2:6]) == {("qīmā", "起码"), ("qímā", "怎么"),
+                                              ("qímà", "何不"), ("qímàniě", "气马")}, (name, menu)
             counts = scores[name][case.suite]
             counts["all_pages"] += long["covered"]
             counts["any_page"] += long["rank"] > 0
@@ -217,7 +233,8 @@ def compare(folder, tests):
         if name != "lua":
             later.update(("duxin", "yangyang"))
         missed = {case.key for case, tr in zip(tests, traces[name]) if case.suite == "ov" and not tr["covered"]}
-        assert missed <= later, (name, "first-page", missed - later)
+        assert missed - {"qima"} <= later, (name, "first-page", missed - later)
+        assert scores[name]["ov"]["first_page_senses"] >= 480 - len(later)
     for name in ("session", "native"):
         assert scores[name]["manual"]["selected"] == 18, (name, "manual")
     assert changes["session-native"]["same"] == len(tests), changes["session-native"]
@@ -229,7 +246,12 @@ def compare(folder, tests):
         for name in engines:
             for suite in ("ye", "plain", "ov", "manual"):
                 for metric in ("top1", "top6", "covered", "selected"):
-                    assert scores[name][suite][metric] >= before[name][suite][metric], (name, suite, metric)
+                    if name != "legacy" and suite == "ov" and metric == "covered":
+                        # This historical metric required every variant to be
+                        # visible. Only the verified qima split may lose one.
+                        assert scores[name][suite][metric] >= before[name][suite][metric] - 1
+                    else:
+                        assert scores[name][suite][metric] >= before[name][suite][metric], (name, suite, metric)
         assert scores["session"]["plain"]["top1"] >= 1259
         assert scores["session"]["plain"]["top6"] >= 2039
         for name in engines:

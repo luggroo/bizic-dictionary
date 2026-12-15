@@ -79,6 +79,19 @@ void interactions(RimeSessionId s) {
     assert(committed(other) == "gá");
     type(other, "ngaf");
     assert(selected(other)->choice.history == "w685");
+    // A promoted reading must commit and learn its own ID, not the ID
+    // that occupied the same page slot in the unmodified Session result.
+    api->clear_composition(other);
+    type(other, "qima");
+    assert(api->highlight_candidate(other, 2));
+    auto promoted = selected(other);
+    assert(promoted->choice.lexemeIds == "w1794" && promoted->comment() == " 起码");
+    assert(promoted->start() == 0 && promoted->end() == 4 && promoted->choice.consumed == 4);
+    assert(api->select_candidate(other, 2));
+    assert(committed(other) == "qīmā");
+    type(other, "qima");
+    assert(selected(other)->choice.lexemeIds == "w1794");
+    assert(selected(other)->choice.rankReason == "learned");
     api->destroy_session(other);
     api->clear_composition(s);
 
