@@ -1,4 +1,5 @@
 """Prepare the reviewed Pages data in an independent output tree."""
+from functools import lru_cache
 import gzip
 import json
 from pathlib import Path
@@ -15,15 +16,19 @@ def run(*args):
     subprocess.run(args, cwd=REPO, check=True)
 
 
+@lru_cache(maxsize=1)
+def locked_files():
+    run(sys.executable, REPO / 'tools/pinned.py')
+    lock = json.loads((REPO / 'scripts/inputs.lock.json').read_text(encoding='utf8'))
+    extras = [name for group in lock['inputs'] for name in group['files']]
+    return extras + list(lock['views']) + list(lock['pdfJson'])
+
+
 def source_files(*folders):
     tracked = subprocess.check_output(['git', 'ls-files', '-z', *folders], cwd=REPO)
     names = set(filter(None, tracked.decode().split(chr(0))))
-    lock = json.loads((REPO / 'inputs.lock.json').read_text(encoding='utf8'))
-    extras = [name for group in lock['inputs'] for name in group['files']]
-    extras.extend(lock['views'])
-    extras.extend(lock['pdfJson'])
     prefixes = tuple(folder + '/' for folder in folders)
-    names.update(name for name in extras if name.startswith(prefixes))
+    names.update(name for name in locked_files() if name.startswith(prefixes))
     return sorted(names)
 
 

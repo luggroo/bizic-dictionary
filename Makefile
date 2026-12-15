@@ -58,3 +58,7 @@ inputs:
 	python3 tools/pinned.py
 
 data offline web android test default-ipa: | inputs
+
+.PHONY: shadow
+shadow: data
+	python3 tools/shadow.py

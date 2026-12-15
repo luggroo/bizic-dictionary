@@ -6,7 +6,7 @@ import re
 import tempfile
 import shutil
 
-from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources
+from platform_data import REPO, SITE, SCRIPTS, prepare_data, run, stage_sources, locked_files
 
 
 def mobile_home(html):
@@ -92,6 +92,7 @@ if __name__ == '__main__':
     if args.finish_in_place:
         finish(SITE)
     elif args.in_place:
+        locked_files()
         prepare_data(SITE, args.font_archive)
         if not args.data_only:
             finish(SITE)
