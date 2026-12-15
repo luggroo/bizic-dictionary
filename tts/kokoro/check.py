@@ -50,6 +50,9 @@ assert not read(chunks("laiv | biev")[1][0])[0]["attachments"]
 assert read("genvgenv")[0]["v"] == ["high", "end"]
 assert read("mivtanxzer")[0]["v"][0] == "high"
 assert read("*suxqir ~hxer")[0]["marks"] == [[0, "*"], [2, "~"]]
+for row in read("pongrnir", "laiv pongrnir"):
+    coda = row["text"].index("ŋ↓n")
+    assert row["baseDelta"] == [[coda, -2], [coda + 1, -2]]
 try:
     read("ng9")
 except ValueError:

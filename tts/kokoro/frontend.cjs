@@ -129,7 +129,9 @@ function encodeWord(reading, vocab) {
   });
   const change = [];
   if (reading.word === 'pongrnir' && labels.join('') === 'pʰuŋ↓ni↓') {
-    change.push([4, -2], [5, -2]);
+    // Offsets are in text, before the synthesizer inserts its start token.
+    const coda = labels[0].indexOf('ŋ');
+    change.push([coda, -2], [coda + 1, -2]);
     notes.push('pongrnir · 缩短鼻尾过渡');
   }
   return { labels, notes, text: labels.join(''), change };
