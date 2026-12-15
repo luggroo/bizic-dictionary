@@ -54,6 +54,7 @@ function prepare(row) {
     const { word, mark, units, ipa } = reading;
     const start = tones.length;
     const item = { word, ipa, pos: tags[i], size: units.length, start };
+    if (reading.via) item.via = reading.via;
     words.push(item);
     const bind = row.r8 && i > 0 && word === 'biev' && clean[i - 1] !== 'biev';
     if (bind) {

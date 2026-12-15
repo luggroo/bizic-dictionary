@@ -4,7 +4,7 @@
 
 ## 从仓库根目录开始
 
-需要保留同一份仓库里的 `site/spelling-converter/`。仅检查拼写时，安装 Node.js 18 或更新版本并运行 `node tts/kokoro/test-frontend.cjs` 即可。合成使用 Python 3.12 和 ONNX Runtime CPU。以下为 Linux 或 macOS 命令。
+需要保留同一份仓库里的 `site/` 脚本和读音表。仅检查拼写时，安装 Node.js 18 或更新版本并运行 `node tts/kokoro/test-frontend.cjs` 即可。合成使用 Python 3.12 和 ONNX Runtime CPU。以下为 Linux 或 macOS 命令。
 
 ```bash
 cd tts/kokoro
@@ -46,6 +46,7 @@ python say.py --help
 
 - 用空格分词，标点或 `|` 分句。`*` 和 `~` 放词首分别表示加强和减弱。单独成词的 `biev` 紧接前词，默认给元音增加 75 毫秒。分句边界阻止附着。
 - `frontend.cjs` 复用[词典拼写转换器](../../site/spelling-converter/engine.js)和[龙山默认 IPA](../../site/ipa-normalize.js)。不同文献的调值别名归入共享的四个调类。叶拼 `yix` 使用转换器的默认读法，需要区分 `i⁵⁵` 与 `ji⁵⁵` 时可直接输入 IPA。
+- 遇到显式转换表以外的完整叶拼词形，例如 `hanf`，程序会调用[阅读器的龙山代表音](../../site/word-entry.js)。只接受所有音节均带已知调值的结果，使用这条路径的词在 JSON 中标为 `via: "entryRepresentative"`。代表音由规则推导，不能当作该词的田野记音。
 - `f` 的试验音高曲线先降后升，`v` 在词尾或 `r` 前有较明显的下降，其他位置保持较高。`general/phrasing.py` 和 `general/transfer.py` 处理连续语流、四音节重复、介音时长和合成后音高反馈。调形控制只影响合成。
 - 规范 IPA 与声学近似分开记录。例如 `hxix` 的目标音段为 `ɣɨ`，`sir` 的目标为 `sɿ`，后者在云希模型中暂借 `sɨ`。低元音鼻韵尝试向 `aŋ` 过渡。能编码不代表听感正确。
 - `check.py --audio` 检查资源哈希、模型词表、文本规则和真实合成时长。`scripts/test-default-ipa.py` 从仓库根目录运行，检查修改共享 IPA 规范后本模块是否跟随变化。合成脚本使用进程级缓存并切换工作目录，批处理时请用独立进程调用。

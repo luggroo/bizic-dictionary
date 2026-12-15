@@ -31,6 +31,11 @@ assert.equal(one('nga2').ipa, one('ngaf').ipa);
 assert.equal(one('gaf-lie').ipa, one('gafliex').ipa);
 assert.equal(one('hxix').units[0].body, 'ɣɨ');
 assert.equal(one('sir').units[0].body, 'sɿ');
+assert.equal(one('duor').units[0].body, 'tuɔ');
+assert.equal(one('hanf').units[0].tone, 'f');
+assert.equal(one('cerdanfdanx').units.length, 3);
+assert.throws(() => readWords('baoxwa'));
+assert.throws(() => readWords('han'));
 assert.deepEqual(
   readWords('*ngaf ngaf ~ngaf').map((w) => w.mark),
   ['*', '', '~'],

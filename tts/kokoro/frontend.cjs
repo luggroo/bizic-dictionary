@@ -13,6 +13,44 @@ const tones = new Map(
 );
 const arrows = { x: '→', f: '↗', r: '↓', v: '↘' };
 
+// The reader also covers regular onset/rime combinations beyond the spelling
+// converter's explicit rows. Only consult that table for an unresolved Ye word.
+let reader;
+function representative(token) {
+  const word = token.toLowerCase();
+  if (!/^[a-züê]+[xfrv]$/u.test(word)) return null;
+  if (!reader) {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const vm = require('node:vm');
+    const ctx = vm.createContext({
+      localStorage: { getItem() {} },
+      document: { addEventListener() {} },
+    });
+    for (const name of [
+      'notation-profiles',
+      'ipa-normalize',
+      'notation-ui',
+      'entry-pronunciations',
+      'word-entry',
+    ]) {
+      const filename = path.resolve(__dirname, '../../site/', name + '.js');
+      vm.runInContext(fs.readFileSync(filename, 'utf8'), ctx, { filename });
+    }
+    reader = ctx;
+  }
+  const accent = reader.yeToAccent(word);
+  const ipa = reader.entryRepresentative(accent, 'longshan');
+  const units = [];
+  for (const [syllable, body, pitch] of ipa.matchAll(/([^⁰¹²³⁴⁵⁶⁷⁸⁹]+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/gu)) {
+    const tone = tones.get(pitch);
+    if (!tone) return null;
+    units.push({ ipa: syllable, body, tone });
+  }
+  if (!units.length || units.map((u) => u.ipa).join('') !== ipa) return null;
+  return { word, ipa, units, via: 'entryRepresentative' };
+}
+
 function readWords(source, scheme = 'ye') {
   if (!BizicSpelling.schemes.includes(scheme)) throw Error('未知记音体系');
   const words = [];
@@ -23,7 +61,15 @@ function readWords(source, scheme = 'ye') {
     if (scheme === 'ye') token = token.replace(/[1-4]/g, (n) => 'xfrv'[Number(n) - 1]);
     if (!token || /--|^-|-$/.test(token)) throw Error('请检查词界和调号 ' + raw);
     let current;
-    for (const part of BizicSpelling.convert(token, scheme, 'ipa')) {
+    const parts = BizicSpelling.convert(token, scheme, 'ipa');
+    if (scheme === 'ye' && parts.length === 1 && parts[0].issue) {
+      const fallback = representative(token);
+      if (fallback) {
+        words.push({ ...fallback, mark, raw });
+        continue;
+      }
+    }
+    for (const part of parts) {
       if (part.literal === ' ') {
         current = undefined;
         continue;

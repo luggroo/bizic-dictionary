@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "LICENSE", "docs/reference-grammar.md", "tts/kokoro/frontend.cjs",
-    "site/ipa-normalize.js", "site/notation-*.js", "site/southern-notation.js",
+    "site/ipa-normalize.js", "site/notation-*.js", "site/southern-notation.js", "site/word-entry.js",
     "site/yubao.js", "site/yubao-60*.json", "site/spelling-converter/*.js",
     "site/data.json.gz", "site/dictionary.json.gz", "site/keyboard/ipa.js",
     "site/keyboard/verb-endings.js", "site/keyboard/ipa-completions.tsv", "site/keyboard/index.html",
@@ -65,6 +65,7 @@ assert.equal(readWords('ngaf')[0].ipa, 'ɴa⁴⁵');
 assert.equal(readWords('bav')[0].ipa, 'pa⁵⁴');
 assert.equal(readWords('pa51', 'ipa')[0].ipa, 'pa⁵⁴');
 assert.equal(readWords('gaf-lie')[0].ipa, 'ka⁴⁵liɛ⁵⁵');
+assert.equal(readWords('hanf')[0].ipa, 'xɛn⁴⁵');
 assert.equal(ipa('bav'), 'pa⁵⁴');
 assert.equal(longshanDisplayIPA('pa⁵¹ pa⁵³'), 'pa⁵⁴ pa⁵⁴');
 assert.equal(normalizeIPA('pa⁵¹'), 'pa⁵¹');
