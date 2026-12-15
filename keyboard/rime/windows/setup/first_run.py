@@ -80,7 +80,7 @@ def wizard():
     process = psutil.Process(wrapper.pid)
     seen = set()
     logs = set()
-    end = time.monotonic() + 150
+    end = time.monotonic() + 105
     while wrapper.poll() is None:
         if time.monotonic() > end:
             raise TimeoutError("Last windows: " + str(seen))
@@ -135,6 +135,14 @@ def wizard():
                     label = "06-schemas"
                 elif title == "Select a Theme" or "風格" in title or "风格" in title:
                     label = "07-theme"
+            # The success MessageBox can expose its sole OK button as IDCANCEL
+            # instead of IDOK. Only accept known affirmative captions here.
+            if label in {"05-success", "06-schemas", "07-theme"}:
+                button = next((h for h, s in controls.items()
+                               if s.replace("&", "").strip() in {"OK", "确定", "確定", "中"}), primary)
+            if label == "08-updates":
+                button = next((h for h, s in controls.items()
+                               if s.replace("&", "").strip() in {"No", "否"}), button)
             if label and label not in seen and button in controls:
                 snapshot(hwnd, label, button)
                 seen.add(label)
@@ -149,7 +157,7 @@ def menu():
     # and its actual preferences. No temporary schema override or user.yaml edits.
     import msvcrt
     time.sleep(2)
-    server, = [p for p in psutil.process_iter(["name"]) if p.info["name"] == "WeaselServer.exe"]
+    server, = [p for p in psutil.process_iter(["name"]) if (p.info["name"] or "").lower() == "weaselserver.exe"]
     with open(rf"\\.\pipe\{os.environ['USERNAME']}\WeaselNamedPipe", "r+b", buffering=0) as pipe:
         kernel = ct.windll.kernel32
         handle = wt.HANDLE(msvcrt.get_osfhandle(pipe.fileno()))
