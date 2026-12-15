@@ -10,3 +10,7 @@ python3 tools/session_glosses.py "$work/glosses.tsv"
 "${CXX:-c++}" -std=c++17 -DBIZIC_EXPERIMENT=1 -O2 -Ishared/src \
     shared/src/{lexicon,session}.cpp shared/tests/session_test.cpp -o "$work/session-test"
 "$work/session-test" "$work/glosses.tsv"
+if [[ ${1:-} == --audit-plain ]]; then
+    shift
+    python3 experiment/diff/plain.py "$work/session-test" "$work/glosses.tsv" "$@"
+fi

@@ -7,18 +7,48 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
   if(!handle)throw Error('Cannot open Bizic session');
   let menu=[];
   const outputs=['ye','marked','ipa','directIpa'];
-  const intents=['mixed','lookup','reverse','handwritten','next','completion','syllable','ipaPrefix','nextGlyph'];
+  const intents=['mixed','lookup','reverse','handwritten','next','completion','syllable','ipaPrefix','nextGlyph','handwritingSuggestions'];
+  function beginRequest(validInput){
+    menu=[];
+    // Local validation can bypass native query/reset. Never let a later
+    // Tab bring back the previous physical composition in that case.
+    if(handle&&!validInput)api.tji_session_ipa_key(handle,27);
+    return !!handle&&validInput;
+  }
+  function snapshot(json){
+    menu=JSON.parse(readString(json)).map(Object.freeze);
+    return menu.slice();
+  }
   return {
+    personalOrder(counts){
+      if(!handle||!counts.length)return [];
+      const values=new Int32Array(counts);
+      return withBuffers([new Uint8Array(values.buffer)],([s])=>{
+        const length=api.tji_rank_personal(s.addr,values.length);
+        return Array.from(new Int32Array(api.memory.buffer,s.addr,length));
+      });
+    },
+    setInputPolicy({allowReverse=true,preferSpelling=false}={}){
+      menu=[];
+      if(handle)api.tji_session_set_input_policy(handle,+allowReverse,+preferSpelling);
+    },
+    ipaKey(key){
+      if(!handle||typeof key!=='string')return null;
+      const special={Backspace:8,Tab:9,ArrowUp:-1,ArrowDown:-2,Escape:27};
+      const code=Object.hasOwn(special,key)?special[key]:key.length===1?key.charCodeAt(0):0;
+      const json=api.tji_session_ipa_key(handle,code);
+      if(!json)return null;
+      const items=snapshot(json);
+      return {items,selected:items[api.tji_session_ipa_index(handle)]};
+    },
     query(input,{mode=0,output='marked',intent='mixed',chineseInput=0,
       handwritten=false,caret=-1,dialects=3,includeExtensions=true,learn=false}={}){
-      menu=[];
-      if(!handle||!valid(input)||!Number.isInteger(caret)||caret< -1||caret>input.length)return [];
+      if(!beginRequest(valid(input)&&Number.isInteger(caret)&&caret>=-1&&caret<=input.length))return [];
       const json=withBuffers([input],([s])=>api.tji_session_query(handle,s.addr,mode,
         outputs.indexOf(output),intents.indexOf(intent),chineseInput,+handwritten,
         caret,dialects,+includeExtensions,+learn));
       if(!json)return [];
-      menu=JSON.parse(readString(json)).map(Object.freeze);
-      return menu.slice();
+      return snapshot(json);
     },
     commit(choice){
       // Callers may sort or filter the menu. Never use its new index or displayed text.
@@ -29,12 +59,10 @@ function createBizicSession({api,dict,withBuffers,readString},ipa=''){
     },
     get history(){return handle?readString(api.tji_session_history(handle)):''},
     reset(history=''){
-      menu=[];
-      return !!handle&&valid(history)&&withBuffers([history],([h])=>!!api.tji_session_reset(handle,h.addr));
+      return beginRequest(valid(history))&&withBuffers([history],([h])=>!!api.tji_session_reset(handle,h.addr));
     },
     addPhrase(key,text){
-      menu=[];
-      return !!handle&&valid(key)&&valid(text)&&withBuffers([key,text],([k,t])=>
+      return beginRequest(valid(key)&&valid(text))&&withBuffers([key,text],([k,t])=>
         !!api.tji_session_add_phrase(handle,k.addr,t.addr));
     },
     close(){
@@ -60,8 +88,18 @@ function openSessionKeyboard(data) {
         ranges:c.joinedHanRanges,sessionChoice:c
       }));
   }
+  // The editor may query predictions while a physical key sequence is
+  // active. Isolate that draft, sharing the same WASM instance and Lexicon.
+  let physical;
   return {...engine,
+    ipaKey:key=>(physical??=engine.openSession()).ipaKey(key),
+    rankPersonal:rows=>session.personalOrder(rows.map(row=>row.count)).map(i=>rows[i]),
     lookup:(input,mode,style)=>query(input,mode,style,'lookup'),
+    nextWords:(ids,mode,style)=>query('',mode,style,'next',ids),
+    nextSounds:(sound,mode,style)=>query(sound,mode,style,'syllable'),
+    spellingCompletions:(prefix,ids,mode,style)=>query(prefix,mode,style,'completion',ids),
+    handwrittenWords:(input,mode,style)=>query(input,mode,style,'handwritten'),
+    completions:(input,mode,style)=>query(input,mode,style,'handwritingSuggestions'),
     reverseChinese:(input,mode,style,...rest)=>query(input,mode,style,'reverse',...rest)
   };
 }

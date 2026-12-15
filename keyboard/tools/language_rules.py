@@ -67,6 +67,17 @@ def conversions():
             yield form, chain
 
 
+def physical_alphabet(direct, codes=None):
+    """Rime and native keyboard adapters must accept the same ASCII keys."""
+    if not direct:
+        return (string.ascii_lowercase + "-",) * 2
+    if codes is None:
+        codes = shortcuts()
+    extra = {k[0] for k in codes if not k[0].isdigit() and k[0] not in string.ascii_lowercase}
+    initials = string.ascii_lowercase + "".join(sorted(extra))
+    return initials, initials + "12345~:|"
+
+
 def shortcuts():
     digits = list(IPA["digits"])
     entries = {**IPA["codes"], **IPA["shift"],
@@ -77,9 +88,10 @@ def shortcuts():
     return dict(sorted(entries.items(), key=lambda entry: -len(entry[0])))
 
 
-def direct_menus():
+def direct_menus(codes=None):
     """Ordered IPA alternatives and key hints for both Rime adapters."""
-    codes = shortcuts()
+    if codes is None:
+        codes = shortcuts()
     aliases, menus = {}, {}
 
     def offer(key, symbol):
@@ -95,11 +107,13 @@ def direct_menus():
 
     for key in string.ascii_lowercase:
         register(key)
-    for key in sorted(IPA["codes"], key=lambda k: (len(k), k)):
+    for key in sorted(IPA["codes"].keys() & codes.keys(), key=lambda k: (len(k), k)):
         if not (len(key) == 1 and key in string.ascii_lowercase):
             register(key)
-    offer("h", codes["^h"])
-    for key in (*IPA["shift"], *IPA["mobileDigits"]):
+    if "^h" in codes:
+        offer("h", codes["^h"])
+    shifted = (key for key in codes if key.isupper())
+    for key in (*shifted, *IPA["mobileDigits"]):
         register(key)
     for menu in menus.values():
         for symbol in list(menu):

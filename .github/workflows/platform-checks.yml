@@ -18,7 +18,7 @@ jobs:
       - name: Install the Rime engine and Lua input plugin
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends ca-certificates git python3 g++ unzip librime-dev librime-bin librime-plugin-lua rime-prelude libboost-dev libgoogle-glog-dev x11proto-dev
+          apt-get install -y --no-install-recommends ca-certificates git python3 nodejs cmake make g++ unzip librime-dev librime-bin librime-plugin-lua rime-prelude libboost-dev libgoogle-glog-dev x11proto-dev
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -102,3 +102,15 @@ jobs:
           WASI_SDK_PATH="$RUNNER_TEMP/wasi-sdk-25.0-x86_64-linux" make wasm
           gzip -dc site/keyboard/engine-data.js.gz | cmp - "$RUNNER_TEMP/published.js"
           git diff --exit-code -- site/keyboard/core-runtime.js site/keyboard/ipa-completions.tsv
+      - name: Verify Session WASM and shared ID history in Chromium
+        env:
+          NODE_PATH: /tmp/bizic-session-web/node_modules
+        run: |
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/bizic-session-web --no-save --ignore-scripts --silent playwright@1.58.2
+          WASI_SDK_PATH="$RUNNER_TEMP/wasi-sdk-25.0-x86_64-linux" bash keyboard/tools/web-demo/build-session.sh
+          node keyboard/tools/web-demo/test-session.cjs build/bizic-session/keyboard/engine-data.js "$RUNNER_TEMP/published.js"
+          node keyboard/tools/web-demo/test-session-browser.cjs build/bizic-session/ov.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: session-web
+          path: build/bizic-session/*.png

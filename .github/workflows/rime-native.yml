@@ -1,0 +1,135 @@
+name: Native Rime integration
+on:
+  pull_request:
+    paths: ['keyboard/rime/**', 'keyboard/shared/**', 'keyboard/experiment/memory/**', 'keyboard/tools/**', '.github/workflows/rime-native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, mode: merged, arch: x64 }
+          - { os: windows-latest, mode: dll, arch: x64 }
+          - { os: windows-11-arm, mode: merged, arch: arm64 }
+          - { os: macos-15, mode: discovery, arch: arm64 }
+          - { os: macos-26-intel, mode: discovery, arch: x86_64 }
+          - { os: ubuntu-24.04, mode: discovery, arch: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+      RIME_PLUGINS: bizic
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rime/librime
+          ref: 1c0a468e7fff2b2763400abe1e892ed66d08b00e # 1.18.0
+          path: upstream
+          persist-credentials: false
+      - name: Connect the plugin in a temporary librime checkout
+        shell: bash
+        run: |
+          git -C upstream submodule update --init --depth=1 deps/spdlog
+          python3 keyboard/rime/native/connect.py upstream
+      - name: Build isolated MSVC engine and plugin
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $arch = '${{ matrix.arch }}'
+          $merged = '${{ matrix.mode }}' -eq 'merged'
+          $hash = if ($arch -eq 'arm64') {
+            '50ae514bc832ed10f66f90340e3c5a8e282d6a6eb5958d1e54fb0fbfd344d038'
+          } else {
+            '902c07599443ac77b45247e8f08e336c4fb2fcad0f6705c894f717d9cdedd547'
+          }
+          function Get-Archive($url, $expected, $name) {
+            curl.exe -fSL --retry 3 $url -o $name
+            if ($LASTEXITCODE -or (Get-FileHash $name).Hash -ne $expected) { throw "Bad archive: $name" }
+          }
+          Get-Archive "https://github.com/rime/librime/releases/download/1.18.0/rime-deps-1.18.0-Windows-msvc-$arch.7z" $hash deps.7z
+          7z x -y -oupstream deps.7z
+          if ($LASTEXITCODE) { throw 'Dependency extraction failed' }
+          Get-Archive 'https://archives.boost.io/release/1.92.0/source/boost_1_92_0.7z' '57f2ded2390068a44d88748425067e01a8c285257a4d9611d04ade9d8ec68615' boost.7z
+          7z x -y boost.7z 'boost_1_92_0/boost/*' 'boost_1_92_0/LICENSE_1_0.txt' -r
+          if ($LASTEXITCODE -or !(Test-Path boost_1_92_0/boost/version.hpp)) { throw 'Missing Boost headers' }
+          cmake -S upstream -B build-rime -A $arch -DBUILD_TEST=OFF -DBUILD_STATIC=ON `
+            -DBUILD_SHARED_LIBS=ON -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
+            "-DBOOST_ROOT=$pwd/boost_1_92_0" "-DCMAKE_PREFIX_PATH=$pwd/upstream" `
+            "-DBUILD_MERGED_PLUGINS=$merged" -DENABLE_EXTERNAL_PLUGINS=OFF `
+            -DBIZIC_TEST_DLL=ON -DBIZIC_PACKED=ON -DBIZIC_TESTS=ON
+          if ($LASTEXITCODE) { throw 'Configure failed' }
+          $env:CL = "/MP3"
+          cmake --build build-rime --config Release --parallel 3
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libboost-regex-dev libyaml-cpp-dev libleveldb-dev libmarisa-dev libopencc-dev
+      - name: Install macOS build dependencies
+        if: runner.os == 'macOS'
+        run: |
+          curl -fSL --retry 3 https://github.com/rime/librime/releases/download/1.18.0/rime-deps-1.18.0-macOS-universal.tar.bz2 -o deps.tar.bz2
+          echo 'e71a6ced95c03b3018afae8dfca5b6c78b6c484ff872c0e3750e21d5e423a25b  deps.tar.bz2' | shasum -a 256 -c
+          tar -xjf deps.tar.bz2 -C upstream
+          curl -fSL --retry 3 https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.gz -o boost.tar.gz
+          echo 'c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce  boost.tar.gz' | shasum -a 256 -c
+          tar -xzf boost.tar.gz boost_1_92_0/boost
+          echo "BOOST_ROOT=$PWD/boost_1_92_0" >> "$GITHUB_ENV"
+          echo "CMAKE_PREFIX_PATH=$PWD/upstream" >> "$GITHUB_ENV"
+      - name: Build the upstream external loader and shared plugin
+        if: runner.os != 'Windows'
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          cmake -S upstream -B build-rime -DCMAKE_BUILD_TYPE=Release -DBUILD_TEST=OFF \
+            -DBUILD_MERGED_PLUGINS=OFF -DENABLE_EXTERNAL_PLUGINS=ON \
+            -DBIZIC_PACKED=ON -DBIZIC_TESTS=ON
+          cmake --build build-rime --parallel 3
+      - name: Inspect macOS architecture, install names and local signatures
+        if: runner.os == 'macOS'
+        run: |
+          plugin=build-rime/lib/rime-plugins/librime-bizic.dylib
+          lipo "$plugin" -verify_arch "${{ matrix.arch }}"
+          otool -L "$plugin"
+          codesign -dv "$plugin" 2>&1 || echo 'No embedded signature'
+      - name: Exercise registration, deployment, typing and commit through librime
+        run: ctest --test-dir build-rime/plugins/bizic -C Release -V --no-tests=error
+      - name: Verify relocated Windows binaries against a fresh disposable profile
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git -C upstream submodule update --init --depth=1 deps/leveldb deps/opencc deps/yaml-cpp deps/marisa-trie
+          if ($LASTEXITCODE) { throw 'Failed to fetch pinned license files' }
+          python -B -X utf8 keyboard/rime/windows/kit.py '土家语 test kit' --assemble ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: bizic-win-${{ matrix.arch }}-${{ matrix.mode }}
+          path: 土家语 test kit/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Replay Win32 IMM on the same x64 VM with the merged engine and the stock Lua control
+        if: runner.os == 'Windows' && matrix.arch == 'x64' && matrix.mode == 'merged'
+        timeout-minutes: 9
+        run: |
+          python -m pip install --only-binary=:all: Pillow==12.1.1
+          if ($LASTEXITCODE) { throw 'Pillow failed to install' }
+          python -B -X utf8 keyboard/rime/windows/official.py --compare-merged build-rime
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Windows' && matrix.arch == 'x64' && matrix.mode == 'merged'
+        with:
+          name: weasel-candidates
+          path: weasel-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Replay Lua and a native dylib using the engine extracted from Squirrel 1.1.2
+        if: runner.os == 'macOS'
+        run: bash keyboard/rime/native/squirrel.sh

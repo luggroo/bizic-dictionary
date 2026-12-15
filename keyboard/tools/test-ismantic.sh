@@ -9,8 +9,12 @@ if [[ -z "${JAVA_HOME:-}" ]]; then
   JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
 fi
 case "$(uname)" in Linux) platform=linux; extension=so; link=-shared;; Darwin) platform=darwin; extension=dylib; link=-dynamiclib;; *) exit 1;; esac
+core=(shared/src/{lexicon,strokes,edit}.cpp)
+if [[ "${BIZIC_EXPERIMENT:-0}" == 1 ]]; then
+  core+=(-DBIZIC_EXPERIMENT=1 shared/src/session.cpp)
+fi
 "${CXX:-c++}" -std=c++17 -O2 -fPIC "$link" -Ishared/src -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/$platform" \
-  app/src/main/cpp/jni.cpp shared/src/{lexicon,strokes,edit}.cpp -o "$work/libtujia_core.$extension"
+  app/src/main/cpp/jni.cpp "${core[@]}" -o "$work/libtujia_core.$extension"
 src=app/src/main/java/biz/tujia/ime
 hand=app/src/handwriting/java/biz/tujia/ime
 javac -encoding UTF-8 -cp "$jar_file" -d "$work" "$src/NativeCore.java" "$src/CandidateEngine.java" "$src/ChineseInputOptions.java" \

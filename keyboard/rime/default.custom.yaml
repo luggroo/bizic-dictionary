@@ -1,6 +1,9 @@
 patch:
   "schema_list/+":
     - schema: bizic
+    - schema: bizic_spell
     - schema: bizic_ye
+    - schema: bizic_ye_spell
     - schema: bizic_phone
+    - schema: bizic_phone_spell
     - schema: bizic_ipa

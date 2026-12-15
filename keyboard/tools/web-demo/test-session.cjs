@@ -51,6 +51,53 @@ try {
     const menu = session.query(input, {output});
     assert(menu.some(c => c.text === text && (!ids || c.lexemeIds === ids)), line);
   }
+  assert.deepEqual(Array.from(session.personalOrder([0,2,1,8,2])), [3,1,4]);
+  assert.equal(session.personalOrder([]).length, 0);
+  assert.equal(session.ipaKey('2'), null);
+  assert.equal(session.ipaKey('N'), null);
+  for (const reject of [()=>session.query('a',{caret:2}),()=>session.reset('a\0'),
+                         ()=>session.addPhrase('a','b\0')]){
+    assert.equal(session.ipaKey('n').selected.text,'n');
+    reject();
+    assert.equal(session.ipaKey('Tab'),null);
+  }
+  const beforeMove = session.ipaKey('n');
+  assert.deepEqual(Array.from(beforeMove.items, c => c.text), ['n', 'ŋ', 'ȵ', 'ŋ̍']);
+  assert.equal(session.ipaKey('ArrowUp').selected.text, 'n');
+  assert.equal(session.ipaKey('Tab').selected.text, 'ŋ');
+  assert(!session.commit(beforeMove.selected));
+  assert.equal(session.ipaKey('ArrowDown').selected.text, 'ȵ');
+  assert.equal(session.ipaKey('g').selected.text, 'ŋ');
+  assert.equal(session.ipaKey('Backspace').selected.text, 'n');
+  const chosen = session.ipaKey('Tab').selected;
+  assert.equal(session.ipaKey('N'), null);
+  assert(session.commit(chosen));
+  assert.equal(session.ipaKey('Tab'), null);
+  assert.equal(session.ipaKey('C').selected.text, 'ɕ');
+  assert.equal(session.ipaKey('Escape').items.length, 0);
+  const traces = read(path.join(__dirname,'../../rime/ipa-typing.tsv')).trim().split(/\r?\n/);
+  if(process.env.BIZIC_IPA_TRACES){
+    const words=read(process.env.BIZIC_IPA_TRACES).trim().split(/\r?\n/);
+    assert(words.length >= 5745);
+    traces.push(...words);
+  }
+  const shortcuts = {'<':'Backspace','>':'Tab',']':'ArrowDown','[':'ArrowUp'};
+  for(const row of traces){
+    const [keys,expected]=row.split('\t');
+    let state;
+    for(const key of keys)state=session.ipaKey(shortcuts[key]||key);
+    assert.equal(state?.selected?.text,expected,keys);
+    assert(session.commit(state.selected),keys);
+  }
+  console.log('PASS: shared IPA key streams', traces.length);
+  const wo = session.query('wo')[0];
+  assert.equal(wo.text, 'ngá');
+  session.setInputPolicy({preferSpelling:true});
+  assert(!session.commit(wo));
+  assert.equal(session.query('wo')[0].text, 'wō');
+  session.setInputPolicy({allowReverse:false});
+  assert.equal(session.query('chirou', {intent:'reverse'}).length, 0);
+  session.setInputPolicy();
   const meal = session.query('chifan-lie')[0];
   assert.equal(meal.phraseGloss, '吃饭');
   assert.equal(meal.verbHost, 'w684');

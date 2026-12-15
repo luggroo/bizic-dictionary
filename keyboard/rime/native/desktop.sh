@@ -11,7 +11,7 @@ trap 'rm -rf "$work"' EXIT
 plugins=${RIME_PLUGIN_DIR:-/usr/lib/$(gcc -dumpmachine)/rime-plugins}
 data=${RIME_DATA_DIR:-/usr/share/rime-data}
 
-for schema in bizic bizic_native; do
+for schema in bizic bizic_native bizic_ipa bizic_native_ipa; do
     export HOME="$work/$schema"
     export XDG_RUNTIME_DIR="$HOME/run" XDG_CONFIG_HOME="$HOME/config"
     export XDG_DATA_HOME="$HOME/data" XDG_CACHE_HOME="$HOME/cache"
@@ -22,7 +22,7 @@ for schema in bizic bizic_native; do
     # Debian's dynamic loader scans rime-plugins next to librime.so.1.
     cp -L "$plugins/../librime.so.1" "$HOME/lib/"
     cp "$data"/*.yaml "$user/"
-    if [[ "$schema" == bizic ]]; then
+    if [[ "$schema" == bizic || "$schema" == bizic_ipa ]]; then
         cp "$plugins/librime-lua.so" "$HOME/lib/rime-plugins/"
         unzip -q "$desktop" -d "$user"
     else
@@ -74,24 +74,40 @@ done
 sleep 1
 xdotool key --delay 120 ctrl+plus ctrl+plus ctrl+plus
 sleep .5
-xdotool type --delay 150 chidongxi
-sleep .5
-xdotool key --delay 250 space Return
-sleep .5
-xdotool type --delay 150 mairou
-sleep 1
-import -window root "$2/$1-candidates.png"
-xdotool key --delay 250 2 Return
-sleep .5
-xdotool type --delay 150 gaf-bo-la
-sleep .5
-xdotool key space
+if [[ "$1" == *_ipa ]]; then
+    xdotool type --delay 100 nga35n
+    xdotool key Tab
+    sleep 1
+    import -window root "$2/$1-candidates.png"
+    xdotool key --delay 250 space Return
+    for keys in m:35 ng:55; do
+        xdotool type --delay 100 "$keys"
+        xdotool key --delay 250 space Return
+    done
+    xdotool type --delay 100 tjha55nga24
+    xdotool key --delay 180 BackSpace 5 space
+    expected=$'ŋa³⁵ŋ\nm̩³⁵\nŋ̍⁵⁵\ntɕʰa⁵⁵ŋa²⁵'
+else
+    xdotool type --delay 150 chidongxi
+    sleep .5
+    xdotool key --delay 250 space Return
+    sleep .5
+    xdotool type --delay 150 mairou
+    sleep 1
+    import -window root "$2/$1-candidates.png"
+    xdotool key --delay 250 2 Return
+    sleep .5
+    xdotool type --delay 150 gaf-bo-la
+    sleep .5
+    xdotool key space
+    expected=$'yě gá\nsǐ lǔ\ngá-bola'
+fi
 sleep 1
 import -window root "$2/$1-commit.png"
 xdotool key --delay 150 ctrl+a ctrl+c
 sleep .5
 actual=$(timeout 5 xclip -selection clipboard -o)
 printf '%s\n%s\n' "$1" "$actual"
-test "$actual" = $'yě gá\nsǐ lǔ\ngá-bola'
+test "$actual" = "$expected"
 TEST
 done

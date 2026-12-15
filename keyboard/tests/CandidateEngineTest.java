@@ -100,6 +100,11 @@ public final class CandidateEngineTest {
         check(!hanSounds.isEmpty() && hanSounds.stream().allMatch(c -> c.text.codePoints().allMatch(Character::isIdeographic)
               && c.consumed == 0 && !c.lastSyllable.isEmpty()), "Direct Han sound commits contain only approved Han units");
         check(startSounds.get(0).text.equals("gó") && hanSounds.stream().anyMatch(c -> c.meaning.isEmpty()), "Spelling and unknown senses");
+        Candidate jin = startSounds.stream().filter(c -> c.lastSyllable.equals("jinv")).findFirst().get();
+        check(jin.text.equals("jìn") && jin.shortMeaning.equals("紧") && jin.meaning.equals("紧")
+                && CandidateEngine.matchesSpellingPrefix("jì", jin.lastSyllable, jin.text, false)
+                && !CandidateEngine.matchesSpellingPrefix("jí", jin.lastSyllable, jin.text, false),
+              "Only the matching marked prefix should offer the sentence-start jìn sense");
         Candidate tight = hanSounds.stream().filter(c -> c.lastSyllable.equals("jinv")).findFirst().get();
         check(tight.text.equals("经") && tight.shortMeaning.equals("紧") && tight.consumed == 0,
               "Attested standalone sense on its commit-ready Han suggestion");
@@ -121,6 +126,13 @@ public final class CandidateEngineTest {
               .anyMatch(c -> c.lexemeIds.equals(earthBranch) && c.shortMeaning.equals("地支午") &&
                              c.text.equals("萌") && c.consumed == 0),
               "The same confirmed local pairing can suggest the specific dictionary sense");
+        List<Candidate> followingChild = engine.nextSyllables("lir", Mode.HAN, Orthography.DIACRITIC);
+        check(followingChild.size() == 17 && followingChild.stream().allMatch(c ->
+                c.syllableOnly && c.shortMeaning.isEmpty() && c.meaning.isEmpty() && c.consumed == 0),
+              "The unglossed syllable hints after lǐ are available separately from glossed words");
+        check(engine.nextWords("w309", Mode.HAN, Orthography.DIACRITIC).stream().anyMatch(c ->
+                c.lexemeIds.equals("xu213-3-3") && c.text.equals("哪") && c.shortMeaning.equals("一")
+                && !c.syllableOnly && c.consumed == 0), "The hand panel can append the next word after 波俐");
         check(engine.nextSyllables("", Orthography.YE).isEmpty(), "Unknown context is not sentence start");
         check(engine.lookup("arcex", Mode.HAN).get(0).lastSyllable.equals("cex"), "Corrected tea spelling retains its final syllable");
         check(engine.scoreHandwritingPrefix("波俐") == 2, "Complete handwriting path");

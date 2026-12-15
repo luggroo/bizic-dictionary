@@ -214,6 +214,7 @@ std::string Lexicon::Impl::pack() const {
     });
     Writer result;
     result.data.append(packed::magic);
+    result.fixed(packed::byteOrder);
     result.block(pool.bytes.data);
     result.block(w.data);
     result.fixed(packed::checksum(result.data));
@@ -225,10 +226,12 @@ Lexicon::Impl::Impl(Image source) : image(std::move(source)) {
     const std::string_view bytes(image.data.get(), image.size);
     auto body = bytes.substr(0, bytes.size() - 4);
     Reader header{body};
-    if (header.take(packed::magic.size()) != packed::magic ||
-        Reader{bytes.substr(body.size())}.fixed() != packed::checksum(body)) invalid();
+    const auto format = header.take(packed::magic.size());
+    const bool legacy = format == packed::legacyMagic;
+    if (!legacy && (format != packed::magic || header.fixed() != packed::byteOrder)) invalid();
+    if (Reader{bytes.substr(body.size())}.fixed() != packed::checksum(body)) invalid();
     auto pool = header.block();
-    Reader r{header.block()};
+    Reader r{header.block(), legacy};
     header.finish();
     for (auto p : {&maxKey, &maxSyllable, &maxChinese, &maxWritten, &maxGlossLength, &maxToneBytes})
         *p = r.bounded(UINT32_MAX);

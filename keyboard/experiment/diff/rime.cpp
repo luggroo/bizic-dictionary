@@ -37,7 +37,7 @@ int main(int argc, char** argv) {
         if (cold) std::cerr << "ready_us " << micros(start) << '\n';
         Replay replay;
         auto send = [&](int k) {
-            api->process_key(session, k, (k >= 'A' && k <= 'Z') ? 1 : 0);
+            api->process_key(session, k, ((k >= 'A' && k <= 'Z') || k == '?') ? 1 : 0);
             RIME_STRUCT(RimeCommit, c);
             if (api->get_commit(session, &c)) {
                 replay.commit += c.text;
@@ -46,7 +46,13 @@ int main(int argc, char** argv) {
         };
         for (int k : keys) {
             auto keyStart = Clock::now();
-            send(k == '<' ? 0xff08 : k);
+            switch (k) {
+                case '<': send(0xff08); break;  // BackSpace
+                case '>': send(0xff09); break;  // Tab
+                case ']': send(0xff54); break;  // Down
+                case '[': send(0xff52); break;  // Up
+                default: send(k);
+            }
             replay.menu.clear();
             RIME_STRUCT(RimeContext, context);
             if (api->get_context(session, &context)) {

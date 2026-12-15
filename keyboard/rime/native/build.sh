@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linux/librime 1.13.1. Always stage in an isolated directory.
+# Linux shortcut for the historical differential/desktop runners. Always stage in an isolated directory.
 set -euo pipefail
 out=$(realpath -m "${1:?supply a temporary build directory}")
 mkdir -p "$out"
@@ -14,20 +14,10 @@ cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-flags=(-std=c++17 -DBIZIC_EXPERIMENT=1 -O2 -fPIC -Ishared/src)
-if [[ ${BIZIC_PACKED:-0} == 1 ]]; then flags+=(-DBIZIC_PACKED=1); fi
-compiler="${CXX:-c++}"
-"$compiler" "${flags[@]}" -c shared/src/lexicon.cpp -o "$tmp/lexicon.o"
-python3 -X utf8 rime/native/stage.py "$user" "${mixed[@]}"
-assets="$user/bizic-assets"
-python3 -X utf8 tools/session_glosses.py "$assets/gloss-pinyin.tsv"
-if [[ ${BIZIC_PACKED:-0} == 1 ]]; then
-    # stage.py exclusively creates bizic-assets in a fresh profile.
-    # Install only the compiled file. The TSV inputs stay in the build dir.
-    "$compiler" "${flags[@]}" experiment/memory/compile.cpp "$tmp/lexicon.o" -o "$tmp/compiler"
-    mv "$assets" "$tmp/source"
-    mkdir "$assets"
-    "$tmp/compiler" "$tmp/source" "$assets/bizic.idx"
-fi
-"$compiler" "${flags[@]}" -shared -Wl,-z,defs rime/native/adapter.cc "$tmp/lexicon.o" \
-    shared/src/session.cpp -lrime -o "$out/librime-bizic.so"
+packed=${BIZIC_PACKED:-0}
+cmake -S rime/native -B "$tmp" -DBIZIC_TESTS=OFF -DBIZIC_PACKED="$packed" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O2
+cmake --build "$tmp"
+if [[ "$packed" == 1 ]]; then mixed+=(--compiler "$tmp/bizic-compile"); fi
+python3 -X utf8 rime/native/stage.py "$user" --complete "${mixed[@]}"
+cp "$tmp/librime-bizic.so" "$out/"

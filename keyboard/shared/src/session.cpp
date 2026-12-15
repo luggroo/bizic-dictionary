@@ -148,6 +148,7 @@ struct Lookup {
 
     Choices reverse() const {
         Choices out;
+        if (!req.allowReverse) return out;
         if (!(req.chineseInput & ChineseNoMandarin) || req.handwritten) {
             auto first = std::begin(index::phrases);
             if (!req.handwritten)
@@ -212,16 +213,29 @@ struct Lookup {
         Choices out;
         append(out, Access::exact(words, input, req.mode, style), "dictionary", "spelling/frequency");
         auto other = reverse();
-        // Do not let a weak, untoned interjection suppress a frequent
-        // Chinese reading. Never displace an explicitly toned spelling.
-        bool promote = !other.empty() && other.front().rankReason == "ov";
-        if (!promote && !out.empty() && !other.empty() && tone(folded).empty()
+        // Keep OV hosts together for suffix generation. Their final position
+        // relative to direct spellings is decided in the mixed-menu ranker.
+        const bool ov = !other.empty() && other.front().rankReason == "ov";
+        if (!ov && !out.empty() && !other.empty() && tone(folded).empty()
             && folded.find_first_not_of("abcdefghijklmnopqrstuvwxyz") == std::string::npos) {
             const auto direct = Access::info(words, out.front().lexemeIds);
             const auto reverse = Access::info(words, other.front().lexemeIds);
-            promote = reverse.frequency > direct.frequency + 60;
+            // A frequent translation does not make all its secondary glosses
+            // frequent. Promote at most one primary gloss, and only against a
+            // spelling lacking a second frequency-bearing lexical witness.
+            const auto& hit = other.front();
+            if (reverse.frequency > direct.frequency && reverse.frequency - direct.frequency > 60 &&
+                !hit.shortMeaning.empty() &&
+                hit.meaning.substr(0, hit.meaning.find("；")) == hit.shortMeaning &&
+                std::none_of(out.begin() + 1, out.end(), [&](const Choice& c) {
+                    if (c.text != out.front().text) return false;
+                    return Access::info(words, c.lexemeIds).frequency != 0;
+                })) {
+                out.insert(out.begin(), std::move(other.front()));
+                other.erase(other.begin());
+            }
         }
-        auto slot = promote ? out.begin() : out.end();
+        auto slot = ov ? out.begin() : out.end();
         out.insert(slot, std::make_move_iterator(other.begin()), std::make_move_iterator(other.end()));
         return out;
     }
@@ -274,14 +288,24 @@ struct Lookup {
                     if (!ov) break;
                 }
                 if (forms.empty()) continue;
-                // Weak stems must not displace attested whole words on
-                // an unmarked boundary. Explicit "-" still forces a split.
+                // A frequent verb alone is not evidence of a split. Require
+                // a matching lexical stem boundary on an alternative reading
+                // before displacing a whole word. Explicit "-" still wins.
                 auto whole = std::find_if(out.begin(), out.end(), [](const Choice& c) {
-                    return c.source == "dictionary";
+                    return c.source == "dictionary" && !c.chineseReverse;
                 });
-                bool preferWhole = whole != out.end() &&
-                    Access::info(words, whole->lexemeIds).frequency >=
-                    Access::info(words, hits.front().lexemeIds).frequency;
+                bool preferWhole = whole != out.end();
+                if (preferWhole) {
+                    const auto host = Access::info(words, hits.front().lexemeIds);
+                    if (host.frequency > Access::info(words, whole->lexemeIds).frequency) {
+                        preferWhole = std::none_of(whole, out.end(), [&](const Choice& c) {
+                            if (c.chineseReverse) return false;
+                            const auto ye = Access::info(words, c.lexemeIds).ye;
+                            return ye.size() > host.ye.size() && ye.substr(0, host.ye.size()) == host.ye &&
+                                   (ye[host.ye.size()] == ' ' || ye[host.ye.size()] == '-');
+                        });
+                    }
+                }
                 out.insert(preferWhole ? out.end() : out.begin(), forms.begin(), forms.end());
                 break;
             }
@@ -419,6 +443,10 @@ std::vector<Choice> Session::query(const Request& r) const {
             q.append(out, words_.handwrittenWords(q.input, r.mode, q.style, r.includeExtensions),
                      "handwriting", "written-prefix");
             break;
+        case Intent::HandwritingSuggestions:
+            q.append(out, words_.handwritingSuggestions(q.input, r.mode, q.style),
+                     "handwriting", "glyph-prefix");
+            break;
         case Intent::NextGlyph:
             q.append(out, words_.nextHandwrittenGlyphs(q.input), "handwriting", "next-glyph");
             break;
@@ -448,11 +476,14 @@ std::vector<Choice> Session::query(const Request& r) const {
                 out.push_back(std::move(c));
             }
         }
+        const bool hasPhrase = !out.empty() && out.front().rankReason == "ov";
         std::unordered_map<std::string, int> senses;
         for (auto& c : out) {
             if (c.source == "personal") c.rank = -1;
             else if (c.composed) c.rank = 6; // Even an unrelated exact homophone precedes a guess.
-            else if (c.rankReason == "ov") c.rank = 0;
+            else if (c.rankReason == "ov") c.rank = r.preferSpelling ? 2 : 0;
+            else if ((r.preferSpelling || hasPhrase) && r.mode == Mode::Pinyin &&
+                     c.source == "dictionary" && !c.chineseReverse) c.rank = 1;
             else if (Access::rare(c.text, {index::common, std::size(index::common) - 1})) { c.rank = 5; c.rankReason = "rare-han"; }
             // A loan tag describes origin, not spelling confidence. Keep
             // dictionary spellings in their exact/optional tone order.

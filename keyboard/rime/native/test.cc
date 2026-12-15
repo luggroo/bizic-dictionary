@@ -1,4 +1,7 @@
 // Exercise the real composition and commit notifications, not a mock engine.
+#ifdef BIZIC_TEST_LOADER
+#include "loader.hpp"
+#endif
 #include "candidate.hpp"
 #include <rime/context.h>
 #include <rime/key_event.h>
@@ -76,7 +79,35 @@ void interactions(RimeSessionId s) {
     assert(committed(other) == "gá");
     type(other, "ngaf");
     assert(selected(other)->choice.history == "w685");
+    // A promoted reading must commit and learn its own ID, not the ID
+    // that occupied the same page slot in the unmodified Session result.
+    api->clear_composition(other);
+    type(other, "qima");
+    assert(api->highlight_candidate(other, 2));
+    auto promoted = selected(other);
+    assert(promoted->choice.lexemeIds == "w1794" && promoted->comment() == " 起码");
+    assert(promoted->start() == 0 && promoted->end() == 4 && promoted->choice.consumed == 4);
+    assert(api->select_candidate(other, 2));
+    assert(committed(other) == "qīmā");
+    type(other, "qima");
+    assert(selected(other)->choice.lexemeIds == "w1794");
+    assert(selected(other)->choice.rankReason == "learned");
     api->destroy_session(other);
+
+    // Learning a riding variant must not bring back a page of six
+    // identical glosses. Use a separate history from the 起码 test.
+    auto repeat = api->create_session();
+    assert(api->select_schema(repeat, "bizic_native"));
+    type(repeat, "qima ");
+    assert(committed(repeat) == "jì");
+    type(repeat, "qima");
+    assert(selected(repeat)->choice.rankReason == "learned");
+    assert(selected(repeat)->text() == "jì");
+    assert(api->highlight_candidate(repeat, 2));
+    assert(selected(repeat)->choice.lexemeIds == "w1794");
+    assert(api->select_candidate(repeat, 2));
+    assert(committed(repeat) == "qīmā");
+    api->destroy_session(repeat);
     api->clear_composition(s);
 
     // An editor navigation key outside a composition invalidates history.
@@ -143,10 +174,14 @@ int main(int argc, char** argv) {
     traits.app_name = "rime.bizic";
     traits.log_dir = "";
     traits.min_log_level = 2;
+#ifdef BIZIC_TEST_LOADER
+    if (!initializeBizicTest(api, &traits)) return 4;
+#else
     RIME_MODULE_LIST(modules, "default", "bizic");
     traits.modules = modules;
     api->setup(&traits);
     api->initialize(&traits);
+#endif
     auto s = api->create_session();
     assert(api->select_schema(s, "bizic_native"));
     if (argc == 3) {

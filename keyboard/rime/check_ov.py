@@ -53,6 +53,8 @@ if not native:
     assert indexed == composed
 
 engines = ("native",) if native else ("core", "rime")
+if sys.argv[2:] == ["--lua"]:
+    engines = ("rime",)
 for engine in engines:
     first = 0
     tested = set()

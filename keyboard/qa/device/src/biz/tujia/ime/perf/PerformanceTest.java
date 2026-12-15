@@ -86,7 +86,11 @@ public final class PerformanceTest extends Instrumentation {
             shell("dumpsys gfxinfo " + PKG + " reset");
             if (checkGestures) verifyGestures();
             else if (!startupOnly) {
-                if (!onlyLetters) timeSelections();
+                if (!onlyLetters) {
+                    dump("stage", "Timing ga candidate commits");
+                    timeSelections();
+                }
+                dump("stage", "Timing direct letters, fresh=" + freshKeys + ", pace=" + pace);
                 timeDirectKeys();
             }
             dump("gfx", shell("dumpsys gfxinfo " + PKG));
@@ -205,10 +209,28 @@ public final class PerformanceTest extends Instrumentation {
             SystemClock.sleep(50);
         }
         if (!pid.isEmpty()) throw new AssertionError("Cold process still present: " + pid + ", switch=" + switched + ", stop=" + stopped);
+        // Package and force-stop broadcasts can rebuild Android's enabled
+        // list after pidof is already empty. Check readiness before the clock.
+        int ready = 0;
+        for (int attempt = 0; attempt < 30 && ready < 3; attempt++) {
+            SystemClock.sleep(200);
+            java.util.List<String> enabled = java.util.Arrays.asList(shell("ime list -s").trim().split("\\r?\\n"));
+            boolean found = enabled.contains(PKG + "/.TujiaIme") || enabled.contains(PKG + "/" + PKG + ".TujiaIme");
+            ready = found && basePackage.equals(imeWindowPackage()) ? ready + 1 : 0;
+        }
+        if (ready < 3 || !shell("pidof " + PKG).trim().isEmpty())
+            throw new AssertionError("Cold IME not ready, enabled=" + shell("ime list -s"));
         long start = System.nanoTime();
-        shell("ime set biz.tujia.ime/.TujiaIme");
+        String selected = shell("ime set biz.tujia.ime/.TujiaIme").trim();
         runOnMainSync(() -> host.show(host.words));
-        Rect mode = awaitTypingHeader();
+        Rect mode;
+        try {
+            mode = awaitTypingHeader();
+        } catch (AssertionError timeout) {
+            throw new AssertionError("Switch result=" + selected + ", default="
+                    + shell("settings get secure default_input_method").trim() + ", enabled="
+                    + shell("ime list -s").trim(), timeout);
+        }
         metric("cold_visible", i, System.nanoTime() - start);
         showKnownWord(mode);
         metric("cold_lexical", i, System.nanoTime() - start);
@@ -229,7 +251,11 @@ public final class PerformanceTest extends Instrumentation {
 
     private void selectHan(Rect mode) {
         tap(mode);
-        if (find("更多") != null) {
+        if (find("设置") != null) {
+            tap(await("设置", true));
+            tap(await("汉字谐音", true));
+            await("汉字谐音", false);
+        } else if (find("更多") != null) {
             tap(await("更多", true));
             tap(await("汉字记音", true));
         }
@@ -268,16 +294,47 @@ public final class PerformanceTest extends Instrumentation {
         }
     }
 
+    // Android 15 publishes the direct-mode header while the IME window is
+    // still moving down by one row. The early "a" rectangle can hit "q".
+    // Wait before any warmup taps, outside the measured interval.
+    private Rect settledLetter() {
+        long until = SystemClock.uptimeMillis() + 15_000;
+        long since = 0;
+        Rect previous = null;
+        do {
+            Rect a = find("a");
+            long now = SystemClock.uptimeMillis();
+            if (a == null || !a.equals(previous)) {
+                previous = a;
+                since = now;
+            } else if (now - since >= 500) {
+                dump("directKey", "a " + a);
+                return a;
+            }
+            SystemClock.sleep(50);
+        } while (SystemClock.uptimeMillis() < until);
+        throw new AssertionError("Direct a key did not settle: " + previous);
+    }
+
     private void timeDirectKeys() throws Exception {
         runOnMainSync(() -> host.show(host.direct));
         await("英文直输", true);
-        Rect a = await("a", true);
+        Rect a = settledLetter();
         StringBuilder text = new StringBuilder();
+        int consecutiveMisses = 0;
         for (int i = -2; i < keys; i++) {
             text.append('a');
             if (pace > 0) SystemClock.sleep(pace);
             String observed = measure("letter", i, freshKeys ? await("a", true) : a, host.direct, text.toString());
-            if (observed != null) { text.setLength(0); text.append(observed); }
+            if (observed == null) {
+                consecutiveMisses = 0;
+            } else {
+                // Keep each diagnostic in the guest log. Three consecutive
+                // timeouts invalidate this run without wasting 34 * 15 s.
+                if (++consecutiveMisses >= 3) throw new AssertionError("Three consecutive letters missing");
+                text.setLength(0);
+                text.append(observed);
+            }
         }
     }
 
@@ -353,10 +410,19 @@ public final class PerformanceTest extends Instrumentation {
             }
         }
         if (root == null) return null;
-        for (AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByText(label)) {
+        // The northern dictionary adds senses to the same action. Require
+        // both original meanings, the exact output and the actual editor commit.
+        boolean eat = label.equals("吃、咬，架");
+        for (AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByText(eat ? "，架" : label)) {
             try {
                 if (!n.refresh() || !n.isVisibleToUser()) continue;
-                if (!label.equals(String.valueOf(n.getContentDescription())) && !label.equals(String.valueOf(n.getText()))) continue;
+                String description = String.valueOf(n.getContentDescription());
+                if (eat) {
+                    if (!description.endsWith("，架")) continue;
+                    java.util.List<String> senses = java.util.Arrays.asList(
+                            description.substring(0, description.length() - 2).split("[、；]"));
+                    if (!senses.contains("吃") || !senses.contains("咬")) continue;
+                } else if (!label.equals(description) && !label.equals(String.valueOf(n.getText()))) continue;
                 Rect bounds = new Rect();
                 n.getBoundsInScreen(bounds);
                 if (!bounds.isEmpty()) return bounds;

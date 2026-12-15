@@ -62,6 +62,11 @@ if [[ -d "$source_root/res" ]]; then
   "$build_tools/aapt2" compile --dir "$source_root/res" -o "$work/resources.zip"
   resources+=("$work/resources.zip")
 fi
+if [[ "$application_id" == "biz.tujia.ime.e2e" ]]; then
+  assets_dir="$work/test-assets"
+  mkdir -p "$assets_dir"
+  cp "$root_dir/rime/ipa-typing.tsv" "$assets_dir/"
+fi
 if [[ -n "$assets_dir" ]]; then resources+=(-A "$assets_dir"); fi
 "$build_tools/aapt2" link -I "$platform_jar" --manifest "$work/AndroidManifest.xml" \
   --java "$work/generated" --min-sdk-version 23 --target-sdk-version 35 \

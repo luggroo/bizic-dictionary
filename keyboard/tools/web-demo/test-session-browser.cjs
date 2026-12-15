@@ -39,6 +39,29 @@ const root = path.resolve(__dirname, '../../../build/bizic-session/keyboard');
       const row = core.reverseChinese('chirou', 0, 1, '', false).find(c => c.ids === 'w2059 w684');
       return [row.short, row.sessionChoice.shortMeaning, row.sessionChoice.composed, row.sessionChoice.lexemeIds];
     }), ['吃肉‹组›', '吃肉', true, 'w2059 w684']);
+    await page.locator('#ipaMode').click();
+    await page.locator('#ipa-shortcuts').check();
+    await draft.pressSequentially('m:35ng:55');
+    assert.equal(await page.locator('#candidates .word strong').first().innerText(), 'm̩³⁵ŋ̍⁵⁵');
+    await draft.fill('');
+    await page.locator('#ipa-physical').check();
+    assert(!(await page.locator('#ipa-shortcuts').isChecked()));
+    const special = {'<':'Backspace', '>':'Tab', ']':'ArrowDown', '[':'ArrowUp'};
+    const traces = fs.readFileSync(path.join(__dirname,'../../rime/ipa-typing.tsv'),'utf8').trim().split(/\r?\n/);
+    for(const trace of traces){
+      const [keys,expected] = trace.split('\t');
+      await page.evaluate(()=>{output.value='';output.setSelectionRange(0,0)});
+      await draft.focus();
+      for(const key of keys)await page.keyboard.press(special[key]||key);
+      assert.equal(await draft.inputValue(),expected,keys);
+      if(process.argv[2] && keys==='nga35n]]['){
+        await page.screenshot({path:path.join(path.dirname(process.argv[2]),'ipa.png')});
+      }
+      await page.keyboard.press('Space');
+      assert.equal(await page.evaluate(()=>output.value),expected,keys);
+      assert.equal(await draft.inputValue(),'',keys);
+    }
+    console.log('PASS: Chromium physical IPA keyboard previews and commits',traces.length);
     assert.deepEqual(errors, []);
     console.log('PASS: Chromium commit of generated and dictionary OV choices with exact source IDs');
   } finally {

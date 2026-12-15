@@ -1,0 +1,481 @@
+{
+  "asset_bytes": {
+    "bizic.idx": {
+      "raw": 22445602,
+      "zlib9": 12129603,
+      "sha256": "d4809ff4aa826d60e795f705a10cba80c4768e2d5f399a759a3e42391132286a"
+    },
+    "ipa-completions.tsv": {
+      "raw": 192022,
+      "zlib9": 57447,
+      "sha256": "c408bd853cdf48b5d64d148367beda26ff930f93132adefd0db803e292ee9880"
+    },
+    "medians.tsv": {
+      "raw": 1616181,
+      "zlib9": 733379,
+      "sha256": "3b8011cbfafefd40a0ba0d242bc246beb5abc159523cf74ffa2e36626f04543e"
+    },
+    "mobilenet-v2.onnx.0": {
+      "raw": 8314280,
+      "zlib9": 7566678,
+      "sha256": "683a572c449b48c1475f4a4802271be76ddc3febdd508600234623b254417668"
+    },
+    "mobilenet-v2.onnx.1": {
+      "raw": 8314280,
+      "zlib9": 7719259,
+      "sha256": "a963f56a947c143d06c4e48dc8f3d9fed381e3bee22af2616b4bcdb6890e910c"
+    }
+  },
+  "rounds": [
+    {
+      "query": {
+        "prefix": {
+          "choices": 2,
+          "warmup_bytes": 0,
+          "held_bytes": 1368,
+          "peak_bytes": 2528,
+          "p50_us": 9.417,
+          "p95_us": 11.147,
+          "p99_us": 82.529
+        },
+        "tone": {
+          "choices": 13,
+          "warmup_bytes": 0,
+          "held_bytes": 10808,
+          "peak_bytes": 25800,
+          "p50_us": 62.109,
+          "p95_us": 129.608,
+          "p99_us": 178.636
+        },
+        "reverse": {
+          "choices": 24,
+          "warmup_bytes": 560,
+          "held_bytes": 27304,
+          "peak_bytes": 45088,
+          "p50_us": 202.13,
+          "p95_us": 366.649,
+          "p99_us": 458.8
+        },
+        "fuzzy": {
+          "choices": 3,
+          "warmup_bytes": 0,
+          "held_bytes": 2712,
+          "peak_bytes": 4984,
+          "p50_us": 34.585,
+          "p95_us": 94.634,
+          "p99_us": 151.757
+        },
+        "southwestern": {
+          "choices": 2,
+          "warmup_bytes": 0,
+          "held_bytes": 1400,
+          "peak_bytes": 6312,
+          "p50_us": 38.507,
+          "p95_us": 104.472,
+          "p99_us": 153.481
+        },
+        "suffix": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1400,
+          "peak_bytes": 83000,
+          "p50_us": 156.02,
+          "p95_us": 286.881,
+          "p99_us": 316.634
+        },
+        "ov": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1736,
+          "peak_bytes": 4976,
+          "p50_us": 32.319,
+          "p95_us": 37.701,
+          "p99_us": 63.92
+        },
+        "ov_suffix": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1432,
+          "peak_bytes": 4976,
+          "p50_us": 37.301,
+          "p95_us": 46.737,
+          "p99_us": 148.299
+        },
+        "direct_ipa": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 616,
+          "peak_bytes": 616,
+          "p50_us": 3.307,
+          "p95_us": 3.622,
+          "p99_us": 4.47
+        },
+        "dictionary_ipa": {
+          "choices": 78,
+          "warmup_bytes": 0,
+          "held_bytes": 73624,
+          "peak_bytes": 158104,
+          "p50_us": 491.498,
+          "p95_us": 750.001,
+          "p99_us": 916.363
+        },
+        "handwriting": {
+          "choices": 81,
+          "warmup_bytes": 70760,
+          "held_bytes": 89760,
+          "peak_bytes": 159936,
+          "p50_us": 214.702,
+          "p95_us": 409.803,
+          "p99_us": 607.967
+        },
+        "prediction": {
+          "choices": 3,
+          "warmup_bytes": 0,
+          "held_bytes": 3576,
+          "peak_bytes": 5848,
+          "p50_us": 7.178,
+          "p95_us": 8.121,
+          "p99_us": 38.076
+        },
+        "syllable": {
+          "choices": 8,
+          "warmup_bytes": 0,
+          "held_bytes": 4936,
+          "peak_bytes": 9464,
+          "p50_us": 6.127,
+          "p95_us": 7.606,
+          "p99_us": 79.762
+        },
+        "ipa_prefix": {
+          "choices": 18,
+          "warmup_bytes": 0,
+          "held_bytes": 19960,
+          "peak_bytes": 29824,
+          "p50_us": 209.775,
+          "p95_us": 302.751,
+          "p99_us": 316.544
+        },
+        "strokes": {
+          "choices": 12,
+          "warmup_bytes": 0,
+          "held_bytes": 392,
+          "peak_bytes": 60192,
+          "p50_us": 47.317,
+          "p95_us": 84.604,
+          "p99_us": 120.292
+        }
+      },
+      "heap": {
+        "lexicon": 6352656,
+        "ipa_completions": 1145624,
+        "strokes": 6493336
+      },
+      "array": {
+        "ov": 54080,
+        "endings": 4000,
+        "shortcuts": 7104,
+        "syllables": 34596
+      }
+    },
+    {
+      "query": {
+        "prefix": {
+          "choices": 2,
+          "warmup_bytes": 0,
+          "held_bytes": 1368,
+          "peak_bytes": 2528,
+          "p50_us": 9.952,
+          "p95_us": 10.567,
+          "p99_us": 18.854
+        },
+        "tone": {
+          "choices": 13,
+          "warmup_bytes": 0,
+          "held_bytes": 10808,
+          "peak_bytes": 25800,
+          "p50_us": 63.645,
+          "p95_us": 137.369,
+          "p99_us": 182.258
+        },
+        "reverse": {
+          "choices": 24,
+          "warmup_bytes": 560,
+          "held_bytes": 27304,
+          "peak_bytes": 45088,
+          "p50_us": 198.832,
+          "p95_us": 346.364,
+          "p99_us": 451.37
+        },
+        "fuzzy": {
+          "choices": 3,
+          "warmup_bytes": 0,
+          "held_bytes": 2712,
+          "peak_bytes": 4984,
+          "p50_us": 35.752,
+          "p95_us": 43.983,
+          "p99_us": 119.254
+        },
+        "southwestern": {
+          "choices": 2,
+          "warmup_bytes": 0,
+          "held_bytes": 1400,
+          "peak_bytes": 6312,
+          "p50_us": 36.787,
+          "p95_us": 64.13,
+          "p99_us": 79.845
+        },
+        "suffix": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1400,
+          "peak_bytes": 83000,
+          "p50_us": 156.631,
+          "p95_us": 305.817,
+          "p99_us": 379.713
+        },
+        "ov": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1736,
+          "peak_bytes": 4976,
+          "p50_us": 32.253,
+          "p95_us": 37.735,
+          "p99_us": 131.271
+        },
+        "ov_suffix": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1432,
+          "peak_bytes": 4976,
+          "p50_us": 37.457,
+          "p95_us": 69.482,
+          "p99_us": 137.789
+        },
+        "direct_ipa": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 616,
+          "peak_bytes": 616,
+          "p50_us": 3.296,
+          "p95_us": 4.091,
+          "p99_us": 4.625
+        },
+        "dictionary_ipa": {
+          "choices": 78,
+          "warmup_bytes": 0,
+          "held_bytes": 73624,
+          "peak_bytes": 158104,
+          "p50_us": 551.956,
+          "p95_us": 1003.569,
+          "p99_us": 1273.425
+        },
+        "handwriting": {
+          "choices": 81,
+          "warmup_bytes": 70760,
+          "held_bytes": 89760,
+          "peak_bytes": 159936,
+          "p50_us": 243.732,
+          "p95_us": 513.022,
+          "p99_us": 770.049
+        },
+        "prediction": {
+          "choices": 3,
+          "warmup_bytes": 0,
+          "held_bytes": 3576,
+          "peak_bytes": 5848,
+          "p50_us": 8.003,
+          "p95_us": 8.378,
+          "p99_us": 10.07
+        },
+        "syllable": {
+          "choices": 8,
+          "warmup_bytes": 0,
+          "held_bytes": 4936,
+          "peak_bytes": 9464,
+          "p50_us": 5.767,
+          "p95_us": 9.091,
+          "p99_us": 47.08
+        },
+        "ipa_prefix": {
+          "choices": 18,
+          "warmup_bytes": 0,
+          "held_bytes": 19960,
+          "peak_bytes": 29824,
+          "p50_us": 260.956,
+          "p95_us": 465.826,
+          "p99_us": 566.384
+        },
+        "strokes": {
+          "choices": 12,
+          "warmup_bytes": 0,
+          "held_bytes": 392,
+          "peak_bytes": 60192,
+          "p50_us": 51.162,
+          "p95_us": 130.369,
+          "p99_us": 166.813
+        }
+      },
+      "heap": {
+        "lexicon": 6352656,
+        "ipa_completions": 1145624,
+        "strokes": 6493336
+      },
+      "array": {
+        "ov": 54080,
+        "endings": 4000,
+        "shortcuts": 7104,
+        "syllables": 34596
+      }
+    },
+    {
+      "query": {
+        "prefix": {
+          "choices": 2,
+          "warmup_bytes": 0,
+          "held_bytes": 1368,
+          "peak_bytes": 2528,
+          "p50_us": 9.736,
+          "p95_us": 11.12,
+          "p99_us": 95.637
+        },
+        "tone": {
+          "choices": 13,
+          "warmup_bytes": 0,
+          "held_bytes": 10808,
+          "peak_bytes": 25800,
+          "p50_us": 62.452,
+          "p95_us": 152.021,
+          "p99_us": 215.442
+        },
+        "reverse": {
+          "choices": 24,
+          "warmup_bytes": 560,
+          "held_bytes": 27304,
+          "peak_bytes": 45088,
+          "p50_us": 193.72,
+          "p95_us": 313.928,
+          "p99_us": 349.792
+        },
+        "fuzzy": {
+          "choices": 3,
+          "warmup_bytes": 0,
+          "held_bytes": 2712,
+          "peak_bytes": 4984,
+          "p50_us": 33.977,
+          "p95_us": 68.595,
+          "p99_us": 127.753
+        },
+        "southwestern": {
+          "choices": 2,
+          "warmup_bytes": 0,
+          "held_bytes": 1400,
+          "peak_bytes": 6312,
+          "p50_us": 35.805,
+          "p95_us": 95.772,
+          "p99_us": 150.676
+        },
+        "suffix": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1400,
+          "peak_bytes": 83000,
+          "p50_us": 145.876,
+          "p95_us": 262.974,
+          "p99_us": 377.37
+        },
+        "ov": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1736,
+          "peak_bytes": 4976,
+          "p50_us": 31.686,
+          "p95_us": 86.006,
+          "p99_us": 124.563
+        },
+        "ov_suffix": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 1432,
+          "peak_bytes": 4976,
+          "p50_us": 38.411,
+          "p95_us": 62.097,
+          "p99_us": 155.799
+        },
+        "direct_ipa": {
+          "choices": 1,
+          "warmup_bytes": 0,
+          "held_bytes": 616,
+          "peak_bytes": 616,
+          "p50_us": 3.137,
+          "p95_us": 3.452,
+          "p99_us": 25.743
+        },
+        "dictionary_ipa": {
+          "choices": 78,
+          "warmup_bytes": 0,
+          "held_bytes": 73624,
+          "peak_bytes": 158104,
+          "p50_us": 506.171,
+          "p95_us": 751.218,
+          "p99_us": 894.094
+        },
+        "handwriting": {
+          "choices": 81,
+          "warmup_bytes": 70760,
+          "held_bytes": 89760,
+          "peak_bytes": 159936,
+          "p50_us": 205.294,
+          "p95_us": 325.153,
+          "p99_us": 373.28
+        },
+        "prediction": {
+          "choices": 3,
+          "warmup_bytes": 0,
+          "held_bytes": 3576,
+          "peak_bytes": 5848,
+          "p50_us": 7.621,
+          "p95_us": 9.296,
+          "p99_us": 84.821
+        },
+        "syllable": {
+          "choices": 8,
+          "warmup_bytes": 0,
+          "held_bytes": 4936,
+          "peak_bytes": 9464,
+          "p50_us": 5.786,
+          "p95_us": 6.323,
+          "p99_us": 7.941
+        },
+        "ipa_prefix": {
+          "choices": 18,
+          "warmup_bytes": 0,
+          "held_bytes": 19960,
+          "peak_bytes": 29824,
+          "p50_us": 221.391,
+          "p95_us": 349.367,
+          "p99_us": 420.473
+        },
+        "strokes": {
+          "choices": 12,
+          "warmup_bytes": 0,
+          "held_bytes": 392,
+          "peak_bytes": 60192,
+          "p50_us": 50.275,
+          "p95_us": 133.303,
+          "p99_us": 150.385
+        }
+      },
+      "heap": {
+        "lexicon": 6352656,
+        "ipa_completions": 1145624,
+        "strokes": 6493336
+      },
+      "array": {
+        "ov": 54080,
+        "endings": 4000,
+        "shortcuts": 7104,
+        "syllables": 34596
+      }
+    }
+  ]
+}

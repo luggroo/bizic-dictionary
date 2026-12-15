@@ -6,6 +6,8 @@ plugins {
 }
 
 def experiment = providers.gradleProperty('bizicExperiment').getOrElse('false') == 'true'
+// Opt in to named unsigned Session variants without changing regular assemble or release.
+def sessionBuild = providers.gradleProperty('bizicSessionBuild').getOrElse('false') == 'true'
 def keyboardOnly = providers.gradleProperty('keyboardOnly').map { it.toBoolean() }.getOrElse(false)
 
 def online = providers.gradleProperty('autoUpdate').getOrElse('false')
@@ -57,13 +59,21 @@ android {
             }
         }
     }
-    // Only the debug variant can opt into a different lookup engine. The
-    // choice is per build, never stored in IME preferences or user content.
+    // This choice never enters IME preferences or user content.
     buildTypes {
         debug {
             externalNativeBuild.cmake.arguments "-DBIZIC_EXPERIMENT=${experiment ? 'ON' : 'OFF'}"
         }
         release { externalNativeBuild.cmake.arguments '-DBIZIC_EXPERIMENT=OFF' }
+        if (sessionBuild) {
+            session {
+                // debuggable selects CMake Debug. Keep the production compiler flags
+                // and ABI set, but never pick up a debug or distribution key.
+                debuggable true
+                signingConfig null
+                externalNativeBuild.cmake.arguments '-DBIZIC_EXPERIMENT=ON'
+            }
+        }
     }
     buildFeatures { buildConfig true }
     externalNativeBuild {
@@ -87,7 +97,7 @@ android {
     sourceSets {
         main.java.srcDir(autoUpdate ? 'src/online/java' : 'src/offline/java')
         if (autoUpdate) {
-            ['release', 'debug'].each { type ->
+            buildTypes.names.each { type ->
                 getByName(type).manifest.srcFile 'src/online/AndroidManifest.xml'
                 getByName(type).res.srcDir 'src/online/res'
             }
@@ -123,7 +133,8 @@ androidComponents {
             sourceFiles.from(rootProject.file('tools/session_glosses.py'))
             typing.set(typingOnly)
             // Online builds must keep the exact update-compatible content archive.
-            annotatePos.set(experiment && variant.buildType == 'debug' && !autoUpdate)
+            annotatePos.set(!autoUpdate && (variant.buildType == 'session' ||
+                    (experiment && variant.buildType == 'debug')))
         }
         variant.sources.assets.addGeneratedSourceDirectory(task, { it.outputDirectory })
     }

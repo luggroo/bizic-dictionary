@@ -8,9 +8,15 @@ extension. Python and Node are build tools only.
 python3 -X utf8 keyboard/rime/package.py packages
 ```
 
-The desktop and iOS ZIP archives contain the same four schemas and Lua modules.
+The desktop and iOS ZIP archives contain the same seven schemas and Lua modules.
 Only the desktop ZIP includes the optional patch for new installations. Keep generated
 indexes and archives out of Git.
+
+The three dictionary outputs each have an original ID with reverse lookup and a
+`_spell` ID for spelling only. They share a single set of shards. The fifth
+field of each row encodes the mixed verb flag followed by the optional spelling
+verb flag and one-based position within the exact or completion block. Always
+update the Lua translator and shards together. Direct IPA is independent.
 
 ## Regenerate language rules
 

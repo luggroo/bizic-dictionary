@@ -4,12 +4,13 @@ import re
 from default_ipa import ROOT, PITCH, candidate_ipa
 
 
-def check_generated_ipa(lua, rules):
-    expected = {}
+def check_generated_ipa(lua, rules, display):
+    canonical = {}
     for phone, ye, _, _ in rules:
         if not phone.endswith(PITCH[ye[-1]]):
             raise ValueError(f"Unexpected Longshan tone in converter: {ye} → {phone}")
-        expected.setdefault(ye, phone)
+        canonical.setdefault(ye, phone)
+    expected = {ye: display(phone) for ye, phone in canonical.items()}
 
     # Read the actual output, including aliases, OV suggestions and completions.
     forms = set()
@@ -47,6 +48,6 @@ def check_generated_ipa(lua, rules):
             north.add((phone, gloss))
     for ye, gloss in (("ngaf", "我"), ("gaf", "吃"), ("duf", "毒"), ("bav", "看")):
         ipa = expected[ye]
-        if (ipa, gloss) not in north or (ye, ipa, gloss) not in forms:
+        if (canonical[ye], gloss) not in north or (ye, ipa, gloss) not in forms:
             raise ValueError(f"Missing shared IPA example: {ye} {ipa} {gloss}")
-    print("IPA defaults agree across Rime, converter and Android/web examples")
+    print("Generated IPA agrees with projected converter and Android/web examples")

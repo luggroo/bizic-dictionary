@@ -293,3 +293,115 @@ check_stderr(result.stderr)
 for (key, expected), line in zip(picks, result.stdout.splitlines(), strict=True):
     assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
 print(f"{len(picks)} IPA selections with preceding text passed")
+
+# Physical key streams with independent expected commits. Keep the 142-case
+# baseline separate so extra coverage cannot change the historical denominator.
+traces = [line.split("\t") for line in Path(__file__).with_name("ipa-typing.tsv")
+          .read_text(encoding="utf8").splitlines()]
+pairs = [(a + "|" + b, x + y) for a, x in codes.items() for b, y in codes.items()]
+tones = [(key + str(i) + str(j), value + "¹²³⁴⁵"[i-1] + "¹²³⁴⁵"[j-1])
+         for key, value in codes.items() for i in range(1, 6) for j in range(1, 6)]
+streams = traces + pairs + tones
+result = subprocess.run(sys.argv[1:], text=True, capture_output=True, check=True,
+                        input="".join("bizic_ipa " + key + "\n" for key, _ in streams))
+check_stderr(result.stderr)
+for (key, expected), line in zip(streams, result.stdout.splitlines(), strict=True):
+    assert line.split("\t", 1)[0] == "bizic_ipa " + key, line
+    assert line.rsplit("\t=", 1)[1] == expected, (key, expected, line)
+print(f"IPA streams: {len(traces)} edits and spellings, {len(pairs)} separated pairs, {len(tones)} contours")
+
+
+# Kept separate from the historical assertions. Check dictionary IPA against
+# real key events, without using the forward shortcut algorithm as the oracle.
+import ipa_corpus
+ipa_corpus.check(sys.argv[1:], check_stderr)
+
+# Keep the historical suite's denominator fixed. Both adapters put dictionary
+# alternatives on page one, but retain their own order among those readings.
+def check_first_page(command):
+    readings = {
+        "bizic": ("jì", "mà jì", "jī", "mōngjī", "māqī", "mādóng"),
+        "bizic_ye": ("jiv", "mav jiv", "jix", "mongxjix", "maxqix", "maxdongf"),
+        "bizic_phone": ("tɕi⁵³", "ma⁵³ tɕi⁵³", "tɕi⁵⁵", "mɔŋ⁵⁵tɕi⁵⁵",
+                        "ma⁵⁵tɕʰi⁵⁵", "ma⁵⁵tɔŋ³⁵"),
+    }
+    keys = ["qima", "qima.", "qima.1", "qima.4", "qima3", "qima4", "qima5"]
+    queries = [f"{schema} {key}" for schema in readings for key in keys]
+    queries += ["bizic pa", "bizic haizi", "bizic qima-lie"]
+    result = subprocess.run(command, input="".join(q + "\n" for q in queries),
+                            text=True, capture_output=True, check=True)
+    check_stderr(result.stderr)
+    menus, commits = {}, {}
+    for query, line in zip(queries, result.stdout.splitlines(), strict=True):
+        actual, *items, commit = line.split("\t")
+        assert actual == query and commit.startswith("="), line
+        menus[query] = [tuple(v.strip() for v in item.split("|", 1)) for item in items]
+        commits[query] = commit[1:]
+    for schema, expected in readings.items():
+        key = schema + " qima"
+        page, second = menus[key], menus[key + "."]
+        assert len(page) == 6 and commits[key] == expected[0], page
+        assert {g for _, g in page[2:]} == {"起码", "怎么", "何不", "气马"}, page
+        assert page[:2] + second[:4] == [(s, "骑马") for s in expected], (page, second)
+        for suffix, text in [(".1", expected[2]), (".4", expected[5]),
+                             ("3", page[2][0]), ("4", page[3][0]), ("5", page[4][0])]:
+            assert commits[key + suffix] == text, (key, suffix, text, commits[key + suffix])
+    # Mixed pages keep every original tone, including the third 把.
+    assert menus["bizic pa"][4] == ("pà", "把"), menus["bizic pa"]
+    assert [g for _, g in menus["bizic haizi"]] == ["孩子"] * 6, menus["bizic haizi"]
+    assert commits["bizic qima-lie"] == "jì-lie", menus["bizic qima-lie"]
+    print("First-page glosses, variant selection, single-gloss fallback and suffix passed")
+
+
+check_first_page(sys.argv[1:])
+
+
+# Switch within one librime session. Check the full menu, including hidden
+# reverse entries and any verb hosts used to derive suffixes.
+def check_output_pairs(command):
+    outputs = {"bizic": ("ngá", "gá-bola"),
+               "bizic_ye": ("ngaf", "gaf-boxlax"),
+               "bizic_phone": ("ŋa³⁵", "ka³⁵pɔ⁵⁵la⁵⁵")}
+    result = subprocess.run([*command, "--schemas"], text=True, capture_output=True, check=True)
+    check_stderr(result.stderr)
+    names = dict(row.split("\t", 1) for row in result.stdout.splitlines())
+    prefix = "bizic_native" if "bizic_native" in names else "bizic"
+    for suffix, title in [("", "调号"), ("_ye", "叶式"), ("_phone", "音标")]:
+        assert names[prefix + suffix] == f"毕兹语·{title}·汉查土", names
+        assert names[prefix + suffix + "_spell"] == f"毕兹语·{title}", names
+    assert names[prefix + "_ipa"] == "毕兹语·IPA 直打", names
+    print("Deployed schemas:", list(names.values()))
+    queries = []
+    for mode in outputs:
+        queries.append(mode + " wo")
+        queries.extend(mode + "_spell " + k for k in
+                       ("ngaf", "wo", "qima", "chirou", "chirou-hu", "chifan", "gaf-bo-la"))
+        queries.append(mode + " wo")
+    result = subprocess.run([*command, "--all"], input="\n".join(queries) + "\n",
+                            text=True, capture_output=True, check=True)
+    check_stderr(result.stderr)
+    for query, line in zip(queries, result.stdout.splitlines(), strict=True):
+        actual, *items, commit = line.split("\t")
+        assert actual == query and commit.startswith("="), line
+        schema, key = query.split()
+        base = schema.removesuffix("_spell")
+        pronoun, past = outputs[base]
+        if schema == base or key == "ngaf":
+            assert commit[1:] == pronoun and "我" in items[0], line
+            continue
+        assert "‹组›" not in line, line
+        if key == "wo":
+            assert items and all(item.split("|")[0] != pronoun for item in items), line
+        elif key == "qima":
+            assert "骑马" not in line and "怎么" in line and "起码" in line, line
+            assert items[0].split("|")[1].strip() in ("怎么", "起码", "何不"), line
+        elif key == "gaf-bo-la":
+            assert commit[1:] == past, line
+        else:
+            assert "吃肉" not in line and "吃饭" not in line, line
+        if key in ("wo", "qima", "gaf-bo-la"):
+            print("Spelling:", line[:300])
+    print(f"Three output pairs, {len(queries)} schema and spelling checks passed")
+
+
+check_output_pairs(sys.argv[1:])

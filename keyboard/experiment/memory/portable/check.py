@@ -47,6 +47,7 @@ def build(src, baseline):
         path = src / name
         code = path.read_text().replace("private:", "public:")
         path.write_text(code.replace("unique_ptr<const Impl>", "unique_ptr<Impl>"))
+    shutil.copyfile(HERE.parent / "features/allocations.hpp", src / "allocations.hpp")
     probe = (HERE.parent / "features/measure.cpp").read_text()
     if not baseline:
         for key in ("spellingPrefixes", "markedPrefixes"):

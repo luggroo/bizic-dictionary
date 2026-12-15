@@ -292,7 +292,7 @@ public final class SessionChoice: Decodable {
 /// One input context, used serially. No persistence or UI work in the adapter.
 public final class InputSession {
     public enum Output: Int32 { case ye, marked, ipa, directIpa }
-    public enum Intent: Int32 { case mixed, lookup, reverse, handwritten, next, completion, syllable, ipaPrefix, nextGlyph }
+    public enum Intent: Int32 { case mixed, lookup, reverse, handwritten, next, completion, syllable, ipaPrefix, nextGlyph, handwritingSuggestions }
 
     private let dictionary: TujiaDictionary // Keep borrowed native dictionary alive.
     private let handle: OpaquePointer
@@ -306,15 +306,63 @@ public final class InputSession {
 
     public var history: String { String(cString: tji_session_history(handle)) }
 
+    private func beginRequest(_ valid: Bool) -> Bool {
+        menu = []
+        // A rejected request must also discard the native physical composition.
+        if !valid { _ = tji_session_ipa_key(handle, 27) }
+        return valid
+    }
+
     public func query(_ input: String, form: InputForm = .spelling, output: Output = .marked,
                       intent: Intent = .mixed, chineseInput: UInt32 = 0, handwritten: Bool = false,
                       caret: Int32 = -1, dialects: Int32 = 3, includeExtensions: Bool = true,
                       learn: Bool = false) throws -> [SessionChoice] {
-        menu = []
-        guard !input.utf8.contains(0), caret >= -1, Int(caret) <= input.utf16.count,
+        guard beginRequest(!input.utf8.contains(0) && caret >= -1 && Int(caret) <= input.utf16.count),
               let ptr = tji_session_query(handle, input, form.rawValue, output.rawValue, intent.rawValue,
                                           chineseInput, handwritten ? 1 : 0, caret, dialects,
                                           includeExtensions ? 1 : 0, learn ? 1 : 0) else { return [] }
+        return try snapshot(ptr)
+    }
+
+    /// Order the matching prefix rows from the host's existing personal dictionary.
+    public static func personalOrder(_ counts: [Int32]) -> [Int] {
+        var indices = counts
+        let size = indices.withUnsafeMutableBufferPointer {
+            tji_rank_personal($0.baseAddress, $0.count)
+        }
+        return indices.prefix(size).map(Int.init)
+    }
+
+    public func setInputPolicy(allowReverse: Bool = true, preferSpelling: Bool = false) {
+        menu = []
+        tji_session_set_input_policy(handle, allowReverse ? 1 : 0, preferSpelling ? 1 : 0)
+    }
+
+    public enum IPAKey {
+        case character(Character), backspace, next, previous, cancel
+    }
+
+    /// A nil result leaves the current composition unchanged. The host
+    /// decides whether to commit it before forwarding an unhandled key.
+    public func ipaKey(_ key: IPAKey) throws -> (items: [SessionChoice], selected: SessionChoice?)? {
+        let code: Int32
+        switch key {
+        case .character(let c):
+            guard let ascii = c.asciiValue, ascii >= 32 else { return nil }
+            code = Int32(ascii)
+        case .backspace: code = 8
+        case .next: code = 9
+        case .previous: code = -1
+        case .cancel: code = 27
+        }
+        guard let ptr = tji_session_ipa_key(handle, code) else { return nil }
+        let rows = try snapshot(ptr)
+        let index = tji_session_ipa_index(handle)
+        return (rows, rows.indices.contains(index) ? rows[index] : nil)
+    }
+
+    private func snapshot(_ ptr: UnsafePointer<CChar>) throws -> [SessionChoice] {
+        menu = []
         menu = try JSONDecoder().decode([SessionChoice].self, from: Data(bytes: ptr, count: strlen(ptr)))
         return menu
     }
@@ -328,13 +376,11 @@ public final class InputSession {
     }
 
     public func reset(history: String = "") -> Bool {
-        menu = []
-        return !history.utf8.contains(0) && tji_session_reset(handle, history) != 0
+        return beginRequest(!history.utf8.contains(0)) && tji_session_reset(handle, history) != 0
     }
 
     public func addPhrase(key: String, text: String) -> Bool {
-        menu = []
-        return !key.utf8.contains(0) && !text.utf8.contains(0) && tji_session_add_phrase(handle, key, text) != 0
+        return beginRequest(!key.utf8.contains(0) && !text.utf8.contains(0)) && tji_session_add_phrase(handle, key, text) != 0
     }
 }
 #endif

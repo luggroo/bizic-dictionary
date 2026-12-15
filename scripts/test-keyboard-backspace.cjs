@@ -537,6 +537,9 @@ async function exercise(browser, url, mobile) {
       await draft.fill('qq qh B D L');
       await expectDraft('qq qh B D L');
       await draft.fill('');
+      await draft.pressSequentially('m:35ng:55');
+      await expectDraft('m:35ng:55', 'm̩³⁵ŋ̍⁵⁵');
+      await draft.fill('');
       await draft.pressSequentially('nga:35pa:53');
       await expectDraft('nga:35pa:53', 'ŋa³⁵pa⁵³');
       await draft.press('1');

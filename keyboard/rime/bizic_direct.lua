@@ -6,7 +6,7 @@ for key in pairs(keys) do longest = math.max(longest, #key) end
 for v in rules.vowels:gmatch("[^\128-\191][\128-\191]*") do vowels[v] = true end
 
 return function(input, seg)
-  local s = input:gsub(":([1-5])", "%1")
+  local s = input
   local buf, i = {}, 1
   local menu, base
   while i <= #s do
@@ -22,7 +22,8 @@ return function(input, seg)
         if vowels[buf[j]] then buf[j] = buf[j].."̃"; break end
       end
       i = i+1
-    elseif c == "|" then
+    -- Keep m: and ng: intact when followed immediately by a tone.
+    elseif c == "|" or (c == ":" and s:sub(i+1,i+1):match("[1-5]")) then
       i = i+1
     else
       local key = c

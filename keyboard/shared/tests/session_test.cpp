@@ -31,6 +31,76 @@ Choice first(Session& session, const std::string& input, Output out = Output::Ma
     return hits.front();
 }
 
+// Use one-based ranks for comparisons with the six visible candidate slots.
+// An exact source ID can be much further down the menu than its homograph.
+int rankOf(const std::vector<Choice>& menu, const std::string& text, const std::string& id = {}) {
+    for (const auto& c : menu)
+        if (c.text == text && (id.empty() || c.lexemeIds == id)) return c.rank + 1;
+    return 0;
+}
+
+void plainRanking(Session& s) {
+    std::ifstream rows("shared/tests/plain-ranking.tsv");
+    std::string key, text, id, winner;
+    std::getline(rows, winner); // header
+    int old, before, mixed, direct, count = 0;
+    while (rows >> key >> text >> id >> old >> before >> mixed >> direct) {
+        std::getline(rows >> std::ws, winner);
+        assert(before > old && direct <= old);
+        Request r{key};
+        for (bool spelling : {false, true}) {
+            r.preferSpelling = spelling;
+            const auto menu = s.query(r);
+            const int expected = spelling ? direct : mixed;
+            if (rankOf(menu, text) != expected || !rankOf(menu, winner)) {
+                std::cerr << "Ranking changed: " << key << " " << id << " spelling=" << spelling << '\n';
+                std::abort();
+            }
+            auto exact = find(menu, text, id);
+            assert(exact.start == 0 && exact.end == int(key.size()) && !exact.chineseReverse);
+        }
+        ++count;
+    }
+    assert(count == 32);
+    // Outside the sample. The r in -er can be part of an untoned word,
+    // while an explicitly typed tone on both syllables disambiguates it.
+    assert(first(s, "kongqier").lexemeIds == "yubao-60756-v-1581");
+    assert(first(s, "kongxqier").lexemeIds == "yubao-60757-v-0448");
+    assert(first(s, "kongfqierx").lexemeIds == "yubao-60756-v-1581");
+    Request r{"wo"};
+    assert(s.query(r).front().lexemeIds == "w1585");
+    r.preferSpelling = true;
+    assert(s.query(r).front().lexemeIds == "w2373");
+    r.input = "qima";
+    assert(rankOf(s.query(r), "qímā", "w1795") == 2);
+    assert(first(s, "qima").phraseGloss == "骑马");
+    r.input = "ga-hu";
+    assert(s.query(r).front().chain == "hu"); // explicit boundaries still win
+    r.allowReverse = false;
+    for (const auto& input : {"wo", "chirou", "chirou-lie", "chiroulie"}) {
+        r.input = input;
+        for (const auto& c : s.query(r)) assert(!c.chineseReverse && !c.composed);
+    }
+}
+
+// Optional exhaustive check. The caller groups the rows by key to query
+// each menu only once, even when several hundred senses share an input.
+void auditPlain(Session& s) {
+    std::string key, previous, text, id;
+    std::vector<Choice> mixed, direct;
+    while (std::cin >> key >> text >> id) {
+        if (key != previous) {
+            Request r{key};
+            mixed = s.query(r);
+            r.preferSpelling = true;
+            direct = s.query(r);
+            previous = key;
+        }
+        std::cout << id << '\t' << rankOf(mixed, text) << '\t' << rankOf(mixed, text, id)
+                  << '\t' << rankOf(direct, text) << '\t' << rankOf(direct, text, id) << '\n';
+    }
+}
+
 void morphology(Session& s) {
     auto eat = first(s, "gaf");
     assert(eat.lexemeIds == "w684" && eat.verbHost == "w684" && eat.pos == "vt.");
@@ -135,13 +205,18 @@ void edits(Session& s) {
 } // namespace
 
 int main(int argc, char** argv) {
-    assert(argc == 2);
+    assert(argc == 2 || (argc == 3 && std::string(argv[2]) == "--audit-plain"));
     const std::string dir = "shared/bundle/Assets/";
     auto words = read(dir + "words.tsv");
     const TestLexicon lexicon(words + read(dir + "northern-words.tsv"), read(dir + "ngrams.tsv"),
                           read(dir + "syllable_bigrams.tsv"), read(dir + "syllable_senses.tsv"),
                           read(dir + "handwriting-readings.tsv"), read(argv[1]));
     Session s(lexicon), another(lexicon);
+    if (argc == 3) {
+        auditPlain(s);
+        return 0;
+    }
+    plainRanking(s);
     morphology(s);
     identity(s);
     edits(s);

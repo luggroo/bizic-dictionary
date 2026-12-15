@@ -1,9 +1,9 @@
 """Attribute bytes read and net C++ allocations at each mapped decode step."""
+import argparse
 import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -68,8 +68,29 @@ def instrument(out):
     };
     warm(chineseWords, "allChinese");
     warm(handwriting.words, "allHand");''')
+    # A nested part of "pronunciations", not an additional top-level
+    # section. The remaining reading/gloss IDs are shared with exact search.
+    for start, code in (
+        ("c.starts_.load(r, 0);", """const size_t begin = r.data.size(), heap = current();
+        size_t regional = 0, fuzzy = 0;
+        c.starts_.load(r, 0);"""),
+        ("auto text = r.text();", "const size_t left = r.data.size(); auto text = r.text();"),
+        ("options.push_back({std::move(text), packed::narrow(r.bounded(UINT32_MAX))});",
+         """options.push_back({std::move(text), packed::narrow(r.bounded(UINT32_MAX))});
+                if (options.back().rules == ChineseSouthwestern) regional += left - r.data.size();
+                else if (options.back().rules) fuzzy += left - r.data.size();"""),
+        ("auto count = r.count();\n        c.readings.reserve(count);", r"""
+        std::fprintf(stderr, "pronunciations subset (starts and syllables): %zu bytes, +%zu heap, "
+                     "including %zu fuzzy and %zu regional bytes\n",
+                     begin - r.data.size(), current() - heap, fuzzy, regional);
+        auto count = r.count();
+        c.readings.reserve(count);""")
+    ):
+        assert head.count(start) == 1, start
+        head = head.replace(start, code)
     file.write_text(head + sep + tail)
-    counter = (HERE / "features/measure.cpp").read_text().split('#include "lexicon.cpp"')[0]
+    shutil.copyfile(HERE / "features/allocations.hpp", out / "allocations.hpp")
+    counter = '#include "allocations.hpp"\n#include <cstdio>\n'
     (out / "probe.cpp").write_text(counter + (out / "lexicon.cpp").read_text() + r'''
 #include "mapped_index.hpp"
 int main(int argc, char** argv) {
@@ -82,13 +103,16 @@ int main(int argc, char** argv) {
 ''')
 
 
-def main(path):
+def main(path, rounds):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         instrument(work)
         subprocess.run([os.getenv("CXX", "g++"), "-std=c++17", "-O2", "-DBIZIC_EXPERIMENT=1",
                         "-DBIZIC_PACKED=1", "probe.cpp", "-o", "sections"], cwd=work, check=True)
         rows = subprocess.check_output([work / "sections", path], text=True).splitlines()
+        for _ in range(1, rounds):
+            if subprocess.check_output([work / "sections", path], text=True).splitlines() != rows:
+                raise RuntimeError("section measurements differ across starts")
         parsed = [line.split("\t") for line in rows]
         assert sum(int(r[1]) for r in parsed) == path.stat().st_size
         other = int(parsed[-1][2]) - sum(int(r[2]) for r in parsed[:-1])
@@ -101,4 +125,10 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("index", type=Path)
+    parser.add_argument("--rounds", type=int, default=1)
+    args = parser.parse_args()
+    if args.rounds < 1:
+        parser.error("rounds must be positive")
+    main(args.index, args.rounds)

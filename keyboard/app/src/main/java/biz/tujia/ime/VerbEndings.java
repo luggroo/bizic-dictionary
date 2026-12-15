@@ -102,6 +102,45 @@ final class VerbEndings {
         {"niexi", "niexxix", "nierxir"},
     };
     // End generated rules
+    static final class Option {
+        final String base, form, gloss, separator;
+        final int order;
+        final boolean modal;
+
+        Option(String base, String form, String gloss, String separator, int order, boolean modal) {
+            this.base = base;
+            this.form = form;
+            this.gloss = gloss;
+            this.separator = separator;
+            this.order = order;
+            this.modal = modal;
+        }
+    }
+
+    private static native Option[] endings(byte[] chain, byte[] prefix, boolean ye);
+
+    static Option[] options(String chain, String prefix, boolean ye) {
+        if (NativeCore.SESSION)
+            return endings(NativeCore.encode(chain), NativeCore.encode(prefix), ye);
+        return legacyOptions(chain, prefix, ye);
+    }
+
+    static Option[] legacyOptions(String chain, String prefix, boolean ye) {
+        List<Option> menu = new ArrayList<>();
+        String[][] options = following(chain);
+        int extra = !prefix.isEmpty() && chain.isEmpty() ? MODALS.length : 0;
+        for (int i = 0; i < options.length + extra; i++) {
+            boolean modal = i >= options.length;
+            String[] row = modal ? MODALS[i - options.length] : options[i];
+            String[] forms = modal ? new String[]{row[ye ? 2 : 3]} : spellings(row, ye);
+            for (String form : forms) {
+                if (matchesPrefix(prefix, row, form, modal))
+                    menu.add(new Option(row[0], form, row[1], separator(chain, row[0]), i, modal));
+            }
+        }
+        return menu.toArray(new Option[0]);
+    }
+
     static String[][] following(String chain) {
         if (chain.isEmpty()) return ROOT;
         String last = chain.substring(chain.lastIndexOf('-') + 1);

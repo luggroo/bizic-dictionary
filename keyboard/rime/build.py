@@ -1,5 +1,6 @@
 """Build the standalone Rime files from the checked-out keyboard snapshot."""
 
+import argparse
 import json
 import os
 import re
@@ -9,16 +10,23 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from schemas import write_schemas
+import custom_ipa
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0, str(root / "keyboard/tools"))
 from check_ipa import check_generated_ipa
-from default_ipa import PROFILE, converter_rules
+from default_ipa import PITCH, PROFILE, converter_rules
 from ov_evidence import mandarin_readings
 from ov_phrases import compile_phrases, render
 from language_rules import IPA, SUFFIX, direct_menus, endings, shortcuts, trans
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--custom-ipa", action="store_true", help="use personal dictionary notation and explicit H")
+personal = parser.parse_args().custom_ipa
+if personal and PITCH != custom_ipa.PITCHES:
+    raise ValueError("The personal package requires x55, f35, r21, v53")
+display = custom_ipa.display if personal else lambda ipa: ipa
 assets = root / "keyboard/shared/bundle/Assets"
 app = root / "keyboard/app/src/main/assets"
 out = Path(os.environ.get("BIZIC_OUT", here / "dist"))
@@ -44,11 +52,15 @@ han = mandarin_readings()
 records = {}
 exact_phrases = set()
 index = defaultdict(dict)
+spelling = defaultdict(dict)
 
 
-def put(code, rec, rank):
-    if code and (rec not in index[code] or rank > index[code][rec]):
-        index[code][rec] = rank
+def put(code, rec, rank, *, direct=False):
+    if not code:
+        return
+    for table in ((index, spelling) if direct else (index,)):
+        if rec not in table[code] or rank > table[code][rec]:
+            table[code][rec] = rank
 
 
 count = 0
@@ -67,8 +79,8 @@ for f in ("words.tsv", "northern-words.tsv"):
             + 10 * (f == "words.tsv")
         )
         rec = (y, a, gloss, id in hosts, "")
-        put(norm(y), rec, score + 3000)
-        put(norm(plain), rec, score + 1900)
+        put(norm(y), rec, score + 3000, direct=True)
+        put(norm(plain), rec, score + 1900, direct=True)
         records[id] = r
         for n, g in enumerate(dict.fromkeys([gloss] + re.split("[；;，、]", r[3]))):
             h = re.split("[（(]", g)[0].strip()
@@ -86,11 +98,17 @@ for f in ("words.tsv", "northern-words.tsv"):
 # Shared phrase projection. Keep productive guesses out of prefix completions.
 projection = list(compile_phrases(records, hosts, readings=han))
 # Generate short completions only when there is room, without loading a large trie on iOS.
-best = defaultdict(list)
-for k, v in index.items():
-    top = max(v, key=v.get)
-    for i in range(1, min(len(k), 6)):
-        best[k[:i]].append((v[top] - len(k) * 20, top))
+def completions(table):
+    best = defaultdict(list)
+    for k, v in table.items():
+        top = max(v, key=v.get)
+        for i in range(1, min(len(k), 6)):
+            best[k[:i]].append((v[top] - len(k) * 20, top))
+    return best
+
+
+best = completions(index)
+typed_best = completions(spelling)
 print("OV by origin", Counter(p.source for p in projection))
 for phrase in projection:
     label = phrase.label
@@ -127,13 +145,9 @@ for phrase in projection:
 buckets = defaultdict(list)
 
 
-def line(rec):
-    y, a, g, verb, ids = rec
-    return "|".join([y, a, trans(y), g.replace("|", "/"), "v" if verb else "n", ids])
-
-
-for k in sorted(index.keys() | best.keys()):
-    hits = sorted(index.get(k, {}), key=index[k].get, reverse=True)
+def select(key, table, prefixes, block_prefix):
+    entries = table.get(key, {})
+    hits = sorted(entries, key=entries.get, reverse=True)
     seen = set()
     exact = []
     extra = []
@@ -141,16 +155,39 @@ for k in sorted(index.keys() | best.keys()):
         if rec[:3] in seen:
             continue
         seen.add(rec[:3])
-        exact.append(line(rec))
-    if len(exact) < 3 and k not in exact_phrases:
-        for _, rec in sorted(best[k], reverse=True):
+        exact.append(rec)
+    if len(exact) < 3 and not block_prefix:
+        for _, rec in sorted(prefixes.get(key, []), reverse=True):
             if rec[:3] in seen or rec[0].startswith("-"):
                 continue
             seen.add(rec[:3])
-            extra.append(line(rec))
+            extra.append(rec)
             if len(extra) + len(exact) >= 3:
                 break
-    buckets[k[0]].append(k + "\t" + "\t".join(exact) + "#" + "\t".join(extra))
+    return exact, extra
+
+
+def encode(mixed, typed):
+    # One shared shard. The fifth field stores mixed verb status (or '-'
+    # for a spelling-only completion), then optional spelling status/order.
+    # A reverse hit can mask a spelling or have different verb eligibility.
+    def line(rec, flags):
+        y, a, g, _, ids = rec
+        return "|".join([y, a, display(trans(y)), g.replace("|", "/"), flags, ids])
+
+    def status(rec):
+        return "v" if rec[3] else "n"
+
+    positions = {rec[:3]: status(rec) + str(i) for i, rec in enumerate(typed, 1)}
+    rows = [line(rec, status(rec) + positions.pop(rec[:3], "")) for rec in mixed]
+    rows.extend(line(rec, "-" + positions[rec[:3]]) for rec in typed if rec[:3] in positions)
+    return "\t".join(rows)
+
+
+for k in sorted(index.keys() | best.keys()):
+    exact, extra = select(k, index, best, k in exact_phrases)
+    typed, more = select(k, spelling, typed_best, False)
+    buckets[k[0]].append(k + "\t" + encode(exact, typed) + "#" + encode(extra, more))
 for letter, data in buckets.items():
     raw = "\n" + "\n".join(data) + "\n"
     assert "]===]" not in raw
@@ -170,19 +207,23 @@ def lua_table(obj):
 
 suffixes = {
     "ipa_separator": PROFILE["suffixSeparator"],
-    "rows": [row[:5] for row in endings()],
+    "rows": [(*row[:4], display(row[4])) for row in endings()],
     "nominal": dict.fromkeys(SUFFIX["nominal"], True),
     "terminal": dict.fromkeys(SUFFIX["terminal"], True),
     "special": {a+"-"+b: [g, sep] for a, b, g, sep in SUFFIX["special"]},
     "separators": SUFFIX["separators"],
     "prefixes": SUFFIX["modalPrefixes"],
 }
-keys = {"codes": shortcuts(), "vowels": IPA["vowels"], "menus": direct_menus()}
+codes = custom_ipa.explicit_aspiration(shortcuts()) if personal else shortcuts()
+keys = {"codes": codes, "vowels": IPA["vowels"], "menus": direct_menus(codes)}
 for module, values in (("endings", suffixes), ("codes", keys)):
     (lua / f"bizic_{module}.lua").write_text(
         "return " + lua_table(values) + "\n", encoding="utf-8"
     )
 for f in here.glob("bizic*.lua"):
     shutil.copy(f, lua / f.name)
-check_generated_ipa(lua, converter_rules())
-write_schemas(out)
+check_generated_ipa(lua, converter_rules(), display)
+modes = write_schemas(out, codes=codes, personal=personal)
+desktop = (here / "default.custom.yaml").read_text(encoding="utf8")
+if re.findall(r"- schema: (\w+)", desktop) != modes:
+    raise ValueError("Desktop schema list differs from generated schemas")

@@ -50,6 +50,8 @@ node keyboard/tools/web-demo/test-session-browser.cjs build/bizic-session/ov.png
 
 ![Chromium 中输入 chirou，候选 sǐ gá 上方显示「吃肉‹组›」](session-ov.png)
 
+在实验副本的「音标」中启用「实体键盘直打」。例如输入 `nga35n`，按一次 Tab 选 ŋ，再按空格提交 ŋa³⁵ŋ。上下键回看或向下选，退格撤销一个原始键，Esc 取消。直打用 1–5 标调，原有「显示组合键」模式保留 `:35` 和数字选词。手动点选、移动光标或离开当前输入时切断快捷键串，已有草稿仍按普通编辑器规则处理。实体键盘使用一个共享 Lexicon 的独立 Session，避免补全查询覆盖未提交的键串。[Chromium 验证截图](../../experiment/phase2/chromium-ipa.png)和[42 条共用逐键样本](../../rime/ipa-typing.tsv)覆盖换选、隔音、鼻化、连续音节和带调音节辅音。
+
 直接试验 IPA、后缀链、手写范围或会话内学习时，调用开发副本的 `core.openSession()`，可传入 `ipa-completions.tsv` 文本启用分方言 IPA 补全。每个编辑上下文使用自己的会话。提交时传入同一次查询返回的原候选对象。重新查询、重置、修改个人词组或成功提交后，旧菜单失效。
 
 ```js
@@ -78,7 +80,7 @@ node keyboard/tools/web-demo/bench-session.cjs legacy build/bizic-session/legacy
 node keyboard/tools/web-demo/bench-session.cjs session build/bizic-session/keyboard/engine-data.js
 ```
 
-### Web 与 Swift 实测
+### 第一阶段 Web 与 Swift 实测
 
 在 Debian 13 x86_64、WASI SDK 25、Node v24.22.1、Swift 6.1.2 下，比较 PR #115 的 `f099983` 与独立实验构建。新分支默认构建的原始 WASM 和解压后的引擎包均与基线逐字节一致。实验构建只在开发目录生成，使用相同词表并增加词性标注。
 

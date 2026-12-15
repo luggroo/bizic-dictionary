@@ -1,0 +1,65 @@
+{
+  "source": "0c958e3a809f60ab24a394d26b7af7149a43d4fa",
+  "rounds": [
+    {
+      "tsv": {
+        "zip": 2448065,
+        "delta": 1620234,
+        "build_ms": 101.8,
+        "replay_in_memory_ms": 10.51
+      },
+      "mapped": {
+        "zip": 12129806,
+        "delta": 12129818,
+        "build_ms": 300.82,
+        "replay_in_memory_ms": 174.77
+      },
+      "lua": {
+        "zip": 1897694,
+        "delta": 256848,
+        "build_ms": 22.38,
+        "replay_in_memory_ms": 0.26
+      }
+    },
+    {
+      "tsv": {
+        "zip": 2448065,
+        "delta": 1620234,
+        "build_ms": 11.81,
+        "replay_in_memory_ms": 0.53
+      },
+      "mapped": {
+        "zip": 12129806,
+        "delta": 12129818,
+        "build_ms": 109.24,
+        "replay_in_memory_ms": 57.73
+      },
+      "lua": {
+        "zip": 1897694,
+        "delta": 256848,
+        "build_ms": 15.3,
+        "replay_in_memory_ms": 0.29
+      }
+    },
+    {
+      "tsv": {
+        "zip": 2448065,
+        "delta": 1620234,
+        "build_ms": 17.45,
+        "replay_in_memory_ms": 0.64
+      },
+      "mapped": {
+        "zip": 12129806,
+        "delta": 12129818,
+        "build_ms": 96.99,
+        "replay_in_memory_ms": 73.74
+      },
+      "lua": {
+        "zip": 1897694,
+        "delta": 256848,
+        "build_ms": 16.76,
+        "replay_in_memory_ms": 0.34
+      }
+    }
+  ]
+}

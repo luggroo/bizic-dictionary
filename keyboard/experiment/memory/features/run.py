@@ -68,6 +68,7 @@ def instrument(src):
         edit(target, 'if (!omit("sound")) ' + target)
     edit("if (!entry.meaning.empty()) {\n                Query fullWord;",
          'if (!omit("sense_group") && !entry.meaning.empty()) {\n                Query fullWord;')
+    (src / "allocations.hpp").write_bytes((HERE / "allocations.hpp").read_bytes())
     probe = (HERE / "measure.cpp").read_text()
     (src / "measure.cpp").write_text(probe.replace('#include "lexicon.cpp"', source+"\n"))
 

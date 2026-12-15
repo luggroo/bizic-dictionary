@@ -135,7 +135,9 @@ function rememberWord(input,form){
 function learnedChoices(value){
   const key=value.toLowerCase(),scheme=mode===0?orthography:mode;
   if(!learningEnabled)return [];
-  return learned.filter(x=>x.count>=2&&x.scheme===scheme&&x.key.startsWith(key)).sort((a,b)=>b.count-a.count).map(row=>({form:row.form,short:'',meaning:'',source:'learned',kind:0,consumed:value.length,commit:()=>submit(row.form)}));
+  const matches=learned.filter(x=>x.scheme===scheme&&x.key.startsWith(key));
+  const visible=core?.rankPersonal?core.rankPersonal(matches):matches.filter(x=>x.count>=2).sort((a,b)=>b.count-a.count);
+  return visible.map(row=>({form:row.form,short:'',meaning:'',source:'learned',kind:0,consumed:value.length,commit:()=>submit(row.form)}));
 }
 function switchInputMode(next,event){
   choose(next);

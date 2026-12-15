@@ -5,7 +5,7 @@
 namespace tujia {
 
 enum class Output { Ye, Marked, Ipa, DirectIpa };
-enum class Intent { Mixed, Lookup, Reverse, Handwritten, Next, Completion, Syllable, IpaPrefix, NextGlyph };
+enum class Intent { Mixed, Lookup, Reverse, Handwritten, Next, Completion, Syllable, IpaPrefix, NextGlyph, HandwritingSuggestions };
 struct Request {
     std::string input;
     Mode mode = Mode::Pinyin;
@@ -17,6 +17,8 @@ struct Request {
     int dialects = 3; // IPA index: 1 north, 2 south
     bool includeExtensions = true;
     bool learn = false; // session-local, opt in
+    bool allowReverse = true; // mobile switch, including suffix host lookup
+    bool preferSpelling = false; // Mixed: prefer a typed word to reverse hits and implicit splits
 };
 
 // Session candidates retain Candidate's ordered lexemeIds and editor boundaries.

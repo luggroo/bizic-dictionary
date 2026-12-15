@@ -210,6 +210,9 @@ inline constexpr Hint hints[] = {
     {"zzf", "⁴", "zzf"},
     {"zzg", "⁵", "zzg"},
 };
+inline constexpr std::string_view spellingKeys = "abcdefghijklmnopqrstuvwxyz-";
+inline constexpr std::string_view ipaInitials = "abcdefghijklmnopqrstuvwxyz?CSTUZ^";
+inline constexpr std::string_view ipaKeys = "abcdefghijklmnopqrstuvwxyz?CSTUZ^12345~:|";
 inline constexpr Pair codes[] = {
     {"tsh", "tsʰ"},
     {"tjh", "tɕʰ"},

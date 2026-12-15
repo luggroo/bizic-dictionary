@@ -8,10 +8,12 @@ web="$work/keyboard"
 mkdir -p "$web"
 bash "$tools/build-core.sh" "$work/session.wasm" --session
 cp site/keyboard/*.{js,css,html,tsv} "$web/"
+cat "$tools/physical-ipa.js" >> "$web/ipa.js"
 python3 "$tools/embed-core.py" --session "$work/session.wasm" "$web/engine-data.js"
 {
   echo 'const openTujiaCore=(()=>{'
   cat "$tools/ui/core-runtime.js" "$tools/session.js"
   echo 'return openSessionKeyboard;})();'
 } > "$web/core-runtime.js"
-node "$tools/test-session.cjs" "$web/engine-data.js"
+python3 -B keyboard/rime/ipa_corpus.py --write-with-edits "$work/ipa-traces.tsv"
+BIZIC_IPA_TRACES="$work/ipa-traces.tsv" node "$tools/test-session.cjs" "$web/engine-data.js"

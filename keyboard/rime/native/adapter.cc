@@ -1,4 +1,5 @@
 #include "candidate.hpp"
+#include "first_page.hpp"
 #ifdef BIZIC_PACKED
 #include "mapped_index.hpp"
 #endif
@@ -32,7 +33,14 @@ class Translator final : public rime::Translator {
 public:
     Translator(const rime::Ticket& ticket, std::shared_ptr<const tujia::Lexicon> words)
         : rime::Translator(ticket), words_(std::move(words)), session_(*words_) {
-        const auto& id = engine_->schema()->schema_id();
+        auto id = engine_->schema()->schema_id();
+        const std::string suffix = "_spell";
+        if (id.size() >= suffix.size() &&
+            id.compare(id.size() - suffix.size(), suffix.size(), suffix) == 0) {
+            request_.allowReverse = false;
+            request_.preferSpelling = true;
+            id.resize(id.size() - suffix.size());
+        }
         if (id == "bizic_native_ye") request_.output = tujia::Output::Ye;
         if (id == "bizic_native_phone") request_.output = tujia::Output::Ipa;
         if (id == "bizic_native_ipa") request_.output = tujia::Output::DirectIpa;
@@ -42,6 +50,7 @@ public:
         if (config->GetInt("bizic/chinese_input", &flags) && flags >= 0)
             request_.chineseInput = static_cast<uint32_t>(flags);
         config->GetBool("bizic/learn", &learn_);
+        config->GetInt("bizic/first_page_variants", &variants_);
         if (auto phrases = config->GetMap("bizic/phrases")) {
             for (const auto& pair : *phrases)
                 if (auto text = rime::As<rime::ConfigValue>(pair.second))
@@ -82,7 +91,10 @@ public:
         request_.input = input;
         request_.learn = learn_ && !engine_->context()->get_option("incognito");
         auto result = rime::New<rime::FifoTranslation>();
-        for (auto& value : session_.query(request_)) {
+        auto menu = session_.query(request_);
+        if (request_.allowReverse && request_.output != tujia::Output::DirectIpa)
+            diversify(menu, engine_->schema()->page_size(), variants_);
+        for (auto& value : menu) {
             if (value.start != 0 || value.end <= 0 || size_t(value.end) > input.size()) continue;
             result->Append(rime::New<Candidate>(seg.start, std::move(value)));
         }
@@ -93,6 +105,7 @@ private:
     std::shared_ptr<const tujia::Lexicon> words_;
     tujia::Session session_;
     tujia::Request request_;
+    int variants_ = 0;
     bool learn_ = false;
     boost::signals2::scoped_connection commit_, unhandled_;
 };

@@ -85,7 +85,7 @@ def verify_component_icons(apk, aapt, manifest, keyboard_only=False):
 
 
 def verify(apk, typing_only, keyboard_only=False, reader=None, online=False, experimental=False):
-    expected, _ = asset_files(typing_only, experimental=experimental)
+    expected, _ = asset_files(typing_only, experimental=experimental and not online)
     learning = {}
     if not keyboard_only:
         folder = reader or ROOT / 'build/platform-reader'
@@ -129,7 +129,15 @@ def verify(apk, typing_only, keyboard_only=False, reader=None, online=False, exp
         if native != {f"lib/{abi}/{name}" for abi in packages for name in libraries}:
             raise ValueError(f"Unexpected set of native libraries: {sorted(native)}")
         for lib in native:
-            if archive.read(lib)[:4] != b"\x7fELF":
+            binary = archive.read(lib)
+            if lib.endswith("/libtujia_core.so") and experimental:
+                # These JNI methods only exist in a Session build. A POS table
+                # alone cannot establish that the APK contains the new engine.
+                for method in ("VerbEndings_endings", "NativeCore_physicalIpa", "NativeCore_rankPersonal"):
+                    symbol = f"Java_biz_tujia_ime_{method}\x00".encode("ascii")
+                    if symbol not in binary:
+                        raise ValueError(f"Session bridge missing {method}: {lib}")
+            if binary[:4] != b"\x7fELF":
                 raise ValueError(f"Invalid native library: {lib}")
     print(f"{apk.name}: {len(required)} matching assets, {len(native)} native libraries across {len(packages)} ABIs")
     print("SHA-256", hashlib.sha256(apk.read_bytes()).hexdigest())
@@ -143,7 +151,7 @@ if __name__ == "__main__":
     parser.add_argument("--keyboard-only", action="store_true")
     parser.add_argument("--aapt", type=Path, help="Verify the offline manifest with Android Build Tools aapt")
     parser.add_argument("--reader", type=Path, help="Directory containing the exact learning.zip and pin used to build the APK")
-    parser.add_argument("--bizic-experiment", action="store_true", help="Check offline debug POS annotations")
+    parser.add_argument("--bizic-experiment", action="store_true", help="Check the Session JNI bridge and offline POS annotations")
     args = parser.parse_args()
     if args.aapt:
         manifest = verify_channel_manifest(args.apk, args.aapt, args.online, args.keyboard_only, args.typing_only)

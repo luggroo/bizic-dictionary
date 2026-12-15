@@ -23,7 +23,7 @@ KEYBOARD_FILES = (
     'shared/src/strokes.cpp', 'shared/src/edit.cpp', 'tools/web-demo/build-core.sh',
     'shared/src/session_access.hpp', 'shared/src/session_index.hpp',
     'shared/src/session.cpp', 'shared/src/session.hpp', 'shared/include/tujia_session.h',
-    'shared/src/language_rules.hpp', 'shared/src/language_rules_data.hpp',
+    'shared/src/personal.hpp', 'shared/src/physical_keys.hpp', 'shared/src/language_rules.hpp', 'shared/src/language_rules_data.hpp',
     'tools/generate_language_rules.py', 'tools/language_rules.py', 'tools/data/language-rules.json',
     'tools/generate_session_index.py', 'tools/session_glosses.py',
     'tools/ov_phrases.py', 'tools/ov_evidence.py', 'tools/data/ov-frames.tsv', 'tools/data/mandarin.tsv',
@@ -37,6 +37,7 @@ KEYBOARD_FILES = (
     'app/build.gradle', 'tools/prepare_keyboard_assets.py', 'tools/candidate_previews.py',
     'app/src/main/java/biz/tujia/ime/KeyboardGuide.java',
     'app/src/main/java/biz/tujia/ime/ChineseLookupControls.java',
+    'app/src/main/java/biz/tujia/ime/UserDictionary.java',
     'app/src/main/java/biz/tujia/ime/VerbEndings.java',
     'app/src/main/java/biz/tujia/ime/IpaKeyboard.java',
     'app/src/main/java/biz/tujia/ime/KeyboardSettings.java',
@@ -58,7 +59,7 @@ KEYBOARD_FILES = (
     'tools/handwriting_ipa.cjs', 'tools/import_handwriting_tones.py', 'tools/tag_ipa_completions.py',
     'tools/default_ipa.py', 'tools/data/ipa/ipa-completions.tsv', 'tools/data/ipa/handwriting-ipa.tsv',
     'tools/data/ipa/handwriting-tones.tsv', 'rime/build.py', 'rime/check_ipa.py', 'rime/bizic_lookup.lua',
-    'rime/bizic_direct.lua', 'rime/schemas.py',
+    'rime/bizic_direct.lua', 'rime/schemas.py', 'rime/custom_ipa.py',
 )
 SITE_FILES = (
     'data.json.gz', 'dictionary.json.gz', 'gloss-reviews.json', 'annotated-books.json',

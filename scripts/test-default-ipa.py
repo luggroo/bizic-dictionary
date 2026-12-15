@@ -107,14 +107,18 @@ assert.equal(table.longshan['bà'], 'pa⁵⁴');
     native = (sandbox / "keyboard/shared/src/language_rules_data.hpp").read_text()
     for syllable, ipa in (("bav", "pa⁵⁴"), ("ngaf", "ɴa⁴⁵")):
         assert f'"{syllable}", "{ipa}"' in native
+    # Physical keys remain literal when the Longshan display profile changes.
+    cases = (sandbox / "keyboard/rime/ipa-typing.tsv").read_text(encoding="utf8").splitlines()
+    assert "ng:55\tŋ̍⁵⁵" in cases and "tjha55nga24\ttɕʰa⁵⁵ŋa²⁴" in cases
     run(sys.executable, "keyboard/rime/package.py", "packages")
     for platform in ("iOS", "Desktop"):
         with zipfile.ZipFile(next((sandbox / "packages").glob(f"Bizic-{platform}-*.zip"))) as z:
             assert "ngaf|ngá|ɴa⁴⁵|我|".encode() in z.read("lua/bizic_idx_n.lua")
             assert '["ng"]="ŋ"'.encode() in z.read("lua/bizic_codes.lua")
             guide = z.read("Bizic-README.md").decode()
-            assert "|音标词典|ngaf|ɴa⁴⁵|我|" in guide
-            assert "|音标词典|bav|pa⁵⁴|看|" in guide
+            assert "|毕兹语·音标|毕兹语·音标·汉查土|ɴa⁴⁵|" in guide
+            assert "|音标|ngaf|ɴa⁴⁵|我|" in guide
+            assert "|音标|bav|pa⁵⁴|看|" in guide
             assert "bav|bà|pa⁵⁴|看|".encode() in z.read("lua/bizic_idx_b.lua")
             assert "chirou-lie 得 sɿ²¹ ka⁴⁵liɛ⁵⁵" in guide
             assert "|IPA 直打|nga35|ŋa³⁵|" in guide

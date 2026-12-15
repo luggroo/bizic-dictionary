@@ -22,7 +22,11 @@ final class UserDictionary {
             (ignored, key) -> update(key);
 
     UserDictionary(Context context) {
-        preferences = context.getSharedPreferences("user_dictionary", Context.MODE_PRIVATE);
+        this(context.getSharedPreferences("user_dictionary", Context.MODE_PRIVATE));
+    }
+
+    UserDictionary(SharedPreferences preferences) {
+        this.preferences = preferences;
         reload();
         preferences.registerOnSharedPreferenceChangeListener(listener);
     }
@@ -76,11 +80,20 @@ final class UserDictionary {
         List<Map.Entry<String, Integer>> found = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : uses.tailMap(start, false).entrySet()) {
             if (!entry.getKey().startsWith(start)) break;
-            if (entry.getValue() >= MINIMUM_USES) found.add(entry);
+            if (NativeCore.SESSION || entry.getValue() >= MINIMUM_USES) found.add(entry);
         }
-        found.sort((left, right) -> Integer.compare(right.getValue(), left.getValue()));
         List<String> words = new ArrayList<>(found.size());
-        for (Map.Entry<String, Integer> entry : found) words.add(entry.getKey().substring(namespace.length()));
+        if (NativeCore.SESSION && !found.isEmpty()) {
+            // Only counts for this prefix cross JNI. TreeMap order breaks ties.
+            int[] counts = new int[found.size()];
+            for (int i = 0; i < counts.length; i++) counts[i] = found.get(i).getValue();
+            for (int i : NativeCore.rankPersonal(counts)) {
+                words.add(found.get(i).getKey().substring(namespace.length()));
+            }
+        } else {
+            found.sort((left, right) -> Integer.compare(right.getValue(), left.getValue()));
+            for (Map.Entry<String, Integer> entry : found) words.add(entry.getKey().substring(namespace.length()));
+        }
         return words;
     }
 }

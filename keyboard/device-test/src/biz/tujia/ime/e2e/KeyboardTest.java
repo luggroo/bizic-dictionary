@@ -98,6 +98,7 @@ public final class KeyboardTest extends Instrumentation {
             if (suite.equals("setup-guide")) testSetupGuide();
             if (suite.equals("backspace-trace")) testBackspaceTrace();
             if (suite.equals("all") || suite.equals("ipa")) testIpaInput();
+            if (suite.equals("ipa-physical")) testPhysicalIpa();
             if (suite.equals("candidate-layout") || suite.equals("typing-only")) testCandidateLayout();
             if (suite.equals("han-live")) {
                 tapField(host.first);
@@ -116,6 +117,7 @@ public final class KeyboardTest extends Instrumentation {
                 testPrivateFieldHistory();
                 testPersonalLearningControls();
             }
+            if (suite.equals("upgrade-write")) testUserDictionary();
             if (suite.equals("upgrade-read")) {
                 stage("The upgraded keyboard completes the saved IPA word");
                 checkPersonalIpa("qvq", "qvqvqv", true);
@@ -202,6 +204,79 @@ public final class KeyboardTest extends Instrumentation {
             Log.w("TujiaImeE2E", "Could not save " + name, e);
             return false;
         } finally { shot.recycle(); }
+    }
+
+    private void testPhysicalIpa() throws java.io.IOException {
+        stage("Session IPA hardware input, caret movement, undo and touch boundaries");
+        runOnMainSync(() -> host.nativeScenario(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE,
+                EditorInfo.IME_ACTION_NONE | EditorInfo.IME_FLAG_NO_ENTER_ACTION, true));
+        tapField(host.first);
+        waitSelectedControl("拼音");
+        press("调号拼音");
+        if (pollNode("联想 那，āi", false, 45_000) == null)
+            throw new AssertionError("Dictionary did not initialize");
+        press("音标");
+        waitSelectedControl("音标");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_N);
+        expectText(host.first, "n");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_G);
+        expectText(host.first, "ŋ");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_A);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_3);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_5);
+        expectText(host.first, "ŋa³⁵");
+        // EditText can publish the new string a frame before it is drawn.
+        awaitKeyboardAtRest();
+        captureFrame("ipa-physical.png");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_DEL);
+        expectText(host.first, "ŋa³");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_N);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_TAB);
+        expectText(host.first, "ŋa³ŋ");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_DEL);
+        expectText(host.first, "ŋa³");
+        press("n");
+        sendKeyDownUpSync(KeyEvent.KEYCODE_G);
+        expectText(host.first, "ŋa³nɡ");
+        runOnMainSync(() -> host.first.setSelection(0));
+        waitForNode("输入音标查看候选", false);
+        sendKeyDownUpSync(KeyEvent.KEYCODE_N);
+        expectText(host.first, "nŋa³nɡ");
+
+        // Replay the same raw-key traces as JNI, WASM, Swift and Rime through
+        // Android dispatch. Keep the entire editor history to catch accidental
+        // rewriting across committed tokens and across editor changes.
+        tapField(host.second);
+        waitSelectedControl("音标");
+        int count = 0;
+        StringBuilder expected = new StringBuilder();
+        try (java.io.BufferedReader rows = new java.io.BufferedReader(new java.io.InputStreamReader(
+                getTargetContext().getAssets().open("ipa-typing.tsv"), "UTF-8"))) {
+            String row;
+            while ((row = rows.readLine()) != null) {
+                String[] fields = row.split("\t");
+                stage("Physical IPA " + (++count) + " " + fields[0] + " → " + fields[1]);
+                if (expected.length() != 0) {
+                    sendKeyDownUpSync(KeyEvent.KEYCODE_SPACE);
+                    expected.append(' ');
+                }
+                for (char c : fields[0].toCharArray()) {
+                    switch (c) {
+                        case '<': sendKeyDownUpSync(KeyEvent.KEYCODE_DEL); break;
+                        case '>': sendKeyDownUpSync(KeyEvent.KEYCODE_TAB); break;
+                        case '[': sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_UP); break;
+                        case ']': sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_DOWN); break;
+                        default: sendStringSync(String.valueOf(c));
+                    }
+                }
+                expected.append(fields[1]);
+                expectText(host.second, expected.toString());
+            }
+        }
+        if (count < 42) throw new AssertionError("Missing IPA typing traces");
+        expectText(host.first, "nŋa³nɡ");
+        awaitKeyboardAtRest();
+        captureFrame("ipa-physical-traces.png");
     }
 
     private void testIpaInput() {
@@ -779,19 +854,24 @@ public final class KeyboardTest extends Instrumentation {
         List<Card> mixed = fourCards();
         assertMixedPage(mixed);
         expectText(host.second, "ngaf yer ga诶sanxga");
-        // Completions can shift the Mandarin list onto a later page. Verify the
-        // leading Mandarin characters and first Tujia result irrespective of the page break.
+        // Inspect the actual actions after UI filtering and grouping. The
+        // raw reverse matches can include another entry with written form 加.
         List<String> mandarin = new ArrayList<>();
         int pages = 0;
-        while (pages < 8) {
-            for (Card item : pageCards("汉语，")) mandarin.add(item.name);
-            if (mandarin.size() >= 2) break;
-            press("下一页候选");
-            pages++;
-        }
-        // The published 0.4.6 candidate strip exposes 加 then 肉 as Mandarin-only alternatives.
-        if (mandarin.size() < 2 || !mandarin.subList(0, 2).equals(Arrays.asList("汉语，加", "汉语，肉")))
-            throw new AssertionError("Mandarin alternatives out of frequency order: " + mandarin);
+        AccessibilityNodeInfo row = rowBesidePager();
+        try {
+            do {
+                for (Card item : rowCards(row)) {
+                    if (item.name.startsWith("汉语，") || outputLine(item).equals("加"))
+                        mandarin.add(item.name);
+                }
+                if (mandarin.size() >= 3 || !advanceCandidatePage(row)) break;
+                pages++;
+            } while (pages < 100);
+        } finally { row.recycle(); }
+        if (mandarin.size() < 3 || !mandarin.subList(0, 3).equals(
+                Arrays.asList("汉语，加", "汉语，肉", "汉语，甲")))
+            throw new AssertionError("Mandarin alternatives out of order: " + mandarin);
         for (int i = 0; i < pages; i++) press("上一页候选");
         expectFirst(mixed.get(0).name);
         press("退格");
@@ -807,7 +887,12 @@ public final class KeyboardTest extends Instrumentation {
         pressCandidate("汉语，中", false);
         expectText(host.second, "ngaf yer ga诶sanx中guo");
         waitForNode("待选拼写 guo", false);
-        pressCandidate("汉语，国", false);
+        // The full northern dictionary fills eight pages before the plain
+        // Mandarin 国. Traverse the actual pager and check the exact action.
+        Card country = findPagedCard("汉语，国", true);
+        if (!country.lines.equals(Collections.singletonList("国")))
+            throw new AssertionError("Unexpected Mandarin fallback: " + country.lines);
+        tap(country.bounds.centerX(), country.bounds.centerY());
         expectText(host.second, "ngaf yer ga诶sanx中国");
         waitForNode("待选拼写 ", false);
 
@@ -817,7 +902,7 @@ public final class KeyboardTest extends Instrumentation {
         if (!"架".equals(outputLine(eating)) || !eating.name.contains("吃"))
             throw new AssertionError("Unexpected brief sense or word: " + eating.lines);
         openReader(eating);
-        waitForReaderText("吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
+        expectPreview("架", "吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
         expectText(host.second, "ngaf yer ga诶sanx中国gafhxif");
         assertEditorAboveKeyboard(host.second, "返回候选");
         press("返回候选");
@@ -940,6 +1025,8 @@ public final class KeyboardTest extends Instrumentation {
             for (char letter : prefix.toCharArray()) press(String.valueOf(letter));
             expectText(host.first, word + " " + word + " " + prefix);
             waitForNode(completion, false);
+            // Refresh the target after the candidate row has finished replacing the literal.
+            awaitKeyboardAtRest();
             expectFirst(completion);
             pressCandidate(completion, false);
             expectText(host.first, word + " " + word + " " + word);
@@ -1023,9 +1110,16 @@ public final class KeyboardTest extends Instrumentation {
 
     private void testPersonalLearningControls() {
         stage("Disabling personal words preserves them, re-enabling restores them, clearing removes them");
+        boolean en = englishSettings();
+        String learn = en ? "Learn and use personal words" : "学习并使用个人词语";
+        String view = en ? "View personal dictionary" : "查看个人词库";
+        String delete = en ? "Delete" : "删除";
+        String close = en ? "Close" : "关闭";
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
-        launcherControl("学习并使用个人词语", false, true);
+        assertSettingChecked(learn, true);
+        launcherControl(learn, false, true);
+        assertSettingChecked(learn, false);
         returnFromKeyboardSettings();
         checkPersonalIpa("qvq", "qvqvqv", false);
         newPredictionEditor();
@@ -1036,24 +1130,38 @@ public final class KeyboardTest extends Instrumentation {
         }
         expectText(host.first, "qzxqzx qzxqzx ");
         openKeyboardSettings();
-        launcherControl("学习并使用个人词语", false, true);
+        assertSettingChecked(learn, false);
+        launcherControl(learn, false, true);
+        assertSettingChecked(learn, true);
         returnFromKeyboardSettings();
         checkPersonalIpa("qzx", "qzxqzx", false);
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
-        launcherControl("查看个人词库", false, true);
-        launcherControl("删除 qvqvqv", false, true);
-        launcherControl("取消", false, true);
-        launcherControl("关闭", false, true);
-        returnFromKeyboardSettings();
+        launcherControl(view, false, true);
+        launcherControl(delete + " qvqvqv", false, true);
+        launcherControl(en ? "Cancel" : "取消", false, true);
+        closePersonalDictionary(close, learn);
         checkPersonalIpa("qvq", "qvqvqv", true);
         openKeyboardSettings();
-        launcherControl("查看个人词库", false, true);
-        launcherControl("删除 qvqvqv", false, true);
-        launcherControl("删除", false, true);
-        launcherControl("关闭", false, true);
-        returnFromKeyboardSettings();
+        launcherControl(view, false, true);
+        launcherControl(delete + " qvqvqv", false, true);
+        launcherControl(delete, false, true);
+        closePersonalDictionary(close, learn);
         checkPersonalIpa("qvq", "qvqvqv", false);
+    }
+
+    private void closePersonalDictionary(String close, String learn) {
+        launcherControl(close, false, true);
+        // Wait for the settings activity to regain focus before sending Back.
+        // A still-closing AlertDialog can otherwise consume that key.
+        assertSettingChecked(learn, true);
+        try {
+            ui.waitForIdle(250, WAIT_MS);
+        } catch (java.util.concurrent.TimeoutException timeout) {
+            throw new AssertionError("Personal dictionary dialog did not settle", timeout);
+        }
+        assertSettingChecked(learn, true);
+        returnFromKeyboardSettings();
     }
 
     private void testLearningPredictions() {
@@ -1262,7 +1370,12 @@ public final class KeyboardTest extends Instrumentation {
         press("字母或符号");
         press("汉字谐音");
         runOnMainSync(() -> { host.first.setText("汉"); host.first.setSelection(1); });
+        // The previous Latin punctuation auto-inserted a space. Let the IME
+        // observe the external selection change before the very next tap.
+        awaitKeyboardAtRest();
+        expectText(host.first, "汉");
         press("逗号");
+        expectText(host.first, "汉，");
         press("句号");
         expectText(host.first, "汉，。");
         holdKey("句号");
@@ -1277,7 +1390,11 @@ public final class KeyboardTest extends Instrumentation {
                 EditorInfo.IME_ACTION_DONE, false));
         tapField(host.first);
         waitForNode("英文直输", false);
+        // The direct keyboard slides down by a row. The old period
+        // coordinates hit the letter m after the transition.
+        awaitKeyboardAtRest();
         press("句号");
+        expectText(host.first, ".");
         press("逗号");
         expectText(host.first, ".,");
     }
@@ -1292,6 +1409,9 @@ public final class KeyboardTest extends Instrumentation {
         tapSetupTrial();
         waitSelectedControl("拼音");
         type("bizika");
+        // Cold startup on the API 28 emulator can exceed the normal 15 s UI
+        // timeout. Wait for the exact lexical card without sending another key.
+        card("土家族，bifzixkar", 90_000);
         visibleForm("bifzixkar");
         String[][] outputs = {
                 {"调号拼音", "bízīkǎ"}, {"汉字谐音", "秘兹佧"},
@@ -1701,7 +1821,11 @@ public final class KeyboardTest extends Instrumentation {
                                 if (!node.refresh()) continue;
                                 String value = node.getText() == null ? "" : node.getText().toString();
                                 String description = node.getContentDescription() == null ? "" : node.getContentDescription().toString();
-                                boolean matchesText = prefix ? value.startsWith(query) : value.equals(query);
+                                // AlertDialog uses the system all-caps button style on API 35.
+                                // Keep exact control names and word labels for the list itself.
+                                boolean button = "android.widget.Button".contentEquals(node.getClassName());
+                                boolean matchesText = prefix ? value.startsWith(query) :
+                                        button ? value.equalsIgnoreCase(query) : value.equals(query);
                                 boolean matchesDescription = prefix ? description.startsWith(query) : description.equals(query);
                                 if (!matchesText && !matchesDescription) continue;
                                 if (!matchesText) value = description;
@@ -1852,6 +1976,25 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.second, expectedSecond);
     }
 
+    // Handwriting shares four columns among reverse lookup, replacements,
+    // extensions and continuations. A replacement may be on another page.
+    private Card handCard(String form) {
+        awaitKeyboardAtRest();
+        long deadline = SystemClock.uptimeMillis() + WAIT_MS;
+        while (findNode("上一页候选", false) != null) {
+            if (SystemClock.uptimeMillis() >= deadline)
+                throw new AssertionError("Cannot return to first page for " + form);
+            press("上一页候选");
+            awaitKeyboardAtRest();
+        }
+        return findPagedCard(form, false);
+    }
+
+    private void tapHandCard(String form) {
+        Card item = handCard(form);
+        tap(item.bounds.centerX(), item.bounds.centerY());
+    }
+
     private void tapForm(String value) {
         Card item = visibleForm(value);
         tap(item.bounds.centerX(), item.bounds.centerY());
@@ -1877,9 +2020,17 @@ public final class KeyboardTest extends Instrumentation {
         int minimum = Math.round(47 * host.getResources().getDisplayMetrics().density);
         if (findNode("改词", false) != null || findNode("续写", false) != null)
             throw new AssertionError("Handwriting still requires a tab switch");
+        // The cold-start label isn't an action. Wait for actual cards on
+        // the first page, then check append and replacement independently.
+        // Reverse lookups of 粒 can occupy the first two replacement slots.
         AccessibilityNodeInfo combinedRow = rowBesidePager();
         try {
             List<Card> cards = rowCards(combinedRow);
+            long readyBy = SystemClock.uptimeMillis() + 90_000;
+            while (cards.isEmpty() && SystemClock.uptimeMillis() < readyBy) {
+                SystemClock.sleep(80);
+                cards = rowCards(combinedRow);
+            }
             if (cards.stream().noneMatch(item -> item.name.startsWith("续写 ")
                     || item.name.startsWith("更正并续写 ") || item.name.startsWith("联想 ")
                     || item.name.startsWith("下一音节 ")))
@@ -1926,7 +2077,8 @@ public final class KeyboardTest extends Instrumentation {
 
         stage("Handwriting appends only the text after the wave mark, including through the reader");
         Card continuation = findPagedCard("～俐", false);
-        if (!continuation.lines.equals(Arrays.asList("小孩", "～俐")))
+        // w309 uses 孩子 above the card and keeps 小孩 in the full gloss.
+        if (!continuation.lines.equals(Arrays.asList("孩子", "～俐")) || !continuation.name.contains("小孩"))
             throw new AssertionError("Expected the completed word's meaning above its next character: " + continuation.lines);
         if (suite.equals("hand-ux")) {
             stage("Append glyph and gloss bounds: " + continuation.lineBounds);
@@ -1955,13 +2107,22 @@ public final class KeyboardTest extends Instrumentation {
 
         stage("Choose a complete visible match and preserve the text around the cursor");
         runOnMainSync(() -> { host.first.setText("前树稀步李以后"); host.first.setSelection(5); });
-        tapForm("希布里");
+        // With reverse lookup enabled, 李 and the 4-character match occupy
+        // the first two replacement slots. Select the distinct 3-character
+        // suffix and require that the existing 树 remains on its left.
+        Card chestnut = findPagedCard("树希布里", false);
+        if (!chestnut.lines.equals(Arrays.asList("板栗", "树希布里")))
+            throw new AssertionError("Wrong full match: " + chestnut.lines);
+        Card star = findPagedCard("希布里", false);
+        if (!star.lines.equals(Arrays.asList("星", "希布里")))
+            throw new AssertionError("Wrong shorter match: " + star.lines);
+        tap(star.bounds.centerX(), star.bounds.centerY());
         expectText(host.first, "前树希布里以后");
 
         stage("Apply a dictionary extension at the caret in one tap");
         runOnMainSync(() -> { host.first.setText("前波粒后"); host.first.setSelection(3); });
-        visibleForm("波俐");
-        Card longer = findPagedCard("波立垄", false);
+        handCard("波俐");
+        Card longer = handCard("波立垄");
         if (!longer.lines.equals(Arrays.asList("生孩子", "波立垄"))) throw new AssertionError("Wrong full-word gloss: " + longer.lines);
         if (suite.equals("hand-ux")) {
             stage("Mixed extension bounds: " + longer.lineBounds);
@@ -1970,15 +2131,15 @@ public final class KeyboardTest extends Instrumentation {
         tap(longer.bounds.centerX(), longer.bounds.centerY());
         expectText(host.first, "前波立垄后");
         runOnMainSync(() -> { host.first.setText("前波立后"); host.first.setSelection(3); });
-        visibleForm("波立");
-        Card unchangedPrefix = findPagedCard("～庆爹", false);
+        handCard("波立");
+        Card unchangedPrefix = handCard("～庆爹");
         if (!unchangedPrefix.lines.equals(Arrays.asList("子女", "～庆爹"))) throw new AssertionError("Wrong two-character ending: " + unchangedPrefix.lines);
         tap(unchangedPrefix.bounds.centerX(), unchangedPrefix.bounds.centerY());
         expectText(host.first, "前波立庆爹后");
 
         stage("A grouped candidate applies its longest visible match and joined spelling");
         runOnMainSync(() -> { host.first.setText("前阿安后"); host.first.setSelection(3); });
-        tapForm("˻阿安˼");
+        tapHandCard("˻阿安˼");
         expectText(host.first, "前˻阿安˼后");
         assertJoinedRanges(host.first, 2, 4);
     }
@@ -1990,15 +2151,22 @@ public final class KeyboardTest extends Instrumentation {
         waitForNode("补全 那，ai⁵⁵", false);
         if (suite.equals("ipa-detail")) captureFrame("ipa-ux-main.png");
         press("m");
+        expectText(host.first, "m");
+        awaitKeyboardAtRest();
         captureFrame("ipa-ux-m.png");
         press("a");
         expectText(host.first, "ma");
+        waitForNode("补全 奶，mã²¹", false);
+        awaitKeyboardAtRest();
         captureFrame("ipa-ux-ma.png");
         openReader(card("补全 奶，mã²¹"));
         expectText(host.first, "ma");
         if (!visibleControls().contains("奶")) throw new AssertionError("IPA detail omitted the meaning");
         if (suite.equals("ipa-detail")) captureFrame("ipa-ux-detail.png");
         press("输入这个候选");
+        expectText(host.first, "mã²¹");
+        waitAbsent("输入这个候选");
+        awaitKeyboardAtRest();
         expectText(host.first, "mã²¹");
         captureFrame("ipa-ux-committed.png");
     }
@@ -2010,15 +2178,21 @@ public final class KeyboardTest extends Instrumentation {
         press("手写");
         setHandwritingOutput(true);
         runOnMainSync(() -> host.first.setSelection(5));
+        awaitKeyboardAtRest();
         Rect pad = waitForNode("汉字手写区", false);
         Card longest = visibleForm("树希布里");
+        // Check the Chinese 李 suggestion independently of the ordered
+        // Tujia replacements. Its presence takes one replacement slot.
+        Card plum = card("打汉语出土家语 李子；李，沙咧使");
+        if (!"沙咧使".equals(outputLine(plum))) throw new AssertionError("Missing reverse match for 李");
         List<String> forms = new ArrayList<>();
         AccessibilityNodeInfo row = candidateRow(longest);
         try {
             do {
                 for (Card item : rowCards(row)) {
                     String form = outputLine(item);
-                    if (!item.name.startsWith("续写 ") && !item.name.startsWith("更正并续写 ")
+                    if (!item.name.startsWith("打汉语出土家语 ") && !item.name.startsWith("续写 ")
+                            && !item.name.startsWith("更正并续写 ")
                             && !item.name.startsWith("联想 ") && !item.name.startsWith("下一音节 ")) forms.add(form);
                 }
             } while (forms.size() < 4 && advanceCandidatePage(row));
@@ -2030,19 +2204,21 @@ public final class KeyboardTest extends Instrumentation {
         expectText(host.first, "前树稀步李以后");
         press("用调号拼音");
         expectText(host.first, "前树xìbúlī以后");
-        if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Handwriting panel resized");
+        awaitKeyboardAtRest();
+        Rect restored = waitForNode("汉字手写区", false);
+        if (!pad.equals(restored)) throw new AssertionError("Handwriting panel moved or resized: " + pad + " -> " + restored);
         runOnMainSync(() -> { host.first.setText("前波粒后"); host.first.setSelection(3); });
-        visibleForm("波立");
-        tapForm("波俐");
+        handCard("波立");
+        tapHandCard("波俐");
         expectText(host.first, "前波俐后");
         runOnMainSync(() -> { host.first.setText("借米提卡铺"); host.first.setSelection(5); });
-        visibleForm("卡铺");
+        handCard("卡铺");
         waitAbsent("指甲花，借米提卡铺");
         runOnMainSync(() -> { host.first.setText("树稀。步李"); host.first.setSelection(5); });
-        visibleForm("布里");
+        handCard("布里");
         waitAbsent("板栗，树希布里");
         runOnMainSync(() -> { host.first.setText("前阿安后"); host.first.setSelection(3); });
-        Card pronoun = visibleForm("˻阿安˼");
+        Card pronoun = handCard("˻阿安˼");
         if (pageCards("阿安").size() != 1) throw new AssertionError("The two suffix boundaries must share a card");
         longPressHandForm("˻阿安˼");
         waitForNode("已写「阿安」", false);
@@ -2147,18 +2323,16 @@ public final class KeyboardTest extends Instrumentation {
         press("汉字谐音");
         type("go");
         Card pronoun = findPagedCard("过", false);
-        if (!pronoun.lines.equals(Arrays.asList("讨", "过")))
-            throw new AssertionError("Expected the current 讨／过 card: " + pronoun.lines);
+        // The northern entry stedt-rn-378744 adds 歌 before 讨 on both engines.
+        assertNumberedCard(pronoun, "¹歌²讨", "过");
         captureFrame("sense-go.png");
         openReader(pronoun);
-        String detail = visibleControls();
-        if (!detail.contains("汉义") || !detail.contains("讨") || !detail.contains("过错") || !detail.contains("待输入"))
-            throw new AssertionError("Both meanings must remain available in the reader: " + detail);
+        expectPreview("过", "歌", "讨；讨（讨饭）", "过错");
         expectText(host.first, "go");
         press("返回候选");
         press("退格"); press("退格"); type("go");
         int goPages = verifyUniqueFormsAcrossPages("过");
-        stage("Across all " + goPages + " go pages, one 过 card shows 讨, with the loan 过错 kept in the reader");
+        stage("Across all " + goPages + " go pages, one 过 card shows 歌 and 讨, with the loan 过错 kept in the reader");
         press("退格"); press("退格"); type("go");
         pronoun = findPagedCard("过", false);
         tap(pronoun.bounds.centerX(), pronoun.bounds.centerY());
@@ -2173,7 +2347,7 @@ public final class KeyboardTest extends Instrumentation {
         Card horse = visibleForm("马");
         if (!horse.name.contains("马年") || !horse.name.contains("马")) throw new AssertionError("Missing lexical meanings for 马: " + horse.name);
         openReader(horse);
-        if (!visibleControls().contains("马年") || !visibleControls().contains("待输入")) throw new AssertionError("Full lexical meaning of 马 gone: " + visibleControls());
+        expectPreview("马", "马年", "马");
         press("输入这个候选");
         expectText(host.first, "过郭马");
         stage("g + held o / ǒ gives 他／郭; 马 shows once on the card and retains its lexical meaning in the reader");
@@ -2209,7 +2383,7 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("The native ga reading lost its eating sense: " + eating.lines);
         captureFrame("sense-ga-native.png");
         openReader(eating);
-        if (!visibleControls().contains("吃；咬")) throw new AssertionError("Full ga sense missing");
+        expectPreview("架", "吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺");
         press("输入这个候选");
         expectText(host.first, "架");
 
@@ -2218,6 +2392,7 @@ public final class KeyboardTest extends Instrumentation {
         Card mandarin = findPlainHan("架");
         captureFrame("sense-jia-mandarin.png");
         openReader(mandarin);
+        waitForReaderText("汉语\n架");
         String detail = visibleControls();
         if (detail.contains("吃") || detail.contains("咬"))
             throw new AssertionError("jia inherited an unrelated ga meaning: " + detail);
@@ -2231,10 +2406,7 @@ public final class KeyboardTest extends Instrumentation {
             throw new AssertionError("Loan should use its Chinese form alone: " + brother.lines);
         captureFrame("sense-gogo-loan.png");
         openReader(brother);
-        detail = visibleControls();
-        if (!detail.contains("待输入\n哥哥")
-                || (detail.contains("汉义") && !detail.contains("汉义\n哥哥\n\n待输入\n哥哥")))
-            throw new AssertionError("Unexpected reading for plain loan 哥哥: " + detail);
+        expectPreview("哥哥", "哥哥");
         press("输入这个候选");
         expectText(host.first, "架架哥哥");
 
@@ -2695,13 +2867,19 @@ public final class KeyboardTest extends Instrumentation {
         captureFrame("compact-three-han-after.png");
     }
 
+    static int ordinaryKeyPixels(float density) {
+        // Since 0cc4ec32 the non-compact row is 54dp high. Its weighted
+        // buttons use 1dp margins, each independently rounded to pixels.
+        return Math.round(54 * density) - 2 * Math.round(density);
+    }
+
     private void testCompactControls() {
         stage("Compact toolbar, fixed host field, actual letter-key bounds and text size");
         newPredictionEditor();
         press("汉字谐音");
         runOnMainSync(() -> { host.first.setText("正文"); host.first.setSelection(2); });
         assertCompactToolbar();
-        for (String extra : new String[]{"叶氏拼音", "汉字谐音", "返回键盘", "确定拼写"}) waitAbsent(extra);
+        for (String extra : new String[]{"叶氏拼音", "汉字谐音", "返回键盘", "确定拼写", "输入原拼写"}) waitAbsent(extra);
         assertEditorAboveKeyboard(host.first, "拼音");
         waitForNode("待选拼写 ", false);
         for (AccessibilityNodeInfo node : imeRoot.findAccessibilityNodeInfosByText("待选拼写 ")) {
@@ -2717,8 +2895,10 @@ public final class KeyboardTest extends Instrumentation {
         int minKeyHeight = Math.round(Math.min(q.height(), Math.min(a.height(), z.height())) / density);
         if (config.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
                 && config.screenHeightDp >= 600 && config.fontScale <= 1.15f) {
-            if (minKeyHeight < 44 || minKeyHeight > 48)
-                throw new AssertionError("Expected a standard 44–48dp letter key at ordinary scale, got " + minKeyHeight + "dp");
+            int expected = ordinaryKeyPixels(density);
+            if (q.height() != expected || a.height() != expected || z.height() != expected)
+                throw new AssertionError("Expected " + expected + "px letter keys, got "
+                        + q.height() + ", " + a.height() + ", " + z.height());
         }
         for (String letter : new String[]{"q", "w", "a", "z", "m"}) {
             waitForNode(letter, false);
@@ -2744,11 +2924,13 @@ public final class KeyboardTest extends Instrumentation {
         waitSelectedControl("汉字谐音");
         waitForNode("叶氏拼音", false);
         waitForNode("返回键盘", false);
-        waitForNode("确定拼写", false);
+        // The existing settings footer labels the verbatim action 原文.
+        waitForClickableNode("输入原拼写");
+        waitForNode("原文", false);
         expectText(host.first, "正文ga");
         captureFrame("compact-more.png");
         tapControl("设置");
-        waitAbsent("确定拼写");
+        waitAbsent("输入原拼写");
         waitForNode("待选拼写 ga", false);
         pressCandidate("吃、咬，架", false);
         expectText(host.first, "正文架");
@@ -2769,6 +2951,7 @@ public final class KeyboardTest extends Instrumentation {
         Rect pad = waitForNode("汉字手写区", false);
         assertEditorAboveKeyboard(host.first, "手写");
         setHandwritingOutput(true);
+        awaitKeyboardAtRest();
         if (!pad.equals(waitForNode("汉字手写区", false))) throw new AssertionError("Output settings moved the handwriting pad");
         captureFrame("compact-handwriting.png");
         drawThree(pad);
@@ -2853,12 +3036,14 @@ public final class KeyboardTest extends Instrumentation {
             pressCandidate("吃、咬，gá", false);
             expectText(host.first, marked + " gá");
 
-            // 北部词典仅有“紧”这一独立义项。显式第四调前缀缩小句首联想，
-            // 完整词条现在优先显示为词语补全，保留汉义并一次写入外部编辑器。
+            // jì 的四个整词补全都比 jìn 长。句首音节表另有带短释“紧”的 jinv。
+            // 验证音节来源、候选两行和整个前缀的替换，不把同音词的其他义项混入。
             tapField(host.second);
             type("j");
             holdTone("i", "ì");
-            Card oneSense = findPagedCard("补全 紧，jìn", true);
+            expectText(host.second, "jì");
+            captureFrame("prediction-ji-prefix.png");
+            Card oneSense = findPagedCard("下一音节 紧，jìn", true);
             if (!oneSense.lines.equals(Arrays.asList("紧", "jìn")))
                 throw new AssertionError("Expected the verified sole sense above jìn: " + oneSense.lines);
             captureFrame("prediction-jin-before.png");
@@ -2877,22 +3062,24 @@ public final class KeyboardTest extends Instrumentation {
             drawLi(pad);
             expectText(host.first, "波俐");
             tapForm("波俐");
-            Card hand = nextSoundCard();
-            String afterChild = appendedText(hand);
-            if (!Character.isIdeographic(afterChild.codePointAt(0)))
-                throw new AssertionError("Handwriting produced a non-Han prediction: " + hand.name);
-            tap(hand.bounds.centerX(), hand.bounds.centerY());
-            expectText(host.first, "波俐" + afterChild);
+            // Every sound after lir lacks an independent gloss. The hand panel
+            // shows glossed predictions only. Verify the attested w309 → xu213-3-3
+            // word action here and the separate sentence-start sound below.
+            pressCandidate("联想 一，哪", false, "一", "哪");
+            expectText(host.first, "波俐哪");
+            captureFrame("prediction-hand-word.png");
 
             tapField(host.second);
             setHandwritingOutput("调号拼音");
             Card handSpelling = nextSoundCard();
             String startingForm = appendedText(handSpelling);
-            if (startingForm.matches("[a-z]+") || Character.isIdeographic(startingForm.codePointAt(0)))
-                throw new AssertionError("Handwriting spelling ignored the selected style: " + handSpelling.name);
+            if (!"下一音节 紧，jìn".equals(handSpelling.name)
+                    || !handSpelling.lines.equals(Arrays.asList("紧", "jìn")))
+                throw new AssertionError("Expected a marked hand prediction with its gloss: " + handSpelling.name);
             tap(handSpelling.bounds.centerX(), handSpelling.bounds.centerY());
             expectText(host.second, startingForm);
-            expectText(host.first, "波俐" + afterChild);
+            expectText(host.first, "波俐哪");
+            captureFrame("prediction-hand-spelling.png");
             setHandwritingOutput(true);
             press("汉字谐音");
 
@@ -2966,7 +3153,7 @@ public final class KeyboardTest extends Instrumentation {
         press("句号");
         type("zaolai");
         pressCandidate("早饭，早来", false);
-        waitForNode("联想 吃、咬，架", false);
+        waitForNode("联想 吃；咬；叮；蜇；狗咬；蚊子叮咬；食；刺，架", false);
         if (!pageCards("联想 中午，半日猜").isEmpty())
             throw new AssertionError("Private editor personalized a repeated continuation");
         expectText(host.first, "早来半日猜。早来");
@@ -3087,6 +3274,14 @@ public final class KeyboardTest extends Instrumentation {
         waitForNode("输入这个候选", false);
     }
 
+    // The initial 汉义/待输入 page is asynchronously replaced by dictionary
+    // previews. Match each entire sense against its own displayed Han form,
+    // not unrelated entries elsewhere in the same scroll view.
+    private void expectPreview(String form, String... meanings) {
+        for (String meaning : meanings)
+            waitForReaderText("（" + form + "）] [释义] [" + meaning + "]");
+    }
+
     private void waitForReaderText(String expected) {
         long deadline = SystemClock.uptimeMillis() + WAIT_MS;
         String shown;
@@ -3197,9 +3392,12 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     private void assertMixedPage(List<Card> page) {
-        if (!page.get(0).lines.equals(Arrays.asList("吃", "架"))
-                || !page.get(1).lines.equals(Arrays.asList("嫁", "坡")))
-            throw new AssertionError("Published ga ranking changed: " + page.get(0).lines + ", " + page.get(1).lines);
+        // Use the complete 0.4.14 northern dictionary. SessionBridgeTest also
+        // checks these four source IDs on the old and new JNI routes.
+        String[][] expected = {{"吃", "架"}, {"夹", "安卡"}, {"嫁", "坡"}, {"肉", "石"}};
+        for (int i = 0; i < expected.length; ++i)
+            if (!page.get(i).lines.equals(Arrays.asList(expected[i])))
+                throw new AssertionError("0.4.14 ga rank " + (i + 1) + " changed: " + page.get(i).lines);
         AccessibilityNodeInfo row = candidateRow(page.get(0));
         int advances = 0;
         Card ambiguous = null;
@@ -3214,9 +3412,7 @@ public final class KeyboardTest extends Instrumentation {
         } finally { row.recycle(); }
         if (ambiguous == null) throw new AssertionError("Missing 夹 in ga candidates");
         openReader(ambiguous);
-        String detail = visibleControls();
-        if (!detail.contains("汉义") || !detail.contains("上") || !detail.contains("干") || !detail.contains("渴"))
-            throw new AssertionError("Merged 夹 lost a full sense: " + detail);
+        expectPreview("夹", "上", "干；干燥；渴；枯；枯萎；凋；晞");
         press("返回候选");
         waitAbsent("返回候选");
         awaitKeyboardAtRest();
@@ -3239,10 +3435,20 @@ public final class KeyboardTest extends Instrumentation {
         long deadline = SystemClock.uptimeMillis() + WAIT_MS;
         long lastChange = SystemClock.uptimeMillis(), previous = Long.MIN_VALUE;
         Rect header = null;
+        long nextOverlayCheck = lastChange + 500;
+        boolean waited = false;
         while (SystemClock.uptimeMillis() < deadline) {
             header = findNode("隐藏键盘", false);
             if (header == null || host.imeAnimating) {
                 lastChange = SystemClock.uptimeMillis();
+                // On the API 35 emulator the launcher can show its ANR dialog
+                // again after the editor gains focus. Keep the original timeout
+                // and never dismiss an IME failure or change expected candidates.
+                if (header == null && !waited && lastChange >= nextOverlayCheck
+                        && android.os.Build.PRODUCT.startsWith("sdk_gphone")) {
+                    waited = waitForUnrelatedSystemApp();
+                    nextOverlayCheck = lastChange + 500;
+                }
                 SystemClock.sleep(35);
                 continue;
             }
@@ -3305,8 +3511,10 @@ public final class KeyboardTest extends Instrumentation {
             if (!isSelectedControl("拼音")) {
                 tapControl("拼音");
                 waitSelectedControl("拼音");
+                awaitKeyboardAtRest();
             }
             tapControl("设置");
+            waitSelectedControl("设置");
             // At larger system font sizes the output choice can be below the
             // visible settings viewport; scroll just as a user would.
             if (findNode(label, false) == null) scrollKeyboardTo(label, 1);
@@ -3363,6 +3571,16 @@ public final class KeyboardTest extends Instrumentation {
     }
 
     void pressCandidate(String label, boolean suffix, String... visibleLines) {
+        // A fresh installation buffers the first spelling until the dictionary
+        // is ready. Do not page through a loading message as if it were a menu.
+        if (findNode("正在加载词库，可先输入拼写", false) != null) {
+            long readyBy = SystemClock.uptimeMillis() + 90_000;
+            while (findNode("正在加载词库，可先输入拼写", false) != null) {
+                if (SystemClock.uptimeMillis() >= readyBy)
+                    throw new AssertionError("Dictionary did not load for " + label);
+                SystemClock.sleep(80);
+            }
+        }
         // Candidate controls can be repopulated after every key. Allow the UI time
         // to expose the current page before deciding the intended item is absent.
         for (int page = 0; page < 8; page++) {
@@ -3410,7 +3628,7 @@ public final class KeyboardTest extends Instrumentation {
                 for (AccessibilityNodeInfo wait : root.findAccessibilityNodeInfosByViewId("android:id/aerr_wait")) {
                     try {
                         if (!wait.isVisibleToUser() || !wait.performAction(AccessibilityNodeInfo.ACTION_CLICK)) continue;
-                        stage("Chose Wait on an unrelated Android launcher/System UI ANR before focusing the test editor");
+                        stage("Chose Wait on an unrelated Android launcher/System UI ANR");
                         return true;
                     } finally { wait.recycle(); }
                 }
@@ -3629,9 +3847,18 @@ public final class KeyboardTest extends Instrumentation {
 
     Rect pollNode(String label, boolean suffix, long timeout) {
         long end = SystemClock.uptimeMillis() + timeout;
+        long check = SystemClock.uptimeMillis() + 500;
+        boolean waited = false;
         do {
             Rect r = findNode(label, suffix);
             if (r != null) return r;
+            // The disposable API 35 launcher may obscure even an already
+            // focused editor. Never acknowledge failures of either test app.
+            if (!waited && SystemClock.uptimeMillis() >= check
+                    && android.os.Build.PRODUCT.startsWith("sdk_gphone")) {
+                waited = waitForUnrelatedSystemApp();
+                check = SystemClock.uptimeMillis() + 500;
+            }
             SystemClock.sleep(60);
         } while (SystemClock.uptimeMillis() < end);
         return null;

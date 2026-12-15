@@ -34,12 +34,20 @@ for target in iOS Desktop; do
     cp keyboard/rime/default.custom.yaml "$user/"
   fi
   (cd "$work" && rime_deployer --build "$user" "$shared" "$user/build")
-  for schema in existing bizic bizic_ye bizic_phone bizic_ipa; do
+  for schema in existing bizic bizic_spell bizic_ye bizic_ye_spell bizic_phone bizic_phone_spell bizic_ipa; do
     grep -Eq "schema: $schema$" "$user/build/default.yaml"
   done
   echo "$target"
   python3 keyboard/rime/verify.py "$work/probe" "$shared" "$user"
 done
+
+# The opt-in package reuses the same seven IDs in its own isolated profile.
+custom="$work/custom"
+python3 keyboard/rime/package.py "$work" --custom-ipa
+unzip -q "$work/Bizic-Desktop-Custom-IPA-0.1.5.zip" -d "$custom"
+(cd "$work" && rime_deployer --build "$custom" "$shared" "$custom/build")
+"$work/probe" "$shared" "$custom" --first-menu
+python3 keyboard/rime/test_custom_ipa.py "$work/probe" "$shared" "$custom"
 
 ov="$work/ov"
 python3 keyboard/tools/ov_preview.py "$ov"
