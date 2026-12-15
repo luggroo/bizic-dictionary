@@ -33,7 +33,13 @@ class Translator final : public rime::Translator {
 public:
     Translator(const rime::Ticket& ticket, std::shared_ptr<const tujia::Lexicon> words)
         : rime::Translator(ticket), words_(std::move(words)), session_(*words_) {
-        const auto& id = engine_->schema()->schema_id();
+        auto id = engine_->schema()->schema_id();
+        const std::string suffix = "_spell";
+        if (id.size() >= suffix.size() &&
+            id.compare(id.size() - suffix.size(), suffix.size(), suffix) == 0) {
+            request_.allowReverse = false;
+            id.resize(id.size() - suffix.size());
+        }
         if (id == "bizic_native_ye") request_.output = tujia::Output::Ye;
         if (id == "bizic_native_phone") request_.output = tujia::Output::Ipa;
         if (id == "bizic_native_ipa") request_.output = tujia::Output::DirectIpa;
@@ -85,7 +91,7 @@ public:
         request_.learn = learn_ && !engine_->context()->get_option("incognito");
         auto result = rime::New<rime::FifoTranslation>();
         auto menu = session_.query(request_);
-        if (request_.output != tujia::Output::DirectIpa)
+        if (request_.allowReverse && request_.output != tujia::Output::DirectIpa)
             diversify(menu, engine_->schema()->page_size(), variants_);
         for (auto& value : menu) {
             if (value.start != 0 || value.end <= 0 || size_t(value.end) > input.size()) continue;

@@ -16,7 +16,14 @@ jobs:
       - run: |
           python -m pip install --only-binary=:all: Pillow==12.1.1
       - name: Replay Desktop ZIP using unmodified Weasel and librime x64 DLLs
-        run: python -B -X utf8 keyboard/rime/windows/official.py
+        run: python -B -X utf8 keyboard/rime/windows/official.py --save-desktop Bizic-Desktop-experiment.zip
+      - name: Retain the tested desktop ZIP for isolated trials
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: Bizic-Desktop-experiment.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

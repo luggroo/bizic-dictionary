@@ -14,7 +14,7 @@ install_package() {
     }
     [[ -x "$app/Contents/MacOS/Squirrel" ]]
     [[ -f "$profile/lua/bizic_lookup.lua" ]]
-    for id in bizic bizic_ye bizic_phone bizic_ipa; do
+    for id in bizic bizic_spell bizic_ye bizic_ye_spell bizic_phone bizic_phone_spell bizic_ipa; do
         [[ -f "$profile/$id.schema.yaml" ]]
         [[ "$(grep -Ec "schema: $id$" "$profile/default.custom.yaml")" == 1 ]]
     done

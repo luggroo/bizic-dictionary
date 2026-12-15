@@ -3,7 +3,7 @@ local rules = require("bizic_endings")
 local endings = rules.rows
 local ov = require("bizic_ov")
 local M = {}
-local function lookup(key, col, partial)
+local function lookup(key, env, partial)
   local result = {}
   if not key:match("^[a-z]+$") or key:len()>128 then return result end
   local module = "bizic_idx_"..key:sub(1,1)
@@ -14,13 +14,32 @@ local function lookup(key, col, partial)
   local row = data:sub(p+1,data:find("\n",p+1,true)-1)
   local exact,more = row:match("^([^#]*)#(.*)$")
   local function add(s,mark)
-    for ye,accent,ipa,gloss,v,ids in s:gmatch("([^|\t]+)|([^|]+)|([^|]*)|([^|]*)|([vn])|([^|\t]*)") do
-      local text = ({ye,accent,ipa})[col]
-      if text~="" then
-        local object,verb=ids:match("(%S+) (%S+)$")
-        result[#result+1]={text=text,g=mark..gloss,ye=ye,ids=ids,object_id=object,verb_id=verb,
-                          verb=v=="v" or (verb and ov.hosts[verb])}
+    -- Rebuild the spelling order independently for exact matches and
+    -- completions. A shared word must not inherit a reverse phrase's IDs.
+    local ordered=env.spell and {} or nil
+    local last=0
+    for ye,accent,ipa,gloss,flags,ids in s:gmatch("([^|\t]+)|([^|]+)|([^|]*)|([^|]*)|([vn%-][vn]?%d*)|([^|\t]*)") do
+      local text = ({ye,accent,ipa})[env.col]
+      local v=flags:sub(1,1)
+      if ordered then
+        v=flags:sub(2,2)
+        ids=""
       end
+      if text~="" and v~="" and v~="-" then
+        local object,verb=ids:match("(%S+) (%S+)$")
+        local item={text=text,g=mark..gloss,ye=ye,ids=ids,object_id=object,verb_id=verb,
+                    verb=v=="v" or (verb and ov.hosts[verb])}
+        if ordered then
+          local pos=tonumber(flags:sub(3))
+          ordered[pos]=item
+          last=math.max(last,pos)
+        else
+          result[#result+1]=item
+        end
+      end
+    end
+    for i=1,last do
+      if ordered[i] then result[#result+1]=ordered[i] end
     end
   end
   add(exact,"")
@@ -70,6 +89,8 @@ local function diversify(rows,page,variants)
 end
 function M.init(env)
   local id=env.engine.schema.schema_id
+  env.spell=id:sub(-6)=="_spell"
+  if env.spell then id=id:sub(1,-7) end
   local config=env.engine.schema.config
   env.page=config:get_int("menu/page_size") or 6
   env.variants=config:get_int("bizic/first_page_variants") or 0
@@ -95,7 +116,7 @@ function M.func(input,seg,env)
   if stem then
     if stem=="" then suffixes("",prefix,col,emit);return end
     local chain,rest=prefix:match("^([a-z]+)%-(.*)$")
-    for _,word in ipairs(lookup(stem,col,false)) do
+    for _,word in ipairs(lookup(stem,env,false)) do
       if word.verb then
         local function ending(form,gloss)
           if word.ids~="" then emit(form,word.g.." · "..gloss,word.g)
@@ -109,14 +130,14 @@ function M.func(input,seg,env)
             end
           end
         else suffixes(word.text,prefix,col,ending) end
-        if not ov.codes[stem] then return end
+        if env.spell or not ov.codes[stem] then return end
       end
     end
     return
   end
-  local hits=lookup(key,col,true)
+  local hits=lookup(key,env,true)
   local function words()
-    if emitted or #hits<=env.page or env.variants<=0 then
+    if env.spell or emitted or #hits<=env.page or env.variants<=0 then
       for _,r in ipairs(hits) do emit(r.text,r.g,r.ids~="" and r.g) end
       return
     end
@@ -129,7 +150,7 @@ function M.func(input,seg,env)
       yield(Candidate("bizic",seg.start,seg._end,r.text," "..r.g))
     end
   end
-  if ov.codes[key] then
+  if not env.spell and ov.codes[key] then
     words()
     return
   end
@@ -142,8 +163,8 @@ function M.func(input,seg,env)
         tried[b]=true
         local stem_key=key:sub(1,#key-#b)
         local matched=false
-        for i,base in ipairs(lookup(stem_key,col,false)) do
-          if i>1 and not ov.codes[stem_key] then break end
+        for i,base in ipairs(lookup(stem_key,env,false)) do
+          if i>1 and (env.spell or not ov.codes[stem_key]) then break end
           if base.verb then
             suffixes(base.text,b,col,function(form,gloss)
               emit(form,base.g.." · "..gloss,base.ids~="" and base.g)

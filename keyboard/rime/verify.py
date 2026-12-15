@@ -354,3 +354,44 @@ def check_first_page(command):
 
 
 check_first_page(sys.argv[1:])
+
+
+# Switch within one librime session. Check the full menu, including hidden
+# reverse entries and any verb hosts used to derive suffixes.
+def check_output_pairs(command):
+    outputs = {"bizic": ("ngá", "gá-bola"),
+               "bizic_ye": ("ngaf", "gaf-boxlax"),
+               "bizic_phone": ("ŋa³⁵", "ka³⁵pɔ⁵⁵la⁵⁵")}
+    queries = []
+    for mode in outputs:
+        queries.append(mode + " wo")
+        queries.extend(mode + "_spell " + k for k in
+                       ("ngaf", "wo", "qima", "chirou", "chirou-hu", "chifan", "gaf-bo-la"))
+        queries.append(mode + " wo")
+    result = subprocess.run([*command, "--all"], input="\n".join(queries) + "\n",
+                            text=True, capture_output=True, check=True)
+    check_stderr(result.stderr)
+    for query, line in zip(queries, result.stdout.splitlines(), strict=True):
+        actual, *items, commit = line.split("\t")
+        assert actual == query and commit.startswith("="), line
+        schema, key = query.split()
+        base = schema.removesuffix("_spell")
+        pronoun, past = outputs[base]
+        if schema == base or key == "ngaf":
+            assert commit[1:] == pronoun and "我" in items[0], line
+            continue
+        assert "‹组›" not in line, line
+        if key == "wo":
+            assert items and all(item.split("|")[0] != pronoun for item in items), line
+        elif key == "qima":
+            assert "骑马" not in line and "怎么" in line, line
+        elif key == "gaf-bo-la":
+            assert commit[1:] == past, line
+        else:
+            assert "吃肉" not in line and "吃饭" not in line, line
+        if key in ("wo", "qima", "gaf-bo-la"):
+            print("Spelling:", line[:300])
+    print(f"Three output pairs, {len(queries)} schema and spelling checks passed")
+
+
+check_output_pairs(sys.argv[1:])

@@ -34,7 +34,7 @@ for target in iOS Desktop; do
     cp keyboard/rime/default.custom.yaml "$user/"
   fi
   (cd "$work" && rime_deployer --build "$user" "$shared" "$user/build")
-  for schema in existing bizic bizic_ye bizic_phone bizic_ipa; do
+  for schema in existing bizic bizic_spell bizic_ye bizic_ye_spell bizic_phone bizic_phone_spell bizic_ipa; do
     grep -Eq "schema: $schema$" "$user/build/default.yaml"
   done
   echo "$target"

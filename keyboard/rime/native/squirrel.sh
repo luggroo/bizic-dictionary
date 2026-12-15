@@ -42,6 +42,7 @@ mkdir shared
 printf 'config_version: "1.0"\nschema_list: []\n' > shared/default.yaml
 python3 "$here/../package.py" "$temp"
 unzip -q Bizic-Desktop-*.zip -d Desktop
+/usr/bin/ruby --disable-gems "$here/../macos/test.rb" "$temp/Desktop"
 clang++ -std=c++17 -Isdk/src "$here/../probe.cc" "$lib/librime.1.dylib" \
     "$lib/rime-plugins/librime-lua.dylib" -Wl,-rpath,"$lib" -Wl,-rpath,"$lib/rime-plugins" -o lua-probe
 ./lua-probe "$temp/shared" "$temp/Desktop" --deploy
@@ -76,10 +77,10 @@ if [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
     unzip -q Bizic-Desktop-*.zip -d cli
     cp shared/default.yaml cli/
     (cd cli && "$app/Contents/MacOS/Squirrel" --build)
-    for name in bizic bizic_ye bizic_phone bizic_ipa; do
+    for name in bizic bizic_spell bizic_ye bizic_ye_spell bizic_phone bizic_phone_spell bizic_ipa; do
         test -s "cli/build/$name.schema.yaml"
     done
-    echo 'Squirrel --build generated all four schemas. Replaying that profile through librime.'
+    echo 'Squirrel --build generated all seven schemas. Replaying that profile through librime.'
     python3 "$here/../verify.py" "$temp/lua-probe" "$temp/cli" "$temp/cli"
     codesign --verify --verbose=2 "$app"
 fi

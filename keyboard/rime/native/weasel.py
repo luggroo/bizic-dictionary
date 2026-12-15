@@ -73,7 +73,10 @@ def capture(pid, dest):
 
 
 def typing_cases(schema):
-    cases = [("mairou", "sǐ pū"), ("gaf-bo-la", "gá-bola"), ("ngaf", "ngá")]
+    if schema.endswith("_spell"):
+        # Same keys as the mixed profile, but wo must no longer commit ngá.
+        return [("ngaf", "ngá"), ("gaf-bo-la", "gá-bola"), ("wo", "wō")]
+    cases = [("wo", "ngá"), ("mairou", "sǐ pū"), ("gaf-bo-la", "gá-bola"), ("ngaf", "ngá")]
     if schema.endswith("_ipa"):
         vectors = json.loads(subprocess.check_output(
             [sys.executable, "-X", "utf8", HERE.parent / "verify.py", "--cases"]))
@@ -139,7 +142,7 @@ def exercise(server, shot, schema):
                 shift = int(char.isupper() or char == "?")
                 _, reply = send(4, keycodes.get(char, ord(char)) | (shift << 16), session)
             assert "status.composing=1\n" in reply, reply
-            if keys in ("mairou", "nga35n>"):
+            if keys in ("mairou", "nga35n>") or (keys == "wo" and schema.endswith("_spell")):
                 time.sleep(.5)
                 capture(server.pid, shot)
             if keys in ("qima", "qima]]]]]]"):
@@ -197,12 +200,15 @@ def run_server(host, data, user, shot, schema):
     server = host / "WeaselServer.exe"
     temp = host.parent
     shutil.copyfile(data / "weasel.yaml", user / "build/weasel.yaml")
-    ipa = temp / "ipa-profile/Rime"
-    shutil.copytree(user, ipa)
-    (ipa / "user.yaml").write_text(f"var:\n  previously_selected_schema: {schema}_ipa\n",
-                                   encoding="utf8")
-    for profile, mode, image in ((user, schema, shot),
-                                 (ipa, schema + "_ipa", shot.with_stem(shot.stem + "-ipa"))):
+    profiles = [(user, schema, shot)]
+    for variant in ("spell", "ipa"):
+        profile = temp / (variant + "-profile/Rime")
+        shutil.copytree(user, profile)
+        mode = schema + "_" + variant
+        (profile / "user.yaml").write_text(f"var:\n  previously_selected_schema: {mode}\n",
+                                           encoding="utf8")
+        profiles.append((profile, mode, shot.with_stem(shot.stem + "-" + variant)))
+    for profile, mode, image in profiles:
         env = dict(os.environ, APPDATA=str(profile.parent), TEMP=str(temp), TMP=str(temp))
         require_disposable_host(first=False)
         with subprocess.Popen([server], cwd=host, env=env) as proc:

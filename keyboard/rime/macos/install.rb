@@ -8,7 +8,7 @@ require 'tempfile'
 require 'tmpdir'
 
 module Bizic
-  IDS = %w[bizic bizic_ye bizic_phone bizic_ipa].freeze
+  IDS = %w[bizic bizic_spell bizic_ye bizic_ye_spell bizic_phone bizic_phone_spell bizic_ipa].freeze
   CONFIG = 'default.custom.yaml'
   N = Psych::Nodes
   module_function

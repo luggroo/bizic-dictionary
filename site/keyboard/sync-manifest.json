@@ -87,11 +87,11 @@
     "tools/data/ipa/ipa-completions.tsv": "638f4d7974d6b6c88044340ea161f6473d98ab7fba9a2af587d6cb5981896df1",
     "tools/data/ipa/handwriting-ipa.tsv": "ce1f5cfb46194e395f557b103e71f30c7c0a62fcf25281328fe9bb0b68834136",
     "tools/data/ipa/handwriting-tones.tsv": "93b9d119567316cb5d24cf88023b5c73cc32dfd1000d8307b41d722cba6e204f",
-    "rime/build.py": "db59704adb64adea0cf477f66783a7040b2fb5a1856941bdb30aa3648d4bd32f",
+    "rime/build.py": "34d497d9bf5b961fcb6ec3b6d75734861d85813849b04ffff7f78ca0f13f16c0",
     "rime/check_ipa.py": "bddd19e57d7b844c76e5bc7f82e0c6af65c4828479cb75082f8bd82082908847",
-    "rime/bizic_lookup.lua": "6446e59df67e4c094b8d533204ba9c91e5afbc2185a5ac4ba4c02433164b7490",
+    "rime/bizic_lookup.lua": "e46d6a8f950ebe1e9ffe043f81f374e084d5be0ed19ebbce1fd5a7a183dfb1de",
     "rime/bizic_direct.lua": "bdd11c31bb26e2fe167901349c85d9185c5a49da672ca08938c1bdffe11a497a",
-    "rime/schemas.py": "c9f8b6532e44adbc32c7b01dc038fcb0d521b50ca9f078829fd91cede584fc69"
+    "rime/schemas.py": "1f85cc6969960930142e16d3fcb3df2e870457a672bb93f478b681439b54902e"
   },
   "dictionaryFiles": {
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",

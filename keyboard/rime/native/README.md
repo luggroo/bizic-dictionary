@@ -2,7 +2,9 @@
 
 通过开发者可加载的 C++ 模块调用共享 `tujia::Session`。模块与宿主的 librime C++ ABI、标准库及编译选项需要匹配。Windows、macOS 和 Linux 的构建、实测分层及客户端限制见[跨平台验证](PLATFORMS.md)。鼠须管、小狼毫和仓输入法的常规导入步骤见[标准兼容包](../README.md)。
 
-原生调号、叶式和音标词典与[标准包](../README.md)共用首页配置。如果首页六项的汉语简释相同，保留最前两项，优先补入其他完整词条的不同简释。`qima` 的“起码”和“怎么”在原生方案排第 3、4 位，在标准包排第 5、3 位。两者都保留全部“骑马”读法。原生候选移动时保留词条 ID、消费范围和学习信息。已有部署需同步更新生成的方案文件。要撤回此排序，在相应方案如 `bizic_native.custom.yaml` 的 `patch` 下设 `"bizic/first_page_variants": 0`，重新部署即可。
+方案名与标准包一致。调号、叶式、音标三种输出统一用叶式键入声调。原有词典方案显示「+汉查土」，在 Rime 方案菜单中换到同名且不带该后缀的方案即可关闭反查。比如 `bizic_native` 和 `bizic_native_spell` 都将 `ngaf` 输出为 `ngá`，只有前者允许 `wo` 反查“我”。可直接在菜单切换，无需填写 `bizic/chinese_input`。IPA 直打独立。
+
+原生带「+汉查土」的三个方案与[标准包](../README.md)共用首页配置。如果首页六项的汉语简释相同，保留最前两项，优先补入其他完整词条的不同简释。`qima` 的“起码”和“怎么”在原生方案排第 3、4 位，在标准包排第 5、3 位。两者都保留全部“骑马”读法。原生候选移动时保留词条 ID、消费范围和学习信息。已有部署需同步更新生成的方案文件。要撤回此排序，在相应方案如 `bizic_native.custom.yaml` 的 `patch` 下设 `"bizic/first_page_variants": 0`，重新部署即可。
 
 ## 构建和回退
 
@@ -14,7 +16,7 @@ bash keyboard/rime/native/build.sh "$out"
 bash keyboard/rime/native/test.sh "$out"
 ```
 
-构建生成 `$out/librime-bizic.so` 与 `$out/user`。后者是隔离的测试用户目录，含原生四方案和一套共享 TSV。这里的 `default.custom.yaml` 会指定测试方案列表，勿覆盖已有客户配置。原生目录不含 Lua 索引。标准包不含此共享库。四种方案共用 [schemas.py](../schemas.py) 的按键、分段和菜单设置。
+构建生成 `$out/librime-bizic.so` 与 `$out/user`。后者是隔离的测试用户目录，含七个原生方案和一套共享 TSV。这里的 `default.custom.yaml` 会指定测试方案列表，勿覆盖已有客户配置。原生目录不含 Lua 索引。标准包不含此共享库。两种适配器共用 [schemas.py](../schemas.py) 的按键、分段和菜单设置。
 
 `test.sh` 省略路径时会自行在临时目录构建。脚本复用标准包的按键和字母候选断言，再检查同形不同词条、连选、多会话隔离、个性化、缺词库降级等。测试程序链接该库，指定 `RimeTraits.modules = {"default", "bizic", nullptr}`。支持上游动态加载器的 Linux 构建也可让宿主从其 librime 旁的 `rime-plugins/` 加载 `librime-bizic.so`。下文的桌面测试仅在临时目录进行此操作。退出隔离客户端即可回到原环境。更新资产后重启客户端以重建索引。
 
@@ -33,7 +35,7 @@ bash keyboard/rime/native/test.sh "$mapped"
 ## 从按键到提交
 
 1. 复用上游 Processor（speller、selector、navigator、express_editor 等）处理输入、选词、光标和退格。Segmentor 产生 `abc` 段。此处仅接收 ASCII 键串，字节偏移等于 UTF-16 偏移。候选消费区间按段起点换成 Rime 的绝对坐标。段内输入以外的替换、零消费联想及手写替换不经过这个接口。
-2. [adapter.cc](adapter.cc) 用 `RIME_REGISTER_MODULE` 注册 Translator，按注册表生命周期延迟加载一份只读 Lexicon。每个 Translator 有独立 Session。四方案分别请求调号、叶式、词典 IPA 和逐键 IPA。用 FifoTranslation 保留核心排序，避免按显示文字合并义项的 Filter。
+2. [adapter.cc](adapter.cc) 用 `RIME_REGISTER_MODULE` 注册 Translator，按注册表生命周期延迟加载一份只读 Lexicon。每个 Translator 有独立 Session。只按拼写查词的方案通过 `Request::allowReverse` 关闭汉语反查和宾动投影。用 FifoTranslation 保留核心排序，避免按显示文字合并义项的 Filter。
 3. [Candidate](candidate.hpp) 保存整个 Choice。生成组合在简释后加「‹组›」，如「买肉‹组›」。整词和别名不加标记。补全沿用箭头。Rime C API 客户端能读取字符串和注释，完整词条、历史、边界和排序信息留在进程内 C++ 对象。切勿据此假设每个客户端都能向编辑器暴露内部对象。
 4. Context 发出提交信号时才顺序读取选中项，保留多词 ID。取消、仅高亮不会学习。切换方案销毁旧连接和会话，未被 Rime 接管的导航键使历史失效。客户端若未转发送往外部编辑器的操作，插件无法自动感知光标位置。缺少索引文件时让编辑器保留原输入。
 

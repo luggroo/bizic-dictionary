@@ -98,6 +98,9 @@ def check(root, options):
                              Path("weasel-lua.png").resolve(), options.compare_merged)
     elif options.compare_merged:
         raise RuntimeError("Paired IMM requires a disposable GitHub-hosted Windows runner")
+    if options.save_desktop:
+        with package.open("rb") as src, options.save_desktop.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
 
 
 if __name__ == "__main__":
@@ -105,6 +108,7 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=lambda p: Path(p).resolve(), help="existing archive directory")
     parser.add_argument("--compare-merged", type=lambda p: Path(p).resolve(strict=True),
                         help="CI only, paired Weasel IMM comparison using a local MSVC build")
+    parser.add_argument("--save-desktop", type=Path, help="retain a new copy of the tested ZIP")
     parser.add_argument("--wine", help="optional absolute wine64 path on Linux")
     parser.add_argument("--extract", default="7z")
     args = parser.parse_args()

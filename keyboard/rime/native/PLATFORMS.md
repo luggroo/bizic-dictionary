@@ -144,7 +144,7 @@ Windows 推荐先验证合并构建。使用与上游相同的 MSVC 运行库和
 
 ### 鼠须管原始引擎
 
-在 macOS 运行 `bash keyboard/rime/native/squirrel.sh`。脚本核对 1.1.2 安装包哈希、签名和架构，解包到临时目录。Lua 试验用原框架和随附 Lua 插件。原生试验对照同一版 SDK 和 Boost 1.89，将原始引擎按字节复制到另一临时目录，测试自动发现新的独立 dylib。这两项测试仅验证引擎。另在一次性托管 CI 上调用签名完整的 [Squirrel --build](https://github.com/rime/squirrel/blob/1.1.2/sources/Main.swift)，在空白临时目录从标准包生成四个方案，再用原引擎读取这份部署。该命令可能向系统申请临时通知授权，故普通本地运行跳过。这个步骤只检验官方命令行部署，不能证明 InputMethodKit 输入、客户端候选窗或上屏。所有测试均不安装、更改或注册鼠须管。
+在 macOS 运行 `bash keyboard/rime/native/squirrel.sh`。脚本核对 1.1.2 安装包哈希、签名和架构，解包到临时目录。Lua 试验用原框架和随附 Lua 插件。原生试验对照同一版 SDK 和 Boost 1.89，将原始引擎按字节复制到另一临时目录，测试自动发现新的独立 dylib。这两项测试仅验证引擎。另在一次性托管 CI 上调用签名完整的 [Squirrel --build](https://github.com/rime/squirrel/blob/1.1.2/sources/Main.swift)，在空白临时目录从标准包生成七个方案，再用原引擎读取这份部署。该命令可能向系统申请临时通知授权，故普通本地运行跳过。这个步骤只检验官方命令行部署，不能证明 InputMethodKit 输入、客户端候选窗或上屏。所有测试均不安装、更改或注册鼠须管。
 
 ## 为什么普通用户不能直接复制插件
 
