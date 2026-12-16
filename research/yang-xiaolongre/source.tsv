@@ -1,0 +1,961 @@
+id	source_id	dialect	location	category	category_row	source_row	gloss_zh	pinyin_raw	pinyin_original	pinyin_corrected	ipa_from_original_pinyin	ipa_from_corrected_pinyin	erratum	notes	status	ipa_verification
+yang2011-xl-0001	yang2011-xl	北部	小龙热	一、天文、地理	1	1	天	muuef	muuef	muuef	mɯe³⁵	mɯe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0002	yang2011-xl	北部	小龙热	一、天文、地理	2	2	太阳	laor cir	laor cir	laor cir	lau²¹ tsʰɿ²¹	lau²¹ tsʰɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0003	yang2011-xl	北部	小龙热	一、天文、地理	3	3	月亮	sur sur	sur sur	sur sur	su²¹ su²¹	su²¹ su²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0004	yang2011-xl	北部	小龙热	一、天文、地理	4	4	星星	xiv yer	xiv yer	xiv yer	ɕi⁵³ je²¹	ɕi⁵³ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0005	yang2011-xl	北部	小龙热	一、天文、地理	5	5	云	muuef langx ongr	muuef langx ongr	muuef langx ongr	mɯe³⁵ lã⁵⁵ uŋ²¹	mɯe³⁵ lã⁵⁵ uŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0006	yang2011-xl	北部	小龙热	一、天文、地理	6	6	雷	muuef ongr	muuef ongr	muuef ongr	mɯe³⁵ uŋ²¹	mɯe³⁵ uŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0007	yang2011-xl	北部	小龙热	一、天文、地理	7	7	风	ref suv	ref suv	ref suv	ze³⁵ su⁵³	ze³⁵ su⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0008	yang2011-xl	北部	小龙热	一、天文、地理	8	8	雨	muuef zer	muuef zer	muuef zer	mɯe³⁵ tse²¹	mɯe³⁵ tse²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0009	yang2011-xl	北部	小龙热	一、天文、地理	9	9	雪	suf suf	suf suf	suf suf	su³⁵ su³⁵	su³⁵ su³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0010	yang2011-xl	北部	小龙热	一、天文、地理	10	10	霜	beix lir	beix lir	beix lir	pei⁵⁵ li²¹	pei⁵⁵ li²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0011	yang2011-xl	北部	小龙热	一、天文、地理	11	11	雾	sox puuer	sox puuer	sox puuer	so⁵⁵ pʰɯe²¹	so⁵⁵ pʰɯe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0012	yang2011-xl	北部	小龙热	一、天文、地理	12	12	冰	lenf guux zix lenf liox	lenf guux zix lenf liox	lenf guux zix lenf liox	len³⁵ kɯ⁵⁵ tsɿ⁵⁵ len³⁵ lio⁵⁵	len³⁵ kɯ⁵⁵ tsɿ⁵⁵ len³⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0013	yang2011-xl	北部	小龙热	一、天文、地理	13	13	火	mix	mix	mix	mi⁵⁵	mi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0014	yang2011-xl	北部	小龙热	一、天文、地理	14	14	烟	koux kar	koux kar	koux kar	kʰəu⁵⁵ kʰa²¹	kʰəu⁵⁵ kʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0015	yang2011-xl	北部	小龙热	一、天文、地理	15	15	地	rox/lix	rox/lix	rox/lix	zo⁵⁵/li⁵⁵	zo⁵⁵/li⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0016	yang2011-xl	北部	小龙热	一、天文、地理	16	16	山	kux lier/kux	kux lier/kux	kux lier/kux	kʰu⁵⁵ lie²¹/kʰu⁵⁵	kʰu⁵⁵ lie²¹/kʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0017	yang2011-xl	北部	小龙热	一、天文、地理	17	17	洞	ddongf/hxar tux	ddongf/hxar tux	ddongf/hxar tux	duŋ³⁵/ɣa²¹ tʰu⁵⁵	duŋ³⁵/ɣa²¹ tʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0018	yang2011-xl	北部	小龙热	一、天文、地理	18	18	河	cer hur pof	cer hur pof	cer hur pof	tsʰe²¹ xu²¹ pʰo³⁵	tsʰe²¹ xu²¹ pʰo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0019	yang2011-xl	北部	小龙热	一、天文、地理	19	19	湖	sax hur	sax hur	sax hur	sa⁵⁵ xu²¹	sa⁵⁵ xu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0020	yang2011-xl	北部	小龙热	一、天文、地理	20	20	海	haiv	haiv	haiv	xai⁵³	xai⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0021	yang2011-xl	北部	小龙热	一、天文、地理	21	21	井	cer mongf	cer mongf	cer mongf	tsʰe²¹ muŋ³⁵	tsʰe²¹ muŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0022	yang2011-xl	北部	小龙热	一、天文、地理	22	22	石头	hxar kor/hxar bar	hxar kor/hxar bar	hxar kor/hxar bar	ɣa²¹ kʰo²¹/ɣa²¹ pa²¹	ɣa²¹ kʰo²¹/ɣa²¹ pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0023	yang2011-xl	北部	小龙热	一、天文、地理	23	23	沙子	hxar bar buf lef	hxar bar buf lef	hxar bar buf lef	ɣa²¹ pa²¹ pu³⁵ le³⁵	ɣa²¹ pa²¹ pu³⁵ le³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0024	yang2011-xl	北部	小龙热	一、天文、地理	24	24	灰尘	bur ciif	bur ciif	bur ciif	pu²¹ tsʰi³⁵	pu²¹ tsʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0025	yang2011-xl	北部	小龙热	一、天文、地理	25	25	泥巴	bar jif	bar jif	bar jif	pa²¹ tɕi³⁵	pa²¹ tɕi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0026	yang2011-xl	北部	小龙热	一、天文、地理	26	26	土	rox	rox	rox	zo⁵⁵	zo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0027	yang2011-xl	北部	小龙热	一、天文、地理	27	27	水	cer	cer	cer	tsʰe²¹	tsʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0028	yang2011-xl	北部	小龙热	一、天文、地理	28	28	金子	jinx ziv	jinx ziv	jinx ziv	tɕin⁵⁵ tsɿ⁵³	tɕin⁵⁵ tsɿ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0029	yang2011-xl	北部	小龙热	一、天文、地理	29	29	银子	ngov	ngov	ngov	ŋo⁵³	ŋo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0030	yang2011-xl	北部	小龙热	一、天文、地理	30	30	黄铜	huangr ddongr	huangr ddongr	huangr ddongr	xuã²¹ duŋ²¹	xuã²¹ duŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0031	yang2011-xl	北部	小龙热	一、天文、地理	31	31	铁	xev	xev	xev	ɕe⁵³	ɕe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0032	yang2011-xl	北部	小龙热	一、天文、地理	32	32	盐	laf buf	laf buf	laf buf	la³⁵ pu³⁵	la³⁵ pu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0033	yang2011-xl	北部	小龙热	一、天文、地理	33	33	村子	zanf sang54[未判定:调值54]	zanf sang54	zanf sang54	tsan³⁵ sã⁵⁴	tsan³⁵ sã⁵⁴		未判定:调值54；原词表非常规调值	withheld	back-converted; original IPA not independently verified
+yang2011-xl-0034	yang2011-xl	北部	小龙热	一、天文、地理	34	34	家	cux/cuv	cux/cuv	cux/cuv	tsʰu⁵⁵/tsʰu⁵³	tsʰu⁵⁵/tsʰu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0035	yang2011-xl	北部	小龙热	一、天文、地理	35	35	桥	qor	qor	qor	tɕʰo²¹	tɕʰo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0036	yang2011-xl	北部	小龙热	一、天文、地理	36	36	坟	zox six kuuex	zox six kuuex	zox six kuuex	tso⁵⁵ sɿ⁵⁵ kʰɯe⁵⁵	tso⁵⁵ sɿ⁵⁵ kʰɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0037	yang2011-xl	北部	小龙热	二、人体器官	1	37	身体	sox tir	sox tir	sox tir	so⁵⁵ tʰi²¹	so⁵⁵ tʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0038	yang2011-xl	北部	小龙热	二、人体器官	2	38	头	kox bax	kox bax	kox bax	kʰo⁵⁵ pa⁵⁵	kʰo⁵⁵ pa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0039	yang2011-xl	北部	小龙热	二、人体器官	3	39	头发	saf qix	saf qix	saf qix	sa³⁵ tɕʰi⁵⁵	sa³⁵ tɕʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0040	yang2011-xl	北部	小龙热	二、人体器官	4	40	眼睛	lof buf	lof buf	lof buf	lo³⁵ pu³⁵	lo³⁵ pu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0041	yang2011-xl	北部	小龙热	二、人体器官	5	41	鼻子	ongf qix	ongf qix	ongf qix	uŋ³⁵ tɕʰi⁵⁵	uŋ³⁵ tɕʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0042	yang2011-xl	北部	小龙热	二、人体器官	6	42	耳朵	ongf qex/ongf qix	ongf qex/ongf qix	ongf qex/ongf qix	uŋ³⁵ tɕʰe⁵⁵/uŋ³⁵ tɕʰi⁵⁵	uŋ³⁵ tɕʰe⁵⁵/uŋ³⁵ tɕʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0043	yang2011-xl	北部	小龙热	二、人体器官	7	43	脸	guf	guf	guf	ku³⁵	ku³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0044	yang2011-xl	北部	小龙热	二、人体器官	8	44	嘴	zeef	zeef	zeef	tsə³⁵	tsə³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0045	yang2011-xl	北部	小龙热	二、人体器官	9	45	脖子	kongx dix	kongx dix	kongx dix	kʰuŋ⁵⁵ ti⁵⁵	kʰuŋ⁵⁵ ti⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0046	yang2011-xl	北部	小龙热	二、人体器官	10	46	胸脯	lix kox congx	lix kox congx	lix kox congx	li⁵⁵ kʰo⁵⁵ tsʰuŋ⁵⁵	li⁵⁵ kʰo⁵⁵ tsʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0047	yang2011-xl	北部	小龙热	二、人体器官	11	47	乳房	mangf	mangf	mangf	mã³⁵	mã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0048	yang2011-xl	北部	小龙热	二、人体器官	12	48	肚脐	muuer tif	muuer tif	muuer tif	mɯe²¹ tʰi³⁵	mɯe²¹ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0049	yang2011-xl	北部	小龙热	二、人体器官	13	49	屁股	seer lar	seer lar	seer lar	sə²¹ la²¹	sə²¹ la²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0050	yang2011-xl	北部	小龙热	二、人体器官	14	50	大腿	ar mir tar	ar mir tar	ar mir tar	a²¹ mi²¹ tʰa²¹	a²¹ mi²¹ tʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0051	yang2011-xl	北部	小龙热	二、人体器官	15	51	脚	jir paf	jir paf	jir paf	tɕi²¹ pʰa³⁵	tɕi²¹ pʰa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0052	yang2011-xl	北部	小龙热	二、人体器官	16	52	手	jef	jef	jef	tɕe³⁵	tɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0053	yang2011-xl	北部	小龙热	二、人体器官	17	53	肉	sir	sir	sir	sɿ²¹	sɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0054	yang2011-xl	北部	小龙热	二、人体器官	18	54	血	miev	miev	miev	mie⁵³	mie⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0055	yang2011-xl	北部	小龙热	二、人体器官	19	55	骨头	lux gax	lux gax	lux gax	lu⁵⁵ ka⁵⁵	lu⁵⁵ ka⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0056	yang2011-xl	北部	小龙热	二、人体器官	20	56	牙齿	six six	six six	six six	sɿ⁵⁵ sɿ⁵⁵	sɿ⁵⁵ sɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0057	yang2011-xl	北部	小龙热	二、人体器官	21	57	舌头	yif laf	yif laf	yif laf	ji³⁵ la³⁵	ji³⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0058	yang2011-xl	北部	小龙热	二、人体器官	22	58	喉咙	cir lof tix	cir lof tix	cir lof tix	tsʰɿ²¹ lo³⁵ tʰi⁵⁵	tsʰɿ²¹ lo³⁵ tʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0059	yang2011-xl	北部	小龙热	二、人体器官	23	59	肺	huif	huif	huif	xui³⁵	xui³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0060	yang2011-xl	北部	小龙热	二、人体器官	24	60	心脏	lix kox lof	lix kox lof	lix kox lof	li⁵⁵ kʰo⁵⁵ lo³⁵	li⁵⁵ kʰo⁵⁵ lo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0061	yang2011-xl	北部	小龙热	二、人体器官	25	61	肝	angx gar	angx gar	angx gar	ã⁵⁵ ka²¹	ã⁵⁵ ka²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0062	yang2011-xl	北部	小龙热	二、人体器官	26	62	肾	yiaor zix buf lef	yiaor zix buf lef	yiaor zix buf lef	jiau²¹ tsɿ⁵⁵ pu³⁵ le³⁵	jiau²¹ tsɿ⁵⁵ pu³⁵ le³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0063	yang2011-xl	北部	小龙热	二、人体器官	27	63	肠子	bif laf	bif laf	bif laf	pi³⁵ la³⁵	pi³⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0064	yang2011-xl	北部	小龙热	二、人体器官	28	64	胃	ser puuer	ser puuer	ser puuer	se²¹ pʰɯe²¹	se²¹ pʰɯe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0065	yang2011-xl	北部	小龙热	二、人体器官	29	65	尿	seer	seer	seer	sə²¹	sə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0066	yang2011-xl	北部	小龙热	二、人体器官	30	66	汗	gux cer	gux cer	gux cer	ku⁵⁵ tsʰe²¹	ku⁵⁵ tsʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0067	yang2011-xl	北部	小龙热	三、人物、亲属	1	67	土家族(自称)	bif jix kax	bif jix kax	bif jix kax	pi³⁵ tɕi⁵⁵ kʰa⁵⁵	pi³⁵ tɕi⁵⁵ kʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0068	yang2011-xl	北部	小龙热	三、人物、亲属	2	68	人	lov/lox	lov/lox	lov/lox	lo⁵³/lo⁵⁵	lo⁵³/lo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0069	yang2011-xl	北部	小龙热	三、人物、亲属	3	69	男人	lov bir der	lov bir der	lov bir der	lo⁵³ pi²¹ te²¹	lo⁵³ pi²¹ te²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0070	yang2011-xl	北部	小龙热	三、人物、亲属	4	70	妇女	lov gar def	lov gar def	lov gar def	lo⁵³ ka²¹ te³⁵	lo⁵³ ka²¹ te³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0071	yang2011-xl	北部	小龙热	三、人物、亲属	5	71	兵	binx	binx	binx	pin⁵⁵	pin⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0072	yang2011-xl	北部	小龙热	三、人物、亲属	6	72	木匠	mur jangf	mur jangf	mur jangf	mu²¹ tɕã³⁵	mu²¹ tɕã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0073	yang2011-xl	北部	小龙热	三、人物、亲属	7	73	铁匠	xex jix sex	xex jix sex	xex jix sex	ɕe⁵⁵ tɕi⁵⁵ se⁵⁵	ɕe⁵⁵ tɕi⁵⁵ se⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0074	yang2011-xl	北部	小龙热	三、人物、亲属	8	74	石匠	hxar hax sex	hxar hax sex	hxar hax sex	ɣa²¹ xa⁵⁵ se⁵⁵	ɣa²¹ xa⁵⁵ se⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0075	yang2011-xl	北部	小龙热	三、人物、亲属	9	75	瞎子	lof jjix	lof jjix	lof jjix	lo³⁵ dʑi⁵⁵	lo³⁵ dʑi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0076	yang2011-xl	北部	小龙热	三、人物、亲属	10	76	跛子	jjir paf lax qir	jjir paf lax qir	jjir paf lax qir	dʑi²¹ pʰa³⁵ la⁵⁵ tɕʰi²¹	dʑi²¹ pʰa³⁵ la⁵⁵ tɕʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0077	yang2011-xl	北部	小龙热	三、人物、亲属	11	77	聋子	ongr qef cax hor	ongr qef cax hor	ongr qef cax hor	uŋ²¹ tɕʰe³⁵ tsʰa⁵⁵ xo²¹	uŋ²¹ tɕʰe³⁵ tsʰa⁵⁵ xo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0078	yang2011-xl	北部	小龙热	三、人物、亲属	12	78	主人	dangx jax sev	dangx jax sev	dangx jax sev	tã⁵⁵ tɕa⁵⁵ se⁵³	tã⁵⁵ tɕa⁵⁵ se⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0079	yang2011-xl	北部	小龙热	三、人物、亲属	13	79	客人	bux cor	bux cor	bux cor	pu⁵⁵ tsʰo²¹	pu⁵⁵ tsʰo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0080	yang2011-xl	北部	小龙热	三、人物、亲属	14	80	爷爷	par pux	par pux	par pux	pʰa²¹ pʰu⁵⁵	pʰa²¹ pʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0081	yang2011-xl	北部	小龙热	三、人物、亲属	15	81	奶奶	par paf	par paf	par paf	pʰa²¹ pʰa³⁵	pʰa²¹ pʰa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0082	yang2011-xl	北部	小龙热	三、人物、亲属	16	82	父亲	tor pax	tor pax	tor pax	tʰo²¹ pʰa⁵⁵	tʰo²¹ pʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0083	yang2011-xl	北部	小龙热	三、人物、亲属	17	83	母亲	nyer/ox bbar	nyer/ox bbar	nyer/ox bbar	ȵe²¹/o⁵⁵ ba²¹	ȵe²¹/o⁵⁵ ba²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0084	yang2011-xl	北部	小龙热	三、人物、亲属	18	84	儿子	bbif	bbif	bbif	bi³⁵	bi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0085	yang2011-xl	北部	小龙热	三、人物、亲属	19	85	儿媳妇	bu_uuf[未判定:韵母uɯ]	bu_uuf	bu_uuf	puɯ³⁵	puɯ³⁵		未判定:韵母uɯ	withheld	back-converted; original IPA not independently verified
+yang2011-xl-0086	yang2011-xl	北部	小龙热	三、人物、亲属	20	86	女儿	bbiouf	bbiouf	bbiouf	biəu³⁵	biəu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0087	yang2011-xl	北部	小龙热	三、人物、亲属	21	87	女婿	maf	maf	maf	ma³⁵	ma³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0088	yang2011-xl	北部	小龙热	三、人物、亲属	22	88	孙子	reev bif	reev bif	reev bif	zə⁵³ pi³⁵	zə⁵³ pi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0089	yang2011-xl	北部	小龙热	三、人物、亲属	23	89	孙女	reev biuf	reev biuf	reev biuf	zə⁵³ piu³⁵	zə⁵³ piu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0090	yang2011-xl	北部	小龙热	三、人物、亲属	24	90	哥哥	ar kox	ar kox	ar kox	a²¹ kʰo⁵⁵	a²¹ kʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0091	yang2011-xl	北部	小龙热	三、人物、亲属	25	91	姐姐	ar dax	ar dax	ar dax	a²¹ ta⁵⁵	a²¹ ta⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0092	yang2011-xl	北部	小龙热	三、人物、亲属	26	92	弟弟	angx ngeiv	angx ngeiv	angx ngeiv	ã⁵⁵ ŋei⁵³	ã⁵⁵ ŋei⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0093	yang2011-xl	北部	小龙热	三、人物、亲属	27	93	妹妹	rongv/meif meif	rongv/meif meif	rongv/meif meif	zuŋ⁵³/mei³⁵ mei³⁵	zuŋ⁵³/mei³⁵ mei³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0094	yang2011-xl	北部	小龙热	三、人物、亲属	28	94	伯父	bef bex	bef bex	bef bex	pe³⁵ pe⁵⁵	pe³⁵ pe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0095	yang2011-xl	北部	小龙热	三、人物、亲属	29	95	伯母	bef nyangr	bef nyangr	bef nyangr	pe³⁵ ȵã²¹	pe³⁵ ȵã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0096	yang2011-xl	北部	小龙热	三、人物、亲属	30	96	叔叔	angx bev	angx bev	angx bev	ã⁵⁵ pe⁵³	ã⁵⁵ pe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0097	yang2011-xl	北部	小龙热	三、人物、亲属	31	97	婶母	angx nyer	angx nyer	angx nyer	ã⁵⁵ ȵe²¹	ã⁵⁵ ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0098	yang2011-xl	北部	小龙热	三、人物、亲属	32	98	侄儿	zir err	zir err	zir err	tsɿ²¹ ər²¹	tsɿ²¹ ər²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0099	yang2011-xl	北部	小龙热	三、人物、亲属	33	99	嫂子	car qix	car qix	car qix	tsʰa²¹ tɕʰi⁵⁵	tsʰa²¹ tɕʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0100	yang2011-xl	北部	小龙热	三、人物、亲属	34	100	舅父	jiuf jiuv	jiuf jiuv	jiuf jiuv	tɕiu³⁵ tɕiu⁵³	tɕiu³⁵ tɕiu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0101	yang2011-xl	北部	小龙热	三、人物、亲属	35	101	舅母	jiuf nyangr	jiuf nyangr	jiuf nyangr	tɕiu³⁵ ȵã²¹	tɕiu³⁵ ȵã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0102	yang2011-xl	北部	小龙热	三、人物、亲属	36	102	姨父	yir lerv	yir lerv	yir lerv	ji²¹ lər⁵³	ji²¹ lər⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0103	yang2011-xl	北部	小龙热	三、人物、亲属	37	103	姨母	yir nyangr	yir nyangr	yir nyangr	ji²¹ ȵã²¹	ji²¹ ȵã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0104	yang2011-xl	北部	小龙热	三、人物、亲属	38	104	姑父	gur yer	gur yer	gur yer	ku²¹ je²¹	ku²¹ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0105	yang2011-xl	北部	小龙热	三、人物、亲属	39	105	姑母	mar max	mar max	mar max	ma²¹ ma⁵⁵	ma²¹ ma⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0106	yang2011-xl	北部	小龙热	三、人物、亲属	40	106	岳父	kar kuur	kar kuur	kar kuur	kʰa²¹ kʰɯ²¹	kʰa²¹ kʰɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0107	yang2011-xl	北部	小龙热	三、人物、亲属	41	107	岳母	kax bbux	kax bbux	kax bbux	kʰa⁵⁵ bu⁵⁵	kʰa⁵⁵ bu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0108	yang2011-xl	北部	小龙热	三、人物、亲属	42	108	丈夫	lov bax	lov bax	lov bax	lo⁵³ pa⁵⁵	lo⁵³ pa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0109	yang2011-xl	北部	小龙热	三、人物、亲属	43	109	妻子	lov gax nyif	lov gax nyif	lov gax nyif	lo⁵³ ka⁵⁵ ȵi³⁵	lo⁵³ ka⁵⁵ ȵi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0110	yang2011-xl	北部	小龙热	四、动物	1	110	牛	wuf	wuf	wuf	wu³⁵	wu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0111	yang2011-xl	北部	小龙热	四、动物	2	111	水牛	ruanf	ruanf	ruanf	zuan³⁵	zuan³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0112	yang2011-xl	北部	小龙热	四、动物	3	112	角	kouv	kouv	kouv	kʰəu⁵³	kʰəu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0113	yang2011-xl	北部	小龙热	四、动物	4	113	皮	tax par	tax par	tax par	tʰa⁵⁵ pʰa²¹	tʰa⁵⁵ pʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0114	yang2011-xl	北部	小龙热	四、动物	5	114	毛	xif gaf	xif gaf	xif gaf	ɕi³⁵ ka³⁵	ɕi³⁵ ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0115	yang2011-xl	北部	小龙热	四、动物	6	115	尾巴	lier pongf	lier pongf	lier pongf	lie²¹ pʰuŋ³⁵	lie²¹ pʰuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0116	yang2011-xl	北部	小龙热	四、动物	7	116	马	mav	mav	mav	ma⁵³	ma⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0117	yang2011-xl	北部	小龙热	四、动物	8	117	羊	rof	rof	rof	zo³⁵	zo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0118	yang2011-xl	北部	小龙热	四、动物	9	118	骡子	luir zir	luir zir	luir zir	lui²¹ tsɿ²¹	lui²¹ tsɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0119	yang2011-xl	北部	小龙热	四、动物	10	119	驴	lur	lur	lur	lu²¹	lu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0120	yang2011-xl	北部	小龙热	四、动物	11	120	猪	ziv	ziv	ziv	tsɿ⁵³	tsɿ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0121	yang2011-xl	北部	小龙热	四、动物	12	121	狗	hav lier	hav lier	hav lier	xa⁵³ lie²¹	xa⁵³ lie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0122	yang2011-xl	北部	小龙热	四、动物	13	122	鸡	rar	rar	rar	za²¹	za²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0123	yang2011-xl	北部	小龙热	四、动物	14	123	翅膀	ax rar/rar ax rar	ax rar/rar ax rar	ax rar/rar ax rar	a⁵⁵ za²¹/za²¹ a⁵⁵ za²¹	a⁵⁵ za²¹/za²¹ a⁵⁵ za²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0124	yang2011-xl	北部	小龙热	四、动物	15	124	鸭子	sax	sax	sax	sa⁵⁵	sa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0125	yang2011-xl	北部	小龙热	四、动物	16	125	老虎	lif bax	lif bax	lif bax	li³⁵ pa⁵⁵	li³⁵ pa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0126	yang2011-xl	北部	小龙热	四、动物	17	126	爪子	zaov zir	zaov zir	zaov zir	tsau⁵³ tsɿ²¹	tsau⁵³ tsɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0127	yang2011-xl	北部	小龙热	四、动物	18	127	猴子	hxouv	hxouv	hxouv	ɣəu⁵³	ɣəu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0128	yang2011-xl	北部	小龙热	四、动物	19	128	鸟	nyif bif	nyif bif	nyif bif	ȵi³⁵ pi³⁵	ȵi³⁵ pi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0129	yang2011-xl	北部	小龙热	四、动物	20	129	蛇	wov	wov	wov	wo⁵³	wo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0130	yang2011-xl	北部	小龙热	四、动物	21	130	青蛙	kax qer bar	kax qer bar	kax qer bar	kʰa⁵⁵ tɕʰe²¹ pa²¹	kʰa⁵⁵ tɕʰe²¹ pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0131	yang2011-xl	北部	小龙热	四、动物	22	131	鱼	songf	songf	songf	suŋ³⁵	suŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0132	yang2011-xl	北部	小龙热	四、动物	23	132	鳞	kof tex/songf	kof tex/songf	kof tex/songf	kʰo³⁵ tʰe⁵⁵/suŋ³⁵	kʰo³⁵ tʰe⁵⁵/suŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0133	yang2011-xl	北部	小龙热	四、动物	24	133	虱	six six	six six	six six	sɿ⁵⁵ sɿ⁵⁵	sɿ⁵⁵ sɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0134	yang2011-xl	北部	小龙热	五、植物	1	134	树	kax mongx	kax mongx	kax mongx	kʰa⁵⁵ muŋ⁵⁵	kʰa⁵⁵ muŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0135	yang2011-xl	北部	小龙热	五、植物	2	135	树皮	kax mongx tax par	kax mongx tax par	kax mongx tax par	kʰa⁵⁵ muŋ⁵⁵ tʰa⁵⁵ pʰa²¹	kʰa⁵⁵ muŋ⁵⁵ tʰa⁵⁵ pʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0136	yang2011-xl	北部	小龙热	五、植物	3	136	根	jix lar	jix lar	jix lar	tɕi⁵⁵ la²¹	tɕi⁵⁵ la²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0137	yang2011-xl	北部	小龙热	五、植物	4	137	叶子	hxoux tax	hxoux tax	hxoux tax	ɣəu⁵⁵ tʰa⁵⁵	ɣəu⁵⁵ tʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0138	yang2011-xl	北部	小龙热	五、植物	5	138	花	kax peiv	kax peiv	kax peiv	kʰa⁵⁵ pʰei⁵³	kʰa⁵⁵ pʰei⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0139	yang2011-xl	北部	小龙热	五、植物	6	139	竹子	muv	muv	muv	mu⁵³	mu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0140	yang2011-xl	北部	小龙热	五、植物	7	140	藤子	hxouf laf	hxouf laf	hxouf laf	ɣəu³⁵ la³⁵	ɣəu³⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0141	yang2011-xl	北部	小龙热	五、植物	8	141	桃	mor taor xix	mor taor xix	mor taor xix	mo²¹ tʰau²¹ ɕi⁵⁵	mo²¹ tʰau²¹ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0142	yang2011-xl	北部	小龙热	五、植物	9	142	梨	xif xix	xif xix	xif xix	ɕi³⁵ ɕi⁵⁵	ɕi³⁵ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0143	yang2011-xl	北部	小龙热	五、植物	10	143	李子	sax liex xix	sax liex xix	sax liex xix	sa⁵⁵ lie⁵⁵ ɕi⁵⁵	sa⁵⁵ lie⁵⁵ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0144	yang2011-xl	北部	小龙热	五、植物	11	144	板栗	suf xix	suf xix	suf xix	su³⁵ ɕi⁵⁵	su³⁵ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0145	yang2011-xl	北部	小龙热	五、植物	12	145	水稻	lif buf	lif buf	lif buf	li³⁵ pu³⁵	li³⁵ pu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0146	yang2011-xl	北部	小龙热	五、植物	13	146	糯米	qex hxuuex	qex hxuuex	qex hxuuex	tɕʰe⁵⁵ ɣɯe⁵⁵	tɕʰe⁵⁵ ɣɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0147	yang2011-xl	北部	小龙热	五、植物	14	147	种子	nyex nangx	nyex nangx	nyex nangx	ȵe⁵⁵ nã⁵⁵	ȵe⁵⁵ nã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0148	yang2011-xl	北部	小龙热	五、植物	15	148	秧	yangx/yiangx	yangx/yiangx	yangx/yiangx	jã⁵⁵/jiã⁵⁵	jã⁵⁵/jiã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0149	yang2011-xl	北部	小龙热	五、植物	16	149	小麦	mef liangf	mef liangf	mef liangf	me³⁵ liã³⁵	me³⁵ liã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0150	yang2011-xl	北部	小龙热	五、植物	17	150	大麦	mongx mongv	mongx mongv	mongx mongv	muŋ⁵⁵ muŋ⁵³	muŋ⁵⁵ muŋ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0151	yang2011-xl	北部	小龙热	五、植物	18	151	荞麦	qix muuer	qix muuer	qix muuer	tɕʰi⁵⁵ mɯe²¹	tɕʰi⁵⁵ mɯe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0152	yang2011-xl	北部	小龙热	五、植物	19	152	玉米	baox gur ler	baox gur ler	baox gur ler	pau⁵⁵ ku²¹ le²¹	pau⁵⁵ ku²¹ le²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0153	yang2011-xl	北部	小龙热	五、植物	20	153	小米	hxuur buf lef	hxuur buf lef	hxuur buf lef	ɣɯ²¹ pu³⁵ le³⁵	ɣɯ²¹ pu³⁵ le³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0154	yang2011-xl	北部	小龙热	五、植物	21	154	棉花	mier huar	mier huar	mier huar	mie²¹ xua²¹	mie²¹ xua²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0155	yang2011-xl	北部	小龙热	五、植物	22	155	麻	cix bbar	cix bbar	cix bbar	tsʰɿ⁵⁵ ba²¹	tsʰɿ⁵⁵ ba²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0156	yang2011-xl	北部	小龙热	五、植物	23	156	白菜	bef cex	bef cex	bef cex	pe³⁵ tsʰe⁵⁵	pe³⁵ tsʰe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0157	yang2011-xl	北部	小龙热	五、植物	24	157	青菜	xix pongx	xix pongx	xix pongx	ɕi⁵⁵ pʰuŋ⁵⁵	ɕi⁵⁵ pʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0158	yang2011-xl	北部	小龙热	五、植物	25	158	葱	congx	congx	congx	tsʰuŋ⁵⁵	tsʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0159	yang2011-xl	北部	小龙热	五、植物	26	159	蒜	xir ddof	xir ddof	xir ddof	ɕi²¹ do³⁵	ɕi²¹ do³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0160	yang2011-xl	北部	小龙热	五、植物	27	160	姜	senx jangx	senx jangx	senx jangx	sen⁵⁵ tɕã⁵⁵	sen⁵⁵ tɕã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0161	yang2011-xl	北部	小龙热	五、植物	28	161	瓜	laf tux	laf tux	laf tux	la³⁵ tʰu⁵⁵	la³⁵ tʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0162	yang2011-xl	北部	小龙热	五、植物	29	162	黄豆	qif buf lef	qif buf lef	qif buf lef	tɕʰi³⁵ pu³⁵ le³⁵	tɕʰi³⁵ pu³⁵ le³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0163	yang2011-xl	北部	小龙热	五、植物	30	163	花生	huax sinx	huax sinx	huax sinx	xua⁵⁵ sin⁵⁵	xua⁵⁵ sin⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0164	yang2011-xl	北部	小龙热	五、植物	31	164	草	xir	xir	xir	ɕi²¹	ɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0165	yang2011-xl	北部	小龙热	五、植物	32	165	兰靛草	lanr dianf caox	lanr dianf caox	lanr dianf caox	lan²¹ tian³⁵ tsʰau⁵⁵	lan²¹ tian³⁵ tsʰau⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0166	yang2011-xl	北部	小龙热	五、植物	33	166	蘑菇	tongx ngiv	tongx ngiv	tongx ngiv	tʰuŋ⁵⁵ ŋi⁵³	tʰuŋ⁵⁵ ŋi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0167	yang2011-xl	北部	小龙热	六、食品	1	167	米	zzir xour	zzir xour	zzir xour	dzɿ²¹ ɕəu²¹	dzɿ²¹ ɕəu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0168	yang2011-xl	北部	小龙热	六、食品	2	168	饭	zzir	zzir	zzir	dzɿ²¹	dzɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0169	yang2011-xl	北部	小龙热	六、食品	3	169	早饭	zox gux lier zzir gaf	zox gux lier zzir gaf	zox gux lier zzir gaf	tso⁵⁵ ku⁵⁵ lie²¹ dzɿ²¹ ka³⁵	tso⁵⁵ ku⁵⁵ lie²¹ dzɿ²¹ ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0170	yang2011-xl	北部	小龙热	六、食品	4	170	中饭	ongx gar	ongx gar	ongx gar	uŋ⁵⁵ ka²¹	uŋ⁵⁵ ka²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0171	yang2011-xl	北部	小龙热	六、食品	5	171	晚饭	langf cer zzir gaf	langf cer zzir gaf	langf cer zzir gaf	lã³⁵ tsʰe²¹ dzɿ²¹ ka³⁵	lã³⁵ tsʰe²¹ dzɿ²¹ ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0172	yang2011-xl	北部	小龙热	六、食品	6	172	稀饭	kax biex	kax biex	kax biex	kʰa⁵⁵ pie⁵⁵	kʰa⁵⁵ pie⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0173	yang2011-xl	北部	小龙热	六、食品	7	173	粑粑	bax bax	bax bax	bax bax	pa⁵⁵ pa⁵⁵	pa⁵⁵ pa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0174	yang2011-xl	北部	小龙热	六、食品	8	174	菜	hax cex	hax cex	hax cex	xa⁵⁵ tsʰe⁵⁵	xa⁵⁵ tsʰe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0175	yang2011-xl	北部	小龙热	六、食品	9	175	肉	siir	siir	siir	si²¹	si²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0176	yang2011-xl	北部	小龙热	六、食品	10	176	油	ser sif	ser sif	ser sif	se²¹ sɿ³⁵	se²¹ sɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0177	yang2011-xl	北部	小龙热	六、食品	11	177	豆腐	diex huuv	diex huuv	diex huuv	tie⁵⁵ xɯ⁵³	tie⁵⁵ xɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0178	yang2011-xl	北部	小龙热	六、食品	12	178	花椒	cuf bux	cuf bux	cuf bux	tsʰu³⁵ pu⁵⁵	tsʰu³⁵ pu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0179	yang2011-xl	北部	小龙热	六、食品	13	179	糖	tangr/ddangr	tangr/ddangr	tangr/ddangr	tʰã²¹/dã²¹	tʰã²¹/dã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0180	yang2011-xl	北部	小龙热	六、食品	14	180	蛋	rax liex	rax liex	rax liex	za⁵⁵ lie⁵⁵	za⁵⁵ lie⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0181	yang2011-xl	北部	小龙热	六、食品	15	181	汤	cer xix	cer xix	cer xix	tsʰe²¹ ɕi⁵⁵	tsʰe²¹ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0182	yang2011-xl	北部	小龙热	六、食品	16	182	酒	ref	ref	ref	ze³⁵	ze³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0183	yang2011-xl	北部	小龙热	六、食品	17	183	茶	raf cer	raf cer	raf cer	za³⁵ tsʰe²¹	za³⁵ tsʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0184	yang2011-xl	北部	小龙热	六、食品	18	184	烟	yanx	yanx	yanx	jan⁵⁵	jan⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0185	yang2011-xl	北部	小龙热	六、食品	19	185	药	ser	ser	ser	se²¹	se²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0186	yang2011-xl	北部	小龙热	六、食品	20	186	糠	pox tar	pox tar	pox tar	pʰo⁵⁵ tʰa²¹	pʰo⁵⁵ tʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0187	yang2011-xl	北部	小龙热	七、衣着	1	187	线	tox mur	tox mur	tox mur	tʰo⁵⁵ mu²¹	tʰo⁵⁵ mu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0188	yang2011-xl	北部	小龙热	七、衣着	2	188	纱	tur laf	tur laf	tur laf	tʰu²¹ la³⁵	tʰu²¹ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0189	yang2011-xl	北部	小龙热	七、衣着	3	189	布	mox sir	mox sir	mox sir	mo⁵⁵ sɿ²¹	mo⁵⁵ sɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0190	yang2011-xl	北部	小龙热	七、衣着	4	190	衣	xix bar	xix bar	xix bar	ɕi⁵⁵ pa²¹	ɕi⁵⁵ pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0191	yang2011-xl	北部	小龙热	七、衣着	5	191	扣子	kuuf zix buf lef	kuuf zix buf lef	kuuf zix buf lef	kʰɯ³⁵ tsɿ⁵⁵ pu³⁵ le³⁵	kʰɯ³⁵ tsɿ⁵⁵ pu³⁵ le³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0192	yang2011-xl	北部	小龙热	七、衣着	6	192	裤子	kur	kur	kur	kʰu²¹	kʰu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0193	yang2011-xl	北部	小龙热	七、衣着	7	193	裙子	qinr zir	qinr zir	qinr zir	tɕʰin²¹ tsɿ²¹	tɕʰin²¹ tsɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0194	yang2011-xl	北部	小龙热	七、衣着	8	194	头巾	paf zix	paf zix	paf zix	pʰa³⁵ tsɿ⁵⁵	pʰa³⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0195	yang2011-xl	北部	小龙热	七、衣着	9	195	包头	paf zix diev	paf zix diev	paf zix diev	pʰa³⁵ tsɿ⁵⁵ tie⁵³	pʰa³⁵ tsɿ⁵⁵ tie⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0196	yang2011-xl	北部	小龙热	七、衣着	10	196	帽子	maof zix	maof zix	maof zix	mau³⁵ tsɿ⁵⁵	mau³⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0197	yang2011-xl	北部	小龙热	七、衣着	11	197	腰带	mex pux zix	mex pux zix	mex pux zix	me⁵⁵ pʰu⁵⁵ tsɿ⁵⁵	me⁵⁵ pʰu⁵⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0198	yang2011-xl	北部	小龙热	七、衣着	12	198	裹腿	qif laf	qif laf	qif laf	tɕʰi³⁵ la³⁵	tɕʰi³⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0199	yang2011-xl	北部	小龙热	七、衣着	13	199	袜子	waf zif	waf zif	waf zif	wa³⁵ tsɿ³⁵	wa³⁵ tsɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0200	yang2011-xl	北部	小龙热	七、衣着	14	200	鞋	cor xef	cor xef	cor xef	tsʰo²¹ ɕe³⁵	tsʰo²¹ ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0201	yang2011-xl	北部	小龙热	七、衣着	15	201	项圈	hangf juangx	hangf juangx	hangf juangx	xã³⁵ tɕuã⁵⁵	xã³⁵ tɕuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0202	yang2011-xl	北部	小龙热	七、衣着	16	202	戒指	jianf gax buf	jianf gax buf	jianf gax buf	tɕian³⁵ ka⁵⁵ pu³⁵	tɕian³⁵ ka⁵⁵ pu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0203	yang2011-xl	北部	小龙热	七、衣着	17	203	手镯	xef sux	xef sux	xef sux	ɕe³⁵ su⁵⁵	ɕe³⁵ su⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0204	yang2011-xl	北部	小龙热	七、衣着	18	204	被子	xinx nangx	xinx nangx	xinx nangx	ɕin⁵⁵ nã⁵⁵	ɕin⁵⁵ nã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0205	yang2011-xl	北部	小龙热	七、衣着	19	205	蓑衣	zzer sir	zzer sir	zzer sir	dze²¹ sɿ²¹	dze²¹ sɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0206	yang2011-xl	北部	小龙热	七、衣着	20	206	斗笠	yer tif	yer tif	yer tif	je²¹ tʰi³⁵	je²¹ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0207	yang2011-xl	北部	小龙热	八、房屋建筑	1	207	房子	cov	cov	cov	tsʰo⁵³	tsʰo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0208	yang2011-xl	北部	小龙热	八、房屋建筑	2	208	楼	lief gar	lief gar	lief gar	lie³⁵ ka²¹	lie³⁵ ka²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0209	yang2011-xl	北部	小龙热	八、房屋建筑	3	209	火塘	mix tanr	mix tanr	mix tanr	mi⁵⁵ tʰan²¹	mi⁵⁵ tʰan²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0210	yang2011-xl	北部	小龙热	八、房屋建筑	4	210	牛圈	wuf cox	wuf cox	wuf cox	wu³⁵ tsʰo⁵⁵	wu³⁵ tsʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0211	yang2011-xl	北部	小龙热	八、房屋建筑	5	211	猪圈	zix cox	zix cox	zix cox	tsɿ⁵⁵ tsʰo⁵⁵	tsɿ⁵⁵ tsʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0212	yang2011-xl	北部	小龙热	八、房屋建筑	6	212	砖	zuanx	zuanx	zuanx	tsuan⁵⁵	tsuan⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0213	yang2011-xl	北部	小龙热	八、房屋建筑	7	213	瓦	wav	wav	wav	wa⁵³	wa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0214	yang2011-xl	北部	小龙热	八、房屋建筑	8	214	木头	kar tongf	kar tongf	kar tongf	kʰa²¹ tʰuŋ³⁵	kʰa²¹ tʰuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0215	yang2011-xl	北部	小龙热	八、房屋建筑	9	215	柱子	cof kar tongr	cof kar tongr	cof kar tongr	tsʰo³⁵ kʰa²¹ tʰuŋ²¹	tsʰo³⁵ kʰa²¹ tʰuŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0216	yang2011-xl	北部	小龙热	八、房屋建筑	10	216	门	langv mir	langv mir	langv mir	lã⁵³ mi²¹	lã⁵³ mi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0217	yang2011-xl	北部	小龙热	八、房屋建筑	11	217	园子	wox langv	wox langv	wox langv	wo⁵⁵ lã⁵³	wo⁵⁵ lã⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0218	yang2011-xl	北部	小龙热	九、用品、工具	1	218	桌子	qir dief	qir dief	qir dief	tɕʰi²¹ tie³⁵	tɕʰi²¹ tie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0219	yang2011-xl	北部	小龙热	九、用品、工具	2	219	椅子	kuer bbif	kuer bbif	kuer bbif	kʰue²¹ bi³⁵	kʰue²¹ bi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0220	yang2011-xl	北部	小龙热	九、用品、工具	3	220	凳子	cox kouv/cox kouv hxour bbar	cox kouv/cox kouv hxour bbar	cox kouv/cox kouv hxour bbar	tsʰo⁵⁵ kʰəu⁵³/tsʰo⁵⁵ kʰəu⁵³ ɣəu²¹ ba²¹	tsʰo⁵⁵ kʰəu⁵³/tsʰo⁵⁵ kʰəu⁵³ ɣəu²¹ ba²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0221	yang2011-xl	北部	小龙热	九、用品、工具	4	221	床	nyef ddox	nyef ddox	nyef ddox	ȵe³⁵ do⁵⁵	ȵe³⁵ do⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0222	yang2011-xl	北部	小龙热	九、用品、工具	5	222	灯	tiev ter	tiev ter	tiev ter	tʰie⁵³ tʰe²¹	tʰie⁵³ tʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0223	yang2011-xl	北部	小龙热	九、用品、工具	6	223	柴	kar	kar	kar	kʰa²¹	kʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0224	yang2011-xl	北部	小龙热	九、用品、工具	7	224	火把	mix cur pax	mix cur pax	mix cur pax	mi⁵⁵ tsʰu²¹ pʰa⁵⁵	mi⁵⁵ tsʰu²¹ pʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0225	yang2011-xl	北部	小龙热	九、用品、工具	8	225	漆	qif	qif	qif	tɕʰi³⁵	tɕʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0226	yang2011-xl	北部	小龙热	九、用品、工具	9	226	灶	zor kongr	zor kongr	zor kongr	tso²¹ kʰuŋ²¹	tso²¹ kʰuŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0227	yang2011-xl	北部	小龙热	九、用品、工具	10	227	铁锅	taf kux	taf kux	taf kux	tʰa³⁵ kʰu⁵⁵	tʰa³⁵ kʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0228	yang2011-xl	北部	小龙热	九、用品、工具	11	228	刀	tor tor	tor tor	tor tor	tʰo²¹ tʰo²¹	tʰo²¹ tʰo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0229	yang2011-xl	北部	小龙热	九、用品、工具	12	229	碗	qer bbif	qer bbif	qer bbif	tɕʰe²¹ bi³⁵	tɕʰe²¹ bi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0230	yang2011-xl	北部	小龙热	九、用品、工具	13	230	筷子	bux zix	bux zix	bux zix	pu⁵⁵ tsɿ⁵⁵	pu⁵⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0231	yang2011-xl	北部	小龙热	九、用品、工具	14	231	坛子	ddanr zir	ddanr zir	ddanr zir	dan²¹ tsɿ²¹	dan²¹ tsɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0232	yang2011-xl	北部	小龙热	九、用品、工具	15	232	水桶	tiaox zir	tiaox zir	tiaox zir	tʰiau⁵⁵ tsɿ²¹	tʰiau⁵⁵ tsɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0233	yang2011-xl	北部	小龙热	九、用品、工具	16	233	三角架	xex cax	xex cax	xex cax	ɕe⁵⁵ tsʰa⁵⁵	ɕe⁵⁵ tsʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0234	yang2011-xl	北部	小龙热	九、用品、工具	17	234	背带	lar par	lar par	lar par	la²¹ pʰa²¹	la²¹ pʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0235	yang2011-xl	北部	小龙热	九、用品、工具	18	235	秤	qiv	qiv	qiv	tɕʰi⁵³	tɕʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0236	yang2011-xl	北部	小龙热	九、用品、工具	19	236	斗(名)	pov	pov	pov	pʰo⁵³	pʰo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0237	yang2011-xl	北部	小龙热	九、用品、工具	20	237	升(名)	xir kor	xir kor	xir kor	ɕi²¹ kʰo²¹	ɕi²¹ kʰo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0238	yang2011-xl	北部	小龙热	九、用品、工具	21	238	钱	tuanr/tongr qianr	tuanr/tongr qianr	tuanr/tongr qianr	tʰuan²¹/tʰuŋ²¹ tɕʰian²¹	tʰuan²¹/tʰuŋ²¹ tɕʰian²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0239	yang2011-xl	北部	小龙热	九、用品、工具	22	239	价钱	ziaf qianr	ziaf qianr	ziaf qianr	tsia³⁵ tɕʰian²¹	tsia³⁵ tɕʰian²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0240	yang2011-xl	北部	小龙热	九、用品、工具	23	240	货	congf/cangv	congf/cangv	congf/cangv	tsʰuŋ³⁵/tsʰã⁵³	tsʰuŋ³⁵/tsʰã⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0241	yang2011-xl	北部	小龙热	九、用品、工具	24	241	尺子	cir	cir	cir	tsʰɿ²¹	tsʰɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0242	yang2011-xl	北部	小龙热	九、用品、工具	25	242	针	ax hxeev/ax hxouv	ax hxeev/ax hxouv	ax hxeev/ax hxouv	a⁵⁵ ɣə⁵³/a⁵⁵ ɣəu⁵³	a⁵⁵ ɣə⁵³/a⁵⁵ ɣəu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0243	yang2011-xl	北部	小龙热	九、用品、工具	26	243	线	tongx mur	tongx mur	tongx mur	tʰuŋ⁵⁵ mu²¹	tʰuŋ⁵⁵ mu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0244	yang2011-xl	北部	小龙热	九、用品、工具	27	244	伞	sanv	sanv	sanv	san⁵³	san⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0245	yang2011-xl	北部	小龙热	九、用品、工具	28	245	锁	sux piv	sux piv	sux piv	su⁵⁵ pʰi⁵³	su⁵⁵ pʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0246	yang2011-xl	北部	小龙热	九、用品、工具	29	246	棍子	kar zur	kar zur	kar zur	kʰa²¹ tsu²¹	kʰa²¹ tsu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0247	yang2011-xl	北部	小龙热	九、用品、工具	30	247	轿子	jiof zix	jiof zix	jiof zix	tɕio³⁵ tsɿ⁵⁵	tɕio³⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0248	yang2011-xl	北部	小龙热	九、用品、工具	31	248	船	beiv	beiv	beiv	pei⁵³	pei⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0249	yang2011-xl	北部	小龙热	九、用品、工具	32	249	工具	jef xex rix six nyour xir	jef xex rix six nyour xir	jef xex rix six nyour xir	tɕe³⁵ ɕe⁵⁵ zɿ⁵⁵ sɿ⁵⁵ ȵəu²¹ ɕi²¹	tɕe³⁵ ɕe⁵⁵ zɿ⁵⁵ sɿ⁵⁵ ȵəu²¹ ɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0250	yang2011-xl	北部	小龙热	九、用品、工具	33	250	斧头	wox kuuv	wox kuuv	wox kuuv	wo⁵⁵ kʰɯ⁵³	wo⁵⁵ kʰɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0251	yang2011-xl	北部	小龙热	九、用品、工具	34	251	锤子	cuir cuerr	cuir cuerr	cuir cuerr	tsʰui²¹ tsʰuər²¹	tsʰui²¹ tsʰuər²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0252	yang2011-xl	北部	小龙热	九、用品、工具	35	252	锯子	guu_uf[未判定:韵母ɯu]	guu_uf	guu_uf	kɯu³⁵	kɯu³⁵		未判定:韵母ɯu	withheld	back-converted; original IPA not independently verified
+yang2011-xl-0253	yang2011-xl	北部	小龙热	九、用品、工具	36	253	犁	lix kux tongx	lix kux tongx	lix kux tongx	li⁵⁵ kʰu⁵⁵ tʰuŋ⁵⁵	li⁵⁵ kʰu⁵⁵ tʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0254	yang2011-xl	北部	小龙热	九、用品、工具	37	254	钉耙	zux guux	zux guux	zux guux	tsu⁵⁵ kɯ⁵⁵	tsu⁵⁵ kɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0255	yang2011-xl	北部	小龙热	九、用品、工具	38	255	锄头	liv per cir/pux kuux	liv per cir/pux kuux	liv per cir/pux kuux	li⁵³ pʰe²¹ tsʰɿ²¹/pʰu⁵⁵ kʰɯ⁵⁵	li⁵³ pʰe²¹ tsʰɿ²¹/pʰu⁵⁵ kʰɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0256	yang2011-xl	北部	小龙热	九、用品、工具	39	256	扁担	bianv danr	bianv danr	bianv danr	pian⁵³ tan²¹	pian⁵³ tan²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0257	yang2011-xl	北部	小龙热	九、用品、工具	40	257	绳子	hxuuef laf	hxuuef laf	hxuuef laf	ɣɯe³⁵ la³⁵	ɣɯe³⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0258	yang2011-xl	北部	小龙热	九、用品、工具	41	258	箩筐	lor kuangx	lor kuangx	lor kuangx	lo²¹ kʰuã⁵⁵	lo²¹ kʰuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0259	yang2011-xl	北部	小龙热	九、用品、工具	42	259	背篓	wor	wor	wor	wo²¹	wo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0260	yang2011-xl	北部	小龙热	九、用品、工具	43	260	撮箕	sof jjir	sof jjir	sof jjir	so³⁵ dʑi²¹	so³⁵ dʑi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0261	yang2011-xl	北部	小龙热	九、用品、工具	44	261	镰刀	huaf lianr	huaf lianr	huaf lianr	xua³⁵ lian²¹	xua³⁵ lian²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0262	yang2011-xl	北部	小龙热	九、用品、工具	45	262	臼	duif kenx	duif kenx	duif kenx	tui³⁵ kʰen⁵⁵	tui³⁵ kʰen⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0263	yang2011-xl	北部	小龙热	九、用品、工具	46	263	筛子	xer qir	xer qir	xer qir	ɕe²¹ tɕʰi²¹	ɕe²¹ tɕʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0264	yang2011-xl	北部	小龙热	九、用品、工具	47	264	簸箕	taf kuux	taf kuux	taf kuux	tʰa³⁵ kʰɯ⁵⁵	tʰa³⁵ kʰɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0265	yang2011-xl	北部	小龙热	九、用品、工具	48	265	磨	box zov	box zov	box zov	po⁵⁵ tso⁵³	po⁵⁵ tso⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0266	yang2011-xl	北部	小龙热	九、用品、工具	49	266	碾子	nianv zir	nianv zir	nianv zir	nian⁵³ tsɿ²¹	nian⁵³ tsɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0267	yang2011-xl	北部	小龙热	九、用品、工具	50	267	织布机	mox sir tar cir	mox sir tar cir	mox sir tar cir	mo⁵⁵ sɿ²¹ tʰa²¹ tsʰɿ²¹	mo⁵⁵ sɿ²¹ tʰa²¹ tsʰɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0268	yang2011-xl	北部	小龙热	九、用品、工具	51	268	柴刀	suf kuv	suf kuv	suf kuv	su³⁵ kʰu⁵³	su³⁵ kʰu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0269	yang2011-xl	北部	小龙热	九、用品、工具	52	269	武器	dax har zur six nyeer xir→dax har zur six nyour xir	dax har zur six nyeer xir	dax har zur six nyour xir	ta⁵⁵ xa²¹ tsu²¹ sɿ⁵⁵ ȵə²¹ ɕi²¹	ta⁵⁵ xa²¹ tsu²¹ sɿ⁵⁵ ȵəu²¹ ɕi²¹	yes		withheld	back-converted; original IPA not independently verified
+yang2011-xl-0270	yang2011-xl	北部	小龙热	九、用品、工具	53	270	枪	cunf	cunf	cunf	tsʰun³⁵	tsʰun³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0271	yang2011-xl	北部	小龙热	九、用品、工具	54	271	弓	jianf	jianf	jianf	tɕian³⁵	tɕian³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0272	yang2011-xl	北部	小龙热	九、用品、工具	55	272	箭	jianf	jianf	jianf	tɕian³⁵	tɕian³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0273	yang2011-xl	北部	小龙热	九、用品、工具	56	273	火药	hov yiaor	hov yiaor	hov yiaor	xo⁵³ jiau²¹	xo⁵³ jiau²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0274	yang2011-xl	北部	小龙热	九、用品、工具	57	274	铳	congf	congf	congf	tsʰuŋ³⁵	tsʰuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0275	yang2011-xl	北部	小龙热	九、用品、工具	58	275	网	wangv	wangv	wangv	wã⁵³	wã⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0276	yang2011-xl	北部	小龙热	九、用品、工具	59	276	盖子	dur zaf	dur zaf	dur zaf	tu²¹ tsa³⁵	tu²¹ tsa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0277	yang2011-xl	北部	小龙热	九、用品、工具	60	277	钩子	guux jix	guux jix	guux jix	kɯ⁵⁵ tɕi⁵⁵	kɯ⁵⁵ tɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0278	yang2011-xl	北部	小龙热	十、文化娱乐	1	278	字	ciix ciix	ciix ciix	ciix ciix	tsʰi⁵⁵ tsʰi⁵⁵	tsʰi⁵⁵ tsʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0279	yang2011-xl	北部	小龙热	十、文化娱乐	2	279	画	kax puux/huaf err	kax puux/huaf err	kax puux/huaf err	kʰa⁵⁵ pʰɯ⁵⁵/xua³⁵ ər²¹	kʰa⁵⁵ pʰɯ⁵⁵/xua³⁵ ər²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0280	yang2011-xl	北部	小龙热	十、文化娱乐	3	280	书	cix pix	cix pix	cix pix	tsʰɿ⁵⁵ pʰi⁵⁵	tsʰɿ⁵⁵ pʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0281	yang2011-xl	北部	小龙热	十、文化娱乐	4	281	纸	cix kuux tax	cix kuux tax	cix kuux tax	tsʰɿ⁵⁵ kʰɯ⁵⁵ tʰa⁵⁵	tsʰɿ⁵⁵ kʰɯ⁵⁵ tʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0282	yang2011-xl	北部	小龙热	十、文化娱乐	5	282	笔	bix jev	bix jev	bix jev	pi⁵⁵ tɕe⁵³	pi⁵⁵ tɕe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0283	yang2011-xl	北部	小龙热	十、文化娱乐	6	283	墨	muuef	muuef	muuef	mɯe³⁵	mɯe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0284	yang2011-xl	北部	小龙热	十、文化娱乐	7	284	话	sar	sar	sar	sa²¹	sa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0285	yang2011-xl	北部	小龙热	十、文化娱乐	8	285	故事	guv huar lir/guv sar lir	guv huar lir/guv sar lir	guv huar lir/guv sar lir	ku⁵³ xua²¹ li²¹/ku⁵³ sa²¹ li²¹	ku⁵³ xua²¹ li²¹/ku⁵³ sa²¹ li²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0286	yang2011-xl	北部	小龙热	十、文化娱乐	9	286	歌	gox	gox	gox	ko⁵⁵	ko⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0287	yang2011-xl	北部	小龙热	十、文化娱乐	10	287	山歌	sanx gox	sanx gox	sanx gox	san⁵⁵ ko⁵⁵	san⁵⁵ ko⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0288	yang2011-xl	北部	小龙热	十、文化娱乐	11	288	鼓	huuer	huuer	huuer	xɯe²¹	xɯe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0289	yang2011-xl	北部	小龙热	十、文化娱乐	12	289	锣	lof	lof	lof	lo³⁵	lo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0290	yang2011-xl	北部	小龙热	十、文化娱乐	13	290	钹	jax hov	jax hov	jax hov	tɕa⁵⁵ xo⁵³	tɕa⁵⁵ xo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0291	yang2011-xl	北部	小龙热	十、文化娱乐	14	291	旗子	qir ziir	qir ziir	qir ziir	tɕʰi²¹ tsi²¹	tɕʰi²¹ tsi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0292	yang2011-xl	北部	小龙热	十一、宗教、意识	1	292	宗教	daof zar rir	daof zar rir	daof zar rir	tau³⁵ tsa²¹ zɿ²¹	tau³⁵ tsa²¹ zɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0293	yang2011-xl	北部	小龙热	十一、宗教、意识	2	293	神仙	kar car	kar car	kar car	kʰa²¹ tsʰa²¹	kʰa²¹ tsʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0294	yang2011-xl	北部	小龙热	十一、宗教、意识	3	294	鬼	ax yer	ax yer	ax yer	a⁵⁵ je²¹	a⁵⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0295	yang2011-xl	北部	小龙热	十一、宗教、意识	4	295	菩萨	bbur sar	bbur sar	bbur sar	bu²¹ sa²¹	bu²¹ sa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0296	yang2011-xl	北部	小龙热	十一、宗教、意识	5	296	天堂	qor daf	qor daf	qor daf	tɕʰo²¹ ta³⁵	tɕʰo²¹ ta³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0297	yang2011-xl	北部	小龙热	十一、宗教、意识	6	297	地狱	pox huangx	pox huangx	pox huangx	pʰo⁵⁵ xuã⁵⁵	pʰo⁵⁵ xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0298	yang2011-xl	北部	小龙热	十一、宗教、意识	7	298	香	xiangx	xiangx	xiangx	ɕiã⁵⁵	ɕiã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0299	yang2011-xl	北部	小龙热	十一、宗教、意识	8	299	灵魂	bux ciix	bux ciix	bux ciix	pu⁵⁵ tsʰi⁵⁵	pu⁵⁵ tsʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0300	yang2011-xl	北部	小龙热	十一、宗教、意识	9	300	福气	minf caf	minf caf	minf caf	min³⁵ tsʰa³⁵	min³⁵ tsʰa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0301	yang2011-xl	北部	小龙热	十一、宗教、意识	10	301	灾难	sar zzor lior/yinf qif xix langx	sar zzor lior/yinf qif xix langx	sar zzor lior/yinf qif xix langx	sa²¹ dzo²¹ lio²¹/jin³⁵ tɕʰi³⁵ ɕi⁵⁵ lã⁵⁵	sa²¹ dzo²¹ lio²¹/jin³⁵ tɕʰi³⁵ ɕi⁵⁵ lã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0302	yang2011-xl	北部	小龙热	十一、宗教、意识	11	302	力气	xex qiv	xex qiv	xex qiv	ɕe⁵⁵ tɕʰi⁵³	ɕe⁵⁵ tɕʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0303	yang2011-xl	北部	小龙热	十一、宗教、意识	12	303	恩惠	yinf qif caf	yinf qif caf	yinf qif caf	jin³⁵ tɕʰi³⁵ tsʰa³⁵	jin³⁵ tɕʰi³⁵ tsʰa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0304	yang2011-xl	北部	小龙热	十一、宗教、意识	13	304	事情	sar	sar	sar	sa²¹	sa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0305	yang2011-xl	北部	小龙热	十一、宗教、意识	14	305	道理	dav zenx	dav zenx	dav zenx	ta⁵³ tsen⁵⁵	ta⁵³ tsen⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0306	yang2011-xl	北部	小龙热	十一、宗教、意识	15	306	脾气	bbir qif/tanf duf huar	bbir qif/tanf duf huar	bbir qif/tanf duf huar	bi²¹ tɕʰi³⁵/tʰan³⁵ tu³⁵ xua²¹	bi²¹ tɕʰi³⁵/tʰan³⁵ tu³⁵ xua²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0307	yang2011-xl	北部	小龙热	十一、宗教、意识	16	307	生活	senx haor	senx haor	senx haor	sen⁵⁵ xau²¹	sen⁵⁵ xau²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0308	yang2011-xl	北部	小龙热	十一、宗教、意识	17	308	生日	longr nyer	longr nyer	longr nyer	luŋ²¹ ȵe²¹	luŋ²¹ ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0309	yang2011-xl	北部	小龙热	十一、宗教、意识	18	309	年纪	qix suangx/daf xof xef	qix suangx/daf xof xef	qix suangx/daf xof xef	tɕʰi⁵⁵ suã⁵⁵/ta³⁵ ɕo³⁵ ɕe³⁵	tɕʰi⁵⁵ suã⁵⁵/ta³⁵ ɕo³⁵ ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0310	yang2011-xl	北部	小龙热	十一、宗教、意识	19	310	姓	qif jax kar/kar	qif jax kar/kar	qif jax kar/kar	tɕʰi³⁵ tɕa⁵⁵ kʰa²¹/kʰa²¹	tɕʰi³⁵ tɕa⁵⁵ kʰa²¹/kʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0311	yang2011-xl	北部	小龙热	十一、宗教、意识	20	311	名字	qex jjer lar	qex jjer lar	qex jjer lar	tɕʰe⁵⁵ dʑe²¹ la²¹	tɕʰe⁵⁵ dʑe²¹ la²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0312	yang2011-xl	北部	小龙热	十一、宗教、意识	21	312	痕迹	jjir mif xef	jjir mif xef	jjir mif xef	dʑi²¹ mi³⁵ ɕe³⁵	dʑi²¹ mi³⁵ ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0313	yang2011-xl	北部	小龙热	十一、宗教、意识	22	313	影子	yinf zix	yinf zix	yinf zix	jin³⁵ tsɿ⁵⁵	jin³⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0314	yang2011-xl	北部	小龙热	十一、宗教、意识	23	314	梦	mur jjix	mur jjix	mur jjix	mu²¹ dʑi⁵⁵	mu²¹ dʑi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0315	yang2011-xl	北部	小龙热	十一、宗教、意识	24	315	颜色	seer ddaox	seer ddaox	seer ddaox	sə²¹ dau⁵⁵	sə²¹ dau⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0316	yang2011-xl	北部	小龙热	十一、宗教、意识	25	316	数目	gev xef	gev xef	gev xef	ke⁵³ ɕe³⁵	ke⁵³ ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0317	yang2011-xl	北部	小龙热	十一、宗教、意识	26	317	面积	mianf	mianf	mianf	mian³⁵	mian³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0318	yang2011-xl	北部	小龙热	十二、方位、时间	1	318	方向	ker lex/huangx xiangr	ker lex/huangx xiangr	ker lex/huangx xiangr	kʰe²¹ le⁵⁵/xuã⁵⁵ ɕiã²¹	kʰe²¹ le⁵⁵/xuã⁵⁵ ɕiã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0319	yang2011-xl	北部	小龙热	十二、方位、时间	2	319	东	dongx huangx	dongx huangx	dongx huangx	tuŋ⁵⁵ xuã⁵⁵	tuŋ⁵⁵ xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0320	yang2011-xl	北部	小龙热	十二、方位、时间	3	320	南	lanr huangx	lanr huangx	lanr huangx	lan²¹ xuã⁵⁵	lan²¹ xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0321	yang2011-xl	北部	小龙热	十二、方位、时间	4	321	西	xix huangx	xix huangx	xix huangx	ɕi⁵⁵ xuã⁵⁵	ɕi⁵⁵ xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0322	yang2011-xl	北部	小龙热	十二、方位、时间	5	322	北	beir huangx	beir huangx	beir huangx	pei²¹ xuã⁵⁵	pei²¹ xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0323	yang2011-xl	北部	小龙热	十二、方位、时间	6	323	中间	zongx yangx/zongx jianx	zongx yangx/zongx jianx	zongx yangx/zongx jianx	tsuŋ⁵⁵ jã⁵⁵/tsuŋ⁵⁵ tɕian⁵⁵	tsuŋ⁵⁵ jã⁵⁵/tsuŋ⁵⁵ tɕian⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0324	yang2011-xl	北部	小龙热	十二、方位、时间	7	324	中心	zongx ganx	zongx ganx	zongx ganx	tsuŋ⁵⁵ kan⁵⁵	tsuŋ⁵⁵ kan⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0325	yang2011-xl	北部	小龙热	十二、方位、时间	8	325	旁边	tax bbanr	tax bbanr	tax bbanr	tʰa⁵⁵ ban²¹	tʰa⁵⁵ ban²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0326	yang2011-xl	北部	小龙热	十二、方位、时间	9	326	左	taf bux jjex	taf bux jjex	taf bux jjex	tʰa³⁵ pu⁵⁵ dʑe⁵⁵	tʰa³⁵ pu⁵⁵ dʑe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0327	yang2011-xl	北部	小龙热	十二、方位、时间	10	327	右	bux jjex	bux jjex	bux jjex	pu⁵⁵ dʑe⁵⁵	pu⁵⁵ dʑe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0328	yang2011-xl	北部	小龙热	十二、方位、时间	11	328	前	zix guux	zix guux	zix guux	tsɿ⁵⁵ kɯ⁵⁵	tsɿ⁵⁵ kɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0329	yang2011-xl	北部	小龙热	十二、方位、时间	12	329	后	tax nyer	tax nyer	tax nyer	tʰa⁵⁵ ȵe²¹	tʰa⁵⁵ ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0330	yang2011-xl	北部	小龙热	十二、方位、时间	13	330	外	wof tar	wof tar	wof tar	wo³⁵ tʰa²¹	wo³⁵ tʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0331	yang2011-xl	北部	小龙热	十二、方位、时间	14	331	里	wof tuf	wof tuf	wof tuf	wo³⁵ tʰu³⁵	wo³⁵ tʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0332	yang2011-xl	北部	小龙热	十二、方位、时间	15	332	周围	yer lor	yer lor	yer lor	je²¹ lo²¹	je²¹ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0333	yang2011-xl	北部	小龙热	十二、方位、时间	16	333	附近	dar baif	dar baif	dar baif	ta²¹ pai³⁵	ta²¹ pai³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0334	yang2011-xl	北部	小龙热	十二、方位、时间	17	334	界线	qex siix	qex siix	qex siix	tɕʰe⁵⁵ si⁵⁵	tɕʰe⁵⁵ si⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0335	yang2011-xl	北部	小龙热	十二、方位、时间	18	335	对面	tex bbix	tex bbix	tex bbix	tʰe⁵⁵ bi⁵⁵	tʰe⁵⁵ bi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0336	yang2011-xl	北部	小龙热	十二、方位、时间	19	336	正面	zix gguur	zix gguur	zix gguur	tsɿ⁵⁵ gɯ²¹	tsɿ⁵⁵ gɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0337	yang2011-xl	北部	小龙热	十二、方位、时间	20	337	背后	tax nyex	tax nyex	tax nyex	tʰa⁵⁵ ȵe⁵⁵	tʰa⁵⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0338	yang2011-xl	北部	小龙热	十二、方位、时间	21	338	上方	gar haf	gar haf	gar haf	ka²¹ xa³⁵	ka²¹ xa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0339	yang2011-xl	北部	小龙热	十二、方位、时间	22	339	下方	bar tif	bar tif	bar tif	pa²¹ tʰi³⁵	pa²¹ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0340	yang2011-xl	北部	小龙热	十二、方位、时间	23	340	(桌子)上	gar haf	gar haf	gar haf	ka²¹ xa³⁵	ka²¹ xa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0341	yang2011-xl	北部	小龙热	十二、方位、时间	24	341	(桌子)下	bar tif	bar tif	bar tif	pa²¹ tʰi³⁵	pa²¹ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0342	yang2011-xl	北部	小龙热	十二、方位、时间	25	342	(天)上	gar	gar	gar	ka²¹	ka²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0343	yang2011-xl	北部	小龙热	十二、方位、时间	26	343	(天)底下	bar tif	bar tif	bar tif	pa²¹ tʰi³⁵	pa²¹ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0344	yang2011-xl	北部	小龙热	十二、方位、时间	27	344	时间	sir senr	sir senr	sir senr	sɿ²¹ sen²¹	sɿ²¹ sen²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0345	yang2011-xl	北部	小龙热	十二、方位、时间	28	345	今天	lev/laiv	lev/laiv	lev/laiv	le⁵³/lai⁵³	le⁵³/lai⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0346	yang2011-xl	北部	小龙热	十二、方位、时间	29	346	昨天	pur nyex	pur nyex	pur nyex	pʰu²¹ ȵe⁵⁵	pʰu²¹ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0347	yang2011-xl	北部	小龙热	十二、方位、时间	30	347	前天	gguuf nyex	gguuf nyex	gguuf nyex	gɯ³⁵ ȵe⁵⁵	gɯ³⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0348	yang2011-xl	北部	小龙热	十二、方位、时间	31	348	大前天	gguuf dax nyex	gguuf dax nyex	gguuf dax nyex	gɯ³⁵ ta⁵⁵ ȵe⁵⁵	gɯ³⁵ ta⁵⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0349	yang2011-xl	北部	小龙热	十二、方位、时间	32	349	外前天	gguuf dax nyex	gguuf dax nyex	gguuf dax nyex	gɯ³⁵ ta⁵⁵ ȵe⁵⁵	gɯ³⁵ ta⁵⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0350	yang2011-xl	北部	小龙热	十二、方位、时间	33	350	明天	laof jix	laof jix	laof jix	lau³⁵ tɕi⁵⁵	lau³⁵ tɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0351	yang2011-xl	北部	小龙热	十二、方位、时间	34	351	后天	mif nyex	mif nyex	mif nyex	mi³⁵ ȵe⁵⁵	mi³⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0352	yang2011-xl	北部	小龙热	十二、方位、时间	35	352	大后天	mif dax nyex	mif dax nyex	mif dax nyex	mi³⁵ ta⁵⁵ ȵe⁵⁵	mi³⁵ ta⁵⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0353	yang2011-xl	北部	小龙热	十二、方位、时间	36	353	白天	taix nyer kar	taix nyer kar	taix nyer kar	tʰai⁵⁵ ȵe²¹ kʰa²¹	tʰai⁵⁵ ȵe²¹ kʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0354	yang2011-xl	北部	小龙热	十二、方位、时间	37	354	早晨	zaox gux ddier	zaox gux ddier	zaox gux ddier	tsau⁵⁵ ku⁵⁵ die²¹	tsau⁵⁵ ku⁵⁵ die²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0355	yang2011-xl	北部	小龙热	十二、方位、时间	38	355	上午	sangf banf rix	sangf banf rix	sangf banf rix	sã³⁵ pan³⁵ zɿ⁵⁵	sã³⁵ pan³⁵ zɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0356	yang2011-xl	北部	小龙热	十二、方位、时间	39	356	中午	tangx nyex kar	tangx nyex kar	tangx nyex kar	tʰã⁵⁵ ȵe⁵⁵ kʰa²¹	tʰã⁵⁵ ȵe⁵⁵ kʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0357	yang2011-xl	北部	小龙热	十二、方位、时间	40	357	下午	xiaf banf rix	xiaf banf rix	xiaf banf rix	ɕia³⁵ pan³⁵ zɿ⁵⁵	ɕia³⁵ pan³⁵ zɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0358	yang2011-xl	北部	小龙热	十二、方位、时间	41	358	黄昏	sax qir zor zuf	sax qir zor zuf	sax qir zor zuf	sa⁵⁵ tɕʰi²¹ tso²¹ tsu³⁵	sa⁵⁵ tɕʰi²¹ tso²¹ tsu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0359	yang2011-xl	北部	小龙热	十二、方位、时间	42	359	晚上	laf yox	laf yox	laf yox	la³⁵ jo⁵⁵	la³⁵ jo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0360	yang2011-xl	北部	小龙热	十二、方位、时间	43	360	半夜	banf yef lux	banf yef lux	banf yef lux	pan³⁵ je³⁵ lu⁵⁵	pan³⁵ je³⁵ lu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0361	yang2011-xl	北部	小龙热	十二、方位、时间	44	361	子	rer	rer	rer	ze²¹	ze²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0362	yang2011-xl	北部	小龙热	十二、方位、时间	45	362	丑	wuf	wuf	wuf	wu³⁵	wu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0363	yang2011-xl	北部	小龙热	十二、方位、时间	46	363	寅	lif	lif	lif	li³⁵	li³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0364	yang2011-xl	北部	小龙热	十二、方位、时间	47	364	卯	sir ler	sir ler	sir ler	sɿ²¹ le²¹	sɿ²¹ le²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0365	yang2011-xl	北部	小龙热	十二、方位、时间	48	365	辰	puf	puf	puf	pʰu³⁵	pʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0366	yang2011-xl	北部	小龙热	十二、方位、时间	49	366	巳	wov	wov	wov	wo⁵³	wo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0367	yang2011-xl	北部	小龙热	十二、方位、时间	50	367	午	mav	mav	mav	ma⁵³	ma⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0368	yang2011-xl	北部	小龙热	十二、方位、时间	51	368	未	rof	rof	rof	zo³⁵	zo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0369	yang2011-xl	北部	小龙热	十二、方位、时间	52	369	申	hxoux	hxoux	hxoux	ɣəu⁵⁵	ɣəu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0370	yang2011-xl	北部	小龙热	十二、方位、时间	53	370	酉	rar	rar	rar	za²¹	za²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0371	yang2011-xl	北部	小龙热	十二、方位、时间	54	371	戌	hax ler	hax ler	hax ler	xa⁵⁵ le²¹	xa⁵⁵ le²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0372	yang2011-xl	北部	小龙热	十二、方位、时间	55	372	亥	ziv	ziv	ziv	tsɿ⁵³	tsɿ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0373	yang2011-xl	北部	小龙热	十二、方位、时间	56	373	属相	zzur xir	zzur xir	zzur xir	dzu²¹ ɕi²¹	dzu²¹ ɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0374	yang2011-xl	北部	小龙热	十二、方位、时间	57	374	日、日子	nyex bar	nyex bar	nyex bar	ȵe⁵⁵ pa²¹	ȵe⁵⁵ pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0375	yang2011-xl	北部	小龙热	十二、方位、时间	58	375	初一	cux yir	cux yir	cux yir	tsʰu⁵⁵ ji²¹	tsʰu⁵⁵ ji²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0376	yang2011-xl	北部	小龙热	十二、方位、时间	59	376	初二	cux erf	cux erf	cux erf	tsʰu⁵⁵ ər³⁵	tsʰu⁵⁵ ər³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0377	yang2011-xl	北部	小龙热	十二、方位、时间	60	377	初三	cux sanx	cux sanx	cux sanx	tsʰu⁵⁵ san⁵⁵	tsʰu⁵⁵ san⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0378	yang2011-xl	北部	小龙热	十二、方位、时间	61	378	初十	cux sif	cux sif	cux sif	tsʰu⁵⁵ sɿ³⁵	tsʰu⁵⁵ sɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0379	yang2011-xl	北部	小龙热	十二、方位、时间	62	379	月	lax six/yer	lax six/yer	lax six/yer	la⁵⁵ sɿ⁵⁵/je²¹	la⁵⁵ sɿ⁵⁵/je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0380	yang2011-xl	北部	小龙热	十二、方位、时间	63	380	一月	ziix yer	ziix yer	ziix yer	tsi⁵⁵ je²¹	tsi⁵⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0381	yang2011-xl	北部	小龙热	十二、方位、时间	64	381	二月	erf yer	erf yer	erf yer	ər³⁵ je²¹	ər³⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0382	yang2011-xl	北部	小龙热	十二、方位、时间	65	382	三月	sanx yer	sanx yer	sanx yer	san⁵⁵ je²¹	san⁵⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0383	yang2011-xl	北部	小龙热	十二、方位、时间	66	383	四月	sif yer	sif yer	sif yer	sɿ³⁵ je²¹	sɿ³⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0384	yang2011-xl	北部	小龙热	十二、方位、时间	67	384	五月	wux yer	wux yer	wux yer	wu⁵⁵ je²¹	wu⁵⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0385	yang2011-xl	北部	小龙热	十二、方位、时间	68	385	六月	lur yer	lur yer	lur yer	lu²¹ je²¹	lu²¹ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0386	yang2011-xl	北部	小龙热	十二、方位、时间	69	386	七月	qir yer	qir yer	qir yer	tɕʰi²¹ je²¹	tɕʰi²¹ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0387	yang2011-xl	北部	小龙热	十二、方位、时间	70	387	八月	bar yer	bar yer	bar yer	pa²¹ je²¹	pa²¹ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0388	yang2011-xl	北部	小龙热	十二、方位、时间	71	388	九月	jiuv yer	jiuv yer	jiuv yer	tɕiu⁵³ je²¹	tɕiu⁵³ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0389	yang2011-xl	北部	小龙热	十二、方位、时间	72	389	十月	sir yer	sir yer	sir yer	sɿ²¹ je²¹	sɿ²¹ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0390	yang2011-xl	北部	小龙热	十二、方位、时间	73	390	十一月	dongx yer	dongx yer	dongx yer	tuŋ⁵⁵ je²¹	tuŋ⁵⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0391	yang2011-xl	北部	小龙热	十二、方位、时间	74	391	十二月	lar yer	lar yer	lar yer	la²¹ je²¹	la²¹ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0392	yang2011-xl	北部	小龙热	十二、方位、时间	75	392	闰月	renf yer	renf yer	renf yer	zen³⁵ je²¹	zen³⁵ je²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0393	yang2011-xl	北部	小龙热	十二、方位、时间	76	393	月初	yer cux	yer cux	yer cux	je²¹ tsʰu⁵⁵	je²¹ tsʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0394	yang2011-xl	北部	小龙热	十二、方位、时间	77	394	月中	yer zongx	yer zongx	yer zongx	je²¹ tsuŋ⁵⁵	je²¹ tsuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0395	yang2011-xl	北部	小龙热	十二、方位、时间	78	395	月底	yer div	yer div	yer div	je²¹ ti⁵³	je²¹ ti⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0396	yang2011-xl	北部	小龙热	十二、方位、时间	79	396	年	lax longr	lax longr	lax longr	la⁵⁵ luŋ²¹	la⁵⁵ luŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0397	yang2011-xl	北部	小龙热	十二、方位、时间	80	397	今年	longr bbanr	longr bbanr	longr bbanr	luŋ²¹ ban²¹	luŋ²¹ ban²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0398	yang2011-xl	北部	小龙热	十二、方位、时间	81	398	去年	nongf bbanr	nongf bbanr	nongf bbanr	nuŋ³⁵ ban²¹	nuŋ³⁵ ban²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0399	yang2011-xl	北部	小龙热	十二、方位、时间	82	399	前年	diex nongf bbanr	diex nongf bbanr	diex nongf bbanr	tie⁵⁵ nuŋ³⁵ ban²¹	tie⁵⁵ nuŋ³⁵ ban²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0400	yang2011-xl	北部	小龙热	十二、方位、时间	83	400	明年	lar kox	lar kox	lar kox	la²¹ kʰo⁵⁵	la²¹ kʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0401	yang2011-xl	北部	小龙热	十二、方位、时间	84	401	后年	mif kox	mif kox	mif kox	mi³⁵ kʰo⁵⁵	mi³⁵ kʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0402	yang2011-xl	北部	小龙热	十二、方位、时间	85	402	从前	ex sir jer	ex sir jer	ex sir jer	e⁵⁵ sɿ²¹ tɕe²¹	e⁵⁵ sɿ²¹ tɕe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0403	yang2011-xl	北部	小龙热	十二、方位、时间	86	403	古时候	ex sir jer ex sir jer	ex sir jer ex sir jer	ex sir jer ex sir jer	e⁵⁵ sɿ²¹ tɕe²¹ e⁵⁵ sɿ²¹ tɕe²¹	e⁵⁵ sɿ²¹ tɕe²¹ e⁵⁵ sɿ²¹ tɕe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0404	yang2011-xl	北部	小龙热	十二、方位、时间	87	404	现在	maf hov	maf hov	maf hov	ma³⁵ xo⁵³	ma³⁵ xo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0405	yang2011-xl	北部	小龙热	十二、方位、时间	88	405	将来	erf huir	erf huir	erf huir	ər³⁵ xui²¹	ər³⁵ xui²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0406	yang2011-xl	北部	小龙热	十二、方位、时间	89	406	今后	laof jix mix nyer	laof jix mix nyer	laof jix mix nyer	lau³⁵ tɕi⁵⁵ mi⁵⁵ ȵe²¹	lau³⁵ tɕi⁵⁵ mi⁵⁵ ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0407	yang2011-xl	北部	小龙热	十二、方位、时间	90	407	季节	jif jer	jif jer	jif jer	tɕi³⁵ tɕe²¹	tɕi³⁵ tɕe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0408	yang2011-xl	北部	小龙热	十二、方位、时间	91	408	春	cunx tianx	cunx tianx	cunx tianx	tsʰun⁵⁵ tʰian⁵⁵	tsʰun⁵⁵ tʰian⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0409	yang2011-xl	北部	小龙热	十二、方位、时间	92	409	夏	xiaf tianx	xiaf tianx	xiaf tianx	ɕia³⁵ tʰian⁵⁵	ɕia³⁵ tʰian⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0410	yang2011-xl	北部	小龙热	十二、方位、时间	93	410	秋	qiux tianx	qiux tianx	qiux tianx	tɕʰiu⁵⁵ tʰian⁵⁵	tɕʰiu⁵⁵ tʰian⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0411	yang2011-xl	北部	小龙热	十二、方位、时间	94	411	冬	dongx tianx	dongx tianx	dongx tianx	tuŋ⁵⁵ tʰian⁵⁵	tuŋ⁵⁵ tʰian⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0412	yang2011-xl	北部	小龙热	十二、方位、时间	95	412	除夕	pur sar tix	pur sar tix	pur sar tix	pʰu²¹ sa²¹ tʰi⁵⁵	pʰu²¹ sa²¹ tʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0413	yang2011-xl	北部	小龙热	十二、方位、时间	96	413	节日	jef qif kav	jef qif kav	jef qif kav	tɕe³⁵ tɕʰi³⁵ kʰa⁵³	tɕe³⁵ tɕʰi³⁵ kʰa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0414	yang2011-xl	北部	小龙热	十三、数量	1	414	一	laf/yir	laf/yir	laf/yir	la³⁵/ji²¹	la³⁵/ji²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0415	yang2011-xl	北部	小龙热	十三、数量	2	415	二	nyex/erf	nyex/erf	nyex/erf	ȵe⁵⁵/ər³⁵	ȵe⁵⁵/ər³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0416	yang2011-xl	北部	小龙热	十三、数量	3	416	三	sox/sanx	sox/sanx	sox/sanx	so⁵⁵/san⁵⁵	so⁵⁵/san⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0417	yang2011-xl	北部	小龙热	十三、数量	4	417	四	rex/sif	rex/sif	rex/sif	ze⁵⁵/sɿ³⁵	ze⁵⁵/sɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0418	yang2011-xl	北部	小龙热	十三、数量	5	418	五	ongx/wuv	ongx/wuv	ongx/wuv	uŋ⁵⁵/wu⁵³	uŋ⁵⁵/wu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0419	yang2011-xl	北部	小龙热	十三、数量	6	419	六	wor/lur	wor/lur	wor/lur	wo²¹/lu²¹	wo²¹/lu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0420	yang2011-xl	北部	小龙热	十三、数量	7	420	七	nyer/qir	nyer/qir	nyer/qir	ȵe²¹/tɕʰi²¹	ȵe²¹/tɕʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0421	yang2011-xl	北部	小龙热	十三、数量	8	421	八	yer/bar	yer/bar	yer/bar	je²¹/pa²¹	je²¹/pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0422	yang2011-xl	北部	小龙热	十三、数量	9	422	九	guuex/juuv→guuex/jiuv	guuex/juuv	guuex/jiuv	kɯe⁵⁵/tɕɯ⁵³	kɯe⁵⁵/tɕiu⁵³	yes		withheld	back-converted; original IPA not independently verified
+yang2011-xl-0423	yang2011-xl	北部	小龙热	十三、数量	10	423	十	sir/bar	sir/bar	sir/bar	sɿ²¹/pa²¹	sɿ²¹/pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0424	yang2011-xl	北部	小龙热	十三、数量	11	424	(一)百	laf ddongx	laf ddongx	laf ddongx	la³⁵ duŋ⁵⁵	la³⁵ duŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0425	yang2011-xl	北部	小龙热	十三、数量	12	425	千	gangf	gangf	gangf	kã³⁵	kã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0426	yang2011-xl	北部	小龙热	十三、数量	13	426	万	huuf gangf	huuf gangf	huuf gangf	xɯ³⁵ kã³⁵	xɯ³⁵ kã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0427	yang2011-xl	北部	小龙热	十三、数量	14	427	亿	if	if	if	i³⁵	i³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0428	yang2011-xl	北部	小龙热	十三、数量	15	428	第一	laf dix gueix/dif yir	laf dix gueix/dif yir	laf dix gueix/dif yir	la³⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ ji²¹	la³⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ ji²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0429	yang2011-xl	北部	小龙热	十三、数量	16	429	第二	nyex dix gueix/dif erf	nyex dix gueix/dif erf	nyex dix gueix/dif erf	ȵe⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ ər³⁵	ȵe⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ ər³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0430	yang2011-xl	北部	小龙热	十三、数量	17	430	第三	sox dix gueix/dif sanx	sox dix gueix/dif sanx	sox dix gueix/dif sanx	so⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ san⁵⁵	so⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ san⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0431	yang2011-xl	北部	小龙热	十三、数量	18	431	第四	rex dix gueix/dif sif	rex dix gueix/dif sif	rex dix gueix/dif sif	ze⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ sɿ³⁵	ze⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ sɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0432	yang2011-xl	北部	小龙热	十三、数量	19	432	第五	ongx dix gueix/dif wuv	ongx dix gueix/dif wuv	ongx dix gueix/dif wuv	uŋ⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ wu⁵³	uŋ⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ wu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0433	yang2011-xl	北部	小龙热	十三、数量	20	433	第六	wor dix gueix/dif lur	wor dix gueix/dif lur	wor dix gueix/dif lur	wo²¹ ti⁵⁵ kuei⁵⁵/ti³⁵ lu²¹	wo²¹ ti⁵⁵ kuei⁵⁵/ti³⁵ lu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0434	yang2011-xl	北部	小龙热	十三、数量	21	434	第七	nyer dix gueix/dif qir	nyer dix gueix/dif qir	nyer dix gueix/dif qir	ȵe²¹ ti⁵⁵ kuei⁵⁵/ti³⁵ tɕʰi²¹	ȵe²¹ ti⁵⁵ kuei⁵⁵/ti³⁵ tɕʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0435	yang2011-xl	北部	小龙热	十三、数量	22	435	第八	yer dix gueix/dif bar	yer dix gueix/dif bar	yer dix gueix/dif bar	je²¹ ti⁵⁵ kuei⁵⁵/ti³⁵ pa²¹	je²¹ ti⁵⁵ kuei⁵⁵/ti³⁵ pa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0436	yang2011-xl	北部	小龙热	十三、数量	23	436	第九	guuex dix gueix/dif jiuv	guuex dix gueix/dif jiuv	guuex dix gueix/dif jiuv	kɯe⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ tɕiu⁵³	kɯe⁵⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ tɕiu⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0437	yang2011-xl	北部	小龙热	十三、数量	24	437	第十	huuf dix gueix/dif sir	huuf dix gueix/dif sir	huuf dix gueix/dif sir	xɯ³⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ sɿ²¹	xɯ³⁵ ti⁵⁵ kuei⁵⁵/ti³⁵ sɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0438	yang2011-xl	北部	小龙热	十三、数量	25	438	(一)个(人)	laf	laf	laf	la³⁵	la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0439	yang2011-xl	北部	小龙热	十三、数量	26	439	(一)条(鱼)	laf/laov	laf/laov	laf/laov	la³⁵/lau⁵³	la³⁵/lau⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0440	yang2011-xl	北部	小龙热	十三、数量	27	440	(一)张(纸)	hxuux	hxuux	hxuux	ɣɯ⁵⁵	ɣɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0441	yang2011-xl	北部	小龙热	十三、数量	28	441	(一)页(书)	hxuux	hxuux	hxuux	ɣɯ⁵⁵	ɣɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0442	yang2011-xl	北部	小龙热	十三、数量	29	442	(一)个(鸡蛋)	bbuf	bbuf	bbuf	bu³⁵	bu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0443	yang2011-xl	北部	小龙热	十三、数量	30	443	(两)只(鸟)	longx	longx	longx	luŋ⁵⁵	luŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0444	yang2011-xl	北部	小龙热	十三、数量	31	444	(一)头(牛)	nax	nax	nax	na⁵⁵	na⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0445	yang2011-xl	北部	小龙热	十三、数量	32	445	(一)根(棍子)	zzix	zzix	zzix	dzɿ⁵⁵	dzɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0446	yang2011-xl	北部	小龙热	十三、数量	33	446	(一)粒(米)	bbux	bbux	bbux	bu⁵⁵	bu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0447	yang2011-xl	北部	小龙热	十三、数量	34	447	(一)把(刀)	par	par	par	pʰa²¹	pʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0448	yang2011-xl	北部	小龙热	十三、数量	35	448	(一)岗(地)	tuor	tuor	tuor	tʰuo²¹	tʰuo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0449	yang2011-xl	北部	小龙热	十三、数量	36	449	(一)棵(树)	zzix	zzix	zzix	dzɿ⁵⁵	dzɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0450	yang2011-xl	北部	小龙热	十三、数量	37	450	(两)本(书)	piv	piv	piv	pʰi⁵³	pʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0451	yang2011-xl	北部	小龙热	十三、数量	38	451	(一)丛(树)	tuor	tuor	tuor	tʰuo²¹	tʰuo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0452	yang2011-xl	北部	小龙热	十三、数量	39	452	(一)兜(禾)	pongr	pongr	pongr	pʰuŋ²¹	pʰuŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0453	yang2011-xl	北部	小龙热	十三、数量	40	453	(一)行(麦子)	hangr	hangr	hangr	xã²¹	xã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0454	yang2011-xl	北部	小龙热	十三、数量	41	454	(一)座(桥)	zix	zix	zix	tsɿ⁵⁵	tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0455	yang2011-xl	北部	小龙热	十三、数量	42	455	(一)把(菜)	par	par	par	pʰa²¹	pʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0456	yang2011-xl	北部	小龙热	十三、数量	43	456	(一)堆(粪)	duix	duix	duix	tui⁵⁵	tui⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0457	yang2011-xl	北部	小龙热	十三、数量	44	457	(一)桶(水)	mur	mur	mur	mu²¹	mu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0458	yang2011-xl	北部	小龙热	十三、数量	45	458	(一)碗(饭)	sux	sux	sux	su⁵⁵	su⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0459	yang2011-xl	北部	小龙热	十三、数量	46	459	(一)块(地)	tiev	tiev	tiev	tʰie⁵³	tʰie⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0460	yang2011-xl	北部	小龙热	十三、数量	47	460	(一)块(石头)	bbuf	bbuf	bbuf	bu³⁵	bu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0461	yang2011-xl	北部	小龙热	十三、数量	48	461	(一)片(树叶)	hxuuf	hxuuf	hxuuf	ɣɯ³⁵	ɣɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0462	yang2011-xl	北部	小龙热	十三、数量	49	462	(一)朵(花)	tuor	tuor	tuor	tʰuo²¹	tʰuo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0463	yang2011-xl	北部	小龙热	十三、数量	50	463	(一)句(话)	zzeef	zzeef	zzeef	dzə³⁵	dzə³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0464	yang2011-xl	北部	小龙热	十三、数量	51	464	(一)首(歌)	pongx	pongx	pongx	pʰuŋ⁵⁵	pʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0465	yang2011-xl	北部	小龙热	十三、数量	52	465	(一)件(衣)	piv	piv	piv	pʰi⁵³	pʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0466	yang2011-xl	北部	小龙热	十三、数量	53	466	(一)双(鞋)	rur	rur	rur	zu²¹	zu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0467	yang2011-xl	北部	小龙热	十三、数量	54	467	(一)群(羊)	puox	puox	puox	pʰuo⁵⁵	pʰuo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0468	yang2011-xl	北部	小龙热	十三、数量	55	468	(一)节(竹子)	congx	congx	congx	tsʰuŋ⁵⁵	tsʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0469	yang2011-xl	北部	小龙热	十三、数量	56	469	(一)天(路)	nyer	nyer	nyer	ȵe²¹	ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0470	yang2011-xl	北部	小龙热	十三、数量	57	470	(一)家(人)	cox	cox	cox	tsʰo⁵⁵	tsʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0471	yang2011-xl	北部	小龙热	十三、数量	58	471	(一)匹(布)	pir	pir	pir	pʰi²¹	pʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0472	yang2011-xl	北部	小龙热	十三、数量	59	472	(一)捆	xer	xer	xer	ɕe²¹	ɕe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0473	yang2011-xl	北部	小龙热	十三、数量	60	473	(一)串(珠子)	cangx	cangx	cangx	tsʰã⁵⁵	tsʰã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0474	yang2011-xl	北部	小龙热	十三、数量	61	474	(一)包(东西)	per	per	per	pʰe²¹	pʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0475	yang2011-xl	北部	小龙热	十三、数量	62	475	(一)瓶(酒)	pinr	pinr	pinr	pʰin²¹	pʰin²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0476	yang2011-xl	北部	小龙热	十三、数量	63	476	(一)斤	qiv	qiv	qiv	tɕʰi⁵³	tɕʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0477	yang2011-xl	北部	小龙热	十三、数量	64	477	两(斤)	qiv	qiv	qiv	tɕʰi⁵³	tɕʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0478	yang2011-xl	北部	小龙热	十三、数量	65	478	半(斤)	bbanf	bbanf	bbanf	ban³⁵	ban³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0479	yang2011-xl	北部	小龙热	十三、数量	66	479	二钱(银子)	liangv qanr	liangv qanr	liangv qanr	liã⁵³ tɕʰan²¹	liã⁵³ tɕʰan²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0480	yang2011-xl	北部	小龙热	十三、数量	67	480	(一)里	liv	liv	liv	li⁵³	li⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0481	yang2011-xl	北部	小龙热	十三、数量	68	481	(一)度	paix	paix	paix	pʰai⁵⁵	pʰai⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0482	yang2011-xl	北部	小龙热	十三、数量	69	482	(一)尺	cir	cir	cir	tsʰɿ²¹	tsʰɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0483	yang2011-xl	北部	小龙热	十三、数量	70	483	(一)丈	zangf	zangf	zangf	tsã³⁵	tsã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0484	yang2011-xl	北部	小龙热	十三、数量	71	484	(一)拃	tix	tix	tix	tʰi⁵⁵	tʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0485	yang2011-xl	北部	小龙热	十三、数量	72	485	(一)寸	cunf	cunf	cunf	tsʰun³⁵	tsʰun³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0486	yang2011-xl	北部	小龙热	十三、数量	73	486	一会儿	yir zzenx zzerx	yir zzenx zzerx	yir zzenx zzerx	ji²¹ dzen⁵⁵ dzər⁵⁵	ji²¹ dzen⁵⁵ dzər⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0487	yang2011-xl	北部	小龙热	十三、数量	74	487	(一)辈子	zur	zur	zur	tsu²¹	tsu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0488	yang2011-xl	北部	小龙热	十三、数量	75	488	(一)代(人)	daif	daif	daif	tai³⁵	tai³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0489	yang2011-xl	北部	小龙热	十三、数量	76	489	(去一)次	hxuuf	hxuuf	hxuuf	ɣɯ³⁵	ɣɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0490	yang2011-xl	北部	小龙热	十三、数量	77	490	(来一)回	huir	huir	huir	xui²¹	xui²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0491	yang2011-xl	北部	小龙热	十三、数量	78	491	(吃一)顿	mongx	mongx	mongx	muŋ⁵⁵	muŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0492	yang2011-xl	北部	小龙热	十三、数量	79	492	(喊一)声	zix	zix	zix	tsɿ⁵⁵	tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0493	yang2011-xl	北部	小龙热	十三、数量	80	493	(打一)下	ddongx	ddongx	ddongx	duŋ⁵⁵	duŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0494	yang2011-xl	北部	小龙热	十三、数量	81	494	(咬一)口	zex	zex	zex	tse⁵⁵	tse⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0495	yang2011-xl	北部	小龙热	十三、数量	82	495	(一)点儿	qanf kuanr	qanf kuanr	qanf kuanr	tɕʰan³⁵ kʰuan²¹	tɕʰan³⁵ kʰuan²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0496	yang2011-xl	北部	小龙热	十三、数量	83	496	(一)些	tangf	tangf	tangf	tʰã³⁵	tʰã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0497	yang2011-xl	北部	小龙热	十三、数量	84	497	几个	gav longr/gav hxeer	gav longr/gav hxeer	gav longr/gav hxeer	ka⁵³ luŋ²¹/ka⁵³ ɣə²¹	ka⁵³ luŋ²¹/ka⁵³ ɣə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0498	yang2011-xl	北部	小龙热	十三、数量	85	498	一倍	laf jix ddiex	laf jix ddiex	laf jix ddiex	la³⁵ tɕi⁵⁵ die⁵⁵	la³⁵ tɕi⁵⁵ die⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0499	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	1	499	我	ngaf	ngaf	ngaf	ŋa³⁵	ŋa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0500	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	2	500	我俩	ngaf nyex hxuur	ngaf nyex hxuur	ngaf nyex hxuur	ŋa³⁵ ȵe⁵⁵ ɣɯ²¹	ŋa³⁵ ȵe⁵⁵ ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0501	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	3	501	我们	ngaf nyif	ngaf nyif	ngaf nyif	ŋa³⁵ ȵi³⁵	ŋa³⁵ ȵi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0502	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	4	502	你	gof	gof	gof	ko³⁵	ko³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0503	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	5	503	您	gof	gof	gof	ko³⁵	ko³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0504	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	6	504	你俩	sef nyex hxuur	sef nyex hxuur	sef nyex hxuur	se³⁵ ȵe⁵⁵ ɣɯ²¹	se³⁵ ȵe⁵⁵ ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0505	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	7	505	你们	sef gax hxuur	sef gax hxuur	sef gax hxuur	se³⁵ ka⁵⁵ ɣɯ²¹	se³⁵ ka⁵⁵ ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0506	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	8	506	他	gof	gof	gof	ko³⁵	ko³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0507	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	9	507	他俩	guux zeer nyex hxuur	guux zeer nyex hxuur	guux zeer nyex hxuur	kɯ⁵⁵ tsə²¹ ȵe⁵⁵ ɣɯ²¹	kɯ⁵⁵ tsə²¹ ȵe⁵⁵ ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0508	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	10	508	他们	guux zeer gax hxuur	guux zeer gax hxuur	guux zeer gax hxuur	kɯ⁵⁵ tsə²¹ ka⁵⁵ ɣɯ²¹	kɯ⁵⁵ tsə²¹ ka⁵⁵ ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0509	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	11	509	咱们	af nyif	af nyif	af nyif	a³⁵ ȵi³⁵	a³⁵ ȵi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0510	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	12	510	咱们俩	ngaf nyif nyex hxuur	ngaf nyif nyex hxuur	ngaf nyif nyex hxuur	ŋa³⁵ ȵi³⁵ ȵe⁵⁵ ɣɯ²¹	ŋa³⁵ ȵi³⁵ ȵe⁵⁵ ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0511	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	13	511	大家	yif dax pox	yif dax pox	yif dax pox	ji³⁵ ta⁵⁵ pʰo⁵⁵	ji³⁵ ta⁵⁵ pʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0512	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	14	512	自己	gof lor	gof lor	gof lor	ko³⁵ lo²¹	ko³⁵ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0513	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	15	513	别人	guux zeer	guux zeer	guux zeer	kɯ⁵⁵ tsə²¹	kɯ⁵⁵ tsə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0514	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	16	514	这	enx/gger	enx/gger	enx/gger	en⁵⁵/ge²¹	en⁵⁵/ge²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0515	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	17	515	这些	hangf langv	hangf langv	hangf langv	xã³⁵ lã⁵³	xã³⁵ lã⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0516	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	18	516	这里	ongx ddur	ongx ddur	ongx ddur	uŋ⁵⁵ du²¹	uŋ⁵⁵ du²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0517	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	19	517	那1(较远指)	(ngongf hxeex)/ongf ggeex	(ngongf hxeex)/ongf ggeex	(ngongf hxeex)/ongf ggeex	(ŋuŋ³⁵ ɣə⁵⁵)/uŋ³⁵ gə⁵⁵	(ŋuŋ³⁵ ɣə⁵⁵)/uŋ³⁵ gə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0518	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	20	518	那2(最近指)	(ngongf hxeex)/af ggeex	(ngongf hxeex)/af ggeex	(ngongf hxeex)/af ggeex	(ŋuŋ³⁵ ɣə⁵⁵)/a³⁵ gə⁵⁵	(ŋuŋ³⁵ ɣə⁵⁵)/a³⁵ gə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0519	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	21	519	那个	ax ddix/qef minr tangr	ax ddix/qef minr tangr	ax ddix/qef minr tangr	a⁵⁵ di⁵⁵/tɕʰe³⁵ min²¹ tʰã²¹	a⁵⁵ di⁵⁵/tɕʰe³⁵ min²¹ tʰã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0520	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	22	520	那些	ex ddix	ex ddix	ex ddix	e⁵⁵ di⁵⁵	e⁵⁵ di⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0521	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	23	521	那里	af ggeex	af ggeex	af ggeex	a³⁵ gə⁵⁵	a³⁵ gə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0522	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	24	522	那边	af ggeex	af ggeex	af ggeex	a³⁵ gə⁵⁵	a³⁵ gə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0523	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	25	523	谁	af seex	af seex	af seex	a³⁵ sə⁵⁵	a³⁵ sə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0524	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	26	524	什么	qef xif	qef xif	qef xif	tɕʰe³⁵ ɕi³⁵	tɕʰe³⁵ ɕi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0525	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	27	525	哪个	af seex	af seex	af seex	a³⁵ sə⁵⁵	a³⁵ sə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0526	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	28	526	哪里	ker yaf	ker yaf	ker yaf	kʰe²¹ ja³⁵	kʰe²¹ ja³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0527	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	29	527	怎么	qif mox	qif mox	qif mox	tɕʰi³⁵ mo⁵⁵	tɕʰi³⁵ mo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0528	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	30	528	多少	rir pix	rir pix	rir pix	zɿ²¹ pʰi⁵⁵	zɿ²¹ pʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0529	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	31	529	几个(疑问代词)	gav longr/gav hxeer	gav longr/gav hxeer	gav longr/gav hxeer	ka⁵³ luŋ²¹/ka⁵³ ɣə²¹	ka⁵³ luŋ²¹/ka⁵³ ɣə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0530	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	32	530	为什么	qef mongx nyer	qef mongx nyer	qef mongx nyer	tɕʰe³⁵ muŋ⁵⁵ ȵe²¹	tɕʰe³⁵ muŋ⁵⁵ ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0531	yang2011-xl	北部	小龙热	十四、代替、指示、疑问	33	531	全部	yinf nyex	yinf nyex	yinf nyex	jin³⁵ ȵe⁵⁵	jin³⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0532	yang2011-xl	北部	小龙热	十五、性质、状态	1	532	大	laof gax	laof gax	laof gax	lau³⁵ ka⁵⁵	lau³⁵ ka⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0533	yang2011-xl	北部	小龙热	十五、性质、状态	2	533	小	bif kuev	bif kuev	bif kuev	pi³⁵ kʰue⁵³	pi³⁵ kʰue⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0534	yang2011-xl	北部	小龙热	十五、性质、状态	3	534	粗	cur gaf dier	cur gaf dier	cur gaf dier	tsʰu²¹ ka³⁵ tie²¹	tsʰu²¹ ka³⁵ tie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0535	yang2011-xl	北部	小龙热	十五、性质、状态	4	535	细	tif pix	tif pix	tif pix	tʰi³⁵ pʰi⁵⁵	tʰi³⁵ pʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0536	yang2011-xl	北部	小龙热	十五、性质、状态	5	536	高	gaox	gaox	gaox	kau⁵⁵	kau⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0537	yang2011-xl	北部	小龙热	十五、性质、状态	6	537	低	dix/nganv	dix/nganv	dix/nganv	ti⁵⁵/ŋan⁵³	ti⁵⁵/ŋan⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0538	yang2011-xl	北部	小龙热	十五、性质、状态	7	538	矮	nganx	nganx	nganx	ŋan⁵⁵	ŋan⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0539	yang2011-xl	北部	小龙热	十五、性质、状态	8	539	长	hxour (bar bar)	hxour (bar bar)	hxour (bar bar)	ɣəu²¹ (pa²¹ pa²¹)	ɣəu²¹ (pa²¹ pa²¹)			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0540	yang2011-xl	北部	小龙热	十五、性质、状态	9	540	(时间)长	nyex jir hxour	nyex jir hxour	nyex jir hxour	ȵe⁵⁵ tɕi²¹ ɣəu²¹	ȵe⁵⁵ tɕi²¹ ɣəu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0541	yang2011-xl	北部	小龙热	十五、性质、状态	10	541	短	zongv kor guer	zongv kor guer	zongv kor guer	tsuŋ⁵³ kʰo²¹ kue²¹	tsuŋ⁵³ kʰo²¹ kue²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0542	yang2011-xl	北部	小龙热	十五、性质、状态	11	542	远	(lav) hxour	(lav) hxour	(lav) hxour	(la⁵³) ɣəu²¹	(la⁵³) ɣəu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0543	yang2011-xl	北部	小龙热	十五、性质、状态	12	543	近	civ bbor xir	civ bbor xir	civ bbor xir	tsʰɿ⁵³ bo²¹ ɕi²¹	tsʰɿ⁵³ bo²¹ ɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0544	yang2011-xl	北部	小龙热	十五、性质、状态	13	544	宽	kuanx	kuanx	kuanx	kʰuan⁵⁵	kʰuan⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0545	yang2011-xl	北部	小龙热	十五、性质、状态	14	545	窄	zef	zef	zef	tse³⁵	tse³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0546	yang2011-xl	北部	小龙热	十五、性质、状态	15	546	厚	laf	laf	laf	la³⁵	la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0547	yang2011-xl	北部	小龙热	十五、性质、状态	16	547	薄	sar sar	sar sar	sar sar	sa²¹ sa²¹	sa²¹ sa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0548	yang2011-xl	北部	小龙热	十五、性质、状态	17	548	深	senx	senx	senx	sen⁵⁵	sen⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0549	yang2011-xl	北部	小龙热	十五、性质、状态	18	549	浅	qianv	qianv	qianv	tɕʰian⁵³	tɕʰian⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0550	yang2011-xl	北部	小龙热	十五、性质、状态	19	550	满	ddox ddox	ddox ddox	ddox ddox	do⁵⁵ do⁵⁵	do⁵⁵ do⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0551	yang2011-xl	北部	小龙热	十五、性质、状态	20	551	空	taof	taof	taof	tʰau³⁵	tʰau³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0552	yang2011-xl	北部	小龙热	十五、性质、状态	21	552	多	rir	rir	rir	zɿ²¹	zɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0553	yang2011-xl	北部	小龙热	十五、性质、状态	22	553	少	puuv	puuv	puuv	pʰɯ⁵³	pʰɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0554	yang2011-xl	北部	小龙热	十五、性质、状态	23	554	方	huangx	huangx	huangx	xuã⁵⁵	xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0555	yang2011-xl	北部	小龙热	十五、性质、状态	24	555	圆(指平面)	kof ror rex	kof ror rex	kof ror rex	kʰo³⁵ zo²¹ ze⁵⁵	kʰo³⁵ zo²¹ ze⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0556	yang2011-xl	北部	小龙热	十五、性质、状态	25	556	平	dif liangx lier	dif liangx lier	dif liangx lier	ti³⁵ liã⁵⁵ lie²¹	ti³⁵ liã⁵⁵ lie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0557	yang2011-xl	北部	小龙热	十五、性质、状态	26	557	正	dav zeer	dav zeer	dav zeer	ta⁵³ tsə²¹	ta⁵³ tsə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0558	yang2011-xl	北部	小龙热	十五、性质、状态	27	558	反	bbuf tongr	bbuf tongr	bbuf tongr	bu³⁵ tʰuŋ²¹	bu³⁵ tʰuŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0559	yang2011-xl	北部	小龙热	十五、性质、状态	28	559	偏	rar	rar	rar	za²¹	za²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0560	yang2011-xl	北部	小龙热	十五、性质、状态	29	560	倒	tix kev/tuf	tix kev/tuf	tix kev/tuf	tʰi⁵⁵ kʰe⁵³/tʰu³⁵	tʰi⁵⁵ kʰe⁵³/tʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0561	yang2011-xl	北部	小龙热	十五、性质、状态	30	561	横	dar tox	dar tox	dar tox	ta²¹ tʰo⁵⁵	ta²¹ tʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0562	yang2011-xl	北部	小龙热	十五、性质、状态	31	562	竖	muuef zix zix	muuef zix zix	muuef zix zix	mɯe³⁵ tsɿ⁵⁵ tsɿ⁵⁵	mɯe³⁵ tsɿ⁵⁵ tsɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0563	yang2011-xl	北部	小龙热	十五、性质、状态	32	563	直	cur cur	cur cur	cur cur	tsʰu²¹ tsʰu²¹	tsʰu²¹ tsʰu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0564	yang2011-xl	北部	小龙热	十五、性质、状态	33	564	斜	rar	rar	rar	za²¹	za²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0565	yang2011-xl	北部	小龙热	十五、性质、状态	34	565	弯	ddar guuf ddier	ddar guuf ddier	ddar guuf ddier	da²¹ kɯ³⁵ die²¹	da²¹ kɯ³⁵ die²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0566	yang2011-xl	北部	小龙热	十五、性质、状态	35	566	黑	langf gax	langf gax	langf gax	lã³⁵ ka⁵⁵	lã³⁵ ka⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0567	yang2011-xl	北部	小龙热	十五、性质、状态	36	567	白	ar siir	ar siir	ar siir	a²¹ si²¹	a²¹ si²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0568	yang2011-xl	北部	小龙热	十五、性质、状态	37	568	红	mianx jex	mianx jex	mianx jex	mian⁵⁵ tɕe⁵⁵	mian⁵⁵ tɕe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0569	yang2011-xl	北部	小龙热	十五、性质、状态	38	569	黄	wangr gaf ler	wangr gaf ler	wangr gaf ler	wã²¹ ka³⁵ le²¹	wã²¹ ka³⁵ le²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0570	yang2011-xl	北部	小龙热	十五、性质、状态	39	570	绿	bbor bbor	bbor bbor	bbor bbor	bo²¹ bo²¹	bo²¹ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0571	yang2011-xl	北部	小龙热	十五、性质、状态	40	571	蓝	langr	langr	langr	lã²¹	lã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0572	yang2011-xl	北部	小龙热	十五、性质、状态	41	572	紫	tov	tov	tov	tʰo⁵³	tʰo⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0573	yang2011-xl	北部	小龙热	十五、性质、状态	42	573	亮	kux sur/kux sur gaf	kux sur/kux sur gaf	kux sur/kux sur gaf	kʰu⁵⁵ su²¹/kʰu⁵⁵ su²¹ ka³⁵	kʰu⁵⁵ su²¹/kʰu⁵⁵ su²¹ ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0574	yang2011-xl	北部	小龙热	十五、性质、状态	43	574	暗	wor kuux kuux	wor kuux kuux	wor kuux kuux	wo²¹ kʰɯ⁵⁵ kʰɯ⁵⁵	wo²¹ kʰɯ⁵⁵ kʰɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0575	yang2011-xl	北部	小龙热	十五、性质、状态	44	575	重	duv/rux lar gar ter	duv/rux lar gar ter	duv/rux lar gar ter	tu⁵³/zu⁵⁵ la²¹ ka²¹ tʰe²¹	tu⁵³/zu⁵⁵ la²¹ ka²¹ tʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0576	yang2011-xl	北部	小龙热	十五、性质、状态	45	576	轻	ruv/ruv lar gar ter	ruv/ruv lar gar ter	ruv/ruv lar gar ter	zu⁵³/zu⁵³ la²¹ ka²¹ tʰe²¹	zu⁵³/zu⁵³ la²¹ ka²¹ tʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0577	yang2011-xl	北部	小龙热	十五、性质、状态	46	577	快	jiur jiur	jiur jiur	jiur jiur	tɕiu²¹ tɕiu²¹	tɕiu²¹ tɕiu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0578	yang2011-xl	北部	小龙热	十五、性质、状态	47	578	慢	dief ddier mor mor	dief ddier mor mor	dief ddier mor mor	tie³⁵ die²¹ mo²¹ mo²¹	tie³⁵ die²¹ mo²¹ mo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0579	yang2011-xl	北部	小龙热	十五、性质、状态	48	579	早	daf ddier	daf ddier	daf ddier	ta³⁵ die²¹	ta³⁵ die²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0580	yang2011-xl	北部	小龙热	十五、性质、状态	49	580	迟	miv xer	miv xer	miv xer	mi⁵³ ɕe²¹	mi⁵³ ɕe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0581	yang2011-xl	北部	小龙热	十五、性质、状态	50	581	锋利	jiur jiur	jiur jiur	jiur jiur	tɕiu²¹ tɕiu²¹	tɕiu²¹ tɕiu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0582	yang2011-xl	北部	小龙热	十五、性质、状态	51	582	钝	xix zzur mar mar	xix zzur mar mar	xix zzur mar mar	ɕi⁵⁵ dzu²¹ ma²¹ ma²¹	ɕi⁵⁵ dzu²¹ ma²¹ ma²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0583	yang2011-xl	北部	小龙热	十五、性质、状态	52	583	胖	sif/sif kux tur	sif/sif kux tur	sif/sif kux tur	sɿ³⁵/sɿ³⁵ kʰu⁵⁵ tʰu²¹	sɿ³⁵/sɿ³⁵ kʰu⁵⁵ tʰu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0584	yang2011-xl	北部	小龙热	十五、性质、状态	53	584	(猪)肥	sif/sif kux tur	sif/sif kux tur	sif/sif kux tur	sɿ³⁵/sɿ³⁵ kʰu⁵⁵ tʰu²¹	sɿ³⁵/sɿ³⁵ kʰu⁵⁵ tʰu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0585	yang2011-xl	北部	小龙热	十五、性质、状态	54	585	(人)瘦	waix/waix gax car	waix/waix gax car	waix/waix gax car	wai⁵⁵/wai⁵⁵ ka⁵⁵ tsʰa²¹	wai⁵⁵/wai⁵⁵ ka⁵⁵ tsʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0586	yang2011-xl	北部	小龙热	十五、性质、状态	55	586	干	gar/ax gar	gar/ax gar	gar/ax gar	ka²¹/a⁵⁵ ka²¹	ka²¹/a⁵⁵ ka²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0587	yang2011-xl	北部	小龙热	十五、性质、状态	56	587	湿	kof qer qer	kof qer qer	kof qer qer	kʰo³⁵ tɕʰe²¹ tɕʰe²¹	kʰo³⁵ tɕʰe²¹ tɕʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0588	yang2011-xl	北部	小龙热	十五、性质、状态	57	588	(粥)稠	ngenf ngenf liox	ngenf ngenf liox	ngenf ngenf liox	ŋen³⁵ ŋen³⁵ lio⁵⁵	ŋen³⁵ ŋen³⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0589	yang2011-xl	北部	小龙热	十五、性质、状态	58	589	(布)密	laf	laf	laf	la³⁵	la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0590	yang2011-xl	北部	小龙热	十五、性质、状态	59	590	硬	kuuv	kuuv	kuuv	kʰɯ⁵³	kʰɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0591	yang2011-xl	北部	小龙热	十五、性质、状态	60	591	软	buuer buuef ddier	buuer buuef ddier	buuer buuef ddier	pɯe²¹ pɯe³⁵ die²¹	pɯe²¹ pɯe³⁵ die²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0592	yang2011-xl	北部	小龙热	十五、性质、状态	61	592	光滑	bbir liangf lier	bbir liangf lier	bbir liangf lier	bi²¹ liã³⁵ lie²¹	bi²¹ liã³⁵ lie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0593	yang2011-xl	北部	小龙热	十五、性质、状态	62	593	粗糙	cur lar laf	cur lar laf	cur lar laf	tsʰu²¹ la²¹ la³⁵	tsʰu²¹ la²¹ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0594	yang2011-xl	北部	小龙热	十五、性质、状态	63	594	紧	gax lanx gax/yinv	gax lanx gax/yinv	gax lanx gax/yinv	ka⁵⁵ lan⁵⁵ ka⁵⁵/jin⁵³	ka⁵⁵ lan⁵⁵ ka⁵⁵/jin⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0595	yang2011-xl	北部	小龙热	十五、性质、状态	64	595	松	songx pix lax kax	songx pix lax kax	songx pix lax kax	suŋ⁵⁵ pʰi⁵⁵ la⁵⁵ kʰa⁵⁵	suŋ⁵⁵ pʰi⁵⁵ la⁵⁵ kʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0596	yang2011-xl	北部	小龙热	十五、性质、状态	65	596	新	af xif	af xif	af xif	a³⁵ ɕi³⁵	a³⁵ ɕi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0597	yang2011-xl	北部	小龙热	十五、性质、状态	66	597	旧	af pef	af pef	af pef	a³⁵ pʰe³⁵	a³⁵ pʰe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0598	yang2011-xl	北部	小龙热	十五、性质、状态	67	598	好	caif	caif	caif	tsʰai³⁵	tsʰai³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0599	yang2011-xl	北部	小龙热	十五、性质、状态	68	599	坏	xif laf/def kaf laf	xif laf/def kaf laf	xif laf/def kaf laf	ɕi³⁵ la³⁵/te³⁵ kʰa³⁵ la³⁵	ɕi³⁵ la³⁵/te³⁵ kʰa³⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0600	yang2011-xl	北部	小龙热	十五、性质、状态	69	600	贵	gueif	gueif	gueif	kuei³⁵	kuei³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0601	yang2011-xl	北部	小龙热	十五、性质、状态	70	601	便宜	xangx yinx	xangx yinx	xangx yinx	ɕã⁵⁵ jin⁵⁵	ɕã⁵⁵ jin⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0602	yang2011-xl	北部	小龙热	十五、性质、状态	71	602	老	laov	laov	laov	lau⁵³	lau⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0603	yang2011-xl	北部	小龙热	十五、性质、状态	72	603	嫩	suangx bbor zzur	suangx bbor zzur	suangx bbor zzur	suã⁵⁵ bo²¹ dzu²¹	suã⁵⁵ bo²¹ dzu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0604	yang2011-xl	北部	小龙热	十五、性质、状态	73	604	年老	nianr yir zzaor	nianr yir zzaor	nianr yir zzaor	nian²¹ ji²¹ dzau²¹	nian²¹ ji²¹ dzau²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0605	yang2011-xl	北部	小龙热	十五、性质、状态	74	605	年轻	suangx bbor zzur	suangx bbor zzur	suangx bbor zzur	suã⁵⁵ bo²¹ dzu²¹	suã⁵⁵ bo²¹ dzu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0606	yang2011-xl	北部	小龙热	十五、性质、状态	75	606	美	reev/zzeer	reev/zzeer	reev/zzeer	zə⁵³/dzə²¹	zə⁵³/dzə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0607	yang2011-xl	北部	小龙热	十五、性质、状态	76	607	丑	taf zzeer	taf zzeer	taf zzeer	tʰa³⁵ dzə²¹	tʰa³⁵ dzə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0608	yang2011-xl	北部	小龙热	十五、性质、状态	77	608	热	guur	guur	guur	kɯ²¹	kɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0609	yang2011-xl	北部	小龙热	十五、性质、状态	78	609	(天气)冷	sax	sax	sax	sa⁵⁵	sa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0610	yang2011-xl	北部	小龙热	十五、性质、状态	79	610	(气味)香	sox langr	sox langr	sox langr	so⁵⁵ lã²¹	so⁵⁵ lã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0611	yang2011-xl	北部	小龙热	十五、性质、状态	80	611	臭	langr	langr	langr	lã²¹	lã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0612	yang2011-xl	北部	小龙热	十五、性质、状态	81	612	(气味)香	sox langr	sox langr	sox langr	so⁵⁵ lã²¹	so⁵⁵ lã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0613	yang2011-xl	北部	小龙热	十五、性质、状态	82	613	酸	hxar pix pix	hxar pix pix	hxar pix pix	ɣa²¹ pʰi⁵⁵ pʰi⁵⁵	ɣa²¹ pʰi⁵⁵ pʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0614	yang2011-xl	北部	小龙热	十五、性质、状态	83	614	甜	ongr jjix jjix	ongr jjix jjix	ongr jjix jjix	uŋ²¹ dʑi⁵⁵ dʑi⁵⁵	uŋ²¹ dʑi⁵⁵ dʑi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0615	yang2011-xl	北部	小龙热	十五、性质、状态	84	615	(味道)苦	kuuf jjix jjix	kuuf jjix jjix	kuuf jjix jjix	kʰɯ³⁵ dʑi⁵⁵ dʑi⁵⁵	kʰɯ³⁵ dʑi⁵⁵ dʑi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0616	yang2011-xl	北部	小龙热	十五、性质、状态	85	616	辣	teef six	teef six	teef six	tʰə³⁵ sɿ⁵⁵	tʰə³⁵ sɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0617	yang2011-xl	北部	小龙热	十五、性质、状态	86	617	咸	hang22→hangr	hang22	hangr	xã²²	xã²¹	yes	原词表非常规调值	withheld	back-converted; original IPA not independently verified
+yang2011-xl-0618	yang2011-xl	北部	小龙热	十五、性质、状态	87	618	腥	xinx qix pox laor	xinx qix pox laor	xinx qix pox laor	ɕin⁵⁵ tɕʰi⁵⁵ pʰo⁵⁵ lau²¹	ɕin⁵⁵ tɕʰi⁵⁵ pʰo⁵⁵ lau²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0619	yang2011-xl	北部	小龙热	十五、性质、状态	88	619	富	xef	xef	xef	ɕe³⁵	ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0620	yang2011-xl	北部	小龙热	十五、性质、状态	89	620	穷	taif	taif	taif	tʰai³⁵	tʰai³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0621	yang2011-xl	北部	小龙热	十五、性质、状态	90	621	干净	sof lif	sof lif	sof lif	so³⁵ li³⁵	so³⁵ li³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0622	yang2011-xl	北部	小龙热	十五、性质、状态	91	622	脏	panf lanf	panf lanf	panf lanf	pʰan³⁵ lan³⁵	pʰan³⁵ lan³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0623	yang2011-xl	北部	小龙热	十五、性质、状态	92	623	聪明	congx minr	congx minr	congx minr	tsʰuŋ⁵⁵ min²¹	tsʰuŋ⁵⁵ min²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0624	yang2011-xl	北部	小龙热	十五、性质、状态	93	624	傻	tar reex	tar reex	tar reex	tʰa²¹ zə⁵⁵	tʰa²¹ zə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0625	yang2011-xl	北部	小龙热	十五、性质、状态	94	625	老实	laox rir	laox rir	laox rir	lau⁵⁵ zɿ²¹	lau⁵⁵ zɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0626	yang2011-xl	北部	小龙热	十五、性质、状态	95	626	狡猾	rif gguix	rif gguix	rif gguix	zɿ³⁵ gui⁵⁵	zɿ³⁵ gui⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0627	yang2011-xl	北部	小龙热	十五、性质、状态	96	627	勤快	af lief	af lief	af lief	a³⁵ lie³⁵	a³⁵ lie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0628	yang2011-xl	北部	小龙热	十五、性质、状态	97	628	懒	tav lief	tav lief	tav lief	tʰa⁵³ lie³⁵	tʰa⁵³ lie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0629	yang2011-xl	北部	小龙热	十五、性质、状态	98	629	高兴	huanx xiv	huanx xiv	huanx xiv	xuan⁵⁵ ɕi⁵³	xuan⁵⁵ ɕi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0630	yang2011-xl	北部	小龙热	十五、性质、状态	99	630	慢吞吞	ddief ddief mor mor	ddief ddief mor mor	ddief ddief mor mor	die³⁵ die³⁵ mo²¹ mo²¹	die³⁵ die³⁵ mo²¹ mo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0631	yang2011-xl	北部	小龙热	十五、性质、状态	100	631	亮晶晶	liangf huav huav	liangf huav huav	liangf huav huav	liã³⁵ xua⁵³ xua⁵³	liã³⁵ xua⁵³ xua⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0632	yang2011-xl	北部	小龙热	十五、性质、状态	101	632	黑黢黢	langf gav qer qer	langf gav qer qer	langf gav qer qer	lã³⁵ ka⁵³ tɕʰe²¹ tɕʰe²¹	lã³⁵ ka⁵³ tɕʰe²¹ tɕʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0633	yang2011-xl	北部	小龙热	十五、性质、状态	102	633	绿油油	xinf gav bbor bbor	xinf gav bbor bbor	xinf gav bbor bbor	ɕin³⁵ ka⁵³ bo²¹ bo²¹	ɕin³⁵ ka⁵³ bo²¹ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0634	yang2011-xl	北部	小龙热	十五、性质、状态	103	634	红彤彤	mianx jjer xangr xangr	mianx jjer xangr xangr	mianx jjer xangr xangr	mian⁵⁵ dʑe²¹ ɕã²¹ ɕã²¹	mian⁵⁵ dʑe²¹ ɕã²¹ ɕã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0635	yang2011-xl	北部	小龙热	十五、性质、状态	104	635	黄灿灿	wangr sangx sangx	wangr sangx sangx	wangr sangx sangx	wã²¹ sã⁵⁵ sã⁵⁵	wã²¹ sã⁵⁵ sã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0636	yang2011-xl	北部	小龙热	十五、性质、状态	105	636	轻飘飘	rux lar kar ter	rux lar kar ter	rux lar kar ter	zu⁵⁵ la²¹ kʰa²¹ tʰe²¹	zu⁵⁵ la²¹ kʰa²¹ tʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0637	yang2011-xl	北部	小龙热	十五、性质、状态	106	637	乱七八糟	wux pax wux rar	wux pax wux rar	wux pax wux rar	wu⁵⁵ pʰa⁵⁵ wu⁵⁵ za²¹	wu⁵⁵ pʰa⁵⁵ wu⁵⁵ za²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0638	yang2011-xl	北部	小龙热	十五、性质、状态	107	638	老老实实	laox laox siir siir	laox laox siir siir	laox laox siir siir	lau⁵⁵ lau⁵⁵ si²¹ si²¹	lau⁵⁵ lau⁵⁵ si²¹ si²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0639	yang2011-xl	北部	小龙热	十五、性质、状态	108	639	慌慌张张	huangx lix huangx	huangx lix huangx	huangx lix huangx	xuã⁵⁵ li⁵⁵ xuã⁵⁵	xuã⁵⁵ li⁵⁵ xuã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0640	yang2011-xl	北部	小龙热	十五、性质、状态	109	640	糊里糊涂	hur lir hur dur	hur lir hur dur	hur lir hur dur	xu²¹ li²¹ xu²¹ tu²¹	xu²¹ li²¹ xu²¹ tu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0641	yang2011-xl	北部	小龙热	十五、性质、状态	110	641	大小	qiv suangv	qiv suangv	qiv suangv	tɕʰi⁵³ suã⁵³	tɕʰi⁵³ suã⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0642	yang2011-xl	北部	小龙热	十五、性质、状态	111	642	高低	gar haf bbar tif	gar haf bbar tif	gar haf bbar tif	ka²¹ xa³⁵ ba²¹ tʰi³⁵	ka²¹ xa³⁵ ba²¹ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0643	yang2011-xl	北部	小龙热	十六、动作、行为	1	643	按	nyangv	nyangv	nyangv	ȵã⁵³	ȵã⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0644	yang2011-xl	北部	小龙热	十六、动作、行为	2	644	拔(草)	xir piev	xir piev	xir piev	ɕi²¹ pʰie⁵³	ɕi²¹ pʰie⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0645	yang2011-xl	北部	小龙热	十六、动作、行为	3	645	耙(田)	paf	paf	paf	pʰa³⁵	pʰa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0646	yang2011-xl	北部	小龙热	十六、动作、行为	4	646	掰开	bix qix	bix qix	bix qix	pi⁵⁵ tɕʰi⁵⁵	pi⁵⁵ tɕʰi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0647	yang2011-xl	北部	小龙热	十六、动作、行为	5	647	掰	sux	sux	sux	su⁵⁵	su⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0648	yang2011-xl	北部	小龙热	十六、动作、行为	6	648	搬(凳子)	cox kuux buuex	cox kuux buuex	cox kuux buuex	tsʰo⁵⁵ kʰɯ⁵⁵ pɯe⁵⁵	tsʰo⁵⁵ kʰɯ⁵⁵ pɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0649	yang2011-xl	北部	小龙热	十六、动作、行为	7	649	绑	tif	tif	tif	tʰi³⁵	tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0650	yang2011-xl	北部	小龙热	十六、动作、行为	8	650	剥(花生)	(huax senx) xir	(huax senx) xir	(huax senx) xir	(xua⁵⁵ sen⁵⁵) ɕi²¹	(xua⁵⁵ sen⁵⁵) ɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0651	yang2011-xl	北部	小龙热	十六、动作、行为	9	651	(漆)脱落	qif bbiev lor	qif bbiev lor	qif bbiev lor	tɕʰi³⁵ bie⁵³ lo²¹	tɕʰi³⁵ bie⁵³ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0652	yang2011-xl	北部	小龙热	十六、动作、行为	10	652	抢	ax yir	ax yir	ax yir	a⁵⁵ ji²¹	a⁵⁵ ji²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0653	yang2011-xl	北部	小龙热	十六、动作、行为	11	653	背(孩子)	qinx dex wox/ar guuef wox	qinx dex wox/ar guuef wox	qinx dex wox/ar guuef wox	tɕʰin⁵⁵ te⁵⁵ wo⁵⁵/a²¹ kɯe³⁵ wo⁵⁵	tɕʰin⁵⁵ te⁵⁵ wo⁵⁵/a²¹ kɯe³⁵ wo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0654	yang2011-xl	北部	小龙热	十六、动作、行为	12	654	闭(口)	cer mongr bbor	cer mongr bbor	cer mongr bbor	tsʰe²¹ muŋ²¹ bo²¹	tsʰe²¹ muŋ²¹ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0655	yang2011-xl	北部	小龙热	十六、动作、行为	13	655	编(辫子)	bianx zix har	bianx zix har	bianx zix har	pian⁵⁵ tsɿ⁵⁵ xa²¹	pian⁵⁵ tsɿ⁵⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0656	yang2011-xl	北部	小龙热	十六、动作、行为	14	656	补(衣)	xif bax puf	xif bax puf	xif bax puf	ɕi³⁵ pa⁵⁵ pʰu³⁵	ɕi³⁵ pa⁵⁵ pʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0657	yang2011-xl	北部	小龙热	十六、动作、行为	15	657	擦(桌子)	xir lier yef/xir lier maf	xir lier yef/xir lier maf	xir lier yef/xir lier maf	ɕi²¹ lie²¹ je³⁵/ɕi²¹ lie²¹ ma³⁵	ɕi²¹ lie²¹ je³⁵/ɕi²¹ lie²¹ ma³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0658	yang2011-xl	北部	小龙热	十六、动作、行为	16	658	猜	caix	caix	caix	tsʰai⁵⁵	tsʰai⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0659	yang2011-xl	北部	小龙热	十六、动作、行为	17	659	裁	ax xar/anx kax	ax xar/anx kax	ax xar/anx kax	a⁵⁵ ɕa²¹/an⁵⁵ kʰa⁵⁵	a⁵⁵ ɕa²¹/an⁵⁵ kʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0660	yang2011-xl	北部	小龙热	十六、动作、行为	18	660	踩	liex/zaf	liex/zaf	liex/zaf	lie⁵⁵/tsa³⁵	lie⁵⁵/tsa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0661	yang2011-xl	北部	小龙热	十六、动作、行为	19	661	藏(东西)	yer caof	yer caof	yer caof	je²¹ tsʰau³⁵	je²¹ tsʰau³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0662	yang2011-xl	北部	小龙热	十六、动作、行为	20	662	插(秧)	huuf lir seex	huuf lir seex	huuf lir seex	xɯ³⁵ li²¹ sə⁵⁵	xɯ³⁵ li²¹ sə⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0663	yang2011-xl	北部	小龙热	十六、动作、行为	21	663	拆(房子)	caox xif	caox xif	caox xif	tsʰau⁵⁵ ɕi³⁵	tsʰau⁵⁵ ɕi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0664	yang2011-xl	北部	小龙热	十六、动作、行为	22	664	尝	sif dax	sif dax	sif dax	sɿ³⁵ ta⁵⁵	sɿ³⁵ ta⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0665	yang2011-xl	北部	小龙热	十六、动作、行为	23	665	偿还	tox	tox	tox	tʰo⁵⁵	tʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0666	yang2011-xl	北部	小龙热	十六、动作、行为	24	666	唱	cangf	cangf	cangf	tsʰã³⁵	tsʰã³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0667	yang2011-xl	北部	小龙热	十六、动作、行为	25	667	沉	menf ax lor	menf ax lor	menf ax lor	men³⁵ a⁵⁵ lo²¹	men³⁵ a⁵⁵ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0668	yang2011-xl	北部	小龙热	十六、动作、行为	26	668	称(粮食)	liangr sir qiv	liangr sir qiv	liangr sir qiv	liã²¹ sɿ²¹ tɕʰi⁵³	liã²¹ sɿ²¹ tɕʰi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0669	yang2011-xl	北部	小龙热	十六、动作、行为	27	669	完成	jjix liox	jjix liox	jjix liox	dʑi⁵⁵ lio⁵⁵	dʑi⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0670	yang2011-xl	北部	小龙热	十六、动作、行为	28	670	盛(饭)	zir cux	zir cux	zir cux	tsɿ²¹ tsʰu⁵⁵	tsɿ²¹ tsʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0671	yang2011-xl	北部	小龙热	十六、动作、行为	29	671	吃	gaf	gaf	gaf	ka³⁵	ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0672	yang2011-xl	北部	小龙热	十六、动作、行为	30	672	舂	congx	congx	congx	tsʰuŋ⁵⁵	tsʰuŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0673	yang2011-xl	北部	小龙热	十六、动作、行为	31	673	出去	zuf lier	zuf lier	zuf lier	tsu³⁵ lie²¹	tsu³⁵ lie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0674	yang2011-xl	北部	小龙热	十六、动作、行为	32	674	出(太阳)	laor cir zuf	laor cir zuf	laor cir zuf	lau²¹ tsʰɿ²¹ tsu³⁵	lau²¹ tsʰɿ²¹ tsu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0675	yang2011-xl	北部	小龙热	十六、动作、行为	33	675	取出	ar mor zuf	ar mor zuf	ar mor zuf	a²¹ mo²¹ tsu³⁵	a²¹ mo²¹ tsu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0676	yang2011-xl	北部	小龙热	十六、动作、行为	34	676	锄	puf	puf	puf	pʰu³⁵	pʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0677	yang2011-xl	北部	小龙热	十六、动作、行为	35	677	穿(衣)	daf	daf	daf	ta³⁵	ta³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0678	yang2011-xl	北部	小龙热	十六、动作、行为	36	678	穿(鞋)	daf	daf	daf	ta³⁵	ta³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0679	yang2011-xl	北部	小龙热	十六、动作、行为	37	679	吹(喇叭)	lav bar mief	lav bar mief	lav bar mief	la⁵³ pa²¹ mie³⁵	la⁵³ pa²¹ mie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0680	yang2011-xl	北部	小龙热	十六、动作、行为	38	680	(消息)传开	lox dex bbor zzouf	lox dex bbor zzouf	lox dex bbor zzouf	lo⁵⁵ te⁵⁵ bo²¹ dzəu³⁵	lo⁵⁵ te⁵⁵ bo²¹ dzəu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0681	yang2011-xl	北部	小龙热	十六、动作、行为	39	681	刺	huuex	huuex	huuex	xɯe⁵⁵	xɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0682	yang2011-xl	北部	小龙热	十六、动作、行为	40	682	催	bbuf six	bbuf six	bbuf six	bu³⁵ sɿ⁵⁵	bu³⁵ sɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0683	yang2011-xl	北部	小龙热	十六、动作、行为	41	683	搓(绳)	ror	ror	ror	zo²¹	zo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0684	yang2011-xl	北部	小龙热	十六、动作、行为	42	684	答应	tif	tif	tif	tʰi³⁵	tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0685	yang2011-xl	北部	小龙热	十六、动作、行为	43	685	打(人)	har	har	har	xa²¹	xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0686	yang2011-xl	北部	小龙热	十六、动作、行为	44	686	打枪	congf har	congf har	congf har	tsʰuŋ³⁵ xa²¹	tsʰuŋ³⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0687	yang2011-xl	北部	小龙热	十六、动作、行为	45	687	打架	dax har	dax har	dax har	ta⁵⁵ xa²¹	ta⁵⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0688	yang2011-xl	北部	小龙热	十六、动作、行为	46	688	打柴	kar tuf/kar wox	kar tuf/kar wox	kar tuf/kar wox	kʰa²¹ tʰu³⁵/kʰa²¹ wo⁵⁵	kʰa²¹ tʰu³⁵/kʰa²¹ wo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0689	yang2011-xl	北部	小龙热	十六、动作、行为	47	689	打扮	roux kor per	roux kor per	roux kor per	zəu⁵⁵ kʰo²¹ pʰe²¹	zəu⁵⁵ kʰo²¹ pʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0690	yang2011-xl	北部	小龙热	十六、动作、行为	48	690	打喷嚏	peix qiaox har	peix qiaox har	peix qiaox har	pʰei⁵⁵ tɕʰiau⁵⁵ xa²¹	pʰei⁵⁵ tɕʰiau⁵⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0691	yang2011-xl	北部	小龙热	十六、动作、行为	49	691	打瞌睡	nyex bbiex har	nyex bbiex har	nyex bbiex har	ȵe⁵⁵ bie⁵⁵ xa²¹	ȵe⁵⁵ bie⁵⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0692	yang2011-xl	北部	小龙热	十六、动作、行为	50	692	打鼾	pur hanf har	pur hanf har	pur hanf har	pʰu²¹ xan³⁵ xa²¹	pʰu²¹ xan³⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0693	yang2011-xl	北部	小龙热	十六、动作、行为	51	693	打开	tongf (bbaox)	tongf (bbaox)	tongf (bbaox)	tʰuŋ³⁵ (bau⁵⁵)	tʰuŋ³⁵ (bau⁵⁵)			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0694	yang2011-xl	北部	小龙热	十六、动作、行为	52	694	打雷	muuef ongf har	muuef ongf har	muuef ongf har	mɯe³⁵ uŋ³⁵ xa²¹	mɯe³⁵ uŋ³⁵ xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0695	yang2011-xl	北部	小龙热	十六、动作、行为	53	695	代替	ax dax	ax dax	ax dax	a⁵⁵ ta⁵⁵	a⁵⁵ ta⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0696	yang2011-xl	北部	小龙热	十六、动作、行为	54	696	带(钱)	tongx angx ax dax	tongx angx ax dax	tongx angx ax dax	tʰuŋ⁵⁵ ã⁵⁵ a⁵⁵ ta⁵⁵	tʰuŋ⁵⁵ ã⁵⁵ a⁵⁵ ta⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0697	yang2011-xl	北部	小龙热	十六、动作、行为	55	697	带(孩子)	qenf dev kax	qenf dev kax	qenf dev kax	tɕʰen³⁵ te⁵³ kʰa⁵⁵	tɕʰen³⁵ te⁵³ kʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0698	yang2011-xl	北部	小龙热	十六、动作、行为	56	698	戴(帽子)	maof zix ddiex	maof zix ddiex	maof zix ddiex	mau³⁵ tsɿ⁵⁵ die⁵⁵	mau³⁵ tsɿ⁵⁵ die⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0699	yang2011-xl	北部	小龙热	十六、动作、行为	57	699	戴(手镯)	siv zaor ddiex liox	siv zaor ddiex liox	siv zaor ddiex liox	sɿ⁵³ tsau²¹ die⁵⁵ lio⁵⁵	sɿ⁵³ tsau²¹ die⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0700	yang2011-xl	北部	小龙热	十六、动作、行为	58	700	(墙)倒了	qangr tix kex liox	qangr tix kex liox	qangr tix kex liox	tɕʰã²¹ tʰi⁵⁵ kʰe⁵⁵ lio⁵⁵	tɕʰã²¹ tʰi⁵⁵ kʰe⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0701	yang2011-xl	北部	小龙热	十六、动作、行为	59	701	倒(过来)	songx tuf	songx tuf	songx tuf	suŋ⁵⁵ tʰu³⁵	suŋ⁵⁵ tʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0702	yang2011-xl	北部	小龙热	十六、动作、行为	60	702	到达	yex liox	yex liox	yex liox	je⁵⁵ lio⁵⁵	je⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0703	yang2011-xl	北部	小龙热	十六、动作、行为	61	703	得到	tir liox	tir liox	tir liox	tʰi²¹ lio⁵⁵	tʰi²¹ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0704	yang2011-xl	北部	小龙热	十六、动作、行为	62	704	等待	tir bbor	tir bbor	tir bbor	tʰi²¹ bo²¹	tʰi²¹ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0705	yang2011-xl	北部	小龙热	十六、动作、行为	63	705	低(头)	kof cox gguuf	kof cox gguuf	kof cox gguuf	kʰo³⁵ tsʰo⁵⁵ gɯ³⁵	kʰo³⁵ tsʰo⁵⁵ gɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0706	yang2011-xl	北部	小龙热	十六、动作、行为	64	706	点(火)	mix tif	mix tif	mix tif	mi⁵⁵ tʰi³⁵	mi⁵⁵ tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0707	yang2011-xl	北部	小龙热	十六、动作、行为	65	707	燃烧	mix lof/mix dax	mix lof/mix dax	mix lof/mix dax	mi⁵⁵ lo³⁵/mi⁵⁵ ta⁵⁵	mi⁵⁵ lo³⁵/mi⁵⁵ ta⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0708	yang2011-xl	北部	小龙热	十六、动作、行为	66	708	垫	mir	mir	mir	mi²¹	mi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0709	yang2011-xl	北部	小龙热	十六、动作、行为	67	709	凋谢	kax puux biev lior	kax puux biev lior	kax puux biev lior	kʰa⁵⁵ pʰɯ⁵⁵ pie⁵³ lio²¹	kʰa⁵⁵ pʰɯ⁵⁵ pie⁵³ lio²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0710	yang2011-xl	北部	小龙热	十六、动作、行为	68	710	掉(下井去)	cer mur biex lor	cer mur biex lor	cer mur biex lor	tsʰe²¹ mu²¹ pie⁵⁵ lo²¹	tsʰe²¹ mu²¹ pie⁵⁵ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0711	yang2011-xl	北部	小龙热	十六、动作、行为	69	711	跌倒	tix kuuex	tix kuuex	tix kuuex	tʰi⁵⁵ kʰɯe⁵⁵	tʰi⁵⁵ kʰɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0712	yang2011-xl	北部	小龙热	十六、动作、行为	70	712	(蚊子)叮	pif gaf gaf	pif gaf gaf	pif gaf gaf	pʰi³⁵ ka³⁵ ka³⁵	pʰi³⁵ ka³⁵ ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0713	yang2011-xl	北部	小龙热	十六、动作、行为	71	713	丢失	liex lor	liex lor	liex lor	lie⁵⁵ lo²¹	lie⁵⁵ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0714	yang2011-xl	北部	小龙热	十六、动作、行为	72	714	懂	haox rir	haox rir	haox rir	xau⁵⁵ zɿ²¹	xau⁵⁵ zɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0715	yang2011-xl	北部	小龙热	十六、动作、行为	73	715	(地)冻	raox lenf	raox lenf	raox lenf	zau⁵⁵ len³⁵	zau⁵⁵ len³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0716	yang2011-xl	北部	小龙热	十六、动作、行为	74	716	动	buf longf	buf longf	buf longf	pu³⁵ luŋ³⁵	pu³⁵ luŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0717	yang2011-xl	北部	小龙热	十六、动作、行为	75	717	使动	buf lunf	buf lunf	buf lunf	pu³⁵ lun³⁵	pu³⁵ lun³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0718	yang2011-xl	北部	小龙热	十六、动作、行为	76	718	渡(河)	cer hxaf	cer hxaf	cer hxaf	tsʰe²¹ ɣa³⁵	tsʰe²¹ ɣa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0719	yang2011-xl	北部	小龙热	十六、动作、行为	77	719	(棍子)断	kar zuf kor lior	kar zuf kor lior	kar zuf kor lior	kʰa²¹ tsu³⁵ kʰo²¹ lio²¹	kʰa²¹ tsu³⁵ kʰo²¹ lio²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0720	yang2011-xl	北部	小龙热	十六、动作、行为	78	720	蹲	gux dur	gux dur	gux dur	ku⁵⁵ tu²¹	ku⁵⁵ tu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0721	yang2011-xl	北部	小龙热	十六、动作、行为	79	721	躲藏	yex bbor	yex bbor	yex bbor	je⁵⁵ bo²¹	je⁵⁵ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0722	yang2011-xl	北部	小龙热	十六、动作、行为	80	722	饿	hxav	hxav	hxav	ɣa⁵³	ɣa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0723	yang2011-xl	北部	小龙热	十六、动作、行为	81	723	发生	sar zuf	sar zuf	sar zuf	sa²¹ tsu³⁵	sa²¹ tsu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0724	yang2011-xl	北部	小龙热	十六、动作、行为	82	724	反对	huanx duif	huanx duif	huanx duif	xuan⁵⁵ tui³⁵	xuan⁵⁵ tui³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0725	yang2011-xl	北部	小龙热	十六、动作、行为	83	725	反刍	songv bov	songv bov	songv bov	suŋ⁵³ po⁵³	suŋ⁵³ po⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0726	yang2011-xl	北部	小龙热	十六、动作、行为	84	726	放屁	ser qif	ser qif	ser qif	se²¹ tɕʰi³⁵	se²¹ tɕʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0727	yang2011-xl	北部	小龙热	十六、动作、行为	85	727	纺(纱)	cax zzar	cax zzar	cax zzar	tsʰa⁵⁵ dza²¹	tsʰa⁵⁵ dza²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0728	yang2011-xl	北部	小龙热	十六、动作、行为	86	728	飞	rax	rax	rax	za⁵⁵	za⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0729	yang2011-xl	北部	小龙热	十六、动作、行为	87	729	分(粮食)	pir	pir	pir	pʰi²¹	pʰi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0730	yang2011-xl	北部	小龙热	十六、动作、行为	88	730	使分开	dax pir lior	dax pir lior	dax pir lior	ta⁵⁵ pʰi²¹ lio²¹	ta⁵⁵ pʰi²¹ lio²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0731	yang2011-xl	北部	小龙热	十六、动作、行为	89	731	缝	lar	lar	lar	la²¹	la²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0732	yang2011-xl	北部	小龙热	十六、动作、行为	90	732	疯	dianx	dianx	dianx	tian⁵⁵	tian⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0733	yang2011-xl	北部	小龙热	十六、动作、行为	91	733	孵	puuer	puuer	puuer	pʰɯe²¹	pʰɯe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0734	yang2011-xl	北部	小龙热	十六、动作、行为	92	734	扶	zax bbor	zax bbor	zax bbor	tsa⁵⁵ bo²¹	tsa⁵⁵ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0735	yang2011-xl	北部	小龙热	十六、动作、行为	93	735	腐烂	longx xer	longx xer	longx xer	luŋ⁵⁵ ɕe²¹	luŋ⁵⁵ ɕe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0736	yang2011-xl	北部	小龙热	十六、动作、行为	94	736	盖(被子)	xinx langx dur	xinx langx dur	xinx langx dur	ɕin⁵⁵ lã⁵⁵ tu²¹	ɕin⁵⁵ lã⁵⁵ tu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0737	yang2011-xl	北部	小龙热	十六、动作、行为	95	737	盖(房子)	cov ddur	cov ddur	cov ddur	tsʰo⁵³ du²¹	tsʰo⁵³ du²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0738	yang2011-xl	北部	小龙热	十六、动作、行为	96	738	赶(牛)	jex	jex	jex	tɕe⁵⁵	tɕe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0739	yang2011-xl	北部	小龙热	十六、动作、行为	97	739	告诉	gox zzef	gox zzef	gox zzef	ko⁵⁵ dze³⁵	ko⁵⁵ dze³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0740	yang2011-xl	北部	小龙热	十六、动作、行为	98	740	割(草)	(xir) ngx[未判定:成音节ngx]	(xir) ngx	(xir) ngx	(ɕi²¹) ŋ⁵⁵	(ɕi²¹) ŋ⁵⁵		未判定:成音节ngx	withheld	back-converted; original IPA not independently verified
+yang2011-xl-0741	yang2011-xl	北部	小龙热	十六、动作、行为	99	741	给	lief	lief	lief	lie³⁵	lie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0742	yang2011-xl	北部	小龙热	十六、动作、行为	100	742	跟(在后面)	sour laof ax jjev	sour laof ax jjev	sour laof ax jjev	səu²¹ lau³⁵ a⁵⁵ dʑe⁵³	səu²¹ lau³⁵ a⁵⁵ dʑe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0743	yang2011-xl	北部	小龙热	十六、动作、行为	101	743	估计	guv jjir	guv jjir	guv jjir	ku⁵³ dʑi²¹	ku⁵³ dʑi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0744	yang2011-xl	北部	小龙热	十六、动作、行为	102	744	刮(风)	rouf sux	rouf sux	rouf sux	zəu³⁵ su⁵⁵	zəu³⁵ su⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0745	yang2011-xl	北部	小龙热	十六、动作、行为	103	745	挂(在墙上)	kuuf kuuf	kuuf kuuf	kuuf kuuf	kʰɯ³⁵ kʰɯ³⁵	kʰɯ³⁵ kʰɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0746	yang2011-xl	北部	小龙热	十六、动作、行为	104	746	关(门)	xef	xef	xef	ɕe³⁵	ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0747	yang2011-xl	北部	小龙热	十六、动作、行为	105	747	跪	kuuv	kuuv	kuuv	kʰɯ⁵³	kʰɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0748	yang2011-xl	北部	小龙热	十六、动作、行为	106	748	过(桥)	ar/lax kax	ar/lax kax	ar/lax kax	a²¹/la⁵⁵ kʰa⁵⁵	a²¹/la⁵⁵ kʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0749	yang2011-xl	北部	小龙热	十六、动作、行为	107	749	害怕	goux	goux	goux	kəu⁵⁵	kəu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0750	yang2011-xl	北部	小龙热	十六、动作、行为	108	750	含(一口水)	mof	mof	mof	mo³⁵	mo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0751	yang2011-xl	北部	小龙热	十六、动作、行为	109	751	喊叫	jer/mof huf	jer/mof huf	jer/mof huf	tɕe²¹/mo³⁵ xu³⁵	tɕe²¹/mo³⁵ xu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0752	yang2011-xl	北部	小龙热	十六、动作、行为	110	752	喝	(cer) hux	(cer) hux	(cer) hux	(tsʰe²¹) xu⁵⁵	(tsʰe²¹) xu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0753	yang2011-xl	北部	小龙热	十六、动作、行为	111	753	恨	henf	henf	henf	xen³⁵	xen³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0754	yang2011-xl	北部	小龙热	十六、动作、行为	112	754	划(船)	biv tar	biv tar	biv tar	pi⁵³ tʰa²¹	pi⁵³ tʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0755	yang2011-xl	北部	小龙热	十六、动作、行为	113	755	还(账)	tox	tox	tox	tʰo⁵⁵	tʰo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0756	yang2011-xl	北部	小龙热	十六、动作、行为	114	756	换	qov/af lif	qov/af lif	qov/af lif	tɕʰo⁵³/a³⁵ li³⁵	tɕʰo⁵³/a³⁵ li³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0757	yang2011-xl	北部	小龙热	十六、动作、行为	115	757	回答	tif	tif	tif	tʰi³⁵	tʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0758	yang2011-xl	北部	小龙热	十六、动作、行为	116	758	挥动	buf longf	buf longf	buf longf	pu³⁵ luŋ³⁵	pu³⁵ luŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0759	yang2011-xl	北部	小龙热	十六、动作、行为	117	759	系(腰带)	pur	pur	pur	pʰu²¹	pʰu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0760	yang2011-xl	北部	小龙热	十六、动作、行为	118	760	夹(菜)	angx ggar	angx ggar	angx ggar	ã⁵⁵ ga²¹	ã⁵⁵ ga²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0761	yang2011-xl	北部	小龙热	十六、动作、行为	119	761	嫁(女儿)	bbiouf cox zzux	bbiouf cox zzux	bbiouf cox zzux	biəu³⁵ tsʰo⁵⁵ dzu⁵⁵	biəu³⁵ tsʰo⁵⁵ dzu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0762	yang2011-xl	北部	小龙热	十六、动作、行为	120	762	捡	tux	tux	tux	tʰu⁵⁵	tʰu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0763	yang2011-xl	北部	小龙热	十六、动作、行为	121	763	剪	angx kax	angx kax	angx kax	ã⁵⁵ kʰa⁵⁵	ã⁵⁵ kʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0764	yang2011-xl	北部	小龙热	十六、动作、行为	122	764	教	af hxuuf	af hxuuf	af hxuuf	a³⁵ ɣɯ³⁵	a³⁵ ɣɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0765	yang2011-xl	北部	小龙热	十六、动作、行为	123	765	嚼	qer	qer	qer	tɕʰe²¹	tɕʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0766	yang2011-xl	北部	小龙热	十六、动作、行为	124	766	(公鸡)叫	rongf	rongf	rongf	zuŋ³⁵	zuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0767	yang2011-xl	北部	小龙热	十六、动作、行为	125	767	(母鸡)叫	mof hongf	mof hongf	mof hongf	mo³⁵ xuŋ³⁵	mo³⁵ xuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0768	yang2011-xl	北部	小龙热	十六、动作、行为	126	768	叫(名字)	jjer	jjer	jjer	dʑe²¹	dʑe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0769	yang2011-xl	北部	小龙热	十六、动作、行为	127	769	交换	dav qianv	dav qianv	dav qianv	ta⁵³ tɕʰian⁵³	ta⁵³ tɕʰian⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0770	yang2011-xl	北部	小龙热	十六、动作、行为	128	770	交给	gox lief	gox lief	gox lief	ko⁵⁵ lie³⁵	ko⁵⁵ lie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0771	yang2011-xl	北部	小龙热	十六、动作、行为	129	771	揭(盖子)	jjer	jjer	jjer	dʑe²¹	dʑe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0772	yang2011-xl	北部	小龙热	十六、动作、行为	130	772	结(果子)	jjer	jjer	jjer	dʑe²¹	dʑe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0773	yang2011-xl	北部	小龙热	十六、动作、行为	131	773	结婚	zox hxar	zox hxar	zox hxar	tso⁵⁵ ɣa²¹	tso⁵⁵ ɣa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0774	yang2011-xl	北部	小龙热	十六、动作、行为	132	774	解(疙瘩)	huuf	huuf	huuf	xɯ³⁵	xɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0775	yang2011-xl	北部	小龙热	十六、动作、行为	133	775	借(钱)	tangr congf	tangr congf	tangr congf	tʰã²¹ tsʰuŋ³⁵	tʰã²¹ tsʰuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0776	yang2011-xl	北部	小龙热	十六、动作、行为	134	776	救	jiouf	jiouf	jiouf	tɕiəu³⁵	tɕiəu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0777	yang2011-xl	北部	小龙热	十六、动作、行为	135	777	锯	kuuf	kuuf	kuuf	kʰɯ³⁵	kʰɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0778	yang2011-xl	北部	小龙热	十六、动作、行为	136	778	举(手)	zif zif	zif zif	zif zif	tsɿ³⁵ tsɿ³⁵	tsɿ³⁵ tsɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0779	yang2011-xl	北部	小龙热	十六、动作、行为	137	779	开(门)	tongf	tongf	tongf	tʰuŋ³⁵	tʰuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0780	yang2011-xl	北部	小龙热	十六、动作、行为	138	780	(水)开(了)	puuex liox	puuex liox	puuex liox	pʰɯe⁵⁵ lio⁵⁵	pʰɯe⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0781	yang2011-xl	北部	小龙热	十六、动作、行为	139	781	(花)开(了)	puux liox	puux liox	puux liox	pʰɯ⁵⁵ lio⁵⁵	pʰɯ⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0782	yang2011-xl	北部	小龙热	十六、动作、行为	140	782	砍(树)	tav	tav	tav	tʰa⁵³	tʰa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0783	yang2011-xl	北部	小龙热	十六、动作、行为	141	783	看	bav	bav	bav	pa⁵³	pa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0784	yang2011-xl	北部	小龙热	十六、动作、行为	142	784	看见	yir liox	yir liox	yir liox	ji²¹ lio⁵⁵	ji²¹ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0785	yang2011-xl	北部	小龙热	十六、动作、行为	143	785	扛	buuex	buuex	buuex	pɯe⁵⁵	pɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0786	yang2011-xl	北部	小龙热	十六、动作、行为	144	786	烤(火)	mix tuv wur	mix tuv wur	mix tuv wur	mi⁵⁵ tʰu⁵³ wu²¹	mi⁵⁵ tʰu⁵³ wu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0787	yang2011-xl	北部	小龙热	十六、动作、行为	145	787	咳嗽	nongx ror	nongx ror	nongx ror	nuŋ⁵⁵ zo²¹	nuŋ⁵⁵ zo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0788	yang2011-xl	北部	小龙热	十六、动作、行为	146	788	刻	diaox/gux zux	diaox/gux zux	diaox/gux zux	tiau⁵⁵/ku⁵⁵ tsu⁵⁵	tiau⁵⁵/ku⁵⁵ tsu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0789	yang2011-xl	北部	小龙热	十六、动作、行为	147	789	肯	cef	cef	cef	tsʰe³⁵	tsʰe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0790	yang2011-xl	北部	小龙热	十六、动作、行为	148	790	哭	jjif	jjif	jjif	dʑi³⁵	dʑi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0791	yang2011-xl	北部	小龙热	十六、动作、行为	149	791	跨	af zaf	af zaf	af zaf	a³⁵ tsa³⁵	a³⁵ tsa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0792	yang2011-xl	北部	小龙热	十六、动作、行为	150	792	落(下)	biex ddiour	biex ddiour	biex ddiour	pie⁵⁵ diəu²¹	pie⁵⁵ diəu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0793	yang2011-xl	北部	小龙热	十六、动作、行为	151	793	来	enr qef	enr qef	enr qef	en²¹ tɕʰe³⁵	en²¹ tɕʰe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0794	yang2011-xl	北部	小龙热	十六、动作、行为	152	794	淋	kax ddiev	kax ddiev	kax ddiev	kʰa⁵⁵ die⁵³	kʰa⁵⁵ die⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0795	yang2011-xl	北部	小龙热	十六、动作、行为	153	795	(水)流	dor	dor	dor	to²¹	to²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0796	yang2011-xl	北部	小龙热	十六、动作、行为	154	796	(太阳)落	bbiev	bbiev	bbiev	bie⁵³	bie⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0797	yang2011-xl	北部	小龙热	十六、动作、行为	155	797	骂	lor	lor	lor	lo²¹	lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0798	yang2011-xl	北部	小龙热	十六、动作、行为	156	798	梦	mur jir	mur jir	mur jir	mu²¹ tɕi²¹	mu²¹ tɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0799	yang2011-xl	北部	小龙热	十六、动作、行为	157	799	埋	bongv	bongv	bongv	puŋ⁵³	puŋ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0800	yang2011-xl	北部	小龙热	十六、动作、行为	158	800	买	puux	puux	puux	pʰɯ⁵⁵	pʰɯ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0801	yang2011-xl	北部	小龙热	十六、动作、行为	159	801	卖	lur	lur	lur	lu²¹	lu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0802	yang2011-xl	北部	小龙热	十六、动作、行为	160	802	冒(烟)	zzuf	zzuf	zzuf	dzu³⁵	dzu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0803	yang2011-xl	北部	小龙热	十六、动作、行为	161	803	没有	taif	taif	taif	tʰai³⁵	tʰai³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0804	yang2011-xl	北部	小龙热	十六、动作、行为	162	804	摸	xix bbiex	xix bbiex	xix bbiex	ɕi⁵⁵ bie⁵⁵	ɕi⁵⁵ bie⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0805	yang2011-xl	北部	小龙热	十六、动作、行为	163	805	磨刀	tor tor pof	tor tor pof	tor tor pof	tʰo²¹ tʰo²¹ pʰo³⁵	tʰo²¹ tʰo²¹ pʰo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0806	yang2011-xl	北部	小龙热	十六、动作、行为	164	806	拿	zax	zax	zax	tsa⁵⁵	tsa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0807	yang2011-xl	北部	小龙热	十六、动作、行为	165	807	呕吐	pif	pif	pif	pʰi³⁵	pʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0808	yang2011-xl	北部	小龙热	十六、动作、行为	166	808	(虫子)爬	xix laf	xix laf	xix laf	ɕi⁵⁵ la³⁵	ɕi⁵⁵ la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0809	yang2011-xl	北部	小龙热	十六、动作、行为	167	809	爬(树)	gur	gur	gur	ku²¹	ku²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0810	yang2011-xl	北部	小龙热	十六、动作、行为	168	810	跑	huux car	huux car	huux car	xɯ⁵⁵ tsʰa²¹	xɯ⁵⁵ tsʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0811	yang2011-xl	北部	小龙热	十六、动作、行为	169	811	捧	pongv	pongv	pongv	pʰuŋ⁵³	pʰuŋ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0812	yang2011-xl	北部	小龙热	十六、动作、行为	170	812	劈(柴)	sar	sar	sar	sa²¹	sa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0813	yang2011-xl	北部	小龙热	十六、动作、行为	171	813	飘(在空中)	muuef gar raf	muuef gar raf	muuef gar raf	mɯe³⁵ ka²¹ za³⁵	mɯe³⁵ ka²¹ za³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0814	yang2011-xl	北部	小龙热	十六、动作、行为	172	814	泼(水)	tuf	tuf	tuf	tʰu³⁵	tʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0815	yang2011-xl	北部	小龙热	十六、动作、行为	173	815	打破(碗)	har liox	har liox	har liox	xa²¹ lio⁵⁵	xa²¹ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0816	yang2011-xl	北部	小龙热	十六、动作、行为	174	816	剖	haf	haf	haf	xa³⁵	xa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0817	yang2011-xl	北部	小龙热	十六、动作、行为	175	817	欺骗	piaof	piaof	piaof	pʰiau³⁵	pʰiau³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0818	yang2011-xl	北部	小龙热	十六、动作、行为	176	818	骑	(mav) jjiv	(mav) jjiv	(mav) jjiv	(ma⁵³) dʑi⁵³	(ma⁵³) dʑi⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0819	yang2011-xl	北部	小龙热	十六、动作、行为	177	819	起来	zuf xef	zuf xef	zuf xef	tsu³⁵ ɕe³⁵	tsu³⁵ ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0820	yang2011-xl	北部	小龙热	十六、动作、行为	178	820	使起	ngaf gof zzor zuf xef	ngaf gof zzor zuf xef	ngaf gof zzor zuf xef	ŋa³⁵ ko³⁵ dzo²¹ tsu³⁵ ɕe³⁵	ŋa³⁵ ko³⁵ dzo²¹ tsu³⁵ ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0821	yang2011-xl	北部	小龙热	十六、动作、行为	179	821	生气	pir weir huaf	pir weir huaf	pir weir huaf	pʰi²¹ wei²¹ xua³⁵	pʰi²¹ wei²¹ xua³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0822	yang2011-xl	北部	小龙热	十六、动作、行为	180	822	牵(牛)	wuf xix	wuf xix	wuf xix	wu³⁵ ɕi⁵⁵	wu³⁵ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0823	yang2011-xl	北部	小龙热	十六、动作、行为	181	823	抢	ax yir	ax yir	ax yir	a⁵⁵ ji²¹	a⁵⁵ ji²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0824	yang2011-xl	北部	小龙热	十六、动作、行为	182	824	敲	har	har	har	xa²¹	xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0825	yang2011-xl	北部	小龙热	十六、动作、行为	183	825	切(菜)	sox	sox	sox	so⁵⁵	so⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0826	yang2011-xl	北部	小龙热	十六、动作、行为	184	826	娶	(puuf) hxar	(puuf) hxar	(puuf) hxar	(pʰɯ³⁵) ɣa²¹	(pʰɯ³⁵) ɣa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0827	yang2011-xl	北部	小龙热	十六、动作、行为	185	827	去	zzaor	zzaor	zzaor	dzau²¹	dzau²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0828	yang2011-xl	北部	小龙热	十六、动作、行为	186	828	认(识)	renf	renf	renf	zen³⁵	zen³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0829	yang2011-xl	北部	小龙热	十六、动作、行为	187	829	撒(尿)	bbor	bbor	bbor	bo²¹	bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0830	yang2011-xl	北部	小龙热	十六、动作、行为	188	830	撒(种)	yif	yif	yif	ji³⁵	ji³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0831	yang2011-xl	北部	小龙热	十六、动作、行为	189	831	解开	huuf liox	huuf liox	huuf liox	xɯ³⁵ lio⁵⁵	xɯ³⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0832	yang2011-xl	北部	小龙热	十六、动作、行为	190	832	扫	hxuur	hxuur	hxuur	ɣɯ²¹	ɣɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0833	yang2011-xl	北部	小龙热	十六、动作、行为	191	833	杀(人)	bbuuf	bbuuf	bbuuf	bɯ³⁵	bɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0834	yang2011-xl	北部	小龙热	十六、动作、行为	192	834	杀(鸡)	bbuuf	bbuuf	bbuuf	bɯ³⁵	bɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0835	yang2011-xl	北部	小龙热	十六、动作、行为	193	835	烧(火)	mix lor	mix lor	mix lor	mi⁵⁵ lo²¹	mi⁵⁵ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0836	yang2011-xl	北部	小龙热	十六、动作、行为	194	836	射(箭)	janf sef	janf sef	janf sef	tɕan³⁵ se³⁵	tɕan³⁵ se³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0837	yang2011-xl	北部	小龙热	十六、动作、行为	195	837	伸(手)	(jjex) zif zif	(jjex) zif zif	(jjex) zif zif	(dʑe⁵⁵) tsɿ³⁵ tsɿ³⁵	(dʑe⁵⁵) tsɿ³⁵ tsɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0838	yang2011-xl	北部	小龙热	十六、动作、行为	196	838	生(锈)	xev zzur	xev zzur	xev zzur	ɕe⁵³ dzu²¹	ɕe⁵³ dzu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0839	yang2011-xl	北部	小龙热	十六、动作、行为	197	839	生(疮)	jjir	jjir	jjir	dʑi²¹	dʑi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0840	yang2011-xl	北部	小龙热	十六、动作、行为	198	840	生(孩子)	longx	longx	longx	luŋ⁵⁵	luŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0841	yang2011-xl	北部	小龙热	十六、动作、行为	199	841	是	souf	souf	souf	səu³⁵	səu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0842	yang2011-xl	北部	小龙热	十六、动作、行为	200	842	使(他做)	ngaf gof zzor rix	ngaf gof zzor rix	ngaf gof zzor rix	ŋa³⁵ ko³⁵ dzo²¹ zɿ⁵⁵	ŋa³⁵ ko³⁵ dzo²¹ zɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0843	yang2011-xl	北部	小龙热	十六、动作、行为	201	843	收缩	tur liox	tur liox	tur liox	tʰu²¹ lio⁵⁵	tʰu²¹ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0844	yang2011-xl	北部	小龙热	十六、动作、行为	202	844	梳	xir	xir	xir	ɕi²¹	ɕi²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0845	yang2011-xl	北部	小龙热	十六、动作、行为	203	845	输	sux	sux	sux	su⁵⁵	su⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0846	yang2011-xl	北部	小龙热	十六、动作、行为	204	846	(果子)熟	bbef liox	bbef liox	bbef liox	be³⁵ lio⁵⁵	be³⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0847	yang2011-xl	北部	小龙热	十六、动作、行为	205	847	数(数目)	huuv	huuv	huuv	xɯ⁵³	xɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0848	yang2011-xl	北部	小龙热	十六、动作、行为	206	848	闩(门)	suanx	suanx	suanx	suan⁵⁵	suan⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0849	yang2011-xl	北部	小龙热	十六、动作、行为	207	849	睡	nyef	nyef	nyef	ȵe³⁵	ȵe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0850	yang2011-xl	北部	小龙热	十六、动作、行为	208	850	(使)睡	ngaf nyef	ngaf nyef	ngaf nyef	ŋa³⁵ ȵe³⁵	ŋa³⁵ ȵe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0851	yang2011-xl	北部	小龙热	十六、动作、行为	209	851	说	lix	lix	lix	li⁵⁵	li⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0852	yang2011-xl	北部	小龙热	十六、动作、行为	210	852	撕	qix cax	qix cax	qix cax	tɕʰi⁵⁵ tsʰa⁵⁵	tɕʰi⁵⁵ tsʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0853	yang2011-xl	北部	小龙热	十六、动作、行为	211	853	死	sef	sef	sef	se³⁵	se³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0854	yang2011-xl	北部	小龙热	十六、动作、行为	212	854	锁(门)	suv	suv	suv	su⁵³	su⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0855	yang2011-xl	北部	小龙热	十六、动作、行为	213	855	塌	tix guuex	tix guuex	tix guuex	tʰi⁵⁵ kɯe⁵⁵	tʰi⁵⁵ kɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0856	yang2011-xl	北部	小龙热	十六、动作、行为	214	856	踏	zaf	zaf	zaf	tsa³⁵	tsa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0857	yang2011-xl	北部	小龙热	十六、动作、行为	215	857	抬	guuev	guuev	guuev	kɯe⁵³	kɯe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0858	yang2011-xl	北部	小龙热	十六、动作、行为	216	858	躺	nyef	nyef	nyef	ȵe³⁵	ȵe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0859	yang2011-xl	北部	小龙热	十六、动作、行为	217	859	逃跑	hxeef mor kuuv car	hxeef mor kuuv car	hxeef mor kuuv car	ɣə³⁵ mo²¹ kʰɯ⁵³ tsʰa²¹	ɣə³⁵ mo²¹ kʰɯ⁵³ tsʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0860	yang2011-xl	北部	小龙热	十六、动作、行为	218	860	讨(饭)	gof	gof	gof	ko³⁵	ko³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0861	yang2011-xl	北部	小龙热	十六、动作、行为	219	861	踢	(lox) qer	(lox) qer	(lox) qer	(lo⁵⁵) tɕʰe²¹	(lo⁵⁵) tɕʰe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0862	yang2011-xl	北部	小龙热	十六、动作、行为	220	862	舔	laf	laf	laf	la³⁵	la³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0863	yang2011-xl	北部	小龙热	十六、动作、行为	221	863	挑(担)	kuuex	kuuex	kuuex	kʰɯe⁵⁵	kʰɯe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0864	yang2011-xl	北部	小龙热	十六、动作、行为	222	864	跳	tiaor	tiaor	tiaor	tʰiau²¹	tʰiau²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0865	yang2011-xl	北部	小龙热	十六、动作、行为	223	865	听	rur	rur	rur	zu²¹	zu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0866	yang2011-xl	北部	小龙热	十六、动作、行为	224	866	停止	juuf ongx tongr→jiuf ongx tongr	juuf ongx tongr	jiuf ongx tongr	tɕɯ³⁵ uŋ⁵⁵ tʰuŋ²¹	tɕiu³⁵ uŋ⁵⁵ tʰuŋ²¹	yes		withheld	back-converted; original IPA not independently verified
+yang2011-xl-0867	yang2011-xl	北部	小龙热	十六、动作、行为	225	867	吞	ref	ref	ref	ze³⁵	ze³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0868	yang2011-xl	北部	小龙热	十六、动作、行为	226	868	偷	hxouf	hxouf	hxouf	ɣəu³⁵	ɣəu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0869	yang2011-xl	北部	小龙热	十六、动作、行为	227	869	吐(痰)	pif	pif	pif	pʰi³⁵	pʰi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0870	yang2011-xl	北部	小龙热	十六、动作、行为	228	870	推	xox	xox	xox	ɕo⁵⁵	ɕo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0871	yang2011-xl	北部	小龙热	十六、动作、行为	229	871	脱(衣)	(xix bbar) huur	(xix bbar) huur	(xix bbar) huur	(ɕi⁵⁵ ba²¹) xɯ²¹	(ɕi⁵⁵ ba²¹) xɯ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0872	yang2011-xl	北部	小龙热	十六、动作、行为	230	872	(头发)脱落	bbiev	bbiev	bbiev	bie⁵³	bie⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0873	yang2011-xl	北部	小龙热	十六、动作、行为	231	873	挖	gav/ddir	gav/ddir	gav/ddir	ka⁵³/di²¹	ka⁵³/di²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0874	yang2011-xl	北部	小龙热	十六、动作、行为	232	874	弄弯	ngaf gox wanx bbor	ngaf gox wanx bbor	ngaf gox wanx bbor	ŋa³⁵ ko⁵⁵ wan⁵⁵ bo²¹	ŋa³⁵ ko⁵⁵ wan⁵⁵ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0875	yang2011-xl	北部	小龙热	十六、动作、行为	233	875	完	taof	taof	taof	tʰau³⁵	tʰau³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0876	yang2011-xl	北部	小龙热	十六、动作、行为	234	876	玩耍	ggour cif	ggour cif	ggour cif	gəu²¹ tsʰɿ³⁵	gəu²¹ tsʰɿ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0877	yang2011-xl	北部	小龙热	十六、动作、行为	235	877	忘记	hax taof/xix mar liox	hax taof/xix mar liox	hax taof/xix mar liox	xa⁵⁵ tʰau³⁵/ɕi⁵⁵ ma²¹ lio⁵⁵	xa⁵⁵ tʰau³⁵/ɕi⁵⁵ ma²¹ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0878	yang2011-xl	北部	小龙热	十六、动作、行为	236	878	喂(奶)	hxav	hxav	hxav	ɣa⁵³	ɣa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0879	yang2011-xl	北部	小龙热	十六、动作、行为	237	879	闻(嗅)	langr	langr	langr	lã²¹	lã²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0880	yang2011-xl	北部	小龙热	十六、动作、行为	238	880	问	siv hxour	siv hxour	siv hxour	sɿ⁵³ ɣəu²¹	sɿ⁵³ ɣəu²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0881	yang2011-xl	北部	小龙热	十六、动作、行为	239	881	握(笔)	zav	zav	zav	tsa⁵³	tsa⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0882	yang2011-xl	北部	小龙热	十六、动作、行为	240	882	诬赖	yanx wangx	yanx wangx	yanx wangx	jan⁵⁵ wã⁵⁵	jan⁵⁵ wã⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0883	yang2011-xl	北部	小龙热	十六、动作、行为	241	883	吸(气)	hxar	hxar	hxar	ɣa²¹	ɣa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0884	yang2011-xl	北部	小龙热	十六、动作、行为	242	884	(把火)熄灭	mix bbongr bbor	mix bbongr bbor	mix bbongr bbor	mi⁵⁵ buŋ²¹ bo²¹	mi⁵⁵ buŋ²¹ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0885	yang2011-xl	北部	小龙热	十六、动作、行为	243	885	洗(衣)	zzaf	zzaf	zzaf	dza³⁵	dza³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0886	yang2011-xl	北部	小龙热	十六、动作、行为	244	886	洗澡	cer zzar	cer zzar	cer zzar	tsʰe²¹ dza²¹	tsʰe²¹ dza²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0887	yang2011-xl	北部	小龙热	十六、动作、行为	245	887	洗(脸)	wox	wox	wox	wo⁵⁵	wo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0888	yang2011-xl	北部	小龙热	十六、动作、行为	246	888	喜欢	huanx xix	huanx xix	huanx xix	xuan⁵⁵ ɕi⁵⁵	xuan⁵⁵ ɕi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0889	yang2011-xl	北部	小龙热	十六、动作、行为	247	889	下(蛋)	ax liex bbor	ax liex bbor	ax liex bbor	a⁵⁵ lie⁵⁵ bo²¹	a⁵⁵ lie⁵⁵ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0890	yang2011-xl	北部	小龙热	十六、动作、行为	248	890	下(雨)	muuef zzeer	muuef zzeer	muuef zzeer	mɯe³⁵ dzə²¹	mɯe³⁵ dzə²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0891	yang2011-xl	北部	小龙热	十六、动作、行为	249	891	想	dief	dief	dief	tie³⁵	tie³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0892	yang2011-xl	北部	小龙热	十六、动作、行为	250	892	消失	qangf dox tof	qangf dox tof	qangf dox tof	tɕʰã³⁵ to⁵⁵ tʰo³⁵	tɕʰã³⁵ to⁵⁵ tʰo³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0893	yang2011-xl	北部	小龙热	十六、动作、行为	251	893	削	xev	xev	xev	ɕe⁵³	ɕe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0894	yang2011-xl	北部	小龙热	十六、动作、行为	252	894	笑	nyev	nyev	nyev	ȵe⁵³	ȵe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0895	yang2011-xl	北部	小龙热	十六、动作、行为	253	895	写	hxaf	hxaf	hxaf	ɣa³⁵	ɣa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0896	yang2011-xl	北部	小龙热	十六、动作、行为	254	896	撵	xif	xif	xif	ɕi³⁵	ɕi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0897	yang2011-xl	北部	小龙热	十六、动作、行为	255	897	醒	nyef xif	nyef xif	nyef xif	ȵe³⁵ ɕi³⁵	ȵe³⁵ ɕi³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0898	yang2011-xl	北部	小龙热	十六、动作、行为	256	898	休息	huux bbor	huux bbor	huux bbor	xɯ⁵⁵ bo²¹	xɯ⁵⁵ bo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0899	yang2011-xl	北部	小龙热	十六、动作、行为	257	899	修(鞋)	puf	puf	puf	pʰu³⁵	pʰu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0900	yang2011-xl	北部	小龙热	十六、动作、行为	258	900	绣(花)	xuur→xiur	xuur	xiur	ɕɯ²¹	ɕiu²¹	yes		withheld	back-converted; original IPA not independently verified
+yang2011-xl-0901	yang2011-xl	北部	小龙热	十六、动作、行为	259	901	学	af hxuuv	af hxuuv	af hxuuv	a³⁵ ɣɯ⁵³	a³⁵ ɣɯ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0902	yang2011-xl	北部	小龙热	十六、动作、行为	260	902	熏	kef kar	kef kar	kef kar	kʰe³⁵ kʰa²¹	kʰe³⁵ kʰa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0903	yang2011-xl	北部	小龙热	十六、动作、行为	261	903	寻找	nyix	nyix	nyix	ȵi⁵⁵	ȵi⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0904	yang2011-xl	北部	小龙热	十六、动作、行为	262	904	压	yaf	yaf	yaf	ja³⁵	ja³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0905	yang2011-xl	北部	小龙热	十六、动作、行为	263	905	养(鸡)	longx	longx	longx	luŋ⁵⁵	luŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0906	yang2011-xl	北部	小龙热	十六、动作、行为	264	906	咬	gaf	gaf	gaf	ka³⁵	ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0907	yang2011-xl	北部	小龙热	十六、动作、行为	265	907	要	div	div	div	ti⁵³	ti⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0908	yang2011-xl	北部	小龙热	十六、动作、行为	266	908	赢	yinr	yinr	yinr	jin²¹	jin²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0909	yang2011-xl	北部	小龙热	十六、动作、行为	267	909	应该	yinf gaix	yinf gaix	yinf gaix	jin³⁵ kai⁵⁵	jin³⁵ kai⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0910	yang2011-xl	北部	小龙热	十六、动作、行为	268	910	游泳	(cer quur) cer zax→(cer qiur) cer zax	(cer quur) cer zax	(cer qiur) cer zax	(tsʰe²¹ tɕʰɯ²¹) tsʰe²¹ tsa⁵⁵	(tsʰe²¹ tɕʰiu²¹) tsʰe²¹ tsa⁵⁵	yes		withheld	back-converted; original IPA not independently verified
+yang2011-xl-0911	yang2011-xl	北部	小龙热	十六、动作、行为	269	911	(碗里)有(水)	xef	xef	xef	ɕe³⁵	ɕe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0912	yang2011-xl	北部	小龙热	十六、动作、行为	270	912	遇见	ax ongx	ax ongx	ax ongx	a⁵⁵ uŋ⁵⁵	a⁵⁵ uŋ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0913	yang2011-xl	北部	小龙热	十六、动作、行为	271	913	允许	ceex liox	ceex liox	ceex liox	tsʰə⁵⁵ lio⁵⁵	tsʰə⁵⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0914	yang2011-xl	北部	小龙热	十六、动作、行为	272	914	愿意	ceef	ceef	ceef	tsʰə³⁵	tsʰə³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0915	yang2011-xl	北部	小龙热	十六、动作、行为	273	915	栽(树)	piv/sex	piv/sex	piv/sex	pʰi⁵³/se⁵⁵	pʰi⁵³/se⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0916	yang2011-xl	北部	小龙热	十六、动作、行为	274	916	在	maox lax	maox lax	maox lax	mau⁵⁵ la⁵⁵	mau⁵⁵ la⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0917	yang2011-xl	北部	小龙热	十六、动作、行为	275	917	扎(刺)	sur ggor	sur ggor	sur ggor	su²¹ go²¹	su²¹ go²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0918	yang2011-xl	北部	小龙热	十六、动作、行为	276	918	眨(眼)	angx ggar	angx ggar	angx ggar	ã⁵⁵ ga²¹	ã⁵⁵ ga²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0919	yang2011-xl	北部	小龙热	十六、动作、行为	277	919	榨(油)	har	har	har	xa²¹	xa²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0920	yang2011-xl	北部	小龙热	十六、动作、行为	278	920	摘(花)	tef	tef	tef	tʰe³⁵	tʰe³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0921	yang2011-xl	北部	小龙热	十六、动作、行为	279	921	站	zux	zux	zux	tsu⁵⁵	tsu⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0922	yang2011-xl	北部	小龙热	十六、动作、行为	280	922	张(嘴)	tongf	tongf	tongf	tʰuŋ³⁵	tʰuŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0923	yang2011-xl	北部	小龙热	十六、动作、行为	281	923	长(大)	ongf	ongf	ongf	uŋ³⁵	uŋ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0924	yang2011-xl	北部	小龙热	十六、动作、行为	282	924	找到	tir lox	tir lox	tir lox	tʰi²¹ lo⁵⁵	tʰi²¹ lo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0925	yang2011-xl	北部	小龙热	十六、动作、行为	283	925	睁开(眼睛)	tongf liox	tongf liox	tongf liox	tʰuŋ³⁵ lio⁵⁵	tʰuŋ³⁵ lio⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0926	yang2011-xl	北部	小龙热	十六、动作、行为	284	926	蒸	tongv	tongv	tongv	tʰuŋ⁵³	tʰuŋ⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0927	yang2011-xl	北部	小龙热	十六、动作、行为	285	927	知道	haox rir	haox rir	haox rir	xau⁵⁵ zɿ²¹	xau⁵⁵ zɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0928	yang2011-xl	北部	小龙热	十六、动作、行为	286	928	织	suv	suv	suv	su⁵³	su⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0929	yang2011-xl	北部	小龙热	十六、动作、行为	287	929	种(麦子)	paf	paf	paf	pʰa³⁵	pʰa³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0930	yang2011-xl	北部	小龙热	十六、动作、行为	288	930	拄(拐棍)	cir	cir	cir	tsʰɿ²¹	tsʰɿ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0931	yang2011-xl	北部	小龙热	十六、动作、行为	289	931	煮	laof	laof	laof	lau³⁵	lau³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0932	yang2011-xl	北部	小龙热	十六、动作、行为	290	932	抓	nyuuv→nyiuv	nyuuv	nyiuv	ȵɯ⁵³	ȵiu⁵³	yes		withheld	back-converted; original IPA not independently verified
+yang2011-xl-0933	yang2011-xl	北部	小龙热	十六、动作、行为	291	933	转动	yer lor	yer lor	yer lor	je²¹ lo²¹	je²¹ lo²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0934	yang2011-xl	北部	小龙热	十六、动作、行为	292	934	追	jev	jev	jev	tɕe⁵³	tɕe⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0935	yang2011-xl	北部	小龙热	十六、动作、行为	293	935	啄	gax	gax	gax	ka⁵⁵	ka⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0936	yang2011-xl	北部	小龙热	十六、动作、行为	294	936	走	hxuuf	hxuuf	hxuuf	ɣɯ³⁵	ɣɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0937	yang2011-xl	北部	小龙热	十六、动作、行为	295	937	醉	jjer	jjer	jjer	dʑe²¹	dʑe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0938	yang2011-xl	北部	小龙热	十六、动作、行为	296	938	坐	ongr	ongr	ongr	uŋ²¹	uŋ²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0939	yang2011-xl	北部	小龙热	十六、动作、行为	297	939	做	rix	rix	rix	zɿ⁵⁵	zɿ⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0940	yang2011-xl	北部	小龙热	十七、虚词	1	940	马上(走)	genx daov	genx daov	genx daov	ken⁵⁵ tau⁵³	ken⁵⁵ tau⁵³			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0941	yang2011-xl	北部	小龙热	十七、虚词	2	941	(你)先(走)	bbier/nyif daf bbier	bbier/nyif daf bbier	bbier/nyif daf bbier	bie²¹/ȵi³⁵ ta³⁵ bie²¹	bie²¹/ȵi³⁵ ta³⁵ bie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0942	yang2011-xl	北部	小龙热	十七、虚词	3	942	(他)常常(来)	gof qix ddux ddor hxouf lax	gof qix ddux ddor hxouf lax	gof qix ddux ddor hxouf lax	ko³⁵ tɕʰi⁵⁵ du⁵⁵ do²¹ ɣəu³⁵ la⁵⁵	ko³⁵ tɕʰi⁵⁵ du⁵⁵ do²¹ ɣəu³⁵ la⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0943	yang2011-xl	北部	小龙热	十七、虚词	4	943	慢慢(说)	laif huanr	laif huanr	laif huanr	lai³⁵ xuan²¹	lai³⁵ xuan²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0944	yang2011-xl	北部	小龙热	十七、虚词	5	944	很重	dux xir henx	dux xir henx	dux xir henx	tu⁵⁵ ɕi²¹ xen⁵⁵	tu⁵⁵ ɕi²¹ xen⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0945	yang2011-xl	北部	小龙热	十七、虚词	6	945	真(好)	zenx dir (caf)	zenx dir (caf)	zenx dir (caf)	tsen⁵⁵ ti²¹ (tsʰa³⁵)	tsen⁵⁵ ti²¹ (tsʰa³⁵)			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0946	yang2011-xl	北部	小龙热	十七、虚词	7	946	都(来了)	jjenf hxouf lox	jjenf hxouf lox	jjenf hxouf lox	dʑen³⁵ ɣəu³⁵ lo⁵⁵	dʑen³⁵ ɣəu³⁵ lo⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0947	yang2011-xl	北部	小龙热	十七、虚词	8	947	一起(学习)	yif haf af hxouf	yif haf af hxouf	yif haf af hxouf	ji³⁵ xa³⁵ a³⁵ ɣəu³⁵	ji³⁵ xa³⁵ a³⁵ ɣəu³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0948	yang2011-xl	北部	小龙热	十七、虚词	9	948	还(有许多)	af zzex gef xef nyex	af zzex gef xef nyex	af zzex gef xef nyex	a³⁵ dze⁵⁵ ke³⁵ ɕe³⁵ ȵe⁵⁵	a³⁵ dze⁵⁵ ke³⁵ ɕe³⁵ ȵe⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0949	yang2011-xl	北部	小龙热	十七、虚词	10	949	(我)也(去)	ngaf yev hxeif	ngaf yev hxeif	ngaf yev hxeif	ŋa³⁵ je⁵³ ɣei³⁵	ŋa³⁵ je⁵³ ɣei³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0950	yang2011-xl	北部	小龙热	十七、虚词	11	950	再(说一遍)	zanf yif pianx lier	zanf yif pianx lier	zanf yif pianx lier	tsan³⁵ ji³⁵ pʰian⁵⁵ lie²¹	tsan³⁵ ji³⁵ pʰian⁵⁵ lie²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0951	yang2011-xl	北部	小龙热	十七、虚词	12	951	可能(下雨)	kov lenr mef zzer	kov lenr mef zzer	kov lenr mef zzer	kʰo⁵³ len²¹ me³⁵ dze²¹	kʰo⁵³ len²¹ me³⁵ dze²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0952	yang2011-xl	北部	小龙热	十七、虚词	13	952	(他)大概(是汉族)	daf kanf	daf kanf	daf kanf	ta³⁵ kʰan³⁵	ta³⁵ kʰan³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0953	yang2011-xl	北部	小龙热	十七、虚词	14	953	不(是)	bbuf suuf	bbuf suuf	bbuf suuf	bu³⁵ sɯ³⁵	bu³⁵ sɯ³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0954	yang2011-xl	北部	小龙热	十七、虚词	15	954	不(吃)	gaf tax	gaf tax	gaf tax	ka³⁵ tʰa⁵⁵	ka³⁵ tʰa⁵⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0955	yang2011-xl	北部	小龙热	十七、虚词	16	955	没(吃)	gaf daf	gaf daf	gaf daf	ka³⁵ ta³⁵	ka³⁵ ta³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0956	yang2011-xl	北部	小龙热	十七、虚词	17	956	别(吃)	tax gaf	tax gaf	tax gaf	tʰa⁵⁵ ka³⁵	tʰa⁵⁵ ka³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0957	yang2011-xl	北部	小龙热	十七、虚词	18	957	从(去年)到(现在)	congr……ddaof	congr……ddaof	congr……ddaof	tsʰuŋ²¹……dau³⁵	tsʰuŋ²¹……dau³⁵			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0958	yang2011-xl	北部	小龙热	十七、虚词	19	958	比(月亮大)	gof qiv nyer	gof qiv nyer	gof qiv nyer	ko³⁵ tɕʰi⁵³ ȵe²¹	ko³⁵ tɕʰi⁵³ ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0959	yang2011-xl	北部	小龙热	十七、虚词	20	959	(哥哥)和(弟弟)	nyer	nyer	nyer	ȵe²¹	ȵe²¹			withheld	back-converted; original IPA not independently verified
+yang2011-xl-0960	yang2011-xl	北部	小龙热	十七、虚词	21	960	(他)的(书)	guex (他的)	guex	guex	kue⁵⁵	kue⁵⁵		原词表括注：(他的)	withheld	back-converted; original IPA not independently verified
