@@ -434,6 +434,30 @@ function recordCorrection(attestation, previous) {
     '校订前的' + changes.join('，') + '。';
 }
 
+// The printed page can differ from both the old OCR and the edited reading.
+// An existing TSV correction (e.g. 夜②) may only need the printed evidence.
+function applyPageChecks(dictionary, rows) {
+  const file = path.join(__dirname, '../research/han-tujia-page-checks.tsv');
+  const witnesses = new Map(dictionary.words.filter(w => w.source === SOURCE)
+    .flatMap(w => w.attestations.map(a => [a.id, a])));
+  let updated = 0;
+  for (const line of fs.readFileSync(file, 'utf8').trimEnd().split(/\r?\n/u).slice(1)) {
+    const [n, id, page, headword, printedYe, printedIPA, ye, ipa] = line.split('\t');
+    const a = witnesses.get(id), row = rows[Number(n) - 2];
+    if (!a || row?.id !== id || row.pdf_page !== page || row.headword !== headword ||
+        row.tujia_pinyin !== ye || row.ipa !== ipa || !printedYe || !printedIPA ||
+        a.zh !== headword || a.dictionarySource.pdfPage !== page || a.term !== ye || a.originalIPA !== ipa) {
+      throw Error('Check printed reading and sense on row ' + n);
+    }
+    witnesses.delete(id);
+    const before = JSON.stringify(a);
+    if (row.erratum) recordCorrection(a, row.erratum);
+    Object.assign(a.dictionarySource, { printedYe, printedIPA });
+    if (before !== JSON.stringify(a)) updated++;
+  }
+  return updated;
+}
+
 // Importing the entire book re-evaluates boundaries with today's lexicon.
 // For an errata pass keep existing groups, IDs, example attachments and order.
 function updateReadings(dictionary, words, changed) {
@@ -507,7 +531,9 @@ function importSource(sourcePath, root, errataOnly = false) {
   if (errataOnly) {
     const info = data.dictionaryImports[SOURCE];
     if (info.sha256 === sourceSHA256) {
-      console.log('Pojiao readings already up to date');
+      const updated = applyPageChecks(dictionary, rows);
+      if (updated) write('dictionary', dictionary);
+      console.log(updated ? 'Updated ' + updated + ' printed readings' : 'Pojiao readings already up to date');
       return;
     }
     checkErrataInput(input, rows, dictionary, info.sha256);
@@ -588,6 +614,7 @@ function importSource(sourcePath, root, errataOnly = false) {
     const info = data.dictionaryImports[SOURCE];
     if (info.rows !== rows.length || words.length !== changed.size) throw Error('Unexpected Pojiao row count');
     updateReadings(dictionary, words, changed);
+    applyPageChecks(dictionary, rows);
     info.sha256 = sourceSHA256;
     data.sources.find(s => s.id === SOURCE).size = String(input.length);
     write('data', data);
@@ -617,6 +644,7 @@ function importSource(sourcePath, root, errataOnly = false) {
   require('./normalize-han-tujia-negation.cjs').normalizeNegativeBoundaries(articles);
   dictionary.words = [...dictionary.words.filter(word => word.source !== SOURCE), ...articles];
   dictionary.wordAliases = aliases;
+  applyPageChecks(dictionary, rows);
   // Keep source references with no recoverable reading out of searchable word rows.
   dictionary.dictionarySourceRows = { ...(dictionary.dictionarySourceRows ?? {}), [SOURCE]: retained };
   data.dictionaryImports = {

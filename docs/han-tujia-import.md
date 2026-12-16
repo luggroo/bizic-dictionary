@@ -4,7 +4,7 @@
 
 ## 只校订词目读音
 
-将[校订表](../research/han-tujia-errata.tsv)与校订后的 Drive 词汇表配套使用。每条记录沿用校订前计算的编号。导入程序核对书页、词目、拼音、音标和原始转录，反向还原两个读音字段，检验整个原表的 SHA-256。出现其他变动时停止导入。既有词条分组和例句归属保持不变，同音索引随读音更新。再次导入相同文件会直接返回。
+将[校订表](../research/han-tujia-errata.tsv)与校订后的 Drive 词汇表配套使用。每条记录沿用校订前计算的编号。导入程序核对书页、词目、拼音、音标和原始转录，反向还原两个读音字段，检验整个原表的 SHA-256。出现其他变动时停止导入。既有词条分组和例句归属保持不变，同音索引随读音更新。读音文件摘要未变时仅核对原书页图记录，全部相同即返回。
 
 ```sh
 make data
@@ -15,7 +15,16 @@ node scripts/test-han-tujia-import.cjs build/data
 
 按[输入法同步说明](input-method-sync.md)更新网页候选表和同步清单，运行 `make check-sync`。在 `dictionarySource` 里，`originalYe` 和 `originalIPA` 对应本次导入的两个字段，`previousYe` 和 `previousIPA` 记录校订前的读音，`text` 保留原始转录。
 
-“阿”第六义“搅”的第二音节据“搅”和“搅拌”校为 `hxaf` /ɣa³⁵/。“悲泣”“毙命”的勘误表原读与词汇表有出入，暂按勘误表写 hxief，状态为 `provisional`。“归”“夜”“抹零”“谋生”“废人”“紊”保留原读。
+[原书核对表](../research/han-tujia-page-checks.tsv)中的 `printed_ye`、`printed_ipa` 来自扫描页，写入 `dictionarySource.printedYe` 和 `printedIPA`。省略换行及音节内的排字空白，沿用词表音标字符。核对记录按来源编号关联到具体义项，实际校订的拼音和音标仍以 Drive 词表为准。请勿用 OCR 旧读代替原书印文。
+
+| 书页 | 词目 | 核对结果 |
+| --- | --- | --- |
+| 1、278 | 阿（搅） | 第 1 页印 af hxaf，两个音标都是 a³⁵。第 278 页“搅”和“搅拌”均支持第二音节 ɣa³⁵。 |
+| 29、36 | 悲泣、毙命 | 原书均印 nxief，旧表作 hxef。依勘误校为 hxief，保留原印音标 ɣe³⁵。 |
+| 166、378、564 | 废人、抹零、紊 | 原印 khor、ponnf、nar。按同条音标 kho⁵³、phuŋ²¹、thuŋ⁵³ 保留 kuov、pongr、tongv。“紊”的例句也用 tongv。 |
+| 214、380 | 归③、谋生 | 原书重复 bor、siv。音标支持首音节分别作 duor、niev，词表已校。 |
+| 614 | 徐徐② | 原印 bur bur lir lir。例句和音标均支持 bur lir bur lir。 |
+| 639 | 夜 | “拍”保留 pev。“呸”字下注音 phei⁵³，例句“昨夜”作 pur nir peiv，词表已将此义校为 peiv。 |
 
 ## 全书导入
 

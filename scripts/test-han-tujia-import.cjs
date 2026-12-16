@@ -61,6 +61,25 @@ for (const line of errata) {
   assert(a.parserCorrection && r.text);
 }
 assert.equal(corrected.size, witnesses.filter(a => a.dictionarySource.previousIPA).length);
+const pageChecks = fs.readFileSync(path.join(__dirname, '../research/han-tujia-page-checks.tsv'), 'utf8')
+  .trimEnd().split(/\r?\n/u).slice(1);
+const reviewed = new Set();
+for (const line of pageChecks) {
+  const [row, id, pdf, zh, printedYe, printedIPA, ye, ipa] = line.split('\t');
+  const a = byWitness.get(id);
+  assert(a && !reviewed.has(id), 'missing or duplicate printed source at ' + row);
+  reviewed.add(id);
+  const r = a.dictionarySource;
+  assert.deepEqual([r.pdfPage, r.headword, r.printedYe, r.printedIPA, a.term, a.originalIPA],
+    [pdf, zh, printedYe, printedIPA, ye, ipa], id);
+  assert.notEqual(a.correctionStatus, 'unverif');
+}
+assert.equal(reviewed.size, witnesses.filter(a => a.dictionarySource.printedIPA).length);
+const night = witnesses.filter(a => a.zh === '夜' && a.dictionarySource.page === '639');
+assert.deepEqual(night.filter(a => a.dictionarySource.sense <= 2)
+  .sort((a, b) => a.dictionarySource.sense - b.dictionarySource.sense)
+  .map(a => [a.dictionarySource.readingHanzi, a.term, a.originalIPA, a.dictionarySource.printedYe]),
+  [['拍', 'pev', 'phe⁵³', undefined], ['呸', 'peiv', 'phei⁵³', 'pev']]);
 const eating = words.find(word => hasGloss(word, '吃饭') && word.term === 'zir gaf');
 assert(eating, 'keep the object and verb separate');
 assert.equal(eating.attestations[0].term, 'zir gaf');

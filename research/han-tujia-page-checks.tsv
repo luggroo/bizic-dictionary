@@ -1,0 +1,52 @@
+row	id	pdf_page	headword	printed_ye	printed_ipa	ye	ipa
+7	han-tujia-1-c609c87ebbf5a5	33	阿	af hxaf	a³⁵ a³⁵	af hxaf	a³⁵ ɣa³⁵
+47	han-tujia-2-cbe1c7c2fdaf4f	34	哎哟	ar ceiv	a²¹ tshi⁵³	ar ceiv	a²¹ tshei⁵³
+258	han-tujia-9-fd9816108612da	41	八哥儿	ser gav ceiv	se²¹ ka⁵³ tshi⁵³	ser gav ceiv	se²¹ ka⁵³ tshei⁵³
+411	han-tujia-13-85aede40be455d	45	白卷	civ kiv tav ongr gaif	tshi⁵³ khe⁵³ tha⁵³ uŋ²¹ kai³⁵	civ kiv tav ongr gaif	tshi⁵³ khi⁵³ tha⁵³ u ŋ²¹ kai³⁵
+464	han-tujia-15-122710b30eec87	47	百分号	tav div gaiv af mongf	tha⁵³ ti⁵³ ka⁵³ a³⁵ muŋ³⁵	tav div gaiv af mongf	tha⁵³ ti⁵³ kai⁵³ a³⁵ muŋ³⁵
+508	han-tujia-16-811b6dffdde3c0	48	摆手歌	yer tir her ar pov	ji²¹ thi²¹ xie²¹ a²¹ pho⁵³	yer tir her ar pov	ji²¹ thi²¹ xe²¹ a²¹ pho⁵³
+509	han-tujia-16-e080598d4103d4	48	摆手歌	sev bav ar pov	se⁵³ pa⁵³ jie²¹ tshuo⁵³	sev bav ar pov	se⁵³ pa⁵³ a²¹ pho⁵³
+941	han-tujia-29-60d5e4e05b1dbb	61	悲泣	nxief mor zif	ɣe³⁵ mo²¹ tsi³⁵	hxief mor zif	ɣe³⁵ mo²¹ tsi³⁵
+1190	han-tujia-36-b506fd2b12db32	68	毙命	nier nxief ar	nie²¹ ɣe³⁵ a²¹	nier hxief ar	nie²¹ ɣe³⁵ a²¹
+1250	han-tujia-38-858905a9b396fa	70	鞭子	mav bianr zir	ma⁵³ piao⁵³ tsi⁵³	mav bianr zir	ma⁵³ pian⁵³ tsi⁵³
+1730	han-tujia-53-0f1c04846a7df0	85	不期而遇	lir daf dav panr	li²¹ ta³⁵ ta⁵³ pan⁵³	lir daf dav banv	li²¹ ta³⁵ ta⁵³ pan⁵³
+2790	han-tujia-85-1fe5b78ce25703	117	吃斋	sir gaf tav	si²¹ ka³⁵ tsa³⁵	sir gaf tav	si²¹ ka³⁵ tha³⁵
+3061	han-tujia-93-6a4e0eb9fea565	125	除夜	long kav peiv	luŋ²¹ kha⁵³ phi⁵³	long kav peiv	luŋ²¹ kha⁵³ phei⁵³
+3262	han-tujia-99-deb9fcd29b55fd	131	嘎酒沃席	gaf sav wor xir	Ka³⁵ Sa⁵³ Wo²¹ Qi²¹	gaf sav wor xir	ka³⁵ sa⁵³ wo²¹ ɕi²¹
+4340	han-tujia-131-122029928c1deb	163	电灯	dianf denv tev ter	dian³⁵ ten⁵³ the⁵³ the²¹	dianf denv tev ter	tian³⁵ ten⁵³ the⁵³ the²¹
+4418	han-tujia-134-2e256766835f84	166	丁当	dīng dāng dīng dāng	ting⁵³ tang⁵³ ting⁵³ tan⁵³	dingv dangv dingv dangv	ting⁵³ tang⁵³ ting⁵³ tan⁵³
+4532	han-tujia-137-1b800f02effdb9	169	动心	liv kuov luov buf longv	li⁵³ kuo⁵³ luo⁵³ puŋ³⁵ luŋ⁵³	liv kuov luov buf longv	li⁵³ kho⁵³ luo⁵³ pu³⁵ luŋ ⁵³
+5012	han-tujia-151-eb08f8550a5182	183	儿	bif ceiv	pi³⁵ tshi⁵³	bif ceiv	pi³⁵ tshei⁵³
+5531	han-tujia-166-65755980079009	198	废人	nuov yiv khor	nuo⁵³ ji⁵³ kho⁵³	nuov yiv kuov	nuo⁵³ ji⁵³ kho⁵³
+6005	han-tujia-180-e0d89a662dd0bb	212	尜尜	ger civ ceiv	ke²¹ tshi⁵³ tshi⁵³	ger civ ceiv	ke²¹ tshi⁵³ tshei⁵³
+6203	han-tujia-186-7cb400e93869eb	218	钢管	suv af congf	su⁵³ af²¹ tshuŋ³⁵	suv af congf	su⁵³ a²¹ tshuŋ³⁵
+7134	han-tujia-214-88c6adc038f799	246	归	bor bor lar	tuo²¹ po²¹ la²¹	duor bor lar	tuo²¹ po²¹ la²¹
+7402	han-tujia-222-39ee76339b14c8	254	含糊	ger civ ceiv	ke²¹ tshi⁵³ tshi⁵³	ger civ ceiv	ke²¹ tshi⁵³ tshei⁵³
+8756	han-tujia-265-859788ea9369e0	297	佳肴	gaf caf ceiv	ka³⁵ tsha³⁵ tshi⁵³	gaf caf ceiv	ka³⁵ tsha³⁵ tshei⁵³
+9158	han-tujia-276-368db735a9a3ed	308	狡辩	tef sif jinv jianf	the³⁵ si³⁵ tɕin⁵³ tɕin⁵³	tef sif jinv jianf	the³⁵ si³⁵ tɕin⁵³ tɕian⁵³
+10351	han-tujia-314-023f6ac65ff719	346	快乐	kav caf	tɕie³⁵ tsha³⁵	kav caf	kha³⁵ tsha³⁵
+10812	han-tujia-329-c210a8302b1cd8	361	哩哩啰啰	yenr yenr ongr ongv	jen²¹ yen⁵³ uŋ²¹ uŋ⁵³	yenr yenr ongr ongv	jen²¹ jen⁵³ uŋ²¹ uŋ⁵³
+11061	han-tujia-336-f981ba9e909562	368	两旁	niev lav guir	nie⁵³ la⁵³ gui³⁵	niev lav guir	nie⁵³ la⁵³ kui³⁵
+11268	han-tujia-343-d823038ffad533	375	另说	tuof lenf lir	thuo³⁵ lenf lir	tuof lenf lir	thuo³⁵ len³⁵ li²¹
+11279	han-tujia-343-beab69f0da1a0d	375	溜之大吉	hxief mor raf lur	rie³⁵ mo²¹ raf lur	hxief mor raf lur	ɣie³⁵ mo²¹ za³⁵ lu²¹
+11413	han-tujia-347-7afbdc108cb4c0	379	陋俗	xinv bov xiv taf ref	ɕin⁵³ po⁵³ ɕI⁵³ tha³⁵ ze³⁵	xinv bov xiv taf ref	ɕin⁵³ po⁵³ ɕi⁵³ tha³⁵ ze³⁵
+11591	han-tujia-353-10814960bde0d5	385	落	jief kaf kaf	tɕie³⁵ luo²¹ li⁵³	jief kaf kaf	tɕie³⁵ kha²¹ kha⁵³
+11795	han-tujia-360-967778bb863c0e	392	漫长	hxir div hxir gaf	rie²¹ ti⁵³ rie²¹ ka³⁵	hxier div hxier gaf	ɣie²¹ ti⁵³ ɣie²¹ ka³⁵
+11926	han-tujia-364-b3b5628229d812	396	没精打采	lav taif lav taif	la⁵³ thai³⁵ tɕhi³⁵ thai³⁵	lav taif qiv taif	la⁵³ thai³⁵ tɕhi³⁵ thai³⁵
+12378	han-tujia-378-89e66ee535a6c0	410	抹零	lier ponnf maf	lie²¹ phuŋ²¹ ma³⁵	lier pongr maf	lie²¹ phuŋ²¹ ma³⁵
+12443	han-tujia-380-191cd502c688f4	412	谋生	siv kav siv zuor niv	nie⁵³ kha⁵³ si⁵³ tsuo²¹ ni⁵³	niev kav siv zuor niv	nie⁵³ kha⁵³ si⁵³ tsuo²¹ ni⁵³
+13087	han-tujia-402-f4af854b78b5c0	434	疟蚊	sav buf av zir nier mav kur liv	sa⁵³ pu³⁵ a⁵³ tsi²¹ nie²¹ ma⁵³ khu²¹ liv	sav buf av zir nier mav kur liv	sa⁵³ pu³⁵ a⁵³ tsi²¹ nie²¹ ma⁵³ khu²¹ li⁵³
+13953	han-tujia-431-32ff128b5599ea	463	前怕狼后怕虎	ziv give cair gour zir give,tav niev lif bav giev	tsi⁵³ kie⁵³ tshai²¹ kəu²¹ tsi²¹ kie⁵³ tha⁵³ nie⁵³ li³⁵ pa⁵³ kie⁵³	ziv giev cair gour zir giev,tav niev lif bav giev	tsi⁵³ kie⁵³ tshai²¹ kəu²¹ tsi²¹ kie⁵³ tha⁵³ nie⁵³ li³⁵ pa⁵³ kie⁵³
+14433	han-tujia-446-8bc24458c58d00	478	去留	hxief huov ar baif	ɣei³⁵ xo⁵³ a²¹ pai³⁵	hxief huov ar baif	ɣe³⁵ xo⁵³ a²¹ pai³⁵
+16527	han-tujia-517-b55ba0bfdbabe6	549	榫	senv tour	sen⁵³ thuou²¹	senv tour	sen⁵³ thau²¹
+16649	han-tujia-521-7767d41cb96511	553	贪玩	gief ceif yav caf	kie²¹ tshi³⁵ ja⁵³ tsha³⁵	gief ceif yav caf	kie²¹ tshei³⁵ ja⁵³ tsha³⁵
+17576	han-tujia-553-1a3a0bde19d050	585	玩具	gier civ ceiv	kie²¹ tshi⁵³ tshi⁵³	gier civ ceiv	kie²¹ tshi⁵³ tshei⁵³
+17700	han-tujia-557-93fc30fae95877	589	危险	xianr tianv xianr	ɕian²¹ tian⁵³ ɕian²¹	xianr tianv xianr	ɕian²¹ thian⁵³ ɕian²¹
+17841	han-tujia-562-c2dead3e5b3606	594	畏	giev	koe⁵³	giev	kie⁵³
+17909	han-tujia-564-b28735cd3fe375	596	紊	wuv nar	wu⁵³ thuŋ⁵³	wuv tongv	wu⁵³ thuŋ⁵³
+18610	han-tujia-587-ac7ac2c25fdad6	619	现大洋	xianf div ngenf yanr	ɕian³⁵ ti⁵³ enŋ³⁵ jan²¹	xianf div ngenf yanr	ɕian³⁵ ti⁵³ ŋen³⁵ jan²¹
+19405	han-tujia-614-0a8c06df461222	646	徐徐	bur bur lir lir	pu²¹ li²¹ pu²¹ li²¹	bur lir bur lir	pu²¹ li²¹ pu²¹ li²¹
+19557	han-tujia-619-8ef5c029e8e0ad	651	迅猛	zuof huof lav huov	tsuo³⁵ xo³⁵ la⁵³ huo⁵³	zuof huof lav huov	tsuo³⁵ xo³⁵ la⁵³ xo⁵³
+20145	han-tujia-639-f64456df37ff2f	671	夜	pev	phei⁵³	peiv	phei⁵³
+20228	han-tujia-643-be49de7441a468	675	一发千钧	saf qiv naf zif,hif tav kif kif	sa³⁵ thi³⁵ na³⁵ tsi³⁵,xi³⁵ tha⁵³ khi³⁵ khi³⁵	saf qiv naf zif,hif tav kif kif	sa³⁵ tɕhi³⁵ na³⁵ tsi³⁵,xi³⁵ tha⁵³ khi³⁵ khi³⁵
+20941	han-tujia-668-c2024c9232c4cf	700	游戏	gier ceiv ceiv riv	kie²¹ tshi⁵³ tshi⁵³ zi⁵³	gier ceiv ceiv riv	kie²¹ tshei⁵³ tshei⁵³ zi⁵³
