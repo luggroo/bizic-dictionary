@@ -341,8 +341,11 @@ function resolve(id, aliases, report = true) {
     check(!displayedIPA(wind).has(ipaKey(erroneousWindIPA)), 'wind does not display the unrelated source IPA as a pronunciation');
     check(!indexedForms(wind).has(searchKey(erroneousWindIPA)), 'wind does not index the unrelated source IPA as a pronunciation');
     const source = wind.attestations.find(attestation => attestation.id === 'han-tujia-98-7e6d18b3cc6e73');
-    check(source?.originalIPA === 'pie³⁵ the⁵³ pho⁵³' && source.dictionarySource?.hasSic === true,
+    check(source?.dictionarySource?.previousIPA === 'pie³⁵ the⁵³ pho⁵³' &&
+      source.dictionarySource.text.includes('pie³⁵ the⁵³ pho⁵³') && source.dictionarySource.hasSic === true,
       'wind retains the original transcription conflict in its source evidence');
+    check(source?.originalIPA === 'ze³⁵ su⁵³ su⁵³' && displayedIPA(wind).has(ipaKey(source.originalIPA)),
+      'wind displays the corrected Pojiao pronunciation');
   }
 
   if (failures.length) {

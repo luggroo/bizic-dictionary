@@ -2,6 +2,23 @@
 
 田禹顺、田辉《汉土家语词典》（2021年）主要依据坡脚话记音。勘误版 TSV 的 PDF 页码比印刷页码多 32 页。导入保留两套页码、原拼音、原 IPA、汉字记音、义项编号和校勘标记。
 
+## 只校订词目读音
+
+将[校订表](../research/han-tujia-errata.tsv)与校订后的 Drive 词汇表配套使用。每条记录沿用校订前计算的编号。导入程序核对书页、词目、拼音、音标和原始转录，反向还原两个读音字段，检验整个原表的 SHA-256。出现其他变动时停止导入。既有词条分组和例句归属保持不变，同音索引随读音更新。再次导入相同文件会直接返回。
+
+```sh
+make data
+node scripts/import-han-tujia.cjs /path/to/source.tsv site --errata-only
+make lexicon
+node scripts/test-han-tujia-import.cjs build/data
+```
+
+按[输入法同步说明](input-method-sync.md)更新网页候选表和同步清单，运行 `make check-sync`。在 `dictionarySource` 里，`originalYe` 和 `originalIPA` 对应本次导入的两个字段，`previousYe` 和 `previousIPA` 记录校订前的读音，`text` 保留原始转录。
+
+“阿”第六义“搅”的第二音节据“搅”和“搅拌”校为 `hxaf` /ɣa³⁵/。“悲泣”“毙命”的勘误表原读与词汇表有出入，暂按勘误表写 hxief，状态为 `provisional`。“归”“夜”“抹零”“谋生”“废人”“紊”保留原读。
+
+## 全书导入
+
 用全新主分支数据构建一次 `site/prepared/core.json.gz`，再运行 `node scripts/import-han-tujia.cjs /path/to/source.tsv site`。脚本读取网站已审词形及词界，使用原书给出的音形和义项判断其余词界。原书凡例记录了 55 与 53 的交替。两种声调可为相同释义提供分词证据，显示仍保留这一行的原调。动词、名物化和体貌标记的同音形式须有释义或句法支持。
 
 `boundaryReview` 标记需要核查的候选写法。无独立读音的字头、参见项和暂未解析的行在 `dictionarySourceRows`，可按页码回查。例句附在对应义项的 `examples` 内，含原拼音、归一拼音、汉译和页码。词条详情显示对应义项的例句，随条目的拼音选项切换。分词需要核查的例句可以展开查看原记音。语料索引沿用原有数据。

@@ -45,6 +45,22 @@ for (const [id, targetId] of [
   const word = words.find(row => row.attestations.some(a => a.id === targetId));
   assert(word?.examples?.some(example => example.id === id), `missing source example ${id}`);
 }
+const errata = fs.readFileSync(path.join(__dirname, '../research/han-tujia-errata.tsv'), 'utf8')
+  .trimEnd().split(/\r?\n/u).slice(1);
+const byWitness = new Map(witnesses.map(a => [a.id, a]));
+const corrected = new Set();
+for (const line of errata) {
+  const [row, id, pdf, zh, oldYe, oldIPA, ye, ipa, status] = line.split('\t');
+  const a = byWitness.get(id);
+  assert(!corrected.has(id) && a, 'missing or repeated witness on row ' + row);
+  corrected.add(id);
+  const r = a.dictionarySource;
+  assert.deepEqual([r.pdfPage, r.headword, r.previousYe, r.previousIPA], [pdf, zh, oldYe, oldIPA], id);
+  assert.deepEqual([a.term, a.originalIPA, r.originalYe, r.originalIPA], [ye, ipa, ye, ipa], id);
+  assert.equal(a.correctionStatus, status === 'provisional' ? 'unverif' : 'corrected');
+  assert(a.parserCorrection && r.text);
+}
+assert.equal(corrected.size, witnesses.filter(a => a.dictionarySource.previousIPA).length);
 const eating = words.find(word => hasGloss(word, '吃饭') && word.term === 'zir gaf');
 assert(eating, 'keep the object and verb separate');
 assert.equal(eating.attestations[0].term, 'zir gaf');
@@ -104,6 +120,14 @@ assert.match(renderer.wordEntryExamplesHTML(working), /jié rì-mà/);
 
 if (fs.existsSync(path.join(root, 'prepared/core.json.gz'))) {
   const prepared = read('prepared/core');
+  for (const id of corrected) {
+    const target = prepared.wordAliases[id] || id;
+    const article = read('prepared/entries/' + target);
+    const witness = article.attestations.find(a => a.id === id);
+    assert(witness, 'broken Pojiao link ' + id);
+    assert.equal(witness.term, byWitness.get(id).term);
+    assert.equal(witness.originalIPA, byWitness.get(id).originalIPA);
+  }
   const yearly = read('prepared/entries/han-tujia-365-4973a699da3296');
   assert.equal(yearly._reader.head._display.accent[0].text, 'nàlòng hìliě');
   assert.equal(yearly._reader.head._display.ye[0].text, 'navlongv hivlier');
@@ -125,8 +149,12 @@ if (fs.existsSync(path.join(root, 'prepared/core.json.gz'))) {
   assert.deepEqual(mergedTeacher.lexicalToneVariants, { underlying: ['pofgaf'], surface: ['pofgax'] });
   assert(mergedTeacher.homophoneIds.includes('han-tujia-324-b757f55ce335af'), '老道 remains a separate homophone');
   assert.equal(prepared.words.find(word => word.id === mergedTeacher.id)._display.ye[0].text, 'pofgaf');
-  assert.equal(prepared.wordAliases.w1579, 'stedt-rn-288666', 'apply the rule to 木匠 from other books');
-  assert.deepEqual(read('prepared/entries/stedt-rn-288666').lexicalToneVariants,
+  // Lexical form review 108 separates karzor from mufjianf even though
+  // both are transcribed for 木匠 in the same STEDT attestation.
+  const carpenter = read('prepared/entries/w1579');
+  assert(carpenter.attestations.some(a => a.id === 'stedt-rn-288666'));
+  assert.deepEqual(read('prepared/entries/stedt-rn-288666').lexicalToneVariants, { recorded: ['karzor'] });
+  assert.deepEqual(carpenter.lexicalToneVariants,
     { underlying: ['mufjianf'], surface: ['mufjianx'] });
   const pity = read('prepared/entries/han-tujia-306-ec863b3ed89dc9');
   assert.deepEqual(new Set(pity.dialects), new Set(['北部', '南部']));

@@ -207,12 +207,12 @@ A、B、C 等为案内族标识；第 77 案原 A 族分为 A1、A2。斜线列�
 | 3 / stedt-rn-346488 | `toŋ²¹ka³³` | 单一完整读音，归 A；33 调原样保留。 |
 | 15 / han-tujia-732-07839e5c536348 | `叶式 jief riv；IPA teɕ³⁵ zi⁵³` | 源字段不一致，保留两项原文和 A 族归属。 |
 | 16 / stedt-rn-289026 | `a³⁵/ɣɨ³⁵` | 斜线含义未确定，原记录留在 A；不据此增设 af 与 hxif 两个词条。 |
-| 20 / han-tujia-500-923eb1acb70bf2 | `叶式 pur；IPA pha²¹；hasSic=true` | 保留源冲突及 A 族归属，音值不改写。 |
+| 20 / han-tujia-500-923eb1acb70bf2 | `叶式 pur；IPA pha²¹；hasSic=true` | “束”据坡脚勘误表校为 phu²¹，保留原记音及 A 族归属。 |
 | 43 / stedt-rn-289362 | `kai³⁵~ũ⁵⁵~ẽ⁵⁵~kɨe²¹` | 四个完整读音依次归 B、D、A、C；最后一读保留。 |
 | 46 / stedt-rn-366494 | `原英语 hemp；现有汉译“麻”` | 沿用现有校订；旧摘录“麻雀”不是该记录的有效汉译。 |
 | 48 / stedt-rn-289224 | `原记录第三读 pho⁵⁵la²¹` | 归 C（poxlar）；w746.alt、w6472.alt 中另有 geix 短式，原 alt 保留，未据它增设普通同族读音。 |
 | 77 / stedt-rn-288711 | `pa²¹pu⁵⁵~kha²¹pu²¹~mu⁵⁵si⁵⁵a²¹ne⁵⁵` | 三读依次归 A1、A2、B；汉土第 325 页分别列 bar buv 与 kar bur。 |
-| 92 / han-tujia-98-7e6d18b3cc6e73 | `叶式 refsuv suv；原 IPA pie³⁵ the⁵³ pho⁵³；hasSic=true` | 记录归 B。原 IPA 继续作为源冲突证据保存，并从普通读音候选中排除；不用于跨族连接。 |
+| 92 / han-tujia-98-7e6d18b3cc6e73 | `叶式 refsuv suv；原 IPA pie³⁵ the⁵³ pho⁵³；hasSic=true` | “吹风”据坡脚勘误表校为 ze³⁵ su⁵³ su⁵³，归 B。原 IPA 留作校勘证据，排除在读音候选及跨族连接之外。 |
 | 104 / han-tujia-521-88f20b41a5ba43 | `叶式 nanrcir；IPA nau²¹tsʰi²¹` | 按实际 IPA 与长式同族对齐，原拼写保留。 |
 | 120 / stedt-rn-288648 | `第三读 kha²¹a³⁵tɕe⁵` | 独立归 C；末调只有 ⁵，保持部分转写，不补成 ⁵⁵。 |
 | 125 / han-tujia-116-a2ac6e61b6e02b | `叶式 carcir；IPA tsʰa²¹tsʰi⁵³` | 原拼写与源调值并存，归 A，不因单一字段冲突再增族。 |

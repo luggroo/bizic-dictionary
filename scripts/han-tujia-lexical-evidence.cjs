@@ -127,6 +127,11 @@ function groupSourceWords(words, aliases, previousWords) {
       });
     }
   }
+  indexHomophones(articles);
+  return articles;
+}
+
+function indexHomophones(articles) {
   const bySound = new Map();
   for (const article of articles) {
     const sound = pronunciation(article) || article.term;
@@ -136,7 +141,7 @@ function groupSourceWords(words, aliases, previousWords) {
   for (const article of articles) {
     const others = bySound.get(pronunciation(article) || article.term);
     if (others.length > 1) article.homophoneIds = others.filter(id => id !== article.id);
+    else delete article.homophoneIds;
   }
-  return articles;
 }
-module.exports = { senses, crossCheckNV, groupSourceWords, isNoun, isVerb };
+module.exports = { indexHomophones, senses, crossCheckNV, groupSourceWords, isNoun, isVerb };

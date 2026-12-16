@@ -1,5 +1,5 @@
 // Build dictionary witnesses from the corrected Han–Tujia TSV.
-// Usage: node scripts/import-han-tujia.cjs source.tsv [site]
+// Usage: node scripts/import-han-tujia.cjs source.tsv [site] [--errata-only]
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -144,7 +144,7 @@ const EXPLICIT_PHRASES = new Map([
   ['lav hxif', ['走路', '行走']],
 ]);
 const LEXICAL = new Map([
-  ['ax liex', '蛋'], ['af af', '搅'], ['ar sir', '白'], ['av ser', '谁'],
+  ['ax liex', '蛋'], ['af af', '搅'], ['af hxaf', '搅'], ['ar sir', '白'], ['av ser', '谁'],
 ]);
 const PERSON = new Map([['ngaf', '我'], ['nif', '你'], ['guof', '他'], ['nganf', '我们']]);
 
@@ -382,7 +382,92 @@ function exampleItems(row, site, lexicon, references) {
   });
 }
 
-function importSource(sourcePath, root) {
+// A reading is part of the original public ID. Validate the corrected TSV
+// against the review and hash the old pair, including the occurrence suffix.
+function readErrata(rows) {
+  const file = path.join(__dirname, '../research/han-tujia-errata.tsv');
+  const seen = new Set();
+  for (const line of fs.readFileSync(file, 'utf8').trimEnd().split(/\r?\n/u).slice(1)) {
+    const [n, id, page, headword, ye, ipa, newYe, newIPA, status] = line.split('\t');
+    const row = rows[Number(n) - 2];
+    if (!row || row.erratum || seen.has(id) || row.headword !== headword ||
+        row.pdf_page !== page || Number(row.printed_page) + 32 !== Number(page) ||
+        row.tujia_pinyin !== newYe || row.ipa !== newIPA || !ye || !ipa ||
+        !['corrected', 'provisional'].includes(status)) throw Error('Conflicting Pojiao correction on row ' + n);
+    row.erratum = { id, ye, ipa, status };
+    seen.add(id);
+  }
+  return seen;
+}
+
+// Reverse just the two edited columns to prove that all other TSV content
+// is identical to the last import, including punctuation and example text.
+function checkErrataInput(input, rows, dictionary, previousHash) {
+  const lines = input.toString('utf8').split('\n');
+  const prior = new Map(dictionary.words.filter(w => w.source === SOURCE)
+    .flatMap(w => w.attestations.map(a => [a.id, a.dictionarySource])));
+  rows.forEach((row, i) => {
+    if (!row.erratum) return;
+    const old = prior.get(row.id);
+    const fields = lines[i + 1].split('\t');
+    if (!old || fields[5] !== row.tujia_pinyin || fields[6] !== row.ipa)
+      throw Error('Unexpected Pojiao source layout for ' + row.id);
+    fields[5] = old.originalYe;
+    fields[6] = old.originalIPA;
+    lines[i + 1] = fields.join('\t');
+  });
+  if (createHash('sha256').update(lines.join('\n')).digest('hex') !== previousHash)
+    throw Error('Unreviewed changes outside the Pojiao errata');
+}
+
+function recordCorrection(attestation, previous) {
+  const { ye, ipa, status } = previous;
+  const provisional = status === 'provisional';
+  attestation.originalTerm = ye;
+  attestation.dictionarySource.previousIPA = ipa;
+  attestation.dictionarySource.previousYe = ye;
+  attestation.correctionStatus = provisional ? 'unverif' : 'corrected';
+  const changes = [];
+  if (ye !== attestation.term) changes.push('拼音为 ' + ye);
+  if (ipa !== attestation.originalIPA) changes.push('音标为 /' + ipa + '/');
+  attestation.parserCorrection = (provisional ? '据勘误表暂校，原读待核。' : '据勘误表校订。') +
+    '校订前的' + changes.join('，') + '。';
+}
+
+// Importing the entire book re-evaluates boundaries with today's lexicon.
+// For an errata pass keep existing groups, IDs, example attachments and order.
+function updateReadings(dictionary, words, changed) {
+  const updates = new Map(words.filter(w => changed.has(w.id)).map(w => [w.id, w]));
+  const articles = dictionary.words.filter(w => w.source === SOURCE);
+  for (const word of articles) {
+    if (!word.attestations.some(a => updates.has(a.id))) continue;
+    const members = word.attestations.map(a => {
+      const update = updates.get(a.id);
+      const next = update?.attestations[0];
+      if (!next || a.zh !== next.zh || a.dictionarySource.text !== next.dictionarySource.text ||
+          (a.dictionarySource.previousYe ?? a.term) !== next.dictionarySource.previousYe ||
+          (a.dictionarySource.previousIPA ?? a.originalIPA) !== next.dictionarySource.previousIPA) {
+        throw Error('Review changed Pojiao witness ' + a.id);
+      }
+      updates.delete(a.id);
+      return update;
+    });
+    const [first] = members;
+    if (!members.every(m => m.term === first.term && m.notations.ipa[0]?.text === first.notations.ipa[0]?.text))
+      throw Error('Review split Pojiao readings for ' + word.id);
+    const ids = members.map(m => m.id);
+    for (const key of ['term', 'scheme', 'boundaryReview', 'notations']) word[key] = first[key];
+    word.attestations = members.map((m, i) => {
+      const a = word.attestations[i], next = m.attestations[0];
+      return { ...a, ...next, dictionarySource: { ...a.dictionarySource, ...next.dictionarySource } };
+    });
+    for (const form of [...word.notations.ye, ...word.notations.ipa]) form.attestationIds = ids;
+  }
+  if (updates.size) throw Error('Missing Pojiao witnesses: ' + [...updates.keys()].join(', '));
+  require('./han-tujia-lexical-evidence.cjs').indexHomophones(articles);
+}
+
+function importSource(sourcePath, root, errataOnly = false) {
   const existing = name => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root, name + '.json.gz'))));
   const write = (name, data) => fs.writeFileSync(path.join(root, name + '.json.gz'), zlib.gzipSync(JSON.stringify(data), { level: 9 }));
   const input = fs.readFileSync(sourcePath);
@@ -397,7 +482,9 @@ function importSource(sourcePath, root) {
   }
   const data = existing('data');
   const dictionary = existing('dictionary');
-  const prepared = existing('prepared/core');
+  const prepared = errataOnly
+    ? JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname, '../build/data/prepared/core.json.gz'))))
+    : existing('prepared/core');
   const site = vm.createContext({
     localStorage: { getItem: () => null },
     document: { addEventListener() {} },
@@ -405,14 +492,25 @@ function importSource(sourcePath, root) {
   for (const file of ['notation-profiles.js', 'ipa-normalize.js', 'notation-ui.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), site, { filename: file });
   }
+  const changed = readErrata(rows);
   const duplicates = new Map();
   for (const row of rows) {
     row.reading = sourceSpelling(row);
-    const fingerprint = [row.printed_page, row.headword, row.cn_pinyin, row.sense_no, row.reading.ye, row.reading.ipa].join('\0');
+    const identity = row.erratum ?? row.reading;
+    const fingerprint = [row.printed_page, row.headword, row.cn_pinyin, row.sense_no, identity.ye, identity.ipa].join('\0');
     const base = 'han-tujia-' + row.printed_page + '-' + createHash('sha256').update(fingerprint).digest('hex').slice(0, 14);
     const occurrence = (duplicates.get(base) ?? 0) + 1;
     duplicates.set(base, occurrence);
     row.id = occurrence === 1 ? base : base + '-' + occurrence;
+    if (row.erratum && row.erratum.id !== row.id) throw Error('Source ID changed for ' + row.headword);
+  }
+  if (errataOnly) {
+    const info = data.dictionaryImports[SOURCE];
+    if (info.sha256 === sourceSHA256) {
+      console.log('Pojiao readings already up to date');
+      return;
+    }
+    checkErrataInput(input, rows, dictionary, info.sha256);
   }
   const references = makeReferences(rows, prepared.words.filter(word => word.source !== SOURCE), site);
   const inferWord = (parsed, zh) => {
@@ -439,6 +537,7 @@ function importSource(sourcePath, root) {
   const words = [];
   const retained = [];
   for (const row of rows) {
+    if (errataOnly && !row.erratum) continue;
     const { reading } = row;
     const hasReview = row.normalized.groups.some(group => group && reviewWord(group.units, row.zh));
     const normalized = hasReview ? normalizeText(reading.ye, reading.ipa, row.zh, site, parsed => {
@@ -446,7 +545,7 @@ function importSource(sourcePath, root) {
       const reviewed = reviewWord(parsed.units, row.zh);
       return reviewed ? { ...reviewed, audit: inferred.audit } : inferred;
     }) : row.normalized;
-    const examples = exampleItems(row, site, lexicon, references);
+    const examples = errataOnly ? [] : exampleItems(row, site, lexicon, references);
     const original = {
       rowType: row.headword_type, headword: row.headword, pinyin: row.cn_pinyin, sense: Number(row.sense_no),
       readingHanzi: row.hanzi_pron, originalYe: row.tujia_pinyin, originalIPA: row.ipa,
@@ -481,7 +580,20 @@ function importSource(sourcePath, root) {
       },
       boundaryReview: broken || normalized.groups.some(group => group.basis === 'unreviewed'),
     };
+    if (row.erratum) recordCorrection(word.attestations[0], row.erratum);
     words.push(word);
+  }
+
+  if (errataOnly) {
+    const info = data.dictionaryImports[SOURCE];
+    if (info.rows !== rows.length || words.length !== changed.size) throw Error('Unexpected Pojiao row count');
+    updateReadings(dictionary, words, changed);
+    info.sha256 = sourceSHA256;
+    data.sources.find(s => s.id === SOURCE).size = String(input.length);
+    write('data', data);
+    write('dictionary', dictionary);
+    console.log('Updated ' + changed.size + ' Pojiao witnesses');
+    return;
   }
 
   require('./align-han-tujia-examples.cjs').alignSourceExamples(words, retained);
@@ -522,5 +634,5 @@ function importSource(sourcePath, root) {
 
 if (require.main === module) {
   if (!process.argv[2]) throw new Error('Provide the corrected source TSV');
-  importSource(process.argv[2], path.resolve(process.argv[3] ?? 'site'));
+  importSource(process.argv[2], path.resolve(process.argv[3] ?? 'site'), process.argv.includes('--errata-only'));
 }
