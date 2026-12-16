@@ -4,6 +4,8 @@
 
 ## 从同一次检出构建
 
+先运行 `make inputs` 取得应用模板。表中 `make web` 和 `make android` 用于复查本仓的兼容代码。正式网站、应用和输入引擎在 [Apps](https://github.com/luggroo/bizic-apps) 开发。每次改动公共转换逻辑时，对照 Apps 中仍独立跟踪的程序，例如 `site/ipa-normalize.js`。
+
 | 命令 | 产物或检查 |
 | --- | --- |
 | `make data` | 在 `build/data/` 准备词条、索引、来源和译者数据契约 |
@@ -23,7 +25,7 @@
 
 ## 默认 IPA
 
-唯一编辑入口是 [site/ipa-normalize.js](../site/ipa-normalize.js) 的 `LONGSHAN_IPA`。调值列表的首项用于输出，其余为可接受的输入。改默认调值时将新值置于首位，保留原值作为别名。当前 f 调默认输出 ³⁵，兼容 ²⁴，v 调默认输出 ⁵³，兼容 ⁵¹。`symbols` 可按最长匹配替换音标，`suffixSeparator` 控制 IPA 词内连接。现在 gaf-liex 输出 ka³⁵liɛ⁵⁵，调号拼音仍为 gá-liē。
+本仓默认值取自 [site/ipa-normalize.js](../site/ipa-normalize.js) 的 `LONGSHAN_IPA`。调值列表的首项用于输出，其余为可接受的输入。改默认调值时将新值置于首位，保留原值作为别名。当前 f 调默认输出 ³⁵，兼容 ²⁴，v 调默认输出 ⁵³，兼容 ⁵¹。`symbols` 可按最长匹配替换音标，`suffixSeparator` 控制 IPA 词内连接。现在 gaf-liex 输出 ka³⁵liɛ⁵⁵，调号拼音仍为 gá-liē。
 
 修改后运行 `make default-ipa`，一次生成转换器、词条代表音、Android 输入和手写候选、网页候选、C++ 转写表、示例、离线读本、同步清单与两个 Rime ZIP。Mac 安装包从同一版本源码构建。已经分发的客户端需要安装更新。原始记音、各调查点的调值和 IPA 直打中手动输入的数字各自保留。
 
@@ -51,16 +53,4 @@ Swift Package 和 Android、浏览器的候选均使用 `keyboard/shared/` 的 C
 
 ## 读本、发布与回退
 
-通常的辞谱构建直接使用当前网站源码、离线导航模板及 Android 内容规则，包含逐文件 SHA-256、构建输入摘要、版本及提交号。书目、来源引用和语料保留，出版物全文分片、PDF 和外部翻译引导排除。键盘详情索引由同一份已核验读本派生。离线恢复构建可用 `-PpinnedReader=true` 或 Gradle 的 `--offline` 选用仓库中的已校验快照。需要在依赖均已缓存时重新导出读本，可使用本地字体归档。
-
-Pages 在网站仓库独立部署。发 Android 正式版时，在 `main` 手动运行一次 **Sign Android release APKs**。工作流用原密钥签名，在 Android API 28 和 35 上从上一正式版覆盖安装，检查四种 APK、系统输入法选择与用户词库，再把 APK、离线演示和 `SHA256SUMS` 放进 `bizic-cipu-release-v<版本>`。
-
-启用 `publish` 后，工作流会用 `BIZIC_KEYBOARD_RELEASE_TOKEN` 把同一批文件发布到原键盘 Releases。也可以下载该产物并在原发布页上传。完整安卓界面和跨旧版升级矩阵可在 Actions 单独运行。历史 APK 和各次 Pages 部署保留独立的回退点。
-
-正式签名及发布作业使用 `android-release` 环境，将部署分支限制为 `main`。原密钥仅存在于旧键盘仓库的 Actions Secrets 时，旧仓库所有者可通过[配置工作流](https://github.com/luggroo/bizic-keyboard/pull/83)把原证书对应的四项凭据加密写入目标环境。一次性配置令牌与发行 APK 的令牌分别授权，配置成功后撤销前者。
-
-### Android Studio 的预打包词典
-
-主分支收到提交后，GitHub Actions 的 `Refresh Android offline dictionary` 会从该提交导出安卓离线词典，并核对校验和、词典条目、输入法索引与网页数据。成功后，工作流将 ZIP、摘要与同步清单一同提交回 `main`。如果构建期间主分支又收到提交，较早的包不会覆盖新提交。失败时仓库保留上一个可用包。
-
-在 Mac 上等快照提交出现在主分支后更新本地代码。保留 `keyboard/gradle.properties` 中的 `pinnedReader=true`，再在 Android Studio 点 Run。未合并的网页或词典修改仍需使用 `-PpinnedReader=false` 从本地源码构建。这个工作流不签名或发布 APK。
+运行 `make offline` 导出读本。`make check-sync` 比较候选表、索引、读本及清单。核对打包内容见[离线读本](offline-reader.md)，资料版本和故障处理见 [Android 更新](offline-data-updates.md)。网站部署见 [Pages](../GITHUB_PAGES.md)。

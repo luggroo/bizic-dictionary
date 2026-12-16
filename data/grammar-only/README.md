@@ -1,7 +1,9 @@
-# 语法引用的证据
+# 参考语法里的引文
 
-这一批是旧版语法引文的无损拆分。每行是一个稳定引用，可能覆盖一个表或一组例句。它们不作为普通词条、可搜索例句或新的语言学判断导入。保留 Markdown、JSON 或旧读本所需的转义格式，不能把其中的代码片段当作可信输入自动运行。
+[Apps 的语法模板](https://github.com/luggroo/bizic-apps/tree/main/grammar)用 `{{evidence:…}}` 引用这里的材料。每行 JSONL 存一段原文，可能是一条例句，也可能是整张表。查词用的词条和例句另存。
 
-legacyPath、legacyLine 定位 [1ace561](https://github.com/luggroo/bizic-dictionary/tree/1ace561ee01f164c1847a12ce568cb65cd71c6e3) 的原文。引用 id 一经分配禁止重排或复用。修订时保留 id，将更改的证据与出处一起送审。新增用同文件未用的递增编号，在 apps 的语法模板引用。文件名对应结构而非文献，未判明的逐条作者、文献和派生关系不得猜填。
+`legacyPath`、`legacyLine` 对应 [1ace561](https://github.com/luggroo/bizic-dictionary/tree/1ace561ee01f164c1847a12ce568cb65cd71c6e3) 的文件和行号。核对时保留 Markdown、JSON 和旧读本需要的转义。原文中即使有代码也按文本处理。
 
-这是保留默认内容的兼容层。新授权或撤回前，需要继续审查旧 HTML、内联讨论文字、译释及其派生链。读本固定输出的摘要同时约束模板和证据，缺项或变化停止构建。
+改引文时沿用原 ID，附出处。新增引文时取同文件里下一个未使用的编号，在 Apps 模板相应位置填入引用。文件按用途分组。作者或文献未注明的条目，查到出处再补。
+
+更新后分别核对 [Dictionary](../../scripts/inputs.lock.json)、[Apps](https://github.com/luggroo/bizic-apps/blob/main/dictionary.lock.json) 和 [Translator](https://github.com/luggroo/bizic-translator/blob/main/inputs.lock.json) 的输入版本和输出摘要。撤回材料时，另查旧 HTML、译释、表格及其他引用位置。

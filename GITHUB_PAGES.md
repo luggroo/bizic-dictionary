@@ -1,19 +1,7 @@
-# 土家语知识索引
+# 网站已迁至 Bizic Apps
 
-静态网页位于 site/。较大的文本数据以 gzip 保存；Pages 工作流会解压为原始文件，再发布。
+[毕兹学堂](https://www.tujia.biz/) 的构建、预览、部署和回退都在 [Apps 的网站手册](https://github.com/luggroo/bizic-apps/blob/main/GITHUB_PAGES.md)。
 
-## 首次发布
+本仓 `site/` 仍保存词条、语料、记音规则和兼容脚本。核对校订结果用 `make data`，需要本地预览时用 `make web`。把修改带到正式网站时，先在 [Apps 更新词库版本](https://github.com/luggroo/bizic-apps/blob/main/docs/content-ownership.md)。旧 Pages 工作流保持停用。
 
-仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions，然后运行 Actions → Publish Tujia knowledge index。
-
-## 当前阶段
-
-已优先迁移网页、词典、南北部语法、拼音映射及语料转写文本。扫描页、地图和录音文件尚待补传，对应本地媒体链接暂不可用，来源中的原件链接仍保留。原 Replit 应用文件未改动。
-
-本地预览前解压：`find site -name '*.gz' -exec gzip -dk {} \;`，然后 `python -m http.server 8000 --directory site`。
-
-当前没有离线缓存，本机记音修订及审核结果不会跨设备或跨域名自动同步。手机导航与布局已通过 Chromium 和 WebKit 模拟测试；iOS / Android 真机验收尚未完成。
-
-手机 QA 的修复、覆盖范围和仍缺失的媒体见 [docs/mobile-qa.md](docs/mobile-qa.md)。回归脚本为 `scripts/test-mobile-navigation.cjs`，可用 `BROWSER=webkit` 测试 WebKit，或用 `BASE_URL` 指定线上地址。
-
-详见 docs/repository-coverage.md；Replit 在线数据库后续修改尚未导出核对。
+[Android 资料发布](docs/offline-data-updates.md)继续在本仓运行。

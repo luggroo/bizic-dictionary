@@ -1,42 +1,78 @@
-# 词库维护与三仓输入
+# 词库维护手册
 
-词汇与语料、词例、释义、注释、来源、借词与文白读、Proto Bizic 对应关系和转写规范在本仓校订。研究依据见 research/，词汇审计记录在 docs/。不在应用仓的取数缓存里改词。翻译实验档案、评测及公开展示由 bizic-translator 维护。语法正文、语法分析、引证顺序和读本模板由 bizic-apps 维护。
+## 查一条校订
 
-## 输入合同
+比如要核对 `w9358`，先看原始记录，再看校订表。下面的命令只读文件。
 
-运行 make inputs 获取旧路径所需的输入。构建不执行上游的取数脚本。scripts/inputs.lock.json 记录已审版本，放在现有语言数据作业监听的 scripts/ 下。inputs 各组包含仓名、完整提交、以目标路径为键的上游路径与 SHA-256。views 依次给出模板路径、证据文件及结果摘要。pdfJson 记录 PDF 到旧 JSON 的映射和校验值。任何内容不符应先核对来源，再审查锁变更，不用 main 兜底。设置 BIZIC_SOURCES 为本地三仓的父目录可直接从指定提交读对象。
+```sh
+python3 - <<'PYEX'
+import gzip, json
+with gzip.open("site/dictionary.json.gz", "rt", encoding="utf-8") as f:
+    word = next(w for w in json.load(f)["words"] if w["id"] == "w9358")
+print(word["id"], word["term"], word["attestations"])
+with open("site/gloss-reviews.json", encoding="utf-8") as f:
+    print(json.load(f)["entries"][word["id"]])
+PYEX
+```
 
-旧 macOS 稀疏检出和历史译者需要 docs/reference-grammar.md，构建时校验这份兼容输出与应用模板逐字节相同。语法表格、引文及记音块使用 data/grammar-only/*.jsonl 的稳定引用，不推断未标明的作者。旧 grammar-reviewed-data.js 重新编译有差异，保留其现行已发布快照。语法更新需同时审查模板、引证、译释及编译结果，在应用和译者通过测试后更新这里的锁及兼容输出。单独变动模板仓不会给旧 Android 分配版本。
+`w9358` 的校订状态是 `withheld`。[应用校订的脚本](../scripts/apply-gloss-reviews.py)先比对词条 ID、词形和英文原释。暂缓收录的词如果有多条见证，脚本会停下来，等人逐条核对来源。这里的“见证”指某份材料对这个词的一条记录。
 
-## 词库影子构建
+改整条词的中文释义时，还要逐条检查它的见证。当前脚本会把这次修改应用到它们的 `zh` 字段，原值保存在 `zhBeforeReview`。若只改一本书的释义，先找到那条来源记录。
 
-运行 make shadow，或在 make data 后运行 python3 tools/shadow.py。结果只写入被忽略的 build/shadow-摘要/。每条记录的 id 在相应流内唯一。manifest.json 记录数量和 SHA-256。工具核对词条顺序和 ID，重复键或不完整的词条分片会阻止生成。
+- 改释义时，在 [gloss-reviews.json](../site/gloss-reviews.json) 查对应 ID，保留原书文字。词形决定见 [lexical-form-reviews.js](../site/lexical-form-reviews.js)。独立撰写的说明单列在[编辑注释](../site/editorial-notes.js)，注明作者和依据。引文标明书名、页码或调查点。
+- 核对多来源记录时，保留各自的读音、释义和地点。新增词形前查词条 ID、别名和原记录 ID。同音词分开查，合并决定另记在[归并组](../site/word-merge-groups.js)。
+- 改借词、文白读音和 Proto Bizic 对应关系时，先查 [research](../research/) 和词条来源。改输入法候选表或默认 IPA 时按[同步步骤](input-method-sync.md)重建。
+- `make data` 后在 `build/data/` 查词条详情、义项、别名和例句。构建会重写这个目录。提交前检查 `git diff`，把改动留在来源文件和相应校订表里。
 
-| 流 | 原始依据和限制 |
+## 语法和展示文件
+
+运行 `make inputs`。[版本清单](../scripts/inputs.lock.json)记录 Apps 的语法模板、读本文件和 Translator 的公开译例。每组 `inputs` 指定完整提交、文件路径与 SHA-256。`views` 保存模板与[引文](../data/grammar-only/)合成后的摘要，`pdfJson` 保存从 PDF 恢复旧 JSON 地址所需的信息。设置 `BIZIC_SOURCES` 为三个仓库的父目录，可从本地 Git 对象读取指定提交。
+
+语法分析、章节和引文次序在 [Apps](https://github.com/luggroo/bizic-apps/tree/main/grammar) 修改。这里保留 `docs/reference-grammar.md` 供旧工具读取，构建会比对模板合成结果。现行 `grammar-reviewed-data.js` 与重新编译结果有差异，换表时逐条核对。更新模板或引文后，检查三个仓库的锁文件、合成摘要和原有锚点。翻译实验保存在 [Translator](https://github.com/luggroo/bizic-translator)，网站取用的文件另放在 `showcase/`。
+
+## 十一类数据
+
+`make shadow` 从准备好的词库导出十一份 JSONL，放在 `build/shadow-摘要/`。`manifest.json` 记录行数和 SHA-256。平时还是改上面的来源文件。网站、输入法、翻译工具和 Android 目前都沿用原有格式。
+
+| 文件名（省略 .jsonl） | 内容 |
 | --- | --- |
-| entries、forms | 保留规范词 ID，依记音系统与顺序保留 reading。没有明示义项的词仍保留 |
-| senses、definitions | 仅拆出明确的 senses 和其中的分语言释义。保留原始见证关联，不把词头合并释义回填给各来源 |
-| provenance、sources | 见证以词条和见证 ID 联合定位。保留同一见证多挂接和来源变体，不猜测来源 |
-| examples | 原文相同且 ID 相同的完整对象共用一组 links，区分异文，保留挂接次序，不推断义项 |
-| relations、decisions | 同音边无向去重，其他相关边保留方向。合并、别名及词形决定保留为已应用的基线 |
-| annotations、corrections | 保留编辑注释原记录及 gloss-reviews 的校订和暂缓决定，不自动认领文字作者 |
+| `entries`、`forms` | 词条 ID、分类、方言和按记音系统排列的读法。没有释义的词也可保留 |
+| `senses`、`definitions` | 只拆原数据明确列出的义项，按语言保留释义 |
+| `provenance`、`sources` | 用词条 ID 和见证 ID 找原记录，保留来源变体及同一记录的多处引用 |
+| `examples` | 同 ID 且内容相同的例句共用链接。异文分列，保留挂接顺序 |
+| `relations`、`decisions` | 同音关系去重，其他关系保留方向。归并、别名和词形决定另存 |
+| `annotations`、`corrections` | 编辑注释与释义校订分开，保留暂缓决定。作者不详就留空 |
 
-本阶段没有把影子结果回写成生产主表。顺序号和内容摘要只用于本次快照定位，不作为长期新 ID。全部语料、单义词中未拆分的来源释义、旧版 JS 的校订逻辑及其权利链仍须以原件为准。独立研究和派生内容的逐项归属需要复核。任何按来源撤回须另行验证搜索、候选、静态分片、语法、展示与 Android 全量和增量。不能把这些未过滤的影子文件作为发布包。
-
-## 发布边界
-
-旧站和键盘仍有为兼容打包、校验及既有自动任务保留的实现。不要在这里并行开发应用。生产签名、Gitee、四路 v1 和第一父链版本规则保持原状。先验证 make check-sync、python3 scripts/test-offline-parity.py build/data keyboard/build/platform-reader/learning.zip 以及 python3 keyboard/qa/test_content_delta.py。联合验证时保留锁定提交的可达性，合并前若采用 squash 应先将各锁更新到可长期取得且摘要一致的提交。回退时恢复配套提交与输入锁，已经发出的版本号不能回退。
-
-公开 Git 的历史、外部镜像和已装客户端无法通过删文件召回。新受限原件应单独存放，公开仓仅登记允许公开的出处与制品。不得在 PR 上触发签名和发布。
+导出程序核对原词条顺序、ID 和分片。部分记录的编号来自顺序或摘要，只适合定位这次导出的内容。未分义的释义、整套语料和旧脚本里的校订仍要回查原文件。
 
 ## 只有汉字记音的来源
 
-汉字借音是词形的一种。逐条登记为 scheme = han-phonetic，method = source。不要按“包含汉字”推断。中文释义、推荐用字、汉语借词词源、输入法候选与汉字记音分开。原文的异体、空格、标点、反切提示、旁注和未识别符号保存在见证，未判明音值不补普通话拼音、IPA 或调值。地区、年代和推测记音所据的汉语读法都允许未知。原书明记的调号只记原符号。
+原书用汉字记音时，给这条见证填 `scheme = han-phonetic`。原串中的异体字、空格、标点和夹注照录。书上只记汉字，IPA、拼音和声调就留空。中文释义、借词本字、推荐用字和汉字记音各有用途，分开录。
 
-以下为合成结构测试，不代表实际语料。单条见证可以没有 zh、en、IPA、拼音、调值或义项。
+下面是结构测试用的假数据。“甲・乙”只是用来检查中间的点号能否原样保留。
 
-    {"id":"fixture","attestations":[{"id":"r1","source":"s1","scheme":"han-phonetic","term":"甲・乙〔又作丙〕"}]}
+```json
+{"id":"fixture","attestations":[{"id":"r1","source":"s1","scheme":"han-phonetic","term":"甲・乙〔又作丙〕"}]}
+```
 
-执行 python3 tools/test_shadow.py。影子导出将原串、method 与 attestationIds 保存到 forms.reading，体系见 forms.notation。仅在见证显式声明时补出缺少的原书记音。已有完全相同的见证读法时不重复导入。另一本书的 IPA、方言、地点不能回填给这个见证。后续人工考释应独立留作者、依据与置信度，另建派生读法。原文错误通过校订记录覆盖显示，不能改写原见证。
+运行 `python3 tools/test_shadow.py`。导出后在 `forms.notation` 查记音系统，在 `forms.reading` 查原串、`method = source` 和 `attestationIds`。同一见证已有相同读法时只存一次。原书记音冲突时先核对原页。对读音的后续考释另记作者和依据。
 
-发布时以可见原串作为兜底头形，支持按原串和条目 ID 检索。规范化搜索键与原串分离，保留同形异词。无审定音值时跳过语音转换、依赖拼音的键盘候选与发音。来源只许公开词形时仍保留许可记音，限制释义和派生译文。混有解释文字的旁注需要先按权限拆分。此处只实现维护侧影子导入。旧 Android v1 和译者静态分片没有新增列。真实数据进入产品前要联合验证应用、译者的无义检索与展示。
+这项支持目前限于导出和测试。要在各端展示这类词，仍要验证按原串和 ID 检索、无释义显示、同形分词及无读音时的候选行为。
+
+## 撤回来源
+
+当前构建还没有覆盖所有产品的来源开关。`withheld` 处理单条校订，`make shadow` 导出的内容也未经统一的权限过滤。收到撤回要求时先列出涉及的记录、引用和派生内容，分清原文、改写、独立研究与其他来源。再分别检查网站、搜索、键盘、语法引文、译例、静态分片及 Android 全量和增量。只允许保留词形时，还要验证无释义检索。
+
+受限原件放在单独的受限存储中。公开 Git 历史、镜像、旧安装包和用户设备已有的副本要分别处理。
+
+## 验收
+
+```sh
+make check-sync
+python3 scripts/test-offline-parity.py build/data keyboard/build/platform-reader/learning.zip
+python3 tools/test_inputs.py
+python3 tools/test_shadow.py
+python3 keyboard/qa/test_content_delta.py
+```
+
+见[发布和回退](offline-data-updates.md)及[跨仓兼容检查](translation-skill-contract.md)。

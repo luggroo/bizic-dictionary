@@ -5,6 +5,7 @@ output directory. The ZIP files still work with the standard librime-lua
 extension. Python and Node are build tools only.
 
 ```sh
+make inputs
 python3 -X utf8 keyboard/rime/package.py packages
 ```
 
@@ -14,7 +15,9 @@ indexes and archives out of Git.
 
 ## Regenerate language rules
 
-Edit `keyboard/tools/data/language-rules.json` for suffix forms, fixed tones,
+Use this checkout to compare generated files. Build the user-facing packages in [Apps](https://github.com/luggroo/bizic-apps/blob/main/keyboard/rime/BUILD.md).
+
+In [Dictionary](https://github.com/luggroo/bizic-dictionary/blob/main/docs/input-method-sync.md), edit `keyboard/tools/data/language-rules.json` for suffix forms, fixed tones,
 nominal and terminal classes, chain exceptions, modal prefixes and IPA keys.
 Root rows contain a base, gloss, optional fixed tone letter and marked form.
 Modal rows provide the complete Ye and marked forms in the last two fields.
