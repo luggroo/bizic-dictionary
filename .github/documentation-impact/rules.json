@@ -348,6 +348,7 @@
       "id": "source-import",
       "paths": [
         "research/han-tujia-errata.tsv",
+        "research/han-tujia-page-checks.tsv",
         "scripts/align*",
         "scripts/assemble*",
         "scripts/audit-*",
