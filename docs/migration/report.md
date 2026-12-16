@@ -1,5 +1,7 @@
 # Bizic 单仓迁移核验记录
 
+这份报告记录单仓时期的代码和发布方式。拆仓后的分工见[维护手册](../content-ownership.md)。网站已由 [Apps](https://github.com/luggroo/bizic-apps) 部署。
+
 迁移在词典仓库的 `migration/bizic-platform` 分支进行。成果和发布状态分别记录。网站域名、旧版 APK 和历史 Git 提交都是可独立恢复的基准。[迁移 PR #20](https://github.com/luggroo/bizic-dictionary/pull/20) · [公开站点](https://tujia.biz/) · [0.4.6 历史下载](https://github.com/luggroo/bizic-keyboard/releases/tag/v0.4.6)
 
 ## 代码和数据的归属

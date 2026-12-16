@@ -3,15 +3,50 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['site/**', 'offline/**', 'scripts/**', 'keyboard/**', '.github/workflows/language-data.yml']
+    paths:
+      - 'site/**'
+      - 'offline/**'
+      - 'scripts/**'
+      - 'keyboard/**'
+      # Keep documentation and generated snapshots out of the release queue.
+      - '!**/*.[mM][dD]'
+      - '!**/*.[mM][aA][rR][kK][dD][oO][wW][nN]'
+      - '!**/*.[mM][dD][xX]'
+      - '!**/*.[rR][sS][tT]'
+      - '!**/*.[aA][dD][oO][cC]'
+      - '!keyboard/docs/**'
+      - '!keyboard/learning-content/learning.zip'
+      - '!keyboard/learning-content/learning.sha256'
+      - '!site/keyboard/sync-manifest.json'
 permissions:
   contents: read
 concurrency:
   group: android-language-data
   cancel-in-progress: false
 jobs:
-  prepare:
+  changes:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      publish: ${{ steps.inputs.outputs.publish }}
+    steps:
+      # GitHub can ignore path filters on a large push or a diff timeout.
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with:
+          fetch-depth: 0
+          sparse-checkout: tools
+          persist-credentials: false
+      - id: inputs
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          publish=$(python3 tools/android_changes.py "$BEFORE" HEAD)
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+  prepare:
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.publish == 'true'
     runs-on: ubuntu-24.04
     outputs:
       revision: ${{ steps.content.outputs.revision }}
@@ -94,10 +129,9 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin main
-          # refresh-reader regenerates these outputs without triggering another release run.
-          if ! git diff --quiet HEAD FETCH_HEAD -- site offline scripts keyboard .github/workflows/language-data.yml \
-              ':(exclude)keyboard/learning-content/learning.zip' ':(exclude)keyboard/learning-content/learning.sha256' \
-              ':(exclude)site/keyboard/sync-manifest.json'; then
+          # A newer guide or generated snapshot must not suppress a data release.
+          superseded=$(python3 tools/android_changes.py HEAD FETCH_HEAD)
+          if [[ "$superseded" == true ]]; then
             echo "A newer language-data build supersedes this revision."
             exit 0
           fi

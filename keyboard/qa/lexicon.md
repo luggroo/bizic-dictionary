@@ -1,5 +1,7 @@
 # 词库、连续分词与下一词联想评测
 
+复测时先在仓库根目录运行 `make data`，再从 `keyboard/` 执行命令。以下数字对应当时的测试集。
+
 在共用输入核心中测试 526 个土家语词条或词组。每个词按相同权重计一次。此处测试基础词表，安卓还加载北部扩展词表。汉字候选要给出预期词条 ID、字形、完整与简明汉义，并消耗正确数量的 UTF-16 单元才算命中。合并了不同词义的拼音候选可以不带词条 ID，但须包含原词义、正确拼写和输入长度。首位和前三位均计入全部候选。
 
 ## 词条与同形词
@@ -95,7 +97,7 @@ python3 qa/test_candidate_senses.py
 在仓库根目录运行下列命令。依赖 Python 3、Node.js、C++17 编译器，以及包含学堂逐词标注和转换脚本的本地快照。
 
 ```sh
-python3 qa/lexicon.py --site /workspace/bizic-dictionary/site --out /tmp/lexicon.md
+python3 qa/lexicon.py --site ../build/data --out /tmp/lexicon.md
 ```
 
 本评测直接调用实际 C ABI。词条覆盖反映当前表内的一致性与候选次序。自由口语和真实使用时发生的输入错误需要另行取样。安卓系统输入框的手写选义与候选提交见[设备实测](device.md)。

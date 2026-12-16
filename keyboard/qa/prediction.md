@@ -1,5 +1,7 @@
 # 下一词能猜中多少，能省几次点按
 
+复测时先在仓库根目录运行 `make data`，再从 `keyboard/` 执行命令。以下数字对应当时的测试集。
+
 在 10,404 个留出词位上，以最多 32 个已确认词作上下文，四张可见候选卡共命中 85 个（0.82%）。旧邻接模型命中 54 个。按整套来源留出时，单纯按词频排序的前四命中数更高。
 
 ## 整篇留出
@@ -50,7 +52,7 @@
 在仓库根目录使用 Python 3、Node.js、C++17 编译器和毕兹学堂网站快照运行。
 
 ```sh
-python3 qa/prediction.py /workspace/bizic-dictionary/site
+python3 qa/prediction.py ../build/data
 ```
 
 [分折结果及文件校验值](results/prediction.json) · [模型训练器](../tools/prediction_model.py)

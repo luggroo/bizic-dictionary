@@ -3,6 +3,18 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - '**/*.[mM][dD]'
+      - '**/*.[mM][aA][rR][kK][dD][oO][wW][nN]'
+      - '**/*.[mM][dD][xX]'
+      - '**/*.[rR][sS][tT]'
+      - '**/*.[aA][dD][oO][cC]'
+      - 'keyboard/docs/**'
+      - 'docs/**'
+      - '.github/documentation-impact/**'
+      - '.github/workflows/documentation-impact.yml'
+      - '.github/workflows/language-data.yml'
+      - '.github/workflows/refresh-reader.yml'
+      - 'tools/android_changes.py'
       - 'keyboard/learning-content/learning.zip'
       - 'keyboard/learning-content/learning.sha256'
       - 'site/keyboard/sync-manifest.json'

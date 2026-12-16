@@ -1,5 +1,5 @@
 # 借词与地方读音
 
-移自 [bizic-translator 的原始版本](https://github.com/luggroo/bizic-translator/tree/93a498d8fea0fbf96e981d3b6ecb22145df940b6)。此目录保留原路径、字符表、规则、上游授权及出处。不要把资料的公开可读性当成统一的再许可。
+[读音表、规则和文献](data/)移自 [Translator 的原始版本](https://github.com/luggroo/bizic-translator/tree/93a498d8fea0fbf96e981d3b6ecb22145df940b6)。这里维护地方读音、借词材料、文白标记、同音审计和声符资料。各来源沿用自己的许可和署名要求。
 
-在这里维护核对依据、读音证据及规则。保留原表、同音审计、声符和地区登记的内部相对路径。translator 的构建工具消费固定版本，重建两套技能与 Python 包用的压缩表。修改时在 translator 临时检出中运行取数、编译和导出检查，将变化的审核表与派生表送回本目录评审。不得将编译输出当作另一份独立研究结论。
+改读音时先核对调查点、原书页码、字形和用例，再改记录。保留原表之间的相对路径。用 [Translator 的编译和测试步骤](https://github.com/luggroo/bizic-translator/blob/main/docs/loan-pronunciation-lookup.md#构建与验证)复查查询结果。校订表和来源依据留在这里，Translator 按固定提交重建 Python 包和 Skill 使用的查询表。
