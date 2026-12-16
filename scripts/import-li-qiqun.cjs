@@ -109,6 +109,12 @@ function main() {
   dict.words=dict.words.filter(w=>w.source!==source);
   data.corpus=data.corpus.filter(c=>c.source!==source);
   const groups={},issues=[],mergeReview=[],seen=new Set();
+  const corrections=new Map();
+  for(const line of fs.readFileSync(path.join(research,'errata.tsv'),'utf8').trimEnd().split(/\r?\n/u).slice(1)){
+    const [id,page,row,verification,was,now]=line.split('\t');
+    if(corrections.has(id)||!['book','page','unverif'].includes(verification))throw Error('Invalid correction '+id);
+    corrections.set(id,{page,row,verification,was,now});
+  }
   const withheld={words:[],corpus:[]};
   const decisions=new Map(fs.readFileSync(path.join(research,'reviewed-merges.tsv'),'utf8').trimEnd().split('\n').slice(1)
     .map(line=>{const [id,,target]=line.split('\t');return [id,target];}));
@@ -124,14 +130,21 @@ function main() {
     if(!/^P[0-4]$/u.test(tier)||seen.has(id))throw Error('Invalid tier or repeated ID '+id);
     seen.add(id);
     counts.tiers[tier]=(counts.tiers[tier]||0)+1;
-    const visible=['P0','P1'].includes(tier)||/(?:pʰ?|m)ɨ/u.test(r.headword);
+    const correction=corrections.get(id);
+    if(correction && (r.headword!==correction.now || r.line!==correction.row || r.pdf_page!==correction.page ||
+       !r.raw_entry.startsWith('['+r.headword+']')))throw Error('Conflicting erratum '+id);
+    // The corrected pʰi of 曳皮曳巴 supersedes pʰɨ. Keep its existing public link.
+    const visible=id==='li2021-48-16'||['P0','P1'].includes(tier)||/(?:pʰ?|m)ɨ/u.test(r.headword);
     const convert=(key,ipa,zh)=>{
       const form=transcribe(ipa);
       if(form.issues.length)review(r,key,ipa,zh,form.issues.join(' / '));
       return form.ye;
     };
     const addCorpus=(key,title,ipa,ye,original,originalIPA=ipa)=>{
-      (visible?data:withheld).corpus.push({id:key,source,bookSentence:true,code:key.slice(7),genre:'例句',title,ipa,originalIPA,
+      const corrected = correction && (key===id || /[~～]/u.test(originalIPA));
+      (visible?data:withheld).corpus.push({id:key,source,bookSentence:true,
+        ...(corrected?{previousIPA:key===id?correction.was:originalIPA.replace(/[~～]/gu,correction.was),
+          correctionStatus:correction.verification}:{}),code:key.slice(7),genre:'例句',title,ipa,originalIPA,
         original,spellings:ye?[{ye,accent:profile.yeToAccent(ye)}]:[],annotation:ye?'':'原表标音待核',
         text:[title,ipa,ye,ye&&profile.yeToAccent(ye)].filter(Boolean).join('\n'),
         locations:[location],people:[],dialect:'北部',audio:'',page:+r.pdf_page,printedPage:+r.printed_page});
@@ -159,6 +172,11 @@ function main() {
     const att={id,source,term:r.headword,zh:r.gloss,pos,scheme:'IPA',locator,dialect:'北部',location,collection:book,
       originalIPA:r.headword,dictionarySource:{headword:r.headword,originalIPA:r.headword,page:r.printed_page,pdfPage:r.pdf_page,
       line:r.line,aspect:r.aspect,etymology:r.etymology_note,loanClass:r.loan_class,originalPos:r.pos,hasSic:r.has_sic==='1',text:r.raw_entry}};
+    if(correction){
+      att.originalTerm=correction.was;
+      att.correctionStatus=correction.verification;
+      att.parserCorrection=(correction.verification==='unverif'?'暂据勘误表校订，原书读音待核。':'据勘误表校订。')+'校订前词头为 /'+correction.was+'/。';
+    }
     const w={id,source,sourceIds:[source],term:ye||r.headword,zh:r.gloss,en:'',pos,positions:pos?pos.split('/'):[],
       scheme:ye?'叶式拼音':'IPA',dialect:'北部',dialects:['北部'],location,locator,collection:book,collections:[book],
       attestations:[att],notations:{ipa:[{text:r.headword,method:'source',attestationIds:[id],originalTexts:[r.headword]}],
@@ -177,6 +195,7 @@ function main() {
       mergeReview.push([tier,r.printed_page,id,r.headword,ye,r.gloss,matches.length?basis+'有多个候选':'同音，核对有无引申关系',possible.map(w=>w.id+' '+w.zh).join(' | ')]);
     }
   }
+  for(const id of corrections.keys())if(!seen.has(id))throw Error('Unknown erratum '+id);
   dict.sourceMergeGroups={...dict.sourceMergeGroups,[source]:Object.entries(groups).map(([id,ids])=>[id,...ids])};
   const topic='词汇与词义';
   const record={id:source,title:'《土家语汉语词典》（李启群等，2021）',mime_type:'text/tab-separated-values',size:String(buffer.length),

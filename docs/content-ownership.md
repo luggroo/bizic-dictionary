@@ -45,6 +45,22 @@ PYEX
 
 导出程序核对原词条顺序、ID 和分片。部分记录的编号来自顺序或摘要，只适合定位这次导出的内容。未分义的释义、整套语料和旧脚本里的校订仍要回查原文件。
 
+## 保靖与他砂的词表校订
+
+保靖词表用含表头的行号定位。核对页码、汉义和校订前读音后，在 [校订表](../research/baojing-shilu-errata.tsv) 保留原标音、音节数和存疑标记，更新词表及 [例句清单](../research/baojing-example-selection.json) 的 SHA-256。校订音有一部分由记音汉字推定，原始记录与释义可分别查核。保靖的 iuŋ、uo、uẽ、iẽ 在本站分别写作 iong、o、un、ien。原书第 132 页“洗”保留括号内的异读。缺调或没有可靠拼写的形式保留 IPA。
+
+第十一章山歌自第 177 页起，至第 298 页结束。歌曲按书中标题分为 55 首，1,533 行分别保存音标、记音字和汉译。原书页码与 PDF 页码相差 15 页。第 181 页“谢”据其他迎客歌校订为 ɕie³⁵，保留原读 xie³⁵。“嘿”和“哈衣”保留 xi。
+
+从 Drive 下载[词汇表](https://drive.google.com/file/d/1_DjybJoB4YoBgwMv76QScajQs3lR-3uG/view)和[山歌对照表](https://drive.google.com/file/d/1jt1fjKgjmUcajSQJ03dmT6Y7AxByO9uF/view)后，按顺序执行以下命令。若同时更新[他砂](../research/li-qiqun-2021/README.md)，先导入他砂。
+
+```sh
+node scripts/import-baojing-shilu.cjs /path/to/保靖县土家语实录_词汇表.tsv
+node scripts/import-baojing-songs.cjs /path/to/保靖县土家语实录_山歌对照表.tsv
+make data
+node scripts/test-baojing-examples.cjs build/data
+node scripts/test-li-qiqun.cjs build/data
+```
+
 ## 只有汉字记音的来源
 
 原书用汉字记音时，给这条见证填 `scheme = han-phonetic`。原串中的异体字、空格、标点和夹注照录。书上只记汉字，IPA、拼音和声调就留空。中文释义、借词本字、推荐用字和汉字记音各有用途，分开录。

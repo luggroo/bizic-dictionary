@@ -674,7 +674,7 @@ inline constexpr Phrase phrases[] = {
     {"zhengyu", "蒸鱼", "w2139 w2297", "composed", ""},
     {"zhengyutou", "蒸芋头", "w1600 w2297", "composed", ""},
     {"zhibu", "织布", "li2021-161-13", "dictionary", ""},
-    {"zhimabu", "织麻布", "w414 w2200", "composed", ""},
+    {"zhimabu", "织麻布", "baojing-shilu-1480", "dictionary", ""},
     {"zhongbaicai", "种白菜", "w257 w598", "composed", ""},
     {"zhongdamai", "种大麦", "w1402 w598", "composed", ""},
     {"zhongdaogu", "种稻谷", "w1337 w598", "composed", ""},
