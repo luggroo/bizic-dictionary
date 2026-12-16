@@ -10,6 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_ID = 'yang2011-xl'
+SCHEME = '叶式拼音（小龙热专用，后加）'
 SOURCE = {
     'id': SOURCE_ID,
     'title': '湖南西部四种濒危语言调查',
@@ -115,20 +116,35 @@ def export(rows):
         a = {
             'id': r['id'], 'source': SOURCE_ID, 'dialect': '北部', 'location': '小龙热',
             'collection': SOURCE['collection'], 'term': r['pinyin_original'],
-            'scheme': '小龙热拼音（后加）', 'zh': r['gloss_zh'], 'en': '', 'pos': '',
+            'scheme': SCHEME, 'zh': r['gloss_zh'], 'originalZh': r['gloss_zh'], 'en': '', 'pos': '',
+            'notationProfile': SOURCE_ID, 'category': r['category'],
             'locator': f"{r['category']}，词表第 {r['source_row']} 项",
             'dictionarySource': r,
         }
         if r['erratum']:
             a['correctedTerm'] = r['pinyin_corrected']
-        forms = [
-            {'text': r['pinyin_corrected'], 'method': 'supplied-pinyin', 'attestationIds': [r['id']]},
-            {'text': r['ipa_from_corrected_pinyin'], 'method': 'pinyin-back-converted', 'attestationIds': [r['id']]},
-        ]
+        # Standard dictionary notation slots with an explicit source-specific profile.
+        # Never present derived IPA as an independently transcribed original.
+        ye = {
+            'text': r['pinyin_corrected'],
+            'method': 'editorial-correction' if r['erratum'] else 'source',
+            'profile': SOURCE_ID, 'attestationIds': [r['id']],
+            'originalTexts': [r['pinyin_original']],
+            'ipaForms': [r['ipa_from_corrected_pinyin']],
+        }
+        ipa = {
+            'text': r['ipa_from_corrected_pinyin'], 'method': 'derived',
+            'profile': SOURCE_ID, 'attestationIds': [r['id']],
+            'derivation': 'pinyin-back-converted', 'ipaVerified': False,
+        }
         words.append({
             **a, 'sourceIds': [SOURCE_ID], 'dialects': ['北部'], 'collections': [SOURCE['collection']],
+            'schemes': [SCHEME], 'positions': [], 'categories': [r['category']],
+            'forms': list(dict.fromkeys([r['pinyin_original'], r['pinyin_corrected'],
+                                         r['ipa_from_original_pinyin'], r['ipa_from_corrected_pinyin']])),
+            'zhVariants': [r['gloss_zh']], 'glosses': [],
             'attestations': [a], 'term': r['pinyin_corrected'],
-            'notations': {'xiaolongre': [forms[0]], 'ipa': [forms[1]]},
+            'notations': {'ye': [ye], 'ipa': [ipa], 'brassett': [], 'accent': []},
             'publicationStatus': 'withheld',
         })
     held = json.dumps({'source': SOURCE, 'words': words, 'corpus': []},

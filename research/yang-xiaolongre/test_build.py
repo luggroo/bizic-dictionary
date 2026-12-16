@@ -42,6 +42,19 @@ class XiaolongreTest(unittest.TestCase):
         self.assertTrue(all(x['publicationStatus']=='withheld' for x in held['words']))
         self.assertTrue(all(x['attestations'][0]['dictionarySource']['pinyin_raw']
                             for x in held['words']))
+        for word in held['words']:
+            self.assertEqual(set(word['notations']), {'ye','ipa','brassett','accent'})
+            self.assertEqual(word['positions'], [])
+            self.assertEqual(word['notations']['ye'][0]['text'], word['term'])
+            self.assertEqual(word['notations']['ye'][0]['profile'], 'yang2011-xl')
+            self.assertEqual(word['notations']['ipa'][0]['method'], 'derived')
+            self.assertFalse(word['notations']['ipa'][0]['ipaVerified'])
+            self.assertEqual(word['notations']['ipa'][0]['attestationIds'], [word['id']])
+            self.assertEqual(word['notations']['brassett'], [])
+            self.assertEqual(word['notations']['accent'], [])
+            self.assertIn(word['term'], word['forms'])
+            self.assertEqual(word['attestations'][0]['term'],
+                             word['dictionarySource']['pinyin_original'])
 
 
 if __name__ == '__main__':

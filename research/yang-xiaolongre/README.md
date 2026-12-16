@@ -11,6 +11,8 @@
 - `withheld.json.gz`：暂缓公开的结构化词库记录，保留来源见证，未与现有北部其他调查点词条归并。含有词组、语法例和省略式的调查项也原样保存，暂不强行切词。
 - `build.py`：在本目录内生成上述两份结构化数据；不修改网站或构建产物。
 
+词条结构与网站其他来源一致：使用 `sourceIds`、`attestations`、`forms`、`positions`、`zhVariants`、`notations.ye`、`notations.ipa` 等通用字段。叶式拼音记录使用独立 `yang2011-xl` profile，`notations.brassett` 和 `notations.accent` 暂为空；未来发布须让读者的显示和索引逻辑识别该 profile，不自动套用龙山的拼音规范化。原来源见证保留截图中提供的拼音，而非把反推音标冒称原书音标。
+
 IPA 字段为从所给拼音方案**逆转的标准化 IPA**，不是逐字逐条从原书版面独立核录的 IPA；不把后加拼音归于杨再彪，也不把勘误自动视为原书校订已定案。
 
 ## 特殊拼写
