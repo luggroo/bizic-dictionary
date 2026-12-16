@@ -45,6 +45,10 @@ PYEX
 
 导出程序核对原词条顺序、ID 和分片。部分记录的编号来自顺序或摘要，只适合定位这次导出的内容。未分义的释义、整套语料和旧脚本里的校订仍要回查原文件。
 
+## 坡脚词表校订
+
+《汉土家语词典》的[词汇表](https://drive.google.com/file/d/129i49OLgzuSONFwWnK20mUjMJ5vH86FF/view)保留原始转录和例句。[校订表](../research/han-tujia-errata.tsv)按来源编号逐条列出新旧拼音、音标和校订状态。行号从表头算起，PDF 页码比书页大 32。遇到同形词，核对义项和记音字后再改指定音节。按[导入说明](han-tujia-import.md)重建检索数据、输入法和离线读本。
+
 ## 保靖与他砂的词表校订
 
 保靖词表用含表头的行号定位。核对页码、汉义和校订前读音后，在 [校订表](../research/baojing-shilu-errata.tsv) 保留原标音、音节数和存疑标记，更新词表及 [例句清单](../research/baojing-example-selection.json) 的 SHA-256。校订音有一部分由记音汉字推定，原始记录与释义可分别查核。保靖的 iuŋ、uo、uẽ、iẽ 在本站分别写作 iong、o、un、ien。原书第 132 页“洗”保留括号内的异读。缺调或没有可靠拼写的形式保留 IPA。

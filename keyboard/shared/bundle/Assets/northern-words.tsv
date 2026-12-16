@@ -17440,7 +17440,7 @@ han-tujia-1-b01edaf34b9146	af		阿	啊			0	tujia	阿	a	á	啊
 han-tujia-1-dc581460818041	ar		阿	吖			0	tujia	阿	a	ǎ	吖		
 han-tujia-1-45f8eb44cb612b	av		阿	阿			0	tujia	阿	a	à	阿		
 han-tujia-1-5a02d7540f15cd	axliex		蛋	阿咧			0	tujia	蛋	alie	āliē	阿|咧		
-han-tujia-1-c609c87ebbf5a5	afaf		搅；搅拌；拌；拌和；漤；阿	啊啊			0	tujia	阿	a'a	á'á	啊|啊		
+han-tujia-1-c609c87ebbf5a5	afhxaf		搅；搅拌；拌；拌和；漤；阿	啊呃啊			0	tujia	阿	ahxa	áhxá	啊|呃啊		
 han-tujia-1-3a38b71c43b150	arsir		白；皓；素；阿	吖石			0	tujia	阿	asi	ǎsǐ	吖|石		
 han-tujia-1-7b8d3eea054f3a	avser		谁	阿色			0	tujia	谁	ase	àsě	阿|色		
 han-tujia-1-32110bf8fd0543	avcanxkar		阿昌族	阿昌咔			0	tujia	阿昌族	acanka	àcānkǎ	阿|昌|咔		
@@ -17453,7 +17453,7 @@ han-tujia-198-2508286937f99e	arbav		公公	吖巴			0	tujia	公公	aba	ǎbà	吖
 han-tujia-302-8852fdc2913e00	arbav		看	吖巴			0	tujia	看	aba	ǎbà	吖|巴		
 han-tujia-325-7b5e07d2b57376	arbav		老子	吖巴			0	tujia	老子	aba	ǎbà	吖|巴		
 han-tujia-1-2058782394b443	parpux		爷爷；祖父；公公；老公公；阿公；爹爹；叔公；叔祖；爷；祖	爬铺			0	tujia	阿公	papu	pǎpū	爬|铺		
-han-tujia-1-0beecd3d964bdf	porpavceiv		阿公	婆啪此			0	tujia	阿公	popacei	pǒpàcèi	婆|啪|此		
+han-tujia-1-0beecd3d964bdf	porpavciv		阿公	婆啪此			0	tujia	阿公	popaci	pǒpàcì	婆|啪|此		
 han-tujia-324-b757f55ce335af	pofgaf		老道	破尬			0	tujia	老道	poga	pógá	破|尬		
 han-tujia-1-d86638eebe224f	tivmav		阿訇	体马			0	tujia	阿訇	tima	tìmà	体|马		
 han-tujia-542-c4b1036fd0b286	tivmav		土老司	体马			0	tujia	土老司	tima	tìmà	体|马		
@@ -19591,7 +19591,7 @@ han-tujia-18-51e61533366114	kaxpuxkaxtaix		斑斓	卡铺卡胎			0	tujia	斑斓	
 han-tujia-18-4fb1a5dc934810	cuov bev		搬家				0	phonetic	搬家	cuo be	cuò bè			
 han-tujia-18-2fed0528677274	sardoufhuof		搬弄是非				0	phonetic	搬弄是非	sadouhuo	sǎdóuhuó			
 han-tujia-18-e480bc4cba055f	bev		搬运	柏			0	tujia	搬运	be	bè	柏		
-han-tujia-18-7cf365891fcb9c	bavmorhxif		搬走	巴莫诶			0	tujia	搬走	bamohxi	bàmǒhxí	巴|莫|诶		
+han-tujia-18-7cf365891fcb9c	bevmorhxif		搬走	柏莫诶			0	tujia	搬走	bemohxi	bèmǒhxí	柏|莫|诶		
 han-tujia-18-0ff4bf071b4787	bievavlier		搬走	憋阿列			0	tujia	搬走	bie'alie	biè'àliě	憋|阿|列		
 han-tujia-18-d0bad24459944d	bevlur		搬迁	柏录			0	tujia	搬迁	belu	bèlǔ	柏|录		
 han-tujia-18-dde5efe859e545	dar		颁	达			0	tujia	颁	da	dǎ	达		
@@ -20315,7 +20315,7 @@ han-tujia-287-ed879513b7c7f4	cerluof		浸透				0	phonetic	浸透	celuo	cěluó
 han-tujia-540-317def6fcb6a0b	cerluof		透				0	phonetic	透	celuo	cěluó			
 han-tujia-25-f139f1cf61088e	hanfsiur		饱				0	phonetic	饱	hansiu	hánsiǔ			
 han-tujia-514-e69b27c3df54b0	hanfsiur		算了				0	phonetic	算了	hansiu	hánsiǔ			
-han-tujia-25-7a4037a46ec626	tifngiev		饱嗝儿				0	phonetic	饱嗝儿	tingie	tíngiè			
+han-tujia-25-7a4037a46ec626	tifngev		饱嗝儿	替额			0	tujia	饱嗝儿	tinge	tíngè	替|额		
 han-tujia-25-038cffe337c65d	gufzuvzur		饱满	固珠祝			0	tujia	饱满	guzuzu	gúzùzǔ	固|珠|祝		
 han-tujia-164-75fb73b3544aa2	gufzuvzur		肥硕	固珠祝			0	tujia	肥硕	guzuzu	gúzùzǔ	固|珠|祝		
 han-tujia-170-d224a343063056	gufzuvzur		丰满	固珠祝			0	tujia	丰满	guzuzu	gúzùzǔ	固|珠|祝		
@@ -20556,6 +20556,7 @@ han-tujia-27-bf7c50cb633017	lifzafgafmev		暴君	利炸尬墨			0	tujia	暴君	l
 han-tujia-27-2284a506476b93	lifzafxievqiv		暴力	利炸写起			0	tujia	暴力	lizaxieqi	lízáxièqì	利|炸|写|起		
 han-tujia-27-af61984bdb92cc	lifzafsivkav		暴利	利炸使卡			0	tujia	暴利	lizasika	lízásìkà	利|炸|使|卡		
 han-tujia-27-286c7f4c8dad38	defkaflaflaovgav		暴烈	德克啊腊老尕			0	tujia	暴烈	dekalalaoga	dékálálàogà	德|克啊|腊|老|尕		
+han-tujia-27-558b2703bcb983	zirduorjiflur		暴露无遗				0	phonetic	暴露无遗	ziduojilu	zǐduǒjílǔ			
 han-tujia-27-e8fcb78e75d9f9	defkaflafwuvcav		暴乱	德克啊腊乌差			0	tujia	暴乱	dekalawuca	dékáláwùcà	德|克啊|腊|乌|差		
 han-tujia-27-7fc643f91a3cc4	lifzafjirgivdiv		暴跳如雷	利炸吉格以低			0	tujia	暴跳如雷	lizajigidi	lízájǐgìdì	利|炸|吉|格以|低		
 han-tujia-27-eece9c01bce434	nuovdefkaflav		暴徒				0	phonetic	暴徒	nuodekala	nuòdékálà			
@@ -20612,6 +20613,7 @@ han-tujia-700-1b44eb4d1efb1e	bur		炸	不			0	tujia	炸	bu	bǔ	不
 han-tujia-707-e4b58e6e2e6f3b	bur		长	不			0	tujia	长	bu	bǔ	不		
 han-tujia-761-b8dfd87957ad01	bur		作	不			0	tujia	作	bu	bǔ	不		
 han-tujia-28-cfd442b350d475	paofzuf		鞭炮；爆竹	炮住			0	tujia	鞭炮	paozu	páozú	炮|住		
+han-tujia-28-a7b4ff32065145	bavrar		陂	巴日锕			0	tujia	陂	bara	bàrǎ	巴|日锕		
 han-tujia-28-adc15bbce6afa4	beivbeiv		杯	杯杯			0	tujia	杯	beibei	bèibèi	杯|杯		
 han-tujia-403-0ac37ab7150e50	beivbeiv		瓯子	杯杯			0	tujia	瓯子	beibei	bèibèi	杯|杯		
 han-tujia-28-34670ca4719bc0	afcevqierbif		杯	啊车切币			0	tujia	杯	aceqiebi	ácèqiěbí	啊|车|切|币		
@@ -20719,7 +20721,7 @@ han-tujia-337-3a2608a0be8f9a	livwongr		悢悢				0	phonetic	悢悢	liwong	lìwǒ
 han-tujia-474-d4705a27f0618d	livwongr		伤心				0	phonetic	伤心	liwong	lìwǒng			
 han-tujia-580-2d45c48711f024	livwongr		衋				0	phonetic	衋	liwong	lìwǒng			
 han-tujia-29-4679a2c59e7d54	livkuovlivcivcav		悲恸				0	phonetic	悲恸	likuolicica	lìkuòlìcìcà			
-han-tujia-29-60d5e4e05b1dbb	hxefmorzif		悲泣	轭莫致			0	tujia	悲泣	hxemozi	hxémǒzí	轭|莫|致		
+han-tujia-29-60d5e4e05b1dbb	hxiefmorzif		悲泣	呃夜莫致			0	tujia	悲泣	hxiemozi	hxiémǒzí	呃夜|莫|致		
 han-tujia-29-18c142b0c2f292	xinvjiv		碑	新几			0	tujia	碑	xinji	xìnjì	新|几		
 han-tujia-29-82309244a40abe	xinvjivkuovbav		碑额				0	phonetic	碑额	xinjikuoba	xìnjìkuòbà			
 han-tujia-29-006da05b057010	xinvjivcivciv		碑记	新几此此			0	tujia	碑记	xinjicici	xìnjìcìcì	新|几|此|此		
@@ -20921,6 +20923,7 @@ han-tujia-662-75105a62bcc284	kur		影	窟			0	tujia	影	ku	kǔ	窟
 han-tujia-760-9f36be32edd4ad	kur		嘬	窟			0	tujia	嘬	ku	kǔ	窟		
 han-tujia-31-ba38261b772ea6	kevkarqivqivraf		奔驰	客咔起起日啊			0	tujia	奔驰	kekaqiqira	kèkǎqìqìrá	客|咔|起|起|日啊		
 han-tujia-31-a618070e60883d	sefminftarhufxivcar		奔窜	社命踏互希查			0	tujia	奔窜	semintahuxica	sémíntǎhúxìcǎ	社|命|踏|互|希|查		
+han-tujia-31-f136c68168b71f	huarhuarduor		奔流				0	phonetic	奔流	huahuaduo	huǎhuǎduǒ			
 han-tujia-32-ef33213541ef59	huarhuarraf		奔腾	哗哗日啊			0	tujia	奔腾	huahuara	huǎhuǎrá	哗|哗|日啊		
 han-tujia-32-e8cfbe8dd292be	luanftianvraf		奔突	乱添日啊			0	tujia	奔突	luantianra	luántiànrá	乱|添|日啊		
 han-tujia-32-ea195e8d5e4378	zarzarhuvcar		跑	扎扎呼查			0	tujia	跑	zazahuca	zǎzǎhùcǎ	扎|扎|呼|查		
@@ -21329,7 +21332,7 @@ han-tujia-638-44fa5512880ab4	ar		也	吖			0	tujia	也	a	ǎ	吖
 han-tujia-661-d1f42c7cf96ff8	ar		迎	吖			0	tujia	迎	a	ǎ	吖		
 han-tujia-701-492e3450f2e39a	ar		摘	吖			0	tujia	摘	a	ǎ	吖		
 han-tujia-720-62d585c9c6ca15	ar		支取	吖			0	tujia	支取	a	ǎ	吖		
-han-tujia-36-b506fd2b12db32	nierhxefar		毙命	业轭吖			0	tujia	毙命	niehxe'a	niěhxé'ǎ	业|轭|吖		
+han-tujia-36-b506fd2b12db32	nierhxief ar		毙命	业呃夜吖			0	tujia	毙命	niehxie a	niěhxié ǎ	业|呃夜|吖		
 han-tujia-36-a283e5f5006384	derkarlaf		敝	得咔腊			0	tujia	敝	dekala	děkǎlá	得|咔|腊		
 han-tujia-36-c522a5946c0dc3	cuorxiefdefkaflaf		敝屣				0	phonetic	敝屣	cuoxiedekala	cuǒxiédékálá			
 han-tujia-36-64b317474e1be5	xief		关；闭	谢			0	tujia	关	xie	xié	谢		
@@ -21801,7 +21804,7 @@ han-tujia-689-2db228afaae53a	gaf		栽	尬			0	tujia	栽	ga	gá	尬
 han-tujia-697-22473620e5b393	gaf		齰	尬			0	tujia	齰	ga	gá	尬		
 han-tujia-739-6b50f9df47ecfd	gaf		蛀	尬			0	tujia	蛀	ga	gá	尬		
 han-tujia-42-7a3bb80db06fc4	lenfsaivbufliv		冰雹	愣筛布里			0	tujia	冰雹	lensaibuli	lénsàibúlì	愣|筛|布|里		
-han-tujia-42-7829f2b70f575b	wufqifqivderder		冰凉	务气起得得			0	tujia	冰凉	wuqiqidede	wúqíqìdědě	务|气|起|得|得		
+han-tujia-42-7829f2b70f575b	wufqifqivdairdair		冰凉	务气起待待			0	tujia	冰凉	wuqiqidaidai	wúqíqìdǎidǎi	务|气|起|待|待		
 han-tujia-42-51fa3ac829e19d	arbartanr		冰糖	吖八弹			0	tujia	冰糖	abatan	ǎbǎtǎn	吖|八|弹		
 han-tujia-42-9ffd7555e97cac	lenfgouvzivcuorxief		冰鞋				0	phonetic	冰鞋	len'gouzicuoxie	lén'gòuzìcuǒxié			
 han-tujia-42-a860c74f3291a1	sufsuvcanvcanv		冰天雪地	树书昌昌			0	tujia	冰天雪地	susucancan	súsùcàncàn	树|书|昌|昌		
@@ -22439,7 +22442,7 @@ han-tujia-722-d7d1b2341cc41a	curcurlaflaf		直	出出腊腊			0	tujia	直	cucula
 han-tujia-52-13e76d2c55d1e0	tafrev		不漂亮	拓惹			0	tujia	不漂亮	tare	tárè	拓|惹		
 han-tujia-90-67d9b88df01543	tafrev		丑	拓惹			0	tujia	丑	tare	tárè	拓|惹		
 han-tujia-52-4d9a4bb5222bee	huirhuir		不平	回回			0	tujia	不平	huihui	huǐhuǐ	回|回		
-han-tujia-53-0f1c04846a7df0	lirdafdavpanr		不期而遇	立大打盘			0	tujia	不期而遇	lidadapan	lǐdádàpǎn	立|大|打|盘		
+han-tujia-53-0f1c04846a7df0	lirdafdavbanv		不期而遇	立大打班			0	tujia	不期而遇	lidadaban	lǐdádàbàn	立|大|打|班		
 han-tujia-53-aabb8fa1ce903e	-hivcev		不起	黑以车			0	tujia	不起	-hice	-hìcè	黑以|车		
 han-tujia-53-a3e1e8c155110b	hivcaov		不起了	黑以超			0	tujia	不起了	hicao	hìcào	黑以|超		
 han-tujia-54-61d3cddae3a3e5	hivcaov		不下了	黑以超			0	tujia	不下了	hicao	hìcào	黑以|超		
@@ -22504,7 +22507,7 @@ han-tujia-54-1c4302299a8909	tar-tav		不下	踏他			0	tujia	不下	ta-ta	tǎ-t�
 han-tujia-54-bdd8050e782802	davsartaif		不相干	打刹太			0	tujia	不相干	dasatai	dàsǎtái	打|刹|太		
 han-tujia-54-fd18b859b83b74	davcavbufduov		不相上下				0	phonetic	不相上下	dacabuduo	dàcàbúduò			
 han-tujia-54-21d59461e66e6c	zirnar dar-daf		不下于	直拿达大			0	tujia	不下于	zina da-da	zǐnǎ dǎ-dá	直|拿|达|大		
-han-tujia-54-3ce1781fa47c8c	wofpiftivkev		不肖	卧譬体客			0	tujia	不肖	wopitike	wópítìkè	卧|譬|体|客		
+han-tujia-54-3ce1781fa47c8c	wofbiftivkev		不肖	卧币体客			0	tujia	不肖	wobitike	wóbítìkè	卧|币|体|客		
 han-tujia-54-cfec1b56d8f2d0	xinv-daf		不兴	新大			0	tujia	不兴	xin-da	xìn-dá	新|大		
 han-tujia-54-a8214d54f9f395	tartif		不行	踏替			0	tujia	不行	tati	tǎtí	踏|替		
 han-tujia-54-8c3f498a774d7e	tafziuf		不行				0	phonetic	不行	taziu	táziú			
@@ -22587,7 +22590,7 @@ han-tujia-55-bb047455b439d6	tafciv		不止	拓此			0	tujia	不止	taci	tácì	�
 han-tujia-55-916e3dbd09a54d	tafciv		不只	拓此			0	tujia	不只	taci	tácì	拓|此		
 han-tujia-55-4cc023a03a036a	qifqif lir-tav		不置可否	气气立他			0	tujia	不置可否	qiqi li-ta	qíqí lǐ-tà	气|气|立|他		
 han-tujia-56-41c0ee4b0674f3	defhoflavjiv		不重视	德贺拉几			0	tujia	不重视	deholaji	déhólàjì	德|贺|拉|几		
-han-tujia-56-7e7928c1c0f67b	yevbaivluortaf		不着边际				0	phonetic	不着边际	yebailuota	yèbàiluǒtá			
+han-tujia-56-7e7928c1c0f67b	yevbaiv luor-daf		不着边际				0	phonetic	不着边际	yebai luo-da	yèbài luǒ-dá			
 han-tujia-56-a0febb276751ea	guofduor wur-daf		不自量				0	phonetic	不自量	guoduo wu-da	guóduǒ wǔ-dá			
 han-tujia-56-124d32a45235f5	zifhivcev		不足	致黑以车			0	tujia	不足	zihice	zíhìcè	致|黑以|车		
 han-tujia-56-ead199238362dc	sifsif bor-tav		不做声	是是博他			0	tujia	不做声	sisi bo-ta	sísí bǒ-tà	是|是|博|他		
@@ -22779,6 +22782,7 @@ han-tujia-636-04acf017e6a1a5	niev		要	捏			0	tujia	要	nie	niè	捏
 han-tujia-675-439fcfdf179d0c	niev		与	捏			0	tujia	与	nie	niè	捏		
 han-tujia-709-23c0f594141612	niev		朝	捏			0	tujia	朝	nie	niè	捏		
 han-tujia-734-b30873199ed7c3	niev		昼	捏			0	tujia	昼	nie	niè	捏		
+han-tujia-58-4647f970eb8880	luorgongv		才				0	phonetic	才	luogong	luǒgòng			
 han-tujia-58-9c2b6c80f51371	aivcair		才	哎才			0	tujia	才	aicai	àicǎi	哎|才		
 han-tujia-58-8f09ce0d6bc902	lievmor		才	咧莫			0	tujia	才	liemo	lièmǒ	咧|莫		
 han-tujia-58-6364b1a8eba23c	rivdaivxirduor		才干				0	phonetic	才干	ridaixiduo	rìdàixǐduǒ			
@@ -23573,7 +23577,7 @@ han-tujia-71-64e31655e7076a	longvlav		产道	垄拉			0	tujia	产道	longla	lòn
 han-tujia-71-a13f52d80192c8	zufnievlanrcanr		产地	住捏栏场			0	tujia	产地	zunielancan	zúnièlǎncǎn	住|捏|栏|场		
 han-tujia-71-4e8a3ea730f26e	mufmorlongvnierniefniefkuiv		产儿	目莫垄业镍镍亏			0	tujia	产儿	mumolongnienieniekui	múmǒlòngniěniéniékuì	目|莫|垄|业|镍|镍|亏		
 han-tujia-71-2b610d747033d2	nuovnirgar		产妇				0	phonetic	产妇	nuoniga	nuònǐgǎ			
-han-tujia-71-6532cee97dc654	baivkongvtavniev		产后	摆孔他捏			0	tujia	产后	baikongtanie	bàikòngtàniè	摆|孔|他|捏		
+han-tujia-71-6532cee97dc654	baivlongvtavniev		产后	摆垄他捏			0	tujia	产后	bailongtanie	bàilòngtàniè	摆|垄|他|捏		
 han-tujia-71-ff9c57cef57dc8	sivlievwongr		产后				0	phonetic	产后	siliewong	sìlièwǒng			
 han-tujia-763-7b4e579f25faf9	sivlievwongr		坐月子；禁闭；坐月子（原义未细分）				0	phonetic	坐月子	siliewong	sìlièwǒng			
 han-tujia-71-928863fb01dee9	baivlongvlanrcanr		产科	摆垄栏场			0	tujia	产科	bailonglancan	bàilònglǎncǎn	摆|垄|栏|场		
@@ -24496,7 +24500,7 @@ han-tujia-85-45fce0d56e218c	zeftar		吃素	泽踏			0	tujia	吃素	zeta	zétǎ	�
 han-tujia-85-eee1404970abcb	zeftar		吃斋	泽踏			0	tujia	吃斋	zeta	zétǎ	泽|踏		
 han-tujia-85-593a21f94d0ad2	zirgafjiefrivtav		吃闲饭	直尬借日他			0	tujia	吃闲饭	zigajierita	zǐgájiérìtà	直|尬|借|日|他		
 han-tujia-85-5168eaedfd47e0	zirxianfdivgaf		吃现成饭	直向低尬			0	tujia	吃现成饭	zixiandiga	zǐxiándìgá	直|向|低|尬		
-han-tujia-85-f0968dd4c483f8	huivxirhuofsuf		吃香				0	phonetic	吃香	huixihuosu	huìxǐhuósú			
+han-tujia-85-f0968dd4c483f8	huivxinrhuofsuf		吃香				0	phonetic	吃香	huixinhuosu	huìxǐnhuósú			
 han-tujia-85-07e4f4e395615c	gafnievafmongf		吃相	尬捏啊梦			0	tujia	吃相	ganie'among	gániè'ámóng	尬|捏|啊|梦		
 han-tujia-85-a3f3ea04adb8fa	savliev gaf		吃鸭蛋	沙咧尬			0	tujia	吃鸭蛋	salie ga	sàliè gá	沙|咧|尬		
 han-tujia-85-2981401856c923	garbarsongfgafzaf		吃哑巴亏	夹八宋尬炸			0	tujia	吃哑巴亏	gabasonggaza	gǎbǎsónggázá	夹|八|宋|尬|炸		
@@ -24815,6 +24819,7 @@ han-tujia-109-c9e700f21002cd	duoflongv		措				0	phonetic	措	duolong	duólòng
 han-tujia-109-42b92d5627c37c	duoflongv		措置				0	phonetic	措置	duolong	duólòng			
 han-tujia-382-90f559059b3c9d	duoflongv		募				0	phonetic	募	duolong	duólòng			
 han-tujia-90-f2425fd9a8e59b	hifqiflievliev		愁苦	黑意气咧咧			0	tujia	愁苦	hiqilielie	híqílièliè	黑意|气|咧|咧		
+han-tujia-90-b30ec7ead00d88	hifqifmorluofbufsifgafzuor		愁眉不展				0	phonetic	愁眉不展	hiqimoluobusigazuo	híqímǒluóbúsígázuǒ			
 han-tujia-90-5b9cf6ff862190	hifqifmorgufkifsevser		愁眉苦脸	黑意气莫固克意舍色			0	tujia	愁眉苦脸	hiqimogukisese	híqímǒgúkísèsě	黑意|气|莫|固|克意|舍|色		
 han-tujia-90-69b23ff6425026	hifqiftanvtanv		愁闷	黑意气坦坦			0	tujia	愁闷	hiqitantan	híqítàntàn	黑意|气|坦|坦		
 han-tujia-90-9df11a18cefbfd	hifqifgufder		愁容	黑意气固得			0	tujia	愁容	hiqigude	híqígúdě	黑意|气|固|得		
@@ -25564,6 +25569,8 @@ han-tujia-482-ee82dbd4dccdad	bifkuivzuvliev		生来	币亏珠咧			0	tujia	生�
 han-tujia-648-b67ba3a45ffb99	bifkuivzuvliev		一小儿	币亏珠咧			0	tujia	一小儿	bikuizulie	bíkuìzùliè	币|亏|珠|咧		
 han-tujia-103-281b0747e4e206	sivhuvnafguof		从师				0	phonetic	从师	sihunaguo	sìhùnáguó			
 han-tujia-103-423f1eb8c96f70	kuovbavgarlier		从头				0	phonetic	从头	kuobagalie	kuòbàgǎliě			
+han-tujia-103-2c73711ceb4806	weirdiv		从速	微低			0	tujia	从速	weidi	wěidì	微|低		
+han-tujia-255-f08c2254b34ce2	weirdiv		火速	微低			0	tujia	火速	weidi	wěidì	微|低		
 han-tujia-103-aeebd028fea729	xiaovhuiv		赶紧；赶快；赶忙；连忙；从速	小灰			0	tujia	赶紧	xiaohui	xiàohuì	小|灰		
 han-tujia-163-f53c53a0d2656f	xiaovhuiv		快；飞快；迅速；速	小灰			0	tujia	快	xiaohui	xiàohuì	小|灰		
 han-tujia-260-1ffecd0ad65ea7	xiaovhuiv		急	小灰			0	tujia	急	xiaohui	xiàohuì	小|灰		
@@ -25693,7 +25700,7 @@ han-tujia-428-b58fd60dac3255	mievwuv		生气；发火；发怒；恼火；气愤
 han-tujia-483-8535a75ae85bf9	mievwuv		生气；发火；发怒；恼火；气愤；动火；冒火；挂火；怒；愤	咩乌			0	tujia	生气	miewu	mièwù	咩|乌		
 han-tujia-106-e59608e2034838	cuvhuov		撺掇				0	phonetic	撺掇	cuhuo	cùhuò			
 han-tujia-106-ae2a1c23c04902	riflongv		撺掇	日垄			0	tujia	撺掇	rilong	rílòng	日|垄		
-han-tujia-106-61959dcc2ac23b	zongfhuf		蹿	仲互			0	tujia	蹿	zonghu	zónghú	仲|互		
+han-tujia-106-61959dcc2ac23b	zongfbuf		蹿	仲布			0	tujia	蹿	zongbu	zóngbú	仲|布		
 han-tujia-106-58ca179c746ea7	benfngavlur		窜逃	波摁桠录			0	tujia	窜逃	benngalu	bénngàlǔ	波摁|桠|录		
 han-tujia-106-dfb2b7c2914e6e	avyir		篡	阿移			0	tujia	篡	ayi	àyǐ	阿|移		
 han-tujia-147-4f20a16c12da02	avyir		抢；抢夺；夺；夺取；抢劫；掠夺；劫夺；掳掠；剽掠；侵夺；劫；掠	阿移			0	tujia	抢	ayi	àyǐ	阿|移		
@@ -25896,7 +25903,7 @@ han-tujia-223-0d944cbb32c5ca	savbufxier		寒虐	沙布雪			0	tujia	寒虐	sabux
 han-tujia-111-3dff5421f448ce	harmorsuv		打败	蛤莫书			0	tujia	打败	hamosu	hǎmǒsù	蛤|莫|书		
 han-tujia-257-28ab6511685269	harmorsuv		击败	蛤莫书			0	tujia	击败	hamosu	hǎmǒsù	蛤|莫|书		
 han-tujia-704-b58f6cd325d630	harmorsuv		战败	蛤莫书			0	tujia	战败	hamosu	hǎmǒsù	蛤|莫|书		
-han-tujia-111-00b5f001e11726	pav		打包	啪			0	tujia	打包	pa	pà	啪		
+han-tujia-111-00b5f001e11726	pev		打包	拍			0	tujia	打包	pe	pè	拍		
 han-tujia-111-88027896aecfb4	zuanv		打扮	庄			0	tujia	打扮	zuan	zuàn	庄		
 han-tujia-111-d73d84d73f68c9	wovmerhur		打苞	窝麦胡			0	tujia	打苞	womehu	wòměhǔ	窝|麦|胡		
 han-tujia-222-e9e7c18089b62a	wovmerhur		含苞	窝麦胡			0	tujia	含苞	womehu	wòměhǔ	窝|麦|胡		
@@ -25980,7 +25987,7 @@ han-tujia-113-11fd6996e815b3	sanvdev		打伞	伞嘚			0	tujia	打伞	sande	sànd
 han-tujia-113-13fe50af1fd393	lanrqief rav		打扇	栏怯日阿			0	tujia	打扇	lanqie ra	lǎnqié rà	栏|怯|日阿		
 han-tujia-113-413860e071477a	yer niv		打食	叶你			0	tujia	打食	ye ni	yě nì	叶|你		
 han-tujia-371-89cfe023c5910e	yer niv		觅食	叶你			0	tujia	觅食	ye ni	yě nì	叶|你		
-han-tujia-113-e0e3c82eca54ef	davharsevdav		打手	打蛤舍打			0	tujia	打手	dahaseda	dàhǎsèdà	打|蛤|舍|打		
+han-tujia-113-e0e3c82eca54ef	davharsevbav		打手	打蛤舍巴			0	tujia	打手	dahaseba	dàhǎsèbà	打|蛤|舍|巴		
 han-tujia-113-066c519ba7b616	jiefqivqir		打手势	借起其			0	tujia	打手势	jieqiqi	jiéqìqǐ	借|起|其		
 han-tujia-113-755cb81bdd3af8	taivhar		打胎	胎蛤			0	tujia	打胎	taiha	tàihǎ	胎|蛤		
 han-tujia-148-a5c939f7e5dd6c	taivhar		堕胎	胎蛤			0	tujia	堕胎	taiha	tàihǎ	胎|蛤		
@@ -26218,7 +26225,7 @@ han-tujia-118-b4bf028afff55c	lav cuov		带路				0	phonetic	带路	la cuo	là cu
 han-tujia-343-926514620ae0c1	lav cuov		领路				0	phonetic	领路	la cuo	là cuò			
 han-tujia-660-d42528eb13b0e0	lav cuov		引路				0	phonetic	引路	la cuo	là cuò			
 han-tujia-118-2a24a5b55097a0	lav cuov-sevbav		带路人				0	phonetic	带路人	la cuo-seba	là cuò-sèbà			
-han-tujia-118-0e96c81d12033d	zivgavavdav		带头	子尕阿打			0	tujia	带头	ziga'ada	zìgà'àdà	子|尕|阿|打		
+han-tujia-118-0e96c81d12033d	zivgevavdav		带头	子隔阿打			0	tujia	带头	zige'ada	zìgè'àdà	子|隔|阿|打		
 han-tujia-118-a46bc16fa20f56	zernar		待	则拿			0	tujia	待	zena	zěnǎ	则|拿		
 han-tujia-125-30be22d1750f37	zernar		的	则拿			0	tujia	的	zena	zěnǎ	则|拿		
 han-tujia-327-9f86f357956621	zernar		类乎	则拿			0	tujia	类乎	zena	zěnǎ	则|拿		
@@ -26365,6 +26372,7 @@ han-tujia-614-c37940ef2f8834	div		要；需要；想要；需；索取	低			0	t
 han-tujia-614-cd55fb288b636d	div		要；需要；想要；需；索取	低			0	tujia	要	di	dì	低		
 han-tujia-121-c209276866aec3	jiavhuftanr		当家子	家互弹			0	tujia	当家子	jiahutan	jiàhútǎn	家|互|弹		
 han-tujia-265-96a1e94fd357fc	jiavhuftanr		家族	家互弹			0	tujia	家族	jiahutan	jiàhútǎn	家|互|弹		
+han-tujia-121-27377127092c1b	longrbaiflongr		当年	龙拜龙			0	tujia	当年	longbailong	lǒngbáilǒng	龙|拜|龙		
 han-tujia-121-e4f630e77377eb	naiv		当日	乃			0	tujia	当日	nai	nài	乃		
 han-tujia-229-ee8fd0c0ba7d79	naiv		何	乃			0	tujia	何	nai	nài	乃		
 han-tujia-284-cc2d22d0b472a3	naiv		今	乃			0	tujia	今	nai	nài	乃		
@@ -26411,6 +26419,7 @@ han-tujia-121-87a80b0b71315a	jinrjinrguanrguanr		叨唠	金金惯惯			0	tujia	�
 han-tujia-122-c7e63dc3fb7f65	songvkuvluov		捯				0	phonetic	捯	songkuluo	sòngkùluò			
 han-tujia-122-080f9beb1f0281	jivlartongr		捯根儿	几辣铜			0	tujia	捯根儿	jilatong	jìlǎtǒng	几|辣|铜		
 han-tujia-514-674228da9b1219	jivlartongr		溯源	几辣铜			0	tujia	溯源	jilatong	jìlǎtǒng	几|辣|铜		
+han-tujia-122-e50f5deeb6fd41	zefbeftongr		捯根儿	泽百铜			0	tujia	捯根儿	zebetong	zébétǒng	泽|百|铜		
 han-tujia-122-93e3c238d88260	cuovmorpuv		导购				0	phonetic	导购	cuomopu	cuòmǒpù			
 han-tujia-122-5f53a659472b19	safgivavzir		导热	萨格以阿直			0	tujia	导热	sagi'azi	ságì'àzǐ	萨|格以|阿|直		
 han-tujia-122-17497541faf7db	gerciflavcuov		导游				0	phonetic	导游	gecilacuo	gěcílàcuò			
@@ -26505,7 +26514,7 @@ han-tujia-124-3e0c43de336d69	lavkuv		道路	拉苦			0	tujia	路	laku	làkù	拉
 han-tujia-349-181981b4d17740	lavkuv		路上	拉苦			0	tujia	路上	laku	làkù	拉|苦		
 han-tujia-366-de377acfa04b55	lavkuv		门径	拉苦			0	tujia	门径	laku	làkù	拉|苦		
 han-tujia-754-a9beb33c4ccf78	lavkuv		走道	拉苦			0	tujia	走道	laku	làkù	拉|苦		
-han-tujia-124-b22270a5fe27ab	ongfqivkunrkunr		道貌岸然	瓮起枯文枯文			0	tujia	道貌岸然	ongqikunkun	óngqìkǔnkǔn	瓮|起|枯文|枯文		
+han-tujia-124-b22270a5fe27ab	wongfqivkunrkunr		道貌岸然				0	phonetic	道貌岸然	wongqikunkun	wóngqìkǔnkǔn			
 han-tujia-124-3d22209456e130	dongfxivdafxiv		道听途说	动希大希			0	tujia	道听途说	dongxidaxi	dóngxìdáxì	动|希|大|希		
 han-tujia-124-1b2522c8d42242	lifbuf		稻	利布			0	tujia	稻	libu	líbú	利|布		
 han-tujia-124-fb24fc5648e279	lifbuf		稻谷	利布			0	tujia	稻谷	libu	líbú	利|布		
@@ -26531,7 +26540,7 @@ han-tujia-128-c81c3403e8b612	guarlarguarlar		嘀里嘟噜	刮辣刮辣			0	tujia
 han-tujia-344-a0c39ba28e4ec1	guarlarguarlar		流利	刮辣刮辣			0	tujia	流利	gualaguala	guǎlǎguǎlǎ	刮|辣|刮|辣		
 han-tujia-450-d0681ee798a969	guarlarguarlar		嚷嚷	刮辣刮辣			0	tujia	嚷嚷	gualaguala	guǎlǎguǎlǎ	刮|辣|刮|辣		
 han-tujia-651-b5353ba88207fb	guarlarguarlar		咿唔	刮辣刮辣			0	tujia	咿唔	gualaguala	guǎlǎguǎlǎ	刮|辣|刮|辣		
-han-tujia-124-8622f4abf7b247	daivvir		得				0	phonetic	得	daivi	dàivǐ			
+han-tujia-124-8622f4abf7b247	daivxir		得	歹昔			0	tujia	得	daixi	dàixǐ	歹|昔		
 han-tujia-124-799ad289cf45d1	xif		得	细			0	tujia	得	xi	xí	细		
 han-tujia-197-593cfbddf952fe	xif		工	细			0	tujia	工	xi	xí	细		
 han-tujia-579-3f0a76b1690c8c	xif		戏	细			0	tujia	戏	xi	xí	细		
@@ -26746,6 +26755,7 @@ han-tujia-701-5970f5454a0bc0	cuovzav		宅基				0	phonetic	宅基	cuoza	cuòzà
 han-tujia-129-fcbf143ea8c37b	saordongf		地窖	烧动			0	tujia	地窖	saodong	sǎodóng	烧|动		
 han-tujia-129-d4e82868a9e4df	tuvcairtevper		地老虎	土才特婀迫			0	tujia	地老虎	tucaitepe	tùcǎitèpě	土|才|特婀|迫		
 han-tujia-129-b0015035dbab15	mifmivgarlaiv		地牯牛	谜米夹莱			0	tujia	地牯牛	mimigalai	mímìgǎlài	谜|米|夹|莱		
+han-tujia-129-3f32c6f437caff	livtirtanvtanv		地摊	里提坦坦			0	tujia	地摊	lititantan	lìtǐtàntàn	里|提|坦|坦		
 han-tujia-129-0fba221a48926d	ruovkuv		地头				0	phonetic	地头	ruoku	ruòkù			
 han-tujia-129-3c94a2d7a5f451	livjirtar		地下	里吉踏			0	tujia	地下	lijita	lìjǐtǎ	里|吉|踏		
 han-tujia-129-7b4d0796bd4bcb	livjirtarcer		地下水	里吉踏策			0	tujia	地下水	lijitace	lìjǐtǎcě	里|吉|踏|策		
@@ -26961,6 +26971,7 @@ han-tujia-134-3e2837d33799ad	nuovbavdev		丁				0	phonetic	丁	nuobade	nuòbàd�
 han-tujia-134-e38ffe40c82c89	bufliv		丁	布里			0	tujia	丁	buli	búlì	布|里		
 han-tujia-332-0c0e69134081aa	bufliv		粒	布里			0	tujia	粒	buli	búlì	布|里		
 han-tujia-735-67dad8456ed9da	bufliv		珠	布里			0	tujia	珠	buli	búlì	布|里		
+han-tujia-134-2e256766835f84	dingvdangvdingvdangv		丁当				0	phonetic	丁当	dingdangdingdang	dìngdàngdìngdàng			
 han-tujia-134-1d8d984b108e1f	turmorsivhxier		叮问	突莫使呃叶			0	tujia	叮问	tumosihxie	tǔmǒsìhxiě	突|莫|使|呃叶		
 han-tujia-134-3c3dfa9fada811	hxiefmorbav		盯梢	呃夜莫巴			0	tujia	盯梢	hxiemoba	hxiémǒbà	呃夜|莫|巴		
 han-tujia-134-67abb539615c2e	hxiefmorbav		钉梢	呃夜莫巴			0	tujia	钉梢	hxiemoba	hxiémǒbà	呃夜|莫|巴		
@@ -27007,6 +27018,7 @@ han-tujia-339-b556f931c7ea5d	jief naf		撂手	借那			0	tujia	撂手	jie na	ji�
 han-tujia-135-cc346ad18b2366	luofbufqivnir		丢眼色				0	phonetic	丢眼色	luobuqini	luóbúqìnǐ			
 han-tujia-376-6411c2deb51c77	luofbufqivnir		瞑目				0	phonetic	瞑目	luobuqini	luóbúqìnǐ			
 han-tujia-135-ca4e06d8473689	gerbivliertavenvgevbivlier		丢三落四	格比列他嗯隔比列			0	tujia	丢三落四	gebilieta'en'gebilie	gěbìliětà'èn'gèbìliě	格|比|列|他|嗯|隔|比|列		
+han-tujia-135-545397076e213f	laorzuflavguir		东	劳住拉归			0	tujia	东	laozulagui	lǎozúlàguǐ	劳|住|拉|归		
 han-tujia-135-67052ad08ee83e	sifzuv		东	是珠			0	tujia	东	sizu	sízù	是|珠		
 han-tujia-135-4ad9e125454953	sifzuv		东道	是珠			0	tujia	东道	sizu	sízù	是|珠		
 han-tujia-135-9e20a864df71a3	sifzuv		东家	是珠			0	tujia	东家	sizu	sízù	是|珠		
@@ -27290,7 +27302,7 @@ han-tujia-670-988a88e1b70662	sanvmuvzaiv		有时	伞母仔			0	tujia	有时	sanm
 han-tujia-143-e843ad0cb8539d	kuofsif		断乎				0	phonetic	断乎	kuosi	kuósí			
 han-tujia-143-b43396daadf0c1	lavlur		继绝	拉录			0	tujia	继绝	lalu	làlǔ	拉|录		
 han-tujia-143-cf668c85bda6d6	yertaof		断粮	叶套			0	tujia	断粮	yetao	yětáo	叶|套		
-han-tujia-143-6bf6a3f7821d6f	manregf		断奶				0	phonetic	断奶	man'eg	mǎn'ég			
+han-tujia-143-6bf6a3f7821d6f	manr gef		断奶	忙革			0	tujia	断奶	man ge	mǎn gé	忙|革		
 han-tujia-143-967dccf0ca9bfd	sifsivder		断气	是使得			0	tujia	断气	siside	sísìdě	是|使|得		
 han-tujia-143-93865ca3912f41	jivlar der		断根	几辣得			0	tujia	断根	jila de	jìlǎ dě	几|辣|得		
 han-tujia-143-30e8cec2a7f0fb	ngoufseiv		断肠	沤塞			0	tujia	断肠	ngousei	ngóusèi	沤|塞		
@@ -27467,7 +27479,7 @@ han-tujia-527-0533e1cd760b3f	tuvtuv		捡；捡起；拾；掇；拾取；剔；�
 han-tujia-147-6d24e15f198902	hxiflivhxirlir		踱	诶里诶立			0	tujia	踱	hxilihxili	hxílìhxǐlǐ	诶|里|诶|立		
 han-tujia-147-97c6be5a5b9b7a	hxifgafhxifsaiv		踱来踱去	诶尬诶筛			0	tujia	踱来踱去	hxigahxisai	hxígáhxísài	诶|尬|诶|筛		
 han-tujia-360-843bade22a5153	hxifgafhxifsaiv		漫步	诶尬诶筛			0	tujia	漫步	hxigahxisai	hxígáhxísài	诶|尬|诶|筛		
-han-tujia-147-4cb62dbd659725	qivhxifsongvhxeif		踱来踱去				0	phonetic	踱来踱去	qihxisonghxei	qìhxísònghxéi			
+han-tujia-147-4cb62dbd659725	qivhxifsongvhxif		踱来踱去	起诶松诶			0	tujia	踱来踱去	qihxisonghxi	qìhxísònghxí	起|诶|松|诶		
 han-tujia-148-566171eaa55733	gefyevgeryev		躲躲闪闪	革也格也			0	tujia	躲躲闪闪	geyegeye	géyègěyè	革|也|格|也		
 han-tujia-148-37c24489e59032	gefkurgerkur		躲躲闪闪	革窟格窟			0	tujia	躲躲闪闪	gekugeku	gékǔgěkǔ	革|窟|格|窟		
 han-tujia-148-e0952b5727850f	yevbor		躲懒	也博			0	tujia	躲懒	yebo	yèbǒ	也|博		
@@ -27662,14 +27674,14 @@ han-tujia-690-18cfab9aefea98	qinfnievkuiv		仔	庆捏亏			0	tujia	仔	qinniekui
 han-tujia-152-a0c1609558b1a7	bovlirjiefqiv		儿童节	波立借起			0	tujia	儿童节	bolijieqi	bòlǐjiéqì	波|立|借|起		
 han-tujia-152-9a759780d5581f	bifpuf		儿媳妇	币菩			0	tujia	儿媳妇	bipu	bípú	币|菩		
 han-tujia-749-ff9bc5b314e9f6	bifpuf		子妇	币菩			0	tujia	子妇	bipu	bípú	币|菩		
-han-tujia-152-5501183a5d7971	giercivceiv		儿戏	格叶此此			0	tujia	儿戏	giecicei	giěcìcèi	格叶|此|此		
+han-tujia-152-5501183a5d7971	giercivciv		儿戏	格叶此此			0	tujia	儿戏	giecici	giěcìcì	格叶|此|此		
 han-tujia-152-33ecb4cfb9ff28	nuovbir		儿子				0	phonetic	儿子	nuobi	nuòbǐ			
 han-tujia-152-6977e25b7bcd18	guoflaiv		儿子				0	phonetic	儿子	guolai	guólài			
 han-tujia-152-618aaa1bb9cbd4	tavnievliev		而后	他捏咧			0	tujia	而后	tanielie	tànièliè	他|捏|咧		
 han-tujia-218-e902b88e91a972	tavnievliev		过后	他捏咧			0	tujia	过后	tanielie	tànièliè	他|捏|咧		
 han-tujia-235-91c57c7b1d8d06	tavnievliev		后来；以后；今后；未来	他捏咧			0	tujia	后来	tanielie	tànièliè	他|捏|咧		
 han-tujia-284-cfb5f728e79ff1	tavnievliev		后来；以后；今后；未来	他捏咧			0	tujia	后来	tanielie	tànièliè	他|捏|咧		
-han-tujia-152-f986b11f095f00	mufnief		而今	目镍			0	tujia	而今	munie	múnié	目|镍		
+han-tujia-152-f986b11f095f00	mufnaf		而今	目那			0	tujia	而今	muna	múná	目|那		
 han-tujia-152-2d78e9a40ccf6e	aivlievbanf		而且	哎咧办			0	tujia	而且	ailieban	àilièbán	哎|咧|办		
 han-tujia-152-6f62400f7d7740	hanfsiuf		而已				0	phonetic	而已	hansiu	hánsiú			
 han-tujia-152-282d3d588fe910	nif		你；您；你（第二人称单数）；汝；尔	伲	艺		0	tujia	你	ni	ní	伲		
@@ -28263,6 +28275,7 @@ han-tujia-283-12e912523e6e81	qievsivganfjinf		界线	且使赣进			0	tujia	界�
 han-tujia-167-79a05567e4974c	davpirdavzaivpir		分摊	打皮打仔皮			0	tujia	分摊	dapidazaipi	dàpǐdàzàipǐ	打|皮|打|仔|皮		
 han-tujia-167-b38895046bc87f	davpirdavlav		分头	打皮打拉			0	tujia	分头	dapidala	dàpǐdàlà	打|皮|打|拉		
 han-tujia-167-b2e44823f9f9b6	nafbiefartav		分文不取	那鳖吖他			0	tujia	分文不取	nabie'ata	nábié'ǎtà	那|鳖|吖|他		
+han-tujia-167-313cd7adab46e3	hxierxifnievxif		分析	呃叶细捏细			0	tujia	分析	hxiexiniexi	hxiěxínièxí	呃叶|细|捏|细		
 han-tujia-168-def630900494bd	ngafdaf		分心	牙大			0	tujia	分心	ngada	ngádá	牙|大		
 han-tujia-168-667d2fcc7269f2	hunvziv		分数	荤子			0	tujia	分数	hunzi	hùnzì	荤|子		
 han-tujia-168-7121533b14a164	pirboraf		分写	皮博啊			0	tujia	分写	pibo'a	pǐbǒ'á	皮|博|啊		
@@ -28347,7 +28360,7 @@ han-tujia-170-e4dd586a79829e	mievrafseiv		愤恨	咩日啊塞			0	tujia	愤恨	m
 han-tujia-170-d7fd2d6e1eef08	mievrafhurzairhurzair		愤激	咩日啊胡再胡再			0	tujia	愤激	mierahuzaihuzai	mièráhǔzǎihǔzǎi	咩|日啊|胡|再|胡|再		
 han-tujia-170-0e8b1f76d50688	mievrafqinrqinr		愤慨	咩日啊琴琴			0	tujia	愤慨	mieraqinqin	mièráqǐnqǐn	咩|日啊|琴|琴		
 han-tujia-170-a7bc21e7bd49ba	merranrranrmorgaf		愤怒	麦然然莫尬			0	tujia	愤怒	meranranmoga	měrǎnrǎnmǒgá	麦|然|然|莫|尬		
-han-tujia-170-c34c758eef7fb5	mievwuvlavlav		愤然	咩乌拉拉			0	tujia	愤然	miewulala	mièwùlàlà	咩|乌|拉|拉		
+han-tujia-170-c34c758eef7fb5	mievwuvlievliev		愤然	咩乌咧咧			0	tujia	愤然	miewulielie	mièwùlièliè	咩|乌|咧|咧		
 han-tujia-170-064943543f5425	yercafpovlav		丰产	叶岔坡拉			0	tujia	丰产	yecapola	yěcápòlà	叶|岔|坡|拉		
 han-tujia-170-218f3c48604f7d	yercafpovlav		丰登	叶岔坡拉			0	tujia	丰登	yecapola	yěcápòlà	叶|岔|坡|拉		
 han-tujia-170-d95f93683fa147	givdir		丰富	格以的			0	tujia	丰富	gidi	gìdǐ	格以|的		
@@ -28553,7 +28566,7 @@ han-tujia-393-c7e757eb29cf08	sivnirtevper		腻虫	使尼特婀迫			0	tujia	腻�
 han-tujia-176-9c60d9650d9f18	tarborbongflongf		浮动	踏博蹦隆			0	tujia	浮动	tabobonglong	tǎbǒbónglóng	踏|博|蹦|隆		
 han-tujia-176-746ad63c3afe67	beftefhavhav		浮夸	百特饿哈哈			0	tujia	浮夸	betehaha	bétéhàhà	百|特饿|哈|哈		
 han-tujia-176-6eb88fb30d0482	garhaftar		浮面	夹下踏			0	tujia	浮面	gahata	gǎhátǎ	夹|下|踏		
-han-tujia-176-d2dc7ac59d9c84	minrzifwongreaif		浮名				0	phonetic	浮名	minziwong'eai	mǐnzíwǒng'eái			
+han-tujia-176-d2dc7ac59d9c84	minrzifwongrgaif		浮名				0	phonetic	浮名	minziwonggai	mǐnzíwǒnggái			
 han-tujia-176-61568effe9c413	hurpiaor		浮萍	胡瓢			0	tujia	浮萍	hupiao	hǔpiǎo	胡|瓢		
 han-tujia-420-39cbda3c294299	hurpiaor		萍	胡瓢			0	tujia	萍	hupiao	hǔpiǎo	胡|瓢		
 han-tujia-176-f16baad17b7e8b	sarsaivlarlaiv		浮浅	刹筛辣莱			0	tujia	浮浅	sasailalai	sǎsàilǎlài	刹|筛|辣|莱		
@@ -28741,7 +28754,7 @@ han-tujia-182-9498a0e285d8c8	kavcavgar		干草	卡差夹			0	tujia	干草	kacaga
 han-tujia-182-ebf7793a5dac92	suofxinv		干脆				0	phonetic	干脆	suoxin	suóxìn			
 han-tujia-270-dda6079a57b440	suofxinv		简直				0	phonetic	简直	suoxin	suóxìn			
 han-tujia-437-2db8f59062a2fa	suofxinv		且				0	phonetic	且	suoxin	suóxìn			
-han-tujia-182-bf5c56512b904c	luofpufavgarkongfdiv		干瞪眼				0	phonetic	干瞪眼	luopu'agakongdi	luópú'àgǎkóngdì			
+han-tujia-182-bf5c56512b904c	luofbufavgarkongfdiv		干瞪眼				0	phonetic	干瞪眼	luobu'agakongdi	luóbú'àgǎkóngdì			
 han-tujia-182-b28221e01c354c	ziravgar		干饭	直阿夹			0	tujia	干饭	zi'aga	zǐ'àgǎ	直|阿|夹		
 han-tujia-182-d1b68ef9005ab3	buflivgar		干果	布里夹			0	tujia	干果	buliga	búlìgǎ	布|里|夹		
 han-tujia-182-07540130ec862f	nargar		旱；天旱；干旱	拿夹			0	tujia	旱	naga	nǎgǎ	拿|夹		
@@ -29189,9 +29202,9 @@ han-tujia-194-cfb071935ed088	jivlarlavpar		根毛	几辣拉爬			0	tujia	根毛	
 han-tujia-194-eb94a7f6d3304c	jivlarwufzanv		根苗	几辣务展			0	tujia	根苗	jilawuzan	jìlǎwúzàn	几|辣|务|展		
 han-tujia-194-f36cdb0f2573bb	zuofzuofhuofhuof		根深蒂固				0	phonetic	根深蒂固	zuozuohuohuo	zuózuóhuóhuó			
 han-tujia-194-9dc1dd384899ac	jivlartifmiv		根芽	几辣替米			0	tujia	根芽	jilatimi	jìlǎtímì	几|辣|替|米		
-han-tujia-194-4108a0c0753050	yenrgenr		根由				0	phonetic	根由	yen'gen	yěn'gěn			
-han-tujia-194-390fe16be0fa4d	yenrgenr		根源				0	phonetic	根源	yen'gen	yěn'gěn			
-han-tujia-194-c2a73f54f40fd2	yenrgenr		根子				0	phonetic	根子	yen'gen	yěn'gěn			
+han-tujia-194-4108a0c0753050	yanrgenr		根由	扬根			0	tujia	根由	yan'gen	yǎn'gěn	扬|根		
+han-tujia-194-390fe16be0fa4d	yanrgenr		根源	扬根			0	tujia	根源	yan'gen	yǎn'gěn	扬|根		
+han-tujia-194-c2a73f54f40fd2	yanrgenr		根子	扬根			0	tujia	根子	yan'gen	yǎn'gěn	扬|根		
 han-tujia-194-bb334224bbd185	zenvmoryanrjiaof		根治	诊莫扬叫			0	tujia	根治	zenmoyanjiao	zènmǒyǎnjiáo	诊|莫|扬|叫		
 han-tujia-194-81a9ea192dc395	danvguor		跟；随				0	phonetic	跟	dan'guo	dàn'guǒ			
 han-tujia-515-9e4ca30a2f4e0d	danvguor		跟；随				0	phonetic	跟	dan'guo	dàn'guǒ			
@@ -29278,7 +29291,7 @@ han-tujia-254-c10cc12cec8290	jiefxief		活路	借谢			0	tujia	活路	jiexie	ji�
 han-tujia-399-362f2ddb9f5ae8	jiefxief		农活	借谢			0	tujia	农活	jiexie	jiéxié	借|谢		
 han-tujia-688-a970d84913d524	jiefxief		杂务	借谢			0	tujia	杂务	jiexie	jiéxié	借|谢		
 han-tujia-197-73aa01f59ebb11	hurzuov		工匠				0	phonetic	工匠	huzuo	hǔzuò			
-han-tujia-197-3e65566830670d	jievhuovpavlav		工具				0	phonetic	工具	jiehuopala	jièhuòpàlà			
+han-tujia-197-3e65566830670d	javhuovpavlav		工具				0	phonetic	工具	jiahuopala	jiàhuòpàlà			
 han-tujia-197-f0ce4e11eba6ab	hurrivmav		长工；工人；仆人；民工；工友	胡日马			0	tujia	工友	hurima	hǔrìmà	胡|日|马		
 han-tujia-197-31a43fc9565d7b	sarriv		工作	刹日			0	tujia	工作	sari	sǎrì	刹|日		
 han-tujia-197-da51886a313e52	hurniev		工作日	胡捏			0	tujia	工作日	hunie	hǔniè	胡|捏		
@@ -29386,6 +29399,7 @@ han-tujia-200-09ae6583687b35	cerlar		沟子	策辣			0	tujia	沟子	cela	cělǎ	
 han-tujia-445-45eb6042e4fc5b	cerlar		渠道	策辣			0	tujia	渠道	cela	cělǎ	策|辣		
 han-tujia-504-e74665ae6252bd	cerlar		水道	策辣			0	tujia	水道	cela	cělǎ	策|辣		
 han-tujia-631-2d352e811a421c	cerlar		阳沟	策辣			0	tujia	阳沟	cela	cělǎ	策|辣		
+han-tujia-200-4ae9f848ed35ec	cerlaryanrguv		沟壑	策辣扬古			0	tujia	沟壑	celayan'gu	cělǎyǎn'gù	策|辣|扬|古		
 han-tujia-200-acd4c3ef7c313d	cerlarhanfziv		沟施	策辣汉子			0	tujia	沟施	celahanzi	cělǎhánzì	策|辣|汉|子		
 han-tujia-200-25864454291dc0	davavsav		沟通	打阿沙			0	tujia	沟通	da'asa	dà'àsà	打|阿|沙		
 han-tujia-228-4898d7c787cad1	davavsav		合龙	打阿沙			0	tujia	合龙	da'asa	dà'àsà	打|阿|沙		
@@ -29831,7 +29845,7 @@ han-tujia-343-15bc530c3934ad	birlianvkuvliv		溜光	必两苦里			0	tujia	溜�
 han-tujia-462-d35b6d79e1a499	birlianvkuvliv		润	必两苦里			0	tujia	润	biliankuli	bǐliànkùlì	必|两|苦|里		
 han-tujia-462-c81db100c0685c	birlianvkuvliv		润滑	必两苦里			0	tujia	润滑	biliankuli	bǐliànkùlì	必|两|苦|里		
 han-tujia-520-7811b5a0f5fe61	birlianvkuvliv		澾	必两苦里			0	tujia	澾	biliankuli	bǐliànkùlì	必|两|苦|里		
-han-tujia-212-cdec64bb5e3148	revkuorkhifluofbufsouvcir		光彩夺目				0	phonetic	光彩夺目	rekuokhiluobusouci	rèkuǒkhíluóbúsòucǐ			
+han-tujia-212-cdec64bb5e3148	revkuorkuifluofbufsouvcir		光彩夺目				0	phonetic	光彩夺目	rekuokuiluobusouci	rèkuǒkuíluóbúsòucǐ			
 han-tujia-212-4b5093b94ffe0b	mefwongrxivsourmefzerzertav		光打雷不下雨				0	phonetic	光打雷不下雨	mewongxisoumezezeta	méwǒngxìsǒumézězětà			
 han-tujia-213-2c49c582da2326	zefbongflongvxivsour, jiefbongflongvdaf		光动口不动手				0	phonetic	光动口不动手	zebonglongxisou, jiebonglongda	zébónglòngxìsǒu, jiébónglòngdá			
 han-tujia-213-09899b2105e056	banrdongvkuvliv		光赤	半东苦里			0	tujia	光赤	bandongkuli	bǎndòngkùlì	半|东|苦|里		
@@ -30006,7 +30020,7 @@ han-tujia-218-9120022b767376	nievkav		过活	捏卡			0	tujia	过活	nieka	nièk
 han-tujia-219-1a5b68c8790823	nievkav		过日子	捏卡			0	tujia	过日子	nieka	nièkà	捏|卡		
 han-tujia-482-6617940b2834b8	nievkav		生活	捏卡			0	tujia	生活	nieka	nièkà	捏|卡		
 han-tujia-558-f4e7a9d69e4cab	nievkav		为生	捏卡			0	tujia	为生	nieka	nièkà	捏|卡		
-han-tujia-218-1035e29fa4fb11	denvtuiv		过激	灯推			0	tujia	过激	dentui	dèntuì	灯|推		
+han-tujia-218-1035e29fa4fb11	denvduiv		过激	灯堆			0	tujia	过激	dendui	dènduì	灯|堆		
 han-tujia-218-5b05c1e9dbf276	jiefqifkav		过节	借气卡			0	tujia	过节	jieqika	jiéqíkà	借|气|卡		
 han-tujia-218-4d7fe5f6cc3b63	cer kav		过节	策卡			0	tujia	过节	ce ka	cě kà	策|卡		
 han-tujia-218-9eda9ac23f0e2c	lavkavbuvcuor		过客				0	phonetic	过客	lakabucuo	làkàbùcuǒ			
@@ -30347,7 +30361,7 @@ han-tujia-697-0597818db3b892	qianfnar		怎么样	欠拿			0	tujia	怎么样	qian
 han-tujia-698-ce16f5412e412a	qianfnar		怎样	欠拿			0	tujia	怎样	qianna	qiánnǎ	欠|拿		
 han-tujia-229-18a3229b05f0c2	naivborlir		何谓	乃博立			0	tujia	何谓	naiboli	nàibǒlǐ	乃|博|立		
 han-tujia-657-3a4a0ff6b88193	naivborlir		意义	乃博立			0	tujia	意义	naiboli	nàibǒlǐ	乃|博|立		
-han-tujia-229-99911798b610f8	hurparyanrguouf		河槽				0	phonetic	河槽	hupayan'guou	hǔpǎyǎn'guóu			
+han-tujia-229-99911798b610f8	hurparyanrgouf		河槽	胡爬扬构			0	tujia	河槽	hupayan'gou	hǔpǎyǎn'góu	胡|爬|扬|构		
 han-tujia-229-906166a4261812	hurparyevbaiv		河岸	胡爬也摆			0	tujia	河岸	hupayebai	hǔpǎyèbài	胡|爬|也|摆		
 han-tujia-229-e2e68dd8061831	hurparyevbaiv		河边	胡爬也摆			0	tujia	河边	hupayebai	hǔpǎyèbài	胡|爬|也|摆		
 han-tujia-229-31b4cb88b313cb	hurpardev		河川	胡爬嘚			0	tujia	河川	hupade	hǔpǎdè	胡|爬|嘚		
@@ -30640,6 +30654,7 @@ han-tujia-240-507fdcd8f63996	davharcaf		互惠	打蛤岔			0	tujia	互惠	dahaca
 han-tujia-240-af87cb8e982a1f	davcaftir		互利	打岔提			0	tujia	互利	dacati	dàcátǐ	打|岔|提		
 han-tujia-240-fb2dd190d3e6b1	davtavavxir		互不相干	打他阿昔			0	tujia	互不相干	data'axi	dàtà'àxǐ	打|他|阿|昔		
 han-tujia-240-a88cbc77f684f6	avxirmorsif		护送	阿昔莫是			0	tujia	护送	aximosi	àxǐmǒsí	阿|昔|莫|是		
+han-tujia-241-319e700a0df012	huavhuiv		化	花灰			0	tujia	化	huahui	huàhuì	花|灰		
 han-tujia-241-ee355d7b0df4e5	kavpuv		花	卡铺			0	tujia	花	kapu	kàpù	卡|铺		
 han-tujia-241-ac28db20e13fd5	kavpuv		花朵	卡铺			0	tujia	花朵	kapu	kàpù	卡|铺		
 han-tujia-404-829b2ff3062cf8	kavpuv		葩	卡铺			0	tujia	葩	kapu	kàpù	卡|铺		
@@ -30783,7 +30798,7 @@ han-tujia-245-ebb14a9982a15c	tivkuovliv		环节				0	phonetic	环节	tikuoli	tì
 han-tujia-245-a8df18c8b5eab9	tivkuovlivtevper		环节动物				0	phonetic	环节动物	tikuolitepe	tìkuòlìtèpě			
 han-tujia-245-71f267b1bdaabf	yerluorturmor		环境				0	phonetic	环境	yeluotumo	yěluǒtǔmǒ			
 han-tujia-245-a4a398d56a337a	yerluorhxif		环行				0	phonetic	环行	yeluohxi	yěluǒhxí			
-han-tujia-245-23d839fc9c675d	cerluoftifbierbievluvgav		环状软骨				0	phonetic	环状软骨	celuotibiebieluga	cěluótíbiěbièlùgà			
+han-tujia-245-23d839fc9c675d	cerluoftifberbevluvgav		环状软骨				0	phonetic	环状软骨	celuotibebeluga	cěluótíběbèlùgà			
 han-tujia-245-0ceb49836aa7c0	yerluorqianvkuvliv		环子				0	phonetic	环子	yeluoqiankuli	yěluǒqiànkùlì			
 han-tujia-304-4e84203156246a	yerluorqianvkuvliv		匼匝				0	phonetic	匼匝	yeluoqiankuli	yěluǒqiànkùlì			
 han-tujia-510-ba3bca303ba9a0	yerluorqianvkuvliv		四围				0	phonetic	四围	yeluoqiankuli	yěluǒqiànkùlì			
@@ -30911,7 +30926,7 @@ han-tujia-249-d98b7430cdebb2	songvkuovyir		回见				0	phonetic	回见	songkuoyi
 han-tujia-249-e479ce9a6f1b30	wongrgaif songvkuov		回空				0	phonetic	回空	wonggai songkuo	wǒnggái sòngkuò			
 han-tujia-249-d97107f1d223b8	songvkuovxief		回来				0	phonetic	回来	songkuoxie	sòngkuòxié			
 han-tujia-249-29aaf2eaf364f1	songvenrqief		回来	松恩怯			0	tujia	回来	song'enqie	sòng'ěnqié	松|恩|怯		
-han-tujia-249-b5a4e7546cd79f	wsongvarxief		回来				0	phonetic	回来	wsong'axie	wsòng'ǎxié			
+han-tujia-249-b5a4e7546cd79f	songvarxief		回来	松吖谢			0	tujia	回来	song'axie	sòng'ǎxié	松|吖|谢		
 han-tujia-249-4c9c56a51d7cfa	darlur		回落	达录			0	tujia	回落	dalu	dǎlǔ	达|录		
 han-tujia-544-c23b04eac0f4f7	darlur		退	达录			0	tujia	退	dalu	dǎlǔ	达|录		
 han-tujia-582-99732cc8c119ef	darlur		下去；下去了	达录			0	tujia	下去	dalu	dǎlǔ	达|录		
@@ -30938,7 +30953,7 @@ han-tujia-250-598b5e1fce53b6	songvkuovafref		回音				0	phonetic	回音	songkuo
 han-tujia-250-32e9b61d2ae5f8	kuofqivlav		蛔虫				0	phonetic	蛔虫	kuoqila	kuóqìlà			
 han-tujia-250-3d1cf472eeeb4d	caorcongr		蛔虫	朝从			0	tujia	蛔虫	caocong	cǎocǒng	朝|从		
 han-tujia-250-53377cd5cec9c1	sifhuiv		悔	是灰			0	tujia	悔	sihui	síhuì	是|灰		
-han-tujia-250-4129e0a215c600	haf		毁	下			0	tujia	毁	ha	há	下		
+han-tujia-250-4129e0a215c600	naf		毁	那			0	tujia	毁	na	ná	那		
 han-tujia-250-d4c17bf6d37cb3	huivxievhuovmir		毁灭				0	phonetic	毁灭	huixiehuomi	huìxièhuòmǐ			
 han-tujia-251-551ab7d39b911a	huov		汇				0	phonetic	汇	huo	huò			
 han-tujia-252-09c3cd41e0d51e	huov		混				0	phonetic	混	huo	huò			
@@ -31367,6 +31382,7 @@ han-tujia-265-bd9a09639bbdf5	cuvnievxiefxiev		家畜	初捏谢写			0	tujia	家�
 han-tujia-265-fa9616b33bfca2	cuvarniev		家慈	初吖捏			0	tujia	家慈	cu'anie	cù'ǎniè	初|吖|捏		
 han-tujia-265-4fbd8a1c7a710d	cuvrar		家鸡	初日锕			0	tujia	家鸡	cura	cùrǎ	初|日锕		
 han-tujia-265-df7ae17b3ca379	cuvpufguovliv		家鸽				0	phonetic	家鸽	cupuguoli	cùpúguòlì			
+han-tujia-265-471d8d492b973d	navcuovnavmav		家家				0	phonetic	家家	nacuonama	nàcuònàmà			
 han-tujia-265-197323f83e2d69	cuvsarzavmav		家长	初刹渣马			0	tujia	家长	cusazama	cùsǎzàmà	初|刹|渣|马		
 han-tujia-265-bce3ea2ada2258	cuvafhxif		家教	初啊诶			0	tujia	家教	cu'ahxi	cù'áhxí	初|啊|诶		
 han-tujia-265-58ded29be506ed	cuvsar		家事	初刹			0	tujia	家事	cusa	cùsǎ	初|刹		
@@ -31654,7 +31670,7 @@ han-tujia-278-f359154b08e246	mofhuv		叫；喊；叫喊；喊叫；吆喝；吼�
 han-tujia-278-19673321a62594	mefjiersivnav		叫唤	脉节使哪			0	tujia	叫唤	mejiesina	méjiěsìnà	脉|节|使|哪		
 han-tujia-278-c63a788f4605d5	rongfnievrarbar		叫鸡	日瓮捏日锕八			0	tujia	叫鸡	rongnieraba	róngnièrǎbǎ	日瓮|捏|日锕|八		
 han-tujia-278-537a8d25157d38	kuovkiv lir		叫苦				0	phonetic	叫苦	kuoki li	kuòkì lǐ			
-han-tujia-278-2850768bb0deec	givbifavpav		叫驴	格以币阿啪			0	tujia	叫驴	gibi'apa	gìbí'àpà	格以|币|阿|啪		
+han-tujia-278-2850768bb0deec	givbifavbav		叫驴	格以币阿巴			0	tujia	叫驴	gibi'aba	gìbí'àbà	格以|币|阿|巴		
 han-tujia-278-cdf6ef171bb502	lavmir jier		叫门	拉迷节			0	tujia	叫门	lami jie	làmǐ jiě	拉|迷|节		
 han-tujia-278-d536049890bbe1	jievmorlur		叫卖	姐莫录			0	tujia	叫卖	jiemolu	jièmǒlǔ	姐|莫|录		
 han-tujia-278-95e919f4e47605	avhongvduormofhuf		叫屈				0	phonetic	叫屈	ahongduomohu	àhòngduǒmóhú			
@@ -31677,7 +31693,7 @@ han-tujia-279-fd3a4d45cab50c	hxar		接	呃锕			0	tujia	接	hxa	hxǎ	呃锕
 han-tujia-279-cb96c9ba3d0e9b	tax		接	他			0	tujia	接	ta	tā	他		
 han-tujia-279-e4a6b018d50bcb	tuvturlarhuf		接近	土突辣互			0	tujia	近	tutulahu	tùtǔlǎhú	土|突|辣|互		
 han-tujia-279-015372c71a01ef	davavsavriv		接力	打阿沙日			0	tujia	接力	da'asari	dà'àsàrì	打|阿|沙|日		
-han-tujia-279-d5941e227bed76	bovcuorkax		接风				0	phonetic	接风	bocuoka	bòcuǒkā			
+han-tujia-279-d5941e227bed76	buvcuorkax		接风				0	phonetic	接风	bucuoka	bùcuǒkā			
 han-tujia-279-d3f7f19c3ca7ea	bovlirlongvar		接生	波立垄吖			0	tujia	接生	bolilong'a	bòlǐlòng'ǎ	波|立|垄|吖		
 han-tujia-279-fa81b128b95d14	bovlirlongvarserbar		接生员	波立垄吖色八			0	tujia	接生员	bolilong'aseba	bòlǐlòng'ǎsěbǎ	波|立|垄|吖|色|八		
 han-tujia-279-2beb0826557b26	zefdavkufruv		接吻	泽打库汝			0	tujia	接吻	zedakuru	zédàkúrù	泽|打|库|汝		
@@ -31705,6 +31721,7 @@ han-tujia-280-7eb7e9fe4cc260	zanvborxifavziv		节余	展博细阿子			0	tujia	�
 han-tujia-281-75496fabd3f71c	rivbovxivcaif		杰作	日波希菜			0	tujia	杰作	riboxicai	rìbòxìcái	日|波|希|菜		
 han-tujia-281-50c4addb939150	zefbif		拮据	泽币			0	tujia	拮据	zebi	zébí	泽|币		
 han-tujia-310-b4c66cc92b72f2	zefbif		口	泽币			0	tujia	口	zebi	zébí	泽|币		
+han-tujia-281-b18af33a9f5c32	nganfzivsafguov		结案				0	phonetic	结案	nganzisaguo	ngánzìságuò			
 han-tujia-281-8396bf2f157346	laovgenvhar		结拜	老耿蛤			0	tujia	结拜	laogenha	làogènhǎ	老|耿|蛤		
 han-tujia-281-75692f88868242	hanfzifbovxiv		结果	汉致波希			0	tujia	结果	hanziboxi	hánzíbòxì	汉|致|波|希		
 han-tujia-281-0cd8754dc284f5	davyev		结合	打也			0	tujia	结合	daye	dàyè	打|也		
@@ -31977,7 +31994,7 @@ han-tujia-292-116b0eb7577315	yifxianf		久	意向			0	tujia	久	yixian	yíxián	
 han-tujia-292-d4201e351107d9	nievhxierpefhxier		久而久之	捏呃叶泊呃叶			0	tujia	久而久之	niehxiepehxie	nièhxiěpéhxiě	捏|呃叶|泊|呃叶		
 han-tujia-292-e98f0c993164ab	nafxiefavzivliaov		久别	那谢阿子了			0	tujia	久别	naxie'aziliao	náxié'àzìliào	那|谢|阿|子|了		
 han-tujia-292-a6609d2e758d62	nafxiefzurdavyirdaof		久违	那谢祝打移到			0	tujia	久违	naxiezudayidao	náxiézǔdàyǐdáo	那|谢|祝|打|移|到		
-han-tujia-292-d718e1f710b8a1	caifmorniefxief		久久	菜莫镍谢			0	tujia	久久	caimoniexie	cáimǒniéxié	菜|莫|镍|谢		
+han-tujia-292-d718e1f710b8a1	caifmornafxief		久久	菜莫那谢			0	tujia	久久	caimonaxie	cáimǒnáxié	菜|莫|那|谢		
 han-tujia-292-7275d72ddb7b85	jiuvcaifhavcev		韭菜	久菜哈车			0	tujia	韭菜	jiucaihace	jiùcáihàcè	久|菜|哈|车		
 han-tujia-292-cd4049d0273484	refnievhavcev		酒菜	日饿捏哈车			0	tujia	酒菜	reniehace	rénièhàcè	日饿|捏|哈|车		
 han-tujia-292-7e1629e8af70b2	refjiersevbav		酒鬼	日饿节舍巴			0	tujia	酒鬼	rejieseba	réjiěsèbà	日饿|节|舍|巴		
@@ -32377,7 +32394,7 @@ han-tujia-311-e6338af2acb204	sef zif		哭丧	社致			0	tujia	哭丧	se zi	sé z
 han-tujia-311-5b49693b2d08b4	zifbovlir		哭诉	致波立			0	tujia	哭诉	ziboli	zíbòlǐ	致|波|立		
 han-tujia-311-ce68bc49f69697	gufgarzifbievzifbiev		哭丧着脸	固夹致憋致憋			0	tujia	哭丧着脸	gugazibiezibie	gúgǎzíbièzíbiè	固|夹|致|憋|致|憋		
 han-tujia-311-ef1ec5b7d519dd	mefjiersivlavmorzif		哭天抹泪	脉节使拉莫致			0	tujia	哭天抹泪	mejiesilamozi	méjiěsìlàmǒzí	脉|节|使|拉|莫|致		
-han-tujia-312-32a9606b1b8b2b	dongrgafbifceiv		窟窿眼儿	洞尬币此			0	tujia	窟窿眼儿	donggabicei	dǒnggábícèi	洞|尬|币|此		
+han-tujia-312-32a9606b1b8b2b	dongrgafbifciv		窟窿眼儿	洞尬币此			0	tujia	窟窿眼儿	donggabici	dǒnggábícì	洞|尬|币|此		
 han-tujia-312-522793a321363f	kifzifzivlaftuv		苦瓜	克意致子腊土			0	tujia	苦瓜	kizizilatu	kízízìlátù	克意|致|子|腊|土		
 han-tujia-312-2206dde534c357	kifzifzivcer		苦水	克意致子策			0	tujia	苦水	kizizice	kízízìcě	克意|致|子|策		
 han-tujia-312-79630231cd5ba9	livkuovluovkifzifziv		苦心				0	phonetic	苦心	likuoluokizizi	lìkuòluòkízízì			
@@ -32386,7 +32403,7 @@ han-tujia-312-733105d5b1f155	afcifseiv		酷爱	啊次塞			0	tujia	酷爱	acisei
 han-tujia-312-1a418c1058d6f3	zerseif		酷似	则思欸			0	tujia	酷似	zesei	zěséi	则|思欸		
 han-tujia-312-10d85f89a02e33	kurserper		裤裆	窟色迫			0	tujia	裤裆	kusepe	kǔsěpě	窟|色|迫		
 han-tujia-312-dbb5e2e2fc2ffc	kurjiefjief		裤脚	窟借借			0	tujia	裤脚	kujiejie	kǔjiéjié	窟|借|借		
-han-tujia-312-517b38acd7c1d4	kurhxiflav		裤带	窟诶拉			0	tujia	裤带	kuhxila	kǔhxílà	窟|诶|拉		
+han-tujia-312-517b38acd7c1d4	kurhxieflav		裤带	窟呃夜拉			0	tujia	裤带	kuhxiela	kǔhxiélà	窟|呃夜|拉		
 han-tujia-312-4a4b2363998c24	kurluoftev		裤袋				0	phonetic	裤袋	kuluote	kǔluótè			
 han-tujia-312-9a94ea279a98e9	dafhuafbaovbaov		夸大	大化苞苞			0	tujia	夸大	dahuabaobao	dáhuábàobào	大|化|苞|苞		
 han-tujia-312-f5365d969b352f	beftefhavhav		夸夸其谈	百特饿哈哈			0	tujia	夸夸其谈	betehaha	bétéhàhà	百|特饿|哈|哈		
@@ -32481,8 +32498,8 @@ han-tujia-319-24d42f877581ee	zefsifpiurpiur		辣乎乎	泽是皮由皮由			0	tu
 han-tujia-319-61e505c20ceba8	pavguv		辣椒；辣子	啪古			0	tujia	辣椒	pagu	pàgù	啪|古		
 han-tujia-319-6d390f60d931bc	pavguvcifpif		辣椒面儿	啪古次譬			0	tujia	辣椒面儿	pagucipi	pàgùcípí	啪|古|次|譬		
 han-tujia-319-e702cfcc35f1fe	biflanvzefsif		辣丝丝	币朗泽是			0	tujia	辣丝丝	bilanzesi	bílànzésí	币|朗|泽|是		
-han-tujia-319-ca17e0409576d5	lavtav		瘌痢	拉他			0	tujia	瘌痢	lata	làtà	拉|他		
-han-tujia-319-d9cd03f0aeeffc	lavtavkuovbav		瘌痢头				0	phonetic	瘌痢头	latakuoba	làtàkuòbà			
+han-tujia-319-ca17e0409576d5	lavtev		瘌痢	拉特婀			0	tujia	瘌痢	late	làtè	拉|特婀		
+han-tujia-319-d9cd03f0aeeffc	lavtevkuovbav		瘌痢头				0	phonetic	瘌痢头	latekuoba	làtèkuòbà			
 han-tujia-319-1e27e22346927d	hxaftevter		蜡烛	呃啊特婀特			0	tujia	蜡烛	hxatete	hxátètě	呃啊|特婀|特		
 han-tujia-319-ed9b4735bd933b	war		啦	娃			0	tujia	啦	wa	wǎ	娃		
 han-tujia-575-621e4879e91eb0	war		兮	娃			0	tujia	兮	wa	wǎ	娃		
@@ -32715,7 +32732,7 @@ han-tujia-329-f1b9ac97cb9011	suovsir		狸子				0	phonetic	狸子	suosi	suòsǐ
 han-tujia-329-6fafac8bd56f90	suovkuv		狸子				0	phonetic	狸子	suoku	suòkù			
 han-tujia-329-bbab0af14ad976	bevlievsiv		梨；梨子	柏咧使			0	tujia	梨	beliesi	bèlièsì	柏|咧|使		
 han-tujia-329-7e2c6dcddde571	bevlievsivkarmongr		梨树	柏咧使咔萌			0	tujia	梨树	beliesikamong	bèlièsìkǎmǒng	柏|咧|使|咔|萌		
-han-tujia-329-dc757ee7cdc021	kavtav		犁	卡他			0	tujia	犁	kata	kàtà	卡|他		
+han-tujia-329-dc757ee7cdc021	kavtev		犁	卡特婀			0	tujia	犁	kate	kàtè	卡|特婀		
 han-tujia-329-398b3b35a39a12	serkev qier		犁田	色客切			0	tujia	犁田	seke qie	sěkè qiě	色|客|切		
 han-tujia-329-79dbf17cc501a4	lifkuovtongv		犁梁				0	phonetic	犁梁	likuotong	líkuòtòng			
 han-tujia-329-f74d2d15a780c9	zivcongvzuiv		犁嘴	子充追			0	tujia	犁嘴	zicongzui	zìcòngzuì	子|充|追		
@@ -32851,7 +32868,7 @@ han-tujia-335-e0867a40f68b1d	guftavpar		脸皮	固他爬			0	tujia	脸皮	gutapa
 han-tujia-372-cfd394389dd406	guftavpar		面皮	固他爬			0	tujia	面皮	gutapa	gútàpǎ	固|他|爬		
 han-tujia-335-b35b0594f8b14e	gufmianvjievruvgar		脸红	固免姐汝夹			0	tujia	脸红	gumianjieruga	gúmiànjièrùgǎ	固|免|姐|汝|夹		
 han-tujia-335-3e622ad4a0212b	gufmianvjievkongvdivhur		脸红脖子粗	固免姐孔低胡			0	tujia	脸红脖子粗	gumianjiekongdihu	gúmiànjièkòngdìhǔ	固|免|姐|孔|低|胡		
-han-tujia-335-656c3ab910ce71	gufdef		脸软	固德			0	tujia	脸软	gude	gúdé	固|德		
+han-tujia-335-656c3ab910ce71	gufbef		脸软	固百			0	tujia	脸软	gube	gúbé	固|百		
 han-tujia-335-34725c96c096a2	gufwovcer		脸水	固窝策			0	tujia	脸水	guwoce	gúwòcě	固|窝|策		
 han-tujia-335-7175f41f98bb7b	lianf		练	亮			0	tujia	练	lian	lián	亮		
 han-tujia-335-bea5bdb7a9c9c4	lianf		炼	亮			0	tujia	炼	lian	lián	亮		
@@ -32892,12 +32909,12 @@ han-tujia-336-1a2bf70bd20e1f	nirgaravbav		两性	尼夹阿巴			0	tujia	两性	n
 han-tujia-336-4d4fb6dc2de995	gafgafsavsav		亮	尬尬沙沙			0	tujia	明亮	gagasasa	gágásàsà	尬|尬|沙|沙		
 han-tujia-498-572a5677151181	gafgafsavsav		疏落	尬尬沙沙			0	tujia	疏落	gagasasa	gágásàsà	尬|尬|沙|沙		
 han-tujia-577-972f936aca6535	gafgafsavsav		稀疏	尬尬沙沙			0	tujia	稀疏	gagasasa	gágásàsà	尬|尬|沙|沙		
-han-tujia-336-6a159ff9368ab4	liangfhaorhaor		亮光光	亮毫毫			0	tujia	亮光光	lianghaohao	liánghǎohǎo	亮|毫|毫		
+han-tujia-336-6a159ff9368ab4	lianfhaorhaor		亮光光	亮毫毫			0	tujia	亮光光	lianhaohao	liánhǎohǎo	亮|毫|毫		
 han-tujia-336-87214e59a650f8	surgafgaf		亮晶晶	俗尬尬			0	tujia	亮晶晶	sugaga	sǔgágá	俗|尬|尬		
 han-tujia-375-8b5542450a98e7	surgafgaf		明晃晃	俗尬尬			0	tujia	明晃晃	sugaga	sǔgágá	俗|尬|尬		
 han-tujia-337-7d30d2f177d933	narnaf		晾	拿那			0	tujia	晾	nana	nǎná	拿|那		
 han-tujia-470-381edbf0826e3b	narnaf		晒	拿那			0	tujia	晒	nana	nǎná	拿|那		
-han-tujia-337-bca9bf61ac9eda	xievqivngar		量力	写起伢			0	tujia	量力	xieqinga	xièqìngǎ	写|起|伢		
+han-tujia-337-bca9bf61ac9eda	xievqivnganr		量力	写起昂			0	tujia	量力	xieqingan	xièqìngǎn	写|起|昂		
 han-tujia-337-e9400d10aa6dcd	suovtirwurborsivbavlar		量体裁衣				0	phonetic	量体裁衣	suotiwubosibala	suòtǐwǔbǒsìbàlǎ			
 han-tujia-337-7d1d2f056b3f57	cuanvcuanvhar		踉跄	川川蛤			0	tujia	踉跄	cuancuanha	cuàncuànhǎ	川|川|蛤		
 han-tujia-337-68edef60a9d97c	mercivbor		谅解	麦此博			0	tujia	谅解	mecibo	měcìbǒ	麦|此|博		
@@ -33012,6 +33029,7 @@ han-tujia-343-b87816f21b76c2	zivgevsanv		领唱	子隔伞			0	tujia	领唱	ziges
 han-tujia-343-5fe76ddaacd154	zivgevhuvtur		领跑	子隔呼突			0	tujia	领跑	zigehutu	zìgèhùtǔ	子|隔|呼|突		
 han-tujia-343-ca45d97b033a99	tuoflenfmivnuof		另起炉灶				0	phonetic	另起炉灶	tuolenminuo	tuólénmìnuó			
 han-tujia-343-cc4143cd06f28d	tuoflenfnavpur		另册				0	phonetic	另册	tuolennapu	tuólénnàpǔ			
+han-tujia-343-d823038ffad533	tuoflenflir		另说				0	phonetic	另说	tuolenli	tuólénlǐ			
 han-tujia-343-5cc8c5f4346332	tuoflenfbav		另眼相看				0	phonetic	另眼相看	tuolenba	tuólénbà			
 han-tujia-343-f13c195b4880ec	suox		溜				0	phonetic	溜	suo	suō			
 han-tujia-343-95b50198acc08f	luiv		溜	垒			0	tujia	溜	lui	luì	垒		
@@ -33111,6 +33129,7 @@ han-tujia-348-86e6d97f742da3	liaovmer		喽	了麦			0	tujia	喽	liaome	liàomě	
 han-tujia-348-ef107a14fac6e2	dongvlaov		芦	东老			0	tujia	芦	donglao	dònglào	东|老		
 han-tujia-348-da5f9eeb265bad	dongvlaov		芦苇	东老			0	tujia	芦苇	donglao	dònglào	东|老		
 han-tujia-348-71a223e58715d0	dongvlaovjivlar		芦根	东老几辣			0	tujia	芦根	donglaojila	dònglàojìlǎ	东|老|几|辣		
+han-tujia-348-0cab6b0f3ce3b0	dongvlaovkavpuv		芦花	东老卡铺			0	tujia	芦花	donglaokapu	dònglàokàpù	东|老|卡|铺		
 han-tujia-348-dd863379a5528f	dongvlaovbuvsev		芦席	东老补舍			0	tujia	芦席	donglaobuse	dònglàobùsè	东|老|补|舍		
 han-tujia-348-04568a72dcf6cc	zuorkongr		炉				0	phonetic	炉	zuokong	zuǒkǒng			
 han-tujia-348-684bc96e2053d0	zuorkongr		炉膛				0	phonetic	炉膛	zuokong	zuǒkǒng			
@@ -33355,7 +33374,7 @@ han-tujia-359-9743df131f7b4a	sixliexzuf		满月	使咧住			0	tujia	满月	silie
 han-tujia-359-f9b237d5931782	tievper		螨虫	贴迫			0	tujia	螨虫	tiepe	tièpě	贴|迫		
 han-tujia-596-d45bd30de74776	tievper		小拇指	贴迫			0	tujia	小拇指	tiepe	tièpě	贴|迫		
 han-tujia-360-9f4247b906a90a	tavqivlavkav		漫不经心	他起拉卡			0	tujia	漫不经心	taqilaka	tàqìlàkà	他|起|拉|卡		
-han-tujia-360-967778bb863c0e	hxirdivhxirgaf		漫长	诶低诶尬			0	tujia	漫长	hxidihxiga	hxǐdìhxǐgá	诶|低|诶|尬		
+han-tujia-360-967778bb863c0e	hxierdivhxiergaf		漫长	呃叶低呃叶尬			0	tujia	漫长	hxiedihxiega	hxiědìhxiěgá	呃叶|低|呃叶|尬		
 han-tujia-360-1d38cecbb088da	wuvbiflavcavluor		漫骂				0	phonetic	漫骂	wubilacaluo	wùbílàcàluǒ			
 han-tujia-360-dcdc9596436151	mefnafdaf		漫天	脉那大			0	tujia	漫天	menada	ménádá	脉|那|大		
 han-tujia-360-aca28b711095c6	wongrgarwongrsaiv		慢条斯理				0	phonetic	慢条斯理	wonggawongsai	wǒnggǎwǒngsài			
@@ -33438,7 +33457,7 @@ han-tujia-363-48b712290d4e6a	tongf zuf		冒气	筒住			0	tujia	冒气	tong zu	t
 han-tujia-363-b55a4b66fa86f9	kuovbavbiev		冒头				0	phonetic	冒头	kuobabie	kuòbàbiè			
 han-tujia-364-9d798679536bc3	tirbuvcer		没成	提补策			0	tujia	没成	tibuce	tǐbùcě	提|补|策		
 han-tujia-364-7cc919bb9ccc75	buftiv		没得	布体			0	tujia	没得	buti	bútì	布|体		
-han-tujia-364-b3b5628229d812	lavtaiflavtaif		没精打采	拉太拉太			0	tujia	没精打采	latailatai	làtáilàtái	拉|太|拉|太		
+han-tujia-364-b3b5628229d812	lavtaifqivtaif		没精打采	拉太起太			0	tujia	没精打采	lataiqitai	làtáiqìtái	拉|太|起|太		
 han-tujia-364-43858e0b73e7ca	cuovtaiflavtaif		没……没				0	phonetic	没……没	cuotailatai	cuòtáilàtái			
 han-tujia-364-322e7e1eecbbfb	civtaifsuanvtaif		没……没	此太双太			0	tujia	没……没	citaisuantai	cìtáisuàntái	此|太|双|太		
 han-tujia-364-374435e0e1767f	guf taif		没脸	固太			0	tujia	没脸	gu tai	gú tái	固|太		
@@ -33467,7 +33486,7 @@ han-tujia-365-ca0c47a6e29023	revxifpovlavbavjifhivcev		美不胜收	惹细坡拉
 han-tujia-365-da1a0b6b832765	caflievcaf		美好	岔咧岔			0	tujia	美好	calieca	cáliècá	岔|咧|岔		
 han-tujia-365-9125348317033d	caflievcaf		美满	岔咧岔			0	tujia	美满	calieca	cáliècá	岔|咧|岔		
 han-tujia-365-7fd2d92eae45bd	nuov rev		美人				0	phonetic	美人	nuo re	nuò rè			
-han-tujia-365-5003b384670119	gafcafceir		美味	尬岔尺			0	tujia	美味	gacacei	gácácěi	尬|岔|尺		
+han-tujia-365-5003b384670119	gafcafcir		美味	尬岔尺			0	tujia	美味	gacaci	gácácǐ	尬|岔|尺		
 han-tujia-365-64ecfee6922450	mercafxif		美意	麦岔细			0	tujia	美意	mecaxi	měcáxí	麦|岔|细		
 han-tujia-365-ce01970f1461a8	meivguairkufluvlur		美元	美姑崴库鲁录			0	tujia	美元	meiguaikululu	mèiguǎikúlùlǔ	美|姑崴|库|鲁|录		
 han-tujia-365-1405eac76be662	biufzerkuir		美女	比右则葵			0	tujia	美女	biuzekui	biúzěkuǐ	比右|则|葵		
@@ -33498,7 +33517,7 @@ han-tujia-367-7c2029575da7e6	lavmirsuanvziv		门闩	拉迷双子			0	tujia	门�
 han-tujia-367-fae410ff628dba	cufpavyouvzer		门庭若市	处啪友则			0	tujia	门庭若市	cupayouze	cúpàyòuzě	处|啪|友|则		
 han-tujia-367-8b2af074e3b996	lavmirlief		门楼	拉迷烈			0	tujia	门楼	lamilie	làmǐlié	拉|迷|烈		
 han-tujia-367-56e6177e85f3ba	lavmirkavmav		门岗	拉迷卡马			0	tujia	门岗	lamikama	làmǐkàmà	拉|迷|卡|马		
-han-tujia-367-2a628c3d3c42be	mercirkevbuvburmorsivhxir		扪心自问	麦尺客补不莫使诶			0	tujia	扪心自问	mecikebubumosihxi	měcǐkèbùbǔmǒsìhxǐ	麦|尺|客|补|不|莫|使|诶		
+han-tujia-367-2a628c3d3c42be	mercirkevbuvburmorsivhxier		扪心自问	麦尺客补不莫使呃叶			0	tujia	扪心自问	mecikebubumosihxie	měcǐkèbùbǔmǒsìhxiě	麦|尺|客|补|不|莫|使|呃叶		
 han-tujia-367-80fee4a4cc4776	tifmif zuor		萌芽				0	phonetic	萌芽	timi zuo	tímí zuǒ			
 han-tujia-367-4a8f750097a4fa	tongflongvper		虻	筒垄迫			0	tujia	虻	tonglongpe	tónglòngpě	筒|垄|迫		
 han-tujia-414-8b99232bc8b12d	tongflongvper		蜱	筒垄迫			0	tujia	蜱	tonglongpe	tónglòngpě	筒|垄|迫		
@@ -33814,7 +33833,7 @@ han-tujia-383-9fa0f95ad1dceb	anfanf		嗯	岸岸			0	tujia	嗯	an'an	án'án	岸|
 han-tujia-383-5aba846090d800	anr		嗯	昂			0	tujia	嗯	an	ǎn	昂		
 han-tujia-402-5fdeb757a9e671	anr		昂	昂			0	tujia	昂	an	ǎn	昂		
 han-tujia-487-30d92cccb4f1c5	anr		嘘	昂			0	tujia	嘘	an	ǎn	昂		
-han-tujia-383-64f5debf398936	zuv		拿	珠			0	tujia	拿	zu	zù	珠		
+han-tujia-383-64f5debf398936	ziuv		拿				0	phonetic	拿	ziu	ziù			
 han-tujia-383-aebb726d71a034	weirzirlif		拿顶	微直利			0	tujia	拿顶	weizili	wěizǐlí	微|直|利		
 han-tujia-384-62d6db8f83ba3d	sar zav		拿事	刹渣			0	tujia	拿事	sa za	sǎ zà	刹|渣		
 han-tujia-384-02490561501cd4	yenfjieflafkivcir		拿印把儿				0	phonetic	拿印把儿	yenjielakici	yénjiélákìcǐ			
@@ -34019,6 +34038,7 @@ han-tujia-394-33449272b3de24	nongrkavhavcev		年菜	农卡哈车			0	tujia	年�
 han-tujia-394-b35b69fa349416	nongrzivgev		年初	农子隔			0	tujia	年初	nongzige	nǒngzìgè	农|子|隔		
 han-tujia-394-739513151dbe03	nongrjirtar		年底	农吉踏			0	tujia	年底	nongjita	nǒngjǐtǎ	农|吉|踏		
 han-tujia-516-9f36068c0dcab4	nongrjirtar		岁杪	农吉踏			0	tujia	岁杪	nongjita	nǒngjǐtǎ	农|吉|踏		
+han-tujia-394-ebf928756d334d	navnongvnavsav		年度	哪浓哪沙			0	tujia	年度	nanongnasa	nànòngnàsà	哪|浓|哪|沙		
 han-tujia-394-0a6228b22a5580	nongrkavzir		年饭	农卡直			0	tujia	年饭	nongkazi	nǒngkàzǐ	农|卡|直		
 han-tujia-394-11dc9befe87eff	nongrxifnanf		年馑	农细难			0	tujia	年馑	nongxinan	nǒngxínán	农|细|难		
 han-tujia-689-139ea2c909d1c7	nongrxifnanf		灾荒	农细难			0	tujia	灾荒	nongxinan	nǒngxínán	农|细|难		
@@ -34075,7 +34095,7 @@ han-tujia-397-5a298c90db07ac	lenf		凝固；凝结	愣			0	tujia	凝固	len	lén
 han-tujia-397-0427ac4d9ff19b	luofbufdenf		凝眸				0	phonetic	凝眸	luobuden	luóbúdén			
 han-tujia-397-e16d8fa7b250bf	qinrkenv		宁可	琴肯			0	tujia	宁可	qinken	qǐnkèn	琴|肯		
 han-tujia-397-1e67d2fad52789	nuovjianf		拧				0	phonetic	拧	nuojian	nuòjián			
-han-tujia-398-48c19559165f9f	wufongfqivhxieflav		牛鼻绳	务瓮起呃夜拉			0	tujia	牛鼻绳	wu'ongqihxiela	wú'óngqìhxiélà	务|瓮|起|呃夜|拉		
+han-tujia-398-48c19559165f9f	wufwongfqivhxieflav		牛鼻绳				0	phonetic	牛鼻绳	wuwongqihxiela	wúwóngqìhxiélà			
 han-tujia-398-31033a3630e196	wufjirkar		牛打脚	务吉咔			0	tujia	牛打脚	wujika	wújǐkǎ	务|吉|咔		
 han-tujia-398-6c5ef4f28c28c8	wufzuov		牛痘				0	phonetic	牛痘	wuzuo	wúzuò			
 han-tujia-398-45181b2fdfb5da	wufzuovbiflaiv		牛痘苗				0	phonetic	牛痘苗	wuzuobilai	wúzuòbílài			
@@ -34158,6 +34178,7 @@ han-tujia-402-e82474113d8abd	livkivbornganf		虐待	里克以博岸			0	tujia	�
 han-tujia-402-4d00c86299e62c	nganfmorsef		虐杀	岸莫社			0	tujia	虐杀	nganmose	ngánmǒsé	岸|莫|社		
 han-tujia-402-89cdb2d4a9b852	savbuv		疟疾	沙补			0	tujia	疟疾	sabu	sàbù	沙|补		
 han-tujia-635-ebe5055373378c	savbuv		疟子	沙补			0	tujia	疟子	sabu	sàbù	沙|补		
+han-tujia-402-f4af854b78b5c0	savbufavzirniermavkurliv		疟蚊	沙布阿直业马窟里			0	tujia	疟蚊	sabu'aziniemakuli	sàbú'àzǐniěmàkǔlì	沙|布|阿|直|业|马|窟|里		
 han-tujia-402-20ad45b235c3f1	bianvkuanv		挪借	编宽			0	tujia	挪借	biankuan	biànkuàn	编|宽		
 han-tujia-402-df4d566ee1394d	buflongfbovsiv		挪用	布隆波使			0	tujia	挪用	bulongbosi	búlóngbòsì	布|隆|波|使		
 han-tujia-402-124d3fdeb960f7	sirqifyer		傩神	石气叶			0	tujia	傩神	siqiye	sǐqíyě	石|气|叶		
@@ -34325,7 +34346,7 @@ han-tujia-414-5556dfb5777dd2	lianrtef		脾	连特饿			0	tujia	脾	liante	liǎnt
 han-tujia-652-fed7bd66450994	lianrtef		胰	连特饿			0	tujia	胰	liante	liǎnté	连|特饿		
 han-tujia-414-5f44a76f799de5	pirweif		脾性	皮味			0	tujia	脾性	piwei	pǐwéi	皮|味		
 han-tujia-414-f54c6639962475	lianrtefserper		脾胃	连特饿色迫			0	tujia	脾胃	liantesepe	liǎntésěpě	连|特饿|色|迫		
-han-tujia-414-37dcc06821d817	merturkafluoaf		痞积				0	phonetic	痞积	metukaluoa	mětǔkáluoá			
+han-tujia-414-37dcc06821d817	merturkaflaof		痞积	麦突克啊涝			0	tujia	痞积	metukalao	mětǔkáláo	麦|突|克啊|涝		
 han-tujia-414-1b19b9fc335c12	kafkav		劈	克啊卡			0	tujia	劈	kaka	kákà	克啊|卡		
 han-tujia-414-472d6baa3dc038	kar sav		劈柴	咔沙			0	tujia	劈柴	ka sa	kǎ sà	咔|沙		
 han-tujia-414-097db91bdf2814	jirparbivciv		劈叉	吉爬比此			0	tujia	劈叉	jipabici	jǐpǎbìcì	吉|爬|比|此		
@@ -34357,7 +34378,7 @@ han-tujia-416-aad742015feaa1	nafbefnar		片面	那百拿			0	tujia	片面	nabena
 han-tujia-416-0081010f812481	nafdongfsirjier		片时	那动石节			0	tujia	片时	nadongsijie	nádóngsǐjiě	那|动|石|节		
 han-tujia-416-24c5d1d8d3588d	wavcaifnavxivtaof		片瓦无存	瓦菜哪希套			0	tujia	片瓦无存	wacainaxitao	wàcáinàxìtáo	瓦|菜|哪|希|套		
 han-tujia-416-f2f1d8a73b8da5	sarnafzefnaflaiv		片言只语	刹那泽那莱			0	tujia	片言只语	sanazenalai	sǎnázénálài	刹|那|泽|那|莱		
-han-tujia-416-798456a0787b16	civcivniefbufnaflaiv		片纸只字	此此镍布那莱			0	tujia	片纸只字	ciciniebunalai	cìcìniébúnálài	此|此|镍|布|那|莱		
+han-tujia-416-798456a0787b16	civcivnafbufnaflaiv		片纸只字	此此那布那莱			0	tujia	片纸只字	cicinabunalai	cìcìnábúnálài	此|此|那|布|那|莱		
 han-tujia-416-ed36182b485cd3	pianf		骗；欺骗；诈骗	片			0	tujia	骗	pian	pián	片		
 han-tujia-416-a7ecc724e81bd7	pianfsevbav		骗子	片舍巴			0	tujia	骗子	pianseba	piánsèbà	片|舍|巴		
 han-tujia-416-29cf5a9b48704c	efmoravyir		剽窃	饿莫阿移			0	tujia	剽窃	emo'ayi	émǒ'àyǐ	饿|莫|阿|移		
@@ -34594,7 +34615,12 @@ han-tujia-431-af74b2d052e1d8	xianvgavnuovbav		前夫				0	phonetic	前夫	xian'g
 han-tujia-431-94446ed1f2c43b	zivgievtavniev		前后	子格也他捏			0	tujia	前后	zigietanie	zìgiètàniè	子|格也|他|捏		
 han-tujia-584-eb55f2b0693db5	zivgievtavniev		先后	子格也他捏			0	tujia	先后	zigietanie	zìgiètàniè	子|格也|他|捏		
 han-tujia-431-a893204f55b84a	zivgievnavjir		前脚	子格也哪吉			0	tujia	前脚	zigienaji	zìgiènàjǐ	子|格也|哪|吉		
+han-tujia-431-1878aa2b296a7f	zivgievmanvjinv		前襟	子格也满经			0	tujia	前襟	zigiemanjin	zìgièmànjìn	子|格也|满|经		
+han-tujia-431-d5526b171e36a1	zivgievqivlier		前进	子格也起列			0	tujia	前进	zigieqilie	zìgièqìliě	子|格也|起|列		
+han-tujia-431-34334b6595c894	zivgiev		前面	子格也			0	tujia	前面	zigie	zìgiè	子|格也		
 han-tujia-431-bb32b9f7049158	devlongvbaiv		前年	嘚垄摆			0	tujia	前年	delongbai	dèlòngbài	嘚|垄|摆		
+han-tujia-431-32ff128b5599ea	zivgievcairgourzirgiev, tavnievlifbavgiev		前怕狼后怕虎				0	phonetic	前怕狼后怕虎	zigiecaigouzigie, tanielibagie	zìgiècǎigǒuzǐgiè, tànièlíbàgiè			
+han-tujia-431-1c8d110b3047b3	zivgievnuorgarnif		前妻				0	phonetic	前妻	zigienuogani	zìgiènuǒgǎní			
 han-tujia-431-c8e22f96856e07	gifniv		前儿	格意你			0	tujia	前儿	gini	gínì	格意|你		
 han-tujia-431-b1b2185902f7e8	gifniv		前日	格意你			0	tujia	前日	gini	gínì	格意|你		
 han-tujia-431-ab780241e5d8bd	zivgievnuov		前人				0	phonetic	前人	zigienuo	zìgiènuò			
@@ -34755,7 +34781,7 @@ han-tujia-522-ab0f8bb94b2513	tanrmufkar		檀	弹目咔			0	tujia	檀	tanmuka	tǎ
 han-tujia-440-7bedb72ba5be8d	miefcaf		青天	蔑岔			0	tujia	青天	mieca	miécá	蔑|岔		
 han-tujia-442-283fa6b27e3d6f	miefcaf		晴好	蔑岔			0	tujia	晴好	mieca	miécá	蔑|岔		
 han-tujia-440-2369153459db60	gafmiefcaif		青天	尬蔑菜			0	tujia	青天	gamiecai	gámiécái	尬|蔑|菜		
-han-tujia-440-3424818f17ddf6	nanrcirmiefhxongr		青天霹雳	南尺蔑呃嗡			0	tujia	青天霹雳	nancimiehxong	nǎncǐmiéhxǒng	南|尺|蔑|呃嗡		
+han-tujia-440-3424818f17ddf6	naorcirmiefhxongr		青天霹雳	挠尺蔑呃嗡			0	tujia	青天霹雳	naocimiehxong	nǎocǐmiéhxǒng	挠|尺|蔑|呃嗡		
 han-tujia-440-42fd5cb839f527	kavqierbar		青蛙；蛙；虾蟆；田鸡	卡切八			0	tujia	青蛙	kaqieba	kàqiěbǎ	卡|切|八		
 han-tujia-530-6dd44de6549100	kavqierbar		青蛙；蛙；虾蟆；田鸡	卡切八			0	tujia	田鸡	kaqieba	kàqiěbǎ	卡|切|八		
 han-tujia-548-c7c2b95eec4a50	kavqierbar		青蛙；蛙；虾蟆；田鸡	卡切八			0	tujia	蛙	kaqieba	kàqiěbǎ	卡|切|八		
@@ -34903,7 +34929,7 @@ han-tujia-517-3ce05887c5520f	borluv		所	博鲁			0	tujia	所	bolu	bǒlù	博|�
 han-tujia-689-73f079d1a954e0	borluv		哉	博鲁			0	tujia	哉	bolu	bǒlù	博|鲁		
 han-tujia-448-2eaad7ca4cff52	aivngenf		却	哎硬			0	tujia	却	aingen	àingén	哎|硬		
 han-tujia-588-48b63bebaff3f1	aivngenf		相当	哎硬			0	tujia	相当	aingen	àingén	哎|硬		
-han-tujia-448-9fb5469ecdd87a	luoafpar		雀麦				0	phonetic	雀麦	luoapa	luoápǎ			
+han-tujia-448-9fb5469ecdd87a	laofpar		雀麦	涝爬			0	tujia	雀麦	laopa	láopǎ	涝|爬		
 han-tujia-448-c6e017dbdc6222	niefbifdavzergivdiv		雀跃	镍币打则格以低			0	tujia	雀跃	niebidazegidi	niébídàzěgìdì	镍|币|打|则|格以|低		
 han-tujia-448-55e98b0cbe7054	difkuofbaovdaivxir		确保				0	phonetic	确保	dikuobaodaixi	díkuóbàodàixǐ			
 han-tujia-448-000051111608cb	difkuofnganrhuof		确当				0	phonetic	确当	dikuonganhuo	díkuóngǎnhuó			
@@ -34986,7 +35012,7 @@ han-tujia-453-7c2730eec38955	nuovgirxinvhanf		热病				0	phonetic	热病	nuogix
 han-tujia-453-4e8a02d571ef4c	nuovcaf		热肠				0	phonetic	热肠	nuoca	nuòcá			
 han-tujia-454-4f9aa5299dcf7e	nuovcaf		仁慈				0	phonetic	仁慈	nuoca	nuòcá			
 han-tujia-474-3c523a5e71bae0	nuovcaf		善良				0	phonetic	善良	nuoca	nuòcá			
-han-tujia-453-baad79fd680632	luoafref		热火				0	phonetic	热火	luoare	luoáré			
+han-tujia-453-baad79fd680632	laofref		热火	涝日饿			0	tujia	热火	laore	láoré	涝|日饿		
 han-tujia-453-5f7815b9a77337	miefnivmorlaofref		热火朝天	蔑你莫涝日饿			0	tujia	热火朝天	mienimolaore	miénìmǒláoré	蔑|你|莫|涝|日饿		
 han-tujia-453-63768cec8b709f	safgivqivqiv		热辣辣	萨格以起起			0	tujia	热辣辣	sagiqiqi	ságìqìqì	萨|格以|起|起		
 han-tujia-453-e9e8d1673dd949	safgivdongvdongv		热腾腾	萨格以东东			0	tujia	热腾腾	sagidongdong	ságìdòngdòng	萨|格以|东|东		
@@ -35073,6 +35099,7 @@ han-tujia-458-e904a788b0c155	berbeixberbeiv		柔软	白杯白杯			0	tujia	柔�
 han-tujia-458-9309eb13422f09	berbexlarkuor		柔弱				0	phonetic	柔弱	bebelakuo	běbēlǎkuǒ			
 han-tujia-458-5f95f00fdb6451	berbeixlarkuiv		柔顺	白杯辣亏			0	tujia	柔顺	bebeilakui	běbēilǎkuì	白|杯|辣|亏		
 han-tujia-458-a69a5f21e8a414	davafav		糅合	打啊阿			0	tujia	糅合	da'a'a	dà'á'à	打|啊|阿		
+han-tujia-458-580da61ec056e0	liev		蹂	咧			0	tujia	蹂	lie	liè	咧		
 han-tujia-458-5017853a60bf18	kuovluovqiv sir		肉冠				0	phonetic	肉冠	kuoluoqi si	kuòluòqì sǐ			
 han-tujia-458-dec7771046f457	sirpairsarluvgav		肉排	石牌刹鲁尕			0	tujia	肉排	sipaisaluga	sǐpǎisǎlùgà	石|牌|刹|鲁|尕		
 han-tujia-458-3bf0dcd070342e	sirtavpar		肉皮	石他爬			0	tujia	肉皮	sitapa	sǐtàpǎ	石|他|爬		
@@ -35081,7 +35108,7 @@ han-tujia-458-795ce28ea917d0	davavsavyarcaf		肉欲	打阿沙呀岔			0	tujia	�
 han-tujia-458-47dcb2a8d0aed6	sirwortufnievtavser		肉中刺	石沃兔捏他色			0	tujia	肉中刺	siwotunietase	sǐwǒtúniètàsě	石|沃|兔|捏|他|色		
 han-tujia-458-a985012c977bf6	luofbufhuorhuiv		肉眼				0	phonetic	肉眼	luobuhuohui	luóbúhuǒhuì			
 han-tujia-458-e17a0f6d96b31a	qiefkuofdavzer		如出一辙				0	phonetic	如出一辙	qiekuodaze	qiékuódàzě			
-han-tujia-459-2fdf9d8e204140	davzernafguofziv		如法炮制				0	phonetic	如法炮制	dazenaguozi	dàzěnáguózì			
+han-tujia-459-2fdf9d8e204140	davzernafguofriv		如法炮制				0	phonetic	如法炮制	dazenaguori	dàzěnáguórì			
 han-tujia-459-cd423f39cf69a3	qifmavnar		如何	气马拿			0	tujia	如何	qimana	qímànǎ	气|马|拿		
 han-tujia-462-5e70b867e164bc	qifmavnar		若何	气马拿			0	tujia	若何	qimana	qímànǎ	气|马|拿		
 han-tujia-697-c4e5fbec549273	qifmavnar		怎么样	气马拿			0	tujia	怎么样	qimana	qímànǎ	气|马|拿		
@@ -35707,6 +35734,7 @@ han-tujia-496-8714d28502b264	zivgevnaov		首位	子隔脑			0	tujia	首位	zigen
 han-tujia-496-630edd6b38135a	dafbiernafqief		首次	大别那怯			0	tujia	首次	dabienaqie	dábiěnáqié	大|别|那|怯		
 han-tujia-496-f5fe74bab0f96b	dafbierdiaov		首选	大别叼			0	tujia	首选	dabiediao	dábiědiào	大|别|叼		
 han-tujia-496-8b7781d7b068bd	buvkuovbav		艏				0	phonetic	艏	bukuoba	bùkuòbà			
+han-tujia-496-6c4d1d08774777	nierhxiefhxierserbar		寿星	业呃夜呃叶色八			0	tujia	寿星	niehxiehxieseba	niěhxiéhxiěsěbǎ	业|呃夜|呃叶|色|八		
 han-tujia-496-b65fd5b02f5d63	nongvnievrefsev		寿筵	浓捏日饿舍			0	tujia	寿筵	nongnierese	nòngnièrésè	浓|捏|日饿|舍		
 han-tujia-496-032da0da249fb1	afsifnievsivbav		寿衣	啊是捏使巴			0	tujia	寿衣	asiniesiba	ásínièsìbà	啊|是|捏|使|巴		
 han-tujia-496-fb06d2720a849b	wongrborzufzuovsivkev		寿穴				0	phonetic	寿穴	wongbozuzuosike	wǒngbǒzúzuòsìkè			
@@ -35805,7 +35833,7 @@ han-tujia-502-4ae4cb4210d379	sivbavcurgarlaf		裋褐	使巴出夹腊			0	tujia	�
 han-tujia-502-d05cb66adbbe31	hurlar		刷	胡辣			0	tujia	刷	hula	hǔlǎ	胡|辣		
 han-tujia-502-653cbd2b3b6ad2	huarlar		唰拉	哗辣			0	tujia	唰拉	huala	huǎlǎ	哗|辣		
 han-tujia-502-9f9357149c685b	suafcir		唰子	苏哇尺			0	tujia	唰子	suaci	suácǐ	苏哇|尺		
-han-tujia-502-44f4aa6ac2ad91	gircivceiv		耍子	格移此此			0	tujia	耍子	gicicei	gǐcìcèi	格移|此|此		
+han-tujia-502-44f4aa6ac2ad91	giercivciv		耍子	格叶此此			0	tujia	耍子	giecici	giěcìcì	格叶|此|此		
 han-tujia-502-2442a17646e91c	zafqivbifjiaor		耍嘴皮子	炸起币脚			0	tujia	耍嘴皮子	zaqibijiao	záqìbíjiǎo	炸|起|币|脚		
 han-tujia-503-d7ba983e866ea3	genvgev		摔打；垮	耿隔			0	tujia	摔打	gen'ge	gèn'gè	耿|隔		
 han-tujia-503-36b071518e36d1	tivkiev		摔跤	体克也			0	tujia	摔跤	tikie	tìkiè	体|克也		
@@ -35878,13 +35906,13 @@ han-tujia-507-96ec2b4fd04143	lirmorqinvcuv		说明	立莫钦初			0	tujia	说明
 han-tujia-507-aac6912e1f7b23	civpuv lir		说书	此铺立			0	tujia	说书	cipu li	cìpù lǐ	此|铺|立		
 han-tujia-507-74cae6ebfdefce	lircirnartaif		说头儿	立尺拿太			0	tujia	说头儿	licinatai	lǐcǐnǎtái	立|尺|拿|太		
 han-tujia-558-b166f104f35e4e	lircirnartaif		微不足道	立尺拿太			0	tujia	微不足道	licinatai	lǐcǐnǎtái	立|尺|拿|太		
-han-tujia-507-4468e3b6ecb52d	bieftafpov		说闲话	鳖拓坡			0	tujia	说闲话	bietapo	biétápò	鳖|拓|坡		
-han-tujia-508-ffa61709e8b963	bieftafpov		说嘴	鳖拓坡			0	tujia	说嘴	bietapo	biétápò	鳖|拓|坡		
+han-tujia-507-4468e3b6ecb52d	bieftiefpov		说闲话	鳖帖坡			0	tujia	说闲话	bietiepo	biétiépò	鳖|帖|坡		
+han-tujia-508-ffa61709e8b963	bieftiefpov		说嘴	鳖帖坡			0	tujia	说嘴	bietiepo	biétiépò	鳖|帖|坡		
 han-tujia-507-e55a4d15155b7d	qifmavlirqifmav		说一不二	气马立气马			0	tujia	说一不二	qimaliqima	qímàlǐqímà	气|马|立|气|马		
 han-tujia-508-9e078c9508e078	hxiefmorzaov		私奔	呃夜莫早			0	tujia	私奔	hxiemozao	hxiémǒzào	呃夜|莫|早		
 han-tujia-508-7361aca338f0b0	guofduornieryer		私产				0	phonetic	私产	guoduonieye	guóduǒniěyě			
 han-tujia-508-730a9162b27024	guofduorniercuov		私房				0	phonetic	私房	guoduoniecuo	guóduǒniěcuò			
-han-tujia-508-e0121bde3b67ab	hxiefmorsiver		私访	呃夜莫使鹅			0	tujia	私访	hxiemosi'e	hxiémǒsì'ě	呃夜|莫|使|鹅		
+han-tujia-508-e0121bde3b67ab	hxiefmorsivhxier		私访	呃夜莫使呃叶			0	tujia	私访	hxiemosihxie	hxiémǒsìhxiě	呃夜|莫|使|呃叶		
 han-tujia-508-a8384427ecb5df	nuovborlirtifnievsar		私话				0	phonetic	私话	nuobolitiniesa	nuòbǒlǐtínièsǎ			
 han-tujia-508-5f9d474a117ce5	hxiefmorsafguov		私了				0	phonetic	私了	hxiemosaguo	hxiémǒságuò			
 han-tujia-508-1fc1caf262636a	guofduorniersar		私事				0	phonetic	私事	guoduoniesa	guóduǒniěsǎ			
@@ -36066,7 +36094,7 @@ han-tujia-520-f0a8e927811f5a	livluov		薹				0	phonetic	薹	liluo	lìluò
 han-tujia-521-3a82f3ad36bd1e	niertivgievtiv		太公	业体格也体			0	tujia	太公	nietigieti	niětìgiètì	业|体|格也|体		
 han-tujia-521-00c98b89c69b29	yifsivnierzuf		太古	意使业住			0	tujia	太古	yisiniezu	yísìniězú	意|使|业|住		
 han-tujia-521-94f75daa28d7de	zafmefcivbav		太平门	炸脉此巴			0	tujia	太平门	zameciba	zámécìbà	炸|脉|此|巴		
-han-tujia-521-88f20b41a5ba43	nanrcir		太阳	南尺			0	tujia	太阳	nanci	nǎncǐ	南|尺		
+han-tujia-521-88f20b41a5ba43	naorcir		太阳	挠尺			0	tujia	太阳	naoci	nǎocǐ	挠|尺		
 han-tujia-521-1a5036211d615c	mierlav		太阳	灭拉			0	tujia	太阳	miela	miělà	灭|拉		
 han-tujia-631-f77a4759e0989e	mierlav		阳	灭拉			0	tujia	阳	miela	miělà	灭|拉		
 han-tujia-521-5a1f7bd674de56	naorcirkuv		太阳地儿	挠尺苦			0	tujia	太阳地儿	naociku	nǎocǐkù	挠|尺|苦		
@@ -36086,7 +36114,7 @@ han-tujia-521-3ef97c41bd97b8	kuovluov		摊				0	phonetic	摊	kuoluo	kuòluò
 han-tujia-522-f74b1583c5079b	tanx		瘫	坦			0	tujia	瘫	tan	tān	坦		
 han-tujia-522-d3d42253ffdeb1	nongvser		痰	浓色			0	tujia	痰	nongse	nòngsě	浓|色		
 han-tujia-522-6a4e001688d087	nongvsertivkuv		痰桶	浓色体苦			0	tujia	痰桶	nongsetiku	nòngsětìkù	浓|色|体|苦		
-han-tujia-522-66c4d1206ccf01	lirartiufhanfjianf		谈何容易	立吖提右汉见			0	tujia	谈何容易	li'atiuhanjian	lǐ'ǎtiúhánjián	立|吖|提右|汉|见		
+han-tujia-522-66c4d1206ccf01	lirardiufhanfjianf		谈何容易	立吖低右汉见			0	tujia	谈何容易	li'adiuhanjian	lǐ'ǎdiúhánjián	立|吖|低右|汉|见		
 han-tujia-522-a1e13dd3355773	liflirgufaflif		谈虎色变	利立固啊利			0	tujia	谈虎色变	liligu'ali	lílǐgú'álí	利|立|固|啊|利		
 han-tujia-522-ad0ef57650dbf6	nievlirgieflir		谈笑风生	捏立格夜立			0	tujia	谈笑风生	nieligieli	nièlǐgiélǐ	捏|立|格夜|立		
 han-tujia-522-baf102e83ba4d9	mierlufsar lir		谈心	灭路刹立			0	tujia	谈心	mielusa li	miělúsǎ lǐ	灭|路|刹|立		
@@ -36371,7 +36399,7 @@ han-tujia-542-9bc1411a4bcb81	your		涂	油			0	tujia	涂	you	yǒu	油
 han-tujia-542-e70b5c8d6ea24d	rarbiflaf		涂鸦	日锕币腊			0	tujia	涂鸦	rabila	rǎbílá	日锕|币|腊		
 han-tujia-542-da473b0bf40791	pieftiv		土；地；土地；地面；泥；大地；版图；耕地；旱地	皮夜体			0	tujia	土	pieti	piétì	皮夜|体		
 han-tujia-542-a0648f6756febd	anrgarsavbovluv		土崩瓦解	昂夹沙波鲁			0	tujia	土崩瓦解	an'gasabolu	ǎn'gǎsàbòlù	昂|夹|沙|波|鲁		
-han-tujia-542-55e737e501ee8e	mifmivdongrdongvtievpher		土鳖				0	phonetic	土鳖	mimidongdongtiephe	mímìdǒngdòngtièphě			
+han-tujia-542-55e737e501ee8e	mifmivdongrdongvtievpier		土鳖	谜米洞东贴撇			0	tujia	土鳖	mimidongdongtiepie	mímìdǒngdòngtièpiě	谜|米|洞|东|贴|撇		
 han-tujia-542-ec5b699ee4b076	serkievpieftiv		土地	色克也皮夜体			0	tujia	土地	sekiepieti	sěkièpiétì	色|克也|皮夜|体		
 han-tujia-542-8eeb88288b360b	ruovciv		土地				0	phonetic	土地	ruoci	ruòcì			
 han-tujia-542-09b8859e37b81c	ruovcivnuovmongr		土地				0	phonetic	土地	ruocinuomong	ruòcìnuòmǒng			
@@ -36482,7 +36510,7 @@ han-tujia-550-72add0d1bbcf62	wortafhuofnier		外部				0	phonetic	外部	wotahuo
 han-tujia-550-e2817b53cc6031	waifguairnierbuvcuor		外宾				0	phonetic	外宾	waiguainiebucuo	wáiguǎiniěbùcuǒ			
 han-tujia-550-fcf133e104e3d3	wortaflanrcanr		外地	沃拓栏场			0	tujia	外地	wotalancan	wǒtálǎncǎn	沃|拓|栏|场		
 han-tujia-550-031a2e1aec4326	wortaflanrcanr		外路	沃拓栏场			0	tujia	外路	wotalancan	wǒtálǎncǎn	沃|拓|栏|场		
-han-tujia-550-d12808aab8e78b	nafgaf		外地	那尬			0	tujia	外地	naga	nágá	那|尬		
+han-tujia-550-d12808aab8e78b	nafgef		外地	那革			0	tujia	外地	nage	nágé	那|革		
 han-tujia-550-57f2e4c0c177d7	wortaflanrcanrnuov		外地人				0	phonetic	外地人	wotalancannuo	wǒtálǎncǎnnuò			
 han-tujia-550-4873315fc3d4c5	waifguairkufluvlur		外币	外姑崴库鲁录			0	tujia	外币	waiguaikululu	wáiguǎikúlùlǔ	外|姑崴|库|鲁|录		
 han-tujia-550-8b659b6c370364	gavgongv		外祖父；外公	尕公			0	tujia	外公	gagong	gàgòng	尕|公		
@@ -36834,7 +36862,7 @@ han-tujia-571-dc62a5b62177d6	kevkartaifmeir		无烟煤	客咔太媒			0	tujia	�
 han-tujia-571-f854e2a796c1e4	sarlircirtaif		无语	刹立尺太			0	tujia	无语	salicitai	sǎlǐcǐtái	刹|立|尺|太		
 han-tujia-571-3879ea63f656d7	kerdaorkerxief		无所不在	克道克谢			0	tujia	无所不在	kedaokexie	kědǎokěxié	克|道|克|谢		
 han-tujia-571-5f3f23b369c94a	mifkartircerbuv		无声无息	谜咔提策补			0	tujia	无声无息	mikaticebu	míkǎtǐcěbù	谜|咔|提|策|补		
-han-tujia-571-4fc99a7eade773	naovtaifnievnongvtef		无独有偶	脑太捏浓特饿			0	tujia	无独有偶	naotainienongte	nàotáiniènòngté	脑|太|捏|浓|特饿		
+han-tujia-571-4fc99a7eade773	naovtaifnievnongvxief		无独有偶	脑太捏浓谢			0	tujia	无独有偶	naotainienongxie	nàotáiniènòngxié	脑|太|捏|浓|谢		
 han-tujia-571-dfac191a809ad3	afref taif		无声	啊日饿太			0	tujia	无声	are tai	áré tái	啊|日饿|太		
 han-tujia-572-e8253ee1da0e14	zivgievhanftaif		无前	子格也汉太			0	tujia	无前	zigiehantai	zìgièhántái	子|格也|汉|太		
 han-tujia-572-c8382c9aca0e7e	kavpuvtaifbuflif		无花果	卡铺太布利			0	tujia	无花果	kaputaibuli	kàpùtáibúlí	卡|铺|太|布|利		
@@ -36848,7 +36876,7 @@ han-tujia-572-384c08c2354450	havtivkuv		蜈蚣	哈体苦			0	tujia	蜈蚣	hatiku
 han-tujia-572-18c151dd115157	serqivlav		蜈蚣	色起拉			0	tujia	蜈蚣	seqila	sěqìlà	色|起|拉		
 han-tujia-572-85029e0beb2775	zevmongvzevgair		鼯鼠	者蒙者钙			0	tujia	鼯鼠	zemongzegai	zèmòngzègǎi	者|蒙|者|钙		
 han-tujia-572-ebb5d7aaed772a	tongrmufkar		梧桐	铜目咔			0	tujia	梧桐	tongmuka	tǒngmúkǎ	铜|目|咔		
-han-tujia-572-8675809c6907de	kerdaorker; anrcanr		五湖四海				0	phonetic	五湖四海	kedaoke; ancan	kědǎokě; ǎncǎn			
+han-tujia-572-8675809c6907de	kerdaorker; lanrcanr		五湖四海				0	phonetic	五湖四海	kedaoke; lancan	kědǎokě; lǎncǎn			
 han-tujia-572-77da0fb4bd63d9	jiefmivtirwongvziv		五指				0	phonetic	五指	jiemitiwongzi	jiémìtǐwòngzì			
 han-tujia-572-2138116e6f486a	livkuovluovanvngavsanfpongfdev		五脏				0	phonetic	五脏	likuoluo'anngasanpongde	lìkuòluò'ànngàsánpóngdè			
 han-tujia-572-557ecf0e730e00	wongvgarzir		午饭				0	phonetic	午饭	wonggazi	wònggǎzǐ			
@@ -36867,7 +36895,7 @@ han-tujia-573-c3fe747ca6b503	cuovkievbif		机子				0	phonetic	机子	cuokiebi	c
 han-tujia-574-0f505c9e0a43f8	dongvgav		坞	东尕			0	tujia	坞	dongga	dònggà	东|尕		
 han-tujia-574-b17dc2da7addb3	suovpierdongvdongv		雾沉沉				0	phonetic	雾沉沉	suopiedongdong	suòpiědòngdòng			
 han-tujia-574-94bc7bdb18fb58	sardanvguov		误事				0	phonetic	误事	sadan'guo	sǎdàn'guò			
-han-tujia-575-33bce5f326321b	maryef		夕	麻夜			0	tujia	夕	maye	mǎyé	麻|夜		
+han-tujia-575-33bce5f326321b	naryef		夕	拿夜			0	tujia	夕	naye	nǎyé	拿|夜		
 han-tujia-575-9d6e2c3a0cd488	longrsir		夕	龙石			0	tujia	夕	longsi	lǒngsǐ	龙|石		
 han-tujia-575-4b4e46f65268d2	nanrcivcaiv		夕	南此采			0	tujia	夕	nancicai	nǎncìcài	南|此|采		
 han-tujia-575-4c23ff4ab14969	naryefhurniernaorcir		夕阳	拿夜胡业挠尺			0	tujia	夕阳	nayehunienaoci	nǎyéhǔniěnǎocǐ	拿|夜|胡|业|挠|尺		
@@ -36889,7 +36917,7 @@ han-tujia-576-672e704ba3fe76	xievqivsivtavcer		惜力	写起使他策			0	tujia	
 han-tujia-576-7c5663f5f3cb1e	kuortierkuortier		稀				0	phonetic	稀	kuotiekuotie	kuǒtiěkuǒtiě			
 han-tujia-576-38f1112ac24d07	kuorpierxier		稀烂				0	phonetic	稀烂	kuopiexie	kuǒpiěxiě			
 han-tujia-576-792ca0c71324c9	kuortierkuortier		稀烂				0	phonetic	稀烂	kuotiekuotie	kuǒtiěkuǒtiě			
-han-tujia-577-4b9591635ae239	lavtavbuflif		稀疏	拉他布利			0	tujia	稀疏	latabuli	làtàbúlí	拉|他|布|利		
+han-tujia-577-4b9591635ae239	lavtevbuflif		稀疏	拉特婀布利			0	tujia	稀疏	latebuli	làtèbúlí	拉|特婀|布|利		
 han-tujia-577-770f60e0b75bd3	gafgafsivsiv		稀稀拉拉	尬尬使使			0	tujia	稀稀拉拉	gagasisi	gágásìsì	尬|尬|使|使		
 han-tujia-577-171c0e0f998605	hurparcer		溪流	胡爬策			0	tujia	溪流	hupace	hǔpǎcě	胡|爬|策		
 han-tujia-577-724eb4e6a3fdb6	pavlavhuryanrgouf		溪涧	啪拉胡扬构			0	tujia	溪涧	palahuyan'gou	pàlàhǔyǎn'góu	啪|拉|胡|扬|构		
@@ -37013,7 +37041,7 @@ han-tujia-584-8476b29de2b748	dafbierhxifsevbav		先行者	大别诶舍巴			0	tu
 han-tujia-584-847f5cbb4e476f	bufbiertavnievzef		先斩后奏	布别他捏泽			0	tujia	先斩后奏	bubietanieze	búbiětànièzé	布|别|他|捏|泽		
 han-tujia-585-45b3f48dece76d	avruvmorzuf		掀起	阿汝莫住			0	tujia	掀起	arumozu	àrùmǒzú	阿|汝|莫|住		
 han-tujia-585-d88e9594a2c780	afsifbuflif		鲜果	啊是布利			0	tujia	鲜果	asibuli	ásíbúlí	啊|是|布|利		
-han-tujia-585-7afbbcb617e162	mianvjievweirwier		鲜红				0	phonetic	鲜红	mianjieweiwie	miànjièwěiwiě			
+han-tujia-585-7afbbcb617e162	mianvjievweirweir		鲜红	免姐微微			0	tujia	鲜红	mianjieweiwei	miànjièwěiwěi	免|姐|微|微		
 han-tujia-585-8403d442351fda	afsifkavpuv		鲜花	啊是卡铺			0	tujia	鲜花	asikapu	ásíkàpù	啊|是|卡|铺		
 han-tujia-585-b4cf99b1d43f21	afsifyerdevyerlav		鲜货	啊是叶嘚叶拉			0	tujia	鲜货	asiyedeyela	ásíyědèyělà	啊|是|叶|嘚|叶|拉		
 han-tujia-585-7760596e69dc3b	afsiflenfgaiv		鲜嫩	啊是愣改			0	tujia	鲜嫩	asilen'gai	ásílén'gài	啊|是|愣|改		
@@ -37345,7 +37373,7 @@ han-tujia-607-657bf1d6b5a34c	caf riv		行好	岔日			0	tujia	行好	ca ri	cá r
 han-tujia-608-d327d3137e3abf	hxifhuv		行将	诶呼			0	tujia	行将	hxihu	hxíhù	诶|呼		
 han-tujia-608-17f8d032057a8a	karwortufqivlierhuv		行将就木	咔沃兔起列呼			0	tujia	行将就木	kawotuqiliehu	kǎwǒtúqìliěhù	咔|沃|兔|起|列|呼		
 han-tujia-608-e8d9539c94ce41	sivlievbifwongr		行经				0	phonetic	行经	siliebiwong	sìlièbíwǒng			
-han-tujia-608-baf2d350f091c2	giercivceivriv		行乐	格叶此此日			0	tujia	行乐	gieciceiri	giěcìcèirì	格叶|此|此|日		
+han-tujia-608-baf2d350f091c2	giercivcivriv		行乐	格叶此此日			0	tujia	行乐	gieciciri	giěcìcìrì	格叶|此|此|日		
 han-tujia-608-5a0d99cefa606b	lav hxif-mav		行人	拉诶马			0	tujia	行人	la hxi-ma	là hxí-mà	拉|诶|马		
 han-tujia-608-f76641fb7129d5	nuov hxif-mav		行人				0	phonetic	行人	nuo hxi-ma	nuò hxí-mà			
 han-tujia-608-c79cc38b36255b	renrqinrhxif		行人情	人琴诶			0	tujia	行人情	renqinhxi	rěnqǐnhxí	人|琴|诶		
@@ -37356,7 +37384,7 @@ han-tujia-608-4378410f4d68c3	serzuov riv		行医				0	phonetic	行医	sezuo ri	s
 han-tujia-608-189f0349f8f0b5	hxif-mav		行者	诶马			0	tujia	行者	hxi-ma	hxí-mà	诶|马		
 han-tujia-608-8d0a402d59dd29	hxifsevbav		行者	诶舍巴			0	tujia	行者	hxiseba	hxísèbà	诶|舍|巴		
 han-tujia-608-6463d2eca0e84a	zifbovlavhuv		形成	致波拉呼			0	tujia	形成	zibolahu	zíbòlàhù	致|波|拉|呼		
-han-tujia-608-8e16dbfc0b186e	zerhar		形象	则蛤			0	tujia	形象	zeha	zěhǎ	则|蛤		
+han-tujia-608-8e16dbfc0b186e	zernar		形象	则拿			0	tujia	形象	zena	zěnǎ	则|拿		
 han-tujia-609-ffa09cd9ab47b0	zuovnirbav		省亲				0	phonetic	省亲	zuoniba	zuònǐbà			
 han-tujia-609-81a5e56cdcec86	ref siv		醒酒	日饿使			0	tujia	醒酒	re si	ré sì	日饿|使		
 han-tujia-609-233556374a8c81	luofbufsouvcircaf		醒目				0	phonetic	醒目	luobusoucica	luóbúsòucǐcá			
@@ -37390,6 +37418,7 @@ han-tujia-611-fb6e0c2c8eb193	huifhiv		休会	会黑以			0	tujia	休会	huihi	hu
 han-tujia-611-4eb2cfc7e7cfc1	deftavduor		休想				0	phonetic	休想	detaduo	détàduǒ			
 han-tujia-611-4a4c317984d532	hurhur		咻咻	胡胡			0	tujia	咻咻	huhu	hǔhǔ	胡|胡		
 han-tujia-612-e928d9aba9f005	pufgafpufsaiv		修补	菩尬菩筛			0	tujia	补	pugapusai	púgápúsài	菩|尬|菩|筛		
+han-tujia-612-eeed6d32f3c711	nongvper		朽	浓迫			0	tujia	朽	nongpe	nòngpě	浓|迫		
 han-tujia-612-9f7f5185fbe1a8	zirpier		朽	直撇			0	tujia	朽	zipie	zǐpiě	直|撇		
 han-tujia-693-d5214fc81fcb93	zirpier		糟	直撇			0	tujia	糟	zipie	zǐpiě	直|撇		
 han-tujia-612-b3b28e549edbb3	karnongvpier		朽木	咔浓撇			0	tujia	朽木	kanongpie	kǎnòngpiě	咔|浓|撇		
@@ -37425,7 +37454,7 @@ han-tujia-614-cea55c42a21cd0	div-nierxif		需求	低业细			0	tujia	需求	di-n
 han-tujia-614-3d24e51a62c540	anranr		嘘唏	昂昂			0	tujia	嘘唏	an'an	ǎn'ǎn	昂|昂		
 han-tujia-614-a63117e88ce8ba	penv		嘘	烹			0	tujia	嘘	pen	pèn	烹		
 han-tujia-614-8162fdffd42d8a	laiflaifhuanrhuanr		徐	赖赖皇皇			0	tujia	徐	lailaihuanhuan	láiláihuǎnhuǎn	赖|赖|皇|皇		
-han-tujia-614-0a8c06df461222	lirburlirlir		徐徐	立不立立			0	tujia	徐徐	libulili	lǐbǔlǐlǐ	立|不|立|立		
+han-tujia-614-0a8c06df461222	burlirburlir		徐徐	不立不立			0	tujia	徐徐	bulibuli	bǔlǐbǔlǐ	不|立|不|立		
 han-tujia-614-d7a9cfddfcd485	wongrqiefsuov		许				0	phonetic	许	wongqiesuo	wǒngqiésuò			
 han-tujia-615-bbcd371927652c	zuovlief		许婚				0	phonetic	许婚	zuolie	zuòlié			
 han-tujia-615-79f84f789cf1d7	zuovcef		许婚				0	phonetic	许婚	zuoce	zuòcé			
@@ -37439,6 +37468,7 @@ han-tujia-615-de04edd2da710d	hxifhuvlir		叙别	诶呼立			0	tujia	叙别	hxihu
 han-tujia-615-55d9c0160db786	kavlurzuvlir		叙旧	卡录珠立			0	tujia	叙旧	kaluzuli	kàlǔzùlǐ	卡|录|珠|立		
 han-tujia-615-73b86c15c4d82e	yerhuorliernongv		畜养				0	phonetic	畜养	yehuolienong	yěhuǒliěnòng			
 han-tujia-615-9d2668208d1fbd	zaovguvdevnaorcir		旭	早古嘚挠尺			0	tujia	旭	zaogudenaoci	zàogùdènǎocǐ	早|古|嘚|挠|尺		
+han-tujia-615-02a0572b6d9772	avsavborhiv		续假	阿沙博黑以			0	tujia	续假	asabohi	àsàbǒhì	阿|沙|博|黑以		
 han-tujia-616-ed6a1fba457401	avsavborwongv		续借				0	phonetic	续借	asabowong	àsàbǒwòng			
 han-tujia-616-191092ded84cf3	avsavborsiv		续聘	阿沙博使			0	tujia	续聘	asabosi	àsàbǒsì	阿|沙|博|使		
 han-tujia-616-35d1d1621ad521	wortafpovbovlir		宣	沃拓坡波立			0	tujia	宣	wotapoboli	wǒtápòbòlǐ	沃|拓|坡|波|立		
@@ -37688,7 +37718,7 @@ han-tujia-633-286e4915379551	xirraf		腰子	昔日啊			0	tujia	腰子	xira	xǐr
 han-tujia-634-bfb2ced0261eae	yaor		姚	摇			0	tujia	姚	yao	yǎo	摇		
 han-tujia-685-31b9301ea5eb4b	yaor		岳	摇			0	tujia	岳	yao	yǎo	摇		
 han-tujia-634-c49f131dc18410	yaorzir		窑	摇直			0	tujia	窑	yaozi	yǎozǐ	摇|直		
-han-tujia-634-a80f3e00611cde	aorzirdongrgaf		窑坑	敖直洞尬			0	tujia	窑坑	aozidongga	ǎozǐdǒnggá	敖|直|洞|尬		
+han-tujia-634-a80f3e00611cde	yaorzirdongrgaf		窑坑	摇直洞尬			0	tujia	窑坑	yaozidongga	yǎozǐdǒnggá	摇|直|洞|尬		
 han-tujia-634-b26d86a50573f1	lavhxiercuv		遥	拉呃叶初			0	tujia	遥	lahxiecu	làhxiěcù	拉|呃叶|初		
 han-tujia-634-1ae2dc481ec4f6	buvtanf		摇船	补炭			0	tujia	摇船	butan	bùtán	补|炭		
 han-tujia-634-943db170a8bfe1	buflongrkavqier		摇荡	布龙卡切			0	tujia	摇荡	bulongkaqie	búlǒngkàqiě	布|龙|卡|切		
@@ -37778,7 +37808,7 @@ han-tujia-639-0c60e76253cb9f	hxievtavafcaf		叶枝	呃也他啊岔			0	tujia	叶
 han-tujia-639-9c2b0a7ae1e1c0	nanrcivnievbanv		夜班	南此捏班			0	tujia	夜班	nancinieban	nǎncìnièbàn	南|此|捏|班		
 han-tujia-639-5b3555a7aa25b1	nanrcivnievcev		夜车	南此捏车			0	tujia	夜车	nanciniece	nǎncìniècè	南|此|捏|车		
 han-tujia-639-71aaab3653b8df	pefhxiermurzirrir		夜长梦多	泊呃叶木直日			0	tujia	夜长梦多	pehxiemuziri	péhxiěmǔzǐrǐ	泊|呃叶|木|直|日		
-han-tujia-640-9151b2b29bb8a8	rarkuofzuor		夜盲				0	phonetic	夜盲	rakuozuo	rǎkuózuǒ			
+han-tujia-640-9151b2b29bb8a8	rarluofzuor		夜盲				0	phonetic	夜盲	raluozuo	rǎluózuǒ			
 han-tujia-640-5240eef233fdde	nanrcivhxievcevbor		夜尿症	南此呃也车博			0	tujia	夜尿症	nancihxiecebo	nǎncìhxiècèbǒ	南|此|呃也|车|博		
 han-tujia-640-5b217da51c9304	piefnievtenrdaf		夜以继日	皮夜捏藤大			0	tujia	夜以继日	pienietenda	piéniètěndá	皮夜|捏|藤|大		
 han-tujia-640-ef4ad22add0dc7	garpiernanr		腋臭	夹撇南			0	tujia	腋臭	gapienan	gǎpiěnǎn	夹|撇|南		
@@ -37790,7 +37820,7 @@ han-tujia-640-4f443ac3ec981d	nafdongflievwovhav		一败涂地	那动咧窝哈			
 han-tujia-640-8d0c0b39e97e32	yifhuofniev		一般				0	phonetic	一般	yihuonie	yíhuóniè			
 han-tujia-640-1f2edbd73ad2a2	navbaivnavhaiv		一板一眼	哪摆哪海			0	tujia	一板一眼	nabainahai	nàbàinàhài	哪|摆|哪|海		
 han-tujia-641-9da1be614c577e	zuofgufzenfzenv		一本正经				0	phonetic	一本正经	zuoguzenzen	zuógúzénzèn			
-han-tujia-641-12384a73431913	wongfqivnoavsifsifpov		一鼻孔出气				0	phonetic	一鼻孔出气	wongqinoasisipo	wóngqìnoàsísípò			
+han-tujia-641-12384a73431913	wongfqivnaovsifsifpov		一鼻孔出气				0	phonetic	一鼻孔出气	wongqinaosisipo	wóngqìnàosísípò			
 han-tujia-641-936965ca174ed4	nafdongflievsafguov		一笔勾销				0	phonetic	一笔勾销	nadongliesaguo	nádónglièságuò			
 han-tujia-641-6863f2ef07d279	nafdongflievtuofpir		一笔抹杀				0	phonetic	一笔抹杀	nadonglietuopi	nádóngliètuópǐ			
 han-tujia-641-67a216d4861db2	nafgief		一边	那格夜			0	tujia	一边	nagie	nágié	那|格夜		
@@ -38016,8 +38046,8 @@ han-tujia-656-615c6763987cd3	afguofcaif		益友				0	phonetic	益友	aguocai	ág
 han-tujia-656-4670c6bcdc0be8	huofluof		逸				0	phonetic	逸	huoluo	huóluó			
 han-tujia-656-90f7171040c8b7	wongrborgiercif		逸乐				0	phonetic	逸乐	wongbogieci	wǒngbǒgiěcí			
 han-tujia-656-f14ddd0b2052e5	sar muf		逸事	刹目			0	tujia	逸事	sa mu	sǎ mú	刹|目		
-han-tujia-656-ae404d4b7d5502	ngar		意会	伢			0	tujia	意会	nga	ngǎ	伢		
-han-tujia-656-5a1c74c0f68cab	ngar		意料	伢			0	tujia	意料	nga	ngǎ	伢		
+han-tujia-656-ae404d4b7d5502	nganr		意会	昂			0	tujia	意会	ngan	ngǎn	昂		
+han-tujia-656-5a1c74c0f68cab	nganr		意料	昂			0	tujia	意料	ngan	ngǎn	昂		
 han-tujia-656-a139bf33d5930e	xifzivhuorliersarriv		意气用事				0	phonetic	意气用事	xizihuoliesari	xízìhuǒliěsǎrì			
 han-tujia-657-559fa5f462e006	huofnier		意思				0	phonetic	意思	huonie	huóniě			
 han-tujia-657-a21e866d6865a0	qianfdeflav		意向	欠德拉			0	tujia	意向	qiandela	qiándélà	欠|德|拉		
@@ -38278,6 +38308,7 @@ han-tujia-674-8ca8b18f035fe0	songfzuofnievporpav		渔翁				0	phonetic	渔翁	so
 han-tujia-674-75a2998871609f	huairhuarkarmongr		榆树	怀哗咔萌			0	tujia	榆树	huaihuakamong	huǎihuǎkǎmǒng	怀|哗|咔|萌		
 han-tujia-675-15224815bbc35a	saorpier		愚	烧撇			0	tujia	愚	saopie	sǎopiě	烧|撇		
 han-tujia-675-791a2cd21d28ae	saorbaortivkiev		愚笨	烧包体克也			0	tujia	愚笨	saobaotikie	sǎobǎotìkiè	烧|包|体|克也		
+han-tujia-675-d2958c3a2b6e89	zeflongrbaov		愚笨	泽龙苞			0	tujia	愚笨	zelongbao	zélǒngbào	泽|龙|苞		
 han-tujia-675-d1ec9a8a9875ef	qianfdevhavtair		愚昧	欠嘚哈台			0	tujia	愚昧	qiandehatai	qiándèhàtǎi	欠|嘚|哈|台		
 han-tujia-675-e462074511b668	baofyinvtanf		愚弄	抱因炭			0	tujia	愚弄	baoyintan	báoyìntán	抱|因|炭		
 han-tujia-758-4a3e52c2f9133f	baofyinvtanf		钻空子	抱因炭			0	tujia	钻空子	baoyintan	báoyìntán	抱|因|炭		
@@ -38715,7 +38746,7 @@ han-tujia-707-1ba12a96cbf8ab	afmongfhxongfbovxiv		长相	啊梦呃瓮波希			0	
 han-tujia-707-88432313bed1d7	banvbeiv civ-mav		长者	班杯此马			0	tujia	长者	banbei ci-ma	bànbèi cì-mà	班|杯|此|马		
 han-tujia-707-191ae2584183a6	banvbeivcivsevbav		长者	班杯此舍巴			0	tujia	长者	banbeiciseba	bànbèicìsèbà	班|杯|此|舍|巴		
 han-tujia-707-d8f2a93846d697	nuovbircivbav		长子				0	phonetic	长子	nuobiciba	nuòbǐcìbà			
-han-tujia-707-be05ebf28834b0	nuovbirtisofbav		长子				0	phonetic	长子	nuobitisoba	nuòbǐtisóbà			
+han-tujia-707-be05ebf28834b0	nuovbirtiaofbav		长子				0	phonetic	长子	nuobitiaoba	nuòbǐtiáobà			
 han-tujia-707-0210fba7fe15be	gurlievdirdarlievdir		涨落	谷咧的达咧的			0	tujia	涨落	guliedidaliedi	gǔlièdǐdǎlièdǐ	谷|咧|的|达|咧|的		
 han-tujia-707-92f0cf674abb6a	lavpir		掌	拉皮			0	tujia	掌	lapi	làpǐ	拉|皮		
 han-tujia-707-3d814d63c8aa48	sirlursevbav		掌案儿的	石录舍巴			0	tujia	掌案儿的	siluseba	sǐlǔsèbà	石|录|舍|巴		
@@ -38766,7 +38797,7 @@ han-tujia-712-86b9ca95a22210	envhievtair		这儿	嗯黑也台			0	tujia	这儿	e
 han-tujia-712-d4f0ab34e00166	envkuvbavliev, aivkuvgaov		这山望着那山高				0	phonetic	这山望着那山高	enkubalie, aikugao	ènkùbàliè, àikùgào			
 han-tujia-712-cfc597851104d8	gaifdiv		这些	盖低			0	tujia	这些	gaidi	gáidì	盖|低		
 han-tujia-712-436615312521fd	envnafxief		这阵儿	嗯那谢			0	tujia	这阵儿	ennaxie	ènnáxié	嗯|那|谢		
-han-tujia-712-26e649263275b9	genvzavganv		蔗	耿渣甘			0	tujia	蔗	genzagan	gènzàgàn	耿|渣|甘		
+han-tujia-712-26e649263275b9	genvzavgenv		蔗	耿渣耿			0	tujia	蔗	genzagen	gènzàgèn	耿|渣|耿		
 han-tujia-712-c8b3df139a7d4f	ganvzavgenvrivmav		蔗农	甘渣耿日马			0	tujia	蔗农	ganzagenrima	gànzàgènrìmà	甘|渣|耿|日|马		
 han-tujia-712-56a77b1ebe6fd6	ganvzavgenvtanr		蔗糖	甘渣耿弹			0	tujia	蔗糖	ganzagentan	gànzàgèntǎn	甘|渣|耿|弹		
 han-tujia-713-d2fa96ea22a2e1	worhuov		嗻				0	phonetic	嗻	wohuo	wǒhuò			
@@ -38917,7 +38948,7 @@ han-tujia-724-ede47f8b0ff445	tavparpuf		植皮	他爬菩			0	tujia	植皮	tapapu
 han-tujia-724-440192f7bca0c4	karmongr sev		植树	咔萌舍			0	tujia	植树	kamong se	kǎmǒng sè	咔|萌|舍		
 han-tujia-724-51ca49cbfef801	karmongrsevnievcer		植树节	咔萌舍捏策			0	tujia	植树节	kamongseniece	kǎmǒngsèniècě	咔|萌|舍|捏|策		
 han-tujia-724-d65cad13bc67ec	sivsiv sev		植牙	使使舍			0	tujia	植牙	sisi se	sìsì sè	使|使|舍		
-han-tujia-724-c66117677a0d09	tavhxeif		止步				0	phonetic	止步	tahxei	tàhxéi			
+han-tujia-724-c66117677a0d09	tavhxif		止步	他诶			0	tujia	止步	tahxi	tàhxí	他|诶		
 han-tujia-724-59f747a1d864ff	zuofnavtaif		止境				0	phonetic	止境	zuonatai	zuónàtái			
 han-tujia-724-e6ceacfe2e8c73	sifsiftaof		止息	是是套			0	tujia	止息	sisitao	sísítáo	是|是|套		
 han-tujia-724-4fac88f8cdd7d4	xivsiur		只				0	phonetic	只	xisiu	xìsiǔ			
@@ -39142,6 +39173,7 @@ han-tujia-740-b0cdfac9454c12	bianfziv kivcir		抓辫子	变子克以尺			0	tuji
 han-tujia-740-9cb2ee58e87aea	jiefbiflavjirbiflaf		抓耳挠腮	借币拉吉币腊			0	tujia	抓耳挠腮	jiebilajibila	jiébílàjǐbílá	借|币|拉|吉|币|腊		
 han-tujia-740-553b2c448ffd6e	kuovbavbiflaf		抓耳挠腮				0	phonetic	抓耳挠腮	kuobabila	kuòbàbílá			
 han-tujia-740-87aa2c63c02844	nianvgiuv		抓阄儿				0	phonetic	抓阄儿	nian'giu	niàn'giù			
+han-tujia-740-48b9c544b4970c	kongvlongv		抓挠	孔垄			0	tujia	抓挠	konglong	kònglòng	孔|垄		
 han-tujia-740-c9382b782cf6f3	havlierhar		抓破脸	哈列蛤			0	tujia	抓破脸	halieha	hàliěhǎ	哈|列|蛤		
 han-tujia-740-a54ae793944f88	yifhafzav		抓总儿	意下渣			0	tujia	抓总儿	yihaza	yíházà	意|下|渣		
 han-tujia-740-50e7c5e7ebc4c4	jiefzavcir		抓手	借渣尺			0	tujia	抓手	jiezaci	jiézàcǐ	借|渣|尺		
@@ -39358,8 +39390,8 @@ han-tujia-757-eeb71df9b4a0c5	binvbifkuiv		卒	兵币亏			0	tujia	卒	binbikui	b
 han-tujia-757-4092f3133e9cdb	songrborlar		阻塞	怂博辣			0	tujia	阻塞	songbola	sǒngbǒlǎ	怂|博|辣		
 han-tujia-757-a932b4ab6e924f	zifbovxiv		组成	致波希			0	tujia	组成	ziboxi	zíbòxì	致|波|希		
 han-tujia-757-acda2353fb7885	nievtivgievtiv, sufmuvparpuv		祖辈				0	phonetic	祖辈	nietigieti, sumupapu	niètìgiètì, súmùpǎpù			
-han-tujia-757-111a561d076f1f	nievtivgievtivjirxif		祖祖辈辈	捏体格也体吉细			0	tujia	祖祖辈辈	nietigietijixi	niètìgiètìjǐxí	捏|体|格也|体|吉|细		
-han-tujia-757-3d9d271070e526	sufmuvjirxif		祖祖辈辈	树母吉细			0	tujia	祖祖辈辈	sumujixi	súmùjǐxí	树|母|吉|细		
+han-tujia-757-111a561d076f1f	nievtivgievtivjierxif		祖祖辈辈	捏体格也体节细			0	tujia	祖祖辈辈	nietigietijiexi	niètìgiètìjiěxí	捏|体|格也|体|节|细		
+han-tujia-757-3d9d271070e526	sufmuvjierxif		祖祖辈辈	树母节细			0	tujia	祖祖辈辈	sumujiexi	súmùjiěxí	树|母|节|细		
 han-tujia-757-05d9e5032b8ea0	sufmuvarborxif		祖传	树母吖博细			0	tujia	祖传	sumu'aboxi	súmù'ǎbǒxí	树|母|吖|博|细		
 han-tujia-757-f005eec76ffc15	nievtivlaovgav		祖上	捏体老尕			0	tujia	祖上	nietilaoga	niètìlàogà	捏|体|老|尕		
 han-tujia-758-7f89fd2a761aa6	revparpuv		祖孙	惹爬铺			0	tujia	祖孙	repapu	rèpǎpù	惹|爬|铺		
