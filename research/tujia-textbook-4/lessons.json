@@ -1,0 +1,5558 @@
+{
+  "book": {
+    "title_zh": "土家语课本 第四册",
+    "title_tu": "BIF ZIX SAR CIX PU REX PUR",
+    "editor": "湘西自治州民族事务委员会 编",
+    "publisher": "青海民族出版社（西宁）",
+    "pdf_pages": 81,
+    "printed_pages": "1–78（p042 与 p043 均为印刷第 40 页重复扫描，提取课文采用更清晰的 p043；目录缺第 1–17 课首页）",
+    "lesson_count": 24,
+    "total_parallel_pairs": 603,
+    "total_tujia_only_lines": 15,
+    "total_stage_directions": 5
+  },
+  "lessons": [
+    {
+      "lesson": 1,
+      "title_tu": "lafkof ortongr sar",
+      "title_zh": "一课 摇篮曲",
+      "printed_pages": [
+        "1",
+        "2"
+      ],
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "items": [
+        {
+          "pdf_page": 3,
+          "printed_page": "1",
+          "kind": "tujia_only",
+          "tujia": "ef loxlox lier efloxlox,",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": "1",
+          "kind": "tujia_only",
+          "tujia": "ef loxerlox efloxlox( lier )。",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": "1",
+          "kind": "parallel",
+          "tujia": "ngaxniex boxlir niefbiex dor",
+          "chinese": "我的孩子要睡着，"
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": "1",
+          "kind": "parallel",
+          "tujia": "rarlier kofkox jief zav bor",
+          "chinese": "鸡蛋壳壳手捏着。"
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": "1",
+          "kind": "parallel",
+          "tujia": "aoxaoraox……",
+          "chinese": "噢噢噢……"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "tujia_only",
+          "tujia": "efloxlox lier efloxlox,",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "tujia_only",
+          "tujia": "efloxeflox efloxlox( lier )。",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "ngaxniex bovlir sar rur dor,",
+          "chinese": "我的孩子要听话，"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "laofzix mifniex wuf kaix dor,",
+          "chinese": "明天后天要守牛，"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "wuf liaox kax kar laxor,",
+          "chinese": "守头牛背一捆柴，"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "cuxniex jiefxiex rivtax dor(lier)。",
+          "chinese": "屋里事情不要做。"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "aoxaoraox……",
+          "chinese": "噢噢噢……"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "tujia_only",
+          "tujia": "efloxlox lier efloxlox,",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "tujia_only",
+          "tujia": "efloxeflox efloxlox(lier)。",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "bovlir keixsix tax siftax,",
+          "chinese": "孩子不抖不会胖，"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "bovlir qixqir tax ongftax。",
+          "chinese": "孩子不摇不会长。"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "tujia_only",
+          "tujia": "efloxeflox efloxlox (lie)",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "kind": "parallel",
+          "tujia": "aoxaoraox……",
+          "chinese": "噢噢噢……"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "text": "1. 用“keixsix、qixqir”各写一句土家语。"
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "text": "2. 背诵课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 4,
+          "printed_page": "2",
+          "note": "Printed typos/inconsistencies preserved faithfully: \"efloxeflox efloxlox (lie)\" (missing \"r\" and trailing punctuation); \"bovlir\" here vs \"boxlir\" on page 1; inconsistent spacing around parentheses \"( lier )\", \"(lier)\", \"(lie)\"; \"ef loxlox\" / \"ef loxerlox\" on p003 vs \"efloxlox\" / \"efloxeflox\" here."
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "title_tu": "niexkof mefzer zer",
+      "title_zh": "二课 天下雨",
+      "printed_pages": [
+        "3",
+        "4"
+      ],
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "items": [
+        {
+          "pdf_page": 5,
+          "printed_page": "3",
+          "kind": "parallel",
+          "tujia": "mef,mef,mef zerxief,",
+          "chinese": "天，天，天下雨，"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "3",
+          "kind": "parallel",
+          "tujia": "cerlor lixlor mor dorxief,",
+          "chinese": "大水流下来，"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "3",
+          "kind": "parallel",
+          "tujia": "songfbax laoxgax laov harxief。",
+          "chinese": "流下大鱼来。"
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": "3",
+          "kind": "parallel",
+          "tujia": "mef,mef,mef zerxief,",
+          "chinese": "天，天，天下雨，"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "cerlor lixlor mor dorxief,",
+          "chinese": "大水流下来，"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "cerpongr oftux cer manx dox,",
+          "chinese": "池塘要满水，"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "songf longvtax mer sav longx dor。",
+          "chinese": "不养鱼就养鸭。"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "mef,mef,mef zerxief,",
+          "chinese": "天，天，天下雨，"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "cerlor lixlor mor dorxief,",
+          "chinese": "大水流下来，"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "sirkev oftux cer manx dor,",
+          "chinese": "田里的水要灌满，"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "kind": "parallel",
+          "tujia": "zixgex yer rir kovlov lor。",
+          "chinese": "秋后粮食多又多。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "text": "1. 用“dor、zer、longv”等动词造土家语句子。"
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "text": "2. 背诵课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 5,
+          "printed_page": "3",
+          "note": "Printed Tujia line uses narrow ASCII commas without spaces in \"mef,mef,mef\"; Chinese line \"天，天，天下雨，\" also has tight/narrow interior commas visually resembling ASCII commas."
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": "4",
+          "note": "Printed tone inconsistencies preserved faithfully: \"dox\" in line 3 (\"cerpongr oftux cer manx dox,\") vs \"dor\" in line 11 (\"sirkev oftux cer manx dor,\") and exercise 1; \"longvtax\" vs \"longx\" in line 5 (exercise 1 has \"longv\"). Also a faint ink speck appears above \"a\" in \"manx\" on line 11 (not a diacritic)."
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "title_tu": "soxkof merlongr merlongr cexcex",
+      "title_zh": "三课 墨龙墨龙车车",
+      "printed_pages": [
+        "5",
+        "6"
+      ],
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "items": [
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "merlongr merlongr cexcex,",
+          "chinese": "墨龙墨龙车车，"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "garlongr garlongr cexcex,",
+          "chinese": "嘎龙嘎龙车车，"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "parpux,parpux,",
+          "chinese": "爷爷，爷爷，"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "nifniex rof ngaxniex longxmongx gaf liaox,",
+          "chinese": "你的羊吃了我家麦子，"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "gaix gaf liaox?",
+          "chinese": "吃了多少？"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "tiexbix kuxzax lafox gaf jif liaox。",
+          "chinese": "对面山坡的一遍都吃光了。"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "lav sir pef?",
+          "chinese": "赔一升？"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "tav!",
+          "chinese": "不同意！"
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "kind": "parallel",
+          "tujia": "laxpox pef?",
+          "chinese": "赔一斗？"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "kind": "parallel",
+          "tujia": "tav!",
+          "chinese": "不同意！"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "kind": "parallel",
+          "tujia": "lax bax pef?",
+          "chinese": "赔一石？"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "kind": "parallel",
+          "tujia": "tav!",
+          "chinese": "不同意！"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "kind": "parallel",
+          "tujia": "ngaf nif box pef taf,",
+          "chinese": "我不赔给你，"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "kind": "parallel",
+          "tujia": "lif pox box rof gaf。",
+          "chinese": "放虎咬你的羊。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "text": "1. 用汉语翻译“cerkur、hof、cerhanr”等词。"
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "text": "2. 默写课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 7,
+          "printed_page": "5",
+          "note": "Printed text preserved faithfully: Chinese line 12 has \"一遍\" instead of \"一片\"; \"laxpox\" is written without space here vs \"lax bax\" on the next page (p008). Small ink speck appears to the right of \"赔一斗？\"."
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": "6",
+          "note": "Exercise 1 asks to translate \"cerkur、hof、cerhanr\", none of which appear in Lesson 3 text. Preserved faithfully as printed."
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "title_tu": "rexkof arbuflix tuxtux",
+      "title_zh": "四课 捡石子",
+      "printed_pages": [
+        "7",
+        "8",
+        "9"
+      ],
+      "pdf_pages": [
+        9,
+        10,
+        11
+      ],
+      "items": [
+        {
+          "pdf_page": 9,
+          "printed_page": "7",
+          "kind": "parallel",
+          "tujia": "max tirkox,soxjirsox,",
+          "chinese": "马蹄壳，三脚三，"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "7",
+          "kind": "parallel",
+          "tujia": "lafbux dar,rexbif ar,",
+          "chinese": "落下一，四抓皮，"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "7",
+          "kind": "parallel",
+          "tujia": "kov koftax,niexzir hxer",
+          "chinese": "金甲壳，两颗米，"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "7",
+          "kind": "parallel",
+          "tujia": "rexzir hxer,zirdax dinx。",
+          "chinese": "四颗米，米相粘。"
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": "7",
+          "kind": "parallel",
+          "tujia": "kov dongfcenx,ngov dongfcenx,",
+          "chinese": "金洞城，银洞城，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "paofzufongr,laf cenx tix,",
+          "chinese": "炮竹响，得一城。"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "soxzix kuix,kuix soxzix,",
+          "chinese": "三子亏，亏三子，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "soxzix dar,niexqiex mav,",
+          "chinese": "三子落，堆二次，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "niexqiex dar,bifceix tux,",
+          "chinese": "二次落，捡小子，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "bifceix dar,lafqiex tir。",
+          "chinese": "小子落，得一着。"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "enxdaxzer,nierrux tux,",
+          "chinese": "照这样，捡七双，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "lafbux tux,laxrux tox,",
+          "chinese": "捡一颗，还一双，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "mefbif tox,livbif ar,",
+          "chinese": "还天子，取地子，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "zanxgoxlaox,laox qivlier。",
+          "chinese": "张果老，进一洞。"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "baoxqixyer,niexbux tux,",
+          "chinese": "救兵粮，捡两颗，"
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": "8",
+          "kind": "parallel",
+          "tujia": "lafbux tux,laxrux tox,",
+          "chinese": "捡一颗，还一双，"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": "9",
+          "kind": "parallel",
+          "tujia": "mefbif tox,livbif ar,",
+          "chinese": "还天子，取地子，"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": "9",
+          "kind": "parallel",
+          "tujia": "zanxgoxlaox,lafqiex tir。",
+          "chinese": "张果老，得一盘。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 11,
+          "printed_page": "9",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": "9",
+          "text": "1. 解释 laf、tux、tox、biflax 等动词意思。"
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": "9",
+          "text": "2. 按课文开展课外捡石子活动。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 9,
+          "printed_page": "7",
+          "note": "Printed interior commas in both Tujia and Chinese lines are tight/narrow (visually resembling ASCII commas without following space in Tujia lines)."
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "title_tu": "nogxkof baxliexdongr",
+      "title_zh": "五课 巴咧洞",
+      "printed_pages": [
+        "10",
+        "11"
+      ],
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "items": [
+        {
+          "pdf_page": 12,
+          "printed_page": "10",
+          "kind": "parallel",
+          "tujia": "baxliex dongr,baxliex dongr,",
+          "chinese": "巴咧洞，巴咧洞，"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": "10",
+          "kind": "parallel",
+          "tujia": "baxliex carcir sixliex ongr,",
+          "chinese": "巴咧嫂子坐月子，"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": "10",
+          "kind": "parallel",
+          "tujia": "sixliex ongr mex gofdor ongr,",
+          "chinese": "坐月子她就坐，"
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": "10",
+          "kind": "parallel",
+          "tujia": "gaxgongx barbux bav dir hur,",
+          "chinese": "外公外婆望月来，"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "kind": "parallel",
+          "tujia": "saxmix zirgar kev dir hur,",
+          "chinese": "生的团馓挑来乎，"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "kind": "parallel",
+          "tujia": "rarsir rarlier ov dix hur。",
+          "chinese": "鸡肉鸡蛋背来乎。"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "kind": "parallel",
+          "tujia": "laxyer laxseix hor dix hur,",
+          "chinese": "各种各样拿来乎，"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "kind": "parallel",
+          "tujia": "havlierbif laox cuav dix hur。",
+          "chinese": "狗崽崽引来乎。"
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "kind": "parallel",
+          "tujia": "baxliex axmax dongr gax dongr。",
+          "chinese": "巴咧婆婆咚嘎咚。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": "11",
+          "text": "背诵课文。"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "lesson": 6,
+      "title_tu": "orkof laiv yaox laiv",
+      "title_zh": "六课 𠮨哟𠮨",
+      "printed_pages": [
+        "12"
+      ],
+      "pdf_pages": [
+        14
+      ],
+      "items": [
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "laivyaox laiv,laivyaox hor,",
+          "chinese": "𠮨哟𠮨，𠮨哟嗬，"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "laivlaiv yaox,laivyaox hor。",
+          "chinese": "𠮨𠮨哟，𠮨哟嗬，"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "dongrkuix yaoxlix laivyaox laix,laivyaox hor。",
+          "chinese": "咚喹哟哩𠮨哟𠮨，𠮨哟嗬。"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "baoxjinr paxyoux gerceif yaox,laivyaox hor;",
+          "chinese": "保靖街上去玩哟，𠮨哟嗬；"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "longrtur paxyoux rarhar yaox,laivyaox hor;",
+          "chinese": "隆头街上踢毽子，𠮨哟嗬；"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "yinxsenr paxyoux yerluir yaox,laivyaox hor;",
+          "chinese": "永顺街上卖东西，𠮨哟嗬；"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "kind": "parallel",
+          "tujia": "senrzoux sanrdaif yerhair yaox,laivyaox hor。",
+          "chinese": "辰州常德进货哟，𠮨哟嗬。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "text": "1. 默写课文。"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "text": "2. 课外开展吹“咚咚喹”活动。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "note": "标题与正文中的“𠮨”（U+20BA8，左右结构“⿰口乃”）在传统民歌《乃哟乃》中通常写作“乃”，此处依原书印刷字形照录。"
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": "12",
+          "note": "正文第2行土家语末尾为句号“。”，而对应汉语行末尾为逗号“，”；第3行土家语末尾印刷作“laix”（他处均作“laiv”）；第4—6行土家语末尾分号印刷为半角“;”。"
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "title_tu": "nierkof lafpafkev",
+      "title_zh": "七课 厚道人",
+      "printed_pages": [
+        "13"
+      ],
+      "pdf_pages": [
+        15
+      ],
+      "items": [
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "kind": "parallel",
+          "tujia": "lafpafkev,lafpafkev,",
+          "chinese": "厚道人，厚道人，"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "kind": "parallel",
+          "tujia": "ngaf davzer liex lafpafkev,",
+          "chinese": "我是像个厚道人，"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "kind": "parallel",
+          "tujia": "nif davzer liex lafpafkev,",
+          "chinese": "你也像个厚道人，"
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "kind": "parallel",
+          "tujia": "anfnix hufnix dox lafpafkev。",
+          "chinese": "我们都是厚道人。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "text": "背诵课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 15,
+          "printed_page": "13",
+          "note": "正文第3行土家语“nif davzer liex lafpafkev,”中“liex”左侧有墨污与“l”下端相连，视觉上易误看作“diex”。"
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "title_tu": "yerkof bifzixkar loxyouxrev youf rev",
+      "title_zh": "八课 土家山寨好风光",
+      "printed_pages": [
+        "14"
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "items": [
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "bifzixkar loxyoux revliefrev,",
+          "chinese": "土家山寨好风光，"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "serkex peftix kaxpux zer,",
+          "chinese": "锦绣田园画一般，"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "covnier karkor xinxliexliev,",
+          "chinese": "屋后大山青又青，"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "covgeix harpaor xinfgaxder。",
+          "chinese": "门前碧水映蓝天。"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "arkov jiefriv kaxtiex bev,",
+          "chinese": "哥到山里耕田土，"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "afdax lefgar cerkur cev,",
+          "chinese": "姐到绣楼忙绩麻，"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "sirpuf livgav yer tir caf,",
+          "chinese": "男做阳春年年好，"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "kind": "parallel",
+          "tujia": "kaxpux tav xix rev lex zer。",
+          "chinese": "女织土花件件佳。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "text": "习题：1. 用 zer、bex、cex、taix 等动词造句。"
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "text": "2. 背诵课文"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 16,
+          "printed_page": "14",
+          "note": "正文动词作“bev”“cev”“tav”，而习题1中印刷作“bex”“cex”“taix”；习题2末尾无句号，均依原书照录。"
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "title_tu": "gexkof kaxpux pur mor mefjir yev",
+      "title_zh": "九课 祖国遍地团结花",
+      "printed_pages": [
+        "15"
+      ],
+      "pdf_pages": [
+        17
+      ],
+      "items": [
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "befkar pavkar bifzixkar,",
+          "chinese": "苗族汉族土家族，"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "hufnix daxhar lov laxmax,",
+          "chinese": "都是一个大家庭，"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "karmongr eflax cor bor xif,",
+          "chinese": "树缠藤来藤缠树，"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "sefliaox garliaor dax pirtax。",
+          "chinese": "藤干树枯不离分。"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "anfnix zongxgox civ liex rev,",
+          "chinese": "我们中国美又大，"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "ongxheif orlpux kaxpux zer,",
+          "chinese": "五十六朵民族花，"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "minrcux qianfngax jief dax zav,",
+          "chinese": "兄弟民族手牵手，"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "kind": "parallel",
+          "tujia": "kaxpux pur mor mefjir yev。",
+          "chinese": "祖国遍地团结花。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "text": "习题：1. 写出 ongxheix orpur 的含义。"
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "text": "2. 会唱这首歌。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 17,
+          "printed_page": "15",
+          "note": "正文第6行土家语印刷作“ongxheif orlpux”，而习题1中印刷作“ongxheix orpur”，均依原书照录。"
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "title_tu": "heifkof arkov carqir longv rongv ngor longv",
+      "title_zh": "十课 哥养金鸡妹养鹅",
+      "printed_pages": [
+        "16"
+      ],
+      "pdf_pages": [
+        18
+      ],
+      "items": [
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "kind": "parallel",
+          "tujia": "covbif zixgex hurpaor xief,",
+          "chinese": "房屋前面有条河，"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "kind": "parallel",
+          "tujia": "arkov cafqir longv rongv ngor longv,",
+          "chinese": "哥养金鸡妹养鹅，"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "kind": "parallel",
+          "tujia": "arkov niex cafqir cer dartif,",
+          "chinese": "哥的金鸡难下水，"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "kind": "parallel",
+          "tujia": "rongv niex ngov ngor cer tur liex,",
+          "chinese": "妹的银鹅水中游，"
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "kind": "parallel",
+          "tujia": "lierpongf qivqir mor gex gex jier。",
+          "chinese": "摇头摆尾叫咯咯。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "text": "习题：会唱这首歌。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 18,
+          "printed_page": "16",
+          "note": "标题土家语印刷作“carqir”，而正文第2、3行均印刷作“cafqir”，均依原书照录。"
+        }
+      ]
+    },
+    {
+      "lesson": 11,
+      "title_tu": "heiflafkof yanx tavhur",
+      "title_zh": "十一课 戒烟",
+      "printed_pages": [
+        "17"
+      ],
+      "pdf_pages": [
+        19
+      ],
+      "items": [
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "kind": "parallel",
+          "tujia": "arkov,arkov yanx tavhur,",
+          "chinese": "哥哥，哥哥莫抽烟，"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "kind": "parallel",
+          "tujia": "jier rivtaxmor tuanr lov lief,",
+          "chinese": "未做工夫倒花钱，"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "kind": "parallel",
+          "tujia": "zir danf tix mex merjief tix,",
+          "chinese": "当不得饭填不饱肚，"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "kind": "parallel",
+          "tujia": "guftav kar liex lanfgax dier。",
+          "chinese": "脸面熏得黑黝黝。"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "kind": "parallel",
+          "tujia": "aix! ngaxniex arkov,",
+          "chinese": "哎！我的哥哥，"
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "kind": "parallel",
+          "tujia": "yanx taxhur guf gaif yax liex。",
+          "chinese": "莫吸烟了戒掉它。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "text": "习题：默写课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "note": "Printed inconsistently as `yanx tavhur` in the title and line 1, but `yanx taxhur` in line 11."
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": "17",
+          "note": "Page contains an uncaptioned black-and-white photograph beside the exercise line."
+        }
+      ]
+    },
+    {
+      "lesson": 12,
+      "title_tu": "heifniexkof yertirkex caxbav qixlie sar",
+      "title_zh": "十二课 大摆手进场歌",
+      "printed_pages": [
+        "18",
+        "19"
+      ],
+      "pdf_pages": [
+        20,
+        21
+      ],
+      "items": [
+        {
+          "pdf_page": 20,
+          "printed_page": "18",
+          "kind": "parallel",
+          "tujia": "axdix! caxzuxrexzux niex sufmux diex,",
+          "chinese": "啊的！远古慈祥的祖先们，"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "18",
+          "kind": "parallel",
+          "tujia": "axdix! zefyixsaxxix niex sufmux·diex,",
+          "chinese": "啊的！百说百灵的祖先们，"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "18",
+          "kind": "parallel",
+          "tujia": "axdix! revdiex bifdiex sef jierlar(xinr),",
+          "chinese": "啊的！孙子儿女喊你们啦，"
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "18",
+          "kind": "parallel",
+          "tujia": "zefxief sarxief sef ar lar(xinr)。anrzer!",
+          "chinese": "有事有话接你们啦。感谢！"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "lafdongx kax liexdiex keif paf yiox,",
+          "chinese": "这一次请来了歇哪里，"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "lafdongx kax liexdiex keif zaif yar?",
+          "chinese": "这一次请来了住哪里(呀)?"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "lafdongx kax liex diex,",
+          "chinese": "这一次请来了，"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "kovdux ngovdux bav mor paf;",
+          "chinese": "金地银地看着歇；"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "ngovcov mongrlief zux bav mor zax liaox lar。",
+          "chinese": "银屋马楼中看着住扎啦。"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "lafdongx kax liex diex,",
+          "chinese": "这一次请来了，"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "rexguix tianxjiux bar mor paf,",
+          "chinese": "四合天井看着歇，"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "zaofbif cenrqianr barbor zar liaox lar。",
+          "chinese": "照壁城墙看着住扎啦。"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "kind": "parallel",
+          "tujia": "anrzer! anrzer!",
+          "chinese": "感谢！感谢！"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "text": "1. 掌握“kax、jier、paf、zaif”等动词。"
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "text": "2. 熟读课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 20,
+          "printed_page": "18",
+          "note": "Printed with a middle dot `·` in `sufmux·diex` on line 3."
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": "18",
+          "note": "Page contains an uncaptioned black-and-white photograph below the text."
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": "19",
+          "note": "Printed variants within the same page include `bav mor` vs `bar mor` / `barbor` and `zax liaox lar` vs `zar liaox lar`."
+        }
+      ]
+    },
+    {
+      "lesson": 13,
+      "title_tu": "heifsoxkof yertirkex bif rivzux sar",
+      "title_zh": "十三课 小摆手开场歌",
+      "printed_pages": [
+        "20",
+        "21"
+      ],
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "items": [
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "baxyex panrtongr baxyexyex,",
+          "chinese": "巴也盘同巴也也，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "baxyex panrtongr baxyex panr,",
+          "chinese": "巴也盘同巴也盘，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "baxyexyex panrtongr panr,",
+          "chinese": "巴也也盘同盘，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "lifsix niex niex yexliaox war,",
+          "chinese": "正月间已到了哇，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "bifzixkar loxyoux laofrexdiux,",
+          "chinese": "土家山寨热闹了，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "baxyex panrtongr rixlaxhux,",
+          "chinese": "巴也盘同开始了，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "axyex horhor cangx laxhux。",
+          "chinese": "啊也嗬嗬开唱了。"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "sixbax afsix dafdiux,",
+          "chinese": "穿起新的衣服，"
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "kind": "parallel",
+          "tujia": "corxief afsix daf diux,",
+          "chinese": "穿着新鞋子，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "jiefzux afsix diev diux,",
+          "chinese": "戴着新丝帕，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "burcov axgof jier diux,",
+          "chinese": "客人伙计喊了，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "mivsir mixpax har diux,",
+          "chinese": "打着火把，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "longrdenr mivpox liaox,",
+          "chinese": "提着龙灯，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "sevbav rivdix hur,",
+          "chinese": "要做舍巴了，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "yercox oftux qivlier diux。",
+          "chinese": "进了摆手堂。"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "baxyex panrtongr baxyexyex,",
+          "chinese": "巴也盘同巴也也，"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "kind": "parallel",
+          "tujia": "baxyex panrtongr baxyex panr。",
+          "chinese": "巴也盘同巴也盘。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "text": "1. 指出 sixbax afsix dafdiux 的句子成分。"
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": "21",
+          "text": "2. 背诵课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 22,
+          "printed_page": "20",
+          "note": "Printed without a space in `dafdiux` (second-to-last Tujia line) and with a space in `daf diux` (last Tujia line)."
+        }
+      ]
+    },
+    {
+      "lesson": 14,
+      "title_tu": "heifrexkof sevbav bixtiex hxernier sar",
+      "title_zh": "十四课 打扫舍巴场地歌",
+      "printed_pages": [
+        "22",
+        "23"
+      ],
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "items": [
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "kind": "parallel",
+          "tujia": "qinx zongx mefbifkar,",
+          "chinese": "土王天子家，"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "kind": "parallel",
+          "tujia": "ref dav nifbox ref hordif,sir dav nifbox sir hordif。",
+          "chinese": "少酒给你拿酒来，少肉给你拿肉来。"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "kind": "parallel",
+          "tujia": "ref dixseix mor hur bor,sir dixseiv mor gaf bor。",
+          "chinese": "酒足足地喝够，肉足足地吃饱。"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "kind": "parallel",
+          "tujia": "ref jierliaor niefbox,sir jierliaor ongr bor。",
+          "chinese": "醉酒了睡着，吃腻了坐着。"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "kind": "parallel",
+          "tujia": "ref bavliex qiftaof,sir bavliex tongf taof。",
+          "chinese": "看这酒没酒味，看了肉没蒸气。"
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "kind": "parallel",
+          "tujia": "kovsor ngovmur tifhur,qiaogox burzix piex lur。",
+          "chinese": "点了金香银烛，调羹筷子拿来。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "nifbox burcif gar cixkeixtax wux hur。",
+          "chinese": "给你火灰上烧纸钱啊。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "cer soxcex miv tuf hur。",
+          "chinese": "三瓢水灭火啊。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "sirtaxpartox cixkeixtax cuv,",
+          "chinese": "皮箱子装纸钱啊，"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "kartox ngov cuv bor,",
+          "chinese": "木箱装银钱。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "yer souf yer zir dox,mongr souf mongr jiv dor。",
+          "chinese": "是粮粮要成，是马马要骑。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "zefsar sarzaxbor,cersar cer kaxbor。",
+          "chinese": "有事掌握好，是水要守着。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "lovlier qinxjixbox,sarlier songf tur dor。",
+          "chinese": "人啊要清吉，事啊要顺利。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "herlof harbor lixgaix hur,",
+          "chinese": "打着锣鼓去挖土，"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "suxkux bevlier yex zaif hur。",
+          "chinese": "扛起柴刀砍火畲。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "kind": "parallel",
+          "tujia": "laxniex heixlier jiefreix hur。",
+          "chinese": "每天都去做工夫。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "text": "1. 把 dixseir、koxsor、miv、taxpar 译成汉语词语。"
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "text": "2. 熟读课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "note": "Printed as `dixseix` and `dixseiv` on the same line (compare `dixseir` in exercise 1 on printed page 23)."
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "note": "Printed as `kovsor` here (compare `koxsor` in exercise 1 on printed page 23)."
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "note": "The character `羹` in `调羹筷子拿来。` is slightly ink-filled in the print/scan."
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": "22",
+          "note": "Page contains an uncaptioned black-and-white photograph below the text."
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "note": "`kartox ngov cuv bor,` ends with a comma while the matching Chinese line `木箱装银钱。` ends with a period."
+        },
+        {
+          "pdf_page": 25,
+          "printed_page": "23",
+          "note": "Exercise 1 prints `dixseir` and `koxsor`, whereas printed page 22 (p024) has `dixseix`/`dixseiv` and `kovsor`."
+        }
+      ]
+    },
+    {
+      "lesson": 15,
+      "title_tu": "heifongxkof yerrix niex sar",
+      "title_zh": "十五课 农时歌",
+      "printed_pages": [
+        "24",
+        "25",
+        "26"
+      ],
+      "pdf_pages": [
+        26,
+        27,
+        28
+      ],
+      "items": [
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "bifzixkar kuxliex baxrar ongrliaor。",
+          "chinese": "土家住在山岗上。"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "laxlongx heixlier longr taif six taifliaox。",
+          "chinese": "没年没月地劳动。"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "laorcir zufliaox jiefrixdox,",
+          "chinese": "太阳出来做工夫，"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "laorcir bixlier jiefpoxhur,",
+          "chinese": "太阳落土才收工。"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "arbur xiextax yexzaf dox,",
+          "chinese": "葛藤未爬时砍火畲，"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "toxgar sirdaf yex wuf box。",
+          "chinese": "蕨苔未长时烧野火。"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "baxrar wuf liex wuxsox yif,",
+          "chinese": "偏坡烧了撒小米，"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "tafkax wuf liex ongxbax riv。",
+          "chinese": "土坎烧了种高粱。"
+        },
+        {
+          "pdf_page": 26,
+          "printed_page": "24",
+          "kind": "parallel",
+          "tujia": "bexlexsix kaxpux arsir livgav hur,",
+          "chinese": "梨子开白花时挖生土，"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "saxlexsix mianfjiex liao livpuf hur。",
+          "chinese": "李子熟了要锄草。"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "taxser kaxpux wanrgaxlax sixlix sex,",
+          "chinese": "玫瑰开花时插水稻，"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "sufsux zefhax lifbux har。",
+          "chinese": "板栗奓了打稻谷。"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "sufsux laxniex laxniex mor zixliaox,",
+          "chinese": "雪啊一天一天地下了，"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "wuxhaox bartir herhar lofhar liaor,",
+          "chinese": "山坳下方敲锣打鼓了，"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "cixkax yexliaox,laxongx sixmar dox,",
+          "chinese": "年节到了，年节都忘了，"
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "kind": "parallel",
+          "tujia": "cixlaix yexliaox,hufniex diefbox liaox,",
+          "chinese": "年节到了，大家要记着，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "pianxdongr pianxdongr rir box,",
+          "chinese": "偏咚偏咚敲起来，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "gercifdox sevbav rir dix dox。",
+          "chinese": "快把舍巴玩起来。"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "hertaif keixtix lixkux har,",
+          "chinese": "没鼓就敲木盆底，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "loftaif xiexpongx durzaf har,",
+          "chinese": "没锣就打鼎罐盖，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "her diex har mor duxdur hur,",
+          "chinese": "鼓啊敲得彭彭响，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "lox diex har mor surbox hur。",
+          "chinese": "锣啊敲得响当当。"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "jirgeixdix,jief yaf hur,",
+          "chinese": "跳起脚,摆起手，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "lifsixlaftax mor bav bor,",
+          "chinese": "兴高采烈地看啊，"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "kind": "parallel",
+          "tujia": "lirsix mor lofcixlix kaxbiex hur。",
+          "chinese": "高兴得眼珠子都湿润啦。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "text": "1. 找出文中的宾谓句式。"
+        },
+        {
+          "pdf_page": 28,
+          "printed_page": "26",
+          "text": "2. 背诵课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "note": "`liao` in line 1 lacks a tone letter (printed `liao`, likely typo for `liaox`)."
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "note": "`sufsux` appears as the gloss word for both `板栗` (line 5–6) and `雪` (line 7–8) as printed."
+        },
+        {
+          "pdf_page": 27,
+          "printed_page": "25",
+          "note": "Page contains an uncaptioned black-and-white photograph above the text."
+        }
+      ]
+    },
+    {
+      "lesson": 16,
+      "title_tu": "heiforkof mefrix liv rix",
+      "title_zh": "十六课 开天辟地",
+      "printed_pages": [
+        "27",
+        "28",
+        "29"
+      ],
+      "pdf_pages": [
+        29,
+        30,
+        31
+      ],
+      "items": [
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "meftaif, murzir xir daxzer mursirmurgaf。",
+          "chinese": "没有天做梦一样,漆黑寂寞。"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "arniev, livtaif, murzir xir daxzer hurhurtartar,",
+          "chinese": "娘啊,没有地,做梦一样,混混沌沌。"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "niextaif, murzir xir daxzer laivxir dox yirdaf,",
+          "chinese": "没白天做梦一样,啥都未见，"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "peftaif, murzir xir daxzer laivxir dox haxtaif。",
+          "chinese": "没夜做梦一样,啥都不知道。"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "raoxbarnier karmongr bif sex,",
+          "chinese": "绕巴娘栽小树木，"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "ref barnier muv jixlar bongr。",
+          "chinese": "惹巴娘埋竹子根。"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "laxniex kar jixlar daxzax,",
+          "chinese": "一天,树子连蔸，"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "laxniex muvjixlar daxcor。",
+          "chinese": "一天,竹根根盘根。"
+        },
+        {
+          "pdf_page": 29,
+          "printed_page": "27",
+          "kind": "parallel",
+          "tujia": "gaifzux banf daxxix diuf,",
+          "chinese": "这时鹰来帮忙，"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "kind": "parallel",
+          "tujia": "gaifzux mor daxxix diuf。",
+          "chinese": "这时猫来帮忙。"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "kind": "parallel",
+          "tujia": "gaifzux buxcix daxxix diuf。",
+          "chinese": "这时蜘蛛来帮忙。"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "kind": "parallel",
+          "tujia": "karmongr cixbax zuf liex kartongf rix,",
+          "chinese": "大树子起来做柱头，"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "kind": "parallel",
+          "tujia": "muvnier cixbax zuf liex mef cenf box,",
+          "chinese": "大竹子起来把天撑，"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "kind": "parallel",
+          "tujia": "banf jieftanxkex dartoxpar cenf liaox,",
+          "chinese": "鹰横着翅膀撑了，"
+        },
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "kind": "parallel",
+          "tujia": "mor jir rexcir mor cenf liaox,",
+          "chinese": "猫用四支脚撑了，"
+        },
+        {
+          "pdf_page": 31,
+          "printed_page": "29",
+          "kind": "parallel",
+          "tujia": "arniv! buxcix gof eflax horlier tix liaox。",
+          "chinese": "娘啊!蜘蛛它拿索子绑了。"
+        },
+        {
+          "pdf_page": 31,
+          "printed_page": "29",
+          "kind": "parallel",
+          "tujia": "mef pox liv pox liaox,",
+          "chinese": "现天现地了，"
+        },
+        {
+          "pdf_page": 31,
+          "printed_page": "29",
+          "kind": "parallel",
+          "tujia": "mef xiaof liv xiaof ar。",
+          "chinese": "有天有地啊。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 31,
+          "printed_page": "29",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 31,
+          "printed_page": "29",
+          "text": "1. 找出课文中的连谓句。"
+        },
+        {
+          "pdf_page": 31,
+          "printed_page": "29",
+          "text": "2. 背诵课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 30,
+          "printed_page": "28",
+          "note": "Bottom half of page contains a relief illustration inscribed \"开天辟地\"."
+        }
+      ]
+    },
+    {
+      "lesson": 17,
+      "title_tu": "heifnierkof mef zergof",
+      "title_zh": "十七课 求雨",
+      "printed_pages": [
+        "30",
+        "31",
+        "32"
+      ],
+      "pdf_pages": [
+        32,
+        33,
+        34
+      ],
+      "items": [
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "(白)zer kax cirkax niex sufmux diex。",
+          "chinese": "管雨管晴的祖先啊。"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "ongrzuf nif mex lov cixbav,",
+          "chinese": "活着时你是大人啊，"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "sefliaox nif mex yir cixdav。",
+          "chinese": "死了你是大神啊。"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "mefgar livgar liaox,nif mefbox lir dor lier。",
+          "chinese": "天旱了,你要告诉天老爷。"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "mef,niflofzix liaoxhor,nif bavbav。",
+          "chinese": "天啊,你瞎眼了乎,你看看。"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "(唱词) karmongr garsir liaox,muvnier gar pir liaox,",
+          "chinese": "树木干死了,竹子干破了，"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "arbar gar mor axjiex liaox,",
+          "chinese": "石头干得熟透了，"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "hurpar cer taof cer dordaox,",
+          "chinese": "溪沟无水水断流，"
+        },
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "kind": "parallel",
+          "tujia": "cermongx cer taof axgar liaox,",
+          "chinese": "水井无水干尽了，"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "kaxqiermax ongrzof taof,",
+          "chinese": "青蛙没有坐处了，"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "haxlier perzor taof,kuaifqirlax garsir liaox。",
+          "chinese": "狗子没处卧,蚯蚓干死了。"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "sirkev gar mor gafgaf liaox,",
+          "chinese": "田里干得裂缝了，"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "lifbux gar mor miv pox liaox。",
+          "chinese": "水稻干得放火了。"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "mefzer tiefbax nif zer xief,",
+          "chinese": "天下大雨，"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "cerlor lixlor mor dor xief。",
+          "chinese": "满沟满地地流着。"
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "kind": "parallel",
+          "tujia": "(白)mef,ngaf laix karburlof nif mer luiv,",
+          "chinese": "天啊,我今天用木棒捅你肚子，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "haxlier miev nixgar tuif。",
+          "chinese": "用狗血喷你头。"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "(唱词)bufdexbuflax sef enrqief,",
+          "chinese": "龙公龙母你们来呀，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "meflaxongr mex xievdix xief,",
+          "chinese": "黑云啊拉起来，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "refsux axmax  refsux xief,",
+          "chinese": "风婆婆吹风起来，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "mefyiflax nif xiexhuiv biev,",
+          "chinese": "电母啊你快点闪，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "mftaxcer nif ongrngar xief。",
+          "chinese": "雷公爷你打起雷。"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "rivbox xix,sevbox xix,jiufmor hof dox lier,",
+          "chinese": "种的啊,栽的啊,都要救活啊，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "garcix xief hucix xief,",
+          "chinese": "有吃的有喝的，"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "kind": "parallel",
+          "tujia": "sevbav rir zuv kongr cir xief。",
+          "chinese": "做舍巴时才有供品敬奉你们。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "text": "1. 找出课文中的主宾谓句式。"
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "text": "2. 默写最后一段唱词。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 32,
+          "printed_page": "30",
+          "note": "Printed \"cixdav\" in line 5 (compare \"cixbav\" in line 3)."
+        },
+        {
+          "pdf_page": 33,
+          "printed_page": "31",
+          "note": "Top half of page contains a black-and-white photograph of a rain-praying ritual."
+        },
+        {
+          "pdf_page": 34,
+          "printed_page": "32",
+          "note": "Printed typo \"mftaxcer\" (missing \"e\" in \"mef-\")."
+        }
+      ]
+    },
+    {
+      "lesson": 18,
+      "title_tu": "heifyerkof cov nix",
+      "title_zh": "十八课 找屋",
+      "printed_pages": [
+        "33",
+        "34",
+        "35"
+      ],
+      "pdf_pages": [
+        35,
+        36,
+        37
+      ],
+      "items": [
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "porpav:boxlirdeix,sef laiv riv?",
+          "chinese": "公公 :孩子们,你们做什么?"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "hufnix :anfnix gercif,tievper zuif。",
+          "chinese": "众    :我们玩耍,捉虫去。"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "nif keirliex enrzir?",
+          "chinese": "你哪里来的?"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "porpav: ngaf sirtiefarjir liex enrzir。",
+          "chinese": "公公 :我从石壁岩脚来的。"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "hufnix:nif peivlanr keir nief lax?",
+          "chinese": "众   :你昨夜睡哪里啦?"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "horpav:ngaf kufsox karmongr jir nief lax。",
+          "chinese": "公公 :我睡棕树底下。"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "hufnix:nif laivxir gaf lax?",
+          "chinese": "众   :你吃的什么?"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "porpav:ngaf kufrov buflix gaf lax。",
+          "chinese": "公公 :我吃棕树果子。"
+        },
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "kind": "parallel",
+          "tujia": "hufnix:nif laivxir cer hur ler?",
+          "chinese": "众   :你喝什么水啊?"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "porpav:ngaf arbar cer hur lar。",
+          "chinese": "公公 :我喝岩浆水。"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "hufnix:nif laivxir rix dix?",
+          "chinese": "众   :你做什么来的?"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "porpav:ger orovyoux caf,ngaf cov nix dix。",
+          "chinese": "公公 :这地方好,我找房子。"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "hufnix:cov nix liex laiv reiv yaox?",
+          "chinese": "众   :找房子干什么?"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "porpav:lovbif revbif longx caf。",
+          "chinese": "公公 :好生儿子孙子。"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "hufnix:haxhax haxhax! lovbif revbif longx caf。",
+          "chinese": "众   :哈哈哈哈! 好生儿子孙子。"
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "kind": "parallel",
+          "tujia": "porpav:sef arbav haoxsix haxtaif?",
+          "chinese": "公公 :你们知不知道你们的阿爸?"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "hufnix:haxtaif,arniev haoxsix。",
+          "chinese": "众 :不知道,阿涅知道。"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "porpav:ngaf jiux sef arbav。",
+          "chinese": "公公 :我是你们的阿爸。"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "hufnix:arbav(抢着喊) arbav nif caf!",
+          "chinese": "众 :阿爸阿爸……你好!"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "porpav:(不停应着)aix aix……",
+          "chinese": "公公 :哎哎……"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "pafnir:tax laofgux,sef arbav sef jix liaox。",
+          "chinese": "女老毛古斯:别闹了,你们阿爸死了。"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "anfdax exlaxdongf box eif,exlaxdongf",
+          "chinese": "我们到猴子洞里去,猴子洞"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "jiuf anfniex cov。",
+          "chinese": "是我们的屋。"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "hufnix:oxhox! exlaxdongf box eif yaox,",
+          "chinese": "众 :哦吙! 到猴子洞里去哟,"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "parallel",
+          "tujia": "cuv gerceif yaox。",
+          "chinese": "到屋里玩去。"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "kind": "stage_direction",
+          "tujia": "",
+          "chinese": "(男女老毛古斯引领着众毛古斯走向“exlaxdong”)"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "text": "习题:1. 熟读课文。"
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "text": "2. 开展课外试演毛古斯活动。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 35,
+          "printed_page": "33",
+          "note": "Printed typo \"horpav:\" instead of \"porpav:\" in speaker label for line 11. Note also \"kufsox\" (line 11) vs \"kufrov\" (line 15) for palm tree."
+        },
+        {
+          "pdf_page": 36,
+          "printed_page": "34",
+          "note": "Bottom half of page contains a black-and-white photograph of performers in grass/leaf costumes."
+        },
+        {
+          "pdf_page": 37,
+          "printed_page": "35",
+          "note": "Continuation of Lesson 18. The stage direction prints “exlaxdong” without final tone marker f (unlike exlaxdongf above)."
+        }
+      ]
+    },
+    {
+      "lesson": 19,
+      "title_tu": "beifnierkof buf lix tief",
+      "title_zh": "十九课 采果子",
+      "printed_pages": [
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "pdf_pages": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "items": [
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "porpav:(唱)laorcir zufliex mianfjiexjiex。",
+          "chinese": "公公 :太阳出来红艳艳。"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "bovlir diex coxaxliex buflix tief。",
+          "chinese": "带着小孩子摘果子。"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "lafbuf tieftir lafbuf kuaiv。",
+          "chinese": "摘得一个装一个。"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "ruanfbaxmertir gaf liex arpiexpiex。",
+          "chinese": "吃了李子酸溜溜。"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "arkov:laixdax hurpar box eif。",
+          "chinese": "哥 :今天到河沟里去。"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "hufnix:eiftax,enxgex ruanfbaxmertir laxkax lur。",
+          "chinese": "众 :不去,那里李子掉了。"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "afdax:aixdax,arlongxhur box eif,ongxgorlorsir、",
+          "chinese": "姐 :那么,到阿垅湖去,有耳环果、"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "jinxdongxkuix gafcaf,qifmaxlanr?",
+          "chinese": "和金冬喹,好吃,怎么样?"
+        },
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "kind": "parallel",
+          "tujia": "rongv:eiftax lier,enxgex ov xief,gexseiv。",
+          "chinese": "妹 :不去啊,那里有蛇,我害怕。"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "hufnix:porpaxceix,nif lir keirbox eif?",
+          "chinese": "众 :老头子,你讲到哪里去?"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "porpav:laixdax qiexliex bor eif,enxgex",
+          "chinese": "公公 :今天到山上头去,那里"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "yanrtorlox、yersixlaftux axjiex hux。",
+          "chinese": "猕猴桃和八月瓜熟了。"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "hufnix:cafxixtaif,oxhoxhox,yanrtorlox tif yaox。",
+          "chinese": "众 :好得很,哦吙吙,摘猕猴桃去。"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "porpav:boxlirdiex,kanrkux yexliaox,buflif nix。",
+          "chinese": "公公 :孩子们,山里到了,找果子。"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "hufnix:caf,buflifnixyaox。",
+          "chinese": "众 :好,找果子啊。"
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "kind": "parallel",
+          "tujia": "rongv:arkov anf box ongvgorlorsir tief xiex,",
+          "chinese": "妹 :哥哥给我们摘耳环螺丝来,"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "parallel",
+          "tujia": "ngaf gaif。",
+          "chinese": "我要吃。"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "parallel",
+          "tujia": "anxngair:afdax,rofmanrbuflix tief xief,anf gaif。",
+          "chinese": "弟弟 :姐姐,摘羊奶果子来,我们要吃。"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "stage_direction",
+          "tujia": "",
+          "chinese": "(采野果时,跳、跑、吃、包、抢、笑、哭等状态,异常热闹)"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "parallel",
+          "tujia": "porpav:boxlirdiex,ongxcair bixtiex xief,",
+          "chinese": "公公 :孩子们,这里有平地,"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "parallel",
+          "tujia": "heixlianxdir。",
+          "chinese": "休息一下。"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "parallel",
+          "tujia": "众甲 :cafyaox,buflix tief mor laoxhox liaox,",
+          "chinese": "好哟,摘野果子太累了,"
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "kind": "parallel",
+          "tujia": "daxsirbuflix haif,cafxixlanf?",
+          "chinese": "大家打赤膊溜,好不好?"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "hufnix:caf。(用手掌自拍或相互拍头肩臂腰腿等肌肉凸出部)",
+          "chinese": "众 :好。"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "anxngair:afdax arkov,rarbavkuxliex gar",
+          "chinese": "弟弟 :姐姐哥哥,鸡公岭上"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "yersixlaftux zirliexzir,tiefdoxhux。",
+          "chinese": "八月瓜结好多,摘得了。"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "hufnix:eif,yersixlaftux tief,oxhoxhox……",
+          "chinese": "众 :走,摘八月瓜去,哦吙吙……"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "(七嘴八舌地)yersixlaftux wufkev hefbar,",
+          "chinese": "八月瓜有牛角大呀,"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "zefhax liaox,gaf dox hux。",
+          "chinese": "爹口了,吃得了。"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "rongv:arkov ngaf bexliex teif。",
+          "chinese": "妹 :阿哥抱起我来摘。"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "anxngair: afdax ngaf bexliex teif。",
+          "chinese": "弟弟 :姐姐抱起我来摘。"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "kind": "parallel",
+          "tujia": "哥、姐:caf。(举起弟妹,造型亮相,谢幕)",
+          "chinese": "好。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "text": "习题:"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "text": "1. 熟读课文。"
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "text": "2. 开展课外活动。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 38,
+          "printed_page": "36",
+          "note": "Top edge has heavy black scan artifacts. There is a small black ink blot/smudge over the final letter x of enxgex in the rongv line. Printed book spells ongxgorlorsir here (cf. ongvgorlorsir on printed page 37)."
+        },
+        {
+          "pdf_page": 39,
+          "printed_page": "37",
+          "note": "Page contains a black-and-white photograph above the text (Maogusi performers). Printed text has tif (cf. tief), buflif (twice; cf. buflix), and ongvgorlorsir (cf. ongxgorlorsir on printed page 36)."
+        },
+        {
+          "pdf_page": 40,
+          "printed_page": "38",
+          "note": "Page contains a black-and-white photograph above the text (Maogusi performers). Printed text has ongxcair (cf. ongvcair on printed page 40)."
+        },
+        {
+          "pdf_page": 41,
+          "printed_page": "39",
+          "note": "Printed text has 爹口了 (likely a typo for dialectal 奓口了, split open) and teif twice (likely typos for tief)."
+        }
+      ]
+    },
+    {
+      "lesson": 20,
+      "title_tu": "niexheifkof sir jiev",
+      "title_zh": "二十课 狩猎",
+      "printed_pages": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "pdf_pages": [
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "items": [
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "porpax ceix:afgofdiex,laiv mefcaf,sirjiv dor ar。",
+          "chinese": "老毛古斯 :伙计们,今天天晴,要狩猎去啊。"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "hufnix:orhoflier,sirjiv yar。",
+          "chinese": "众 :好的呀,赶仗去。"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "porpax ceix:hufnixdax jirmif tongr。",
+          "chinese": "老毛古斯 :大家一起寻脚迹。"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "hufnix:caf,ongvcair jirmif xief,cexlanx。",
+          "chinese": "众 :好,这里有脚迹,青麋子。"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "porpax ceix:haxlier dor tongrlianxdir,afgofdex,",
+          "chinese": "老毛古斯 :狗子来寻野兽,伙计们,"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "sir poxhur lier。",
+          "chinese": "赶仗了嘞。"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "parallel",
+          "tujia": "hufnix:caf! sir pox dox hux wax。",
+          "chinese": "众 :好! 可以赶仗了。"
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "tujia_only",
+          "tujia": "老毛古斯:huaix yaox hox……",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "tujia_only",
+          "tujia": "众 :huaix huaix huaix……",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "tujia_only",
+          "tujia": "老毛古斯:sox gar gar gar……",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "kind": "tujia_only",
+          "tujia": "众 :sox sox sox……",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "tujia_only",
+          "tujia": "老毛古斯:ox hax hax hax hax hax",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "tujia_only",
+          "tujia": "众 :hax hax hax,",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "parallel",
+          "tujia": "sir zufliaox war,xiexhuix jievdor war。",
+          "chinese": "野兽出了哇,快些追赶哇。"
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "parallel",
+          "tujia": "老毛古斯:sir tirliaor war,weirdix kev xief。",
+          "chinese": "野兽得了哇,马上抬过来。"
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "tujia_only",
+          "tujia": "老毛古斯:wux—— wux——",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "tujia_only",
+          "tujia": "众 :or—— wuv——",
+          "chinese": ""
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "parallel",
+          "tujia": "老毛古斯:orcoxtar poxbox,meirsanr kongf,",
+          "chinese": "放到梅嫦屋,敬梅嫦,"
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "kind": "parallel",
+          "tujia": "or hongf dox。",
+          "chinese": "呼号子。"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "众 :sor nier karpuxtax weif,kaxtaxbeif。",
+          "chinese": "烧香和树叶子,跪着磕头。"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "老毛古斯:laix sir tirliaor,laoxrex lianxdir,",
+          "chinese": "今天猎物得了,闹热一点,"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "lovbaxdiex daixpeixdanr har xief。",
+          "chinese": "男士们溜子打起来。"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "众男 :caf。",
+          "chinese": "好。"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "stage_direction",
+          "tujia": "",
+          "chinese": "(用手掌或石块打溜子)"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "marmardiex,dongrdongrkuix mief xief。",
+          "chinese": "妇女们,咚咚喹吹起来。"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "众女 :caf。",
+          "chinese": "好。(吹咚咚喹)"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "老毛古斯:lovbifdiex biufde jiefyaf jiryaf mor",
+          "chinese": "男的女的摆手摆脚的"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "geixdix xief。",
+          "chinese": "跳起来。"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "众 :caf,(男女跳摆手舞,做狩猎等动作)",
+          "chinese": "好,"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "老毛古斯:afgofdex,sef rongf diexxir rongf ngax",
+          "chinese": "伙计们,你们会唱就唱起来"
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "kind": "parallel",
+          "tujia": "xie far。",
+          "chinese": "啊。"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "女 :refsux taifmex refsux jier,",
+          "chinese": "没有风就叫风来，"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "lovbardex mex sef enrqief,",
+          "chinese": "男人们啊你们快来，"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "gafcir taofmex sirjiev dorar,",
+          "chinese": "没有吃的去赶仗啊，"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "sirjiev tirliaor songxkox xief。",
+          "chinese": "猎物得了就回来。"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "男 :meiflaxongr laor tax zev。",
+          "chinese": "天上云啊莫遮日。"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "marmardie mex cerkuf cex,cerkur",
+          "chinese": "妇女们啊挽麻团，绩起"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "cexliex sixlanx lar,lanrcix niefbox",
+          "chinese": "麻来缝被盖，晚上睡着"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "murzix niex。",
+          "chinese": "做好梦。"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "老毛古斯:afgoxdex,dax mivlof liex,sirwuf mor",
+          "chinese": "伙计们，一起生火，烧肉"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "gaif yax。",
+          "chinese": "吃啊。"
+        },
+        {
+          "pdf_page": 46,
+          "printed_page": "43",
+          "kind": "parallel",
+          "tujia": "众 :caf。(撞石生火，钻木取火)",
+          "chinese": "好。"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "parallel",
+          "tujia": "ngaf miv dax liaox,sirwufhux。",
+          "chinese": "我的火燃了，烤肉了。"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "stage_direction",
+          "tujia": "",
+          "chinese": "(烧肉、抢肉、吃肉，好不热闹)"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "parallel",
+          "tujia": "老毛古斯:aixlaixdax,cer lafzex huir yax。",
+          "chinese": "唉乃一起，喝一口水呀。"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "parallel",
+          "tujia": "众 :aix caf,hor lorlorlorlor,huarlarlarlarla",
+          "chinese": "好啊，(喝水状)呵啰啰，哗啦啦。"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "stage_direction",
+          "tujia": "",
+          "chinese": "(喝水后，做抖虱子、捉狗蚤等动作)"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "parallel",
+          "tujia": "老毛古斯:aix——,laofzi dax qiexliex karkor",
+          "chinese": "哎——，明天到高山森林"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "parallel",
+          "tujia": "sirjiv yar。",
+          "chinese": "狩猎去。"
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "kind": "parallel",
+          "tujia": "众 :caf,caf,caf。",
+          "chinese": "好，好，好。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "text": "熟读课文。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 43,
+          "printed_page": "40",
+          "note": "Duplicate scan of printed page 40 (same printed page as p042, identical text; different MD5: p043=a077f3833562ea2cd245ae3d47f5498b vs p042=b8ac83797a65e56c71a5545f850aa752). Visual difference: p043 has a much cleaner top edge (only a small black mark at top-right) and faint thin edge marks near bottom-left and bottom-right, with slightly lighter ink and slight positional shift compared with p042. Printed text uses sirjiv in body (cf. sir jiev in title) and both afgofdiex and afgofdex; also ongvcair (cf. ongxcair on printed page 38)."
+        },
+        {
+          "pdf_page": 44,
+          "printed_page": "41",
+          "note": "Page contains a black-and-white photograph below the text (Maogusi performance in front of a traditional Tujia hall/pavilion)."
+        },
+        {
+          "pdf_page": 45,
+          "printed_page": "42",
+          "note": "Printed text has lovbifdiex (cf. lovbaxdiex earlier on this page) and xie far with a space between syllables."
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "note": "Line \"众 :aix caf,hor lorlorlorlor,huarlarlarlarla\" is clipped at the right scan edge; a vertical stroke (left stem of \"r\") is partially visible after the final \"la\" (likely \"huarlarlarlarlar\")."
+        },
+        {
+          "pdf_page": 47,
+          "printed_page": "44",
+          "note": "Prints \"sirjiv\" here (cf. \"sirjiev\" on p.43/p046)."
+        }
+      ]
+    },
+    {
+      "lesson": 21,
+      "title_tu": "niexheiflafkof lanfcer niex genxgux",
+      "title_zh": "二十一课 捞车的传说",
+      "printed_pages": [
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53"
+      ],
+      "pdf_pages": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "items": [
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "geixnierlir zux,laofcer hurbaor bifzixkar",
+          "chinese": "相传很久以前，捞车河畔住着土家"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "ongr bor lar,oftux biuf laox xief arnix jier lar,",
+          "chinese": "人，其中有位女子叫阿妮，"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "revlier kaxpux daxzer,lixkoxlenr jief mixzer。",
+          "chinese": "漂亮得像花一样，心灵手巧。"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "aixyax lovbif diex laox xief arbax jier lar,",
+          "chinese": "有个后生叫阿巴，"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "sirxixganrganr,xiexqix cafxixtaif。arnix yergex",
+          "chinese": "生得俊朗，力大无穷。阿妮八九"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "longx kaxpux taxxir afhxeix lax hux,lafheixor",
+          "chinese": "岁就学着绩麻织锦了，一十六"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "longx yixmorturqix mor marmar diex dax hof",
+          "chinese": "岁就开始和妇女们一道"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "tax lar hux,gof merliex dief:kanrkux niex cerkux",
+          "chinese": "织土布了，她心里想：山里的野麻"
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "kind": "parallel",
+          "tujia": "horlier hof taxbor xix,caofcaofdix,dafbox",
+          "chinese": "用来织成布粗糙，不好"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "xixlanv,gofgox laxxix cerkux horlier niexxix",
+          "chinese": "穿啊，她把单层丈纱用来改做"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "cerkux rix liaox,cerkux cexliex tongx",
+          "chinese": "二层丈纱，把粗麻做成"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "mongr zix liaox。hanf tax bor xix hof xifgaxlax,",
+          "chinese": "细线。这样织成的布很细腻，"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "sixbax lar borxix daf liex kax caf。arbax gof",
+          "chinese": "缝成的衣服穿起来舒服。阿巴他"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "afgox diex covliex sirjiex yerriv。eflax horlier",
+          "chinese": "率领男人们狩猎种地。用野藤子"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "buxcix dax zer rixcor。arbar horlier lixgav,",
+          "chinese": "像蜘蛛一样织网。用石头来挖土，"
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "kind": "parallel",
+          "tujia": "xiexqix ar,arbax jinxdox mer liex def,zarhuaix",
+          "chinese": "很吃力，阿巴经常心里想，最终创"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "kaxtiex laxcir rix tir liaor,weirdix jierrix xix",
+          "chinese": "制了第一桩木犁，做起农活"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "cafniex。",
+          "chinese": "快多了。"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "arnix arbax sarrix box xix,dax haoxsoux,",
+          "chinese": "阿妮阿巴所做的事，他们相互知道了，"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "daxafcix liaox。aixsirjier,haxlier cov tur ongrbor",
+          "chinese": "产生了爱慕之心。那时，人住在狗"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "xix,livtir cerxief,berbex dier henx。laxniex xief,",
+          "chinese": "窝棚里，地潮湿，容易得病。有一天，"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "arnix arbax dax enxdix sarlir,arbax murliex lief",
+          "chinese": "阿妮阿巴一起谈到这事，阿巴想建"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "laox suif,yer nier hof liefgar poxbox huaiftax,",
+          "chinese": "一栋楼，粮和布放在楼上会坏，"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "hoftax kaxpuxtax jief jir dix tax。arnix murliex",
+          "chinese": "织布打花呀不会患风湿。阿妮心里"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "dief laox,laixlanr hoftaxmor kax pux hof,kuxbif",
+          "chinese": "想，单一的布织成花样布，山峦"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "hurpaor kaxpux dax hovbor。ongvcairlier,",
+          "chinese": "河流花样相融锦。从此以后，"
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "kind": "parallel",
+          "tujia": "arbax laxniexheix lier afgofdiex cov bor mor",
+          "chinese": "阿巴每天一样带领着伙计们砍"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "karmongr tax covsuf liefsuf。arnix laxniexheix",
+          "chinese": "树子建楼。阿妮每天一样"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "lier marmardiex covbor mor hof tax kaxpux tax。",
+          "chinese": "带领着妇女们织布挑花。"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "gex gex yerheiflax niex laxkax lur,arbax zerxix",
+          "chinese": "九九八十一天过去了，阿巴起成"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "yerlorlief suxdiux,arnix gof laxxix hof tax liex",
+          "chinese": "美丽的转角楼，阿妮把单层布织成"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "niexxix hof zif liaox,youf soxxix zanfsax rixliaox,",
+          "chinese": "二层布面了，又织成三层丈纱了，"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "revnier sixlanxkaxpux tax tir liaor。nianxhux",
+          "chinese": "漂亮的西兰卡普织成了。两人相"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "dax ongr nier sar denfliaox。",
+          "chinese": "互定下了终身。"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "aixliex,arnix gof covzuf dax niex zixgex,",
+          "chinese": "于是，阿妮决定没有出嫁之前，"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "revkorkuix mor sixlanxkaxpux laxpix taiv,",
+          "chinese": "织一床最漂亮的土家织锦，"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "aix heifser tongxmongr daxtix。arbax gof",
+          "chinese": "而十色蚕丝线是少不得的。阿巴在"
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "kind": "parallel",
+          "tujia": "kanrkux saixtongx jiexmor nix,oror sovheifor",
+          "chinese": "山中寻找蚕的窝，六六三十六"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "niex laxkax lur,aixliex saixtongx nixdor liaox。",
+          "chinese": "天过去了，找到蚕卵了。"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "arnix lifsix liaox,gof gox cafpuflix hof or tux",
+          "chinese": "阿妮高兴了，她把蚕用布包"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "pex box,soxtir purbor,lovnier geirqix horlier",
+          "chinese": "起来，穿在身上，用人的体温"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "saixmarmar axliex perbor。",
+          "chinese": "孵化小小的蚕卵。"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "ongxdux,sarqiertur sarqier paxnix laox xief,",
+          "chinese": "这地方，麻羊沟有一个麻羊鬼婆，"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "gof arnix saix marmar axliex perxir haoxsoux,",
+          "chinese": "她知道阿妮身上孵化蚕卵的事了，"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "merliex def box mor ax yir dix。soxheifor niex",
+          "chinese": "心里想着要抢过来。三十六天"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "liaox,arnix hof arliex lanx bavbav,saix bif",
+          "chinese": "了，阿妮打开布一看，小蚕"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "bongflongx lax hux,sirtier gar poxmor caixmor",
+          "chinese": "卵开始蠕动，放在桌子上好好"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "lanr baiv。gaifzuf,laxminr harlax hux,“axsor？”",
+          "chinese": "看看。这时，有人在敲门，“是谁？”"
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "kind": "parallel",
+          "tujia": "arnix sixlier“ngaf,arbax”。sarqierpafnix zuanx",
+          "chinese": "阿妮问道“我，阿巴”。麻羊鬼婆装腔"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "mor tif。arnix lifsixlaxtax mor laxminr tongflur,",
+          "chinese": "答应。阿妮兴高采烈地去开门，"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "laxminr tongf liaox,sarqierpafnix pux-dir",
+          "chinese": "刚一开门，麻羊鬼婆噗的"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "sirtier tar yex liaox,sux-dir saixmarmar laor",
+          "chinese": "到了桌子边，倏的一把捞走蚕蛹"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "war liex hux car lur。arnix lafdongx gex lur,",
+          "chinese": "就跑走了。阿妮一下惊嚇，"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "weirdix haoxsoux,daxjiex mor jier:",
+          "chinese": "立刻惊醒，边追边喊："
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "“ngaxniex saix marmar liexax xiex!”gaif jier xix",
+          "chinese": "“把我的蚕蛹送回来！”这喊声"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "seftax niex lov xix liaox,xiexhuix arbax box",
+          "chinese": "在旁的人听见了，马上告诉了"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "zef liaox,arbax marloux enr zouf,sarqierpafnix",
+          "chinese": "阿巴，阿巴立即追来，麻羊鬼婆"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "huxcar mor sarqier artur qixlier lur,",
+          "chinese": "飞跑进了麻羊沟的麻羊洞，"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "geixzex nianrhux yex daxjiex mor artur qixlier lur,",
+          "chinese": "他们俩人也追进了麻羊洞里，"
+        },
+        {
+          "pdf_page": 53,
+          "printed_page": "50",
+          "kind": "parallel",
+          "tujia": "lov dor artur tar tix bor。artur of tux davhar liaor,",
+          "chinese": "叫乡亲们在洞口等着。他们在麻羊洞里打斗起来了，"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "kind": "parallel",
+          "tujia": "sarqier gof arnix niex safqix cir liaox,",
+          "chinese": "麻羊鬼婆扯住阿妮的头发辫子，"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "kind": "parallel",
+          "tujia": "arnix lafdongx liaofzix huanxsenx,sarqix",
+          "chinese": "阿妮一个鹞子翻身，用辫子"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "kind": "parallel",
+          "tujia": "bianxzix hor lier sarqier nier kongxtix tif liaox,",
+          "chinese": "套住了麻羊鬼婆的脖颈，"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "kind": "parallel",
+          "tujia": "arbav weirdix jief denfzix horlier zuaif,",
+          "chinese": "阿巴赶快用拳头猛力一捶，"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "kind": "parallel",
+          "tujia": "sarqier zuaif mor yinxliaox。geixzex",
+          "chinese": "麻羊鬼婆被打晕了。他们"
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "kind": "parallel",
+          "tujia": "saixmarmar nix tirliaox。of tar mor zuf zux,",
+          "chinese": "找到了蚕蛹。往洞走时，"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "niefsix xix sarqier tafmuflaxgar mor mofhux",
+          "chinese": "醒过来的麻羊鬼婆突然大叫"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "diux,gaifzux,liv tafpar rifrix diux,arbar genxgex",
+          "chinese": "起来，这时，大地震动起来，石头滚"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "diux,sarqier artur kuax diux hur,arnix arbax",
+          "chinese": "来了，麻羊鬼洞要垮了，阿妮阿巴"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "enrzir taf toux,arnix xiexqiex six bor gof saix",
+          "chinese": "来不及出洞，阿妮使尽力气把蚕"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "marmar of tar bor laf diux,aix yar,oftar bor",
+          "chinese": "蛹扔出来，可惜，往洞外"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "niexlongx laftir xix sour。 gaifzuf,“hongrlongr”",
+          "chinese": "只扔得两个蚕蛹。顷刻，“轰隆”"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "lafzex,artur yirdaof,tixbor nier lovdiex zifmor",
+          "chinese": "一声，洞口不见了，等待的人们哭着"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "geixzex jier。",
+          "chinese": "叫他俩。"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "arnix arbax geixzex bifzixkar bor haoflanv",
+          "chinese": "阿妮阿巴他们为土家族人做了"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "niex caif rix liaox,gof bifzixkar nier nier bar ar!",
+          "chinese": "很多好事，是土家人的父母啊！"
+        },
+        {
+          "pdf_page": 55,
+          "printed_page": "52",
+          "kind": "parallel",
+          "tujia": "jiux hanflanr,bifzixkar gof gofdornier nier、",
+          "chinese": "就这样，土家族把自己的父亲、"
+        },
+        {
+          "pdf_page": 56,
+          "printed_page": "53",
+          "kind": "parallel",
+          "tujia": "bar daxpir mor arniev arbav jier,muflanv diex",
+          "chinese": "母亲分别叫阿爸阿妮，从古一直"
+        },
+        {
+          "pdf_page": 56,
+          "printed_page": "53",
+          "kind": "parallel",
+          "tujia": "hanf jierlar niex。",
+          "chinese": "叫到现在。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 56,
+          "printed_page": "53",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 56,
+          "printed_page": "53",
+          "text": "1. 用“tafmuflaxgar”造句。"
+        },
+        {
+          "pdf_page": 56,
+          "printed_page": "53",
+          "text": "2. 会讲此故事。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "note": "Title prints \"lanfcer\" (for 捞车), while line 1 of the body prints \"laofcer\"."
+        },
+        {
+          "pdf_page": 48,
+          "printed_page": "45",
+          "note": "Prints \"afhxeix\" (possible typo for \"afheix\") and Chinese prints \"一十六\"."
+        },
+        {
+          "pdf_page": 49,
+          "printed_page": "46",
+          "note": "Page contains a grayscale landscape photograph (Laocher River valley) below the text."
+        },
+        {
+          "pdf_page": 50,
+          "printed_page": "47",
+          "note": "Contains minor spelling variations compared with earlier pages: \"hurpaor\" (cf. \"hurbaor\" on p.45/p048) and \"afgofdiex\" (cf. \"afgox diex\" on p.46/p049)."
+        },
+        {
+          "pdf_page": 51,
+          "printed_page": "48",
+          "note": "Prints \"revnier\" (cf. \"revlier\" on p.45/p048)."
+        },
+        {
+          "pdf_page": 52,
+          "printed_page": "49",
+          "note": "Prints \"sarqier paxnix\" (line 9) and \"sarqierpafnix\" (line 21); also \"saixmarmar\" (line 7) and \"saix marmar\" (line 11)."
+        },
+        {
+          "pdf_page": 54,
+          "printed_page": "51",
+          "note": "Prints \"arbav\" (typo for \"arbax\") and \"sarqix\" (cf. \"safqix\" on line 1). Page contains a grayscale photograph of a Tujia man and woman in traditional attire below the text."
+        },
+        {
+          "pdf_page": 56,
+          "printed_page": "53",
+          "note": "Tujia line has `arniev arbav` while Chinese line reverses the order to `阿爸阿妮` (matching `nier、bar` across pp. 52-53)."
+        }
+      ]
+    },
+    {
+      "lesson": 22,
+      "title_tu": "erxheiferxkof sufmuxniex sar",
+      "title_zh": "二十二课 八面山的故事",
+      "printed_pages": [
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64"
+      ],
+      "pdf_pages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "items": [
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "lirzuf,bifzixkar nier sufmux,lovbif or",
+          "chinese": "相传，土家族的祖先，有六个"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "lanrhux,biuf laov xief。 arkor qirlir jierlar,",
+          "chinese": "儿子，有一个女儿。老大叫齐力，"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "niexkox manrlir jierlar,soxkox xiexhanf jier,",
+          "chinese": "老二叫蛮力，老三叫铁汉，"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "rexkox tuanrhanx jier,ongxkox saxkex jier,",
+          "chinese": "老四叫铜汉，老五叫鸭客，"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "orkox bufsox jier,biuf rongv jierlar。",
+          "chinese": "老六叫布所，女儿叫冗。"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "qianxgaxdiex benxsix xief。 loxbaxdex",
+          "chinese": "兄弟们都有本事。男人们"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "kaxtiex bex,marmardiex cerkur cex,niexkafar。",
+          "chinese": "扛犁头，女人们绩麻线，过上好日子。"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "arniev dixliaox,laxniex hor laxniex durnier。",
+          "chinese": "母亲病了，一天比一天沉重。"
+        },
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "kind": "parallel",
+          "tujia": "geixzex jirlarpir biflax。 lafdongfliex huxcar liex",
+          "chinese": "他们急得抓脚板皮。大家一下子跑来"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "arniev sixliex:“arniev,nif laiv gaif yax caf? ”",
+          "chinese": "问母亲：“妈妈，你想吃什么？”"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "“ngaf qiexsax hurbaor niex,pufanxngax",
+          "chinese": "“我山里河里的，龙肝呀"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "lifxiefpongx hufnix gaf liaox,gaif yax caf daox。 ”",
+          "chinese": "虎肺呀都吃了，不爱了。”"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "arniev lir:“gardaf niex xix xieftaif lie?”koxrongv",
+          "chinese": "母亲说：“还有没吃过的吗？”兄妹们"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "sixlier,arniev mursar diexlax,mef zixzix box lir:",
+          "chinese": "问，母亲心里想啊，指着天上说："
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "“meftaxcer sircer lafzex huir yax caf。 ”",
+          "chinese": "“想喝一口雷公的肉汤。”"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "geixzex rur liex,lifsixliaox,meftaxcer sirlaiv",
+          "chinese": "他们听了，欢喜了，喝雷公肉汤"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "laixgor。 jirlirgurlur mor daxpir mor rix lax hux。",
+          "chinese": "何难。叽哩咕哩地分别去准备。"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "arkox xiexcov suf,niexkox xinxcer tuf,soxkox xiex",
+          "chinese": "老大起铁屋，老二倒锌水，老三打"
+        },
+        {
+          "pdf_page": 58,
+          "printed_page": "55",
+          "kind": "parallel",
+          "tujia": "guif har,rexkox xiex suxpix har,ongxkox zirhxer",
+          "chinese": "铁柜，老四打铁锁，老五蒸小米"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "tongx ngar lier tianxjiux tuf,jir zaf jief ruar。",
+          "chinese": "后倒在天井里，脚踩手揉。"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "gaifsirjier,meftaxcer yerlorlar,yer zaf xix yir",
+          "chinese": "这时，雷公巡逻，见了脚踩"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "liaor,lofbuxsifgax curcur mor miexwux liaox,",
+          "chinese": "饭，眼睛眉毛竖着冒火了，"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "mefyixlax biex mor covgar rax diux,aoxkeix",
+          "chinese": "电闪雷鸣般飞到屋上，提着"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "diex bor xinxcer zaf dor liaor,liux liex tixkexliaox,",
+          "chinese": "板斧踩到锌水上了，溜得跌到了，"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "qianxgaxdex gor weirdix zoxliex, xiexcov",
+          "chinese": "兄弟们赶快把他抓了，关到"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "oxtux larliaor。 bufsox niex rongv dor kaxbor。",
+          "chinese": "铁屋里了。布所和冗守着它。"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "meftaxcer xiexcov oxtux ongrbor zif liaox,",
+          "chinese": "雷公坐在铁屋中哭了，"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "mursardef box zuf leiv,gof bufsox lir“arkovbif,",
+          "chinese": "想着怎么出去，它对布所说：“小哥哥，"
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "kind": "parallel",
+          "tujia": "miv lanr sif,ngaf sax。 ”bufsox lir:“arkox lirliaor,",
+          "chinese": "送点火，我冷。”布所说：“大哥说啦，"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "sixtax tix。 ”meftaxcer gof rongv box lir:",
+          "chinese": "送不得。”雷公又对冗说："
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "“afdaxbif,cer lafzef liex xief,ngaf zexgar。 ”",
+          "chinese": "“妹妹，送一口水来，我口渴，”"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "rongv lir:“arkoxlirliaor,lieftaxtix。”meftaxcer",
+          "chinese": "冗讲：“大哥说啦，送不得。”雷公"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "rixcir taif,merjirlaxzar:“aixmex,sef miv niex",
+          "chinese": "莫奈何，心里想啊：“那么，你们拿火"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "cer horliex ngaf baxbax,ngaf kaxcaf niex。 ”",
+          "chinese": "和水让我看看，我好过些。”"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "kovrongv nianxhux meftaxcer baxliex zaoxniex",
+          "chinese": "兄妹两个看着雷公爷可怜同情"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "liaox,lixkoxlix berbeix liaox。bufsox tiextie hor lier",
+          "chinese": "了，心软了。布所拿起灯往"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "xiexcovgar zaoflianxdir,xiexcov huardir",
+          "chinese": "铁屋上照一下，铁屋哗的"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "lianfliaox,rongv gof cer horlier xiexcovgar",
+          "chinese": "亮了，冗拿起水往铁屋上"
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "kind": "parallel",
+          "tujia": "yiflianxdir,xiexcov xinfgaxdiex zuf liaox。",
+          "chinese": "浇一下，铁屋出现了绿颜色。"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "meftaxcer rix tir liaor,gof miv cer nier xiexqix",
+          "chinese": "雷公做法了，它依靠水和火"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "afhof box mor“hongx”dir mefongr liaox,xiexcov",
+          "chinese": "的力量“轰”的打雷了，铁屋"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "zaf liaox,gofdor mefgar rav lur。",
+          "chinese": "炸了，它就飞上天了。"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "meftaxcer mefkuaftix box zef liaox,",
+          "chinese": "雷公向天王报告了，"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "mefkuaftix miexwux liaox,mef turbor",
+          "chinese": "天王恼怒了，涨起"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "cercixbax ongf,lovdox nganrjiex。",
+          "chinese": "齐天大水来，把人间淹完了。"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "taifbexjinxxinx lir:“tarmeixnier,meftaxcer jiuf",
+          "chinese": "太白金星说：“别着急，还有救雷公"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "max xief。 ”mefkuaftix jiuf taifbexjinxxinx dor",
+          "chinese": "的。”天王要太白金星去救"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "koxrongx jiuf xiex。 taifbexjinxxinx gof",
+          "chinese": "兄妹俩。太白金星"
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "kind": "parallel",
+          "tujia": "mefcaxkuxlix dor laftux niexlanx sixliex,",
+          "chinese": "派燕子把瓜种子到人间送去，"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "niexlanx rongv nier jirpar tar bixlier lur,",
+          "chinese": "种子落在了冗的脚边，"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "rongv gof tux liex oxlax tur sex lur。",
+          "chinese": "冗捡起来到菜园铺里种啦。"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "laxniex baxliex ngarzir sir liaor,niexniex",
+          "chinese": "一天后生出芽儿，两天"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "baxliex hxexlax ror liaox,soxniex baxliex",
+          "chinese": "后长了藤子，三天后，"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "kaxpux purliaor,rexniex baxliex buflix",
+          "chinese": "开花了，四天后结"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "zirliaor,ongxniex baxliex buv daxzer zix liaox,",
+          "chinese": "瓜了，五天后长得像船一样，"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "loxlix dongrgaf laov xief,kovrongv",
+          "chinese": "瓜中间有一个洞，兄妹"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "qixlier gercif lur。 tafmuxlaxgar,mefyiflax",
+          "chinese": "进去玩。突然，电光"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "biexdiuf,refsuxsuxdiuf,meflaxongr lanfgax",
+          "chinese": "闪闪，雷打起来了，风吹起来了，云头"
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "kind": "parallel",
+          "tujia": "diermor xiex diuf,mefzer tief bax zer diuf,",
+          "chinese": "黑漆漆地飘来，下大雨了，"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "nierniexnierpef zer liaor。 kovrongv laftux buv",
+          "chinese": "连续下了七天七夜。兄妹坐在瓜船"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "oftux,cergar tarbor。 mef zer daof,cer dordaof,",
+          "chinese": "里头，漂浮在水面。雨停了，水断流，"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "laftux lax hxeiftaox,jixdox gaox niex kuxzax",
+          "chinese": "瓜船不走了，变成一座高山"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "zix liaox,sufmux buv jier lar。 jiufsix muflanf nie",
+          "chinese": "它叫祖先船呀。它就是现在的"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "yerlaxgui kuxzax,yexsufmuxbuv jierlar。",
+          "chinese": "八面山山岭，也叫祖先船啊。"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "kovrongv geixzex loxlix  artur zux liex laxbav,",
+          "chinese": "兄妹俩从瓜船中间的洞里出来一看，"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "lovtaof mivtaof,murliex diefzoxtaof,bav bor",
+          "chinese": "人间没人没火了，他们十分痛心，"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "mor zixliaox。",
+          "chinese": "哭了起来。"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "gaifsirjier,laxpararsir porpaxceir laox",
+          "chinese": "这时，来了一个白胡子"
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "kind": "parallel",
+          "tujia": "enrzouf,kovrongv lifsix mor niexliaor:“parpux",
+          "chinese": "爷爷，兄妹喜欢极了问道：“爷爷"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "parpux nif keirboxeif? ”parpuxlif:“sef keirdox",
+          "chinese": "爷爷你去哪里？”爷爷说：“你们哪里都"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "eiftaxdor,livtir lovtaof,muxlanx lovjiexlanx dix,",
+          "chinese": "不要去，地上没人，现在要人种子，"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "sef kovrongv dax ongrbor dor,ngaf sef box",
+          "chinese": "你们兄妹相互要成亲，我给你们"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "sixnifturgar rixdiux。”kovrongv rurlier guftax",
+          "chinese": "做司仪头嘎来的。”兄妹听了脸都"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "mianxjiex liaox,“parpux tax lir guf,anfnix",
+          "chinese": "红透了，“爷爷莫讲了，我们"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "kovrongv nianxhux,qifmanx dax ongr。”",
+          "chinese": "兄妹俩个，怎么成亲。”"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "geixzex tav,taifbexjinxxinx zoxjix liaox,",
+          "chinese": "他们不同意，太白金星着急了，"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "geixzex dor boxzox pox,boxzox niexcix dax",
+          "chinese": "要他们放磨子，磨子两块重"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "afhux liaox,geixzexdor muvnier sax,",
+          "chinese": "在一起了，要他们划竹子，"
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "kind": "parallel",
+          "tujia": "laxzax sax dor liaor,geixzex dor kuxbif yerlormor",
+          "chinese": "竹子又合成一块了，要他们围绕山转着"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "huxcar,koxbax dax kuanx dor liaor。 kovrongv",
+          "chinese": "跑步，头面相互撞到了。兄妹"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "mefdiex rixxix haoxsix liaox,lircir taof,",
+          "chinese": "知道这是天意，没说的了，"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "songx box tir hux。 bufsoxlir:“kovrongv dax",
+          "chinese": "顺着做了。布所讲：“兄妹相互"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "ongr,mef yirtartix。”porpaxcix jiux zanfzix",
+          "chinese": "成亲，见不得天啊。”老人就挂一笼"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "laxtur rav。 rongv lir:“kovrongv dax ongr",
+          "chinese": "帐子。冗说：“兄妹相互成亲，"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "lov yirtartix。”porpaxceix gof hof mianxjiex",
+          "chinese": "见不得人。”老人拿一块"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "horliex rongx nier koxbax dur bor。 aixlaxniex,",
+          "chinese": "红布戴在妹的头上。那一天，"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "kovrongv maxsanxkarmongr jir ongr liaox。",
+          "chinese": "兄妹在马桑树下成亲了。"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "taxniex,rongv sir lafbux longxliaox,huanvluf",
+          "chinese": "后来，冗生出来一个肉球，在房里"
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "kind": "parallel",
+          "tujia": "tixkex lar,kovrongv yirliex muxdaxsax liaox,",
+          "chinese": "滚动着，兄妹见状都惊呆了，"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "bexbor mor roxcir parpux sixlier xief,",
+          "chinese": "抱着去问土地爷爷，"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "“enxdix lov jiex lanx” roxcir parpuxlir,",
+          "chinese": "“这是人种子”土地爷爷说，"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "“sef xiexhuiv dov lie sir buflix zif box,koufbox",
+          "chinese": "“你们立即把他剁成肉粒子，撒到"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "yiaxliex,koufjiux sef niex lovbif xiuf。”",
+          "chinese": "哪里，哪里就有你们的儿女了。”"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "zarhuaix,karpongxgar yixbox xix,pongxjiarkar",
+          "chinese": "真的，他们撒在柴棚上，成了彭家"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "zix liaox,sirkex toux yix box xix tianrjiarkar",
+          "chinese": "人，撒到田里的就有了田姓"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "zix liaox,kuxzax bixtiax kefkar zuf liaox。",
+          "chinese": "人，山上平地有炊烟了。"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "bufsox sirbuflix kuaixbor mor rexlaxyerguix",
+          "chinese": "布所揣着小肉球四面八"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "box lov niexlanx yiflur。 rongv laxniex heixlier",
+          "chinese": "方地撒播人种去了。冗天天一样站在"
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "kind": "parallel",
+          "tujia": "sufmuxbuv gar zuxbor,gof bax mor",
+          "chinese": "祖先船上面，看着他"
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "kind": "parallel",
+          "tujia": "songxkox xief。 lanrcix buvgar nief box mor",
+          "chinese": "转回来。夜晚睡在船"
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "kind": "parallel",
+          "tujia": "sixrivbuflix hxeix,bufsox tixbox,hxeixliexhxeix",
+          "chinese": "上数满天的星星，等着布所回来，数啊数啊等啊等，"
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "kind": "parallel",
+          "tujia": "qief zux niefbiex liaox dux haxtaif。 enxdix jiux",
+          "chinese": "哪时候睡着了都不知道。这样就成了八面山，"
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "kind": "parallel",
+          "tujia": "qixdux diex yirnierxix marmaf rexkorkuix",
+          "chinese": "现在从山下上看，大船上睡着一个美丽的女人。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "text": "1. 熟读课文。"
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "text": "2. 会讲此故事。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 57,
+          "printed_page": "54",
+          "note": "`arkor` is printed with trailing `r` here (compare `arkox` on printed p. 55 / p. 56). Faint stray vertical mark `)` in the left margin beside Chinese line `老二叫蛮力，老三叫铁汉，` is a scan artifact."
+        },
+        {
+          "pdf_page": 59,
+          "printed_page": "56",
+          "note": "Printed Chinese has `跌到了` (typo for `跌倒了`). Tujia `lir“arkovbif,` omits the colon before `“`. Tujia `qianxgaxdex` omits `i` compared to `qianxgaxdiex` on printed p. 54."
+        },
+        {
+          "pdf_page": 60,
+          "printed_page": "57",
+          "note": "Printed Chinese line `“妹妹，送一口水来，我口渴，”` ends with a comma `，` instead of period `。`. Tujia `arkoxlirliaor` has no space (compare `arkox lirliaor` on printed p. 56). Tujia `kovrongv` varies from `koxrongv` (printed p. 55) and `koxrongx` (printed p. 58)."
+        },
+        {
+          "pdf_page": 61,
+          "printed_page": "58",
+          "note": "Tujia `koxrongx` is printed with trailing `x` here (compare `koxrongv` on printed p. 55 and `kovrongv` on printed pp. 57, 59, 60)."
+        },
+        {
+          "pdf_page": 62,
+          "printed_page": "59",
+          "note": "Tujia prints `tafmuxlaxgar` (compare `tafmuflaxgar` on printed pp. 52, 53) and `mefyiflax` (compare `mefyixlax` on printed p. 56)."
+        },
+        {
+          "pdf_page": 63,
+          "printed_page": "60",
+          "note": "Printed Tujia has `muflanf` (compare `muflanv` on printed p. 53) and a double space in `loxlix  artur`. Printed Chinese ends with unclosed quote `“爷爷` (continued on next page)."
+        },
+        {
+          "pdf_page": 64,
+          "printed_page": "61",
+          "note": "Continuation of Lesson 22. In line 5, both Tujia and Chinese open a quote (“parpux / “爷爷) immediately after a comma without a closing quote for the preceding narration. Line 13 prints `taifbexjinxxinx` (double `x`). Line 17 joins `geixzexdor` (vs `geixzex dor` in lines 15 and 19)."
+        },
+        {
+          "pdf_page": 65,
+          "printed_page": "62",
+          "note": "Continuation of Lesson 22. Line 7 prints `porpaxcix` whereas line 11 prints `porpaxceix`. Right edge of final `f` in `huanvluf` (line 17) is slightly clipped at the margin."
+        },
+        {
+          "pdf_page": 66,
+          "printed_page": "63",
+          "note": "Continuation of Lesson 22. Prints `yixbox xix` (no space) in line 9 vs `yix box xix` (with space) in line 11."
+        },
+        {
+          "pdf_page": 67,
+          "printed_page": "64",
+          "note": "End of Lesson 22. Minor ink speck above `读` in `1. 熟读课文。`."
+        }
+      ]
+    },
+    {
+      "lesson": 23,
+      "title_tu": "niexheifsoxkof loxyix laor cir jianf",
+      "title_zh": "二十三课 倮羿射日",
+      "printed_pages": [
+        "65",
+        "66",
+        "67",
+        "68",
+        "69"
+      ],
+      "pdf_pages": [
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "items": [
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "kovrongv dax ongr liaor,livtir lov rir lier",
+          "chinese": "兄妹成亲后，地上人越来"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "rir liaox。 mef kuaftix gox xiexhanx tuanrhanx",
+          "chinese": "越多了。天王爷又怕出铁汉铜汉似的"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "zuf xix gex,lov niexxlanx arbor huixliaox,gof",
+          "chinese": "人物，后悔留下了人种，他"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "youv lafheifniexlongx laorcir pox diuf,mefjirtar",
+          "chinese": "又放出十二个太阳来，把天下的"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "nier lov tafsix leix。 lafheifniexlongx laor mef gar",
+          "chinese": "人晒死。一十二个太阳挂"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "rax bor mor,livtir miv daxzer,karmongr diex",
+          "chinese": "在天上，地上火一样，树木干"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "denxcaox zix liaox,hurpaor cer geir liex rarlier",
+          "chinese": "成了灯草，沟河水热得可煮"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "lof dox hux,kanrkux niex sirbif die taf liex nif",
+          "chinese": "熟鸡蛋，山里的野兽等晒得你"
+        },
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "kind": "parallel",
+          "tujia": "ngaf gaf,ngaf nif gaf mor sef jif lax hux,",
+          "chinese": "咬我我咬你，死得差不多了，"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "lov laxtaxniexheifkar,laxtaxkar xief hur。",
+          "chinese": "一百二十姓人，只有一百姓了。"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "enxsirjier,wuxlinrqiexsax youxsuix",
+          "chinese": "这时，武陵山区、酉水河"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "certar bifzixkar lov laox zuf liaox,loxyix jierlar。",
+          "chinese": "畔土家人出了个英雄，名叫倮羿。"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "bifceixzuf liex gongxjianv arhxeix box xix,",
+          "chinese": "他小时候就学习弓箭技艺，"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "laxtax jir lier yanrliuxkarmongr extax jianf daix xix,",
+          "chinese": "百步之外能射中杨柳树的叶子，"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "mefgar banf niex lofbux jianf daix xir,laxhxercux",
+          "chinese": "能射中天上飞鹰眼睛，能射进"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "nganfngor zafqix jianf daix xir。 gof xiexqix",
+          "chinese": "远处大雁张开的嘴里。他力大"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "civxix tair,kanrkux lif、zix hartir liaor,loxdiex",
+          "chinese": "无比，山里打得虎、野猪等，"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "gaxlanr hux dax kex dor,gof laxhurlanr bexbor",
+          "chinese": "几个人的担子，他一个人就能扛着"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "hxeix。",
+          "chinese": "走。"
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "kind": "parallel",
+          "tujia": "aixlaix laxheifniexlongx larcir zux liex,gof gox",
+          "chinese": "那时一十二个太阳出来后，他恨"
+        },
+        {
+          "pdf_page": 70,
+          "printed_page": "67",
+          "kind": "parallel",
+          "tujia": "henrsix liaox,mer diexbox mor lov bor caix reix。",
+          "chinese": "死它们，心里想给人类做件好事。"
+        },
+        {
+          "pdf_page": 70,
+          "printed_page": "67",
+          "kind": "parallel",
+          "tujia": "gof gexheifgex kuxliex hxef liaox,mianrxix",
+          "chinese": "他走了九十九个山岭，用又韧"
+        },
+        {
+          "pdf_page": 70,
+          "printed_page": "67",
+          "kind": "parallel",
+          "tujia": "keixxix tanrmufkar hor lier gongxjianf laox rir,",
+          "chinese": "又硬的檀木树做了把大弓，"
+        },
+        {
+          "pdf_page": 70,
+          "printed_page": "67",
+          "kind": "parallel",
+          "tujia": "youf gexheifgexlongx wuxhaox hxef,muv",
+          "chinese": "又走了九十九个弯弯，用"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "horlier jianf riv。aixlaxniex,gof tixlier tix,tixmor",
+          "chinese": "楠竹做箭。那一天，他等呀等，等到"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "laxheifniexlongx laorcir bivlier larbir liaox,",
+          "chinese": "一十二个太阳偏到西边，"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "gof ev daxzer “suax suax suax”mor",
+          "chinese": "他像猴子“唰唰唰”地爬"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "maxsanxkarmongr gurlur。 gaif maxsanxkarmongr",
+          "chinese": "上马桑树。这马桑树"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "ongfngaxliex mefgarhaf liaor,yefgur laor dax",
+          "chinese": "长到天上了，越上与太"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "yef tur liaox,geirseif。 loxyix “souxsou”mor",
+          "chinese": "阳越近，酷热啊。倮羿“嗖嗖”地"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "jianf poxliaox,laxheifniexlongx laorcir",
+          "chinese": "放箭了，一十二个太阳射"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "heiflongx bixlier lur。 taxniex niexlongx yir liex",
+          "chinese": "落了十个。剩下两个见状十分害怕"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "gexsix liaox,keixbor mor loxyix box sar caiflir,",
+          "chinese": "跪在地上给倮羿讲好话，"
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "loxyix gof gongxjianx laf lur,laorbor caixmorlir:",
+          "chinese": "倮羿放下弓箭，对太阳说："
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "kind": "parallel",
+          "tujia": "“ngaf sef jianf taox,sef lov bor caifmor rix dox,",
+          "chinese": "“我不射你们，你们给人类做好事吧，"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "aflix mor rix,arkov kuxdanx cixnier pef zaof box;",
+          "chinese": "轮流值日，哥哥胆子大些照夜晚；"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "rongv kuxdanx suanxnier taivnierkux tafbox。”",
+          "chinese": "妹妹胆子小些照暖大白天。”"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "rongv gex liex kur dafbuxtix,taivnierkux",
+          "chinese": "妹妹怕得来不及穿裤子，大白天"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "ruxgar liex safqix arsir liaox,gof murliex",
+          "chinese": "值日羞得狠，她急中"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "diefliex,jiuf safqix horlier axngax riv liaox,",
+          "chinese": "生智，就用头发做成光针，"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "axsor gof bax,jiuf axngax zefteix horlier lorbux",
+          "chinese": "谁要看她，就用光针来射他的"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "heiv。",
+          "chinese": "眼睛。"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "kind": "parallel",
+          "tujia": "aoxcarlier,mefgar laorcir、sursur xiuf。",
+          "chinese": "从此以后，天上有了太阳和月亮。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "text": "1. 熟读课文。"
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "text": "2. 会讲此故事。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 68,
+          "printed_page": "65",
+          "note": "Title clearly prints `倮羿射日` (`羿` = 羽 over 廾). Chinese title omits `第` (`二十三课`). Line 5 prints `niexxlanx` (double `x`). Lines 7 and 9 print `lafheifniexlongx` (vs `laxheifniexlongx` on pp. 66, 68). Line 10 prints `一十二个太阳` (vs `十二个太阳` in line 8)."
+        },
+        {
+          "pdf_page": 69,
+          "printed_page": "66",
+          "note": "Continuation of Lesson 23. Line 7 prints `gongxjianv` (vs `gongxjianf` on p. 67 and `gongxjianx` on p. 68). Line 21 prints `laxheifniexlongx larcir` (vs `lafheifniexlongx laorcir` on p. 65). Line 22 prints `一十二个太阳`."
+        },
+        {
+          "pdf_page": 70,
+          "printed_page": "67",
+          "note": "Continuation of Lesson 23. Line 5 prints `gongxjianf` (vs `gongxjianv` on p. 66 and `gongxjianx` on p. 68). Below the text is a B&W photograph of a stone relief carving depicting the archer shooting the suns; the carved plaque on the left side of the image appears to read `倮玉射日` (or `卵玉射日`), differing from the printed lesson title `倮羿射日` on p. 65."
+        },
+        {
+          "pdf_page": 71,
+          "printed_page": "68",
+          "note": "Continuation of Lesson 23. Lines 4 and 14 print `一十二个太阳`. Line 11 prints `souxsou` (first syllable has `x`, second does not). Line 19 prints `gongxjianx` (vs `gongxjianv` on p. 66 and `gongxjianf` on p. 67). Small stray scan marks in the right margin."
+        },
+        {
+          "pdf_page": 72,
+          "printed_page": "69",
+          "note": "End of Lesson 23. Line 8 prints `羞得狠` (dialectal for `羞得很`). Small stray ink smudge in left margin near line 16."
+        }
+      ]
+    },
+    {
+      "lesson": 24,
+      "title_tu": "niexheifrexkof yerbux civbax",
+      "title_zh": "二十四课 八部大王",
+      "printed_pages": [
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76"
+      ],
+      "pdf_pages": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "items": [
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "kaxlurzux,pafnix porpax nianxhux,",
+          "chinese": "从前，有对夫妻，"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "ongxheiflongx tafcif liaox,lovbif biuf taif。",
+          "chinese": "俩人五十多岁数了，无儿无女。"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "aixlaxniex,geixzex baxrargar kavov,",
+          "chinese": "有一天，他们在坡上背柴，"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "ser nixniex porpaxcix laox afhuf liex,rafgux",
+          "chinese": "遇到了一个采药的老公公，给他们"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "niexpex lief,gof lir:“songxkox liex lafbaox",
+          "chinese": "送两包茶叶，并说：“回去后先服"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "hur bier,jiuf lovbif longv。”laxniex liex soxniex,",
+          "chinese": "一包，就会生儿子。”一天后三天，"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "soxniex liex gexniex,mertux horbor mor",
+          "chinese": "三天后九天，肚里怀孕"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "soxlongxorsix liaox。gaixlaxniex lanrcixcaif",
+          "chinese": "三年六月了。这一天晚上"
+        },
+        {
+          "pdf_page": 73,
+          "printed_page": "70",
+          "kind": "parallel",
+          "tujia": "mefyixlax biex mefongr,mefliv lanfgaxtier,",
+          "chinese": "闪电雷鸣，天漆黑的，"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "jief mixtir baxdor heircex, zexgaf sixsix yirdaf,",
+          "chinese": "伸手不见五指，张口不见牙齿，"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "pafnix mer dix lax hux, rar rongx liaox, meftaxcer",
+          "chinese": "夫人痛起来了，鸡叫了，雷公"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "hongrlongr hongrlongr mor moxhux lax niex,",
+          "chinese": "轰隆轰隆地吼叫着，"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "jiexbox mor cov oftux“waxlax nir lax”mor",
+          "chinese": "紧接着，屋里头“哇啦呢啦”地哭"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "zixlax hux, porpaxcix congrgaox tifbox laovbax,",
+          "chinese": "起来，老头子点松膏油一看，"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "“mef”bixlixboxlox mor lovbif yerhux,",
+          "chinese": "“天啊”噼里卜罗地生了八个小孩，"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "laovheixheix lofbux guxbox mor gor bav。",
+          "chinese": "一个个鼓着眼睛在看他。"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "gof danxsix yaoxguaif,parnix niefsix dafniex zuf,",
+          "chinese": "认为是妖怪，趁夫人未清醒时，"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "rongxtix horlier oxliex kanrkux box tuf lur。",
+          "chinese": "用背笼背起来往山里倒了。"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "enxdix bovlirdiex kanrkux “waxlaxwaxlax”",
+          "chinese": "这些小孩在山里“哇啦哇啦”"
+        },
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "kind": "parallel",
+          "tujia": "mor zif,lifbax arsirxix liaox,bartarbartar mor",
+          "chinese": "地哭，白老虎听见了，啪哒啦哒地"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "enrzouf,baxliex bovlirdex sifkuxtur qinrqinr,",
+          "chinese": "来了，看着小孩子胖乎乎，"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "sixsixxirxir mor gaf diux。gaifsirjier,mefsurzux",
+          "chinese": "呲牙咧嘴地咬来。这时，天亮处爬"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "puf lafzix xiev diux,laor bixlier zux pongr",
+          "chinese": "来一条龙，太阳落处飞来"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "laox rax diux,lifbax arsir yir liaor,puf dax davhar lar",
+          "chinese": "一只凤凰，白色老虎见了，和龙打架"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "hux,pongr rarbif per xir dax zer jieftanxkex",
+          "chinese": "了，凤凰像孵小鸡崽一样用翅膀"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "horlier yer qianggax perbor。lifbax arsir",
+          "chinese": "紧紧抱着八兄弟。白色老虎敌不过龙"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "lierpongf serlar karbor mor raf lur。puf gof",
+          "chinese": "夹着尾巴逃跑了。龙用"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "manrcer horlier yer qianxngaxdex longr。",
+          "chinese": "奶汁喂养着八兄弟。"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "qianxngaxdiex ongf liaox,puf niex pongr",
+          "chinese": "兄弟们长大了，龙和凤凰"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "sarlir liaor:“sef arniev arbav nixdox hux,geixzex",
+          "chinese": "讲话了：“你们找阿妮阿爸去呀，他们"
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "kind": "parallel",
+          "tujia": "loxyoux kaxtaox ongrbor lar。”lirjiexliex rax lur。",
+          "chinese": "坐在村子的上头。”讲完飞走了。"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "kind": "parallel",
+          "tujia": "yer qianxngax mefgar bor kaxtax buf,",
+          "chinese": "八兄弟对着天磕几个响头，"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "kind": "parallel",
+          "tujia": "songxkox diuf。cov lafdongx qixlier,nif arniev arbav,",
+          "chinese": "回来了。一进屋来，见阿妮阿爸，"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "kind": "parallel",
+          "tujia": "gof arbav arnier mor jier liaor,parnir porpax",
+          "chinese": "就阿爸阿妮地叫了起来，夫人老头"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "kind": "parallel",
+          "tujia": "lafdongf heix,sirtier lafzox xief,aixlaix",
+          "chinese": "数一数，有一桌子啊，这下"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "kind": "parallel",
+          "tujia": "haoxsoux,lovbif laxhur diex sefdax。",
+          "chinese": "知道了，儿子一个都没有死。"
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "kind": "parallel",
+          "tujia": "arbav ruxgar sir liaor,arniev lifsix liaox。zafqix",
+          "chinese": "父亲羞死了，母亲欢喜了。顺口"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "jiuf cixbax box“aoxcaorhorsex”jier,niex box",
+          "chinese": "就给老大叫“熬潮河舍”，老二叫"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "“xixtiflaox”jier,sox box“xixkoxlaox”jier,rex box",
+          "chinese": "“西递佬”，老三叫“西啊佬”，老四叫"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "“lixdux”jier,ongxbox “suxdux”jier,",
+          "chinese": "“里都”，老五叫“苏都”，"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "or box“laxwuxlair”jier,",
+          "chinese": "老六叫 “那乌来”，"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "nier box“longxcixyexsoxyexcongx”jier,",
+          "chinese": "老七叫“拢此也所也冲”，"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "yer box“jieryexhuifyexlaxhuivlieryex”jier。",
+          "chinese": "老八叫“接也会也那飞列也”。"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "ongxcairlier,yer qianxgax laxniex heix lier",
+          "chinese": "从此后，八兄弟每天都在"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "sirjiev、songxzof,laxcox garcir xief,dafcir xief,",
+          "chinese": "狩猎、捕鱼，一家人有吃的，有穿的，"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "loxyoux hufnix caf dox。",
+          "chinese": "日子过好了。"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "lovbif xiaof,biuf mursar laxhux。parnir gof",
+          "chinese": "有了儿子，又想要女子。妇人她"
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "kind": "parallel",
+          "tujia": "yerdex rafgux lief boxxix diefdor liaox,gofgox",
+          "chinese": "记起神给她的茶叶包了，她把"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "rafgux youf hur liaox,geixlanr taif niex,",
+          "chinese": "茶叶又服了，不久，"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "zarhuaix biuf laox longx liaox。enx biuf sirxix rex,",
+          "chinese": "真的养一女儿。这女长得很美丽，"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "guaixxixlanxtaox,kaxpux taxborxix mefjirtar",
+          "chinese": "聪明伶俐，织的花布啊天底下"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "dox nixzox taif,arnier jiexgar nier yixsir buxlix",
+          "chinese": "都没有，她成了母亲的掌上明"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "zix liaox,arkov yerlanrhux lixsix liaox,laxcox",
+          "chinese": "珠，八个哥哥都欢喜，一家人"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "lircir xief niexcir xief,yerdiex geixzex jievdor",
+          "chinese": "有说有笑，神仙都赶不上"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "tartix。biuf corxier rix boxxix,cafcaf gofbexliex",
+          "chinese": "他们家。女儿做的花鞋子，喜鹊把它衔到"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "loxyoux kuaftix karcux liaox。biuf gof kuaf tix",
+          "chinese": "村里土王家。女儿她做了"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "niex lorgarnif zif liaox。",
+          "chinese": "土王的妻子了。"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "laxlongxxief,loxdiex loxyoux har diuf,",
+          "chinese": "有一年，别人攻打山寨，"
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "kind": "parallel",
+          "tujia": "yerqianxgax.mor gof rer zof xix dax zer,",
+          "chinese": "八兄弟像猫捉老鼠子，"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "sefbuxcer niex xix, excer daxbox xixcar lur。",
+          "chinese": "把来犯的人，打得屁滚尿流逃跑了。"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "ongxcairlier,yer qianxgax laox laxguir kar,jiuf",
+          "chinese": "从此后，八兄弟每人守一方，就成了"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "yer dex laxguir nier gafmef zix liaox,",
+          "chinese": "八个方面的官员了，"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "“yerbux civbax”jierlar。",
+          "chinese": "叫“八部大王”。"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "muflanx,bifzixkar yercox oftux“yerbux",
+          "chinese": "现在，土家族摆手堂里敬供的就是“八部"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "civbax”kongrbor lar,zixgex haixyax rarbax laov",
+          "chinese": "大王”，前面还站着一只"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "zuxzuxbor lar,tianxjiux lorlix kartongr laxzix",
+          "chinese": "公鸡，院坝中间立着一根"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "zuxzux,pufniex pongrniex qirzir ravlar,",
+          "chinese": "桅杆，挂着龙和凤的旗帜，"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "kind": "parallel",
+          "tujia": "enx jiux puf pongr bor anrzer niex xix。",
+          "chinese": "这就是感谢龙凤的养育之恩。"
+        }
+      ],
+      "exercises": [
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "text": "习题："
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "text": "1. 熟读课文。"
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "text": "2. 会讲此故事。"
+        }
+      ],
+      "notes": [
+        {
+          "pdf_page": 74,
+          "printed_page": "71",
+          "note": "Printed text alternates between `pafnix` (lines 3 and p073) and `parnix` (line 15; also p076, p077); preserved verbatim."
+        },
+        {
+          "pdf_page": 75,
+          "printed_page": "72",
+          "note": "Printed text spells `qianggax` on line 11 vs `qianxngax` elsewhere (`qianxngaxdex` line 15, `qianxngaxdiex` line 17); also `bovlirdex` here vs `bovlirdiex` on p074. Preserved verbatim."
+        },
+        {
+          "pdf_page": 76,
+          "printed_page": "73",
+          "note": "Bottom half of page contains a relief illustration depicting 八部大王 (carved signage partially shows `部大王`); no separate caption printed."
+        },
+        {
+          "pdf_page": 77,
+          "printed_page": "74",
+          "note": "Printed text spells `qianxgax` on line 13 (without `n` after `x`, vs `qianxngax` on p075/p076/p079) and `parnir` on line 19 (vs `pafnix` on p073/p074); preserved verbatim."
+        },
+        {
+          "pdf_page": 78,
+          "printed_page": "75",
+          "note": "Line 21 has a literal printed period/dot in `yerqianxgax.mor`. Also note `kuaftix` (no space) vs `kuaf tix` (with space) on line 15, and `yerqianxgax` (no `n` after `x`). Preserved verbatim."
+        },
+        {
+          "pdf_page": 79,
+          "printed_page": "76",
+          "note": "Printed text has `zuxzuxbor lar` (glossed `公鸡`) on line 13 and `zuxzux` (glossed `桅杆`) on line 15; preserved verbatim."
+        }
+      ]
+    }
+  ]
+}
