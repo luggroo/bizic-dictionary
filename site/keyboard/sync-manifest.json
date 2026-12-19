@@ -94,8 +94,8 @@
     "annotated-books.json": "4a13093d96a815fd3453055753a4c93b121ffbd72fefab5cae2eef586a7f8910",
     "data.json.gz": "d5849ca70678a0672c61404928d54ae0332c10a5c544a54f3824a97f0f3c802c",
     "dictionary.json.gz": "7697e8819618d01b465e297c890931c9c50bc949fdd5a2c703df69c22c8bf71f",
-    "editorial-notes.js": "048cbb67143af1d2fc85c5ed1133d52af712d4e73b7085124428f5633fbec600",
-    "entry-pronunciations.js": "f5ab78e0fff7c66306c3430de56c3f1dc80e4277ec22293186e69b98b79f7288",
+    "editorial-notes.js": "4c0ab68a06a92217e1ba6481208222336adbda81b761f0e07ebba1ce38b37f03",
+    "entry-pronunciations.js": "7335540a88d715f9f9e06742afab535c4093809aee4fe96584254fb4cb95ee95",
     "gloss-reviews.json": "eb249409d445da3350ea900c6e0f96de00f8d6d37e03b20bbd1aa98ac6308b03",
     "grammar-notation.js": "455993460a54cfed1cdc51193524c2ba60b2d81f7bd6fa9b5eceb1f94fbacd00",
     "han-tujia-cross-source-groups.js": "b824bb208ad90db60353349b8720a0311b0f3cef058fb20590bde3bfb4e2f3cd",
@@ -146,7 +146,7 @@
     "yubao-60824-5.json": "239e744c26c0e32b70587b059fb8e8fc92a36ec3fbac9ae5f09ad44ac5841ddb",
     "yubao-english.json": "93403ed5900aca1dcc367638b838cb4505df9b1d202ce2a0719a996d12cfd184",
     "yubao-manifest.json": "cb29eed737f9a085840c1cb0507da8cf97402bbf2989bb5e92dd6d7b55dfbcc0",
-    "yubao.js": "0209a7aa09514e514375b06f3c9716c0a5a0e9337a8f7527bc6e63eeec602286"
+    "yubao.js": "4bd450b0b4f2e749052b38dead6ef6dbea509f448a307885153c021436bd92b2"
   },
   "wasmSHA256": "b13b6a5377ff0a314d244fef297502546042b88c33935bf9e4c828465502afff"
 }
