@@ -38,6 +38,13 @@ assert.equal(c.surveyWordCorrection('other','60824','0363'),null);assert.equal(c
   const id=luxi+'-v-'+serial,w=data.words.find(w=>w.attestations.some(a=>a.id===id));assert(w,id);
   const a=w.attestations.find(a=>a.id===id);
   assert.equal(a.term,raw,id);assert(!a.correctedTerm,id);
+  const verification=c.editorialNotesFor(w).find(n=>n.id==='luxi-listening-confirmed-'+serial);
+  if(['2470','2471','2747','1893'].includes(serial)){
+   assert(verification,id);assert.equal(verification.kind,'记音核对');
+   assert(verification.text.startsWith('已听辨确认：'),id);
+   c.noteText=verification.text;assert(vm.runInContext('UI_TRANSLATIONS[noteText]',c),id+' missing English note');
+  }else assert(!verification,id+' not explicitly confirmed by listening');
+
  }
  const you=data.words.find(w=>w.id===luxi+'-v-1130');assert.equal(you.attestations[0].term,'ni33');assert(!you.attestations[0].correctedTerm);
  const straw=data.words.find(w=>w.id===luxi+'-v-0182');assert(straw);
@@ -49,5 +56,5 @@ assert.equal(c.surveyWordCorrection('other','60824','0363'),null);assert.equal(c
   const translated=vm.runInContext('UI_TRANSLATIONS['+name+']',c);
   assert(translated?.includes(name==='SOUTH_APICAL_RULES'?'rı':'ıi'),name+' needs an English translation');
  }
- console.log('PASS: source-specific rimes, Tian matching romanizations, Luxi seventeen corrections, original forms, notes and unchanged ni.');
+ console.log('PASS: source-specific rimes, Tian matching romanizations, Luxi seventeen corrections, original forms, confirmed recordings, notes and unchanged ni.');
 })().catch(e=>{console.error(e);process.exit(1)});

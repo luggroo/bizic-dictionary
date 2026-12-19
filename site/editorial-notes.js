@@ -10,6 +10,12 @@ const EDITORIAL_NOTES=[{
  id:'luxi-transcription-'+serial,wordIds:['yubao-60824-v-'+serial],kind:'记音校订',text:c.note
 }))];
 EDITORIAL_NOTES.push(
+ {"id": "luxi-listening-confirmed-2470", "wordIds": ["yubao-60824-v-2470"], "kind": "记音核对", "text": "已听辨确认：前两音节为 ko²¹lo²¹，均为 o；原记音不变。"},
+ {"id": "luxi-listening-confirmed-2471", "wordIds": ["yubao-60824-v-2471"], "kind": "记音核对", "text": "已听辨确认：前两音节为 ko²¹lo²¹，均为 o；原记音不变。"},
+ {"id": "luxi-listening-confirmed-2747", "wordIds": ["yubao-60824-v-2747"], "kind": "记音核对", "text": "已听辨确认：tʰo⁵⁵，韵母为 o；原记音不变。"},
+ {"id": "luxi-listening-confirmed-1893", "wordIds": ["yubao-60824-v-1893"], "kind": "记音核对", "text": "已听辨确认：tʰu⁵⁵lu²¹kuẽ¹³，与原记音一致。"}
+);
+EDITORIAL_NOTES.push(
  {id:'longshan-shanlu',wordIds:['yubao-60757-v-1277'],kind:'记音校订',text:'中国语保龙山点第 1277 条「山路」原记 khau³³khu⁵⁵la⁵⁵（kāokūlā）。据录音，首音节由 kāo 校为 kǎn，全词读作 kǎnkūlā（叶式拼音 kanrkuxlax）。'},
  {id:'baojing-che-tou',wordIds:['baojing-shilu-1482'],kind:'记音校订',text:'《保靖县土家语实录》第 66 页「车头」记作「权科巴」，首音节原印 tʻa⁵⁵。同页「车柱」的「权」记作 tsʻa⁵⁵，据此将「车头」首音节校为 tsʰa⁵⁵。'},
  {id:'wanmipo-xiunao-fusion',wordIds:['yubao-60823-v-2733'],kind:'词干与后缀',text:'可分析为 xi•unao：后缀 -unao 的 u 与词干融合，拼写作 xiu-náo。• 标示形态分析中的边界，- 标示融合后的拼写分界。'},
