@@ -23,7 +23,8 @@ assert.equal(c.convertNotation('ŋɨ33','stedt-cb523fc3dc:south').rows[0].accent
 assert.equal(c.surveyWordCorrection('other','60824','0363'),null);assert.equal(c.surveyWordCorrection('ɕi35di55','60757','0363'),null);
 (async()=>{
  const data={words:[],wordAliases:{},sources:[],corpus:[]};await c.loadYubao(data);
- const expected=[['0363','ɕi55ti35','xīdí','sī-tí'],['0435','tia21','dià','tià'],['1287','xuei33dzẽ33','hueizzen','huei-jen'],['0502','li21tɕi21pa35','lìjìbá','lì-cì-pá'],['0751','li33ɣɨ35','lihxí','li-ghí'],['2168','li21tɕi21','lìjì','lì-cì'],['0916','kho55ji21','kōyì','khō-ì']];
+ const expected=[['0363','ɕi55ti35','xīdí','sī-tí'],['0435','tia21','dià','tià'],['1287','xuei33dzẽ33','hueizzen','huei-jen'],['0502','li21tɕi21pa35','lìjìbá','lì-cì-pá'],['0751','li33ɣɨ35','lihxí','li-ghí'],['2168','li21tɕi21','lìjì','lì-cì'],['0916','kho55ji21','kōyì','khō-ì'],
+  ['0027','me21su35','mèsú','mè-sú'],['0702','ku21lu21','gùlù','kù-lù'],['0788','du33','ddu','du'],['0809','ku13lu55','gǔlū','kǔ-lū'],['0812','su33lu35','sulú','su-lú'],['0847','lu13','lǔ','lǔ'],['0850','lu13','lǔ','lǔ'],['1060','tshu13','cǔ','chǔ'],['1269','tshe35su35','césú','ché-sú'],['2367','zu21ŋo35','rùngó','rù-ngó']];
  for(const [serial,raw,accent,poj] of expected){
   const id=luxi+'-v-'+serial,w=data.words.find(w=>w.attestations.some(a=>a.id===id));assert(w,id);
   const a=w.attestations.find(a=>a.id===id);assert.equal(a.correctedTerm,raw);assert.notEqual(a.term,raw);
@@ -33,6 +34,11 @@ assert.equal(c.surveyWordCorrection('other','60824','0363'),null);assert.equal(c
   c.noteText=note.text;assert(vm.runInContext('UI_TRANSLATIONS[noteText]',c),id+' missing English note');
  }
  assert.equal(data.words.flatMap(w=>w.attestations).filter(a=>a.id.startsWith(luxi+'-v-') && a.correctedTerm).length,expected.length);
+ for(const [serial,raw] of [['2470','ko21lo21lu21'],['2471','ko21lo21xɨ13'],['2747','tho55'],['1893','thu55lu21kuẽ13'],['0584','a33mo33'],['0954','su35'],['0988','su35']]){
+  const id=luxi+'-v-'+serial,w=data.words.find(w=>w.attestations.some(a=>a.id===id));assert(w,id);
+  const a=w.attestations.find(a=>a.id===id);
+  assert.equal(a.term,raw,id);assert(!a.correctedTerm,id);
+ }
  const you=data.words.find(w=>w.id===luxi+'-v-1130');assert.equal(you.attestations[0].term,'ni33');assert(!you.attestations[0].correctedTerm);
  const straw=data.words.find(w=>w.id===luxi+'-v-0182');assert(straw);
  assert.equal(straw.attestations[0].term,'ɨ21mo21kẽ55tsi21');
@@ -43,5 +49,5 @@ assert.equal(c.surveyWordCorrection('other','60824','0363'),null);assert.equal(c
   const translated=vm.runInContext('UI_TRANSLATIONS['+name+']',c);
   assert(translated?.includes(name==='SOUTH_APICAL_RULES'?'rı':'ıi'),name+' needs an English translation');
  }
- console.log('PASS: source-specific rimes, Tian matching romanizations, Luxi seven corrections, original forms, notes and unchanged ni.');
+ console.log('PASS: source-specific rimes, Tian matching romanizations, Luxi seventeen corrections, original forms, notes and unchanged ni.');
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -6,7 +6,17 @@ const YUBAO_LUXI_CORRECTIONS={
  '0435':{original:'dia21',corrected:'tia21',note:'原记音 dia²¹；据录音，声母为清不送气音 [t]，校订为 tia²¹。'},
  '0502':{original:'nɨ21tɕi21pa35',corrected:'li21tɕi21pa35',note:'原记音 nɨ²¹tɕi²¹pa³⁵；据录音，首音节校订为 li²¹。'},
  '0751':{original:'nɨ33ɣɨ35',corrected:'li33ɣɨ35',note:'原记音 nɨ³³ɣɨ³⁵；据录音，首音节校订为 li³³。'},
- '2168':{original:'lɨ21tɕi21',corrected:'li21tɕi21',note:'原记音 lɨ²¹tɕi²¹；据录音，首音节校订为 li²¹。'}
+ '2168':{original:'lɨ21tɕi21',corrected:'li21tɕi21',note:'原记音 lɨ²¹tɕi²¹；据录音，首音节校订为 li²¹。'},
+ '0027':{original:"me21so35",corrected:"me21su35",note:"原记音 me²¹so³⁵；据录音听辨，校订为 me²¹su³⁵。"},
+ '0702':{original:"ko21lu21",corrected:"ku21lu21",note:"原记音 ko²¹lu²¹；据录音听辨，校订为 ku²¹lu²¹。"},
+ '0788':{original:"do33",corrected:"du33",note:"原记音 do³³；据录音听辨，校订为 du³³。"},
+ '0809':{original:"ko13lu55",corrected:"ku13lu55",note:"原记音 ko¹³lu⁵⁵；据录音听辨，校订为 ku¹³lu⁵⁵。"},
+ '0812':{original:"so33lo35",corrected:"su33lu35",note:"原记音 so³³lo³⁵；据录音听辨，校订为 su³³lu³⁵。末音节 u 在语流中略低，可听近 o。"},
+ '0847':{original:"lo13",corrected:"lu13",note:"原记音 lo¹³；据录音听辨，校订为 lu¹³。"},
+ '0850':{original:"lo13",corrected:"lu13",note:"原记音 lo¹³；据录音听辨，校订为 lu¹³。"},
+ '1060':{original:"tsho13",corrected:"tshu13",note:"原记音 tsʰo¹³；据录音听辨，校订为 tsʰu¹³。"},
+ '1269':{original:"tshe35so35",corrected:"tshe35su35",note:"原记音 tsʰe³⁵so³⁵；据录音听辨，校订为 tsʰe³⁵su³⁵。"},
+ '2367':{original:"zo21ŋo35",corrected:"zu21ŋo35",note:"原记音 zo²¹ŋo³⁵；据录音听辨，校订为 zu²¹ŋo³⁵。"}
 };
 function surveyWordCorrection(raw,point,serial){
  if(point==='60757'&&serial==='1277'&&raw==='khau33khu55la55')return {original:raw,corrected:'khan21khu55la55'};
