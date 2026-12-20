@@ -65,6 +65,18 @@ node scripts/test-baojing-examples.cjs build/data
 node scripts/test-li-qiqun.cjs build/data
 ```
 
+## 泸溪南部与南北比较专著词表
+
+李敬忠（2000）《泸溪土家语》、向亮《南部土家语研究》及张军（2006）《土家语语音研究》（*A Phonological Study of the Tujia Language*）的核对词表与对照例句保存在 [research/tujia-southern-books](../research/tujia-southern-books/README.md)，原始记音（含《泸溪土家语》中的 `ʕ/ħ` 对立、成音节 `m̩`、各书声调调值及方言点标注）完整保留在 `attestations`。
+
+南部词形按各书转写规则映射为调号拼音与白话字拼音，声韵相同且汉义同源的词条按完全同调及六类系统声调变体归入 `sourceMergeGroups['tujia-books-2026']`，多调词条在 `lexicalToneVariants` 标出底层／连读变调或并列记录形式；向亮与张军表中的北部龙山对照栏仅在与既有龙山词条叶式拼音及汉义完全一致时归并，其余单独保留为专著见证，不改动北部输入法词表。
+
+```sh
+python3 scripts/import-tujia-southern-books.py
+make data
+node scripts/test-tujia-southern-books.cjs build/data
+```
+
 ## 只有汉字记音的来源
 
 原书用汉字记音时，给这条见证填 `scheme = han-phonetic`。原串中的异体字、空格、标点和夹注照录。书上只记汉字，IPA、拼音和声调就留空。中文释义、借词本字、推荐用字和汉字记音各有用途，分开录。

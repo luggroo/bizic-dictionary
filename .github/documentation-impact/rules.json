@@ -349,6 +349,7 @@
       "paths": [
         "research/han-tujia-errata.tsv",
         "research/han-tujia-page-checks.tsv",
+        "research/tujia-southern-books/*",
         "scripts/align*",
         "scripts/assemble*",
         "scripts/audit-*",
