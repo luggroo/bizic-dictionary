@@ -20,6 +20,46 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  const mixedCoverage=new Set(['w2227','yubao-60756-v-2023','w464','stedt-rn-288806']);
  const splitExclusions=new Map([['stedt-rn-289208','stedt-rn-289208--form-2']]);
  const by=new Map(data.words.map(w=>[w.id,w]));const get=id=>by.get(data.wordAliases[id]||id);
+ // The older reviewed whole-word fixtures remain strict for every old
+ // reading. New monograph-only readings are not automatically reviewed as
+ // modern Chinese loans even when they join the same lexical entry.
+ const monographSources=new Set(['luxi-li-2000','nanbu-xiang','zhang-jun-2006']);
+ const expandedLoanFixtures=new Set();
+ // This import also explicitly grouped an older, independently recorded
+ // kidney lexeme with the reviewed survey form. Its two older readings,
+ // like the newly added book forms, have no exact modern-loan review.
+ const attachedLegacyWitnesses=new Map([
+  ['stedt-rn-43543',new Map([['stedt-rn-43543','jiaɨ⁵⁵tsi²¹'],['stedt-rn-127411','ʑiaɯ⁵⁵tsi²¹']])]
+ ]);
+ function expectedBookScope(w,expected){
+  if(expected!=='whole')return expected;
+  const sourceById=new Map((w.attestations||[]).map(a=>[a.id,a.source]));
+  if(![...sourceById.values()].some(source=>monographSources.has(source)))return expected;
+  const normalized=text=>c.loanIPAForms(typeof c.displayReviewedIPA==='function'?c.displayReviewedIPA(w,c.normalizeIPA(text)):text);
+  const legacyForms=new Set(),bookForms=new Set(),attachedForms=new Set();
+  const attached=attachedLegacyWitnesses.get(w.id);
+  if(attached)assert((data.sourceMergeGroups?.['tujia-books-2026']||[]).some(ids=>ids.includes(w.id)&&ids.includes('yubao-60824-v-2094')),w.id+' explicit cross-source group');
+  for(const notation of c.notationValues(w,'ipa')){
+   const ids=notation.attestationIds||[];
+   const bookOnly=ids.length&&ids.every(id=>monographSources.has(sourceById.get(id)));
+   for(const form of normalized(notation.text)){
+    const attachedOnly=attached&&ids.length&&ids.every(id=>attached.get(id)===form);
+    (bookOnly?bookForms:attachedOnly?attachedForms:legacyForms).add(form);
+   }
+  }
+  const reviewed=new Set(c.editorialNotesFor(w).filter(n=>n.id.startsWith('chinese-loan-')&&n.scope==='whole').flatMap(n=>n.reviewedForms.flatMap(f=>c.loanIPAReviewedForms(w,f.ipa))));
+  const forms=c.wordIPA(w).flatMap(c.loanIPAForms);
+  if(!forms.some(f=>!reviewed.has(f)))return expected;
+  assert(legacyForms.size,w.id+' expected legacy readings');
+  for(const form of legacyForms)assert(reviewed.has(form),w.id+' legacy reading lost reviewed whole-loan coverage: '+form);
+  for(const form of forms)if(!reviewed.has(form))assert((bookForms.has(form)||attachedForms.has(form))&&!legacyForms.has(form),w.id+' uncovered form must belong to explicitly added evidence: '+form);
+  assert(forms.some(f=>legacyForms.has(f)&&reviewed.has(f)),w.id+' legacy reviewed reading remains visible');
+  expandedLoanFixtures.add(w.id);
+  return 'mixed';
+ }
+ function assertLoanScope(w,expected,message){
+  assert.equal(c.modernChineseLoanInfo(w).scope,expectedBookScope(w,expected),message||w.id);
+ }
  for(const [id,zh]of Object.entries({'stedt-rn-289609':'总理','stedt-rn-288668':'总理','stedt-rn-289813':'钢笔','stedt-rn-288877':'钢笔','stedt-rn-290103':'提高','stedt-rn-289842':'工人阶级','stedt-rn-288915':'工人阶级','stedt-rn-289701':'裹脚','w2649':'爪爪','w264':'背箩'}))assert.equal(get(id).zh,zh,id);
  assert.equal(get('stedt-rn-205044').zh,'钢笔');
  for(const [id,wrong] of [['stedt-rn-289609','宰相'],['stedt-rn-288668','宰相'],['stedt-rn-205044','圈栏'],['stedt-rn-289813','圈栏'],['stedt-rn-288877','圈栏'],['stedt-rn-289842','无产阶级'],['stedt-rn-288915','无产阶级'],['stedt-rn-289701','绑腿']]){
@@ -31,7 +71,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   const w=get(splitExclusions.get(decision.id)||decision.id),notes=c.editorialNotesFor(w).filter(n=>n.id.startsWith('chinese-loan-'));
   if(decision.decision==='not-loan'||decision.decision==='unclassified'){
    assert.equal(notes.length,0,decision.id+' explicitly excluded');
-   assert.equal(c.modernChineseLoanInfo(w).scope,'',decision.id+' no inherited loan badge');
+   assertLoanScope(w,'',decision.id+' no inherited loan badge');
   }else{
    const note=notes.find(n=>n.id===decision.note.id);
    assert(note,decision.id+' reviewed loan note');
@@ -47,13 +87,13 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  assert.equal(keyi.term,'kʰo⁵⁵ji²¹');
  assert.equal(keyi.attestations.find(a=>a.id==='yubao-60824-v-0916').term,'ko55ji21');
  assert.equal(c.southernSpelling(keyi.term,'yubao-60824').accent,'kōyì');
- for(const id of ['yubao-60824-v-0200','yubao-60824-v-0473','stedt-rn-127351','yubao-60824-v-0890','yubao-60824-v-2838','yubao-60824-v-0916','yubao-60824-v-2754','w1721'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole',id);
- for(const id of ['yubao-60824-v-2124','yubao-60824-v-2773','yubao-60756-v-2773','yubao-60756-v-1974','yubao-60756-v-2618'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'component',id);
- assert.equal(c.modernChineseLoanInfo(get('stedt-rn-289703')).scope,'whole','sock is a reviewed whole-word loan');
- assert.equal(c.modernChineseLoanInfo(get('stedt-rn-289560')).scope,'whole','Tian southern ħ normalization retains the reviewed sunflower loan');
+ for(const id of ['yubao-60824-v-0200','yubao-60824-v-0473','stedt-rn-127351','yubao-60824-v-0890','yubao-60824-v-2838','yubao-60824-v-0916','yubao-60824-v-2754','w1721'])assertLoanScope(get(id),'whole',id);
+ for(const id of ['yubao-60824-v-2124','yubao-60824-v-2773','yubao-60756-v-2773','yubao-60756-v-1974','yubao-60756-v-2618'])assertLoanScope(get(id),'component',id);
+ assertLoanScope(get('stedt-rn-289703'),'whole','sock is a reviewed whole-word loan');
+ assertLoanScope(get('stedt-rn-289560'),'whole','Tian southern ħ normalization retains the reviewed sunflower loan');
  assert(c.editorialNotesFor(get('stedt-rn-289703')).some(n=>n.id==='chinese-loan-stedt-rn-289703'));
  for(const id of ['yubao-60824-v-1665','yubao-60824-v-2618','yubao-60757-v-2618','yubao-60823-v-2618','stedt-rn-430818'])assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' other lexical form');
- assert.equal(c.modernChineseLoanInfo(get('w1329')).scope,'whole','locative lī is a Chinese loan');
+ assertLoanScope(get('w1329'),'whole','locative lī is a Chinese loan');
  assert(c.editorialNotesFor(get('w1329')).some(n=>n.donor==='里'&&n.text.includes('里、里面')));
  assert(!c.editorialNotesFor(get('w2395')).some(n=>n.donor==='里'),'native inside form does not inherit lī note');
  assert.equal(vm.runInContext("UI_TRANSLATIONS['新借']",c),'Loan');
@@ -72,7 +112,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
    const w=get(id),note=c.editorialNotesFor(w).find(n=>n.id===expected.id);
    assert(note,id+' reviewed note exists');assert.equal(note.text,expected.text);
    c.noteText=note.text;assert.equal(vm.runInContext('UI_TRANSLATIONS[noteText]',c),decision.noteEn);
-   if(note.id.startsWith('chinese-loan-'))assert.equal(c.modernChineseLoanInfo(w).scope,note.scope,id+' whole/component coverage');
+   if(note.id.startsWith('chinese-loan-'))assertLoanScope(w,note.scope,id+' whole/component coverage');
   }
  }
  for(const item of batch.excludedForms)assert.equal(c.modernChineseLoanBadge(get(item.id)),'',item.id+' unrelated or undated form');
@@ -89,7 +129,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  vm.runInContext("state.q='';state.searchLanguage=''",c);
  const followup=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-followup-2026-10-23.json'),'utf8'));
  for(const {note} of followup.decisions)for(const id of note.wordIds){
-  const w=get(id);assert.equal(c.modernChineseLoanInfo(w).scope,'whole',id+' entire form is borrowed');
+  const w=get(id);assertLoanScope(w,'whole',id+' entire form is borrowed');
   assert(c.editorialNotesFor(w).some(n=>n.id===note.id&&n.text===note.text));
  }
  const raised=get('w2258');assert.equal(raised.en,'raise; improve');
@@ -102,7 +142,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   const w=get(id),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
   assert(actual,id+' reviewed coverage note exists');
   assert.equal(JSON.stringify(actual),JSON.stringify(note),id+' exact reviewed forms and syllable scope');
-  if(note.id.startsWith('chinese-loan-'))assert.equal(c.modernChineseLoanInfo(w).scope,mixedCoverage.has(id)?'mixed':note.scope,id+' complete or partial loan');
+  if(note.id.startsWith('chinese-loan-'))assertLoanScope(w,mixedCoverage.has(id)?'mixed':note.scope,id+' complete or partial loan');
   else assert.equal(c.modernChineseLoanBadge(w),'',id+' undated etymology has no modern-loan badge');
   c.coverageText=note.text;assert.equal(vm.runInContext('UI_TRANSLATIONS[coverageText]',c),noteEn,id+' bilingual note');
  }
@@ -116,12 +156,12 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  for(const [id,ipa,donor] of [['yubao-60824-v-0217','jã²¹jy³⁵','洋芋'],['yubao-60823-v-0425','tsʰa³³','茶']]){
   const w=get(id),note=c.editorialNotesFor(w).find(n=>n.id==='chinese-loan-'+id);
   assert(note,id+' missing loan annotation');assert.equal(note.donor,donor);assert.equal(note.reviewedForms[0].ipa,ipa);
-  assert.equal(c.modernChineseLoanInfo(w).scope,'whole',id+' whole-word loan');
-  assert(c.modernChineseLoanBadge(w).includes('data-loan-scope="whole"'),id+' visible loan badge');
+  assertLoanScope(w,'whole',id+' whole-word loan');
+  assert(c.modernChineseLoanBadge(w).includes('data-loan-scope="'+expectedBookScope(w,'whole')+'"'),id+' visible loan badge');
   c.newLoanNote=note.text;assert(vm.runInContext('!!UI_TRANSLATIONS[newLoanNote]',c),id+' bilingual note');
   assert.equal(sourceFields(w.attestations.find(a=>a.id===id)),surveyBefore.get(id),id+' original source changed');
   vm.runInContext("state.q='';state.searchLanguage='';state.pos='';state.dialect='';state.hideWholeLoans=true",c);
-  assert.equal(c.wordMatches(w),false,id+' whole-loan filter');
+  assert.equal(c.wordMatches(w),expectedBookScope(w,'whole')!=='whole',id+' whole-loan filter');
  }
  vm.runInContext('state.hideWholeLoans=false',c);
  const screening=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-phonotactic-review-2026-10-23.json'),'utf8'));
@@ -131,10 +171,10 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  for(const {note,noteEn} of screening.decisions){
   const w=get(note.wordIds[0]),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
   assert.equal(JSON.stringify(actual),JSON.stringify(note),note.id+' reviewed form and scope');
-  assert.equal(c.modernChineseLoanInfo(w).scope,note.scope,note.id+' visible scope');
+  assertLoanScope(w,note.scope,note.id+' visible scope');
   c.newLoanNote=actual.text;assert.equal(vm.runInContext('UI_TRANSLATIONS[newLoanNote]',c),noteEn,note.id+' English');
   vm.runInContext('state.hideWholeLoans=true',c);
-  assert.equal(c.wordMatches(w),note.scope!=='whole',note.id+' filter respects partial forms');
+  assert.equal(c.wordMatches(w),expectedBookScope(w,note.scope)!=='whole',note.id+' filter respects partial forms');
  }
  vm.runInContext('state.hideWholeLoans=false',c);
  const constraints=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-screening-constraints.json'),'utf8'));
@@ -151,7 +191,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   }
  }
  for(const id of ['stedt-rn-353352','yubao-60756-v-2277','yubao-60757-v-2277','yubao-60823-v-2277','w1449'])assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' setu family excluded');
- assert.equal(c.modernChineseLoanInfo(get('yubao-60824-v-2277')).scope,'whole','distinct Southern siti is outside setu exclusion');
+ assertLoanScope(get('yubao-60824-v-2277'),'whole','distinct Southern siti is outside setu exclusion');
  for(const id of ['yubao-60756-v-0691','yubao-60757-v-1872'])assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' other forms remain unmarked');
  for(const row of adaptation.excluded){
   assert.equal(c.modernChineseLoanBadge(get(row.id)),'',row.id+' explicit exclusion');
@@ -169,7 +209,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   const {note,noteEn}=decision,w=get(note.wordIds[0]),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
   assert.equal(JSON.stringify(actual),JSON.stringify(note),note.id+' exact lexical review');
   c.newLoanNote=actual.text;assert.equal(vm.runInContext('UI_TRANSLATIONS[newLoanNote]',c),noteEn,note.id+' bilingual note');
-  if(note.id.startsWith('chinese-loan-'))assert.equal(c.modernChineseLoanInfo(w).scope,(note.id==='chinese-loan-stedt-rn-289287-rime-review'?'whole':decision.expectedBadgeScope||note.scope),note.id+' exact variant coverage');
+  if(note.id.startsWith('chinese-loan-'))assertLoanScope(w,(note.id==='chinese-loan-stedt-rn-289287-rime-review'?'whole':decision.expectedBadgeScope||note.scope),note.id+' exact variant coverage');
   else assert(!actual.id.startsWith('chinese-loan-'),note.id+' early/undated source is separate from modern loans');
  }
  assert.equal(c.modernChineseLoanBadge(get('stedt-rn-145866')),'','native kun-kun exception remains unmarked');
@@ -187,13 +227,13 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  assert.equal(c.modernChineseLoanBadge(get('w50')),'','grammatical liao stays unmarked');
  for(const {id} of chiPeriod.retainedModern){
   assert(c.notationValues(get(id),'ye').some(v=>v.text==='cir'),id+' retained modern form is exactly cir');
-  assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole',id+' cir retains its modern-loan badge');
+  assertLoanScope(get(id),'whole',id+' cir retains its modern-loan badge');
  }
  for(const {note} of chiPeriod.decisions)for(const id of note.wordIds)if(!acceptedLater.has(id))assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' other 尺 tones are undated');
  // Check actual spelling boundaries in each regional display system. The
  // source text and IPA stay plain; only the rendered loan spans get markup.
  const laoId='han-tujia-140-179401aabf4e39';
- assert.equal(c.modernChineseLoanInfo(get(laoId)).scope,'whole');
+ assertLoanScope(get(laoId),'whole');
  const shading=[
   ['w4124','accent',['kuá'],[[]]],
   ['w4124','ye',['kuaf'],[[]]],
@@ -240,34 +280,34 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
   assert.equal(JSON.stringify(w),before,id+' source data unchanged by shading');
  }
  vm.runInContext("spellingDisplay='accent';southernDisplay='accent'",c);
- for(const id of ['w73','w337'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole',id+' lexical liao exception');
+ for(const id of ['w73','w337'])assertLoanScope(get(id),'whole',id+' lexical liao exception');
  assert(!c.editorialNotesFor(get('yubao-60757-v-1743')).find(n=>n.id==='chinese-loan-yubao-60757-v-1743').donor,'unknown stair-step character is not invented');
  for(const [id,review] of Object.entries(hotcell.parallelForms)){
   const w=get(id);assert.deepEqual(Array.from(c.wordIPA(w)),review.forms,id+' parallel IPA forms');
   assert.equal(w.attestations.find(a=>a.id===id).term,review.raw,id+' original combined source');
   assert(c.pairedNotationForms(w)?.length===2,id+' each spelling pairs with its own IPA');
  }
- for(const id of ['stedt-rn-289453','yubao-60824-v-1339'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole',id+' 二月 is fully borrowed');
+ for(const id of ['stedt-rn-289453','yubao-60824-v-1339'])assertLoanScope(get(id),'whole',id+' 二月 is fully borrowed');
  for(const id of ['w2480','yubao-60756-v-0718','stedt-rn-289871','yubao-60824-v-0718','yubao-60824-v-0719'])assert(c.editorialNotesFor(get(id)).some(n=>n.donor==='校堂'),id+' 校堂 donor');
- for(const [id,donor] of [['yubao-60756-v-0310','檩子'],['yubao-60823-v-0310','檩子'],['yubao-60756-v-1783','铃子'],['yubao-60756-v-1888','铃子']]){const w=get(id),n=c.editorialNotesFor(w).find(n=>n.id==='chinese-loan-'+id);assert(n,id);assert.equal(n.donor,donor);assert.equal(c.modernChineseLoanInfo(w).scope,'whole',id);}
+ for(const [id,donor] of [['yubao-60756-v-0310','檩子'],['yubao-60823-v-0310','檩子'],['yubao-60756-v-1783','铃子'],['yubao-60756-v-1888','铃子']]){const w=get(id),n=c.editorialNotesFor(w).find(n=>n.id==='chinese-loan-'+id);assert(n,id);assert.equal(n.donor,donor);assertLoanScope(w,'whole',id);}
  for(const decision of toneReview.decisions){
   const w=get(decision.id),n=c.editorialNotesFor(w).find(n=>n.id===decision.note.id);
   assert(n,decision.id+' missing reviewed note');assert.equal(n.donor,decision.donor);
   assert.deepEqual(JSON.parse(JSON.stringify(n.reviewedForms)),decision.note.reviewedForms);
-  assert.equal(c.modernChineseLoanInfo(w).scope,decision.id==='stedt-rn-289330'?'mixed':decision.scope,decision.id+' exact form and scope');
+  assertLoanScope(w,decision.id==='stedt-rn-289330'?'mixed':decision.scope,decision.id+' exact form and scope');
   assert(c.editorialNotesHTML(w).includes(n.text),decision.id+' rendered Chinese note');
   c.toneNote=n.text;assert(vm.runInContext('UI_TRANSLATIONS[toneNote]',c),decision.id+' English note');
  }
- for(const id of ['yubao-60756-v-2732','yubao-60823-v-2732','yubao-60824-v-2732'])assert.equal(c.modernChineseLoanInfo(get(id)).scope,'',id+' poison remains unlabelled');
+ for(const id of ['yubao-60756-v-2732','yubao-60823-v-2732','yubao-60824-v-2732'])assertLoanScope(get(id),'',id+' poison remains unlabelled');
  const qisi=get('w1797');
  assert.equal(qisi.zh,'长大');
  assert(qisi.attestations.every(a=>a.zh==='长大'));
- assert.equal(c.modernChineseLoanInfo(qisi).scope,'','qīsí has no verified 起事 donor');
+ assertLoanScope(qisi,'','qīsí has no verified 起事 donor');
  const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2995+3+3+2+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-componentReview.decisions.filter(d=>d.decision==='unclassified').length-chiPeriod.reclassifiedModernNoteIds.length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
  const componentsFollowup=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-components-followup-2026-10-23.json'),'utf8'));
  for(const {note} of componentsFollowup.decisions){
   const w=get(note.wordIds[0]),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
-  assert.equal(c.modernChineseLoanInfo(w).scope,note.scope,note.id+' precise borrowing scope');
+  assertLoanScope(w,note.scope,note.id+' precise borrowing scope');
   assert.equal(actual.donor,note.donor);
   assert.deepEqual(Array.from(actual.reviewedForms[0].span),note.reviewedForms[0].span);
  }
@@ -276,17 +316,17 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  assert.equal(c.reviewedSpelling(get('yubao-60823-v-2897'),'danxzirsox','ye'),'danxzir sox');
  for(const id of ['yubao-60823-v-2903','yubao-60757-v-2903','yubao-60824-v-2903']){
   const n=c.editorialNotesFor(get(id)).find(n=>n.id==='chinese-loan-'+id);
-  assert.equal(n.donor,'造孽');assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole');
+  assert.equal(n.donor,'造孽');assertLoanScope(get(id),'whole');
  }
  assert.equal(c.editorialNotesFor(get('yubao-60756-v-2903')).find(n=>n.id==='chinese-loan-yubao-60756-v-2903').donor,'可怜','Yangchao uses a distinct donor');
  const correctedNonLoans=['yubao-60756-v-2277','yubao-60757-v-2277','stedt-rn-289762','yubao-60824-v-0306','yubao-60824-v-1801'];
  for(const id of correctedNonLoans)assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' reviewed non-loan');
  const pigLiver=get('yubao-60823-v-0411'),liverNote=c.editorialNotesFor(pigLiver).find(n=>n.id==='chinese-loan-yubao-60823-v-0411');
- assert.equal(c.modernChineseLoanInfo(pigLiver).scope,'component');
+ assertLoanScope(pigLiver,'component');
  assert.equal(liverNote.donor,'肝');assert.deepEqual(Array.from(liverNote.reviewedForms[0].span),[2,2]);
- assert.equal(c.modernChineseLoanInfo(get('stedt-rn-288809')).scope,'whole','bow remains a loan');
- assert.equal(c.modernChineseLoanInfo(get('yubao-60824-v-0793')).scope,'whole','reviewed Luxi step form is a loan');
- assert.equal(c.modernChineseLoanInfo(get('yubao-60756-v-1897')).scope,'whole','Yangchao cigarette butt is a whole loan');
+ assertLoanScope(get('stedt-rn-288809'),'whole','bow remains a loan');
+ assertLoanScope(get('yubao-60824-v-0793'),'whole','reviewed Luxi step form is a loan');
+ assertLoanScope(get('yubao-60756-v-1897'),'whole','Yangchao cigarette butt is a whole loan');
  for(const id of ['w351','stedt-rn-288669','stedt-rn-289610']){
   const w=get(id);assert.equal(w.zh,'部长');assert.equal(w.en,'minister');
   assert((w.zhVariants||[]).every(s=>!s.includes('大臣')));
@@ -299,7 +339,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  const unspecifiedNorthernDonors=new Set(['w1329','w5728','w61','yubao-60756-v-0521','yubao-60756-v-0740','yubao-60756-v-1857','yubao-60823-v-0425',...screening.decisions.filter(d=>d.note.donorVariety==='汉语（方言待核）').flatMap(d=>d.note.wordIds)]);
  const reviewedDonorVarieties=new Map([...rimeFollowup.decisions,...rimeFollowup.corrections,...hotcell.decisions,...hotcell.corrections,...unFollowup.decisions,...tableReview.decisions.filter(d=>d.note),...componentReview.decisions.filter(d=>d.note),...toneReview.decisions].filter(d=>d.note.id.startsWith('chinese-loan-')).map(d=>[d.note.id,d.note.donorVariety]));
  reviewedDonorVarieties.set('chinese-loan-w1054','湘语或西南官话');
- assert.equal(c.modernChineseLoanInfo(get('w1054')).scope,'whole');
+ assertLoanScope(get('w1054'),'whole');
  assert.equal(c.editorialNotesFor(get('w1054')).find(n=>n.id==='chinese-loan-w1054').donor,'尽倒');
  reviewedDonorVarieties.set('chinese-loan-'+laoId,'西南官话或湘语');
  for(const n of allNotes){c.note=n.text;assert(vm.runInContext('UI_TRANSLATIONS[note]',c),'English translation missing: '+n.id);assert(n.wordIds.every(id=>get(id)),n.id+' dangling word');for(const id of n.wordIds)if(c.wordVarietyInfo(get(id)).kind!=='south')assert.equal(n.donorVariety,reviewedDonorVarieties.get(n.id)||(unspecifiedNorthernDonors.has(id)?'汉语（方言待核）':'西南官话'),id+' northern donor variety');}
@@ -309,8 +349,8 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  const xiangWhole=['stedt-rn-289482','yubao-60824-v-0259','yubao-60824-v-1792','yubao-60824-v-0052','stedt-rn-289676','stedt-rn-290190'];
  const xiangParts=['yubao-60824-v-1685','yubao-60824-v-1686','yubao-60824-v-1687','yubao-60824-v-2574','yubao-60824-v-2358','yubao-60824-v-0929','yubao-60824-v-2768','yubao-60824-v-2772','yubao-60824-v-2479'];
  for(const id of [...xiangWhole,...xiangParts,'yubao-60824-v-0860','yubao-60824-v-2208','yubao-60824-v-2454','yubao-60824-v-2486','yubao-60824-v-1560','yubao-60824-v-1688'])assert(c.editorialNotesFor(get(id)).some(n=>n.donorVariety==='湘语'),id+' accepted Xiang donor');
- for(const id of xiangWhole)assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole',id+' whole Xiang loan');
- for(const id of xiangParts)assert.equal(c.modernChineseLoanInfo(get(id)).scope,'component',id+' mixed compound');
+ for(const id of xiangWhole)assertLoanScope(get(id),'whole',id+' whole Xiang loan');
+ for(const id of xiangParts)assertLoanScope(get(id),'component',id+' mixed compound');
  for(const [id,span] of [['yubao-60824-v-2772',[3,3]],['yubao-60824-v-2479',[2,3]],['yubao-60824-v-0929',[1,3]]])assert.deepEqual(Array.from(c.editorialNotesFor(get(id)).find(n=>n.id==='chinese-loan-'+id).reviewedForms[0].span),span,id+' loan syllables');
  for(const id of ['yubao-60824-v-2866','stedt-rn-289804','stedt-rn-289969','yubao-60824-v-2487','yubao-60824-v-2976'])assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' unrelated form or gloss');
  for(const id of ['stedt-rn-290103','yubao-60824-v-1748'])assert(c.editorialNotesFor(get(id)).some(n=>n.donorVariety==='湘语或西南官话'),id+' qualified donor');
@@ -332,14 +372,14 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  }
  for(const n of allNotes){assert(['whole','component'].includes(n.scope),n.id);assert(n.reviewedForms?.length,n.id+' missing exact forms');}
  for(const id of ['yubao-60756-v-0727','yubao-60756-v-0687','yubao-60756-v-0565','yubao-60756-v-0544','stedt-rn-289609','w2649','w264','w201']){
-  assert.equal(c.modernChineseLoanInfo(get(id)).scope,'whole',id);
-  assert(c.modernChineseLoanBadge(get(id)).includes('>新借</span>'));
+  assertLoanScope(get(id),'whole',id);
+  assert(c.modernChineseLoanBadge(get(id)).includes('>'+(expectedBookScope(get(id),'whole')==='whole'?'新借':'含新借词形')+'</span>'));
  }
  for(const id of ['w375','yubao-60756-v-0747','yubao-60823-v-0747','yubao-60824-v-0747']){
-  assert.equal(c.modernChineseLoanInfo(get(id)).scope,'component',id);
+  assertLoanScope(get(id),'component',id);
   assert(c.modernChineseLoanBadge(get(id)).includes('>半借</span>'));
  }
- assert.equal(c.modernChineseLoanInfo(get('stedt-rn-288498')).scope,'whole','reviewed time loan is separate');
+ assertLoanScope(get('stedt-rn-288498'),'whole','reviewed time loan is separate');
  for(const id of ['w112','w195','w124','w125','w2079','w42','w473','w50','w576','w2190','w639'])assert.equal(c.modernChineseLoanBadge(get(id)),'',id+' excluded or unreviewed');
  // A full loan in one variant must never hide an unreviewed or native variant.
  const synthetic=(ipa,scope='whole')=>({id:'loan-fixture',notations:{ipa:[{text:ipa}]},editorialNotes:[{id:'chinese-loan-fixture',scope,reviewedForms:[{ipa:'ma³³tɕaŋ³³',span:[1,2]}]}]});
@@ -349,20 +389,20 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  assert.equal(c.modernChineseLoanInfo(synthetic('ma³³tɕaŋ³³','component')).scope,'component');
  vm.runInContext("state={...DEFAULT_STATE,view:'words',hideWholeLoans:true}",c);
  for(const id of [...correctedNonLoans,'yubao-60823-v-0411'])assert.equal(c.wordMatches(get(id)),true,id+' survives hiding whole loans');
- assert.equal(c.wordMatches(get('stedt-rn-288809')),false,'confirmed whole loan is hidden');
- assert.equal(c.wordMatches(get('yubao-60824-v-0793')),false,'Luxi step is hidden with whole loans');
- assert.equal(c.wordMatches(get('yubao-60756-v-1897')),false,'Yangchao cigarette butt is hidden with whole loans');
- for(const {note} of componentsFollowup.decisions)assert.equal(c.wordMatches(get(note.wordIds[0])),note.scope!=='whole',note.id+' partial loans survive filtering');
- assert.equal(c.wordMatches(get('yubao-60756-v-0727')),false);
+ assert.equal(c.wordMatches(get('stedt-rn-288809')),expectedBookScope(get('stedt-rn-288809'),'whole')!=='whole','confirmed whole loan is hidden');
+ assert.equal(c.wordMatches(get('yubao-60824-v-0793')),expectedBookScope(get('yubao-60824-v-0793'),'whole')!=='whole','Luxi step is hidden with whole loans');
+ assert.equal(c.wordMatches(get('yubao-60756-v-1897')),expectedBookScope(get('yubao-60756-v-1897'),'whole')!=='whole','Yangchao cigarette butt is hidden with whole loans');
+ for(const {note} of componentsFollowup.decisions)assert.equal(c.wordMatches(get(note.wordIds[0])),expectedBookScope(get(note.wordIds[0]),note.scope)!=='whole',note.id+' partial loans survive filtering');
+ assert.equal(c.wordMatches(get('yubao-60756-v-0727')),expectedBookScope(get('yubao-60756-v-0727'),'whole')!=='whole');
  assert.equal(c.wordMatches(get('yubao-60756-v-0747')),true);
  assert.equal(c.wordMatches(get('stedt-rn-288498--form-2')),true);
  assert.equal(c.wordMatches(get('w576')),true);
  assert.equal(c.wordMatches(get('stedt-rn-289737')),true,'undated co remains visible');
- assert.equal(c.wordMatches(get('yubao-60824-v-1887')),false,'modern ce axle is hidden');
+ assert.equal(c.wordMatches(get('yubao-60824-v-1887')),expectedBookScope(get('yubao-60824-v-1887'),'whole')!=='whole','modern ce axle is hidden');
  assert.equal(c.wordMatches(get('stedt-rn-289522')),true,'dragonfly half-loan remains visible');
- for(const {note} of followup.decisions)for(const id of note.wordIds)assert.equal(c.wordMatches(get(id)),false,id+' whole-loan filter includes reanalysed phrases');
- for(const {note} of coverage.decisions)for(const id of note.wordIds)assert.equal(c.wordMatches(get(id)),!note.id.startsWith('chinese-loan-')||(mixedCoverage.has(id)||note.scope!=='whole'),id+' coverage-pass loan filter');
- for(const id of xiangWhole)assert.equal(c.wordMatches(get(id)),false,id+' whole-loan filter');
+ for(const {note} of followup.decisions)for(const id of note.wordIds)assert.equal(c.wordMatches(get(id)),expectedBookScope(get(id),'whole')!=='whole',id+' whole-loan filter includes reanalysed phrases');
+ for(const {note} of coverage.decisions)for(const id of note.wordIds)assert.equal(c.wordMatches(get(id)),!note.id.startsWith('chinese-loan-')||(mixedCoverage.has(id)||expectedBookScope(get(id),note.scope)!=='whole'),id+' coverage-pass loan filter');
+ for(const id of xiangWhole)assert.equal(c.wordMatches(get(id)),expectedBookScope(get(id),'whole')!=='whole',id+' whole-loan filter');
  for(const id of xiangParts)assert.equal(c.wordMatches(get(id)),true,id+' mixed compound remains visible');
  c.loanPosFixture=get('yubao-60756-v-0747');
  vm.runInContext("state.pos=WordClasses.ids(loanPosFixture)[0]||''",c);
@@ -371,6 +411,21 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  vm.runInContext("state.pos=''",c);
  const restored=c.parseViewHash(c.viewHash()).state;assert.equal(restored.hideWholeLoans,true);
  assert.equal(c.parseViewHash('#words?hideWholeLoans=false').state.hideWholeLoans,false);
+ if((data.sourceMergeGroups||{})['tujia-books-2026']?.length){
+  for(const [id,sourceId,oldIPA,newIPA] of [
+   ['yubao-60824-v-0473','zhang-jun-2006-s-0942','tɕiã³³po³³','tɕiæ̃³³po³³'],
+   ['yubao-60824-v-0916','zhang-jun-2006-s-2046','kʰo⁵⁵ji²¹','kʰo⁵³i³³'],
+   ['stedt-rn-288541','nanbu-xiang-n-0259','ma⁵⁵','ma⁵³']
+  ]){
+   const w=get(id);
+   assert(w.attestations.some(a=>a.id===sourceId),id+' new source witness');
+   assert(c.wordIPA(w).includes(oldIPA)&&c.wordIPA(w).includes(newIPA),id+' old and new forms remain');
+   assert.equal(expectedBookScope(w,'whole'),'mixed',id+' new form not reviewed as a whole loan');
+   assert.equal(c.modernChineseLoanInfo(w).scope,'mixed',id+' mixed badge');
+   assert(c.wordMatches(w),id+' unreviewed form stays visible with whole loans hidden');
+  }
+  console.log('Previously whole-loan fixtures with new unreviewed variants:',expandedLoanFixtures.size);
+ }
  const counts={};for(const w of data.words){const scope=c.modernChineseLoanInfo(w).scope||'unmarked';counts[scope]=(counts[scope]||0)+1;}
  console.log('Loan badge coverage:',counts);
  console.log('PASS: reviewed glosses, source preservation, '+allNotes.length+' bilingual notes, loan badges, whole/component/variant filtering, URL state and export metadata');
