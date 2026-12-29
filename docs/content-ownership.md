@@ -108,3 +108,20 @@ python3 keyboard/qa/test_content_delta.py
 ```
 
 见[发布和回退](offline-data-updates.md)及[跨仓兼容检查](translation-skill-contract.md)。
+
+## 北部跨来源词形归并
+
+已核对的北部跨来源归并以 [northern-variant-merges.tsv](../research/northern-variant-merges.tsv)
+为审定表，逐对列明保留词条及两条来源记录的原始记音、释义和规则叶式拼写。使用词条级
+归并不修改原始见证，也不将同音异义词或单纯同源而不同词形的记录自动归并。
+多义词不能作为不同调查义项之间的自动归并桥梁。阳朝原始记音中 ai、ao 的单化不作为归并依据；
+同样暂不归并 iao 对 au 的记录。已核对的不归并词对另见
+[northern-variant-exclusions.tsv](../research/northern-variant-exclusions.tsv)。新归并采用已有的
+`sourceMergeGroups` 构建期机制；来源记录 ID 与旧词条 URL 均由原有别名机制保留。
+
+```sh
+python3 scripts/apply-northern-variant-merges.py
+python3 scripts/apply-northern-variant-merges.py --check
+make data
+python3 scripts/test-northern-variant-merges.py build/data
+```

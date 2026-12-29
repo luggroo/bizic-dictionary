@@ -163,11 +163,18 @@ function resolve(id, aliases, report = true) {
     check(old !== target && words.has(resolve(old, data.wordAliases)), 'output alias has a live target: ' + old);
   }
 
+  const northernReviewHeads = new Set((data.sourceMergeGroups?.['reviewed-northern-variants-2026-12-29'] || [])
+    .map(ids => resolve(ids[0], data.wordAliases)));
+  const varietyTag = {longshan: '龙山', yangchao: '保靖阳朝', wanmipo: '保靖碗米坡'};
   for (const review of spellingVariantReviews) {
     const target = get(review.ids[0]);
     check(!!target, review.id + ' spelling family has a live target');
     if (!target) continue;
-    check(ctx.wordVarietyInfo(target).kind === review.variety, review.id + ' keeps its survey variety');
+    // A later explicitly reviewed cross-source group may have a different
+    // primary head, but must still retain the entire original dialect scope.
+    const keepsVariety = ctx.wordVarietyInfo(target).kind === review.variety ||
+      (northernReviewHeads.has(target.id) && ctx.dialectTags(target).has(varietyTag[review.variety]));
+    check(keepsVariety, review.id + ' keeps its survey variety');
     const sources = new Map((target.attestations || []).map(value => [value.id, value]));
     for (const id of review.ids) {
       check(get(id)?.id === target.id, review.id + ' member ' + id + ' joins the reviewed same-sense family');

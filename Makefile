@@ -43,6 +43,8 @@ default-ipa:
 	python3 -X utf8 keyboard/rime/package.py build/rime
 
 check-sync: data offline
+	python3 scripts/apply-northern-variant-merges.py --check
+	python3 scripts/test-northern-variant-merges.py build/data
 	python3 scripts/build-default-ipa.py
 	python3 scripts/test-default-ipa.py
 	python3 -X utf8 keyboard/rime/package.py build/rime
