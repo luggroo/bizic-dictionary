@@ -18941,5 +18941,485 @@
   ],
   "supersededNoteIds": [
     "loan-etymology-stedt-rn-454698"
-  ]
+  ],
+  "northernVariantReview": {
+    "date": "2026-12-29",
+    "decisions": [
+      {
+        "noteId": "chinese-loan-w1925",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-w1925",
+          "wordIds": [
+            "w1925"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「认」。",
+          "donor": "认",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "zɜŋ²⁴",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "zen³⁵",
+            "span": [
+              1,
+              1
+            ]
+          },
+          {
+            "ipa": "zẽ³⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-0959",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-0959",
+          "wordIds": [
+            "yubao-60823-v-0959"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「尖」。",
+          "donor": "尖",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "tɕiã⁵⁵",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "tɕaŋ⁵⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-1040",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-1040",
+          "wordIds": [
+            "yubao-60823-v-1040"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「香」。",
+          "donor": "香",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "ɕiã⁵⁵",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "ɕaŋ⁵⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-2610",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-2610",
+          "wordIds": [
+            "yubao-60823-v-2610"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「焖」。",
+          "donor": "焖",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "mɤ̃¹³",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "meŋ³⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-2951",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-2951",
+          "wordIds": [
+            "yubao-60823-v-2951"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「钱」。",
+          "donor": "钱",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "tɕʰiã⁵⁵",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "tɕʰaŋ⁵⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-0421",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-0421",
+          "wordIds": [
+            "yubao-60823-v-0421"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「草烟」。",
+          "donor": "草烟",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "tsʰau⁵⁵ʑiã³³",
+              "span": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "tsʰau⁵⁵ʑaŋ³³",
+            "span": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-1563",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-1563",
+          "wordIds": [
+            "yubao-60823-v-1563"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「野牛」。",
+          "donor": "野牛",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "ʑie⁵⁵niɤu⁵⁵",
+              "span": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reviewBatch": "complete-components-4"
+        },
+        "addedForms": [
+          {
+            "ipa": "ʑe⁵⁵ȵu⁵⁵",
+            "span": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-2023",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-2023",
+          "wordIds": [
+            "yubao-60823-v-2023"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「粑粑」。",
+          "donor": "粑粑",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "pa⁵⁵pa³³",
+              "span": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reviewBatch": "coverage-pass-2026-10-23"
+        },
+        "addedForms": [
+          {
+            "ipa": "pa⁵³pa³³",
+            "span": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-1900",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-1900",
+          "wordIds": [
+            "yubao-60823-v-1900"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「烟斗」。",
+          "donor": "烟斗",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "ʑiã⁵⁵tʰu⁵⁵",
+              "span": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reviewBatch": "coverage-pass-2026-10-23"
+        },
+        "addedForms": [
+          {
+            "ipa": "ʑaŋ⁵⁵tʰu⁵⁵",
+            "span": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-1421",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-1421",
+          "wordIds": [
+            "yubao-60823-v-1421"
+          ],
+          "kind": "借词来源",
+          "text": "可能借自西南官话「菠萝」。",
+          "donor": "菠萝",
+          "donorVariety": "西南官话",
+          "scope": "whole",
+          "reviewedForms": [
+            {
+              "ipa": "po⁵⁵lo³³",
+              "span": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reviewBatch": "coverage-pass-2026-10-23"
+        },
+        "addedForms": [
+          {
+            "ipa": "pɔ⁵⁵lɔ³³",
+            "span": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-stedt-rn-422145",
+        "decision": "withdraw-modern-loan",
+        "previousNote": {
+          "id": "chinese-loan-stedt-rn-422145",
+          "wordIds": [
+            "stedt-rn-422145"
+          ],
+          "kind": "借词来源",
+          "donor": "劈",
+          "donorVariety": "汉语",
+          "scope": "whole",
+          "text": "借自汉语「劈」。",
+          "reviewedForms": [
+            {
+              "ipa": "pʰi²¹",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "north-loan-review-2026-11-17"
+        },
+        "reason": "Borrowing period is uncertain; do not mark either variant as a modern loan. No claim of inherited origin."
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-2563",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-2563",
+          "wordIds": [
+            "yubao-60823-v-2563"
+          ],
+          "kind": "借词来源",
+          "donor": "加",
+          "donorVariety": "汉语",
+          "scope": "whole",
+          "text": "借自汉语「加」。",
+          "reviewedForms": [
+            {
+              "ipa": "tɕia⁵⁵",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "north-loan-review-2026-11-17"
+        },
+        "addedForms": [
+          {
+            "ipa": "tɕa⁵⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60756-v-2498",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60756-v-2498",
+          "wordIds": [
+            "yubao-60756-v-2498"
+          ],
+          "kind": "借词来源",
+          "donor": "午",
+          "donorVariety": "汉语",
+          "scope": "whole",
+          "text": "借自汉语「午」。",
+          "reviewedForms": [
+            {
+              "ipa": "u⁵³",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "north-loan-review-2026-11-17"
+        },
+        "addedForms": [
+          {
+            "ipa": "wu⁵⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "noteId": "chinese-loan-yubao-60823-v-0978",
+        "decision": "extend-reviewed-forms",
+        "previousNote": {
+          "id": "chinese-loan-yubao-60823-v-0978",
+          "wordIds": [
+            "yubao-60823-v-0978"
+          ],
+          "kind": "借词来源",
+          "donor": "直",
+          "donorVariety": "汉语",
+          "scope": "whole",
+          "text": "借自汉语「直」。",
+          "reviewedForms": [
+            {
+              "ipa": "tsɿ¹³",
+              "span": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reviewBatch": "north-loan-review-2026-11-17"
+        },
+        "addedForms": [
+          {
+            "ipa": "tsi³⁵",
+            "span": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
