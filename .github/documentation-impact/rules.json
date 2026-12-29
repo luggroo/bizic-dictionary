@@ -37,6 +37,9 @@
         "site/word-merge*",
         "site/editorial-notes.js",
         "scripts/apply-gloss*",
+        "scripts/apply-northern-variant-merges.py",
+        "research/northern-variant-merges.tsv",
+        "research/northern-variant-exclusions.tsv",
         "scripts/*lexical*"
       ],
       "docs": [
@@ -359,6 +362,9 @@
         "scripts/import-*",
         "scripts/normalize-han*",
         "scripts/apply-gloss*",
+        "scripts/apply-northern-variant-merges.py",
+        "research/northern-variant-merges.tsv",
+        "research/northern-variant-exclusions.tsv",
         "scripts/word-search*",
         "site/homophone*",
         "site/*pronunciations*",
