@@ -6729,6 +6729,20 @@ EDITORIAL_NOTES.push(...[
      1,
      1
     ]
+   },
+   {
+    "ipa": "zen³⁵",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "zẽ³⁵",
+    "span": [
+     1,
+     1
+    ]
    }
   ],
   "reviewBatch": "complete-components-4"
@@ -28940,6 +28954,13 @@ EDITORIAL_NOTES.push(...[
      1,
      1
     ]
+   },
+   {
+    "ipa": "tɕaŋ⁵⁵",
+    "span": [
+     1,
+     1
+    ]
    }
   ],
   "reviewBatch": "complete-components-4"
@@ -29062,6 +29083,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "ɕiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "ɕaŋ⁵⁵",
     "span": [
      1,
      1
@@ -31481,6 +31509,13 @@ EDITORIAL_NOTES.push(...[
      1,
      1
     ]
+   },
+   {
+    "ipa": "meŋ³⁵",
+    "span": [
+     1,
+     1
+    ]
    }
   ],
   "reviewBatch": "complete-components-4"
@@ -32296,6 +32331,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "tɕʰiã⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "tɕʰaŋ⁵⁵",
     "span": [
      1,
      1
@@ -44921,6 +44963,13 @@ EDITORIAL_NOTES.push(...[
      1,
      2
     ]
+   },
+   {
+    "ipa": "tsʰau⁵⁵ʑaŋ³³",
+    "span": [
+     1,
+     2
+    ]
    }
   ],
   "reviewBatch": "complete-components-4"
@@ -45190,6 +45239,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "ʑie⁵⁵niɤu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
+   },
+   {
+    "ipa": "ʑe⁵⁵ȵu⁵⁵",
     "span": [
      1,
      2
@@ -54471,6 +54527,13 @@ EDITORIAL_NOTES.push(...[
      1,
      2
     ]
+   },
+   {
+    "ipa": "pa⁵³pa³³",
+    "span": [
+     1,
+     2
+    ]
    }
   ],
   "reviewBatch": "coverage-pass-2026-10-23"
@@ -58112,6 +58175,13 @@ EDITORIAL_NOTES.push(...[
      1,
      2
     ]
+   },
+   {
+    "ipa": "ʑaŋ⁵⁵tʰu⁵⁵",
+    "span": [
+     1,
+     2
+    ]
    }
   ],
   "reviewBatch": "coverage-pass-2026-10-23"
@@ -58402,6 +58472,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "po⁵⁵lo³³",
+    "span": [
+     1,
+     2
+    ]
+   },
+   {
+    "ipa": "pɔ⁵⁵lɔ³³",
     "span": [
      1,
      2
@@ -63618,27 +63695,6 @@ EDITORIAL_NOTES.push(...[
   "reviewBatch": "north-loan-review-2026-11-17"
  },
  {
-  "id": "chinese-loan-stedt-rn-422145",
-  "wordIds": [
-   "stedt-rn-422145"
-  ],
-  "kind": "借词来源",
-  "donor": "劈",
-  "donorVariety": "汉语",
-  "scope": "whole",
-  "text": "借自汉语「劈」。",
-  "reviewedForms": [
-   {
-    "ipa": "pʰi²¹",
-    "span": [
-     1,
-     1
-    ]
-   }
-  ],
-  "reviewBatch": "north-loan-review-2026-11-17"
- },
- {
   "id": "chinese-loan-w760",
   "wordIds": [
    "w760"
@@ -63672,6 +63728,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "tɕia⁵⁵",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "tɕa⁵⁵",
     "span": [
      1,
      1
@@ -63777,6 +63840,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "u⁵³",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "wu⁵⁵",
     "span": [
      1,
      1
@@ -67221,6 +67291,13 @@ EDITORIAL_NOTES.push(...[
   "reviewedForms": [
    {
     "ipa": "tsɿ¹³",
+    "span": [
+     1,
+     1
+    ]
+   },
+   {
+    "ipa": "tsi³⁵",
     "span": [
      1,
      1
