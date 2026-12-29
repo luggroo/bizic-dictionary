@@ -324,7 +324,7 @@ const dictionary=fs.existsSync(path.join(root,'dictionary.json'))?JSON.parse(fs.
  assert.equal(qisi.zh,'长大');
  assert(qisi.attestations.every(a=>a.zh==='长大'));
  assertLoanScope(qisi,'','qīsí has no verified 起事 donor');
- const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2995+3+3+2+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-componentReview.decisions.filter(d=>d.decision==='unclassified').length-chiPeriod.reclassifiedModernNoteIds.length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
+ const allNotes=vm.runInContext("EDITORIAL_NOTES.filter(n=>n.id.startsWith('chinese-loan-'))",c);assert.equal(allNotes.length,2995+3+3+2+toneReview.summary.newNotes+tableReview.summary.newNotes+componentReview.summary.newNotes-componentReview.decisions.filter(d=>d.decision==='unclassified').length-chiPeriod.reclassifiedModernNoteIds.length-[...northernReview.values()].filter(d=>d.decision==='withdraw-modern-loan').length+[...rimeFollowup.decisions,...hotcell.decisions,...unFollowup.decisions.filter(d=>d.action==='add-loan-note')].filter(d=>d.note.id.startsWith('chinese-loan-')).length);
  const componentsFollowup=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/loan-components-followup-2026-10-23.json'),'utf8'));
  for(const {note} of componentsFollowup.decisions){
   const w=get(note.wordIds[0]),actual=c.editorialNotesFor(w).find(n=>n.id===note.id);
