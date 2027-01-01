@@ -1,0 +1,56 @@
+name: Resume and verify individual Android 0.5.0 mirror assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/resume-mirror-android-050.yml']
+permissions:
+  contents: read
+concurrency:
+  group: gitee-apk-release
+  cancel-in-progress: false
+jobs:
+  apks:
+    if: >-
+      github.repository == 'luggroo/bizic-dictionary' && github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      contains(github.event.head_commit.message, 'from luggroo/release/resume-mirror-android-050')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    environment: android-release
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        asset:
+          - bizic-cipu-0.5.0-academy-typing-online.apk
+          - bizic-cipu-0.5.0-keyboard-typing-online.apk
+          - bizic-cipu-0.5.0-keyboard-typing.apk
+          - bizic-cipu-0.5.0-keyboard-handwriting-online.apk
+          - bizic-cipu-0.5.0-academy-typing.apk
+          - bizic-cipu-0.5.0-academy-handwriting-online.apk
+          - bizic-cipu-0.5.0-keyboard-handwriting.apk
+          - bizic-cipu-0.5.0-academy-handwriting.apk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboard/tools
+      - name: Download exact signed APK and verify Gitee upload
+        env:
+          ASSET: ${{ matrix.asset }}
+          GITEE_RELEASE_TOKEN: ${{ secrets.GITEE_RELEASE_TOKEN }}
+        run: /usr/bin/python3 keyboard/tools/resume-apk-mirror-050.py "$ASSET"
+  checksum:
+    needs: apks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: android-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboard/tools
+      - name: Publish the matching checksums only after all eight APKs verify
+        env:
+          GITEE_RELEASE_TOKEN: ${{ secrets.GITEE_RELEASE_TOKEN }}
+        run: /usr/bin/python3 keyboard/tools/resume-apk-mirror-050.py SHA256SUMS
