@@ -1,0 +1,45 @@
+name: Mirror the verified Android 0.5.0 release from Bizic Apps
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mirror-android-050.yml']
+permissions:
+  contents: read
+concurrency:
+  group: gitee-apk-release
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: >-
+      github.repository == 'luggroo/bizic-dictionary' && github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      contains(github.event.head_commit.message, 'from luggroo/release/mirror-android-050')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    environment: android-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: keyboard/tools
+      - name: Verify published Android 0.5.0 files against the exact Bizic Apps release
+        run: |
+          set -euo pipefail
+          mkdir packages
+          base=https://github.com/luggroo/bizic-apps/releases/download/v0.5.0
+          curl -fsSL --retry 4 --retry-all-errors "$base/SHA256SUMS" -o packages/SHA256SUMS
+          echo "25cc64d86df2a22b034153eed555a1f47df0742e827aab2e7880207bd3c127e8  packages/SHA256SUMS" | sha256sum --check --strict
+          cd packages
+          grep -E '  bizic-cipu-0\.5\.0-(keyboard|academy)-(typing|handwriting)(-online)?\.apk$' SHA256SUMS > apks.txt
+          test "$(wc -l < apks.txt)" = 8
+          while read -r hash name; do
+            curl -fsSL --retry 4 --retry-all-errors "$base/$name" -o "$name"
+          done < apks.txt
+          sha256sum --check --strict apks.txt
+          cd ..
+          # The legacy helper's release description uses the old repository.
+          sed -i 's@https://github.com/luggroo/bizic-keyboard/releases/tag/@https://github.com/luggroo/bizic-apps/releases/tag/@' keyboard/tools/mirror-apk-release.py
+      - name: Mirror and verify all public downloads on Gitee
+        env:
+          GITEE_RELEASE_TOKEN: ${{ secrets.GITEE_RELEASE_TOKEN }}
+        run: /usr/bin/python3 keyboard/tools/mirror-apk-release.py v0.5.0 packages
