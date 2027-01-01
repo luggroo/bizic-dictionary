@@ -2,11 +2,11 @@
   "inputs": [
     {
       "repository": "bizic-apps",
-      "commit": "025299efc2a115976682e948c7fd274feee1f0fc",
+      "commit": "5da2aea2c4b97c647548ecd683402c5711923aea",
       "files": {
         ".cache/grammar/grammar/brassett/grammar.json.in": [
           "grammar/brassett/grammar.json.in",
-          "7a36b481af93972b4a606234dea8ca283d0679024eaba9359184ffc80fa8d631"
+          "9b00d17b48de3eb760f42f5e33bc1e232378697cde3009a279f54b04f61729c0"
         ],
         ".cache/grammar/grammar/grammar-evidence.js.in": [
           "grammar/grammar-evidence.js.in",
@@ -14,15 +14,15 @@
         ],
         ".cache/grammar/grammar/grammar-reviewed-i18n.js.in": [
           "grammar/grammar-reviewed-i18n.js.in",
-          "0ffac9b8dee77488f3c47612e61702ec9d0dd4bab6b42441b97b3afde692d886"
+          "c2ca58d647add1b9df5271732d03ae482b3ce6a4d0709f1d9f86c0e88213d894"
         ],
         ".cache/grammar/grammar/grammar-xiaren-data.js.in": [
           "grammar/grammar-xiaren-data.js.in",
-          "397cfb4c5efd51db6a4806d72229ccefd999a548b6b0435979e3ab7d99bfee46"
+          "baa125de2436211d34b14fdcf6f66cec3ed1f22ea0327082bb1934061261681b"
         ],
         ".cache/grammar/grammar/reference-grammar.md": [
           "grammar/reference-grammar.md",
-          "e8474f72ea1e8cbb23ff6a0090b73cc870d14f68ed56e9585543b70a55cec574"
+          "c5ea25a1a99be97aee29f1c90cc26d4bc4029878a6dd7b45968a161be3ef731d"
         ],
         "offline/NotoSerifTibetan-OFL.txt": [
           "offline/NotoSerifTibetan-OFL.txt",
@@ -30,15 +30,15 @@
         ],
         "offline/academy.css": [
           "offline/academy.css",
-          "955eb7e93bfa2d2b8a9edfebf9c6b477c7f709ec959566e40ade0ec68071eed8"
+          "1f9a4f02e07c3ae09d79ebe00ae1dc7c6df81bc0c07b21090f7f5ece6cf13560"
         ],
         "offline/academy.js": [
           "offline/academy.js",
-          "cf60721fd40d0eb9d35a2be54bf3fed04ac0553cbe9416d02071a8337b521c1b"
+          "fba86c51509f4660b752e2a3b5468e17ba16381b60a88f67ed917f9f67571e45"
         ],
         "offline/home-controls.css": [
           "offline/home-controls.css",
-          "f2c5f6861386ed50f5b2a9f1ede36baa9347b8b587f390555f85143fcc12d9a8"
+          "94d7bdfb19d16b8922e61669ba9210e206cae4d5d95ccf0d6ee0fc5b57275b76"
         ],
         "offline/home-controls.html": [
           "offline/home-controls.html",
@@ -58,7 +58,7 @@
         ],
         "offline/settings.html": [
           "offline/settings.html",
-          "8048ef258d6e85439de50b3f6b1125249c4bd961cd3df78c3f1e5469f4ed1477"
+          "1e5f33a98bb115fc5c44e012fb910b512a464a613eef911c54c525b0c61aaa6b"
         ],
         "offline/tujia-keyboard-dark.svg": [
           "offline/tujia-keyboard-dark.svg",
@@ -70,7 +70,7 @@
         ],
         "site/brassett-grammar.js": [
           "site/brassett-grammar.js",
-          "5668bffad0d7a0263b94ae90338ff3ea3327c0268ea76d6455fe6a87d3a98a23"
+          "c3a1c01d6fbe7dd3c52d9868dae421eeb3c537e44294d70fd9f6133c73a7f816"
         ],
         "site/grammar-data.js": [
           "site/grammar-data.js",
@@ -94,11 +94,11 @@
         ],
         "site/grammar-reviewed.css": [
           "site/grammar-reviewed.css",
-          "b77d30b3194a9f3a3cd4245cc27c65d099610cd1a7f9853d3989159da3d89f28"
+          "c69924170cc803cf4e98f79a765a0065847e9286ec2fa2fa06daae535db9166c"
         ],
         "site/grammar-reviewed.js": [
           "site/grammar-reviewed.js",
-          "4b735019335b8e98cab060eefcc8037f985bd46b78d28dffa7a5cd36cbb9d4cf"
+          "4cd0976068609953f7423cd6dbf4d6284c64e649d199071fee94c07aaeb42ee1"
         ],
         "site/translation-gloss.js": [
           "site/translation-gloss.js",
@@ -106,7 +106,7 @@
         ],
         "site/translation-guide.css": [
           "site/translation-guide.css",
-          "f2eacdb32fa18d57e677485f1715b1627fc43061aed10a83e28e73b6212597d3"
+          "0472bfb6590936f518145e4da3704085e88c166e49adcdcd97f1aed1019dbec7"
         ],
         "site/translation-guide.js": [
           "site/translation-guide.js",
@@ -233,17 +233,17 @@
     "docs/reference-grammar.md": [
       ".cache/grammar/grammar/reference-grammar.md",
       "data/grammar-only/reference.jsonl",
-      "550ceb9b761dfce68a7070e5c8c6fe44a88fe07fb3d13a80e49490e496b1dd5e"
+      "f8f1509bd5ba819cff9d645a455867996d6ea558be25823e8abd94f40324d34b"
     ],
     "site/brassett/grammar.json": [
       ".cache/grammar/grammar/brassett/grammar.json.in",
       "data/grammar-only/grammar.jsonl",
-      "66d157d44630d47ee1f96887f475d24a5dd8aa2c23e2eb7c7ac1f8a3ddd086dc"
+      "fc05750e372aebae04eaf1c365afd1f0ba9e00d12a7e3fd70080e4a694dc5b1a"
     ],
     "site/grammar-xiaren-data.js": [
       ".cache/grammar/grammar/grammar-xiaren-data.js.in",
       "data/grammar-only/xiaren-data.jsonl",
-      "ded6e7b97116c81e49240afcc5e6c5a3ed23b90d8544bd8d217894d27438885d"
+      "f3ce0f7df92764ccde4e1194f9e934273e2d9d78fded8405068777b0157d33f0"
     ],
     "site/grammar-evidence.js": [
       ".cache/grammar/grammar/grammar-evidence.js.in",
@@ -253,7 +253,7 @@
     "site/grammar-reviewed-i18n.js": [
       ".cache/grammar/grammar/grammar-reviewed-i18n.js.in",
       "data/grammar-only/reviewed-i18n.jsonl",
-      "8fa49c82f6d27acd4e84ba32e3c4cd3f1294a0e4cafd02d338075befa05fadca"
+      "26ffb5759cd95ef892727440d9eefbdc8ab1561e51750cb49e1076bcc4150c84"
     ]
   },
   "pdfJson": {
