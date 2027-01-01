@@ -1,12 +1,13 @@
 """Copy immutable signed APKs to a versioned public Gitee release."""
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
+import zipfile
 
 import requests
 
@@ -14,6 +15,7 @@ from apk_release_names import apk_names
 
 REPO = 'luggroo/bizic-dictionary'
 API = f'https://gitee.com/api/v5/repos/{REPO}'
+MAX_ATTACHMENT_BYTES = 100_000_000
 
 
 def publish(tag, folder):
@@ -27,8 +29,36 @@ def publish(tag, folder):
         with (folder / name).open('rb') as f:
             if hashlib.file_digest(f, 'sha256').hexdigest() != entries.get(name):
                 raise ValueError(f'Invalid local APK: {name}')
-    # The upstream list also covers the demo ZIP, which this APK mirror omits.
-    sums.write_text(''.join(f'{entries[n]}  {names[n]}\n' for n in sorted(names)))
+    # Gitee caps release attachments at 100 MB. Keep the signed APK intact
+    # inside a deterministic ZIP if it exceeds the limit.
+    upload_names = {}
+    for name, public_name in names.items():
+        path = folder / name
+        if path.stat().st_size > MAX_ATTACHMENT_BYTES:
+            archive = folder / (name + '.zip')
+            info = zipfile.ZipInfo(public_name)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            # Use a fixed timestamp so interrupted mirrors can be retried.
+            with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED,
+                                 compresslevel=9) as zf:
+                with path.open('rb') as source, zf.open(info, 'w') as out:
+                    shutil.copyfileobj(source, out, length=1024 * 1024)
+            if archive.stat().st_size > MAX_ATTACHMENT_BYTES:
+                raise ValueError(f'Compressed APK still exceeds Gitee limit: {name}')
+            with zipfile.ZipFile(archive) as zf, zf.open(public_name) as f:
+                if hashlib.file_digest(f, 'sha256').hexdigest() != entries[name]:
+                    raise ValueError(f'Compressed APK failed checksum verification: {name}')
+            with archive.open('rb') as f:
+                entries[archive.name] = hashlib.file_digest(f, 'sha256').hexdigest()
+            upload_names[archive.name] = public_name + '.zip'
+            print(f'Compressed {name}: {path.stat().st_size} -> {archive.stat().st_size} bytes',
+                  flush=True)
+        else:
+            upload_names[name] = public_name
+    # Publish checksums for the exact downloadable files (including ZIPs).
+    names = upload_names
+    sums.write_text(''.join(f'{entries[n]}  {names[n]}\n' for n in sorted(names)),
+                    encoding='utf-8')
     entries[sums.name] = hashlib.sha256(sums.read_bytes()).hexdigest()
     token = os.environ['GITEE_RELEASE_TOKEN']
     if not token:
@@ -47,7 +77,7 @@ def publish(tag, folder):
     if not rel:
         branch = api('GET', '')['default_branch']
         rel = api('POST', '/releases', data=dict(tag_name=tag, target_commitish=branch,
-                  name=f'毕兹辞谱 {tag}', body=f'Android APK · https://github.com/luggroo/bizic-keyboard/releases/tag/{tag}'))
+                  name=f'毕兹辞谱 {tag}', body=f'Android APK · https://github.com/luggroo/bizic-apps/releases/tag/{tag}'))
     endpoint = f"/releases/{int(rel['id'])}/attach_files"
 
     def upload(name):
@@ -86,9 +116,18 @@ def publish(tag, folder):
                 raise RuntimeError(f'Cannot verify public download: {name}')
             time.sleep(5 * (attempt + 1))
 
-    # Serve the small typing editions early. Publish the checksum list last.
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(upload, sorted(names, key=lambda n: (folder / n).stat().st_size)))
+    # Upload one attachment at a time in actual transfer-size order.
+    # Continue with the remaining files if one fails; do not publish a
+    # complete checksum list until every APK/ZIP has been verified.
+    failed = []
+    for name in sorted(names, key=lambda n: ((folder / n).stat().st_size, n)):
+        try:
+            upload(name)
+        except (RuntimeError, ValueError, requests.RequestException) as exc:
+            print(f'Failed {name}: {exc}', flush=True)
+            failed.append(name)
+    if failed:
+        raise RuntimeError('Unverified Gitee files: ' + ', '.join(failed))
     upload(sums.name)
 
 
