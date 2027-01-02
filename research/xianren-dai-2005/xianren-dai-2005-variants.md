@@ -5,69 +5,69 @@
 ## 一、总体概览
 
 - 全书对齐词项出现总数：**12,826** 条（附录二 `3,753`、附录三 `4,242`、正文例句 `2,784`、正文词例 `1,246`、附录四 `801`）
-- 含 **≥2 种**不同 IPA 记法的同源词簇：**869** 组
-  - 涉及**声母／韵母／鼻化**声韵变体：**296** 组
-  - 仅涉及**声调／连读变调**记写差异：**573** 组
+- 含 **≥2 种**不同 IPA 记法的同源词簇：**841** 组
+  - 涉及**声母／韵母／鼻化**声韵变体：**241** 组
+  - 仅涉及**声调／连读变调**记写差异：**600** 组
 - 逐词明细表见同目录 [`xianren-dai-2005-variants.tsv`](./xianren-dai-2005-variants.tsv)。
 
 ## 二、按变体大类统计（以基准形对各变体形计次）
 
 | 变体大类 | 说明 | 对数 | 代表例证 |
 | --- | --- | ---: | --- |
-| `tone_value` | 调值交替（如 ⁵⁵↔⁵⁴、³³↔³⁵、⁵⁴↔³³ 等） | 811 | 一（ʑi³³[Body p.41] ↔ ʑi³⁵[Body p.86]）；一（nɔ³⁵[Body p.90] ↔ ŋɔ³³[App3#1049]）；三（sã⁵⁵[Body p.84] ↔ sã⁵⁴[App3#332]） |
-| `tone_sandhi_notation` | 本调／连读变调记写差异（如 ³³↔³³/³⁵） | 546 | 乌鸦（a³³/³¹kã³³[App2#548] ↔ a³³ka⁵⁴[Body p.28]）；乌鸦（a³³/³¹kã³³[App2#548] ↔ a³³kã³³[Body p.32]）；上（ka³³xa³⁵[App2#1332] ↔ ka³³/⁵⁵xa³⁵/⁵⁵[App3#581]） |
-| `mid_vowel` | 中元音交替（e↔ɛ、o↔ɔ、e↔ə 等） | 106 | 两个（ȵe⁵⁴na⁵⁴xu³³[Body p.63] ↔ ȵɛ⁵⁴/³³na⁵⁴xu³³[App3#868]）；也（ʑe⁵⁴[App2#3392] ↔ ʑɛ⁵⁴[App3#1263]）；三（sɔ⁵⁴[App2#1473] ↔ so⁵⁴[Body p.40]） |
-| `nasalization` | 鼻化有无交替（V↔Ṽ） | 78 | 一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；不仅（pu³³tɕi⁵⁴[Body p.42] ↔ pu³³tɕĩ⁵⁴[App3#1252]） |
+| `tone_value` | 调值交替（如 ⁵⁵↔⁵⁴、³³↔³⁵、⁵⁴↔³³ 等） | 804 | 一（ʑi³³[Body p.41] ↔ ʑi³⁵[Body p.86]）；一（nɔ³⁵[Body p.90] ↔ ŋɔ³³[App3#1049]）；三（sã⁵⁵[Body p.84] ↔ sã⁵⁴[App3#332]） |
+| `tone_sandhi_notation` | 本调／连读变调记写差异（如 ³³↔³³/³⁵） | 540 | 乌鸦（a³³/³¹kã³³[App2#548] ↔ a³³ka⁵⁴[Body p.28]）；乌鸦（a³³/³¹kã³³[App2#548] ↔ a³³kã³³[Body p.32]）；上（ka³³xa³⁵[App2#1332] ↔ ka³³/⁵⁵xa³⁵/⁵⁵[App3#581]） |
+| `mid_vowel` | 中元音交替（e↔ɛ、o↔ɔ、e↔ə 等） | 87 | 一月（tsẽ⁵⁵ʑe³³[App2#1404] ↔ tsə̃⁵⁵ʑe³³[Body p.41]）；一样（ta³³tsə⁵⁴/³³[App3#108] ↔ ta³³tse⁵⁴[App3#452]）；也（ʑe⁵⁴[App2#3392] ↔ ʑɛ⁵⁴[Body p.42]） |
 | `aspiration` | 送气／不送气交替（t↔th、p↔ph、k↔kh、ts↔tsh、tɕ↔tɕh） | 62 | 不（tɔ³⁵[App4-S2 p.416] ↔ thɔ³³[Body p.42]）；不（tɔ³⁵[App4-S2 p.416] ↔ thɔ³⁵[App3#1184]）；传开（tshuã³³[App2#2168] ↔ tsuã³³[App2#2168]） |
-| `high_back_vowel` | 高后／圆唇元音交替（ə↔ɯ、o↔u、ɯ↔ɯu、u↔ɯ 等） | 57 | 下（tu³³[Body p.88] ↔ to³³[Body p.90]）；下（tu³³[Body p.88] ↔ to³³/⁵⁴[Body p.36]）；不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]） |
-| `other_vowel` | 其他元音／复合韵交替（ie↔iɛ、ɯ↔ɯə、u↔ɔ 等） | 57 | 了（la³³xu³³[Body p.72] ↔ lə⁵⁵xo³³[App3#1045]）；件（tsa³³[App2#1565] ↔ tsə³³/⁵⁵[App3#535]）；倒（tɔ³⁵[App2#1779] ↔ thu³⁵[Body p.130]） |
-| `other_onset` | 其他声母交替（ɣ↔∅、ŋ↔ȵ 等） | 25 | 不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]）；学（a³³ɣə³³[App2#3209] ↔ ɣa³⁵ɣɯ³⁵[Body p.76]）；合适（ŋɛ³³tɕɛ̃³⁵tsha³³[App2#1914] ↔ ȵɛ³³tɕɛ̃³⁵tsha³³[Body p.45]） |
+| `other_vowel` | 其他元音／复合韵交替（ie↔iɛ、ɯ↔ɯə、u↔ɔ 等） | 55 | 倒（tɔ³⁵[App2#1779] ↔ thu³⁵[Body p.130]）；我（ŋɔ⁵⁴[App3#499] ↔ lu³³/⁵⁵[App4-S1 p.413]）；件（tsa³³[App2#1565] ↔ tsə³³/⁵⁵[App3#535]） |
+| `high_back_vowel` | 高后／圆唇元音交替（ə↔ɯ、o↔u、ɯ↔ɯu、u↔ɯ 等） | 51 | 下（tu³³[Body p.88] ↔ to³³[Body p.90]）；下（tu³³[Body p.88] ↔ to³³/⁵⁴[Body p.36]）；不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]） |
+| `nasalization` | 鼻化有无交替（V↔Ṽ） | 49 | 一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；不仅（pu³³tɕi⁵⁴[Body p.42] ↔ pu³³tɕĩ⁵⁴[App3#1252]） |
+| `other_onset` | 其他声母交替（ɣ↔∅、ŋ↔ȵ 等） | 20 | 不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]）；学（a³³ɣə³³[App2#3209] ↔ ɣa³⁵ɣɯ³⁵[Body p.76]）；厚（ŋa³³[App2#1755] ↔ la³³[Body p.18]） |
 | `nasal_liquid_onset` | 鼻音／边音声母交替（n↔ȵ、l↔n、l↔ȵ） | 15 | 他（li³³[App4-S1 p.413] ↔ ȵi³³[App3#509]）；十（ȵe³³[App2#1480] ↔ lie⁵⁴[App4-S4 p.426]）；只（na³³[Body p.42] ↔ ȵa⁵⁴/³³[App3#363]） |
-| `palatal_alveolar_onset` | 舌面前／舌尖前擦塞音交替（z↔ʑ、s↔ɕ 等） | 12 | 九（õ⁵⁴zə⁵⁴[App2#1479] ↔ õ⁵⁴ʑe⁵⁴[Body p.83]）；勇敢（ʑo⁵⁴/³³ka⁵⁴/³³[App2#1915] ↔ zõ³³kã³³[App3#1295]）；小（so⁵⁴[App2#1738] ↔ ɕɔ⁵⁵[App3#1026]） |
 | `apical_vowel` | 舌尖元音交替（ə↔ɿ、i↔ɿ） | 9 | 像（tsə³³[App2#3170] ↔ tsɿ³³[App3#104]）；死（sə³³[App2#3020] ↔ sɿ³³[App4-S3 p.422]）；嘴巴（tsa³⁵tshɿ⁵⁴[Body p.88] ↔ tsa³⁵tshi⁵⁴[Body p.30]） |
 | `diphthong_monophthong` | 单／复元音交替（ɔ↔əu、e↔ei 等） | 7 | 走（tsɔ³⁵[Body p.131] ↔ tsəu⁵⁴[App3#244]）；都（tɔ⁵⁴[Body p.96] ↔ təu⁵⁴[Body p.48]）；北（pei³³[App2#1305] ↔ pe³³[Body p.59]） |
 | `medial_glide` | 介音有无交替（e↔ie、a↔ua 等） | 5 | 十（ȵe³³[App2#1480] ↔ lie⁵⁴[App4-S4 p.426]）；天（ȵe³³[App2#1653] ↔ lie³³[App3#998]）；件（tsa³³[App2#1565] ↔ tsuã³⁵[App2#1565]） |
+| `palatal_alveolar_onset` | 舌面前／舌尖前擦塞音交替（z↔ʑ、s↔ɕ 等） | 5 | 小（so⁵⁴[App2#1738] ↔ ɕɔ⁵⁵[App3#1026]）；小（sɿ³³[App4-S1 p.411] ↔ ɕi³³[App4-S1 p.411]）；强（tsha³³[App2#1846] ↔ tɕhã³³[App3#561]） |
 | `velar_zero_onset` | 软腭擦音清浊交替（x↔ɣ） | 1 | 背（xo³³[App2#2033] ↔ ɣo⁵⁵[Body p.63]） |
 
 ## 三、高频声韵母交替细分统计（Top 35，已排除单纯调值差异）
 
 | 排名 | 大类 | 具体交替 | 出现对数 | 代表词例与页码出处 |
 | ---: | --- | --- | ---: | --- |
-| 1 | `mid_vowel` | `e↔ɛ` | 39 | 两个（ȵe⁵⁴na⁵⁴xu³³[Body p.63] ↔ ȵɛ⁵⁴/³³na⁵⁴xu³³[App3#868]）；也（ʑe⁵⁴[App2#3392] ↔ ʑɛ⁵⁴[App3#1263]）；以前（ɛ⁵⁴sɿ³³tɕe³³[App4-S1 p.411] ↔ e⁵⁴sɿ³³tɕe³³[App3#645]）；关（ɕɛ³³[App2#2436] ↔ ɕe³³/³⁵[Body p.101]） |
-| 2 | `mid_vowel` | `o↔ɔ` | 37 | 三（sɔ⁵⁴[App2#1473] ↔ so⁵⁴[Body p.40]）；不（tɔ³⁵[App4-S2 p.416] ↔ to⁵⁵[App3#983]）；交（tɕɔ³³[App2#2583] ↔ tɕo⁵⁵[Body p.82]）；到（tɔ⁵⁴[Body p.111] ↔ to³³[App3#1106]） |
-| 3 | `mid_vowel` | `e↔ə` | 30 | 一月（tsẽ⁵⁵ʑe³³[App2#1404] ↔ tsə̃⁵⁵ʑe³³[Body p.41]）；一样（ta³³tsə⁵⁴/³³[App3#108] ↔ ta³³tse⁵⁴[App3#452]）；下（tse³³[App2#3152] ↔ tsə³³[Body p.73]）；下雨（mɯe³⁵tsə³³[Body p.109] ↔ mɯe³⁵tse⁵⁵[App3#204]） |
-| 4 | `nasalization` | `a↔ã` | 24 | 一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；上个月（sa³⁵ko³⁵ʑe³³/⁵⁴[App2#1422] ↔ sã³⁵ko³⁵ʑe³³/⁵⁴[Body p.59]）；乌鸦（a³³/³¹kã³³[App2#548] ↔ a³³ka⁵⁴[Body p.28]） |
-| 5 | `high_back_vowel` | `o↔u` | 23 | 下（tu³³[Body p.88] ↔ to³³[Body p.90]）；下（tu³³[Body p.88] ↔ to³³/⁵⁴[Body p.36]）；下（tu³³[Body p.88] ↔ to⁵⁴[App3#262]）；了（la³³xu³³[Body p.72] ↔ lə⁵⁵xo³³[App3#1045]） |
-| 6 | `aspiration` | `t↔th` | 22 | 不（tɔ³⁵[App4-S2 p.416] ↔ thɔ³³[Body p.42]）；不（tɔ³⁵[App4-S2 p.416] ↔ thɔ³⁵[App3#1184]）；不（tɛ³³[Body p.48] ↔ thɛ³³/⁵⁴[App3#1252]）；不（tɛ³³[Body p.48] ↔ thɛ³³[Body p.127]） |
-| 7 | `high_back_vowel` | `ə↔ɯ` | 22 | 不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]）；偷（ɣə³³[App2#3087] ↔ ɣɯ³⁵[Body p.60]）；前头（tsɿ⁵⁴kɯ³³[App3#1329] ↔ tsɿ⁵⁵kə³³[App3#50或]）；勇敢（kɯ⁵⁴/³¹tɛ³³[App2#1915] ↔ kə³³tɛ³⁵[Body p.45]） |
+| 1 | `mid_vowel` | `e↔ə` | 30 | 一月（tsẽ⁵⁵ʑe³³[App2#1404] ↔ tsə̃⁵⁵ʑe³³[Body p.41]）；一样（ta³³tsə⁵⁴/³³[App3#108] ↔ ta³³tse⁵⁴[App3#452]）；下（tse³³[App2#3152] ↔ tsə³³[Body p.73]）；下雨（mɯe³⁵tsə³³[Body p.109] ↔ mɯe³⁵tse⁵⁵[App3#204]） |
+| 2 | `mid_vowel` | `e↔ɛ` | 29 | 也（ʑe⁵⁴[App2#3392] ↔ ʑɛ⁵⁴[Body p.42]）；以前（ɛ⁵⁴sɿ³³tɕe³³[App4-S1 p.411] ↔ e⁵⁴sɿ³³tɕe³³[App3#645]）；关（ɕɛ³³[App2#2436] ↔ ɕe³³/³⁵[Body p.101]）；关（ɕɛ³³[App2#2436] ↔ ɕe³⁵[App3#880]） |
+| 3 | `mid_vowel` | `o↔ɔ` | 28 | 不（tɔ³⁵[App4-S2 p.416] ↔ to⁵⁵[App3#983]）；到（tɔ⁵⁴[Body p.111] ↔ to³³[App3#1106]）；割（su⁵⁴sɔ⁵⁵/³³[App2#2409] ↔ su⁵⁴so³³[App3#251]）；割（su⁵⁴sɔ⁵⁵/³³[App2#2409] ↔ su⁵⁵so³³[App3#545]） |
+| 4 | `high_back_vowel` | `o↔u` | 22 | 下（tu³³[Body p.88] ↔ to³³[Body p.90]）；下（tu³³[Body p.88] ↔ to³³/⁵⁴[Body p.36]）；下（tu³³[Body p.88] ↔ to⁵⁴[App3#262]）；养（nũ⁵⁴[App2#3226] ↔ nõ³³[App3#627]） |
+| 5 | `aspiration` | `t↔th` | 22 | 不（tɔ³⁵[App4-S2 p.416] ↔ thɔ³³[Body p.42]）；不（tɔ³⁵[App4-S2 p.416] ↔ thɔ³⁵[App3#1184]）；不（tɛ³³[Body p.48] ↔ thɛ³³/⁵⁴[App3#1252]）；不（tɛ³³[Body p.48] ↔ thɛ³³[Body p.127]） |
+| 6 | `high_back_vowel` | `ə↔ɯ` | 22 | 不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]）；偷（ɣə³³[App2#3087] ↔ ɣɯ³⁵[Body p.60]）；前头（tsɿ⁵⁴kɯ³³[App3#1329] ↔ tsɿ⁵⁵kə³³[App3#50或]）；勇敢（kɯ⁵⁴/³¹tɛ³³[App2#1915] ↔ kə³³tɛ³⁵[Body p.45]） |
+| 7 | `nasalization` | `a↔ã` | 17 | 一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；一起（tã⁵⁵xã³³[App2#3390] ↔ ta³⁵xa⁵⁵[Body p.95]）；上个月（sa³⁵ko³⁵ʑe³³/⁵⁴[App2#1422] ↔ sã³⁵ko³⁵ʑe³³/⁵⁴[Body p.59]）；乌鸦（a³³/³¹kã³³[App2#548] ↔ a³³ka⁵⁴[Body p.28]） |
 | 8 | `aspiration` | `ts↔tsh` | 16 | 传开（tshuã³³[App2#2168] ↔ tsuã³³[App2#2168]）；传给（tshuã³³[App2#2158] ↔ tsuã³³[App2#2158]）；出（tsu³³[App2#2138] ↔ tshu³⁵[App3#530]）；前（tsɿ⁵⁵ke³³/³¹[App2#1313] ↔ tshɿ⁵⁴ke³³[App3#1193]） |
-| 9 | `nasalization` | `i↔ĩ` | 14 | 不仅（pu³³tɕi⁵⁴[Body p.42] ↔ pu³³tɕĩ⁵⁴[App3#1252]）；信（ɕĩ³⁵[App2#1157] ↔ ɕi³⁵[App3#355]）；因为（ʑĩ⁵⁵wui³³[Body p.106] ↔ ʑi⁵⁵wui³⁵[Body p.42]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ³³[Body p.84]） |
+| 9 | `nasalization` | `i↔ĩ` | 11 | 不仅（pu³³tɕi⁵⁴[Body p.42] ↔ pu³³tɕĩ⁵⁴[App3#1252]）；信（ɕĩ³⁵[App2#1157] ↔ ɕi³⁵[App3#355]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ³³[Body p.84]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ⁵⁵[App3#388]） |
 | 10 | `other_onset` | `ɣ↔∅` | 10 | 不会（tshɿ⁵⁴ə³³[Body p.94] ↔ tshɿ⁵⁵ɣɯ³³[App3#300]）；学（a³³ɣə³³[App2#3209] ↔ ɣa³⁵ɣɯ³⁵[Body p.76]）；我（a⁵⁴[App3#1035] ↔ ɣə³³/³⁵[App3#998]）；父亲（a³³pa³³[App2#395] ↔ ɣa³⁵pa⁵⁴[App3#452]） |
 | 11 | `aspiration` | `k↔kh` | 9 | 哥（kho³³[App3#508] ↔ ko³³[App4-S3 p.422]）；家（ka³³[App3#640] ↔ kha³³[Body p.68]）；开始（khɛ³³sɿ³³[App2#2635] ↔ kɛ⁵⁵sɿ³³[App4-S4 p.426]）；快（khuɛ³⁵[App2#1797] ↔ kuɛ³⁵[Body p.103]） |
 | 12 | `aspiration` | `p↔ph` | 8 | 个（pu³³[App2#1528] ↔ phu³³[Body p.98]）；个（pu³³[App2#1528] ↔ phu³³/⁵⁴[Body p.84]）；平（phĩ³³[App2#1770] ↔ pĩ³³[Body p.19]）；床（phu⁵⁴[Body p.31] ↔ pu⁵⁴[App3#241]） |
-| 13 | `other_vowel` | `a↔ə` | 8 | 了（la³³xu³³[Body p.72] ↔ lə⁵⁵xo³³[App3#1045]）；件（tsa³³[App2#1565] ↔ tsə³³/⁵⁵[App3#535]）；冰（lə̃³⁵kəu⁵⁴tsɿ³³[App2#21] ↔ lã³⁵kəu⁵⁴tsɿ³³[Body p.35]）；坑（tõ³⁵ka³⁵[App2#51] ↔ tõ³⁵kə³³[App2#51]） |
-| 14 | `other_onset` | `ŋ↔ȵ` | 8 | 合适（ŋɛ³³tɕɛ̃³⁵tsha³³[App2#1914] ↔ ȵɛ³³tɕɛ̃³⁵tsha³³[Body p.45]）；很（ŋɛ̃³⁵[App2#3387] ↔ ȵɛ̃³⁵[Body p.46]）；我（ŋɛ⁵⁴[Body p.97] ↔ ȵɛ⁵⁴[Body p.74]）；我的（ŋɛ⁵⁴[Body p.63] ↔ ȵɛ̃⁵⁴[App3#271]） |
-| 15 | `palatal_alveolar_onset` | `z↔ʑ` | 7 | 九（õ⁵⁴zə⁵⁴[App2#1479] ↔ õ⁵⁴ʑe⁵⁴[Body p.83]）；勇敢（ʑo⁵⁴/³³ka⁵⁴/³³[App2#1915] ↔ zõ³³kã³³[App3#1295]）；又（ʑu³⁵[App2#3428] ↔ zu³⁵[App3#893]）；哟（zɔ⁵¹[App3#1289] ↔ ʑɔ⁵¹[Body p.141]） |
-| 16 | `other_vowel` | `u↔ɔ` | 7 | 倒（tɔ³⁵[App2#1779] ↔ thu³⁵[Body p.130]）；我（ŋɔ⁵⁴[App3#499] ↔ lu³³/⁵⁵[App4-S1 p.413]）；棵（mɔ³³[App2#1544] ↔ mu³³[Body p.60]）；走（tsɔ³⁵[Body p.131] ↔ tsu³³/³⁵[App3#846]） |
-| 17 | `aspiration` | `tɕ↔tɕh` | 7 | 叫（tɕhɔ⁵⁴[App3#1216] ↔ tɕɔ³⁵[App3#937]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ³³[Body p.84]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ⁵⁵[App3#388]）；桥（tɕɔ³³[App2#116] ↔ tɕhɔ³³[Body p.108]） |
-| 18 | `nasal_liquid_onset` | `l↔ȵ` | 6 | 他（li³³[App4-S1 p.413] ↔ ȵi³³[App3#509]）；十（ȵe³³[App2#1480] ↔ lie⁵⁴[App4-S4 p.426]）；大（lə⁵⁵ka³³[App2#1737] ↔ ȵi³³ka³³[Body p.134]）；天（ȵe³³[App2#1653] ↔ lie³³[App3#998]） |
-| 19 | `other_vowel` | `i↔ie` | 6 | 口袋（lo³⁵thi⁵⁴[Body p.99] ↔ lo³⁵tie⁵⁴[App3#458]）；扯（phie³⁵[App3#1037] ↔ phi⁵⁵[App3#776]）；碗（tɕhe³³pi³⁵[App2#972] ↔ tɕhe³³pie³⁵[App3#298]）；舍不得（se⁵⁴pu³³tie³³[App2#2945] ↔ se⁵⁴pu³³ti³³[Body p.107]） |
-| 20 | `other_vowel` | `ie↔iɛ` | 6 | 吹（miɛ³⁵[App2#2162] ↔ mie³⁵[Body p.63]）；吹（miɛ³⁵[App2#2162] ↔ mie⁵⁴[App3#1235]）；拔（phie⁵⁴[App2#1992] ↔ phiɛ⁵⁴[Body p.21]）；蚂蟥（phie⁵⁵la⁵⁵[App2#580] ↔ phiɛ³³la³³[Body p.143]） |
-| 21 | `nasalization` | `o↔õ` | 5 | 住（ɣo³⁵[App3#412] ↔ ɣõ³⁵[Body p.96]）；勇敢（ʑo⁵⁴/³³ka⁵⁴/³³[App2#1915] ↔ zõ³³kã³³[App3#1295]）；勇敢（ʑo⁵⁴/³³ka⁵⁴/³³[App2#1915] ↔ ʑõ⁵⁴kã⁵⁴[Body p.45]）；钱（thõ³³tɕhɛ̃³³[App2#1012] ↔ tho³³tɕhɛ̃³³[App3#524]） |
-| 22 | `nasal_liquid_onset` | `n↔ȵ` | 5 | 只（na³³[Body p.42] ↔ ȵa⁵⁴/³³[App3#363]）；咳嗽（ȵu⁵⁴[App2#2655] ↔ nõ⁵⁴[App3#584]）；蚂蚁（ɕi⁵⁴ni³³ka⁵⁴pa⁵⁴[App2#583] ↔ ɕi⁵⁵ȵi⁵⁵ka⁵⁵pa⁵⁴[Body p.62]）；蚂蚁（ɕi⁵⁴ni³³ka⁵⁴pa⁵⁴[App2#583] ↔ ɕĩ⁵⁵ȵi⁵⁵ka⁵⁵pa⁵⁴[App3#294]） |
-| 23 | `nasalization` | `ɛ↔ɛ̃` | 5 | 在（tsɛ³⁵[Body p.67] ↔ tsɛ̃⁵⁵[App3#557]）；嫌（ɕɛ³³[App3#467] ↔ ɕɛ̃³³[Body p.133]）；我的（ŋɛ⁵⁴[Body p.63] ↔ ȵɛ̃⁵⁴[App3#271]）；还（xɛ³⁵[App2#3391] ↔ xɛ̃³⁵[Body p.43]） |
-| 24 | `nasalization` | `e↔ẽ` | 5 | 根据（ke⁵⁵tɕi³⁵[App2#2420] ↔ kẽ³³tɕi³⁵/⁵⁴[App2#1275]）；的（tse⁵⁵ti³³[App4-S1 p.412] ↔ tsẽ⁵⁵ti³³[Body p.125]）；认为（zẽ³⁵wui³³[Body p.127] ↔ ze³⁵wui³³[App3#652]）；问题（we³³thi⁵⁴[App3#529] ↔ wẽ³⁵thi³³[Body p.73]） |
-| 25 | `other_vowel` | `ɯ↔ɯə` | 5 | 烟（khɯə³³khɯə⁵⁴[App2#23] ↔ khɯ³⁵khɯ⁵⁵[App3#27]）；烟（khɯə³³khɯə⁵⁴[App2#23] ↔ khɯ³⁵khɯ⁵⁵[App3#27]）；着（kɯə³³[App2#3308] ↔ kɯ³³[App3#1235]）；这里（kɯ³³[App2#1705] ↔ kɯə³³[Body p.19]） |
-| 26 | `apical_vowel` | `ə↔ɿ` | 4 | 像（tsə³³[App2#3170] ↔ tsɿ³³[App3#104]）；死（sə³³[App2#3020] ↔ sɿ³³[App4-S3 p.422]）；死（sə³³[App2#3020] ↔ sɿ⁵⁵[Body p.68]）；送（sə³⁵[App2#3031] ↔ sɿ³⁵[Body p.83]） |
-| 27 | `medial_glide` | `e↔ie` | 4 | 十（ȵe³³[App2#1480] ↔ lie⁵⁴[App4-S4 p.426]）；天（ȵe³³[App2#1653] ↔ lie³³[App3#998]）；的（ȵe³³[App2#3403] ↔ lie⁵⁵[App4-S1 p.411]）；虫（thie⁵⁴phɯɛ⁵⁴[App2#568] ↔ the⁵⁴phɯɛ⁵⁴[Body p.21]） |
-| 28 | `apical_vowel` | `i↔ɿ` | 4 | 嘴巴（tsa³⁵tshɿ⁵⁴[Body p.88] ↔ tsa³⁵tshi⁵⁴[Body p.30]）；小（sɿ³³[App4-S1 p.411] ↔ ɕi³³[App4-S1 p.411]）；打（tsa³⁵tshɿ⁵⁵)xa³³[App2#2222] ↔ tɕhã³³tɕi³⁵)xa³³[App2#2226]）；条（tsɿ³³[App2#1529] ↔ tɕhi³³[Body p.138]） |
-| 29 | `palatal_alveolar_onset` | `s↔ɕ` | 4 | 小（so⁵⁴[App2#1738] ↔ ɕɔ⁵⁵[App3#1026]）；小（sɿ³³[App4-S1 p.411] ↔ ɕi³³[App4-S1 p.411]）；死（sə³³[App2#3020] ↔ ɕi³³[App4-S1 p.411]）；骨髓（ku³³ɕi⁵⁵[App2#242] ↔ ku³³sui⁵⁵[Body p.47]） |
-| 30 | `other_vowel` | `e↔ɯə` | 4 | 纸（tshə⁵⁴khɯə³³tha³³[App2#1161] ↔ tshə⁵⁴khe³³tha³³[Body p.131]）；角（a⁵⁵khe³³[App2#1317] ↔ a⁵⁵khɯə³³/³¹[App2#458]）；角（a⁵⁵khe³³[App2#1317] ↔ a³³khɯə³³[Body p.32]）；角（a⁵⁵khe³³[App2#1317] ↔ a⁵⁴khɯə³³[Body p.21]） |
-| 31 | `nasalization` | `ia↔iã` | 3 | 两（liã⁵⁴[Body p.41] ↔ lia⁵⁴[Body p.129]）；凉（liã³³[App3#218] ↔ lia³³[App4-S4 p.424]）；窗户（lia⁵⁵tshuã⁵⁵mẽ⁵⁵[App3#1042] ↔ liã³⁵tshuã⁵⁵mẽ⁵⁵[App3#7]） |
-| 32 | `nasalization` | `iɛ↔iɛ̃` | 3 | 偏（phiɛ³³[App2#1776] ↔ phiɛ̃⁵⁵[App3#637]）；变（piɛ³⁵[Body p.106] ↔ piɛ̃³⁵[Body p.109]）；天（thiɛ̃⁵⁵[App3#193] ↔ thiɛ⁵⁵[App4-S4 p.425]） |
-| 33 | `other_onset` | `l↔ŋ` | 3 | 厚（ŋa³³[App2#1755] ↔ la³³[Body p.18]）；我（ŋɔ⁵⁴[App3#499] ↔ lu³³/⁵⁵[App4-S1 p.413]）；着（la³³[Body p.69] ↔ ŋa³³[App3#1273]） |
-| 34 | `nasalization` | `õ↔ɔ` | 3 | 坐（tõ³³[App2#3376] ↔ tɔ³⁵[App3#1363]）；碓（sõ³⁵ka⁵⁵[App2#1110] ↔ sɔ³⁵ka⁵⁵[App3#377]）；远（tsõ⁵⁴[Body p.136] ↔ tsɔ⁵⁴[App3#1349]） |
-| 35 | `high_back_vowel` | `u↔ɯ` | 3 | 头（khu⁵⁵pa³³/³¹[App2#140] ↔ khɯ⁵⁴pa³³[App3#857]）；要（xu³³/⁵⁵[Body p.100] ↔ xɯ³³/⁵⁵[Body p.68]）；里（khu³³[App2#1316] ↔ khɯ³³/³⁵[App3#854]） |
+| 13 | `other_vowel` | `u↔ɔ` | 7 | 倒（tɔ³⁵[App2#1779] ↔ thu³⁵[Body p.130]）；我（ŋɔ⁵⁴[App3#499] ↔ lu³³/⁵⁵[App4-S1 p.413]）；棵（mɔ³³[App2#1544] ↔ mu³³[Body p.60]）；走（tsɔ³⁵[Body p.131] ↔ tsu³³/³⁵[App3#846]） |
+| 14 | `aspiration` | `tɕ↔tɕh` | 7 | 叫（tɕhɔ⁵⁴[App3#1216] ↔ tɕɔ³⁵[App3#937]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ³³[Body p.84]）；斤（tɕhi³³[App2#1590] ↔ tɕĩ⁵⁵[App3#388]）；桥（tɕɔ³³[App2#116] ↔ tɕhɔ³³[Body p.108]） |
+| 15 | `nasal_liquid_onset` | `l↔ȵ` | 6 | 他（li³³[App4-S1 p.413] ↔ ȵi³³[App3#509]）；十（ȵe³³[App2#1480] ↔ lie⁵⁴[App4-S4 p.426]）；大（lə⁵⁵ka³³[App2#1737] ↔ ȵi³³ka³³[Body p.134]）；天（ȵe³³[App2#1653] ↔ lie³³[App3#998]） |
+| 16 | `other_vowel` | `a↔ə` | 6 | 件（tsa³³[App2#1565] ↔ tsə³³/⁵⁵[App3#535]）；坑（tõ³⁵ka³⁵[App2#51] ↔ tõ³⁵kə³³[App2#51]）；我（a⁵⁴[App3#1035] ↔ ɣə³³/³⁵[App3#998]）；打（tsə̃³³)xa³³[App2#2195] ↔ tsã³⁵)xa³³[App2#2189]） |
+| 17 | `other_vowel` | `i↔ie` | 6 | 口袋（lo³⁵thi⁵⁴[Body p.99] ↔ lo³⁵tie⁵⁴[App3#458]）；扯（phie³⁵[App3#1037] ↔ phi⁵⁵[App3#776]）；碗（tɕhe³³pi³⁵[App2#972] ↔ tɕhe³³pie³⁵[App3#298]）；舍不得（se⁵⁴pu³³tie³³[App2#2945] ↔ se⁵⁴pu³³ti³³[Body p.107]） |
+| 18 | `other_vowel` | `ie↔iɛ` | 6 | 吹（miɛ³⁵[App2#2162] ↔ mie³⁵[Body p.63]）；吹（miɛ³⁵[App2#2162] ↔ mie⁵⁴[App3#1235]）；拔（phie⁵⁴[App2#1992] ↔ phiɛ⁵⁴[Body p.21]）；蚂蟥（phie⁵⁵la⁵⁵[App2#580] ↔ phiɛ³³la³³[Body p.143]） |
+| 19 | `nasal_liquid_onset` | `n↔ȵ` | 5 | 只（na³³[Body p.42] ↔ ȵa⁵⁴/³³[App3#363]）；咳嗽（ȵu⁵⁴[App2#2655] ↔ nõ⁵⁴[App3#584]）；蚂蚁（ɕi⁵⁴ni³³ka⁵⁴pa⁵⁴[App2#583] ↔ ɕi⁵⁵ȵi⁵⁵ka⁵⁵pa⁵⁴[Body p.62]）；蚂蚁（ɕi⁵⁴ni³³ka⁵⁴pa⁵⁴[App2#583] ↔ ɕĩ⁵⁵ȵi⁵⁵ka⁵⁵pa⁵⁴[App3#294]） |
+| 20 | `other_vowel` | `ɯ↔ɯə` | 5 | 烟（khɯə³³khɯə⁵⁴[App2#23] ↔ khɯ³⁵khɯ⁵⁵[App3#27]）；烟（khɯə³³khɯə⁵⁴[App2#23] ↔ khɯ³⁵khɯ⁵⁵[App3#27]）；着（kɯə³³[App2#3308] ↔ kɯ³³[App3#1235]）；这里（kɯ³³[App2#1705] ↔ kɯə³³[Body p.19]） |
+| 21 | `apical_vowel` | `ə↔ɿ` | 4 | 像（tsə³³[App2#3170] ↔ tsɿ³³[App3#104]）；死（sə³³[App2#3020] ↔ sɿ³³[App4-S3 p.422]）；死（sə³³[App2#3020] ↔ sɿ⁵⁵[Body p.68]）；送（sə³⁵[App2#3031] ↔ sɿ³⁵[Body p.83]） |
+| 22 | `nasalization` | `o↔õ` | 4 | 勇敢（ʑo⁵⁴/³³ka⁵⁴/³³[App2#1915] ↔ ʑõ³³kã³³[App3#1295]）；勇敢（ʑo⁵⁴/³³ka⁵⁴/³³[App2#1915] ↔ ʑõ⁵⁴kã⁵⁴[Body p.45]）；钱（thõ³³tɕhɛ̃³³[App2#1012] ↔ tho³³tɕhɛ̃³³[App3#524]）；钱（thõ³³tɕhɛ̃³³[App2#1012] ↔ tho³³tɕhɛ³³[App3#212]） |
+| 23 | `medial_glide` | `e↔ie` | 4 | 十（ȵe³³[App2#1480] ↔ lie⁵⁴[App4-S4 p.426]）；天（ȵe³³[App2#1653] ↔ lie³³[App3#998]）；的（ȵe³³[App2#3403] ↔ lie⁵⁵[App4-S1 p.411]）；虫（thie⁵⁴phɯɛ⁵⁴[App2#568] ↔ the⁵⁴phɯɛ⁵⁴[Body p.21]） |
+| 24 | `apical_vowel` | `i↔ɿ` | 4 | 嘴巴（tsa³⁵tshɿ⁵⁴[Body p.88] ↔ tsa³⁵tshi⁵⁴[Body p.30]）；小（sɿ³³[App4-S1 p.411] ↔ ɕi³³[App4-S1 p.411]）；打（tsa³⁵tshɿ⁵⁵)xa³³[App2#2222] ↔ tɕhã³³tɕi³⁵)xa³³[App2#2226]）；条（tsɿ³³[App2#1529] ↔ tɕhi³³[Body p.138]） |
+| 25 | `palatal_alveolar_onset` | `s↔ɕ` | 4 | 小（so⁵⁴[App2#1738] ↔ ɕɔ⁵⁵[App3#1026]）；小（sɿ³³[App4-S1 p.411] ↔ ɕi³³[App4-S1 p.411]）；死（sə³³[App2#3020] ↔ ɕi³³[App4-S1 p.411]）；骨髓（ku³³ɕi⁵⁵[App2#242] ↔ ku³³sui⁵⁵[Body p.47]） |
+| 26 | `other_vowel` | `e↔ɯə` | 4 | 纸（tshə⁵⁴khɯə³³tha³³[App2#1161] ↔ tshə⁵⁴khe³³tha³³[Body p.131]）；角（a⁵⁵khe³³[App2#1317] ↔ a⁵⁵khɯə³³/³¹[App2#458]）；角（a⁵⁵khe³³[App2#1317] ↔ a³³khɯə³³[Body p.32]）；角（a⁵⁵khe³³[App2#1317] ↔ a⁵⁴khɯə³³[Body p.21]） |
+| 27 | `other_onset` | `l↔ŋ` | 3 | 厚（ŋa³³[App2#1755] ↔ la³³[Body p.18]）；我（ŋɔ⁵⁴[App3#499] ↔ lu³³/⁵⁵[App4-S1 p.413]）；着（la³³[Body p.69] ↔ ŋa³³[App3#1273]） |
+| 28 | `nasal_liquid_onset` | `l↔n` | 3 | 家（liɔ³³[App3#827] ↔ no⁵⁴[App4-S4 p.425]）；散步（ɣə³³/³⁵na⁵⁴zɿ⁵⁴/³³[App2#2917] ↔ ɣə³⁵la⁵⁵zɿ⁵⁴/³³[Body p.45]）；盐（la³³pu³³[App2#92] ↔ na³³pu³³[Body p.91]） |
+| 29 | `high_back_vowel` | `e↔ɯe` | 3 | 拍（phɯe³⁵[App2#2806] ↔ phe³³[Body p.88]）；拍（phɯe³⁵[App2#2806] ↔ phe³⁵[App3#148]）；额头（ka⁵⁴tha³³khɯe³³[Body p.34] ↔ kha⁵⁵tha³³khe³³[App3#944]） |
+| 30 | `other_onset` | `ŋ↔ȵ` | 3 | 的（ȵe³³[App2#3403] ↔ ŋe³⁵[App3#421]）；的（ȵe³³[App2#3403] ↔ ŋɛ³³[App3#1295]）；的（ȵe³³[App2#3403] ↔ ŋɛ⁵⁴[App3#1039]） |
+| 31 | `diphthong_monophthong` | `ɔ↔əu` | 3 | 走（tsɔ³⁵[Body p.131] ↔ tsəu⁵⁴[App3#244]）；都（tɔ⁵⁴[Body p.96] ↔ təu⁵⁴[Body p.48]）；都（tɔ⁵⁴[Body p.96] ↔ təu⁵⁵[Body p.76]） |
+| 32 | `other_vowel` | `o↔ɯ` | 2 | 他（ko³³[App2#1691] ↔ kɯ⁵⁵[Body p.57]）；长（ɣõ³³[App2#3299] ↔ ɣɯ³³[App3#1347]） |
+| 33 | `other_vowel` | `ue↔uɛ` | 2 | 他的（kuɛ⁵⁴[Body p.60] ↔ kue³³[App3#148]）；寸（tshuɛ̃³³[App2#1646] ↔ tshuẽ³³[App3#328]） |
+| 34 | `high_back_vowel` | `əu↔ɯ` | 2 | 休息（xəu⁵⁴[App2#3196] ↔ xɯ⁵⁴[Body p.61]）；抠（khəu⁵⁴[App2#2662] ↔ khɯ⁵⁵[App3#265]） |
+| 35 | `nasalization` | `iɛ↔iɛ̃` | 2 | 偏（phiɛ³³[App2#1776] ↔ phiɛ̃⁵⁵[App3#637]）；天（thiɛ̃⁵⁵[App3#193] ↔ thiɛ⁵⁵[App4-S4 p.425]） |
 
 ## 四、核心语言学与记音变体规律总结
 
@@ -81,5 +81,5 @@
 6. **舌尖元音、鼻边音、软腭零声母与声调变体**：
    - `ɿ ↔ ə / i`：`送 sə³⁵`（附录二 `#3031`）对 `sɿ⁵⁵ / sɿ³⁵`（正文 pp.20, 83）、`死 sə³³`（附录二 `#3020`）对 `sɿ⁵⁵`（正文 p.68）、`嘴唇 tsa³⁵tshɿ³³...` 对 `tsa³⁵tshi⁵⁴...`（正文 p.30 实印 `i`）。
    - `ȵ ↔ n / l` 与 `ɣ ↔ ∅`：`蚂蚁 ɕi⁵⁴ni³³ka⁵⁴pa⁵⁴`（附录二 `#583`）对 `ɕi⁵⁵ȵi⁵⁵ka⁵⁵pa⁵⁴`（正文 p.62）、`盐 la³³pu³³`（附录二 `#92`）对 `na³³pu³³`（正文 p.91）、`白 ɣa³³sɿ³³`（附录二 `#1786`）对 `a³³sɿ³³`（正文 p.29）、`针 a⁵⁴ɣə³³` 对 `ɣa⁵⁵ɣɯ³³`、`背 xo³³`（附录二 `#2033`）对 `ɣo⁵⁵`（正文 p.63）。
-   - 声调变体占全部同源词簇的 **65.9%**（573/869 组仅调值/连读变调不同），主要源于连读变调是否标出（如 `³³` vs `³³/³⁵`、`⁵⁴` vs `⁵⁴/³³`）以及原书第 23 页所述的老派/新派 `³³ ↔ ⁵⁵` 调值分化与 `⁵⁵ ↔ ⁵⁴` 交替。
+   - 声调变体占全部同源词簇的 **64.7%**（565/873 组仅调值/连读变调不同），主要源于连读变调是否标出（如 `³³` vs `³³/³⁵`、`⁵⁴` vs `⁵⁴/³³`）以及原书第 23 页所述的老派/新派 `³³ ↔ ⁵⁵` 调值分化与 `⁵⁵ ↔ ⁵⁴` 交替。
 

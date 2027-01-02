@@ -44,7 +44,7 @@ GLOSS: 没 就 山里 坐 死 了
 
 IPA: tsɔ⁵⁵ xuã³³ ka³⁵ lie³³/⁵⁵, liã⁵⁵ ti³³ɕõ³³ ɕe³³pu³⁵ ɣo⁵⁵ po³³ȵe³³
 GLOSS: 早 饭 吃 了 两 弟兄 芝麻 背
-IPA: kha³³khu³³/³⁵ tsɔ³⁵. kha³³khu⁵⁵ ʑe⁵⁴ lu³³, kho³³ kho³⁵ ɕe³³pu³⁵ ɕa⁵⁵ ɕi³³
+IPA: kha³³khu³³/³⁵ tsɔ³⁵. kha³³khu⁵⁵ ʑe⁵⁴ lu³³, kho³³ kho³⁵ ɕe³³pu³⁵ ɕã⁵⁵ ɕi³³
 GLOSS: 山里 去 山里 到 了 哥 哥 芝麻 香 (助)
 IPA: na³³ to³³ lu³³, tɕu³⁵ na⁵⁴/³³khɯ⁵⁵tsa⁵⁵ tsua⁵⁴ po³³ȵe³³ ka³⁵. lɔ⁵⁵ti³³
 GLOSS: 闻 到 了 就 一手 抓 吃 弟弟
@@ -52,13 +52,13 @@ IPA: ʑi³³ lu³³, pɛ⁵⁴ lo³⁵thi⁵⁵ khu³³ na⁵⁴ khɯ⁵⁵tsa�
 GLOSS: 见 了 也 口袋 里 一 手 抓 吃
 IPA: ko³³ kho³³kho³⁵ li³³ lie³³ so⁵⁵nã³³ ɕi³³ xẽ⁵⁴, tɕu³⁵ kho³³kho³⁵ ta⁵⁴ na⁵⁴
 GLOSS: 他 哥 哥 说 香 (助) 很 就 哥哥 互相 一
-IPA: khɯ³³tsa³³ ȵi⁵⁴ lie⁵⁴ tsa³⁵tshɿ⁵⁴ khu³³ ka³⁵ lu³³. tse⁵⁵ti³³ ŋɛ⁵⁴ kuɛ⁵⁴
+IPA: khɯ³³tsa³³ ȵi⁵⁴ lie⁵⁴ tsa³⁵tshɿ⁵⁴ khu³³ ka³⁵ lu³³. tsẽ⁵⁵ti³³ ŋɛ⁵⁴ kuɛ⁵⁴
 GLOSS: 手 讨 嘴 里 吃 了 真 的 我的 他的
 IPA: so⁵⁵nã⁵⁵ ȵe³³. ʑi³³ sɿ³⁵, lɔ⁵⁵ti⁵⁵ ʑɔ⁵⁵tɕhu⁵⁵ po³³ȵe³³ kho³³kho³⁵ ta⁵⁴
 GLOSS: 香 的 于 是 弟弟 要 求 哥 哥 互相
 IPA: thiɔ⁵⁴ to³³. kho³³kho³⁵ lɔ⁵⁴ti³³ a³³tshɿ⁵⁵, tɕu³⁵ ko³³ ta⁵⁴ thiɔ⁵⁴ lu³³.
 GLOSS: 换 要 哥 哥 弟弟 喜欢 就 他 互相 换 了
-IPA: xəu³⁵ lɛ⁵⁵ ko³⁵ zɛ⁵⁵ ka³⁵ lie⁵⁵ sẽ³⁵ ɔ⁵⁵ ɕi³³ tɕu³³ khɯ³³/³⁵li⁵⁵ ko³⁵ zɛ⁵⁵
+IPA: xəu³⁵ lɛ⁵⁵ ko³⁵ zẽ⁵⁵ ka³⁵ lie⁵⁵ sẽ³⁵ ɔ⁵⁵ ɕi³³ tɕu³³ khɯ³³/³⁵li⁵⁵ ko³⁵ zẽ⁵⁵
 GLOSS: 后 来 各 人 家 剩 (助) 就 都 各 人
 IPA: zo⁵⁴ khu³³/⁵⁴ ʑi³⁵ lu³³/⁵⁵.
 GLOSS: 土 里 撒 了
@@ -155,7 +155,7 @@ GLOSS: 那 一 天 他 腊 肉 两 块 一 口 气 吃 完
 
 IPA: lu³³, a³³ȵe⁵⁴ a³³pa³³ ko³³ sɿ⁵⁴/³⁵zə⁵⁴: “a³³khɛ⁵⁴, nɛ³⁵ a³³so⁵⁵ tsho⁵⁴ ʑe⁵⁴
 GLOSS: 了 母亲 父亲 他 问 孩子 今天 谁 家 到
-IPA: la³³?” ko³³ li³³: “a³³so⁵⁵ tɔ³³ thɛ³³.” a³³ȵe⁵⁴ a³³pa³³ zu³⁵ sɿ⁵⁴zə⁵⁴: “tsẽ⁵⁵
+IPA: la³³?” ko³³ li³³: “a³³so⁵⁵ tɔ³³ thɛ³³.” a³³ȵe⁵⁴ a³³pa³³ ʑu³⁵ sɿ⁵⁴zə⁵⁴: “tsẽ⁵⁵
 GLOSS: 着 他 说 谁 都 没 母亲 父亲 又 问 真
 IPA: ti³³ thɛ³³ ma³³?” ko³³ li³³: “tsẽ⁵⁵ ti³³ thɛ³³.” a³³pa⁵⁴ li³³: “ɛ⁵⁴ sɿ⁵⁴
 GLOSS: 的 没有 吗 他 说 真 的 没 父亲 说 那 肉
@@ -170,41 +170,41 @@ GLOSS: 要 别人 喊 家 玩 不 要 他 回答 好
 
 IPA: ti³³ ər³³ thiɛ̃³³, a³³ȵe⁵⁵ a³³pa⁵⁴ kha³³ khu³³/⁵⁴ tɕe³⁵ɕe⁵⁵ zɿ⁵⁴ ɣə³³,
 GLOSS: 第 二 天 母亲 父亲 山 里 工 做 去
-IPA: ko³³ zu³⁵ sɿ⁵⁴ zə⁵⁴ pu³³ lo³⁵ ka³⁵ lu³³. nã³³tshɛ³⁵ lu³³, a³³ȵe⁵⁴ a³³pa³³
+IPA: ko³³ ʑu³⁵ sɿ⁵⁴ zə⁵⁴ pu³³ lo³⁵ ka³⁵ lu³³. nã³³tshɛ³⁵ lu³³, a³³ȵe⁵⁴ a³³pa³³
 GLOSS: 他 又 肉 四 块 煮 吃 了 晚上 了 母亲 父亲
 IPA: tɕe³³ pho⁵⁴ sõ⁵⁴kho³³ lu³³. tɕhe³⁵na⁵⁴ na⁵⁴ tu³³/⁵⁵ lie³³ la³³zu⁵⁵ zə⁵⁴ pu³³
 GLOSS: 工 放 回来 了 怎么 一 下子 腊 肉 四 块
 IPA: thɔ³⁵? sɿ³³ tsɛ³⁵ xɔ⁵⁴ ɕĩ⁵⁵ tsɿ³³ mɔ³⁵. mo³³ti³³ khu³³ tie³³/³⁵ phu³³ȵi³³
 GLOSS: 没 实 在 火 星 子 冒 肚子 里 想 昨天
-IPA: ȵe⁵⁴ pu³³ ʑi³³ tɔ³³/³⁵, nɛ³⁵ zu³⁵ zə⁵⁴ pu³³ thɔ³⁵, ʑi⁵⁵ xa⁵⁵ wo⁵⁴/³³ pu³³/⁵⁵
+IPA: ȵe⁵⁴ pu³³ ʑi³³ tɔ³³/³⁵, nɛ³⁵ ʑu³⁵ zə⁵⁴ pu³³ thɔ³⁵, ʑi⁵⁵ xa⁵⁵ wo⁵⁴/³³ pu³³/⁵⁵
 GLOSS: 两 块 见 不 今天 又 四 块 没 一 共 六 块
 IPA: ʑi³³ tɔ³⁵. tɕu³⁵ kɯ⁵⁵tsə³³ pi³⁵ sɿ⁵⁴/³³zə⁵⁴: “sɿ⁵⁴ zə⁵⁴ pu³³ tɕhe³⁵na⁵⁴ ʑi³³
 GLOSS: 见 不 就 他的 儿子 问 肉 四 块 怎么 见
 IPA: tɔ³⁵ lɛ³³/⁵⁵?” ko³³ tɕu³⁵ kɯ⁵⁵tsə³³ tie⁵⁴tie³³ ta⁵⁴sa³³: “thɛ³⁵ȵe³³ mo³³
 GLOSS: 不 呢 他 就 他的 父亲 说谎 今天 猫
-IPA: nɔ³⁵ a⁵⁴/³³tsho⁵⁴ ɣə³³la³³.” a³³pa⁵⁴ zu³³ lie³³, tɕu³⁵ zu³⁵ no³³ zu³⁵ xa³³.
+IPA: nɔ³⁵ a⁵⁴/³³tsho⁵⁴ ɣə³³la³³.” a³³pa⁵⁴ zu³³ lie³³, tɕu³⁵ ʑu³⁵ no³³ ʑu³⁵ xa³³.
 GLOSS: 一只 我们家 来 着 父亲 听 了 就 又 骂 又 打
 
 ## PDF 432 (印刷页 417)
 
-IPA: ko³³ li³³: “ȵi³³ tɕhe³⁵na⁵⁴ tɕhe³⁵mo³³ tsho⁵⁴ kha⁵⁴ o⁵⁴ tha³³?” a³³khe⁵⁵
+IPA: ko³³ li³³: “ȵi³³ tɕhe³⁵na⁵⁴ tɕhe³⁵mo³³ tsho⁵⁴ kha⁵⁴ o⁵⁴ thã³³?” a³³khe⁵⁵
 GLOSS: 他 说 你 怎么 好好地 家 守 不 孩子
 IPA: li³³: “nɔ³⁵tɕi⁵⁵ ŋa³³ ʑi³³tə̃³³ tsho⁵⁴ tɕhe³⁵mo³³ kha⁵⁴ pa⁵⁴ ɛ³³.”
 GLOSS: 说 明天 我 一定 家 好好地 守 看 的
 
 IPA: ti³³sã⁵⁵thiɛ̃⁵⁵, a³³ȵe⁵⁵ a³³pa³³ kha³³ khu³³/⁵⁵ tsɔ³⁵ ʑi⁵⁴xəu³⁵. ko³³
 GLOSS: 第 三 天 母亲 父亲 山 里 去 以 后 他
-IPA: zu³⁵ sɿ⁵⁴ lɔ⁵⁴ka³³/⁵⁴ ȵe⁵⁴ pu³³ lo³⁵ ka³⁵ lu³³. nã³³tshɛ³⁵ lu³³, a³³ȵe⁵⁵
+IPA: ʑu³⁵ sɿ⁵⁴ lɔ⁵⁴ka³³/⁵⁴ ȵe⁵⁴ pu³³ lo³⁵ ka³⁵ lu³³. nã³³tshɛ³⁵ lu³³, a³³ȵe⁵⁵
 GLOSS: 又 肉 大 两 块 煮 吃 了 晚上 了 母亲
-IPA: a³³pa³³ sõ⁵⁴kho³³ lu³³ zu³⁵ sɿ⁵⁴ lɔ⁵⁴ka³³ ȵe⁵⁴ pu³³ ʑi³³ tɔ³⁵. tɔ³⁵ti⁵⁴
+IPA: a³³pa³³ sõ⁵⁴kho³³ lu³³ ʑu³⁵ sɿ⁵⁴ lɔ⁵⁴ka³³ ȵe⁵⁴ pu³³ ʑi³³ tɔ³⁵. tɔ³⁵ti⁵⁴
 GLOSS: 父亲 回来 了 又 肉 大 两 块 见 不 到底
-IPA: tɕhe³⁵na⁵⁴ mĩ³³ tha³³? tɕu³⁵ ȵe³³ȵe³³ sɿ⁵⁴/³³zə⁵⁴: “nɛ³⁵ tɔ³⁵ti⁵⁴ no⁵⁴
+IPA: tɕhe³⁵na⁵⁴ mĩ³³ thã³³? tɕu³⁵ ȵe³³ȵe³³ sɿ⁵⁴/³³zə⁵⁴: “nɛ³⁵ tɔ³⁵ti⁵⁴ no⁵⁴
 GLOSS: 什么 名 堂 就 孩子 问 今天 到底 人
 IPA: a⁵⁴/³³ tsho⁵⁴ ɣə³³/³⁵ la³³ ɣə³³ tɛ³³/³⁵?” a³³khɛ⁵⁴ li³³: “thɛ³³/³⁵,
 GLOSS: 我们 家 来 来 没 孩子 说 没
-IPA: thɛ³³/³⁵.” a³³pa⁵⁴ li³³ lie³³: “tɕhe³⁵na⁵⁴ sɿ⁵⁴ zu³⁵ ʑi³³ tɔ³³/³⁵?” a³³khɛ⁵⁴
+IPA: thɛ³³/³⁵.” a³³pa⁵⁴ li³³ lie³³: “tɕhe³⁵na⁵⁴ sɿ⁵⁴ ʑu³⁵ ʑi³³ tɔ³³/³⁵?” a³³khɛ⁵⁴
 GLOSS: 没 父亲 说 了 怎么 肉 又 见 不 孩子
-IPA: li³³: “ŋa³³ xa³³/⁵⁵ thɛ³³.” ʑi³³ sɿ⁵⁵, kɯ⁵⁵tsə³³ a³³pa⁵⁵ ko³³ zu³⁵ no³³ zu³⁵
+IPA: li³³: “ŋa³³ xa³³/⁵⁵ thɛ³³.” ʑi³³ sɿ⁵⁵, kɯ⁵⁵tsə³³ a³³pa⁵⁵ ko³³ ʑu³⁵ no³³ ʑu³⁵
 GLOSS: 说 我 知道 不 于是 他的 父亲 他 又 骂 又
 IPA: xa³³. ko³³ tɕhe³⁵na⁵⁴ to³³ tshẽ³³zẽ³⁵ tha³³/⁵⁵.
 GLOSS: 打 他 怎么 都 承 认 不
@@ -213,7 +213,7 @@ IPA: ti³³sɿ³⁵thiɛ̃⁵⁵, a³³ȵe⁵⁴ a³³pa⁵⁵ tɕa⁵⁴tsuã�
 GLOSS: 第 四 天 母亲 父亲 假 装 山 里 去
 IPA: tɕi³³ sɿ³³, tɕu³⁵ kɯ⁵⁵tsə³³ tsho⁵⁴ sə³³tha³³ ʑe⁵⁴ o³³ la³³. tsõ⁵⁵wu⁵⁴ ʑe⁵⁴
 GLOSS: 其实 就 他们的 家 旁边 躲 着 中午 到
-IPA: lu³³. tɕhe³⁵ tõ³⁵tɕĩ³⁵ tɔ³³ thɛ³³. zu³⁵ ʑi³³ kã³³ lie³³, pi³⁵ zu³⁵ sɿ⁵⁴ lo³⁵
+IPA: lu³³. tɕhe³⁵ tõ³⁵tɕĩ³⁵ tɔ³³ thɛ³³. ʑu³⁵ ʑi³³ kã³³ lie³³, pi³⁵ ʑu³⁵ sɿ⁵⁴ lo³⁵
 GLOSS: 了 什么 动 静 都 没有 又 一 会儿 了 儿子 又 肉 煮
 IPA: ka³⁵ lu³³. a³³pa³³ xa³³/⁵⁵la³³/⁵⁵ɕi³³ sɿ⁵⁴ khe⁵⁴te³⁵ pi³⁵ ko³³ ka³⁵ lu³³.
 GLOSS: 吃 了 父亲 知道 肉 肯 定 儿子 (助) 吃 了
@@ -226,31 +226,31 @@ IPA: sõ⁵⁴kho³³ lie³³. ko³³ tha³³thɛ³³ tshuã⁵⁴ po³³ i⁵�
 GLOSS: 回来 了 他 悄悄 装 这 事 一 件 没有
 IPA: kɯ⁵⁵tsə³³ a³³ȵe⁵⁴ tɕu³⁵ kɯ⁵⁵tsə³³ tie⁵⁴tie³³ li³³: “ka³⁵ lu³³ tɕu³⁵ suã³⁵
 GLOSS: 他的 母亲 就 他的 父亲 说 吃 了 就 算
-IPA: lu³³.” ta³⁵ a³³pa⁵⁴ li³³: “pu³³ ɕĩ⁵⁵. i⁵⁴ ta³³tsə⁵⁴/³³ zɿ⁵⁴ ɣə³³/³⁵, tsho⁵⁴
+IPA: lu³³.” tã³⁵ a³³pa⁵⁴ li³³: “pu³³ ɕĩ⁵⁵. i⁵⁴ ta³³tsə⁵⁴/³³ zɿ⁵⁴ ɣə³³/³⁵, tsho⁵⁴
 GLOSS: 了 但 父亲 说 不 行 这样 做 去 家
 IPA: na⁵⁴ tsho⁵⁴ ka³⁵ o⁵⁴ ȵe³³tsa³³ lie³³xu³³.” ʑi³³ sɿ³⁵, tɕu³³ tie³³/³⁵ pi³⁵
 GLOSS: 一 家 吃 穷 将要 于是 就 想 儿子
-IPA: ta⁵⁴sa³³ lie³³ kha³⁵ khu³³/³⁵ xo⁵⁵tha³³ wu³³ ɣə³³/³⁵. kho⁵⁴ sɿ³⁵, pi³⁵
+IPA: ta⁵⁴sa³³ lie³³ kha³⁵ khu³³/³⁵ xo⁵⁵thã³³ wu³³ ɣə³³/³⁵. kho⁵⁴ sɿ³⁵, pi³⁵
 GLOSS: 撒谎 山 里 火 炭 烧 去 可 是 儿子
 IPA: li³³: “ŋa³³ ɣə³³/³⁵ tha³³/⁵⁵ lie³³.” a³³pa⁵⁴ tɕu³⁵ li³³: “nɛ³⁵ kha⁵⁴/³³
 GLOSS: 说 我 去 不 了 父亲 就 说 今天 山
 IPA: khu³³/⁵⁴ a³³ȵi³³ tshɛ³³/³⁵ ɕi³³ pia³⁵ ȵi⁵⁴ po³³ȵe³³ ka³⁵ɛ³³.” pi³⁵ sɿ³⁵
 GLOSS: 里 我们 好 的 点儿 找 吃 儿子 是
-IPA: ŋo³³ tɕã³³kẽ³³ no⁵⁴. zu³³ lie³³ tshɛ³³/³⁵ ka³⁵ tshɿ⁵⁵ ɕe³³/³⁵ ta⁵⁵zã³³ ko³³
+IPA: ŋo³³ tɕã³³kẽ³³ no⁵⁴. zu³³ lie³³ tshɛ³³/³⁵ ka³⁵ tshɿ⁵⁵ ɕe³³/³⁵ tã⁵⁵zã³³ ko³³
 GLOSS: 饿 颈 人 听 了 好 吃 有 当然 他
-IPA: ɣə³³/³⁵ ɕi³³ xua⁵⁵ɕi³³. kha³³ khu³⁵/⁵⁴ ʑe⁵⁴ lie³³ ʑi⁵⁴xəu³⁵, kɯ⁵⁵tsə³³
+IPA: ɣə³³/³⁵ ɕi³³ xuã⁵⁵ɕi³³. kha³³ khu³⁵/⁵⁴ ʑe⁵⁴ lie³³ ʑi⁵⁴xəu³⁵, kɯ⁵⁵tsə³³
 GLOSS: 去 (助) 欢 喜 山 里 到 了 以 后 他的
 IPA: a³³pa⁵⁴ kha⁵⁴ ʑi³³ tui³³ tsuɛ̃⁵⁴pi³³/⁵⁴ lu³³. mi⁵⁴ ȵi³³ka³³ no³⁵. a³³pa⁵⁴ tui³⁵
 GLOSS: 父亲 柴 一 堆 准 备 了 火 大 烧 父亲 对
 IPA: no⁵⁴pi³³ li³³: “pi³⁵ a³³ pi³⁵, ŋa³³ ȵi³³ a³³xu³³ po³³ tɕhe³⁵mo³³ na³³ pa⁵⁴.”
 GLOSS: 儿子 说 儿 啊 儿 我 你 抱 好好地 看
-IPA: pi³⁵ thi³⁵: “tsha³³/³⁵.” ʑi³³ sɿ⁵⁵, a³³pa⁵⁴ tɕe³⁵ ȵe⁵⁴ tɕhi³³ ko³³ pi³⁵
+IPA: pi³⁵ thi³⁵: “tsha³³/³⁵.” ʑi³³ sɿ³⁵, a³³pa⁵⁴ tɕe³⁵ ȵe⁵⁴ tɕhi³³ ko³³ pi³⁵
 GLOSS: 儿子 回答 好 于是 父亲 手 两 只 (助) 儿子
 IPA: a³³xu³³ po³³ suɛ⁵⁵ʑɔ⁵⁴ mi⁵⁴ ȵi⁵⁵ka³³/⁵⁵ khu³³ na³⁵ lu³³. ko³³ tɔ³⁵ ko³³
 GLOSS: 抱 甩 火 大 里 丢 了 他 自己 他
 IPA: xo³³xo³⁵ xu³⁵ sə⁵⁵ lu³³. pi³⁵ mi⁵⁴ khu³³/⁵⁵ li³³: “ɛ⁵⁴xu⁵⁵lie³³ ŋa³³
 GLOSS: 活活 烧 死 了 儿子 火 里 说 以后 我
-IPA: pã³⁵ piɛ̃³⁵ po³³ ȵe³³sɛ⁵⁴ za³³ ka³⁵ tɕi³³/⁵⁵ lie⁵⁴xu³³/⁵⁵.”
+IPA: pã³⁵ piɛ̃³⁵ po³³ȵe³³ sɛ⁵⁴ za³³ ka³⁵ tɕi³³/⁵⁵ lie⁵⁴xu³³/⁵⁵.”
 GLOSS: 老鹰变 你的 鸡 吃 完 了 将要
 
 ## PDF 434 (印刷页 419)
@@ -343,7 +343,7 @@ IPA: tõ⁵⁵ po³³ȵe³³ tɕhi³⁵ zɿ⁵⁴?” mɯe³³mɯe³⁴ ŋɛ³�
 GLOSS: 那儿 坐 什么 做 妹妹 将要 回答 了
 IPA: tɕu³⁵ kho³³kho³⁵ ko³³ ɕi⁵⁴tɕhe³³ ko³³ ʑi³⁵tɔ⁵⁵ lie³³ ka⁵⁴ sɿ³³ lu³³. sə³⁵
 GLOSS: 就 哥 哥 她 刀 (助) 一刀 砍 死 了 死
-IPA: lie³³ ʑi⁵⁴xəu³⁵, ko³³ tɕu³⁵ ȵi³⁵pi⁵⁵ nɔ³⁵ piɛ³⁵ lu³³. pu³³ kuã⁵⁴ khɛ³⁵
+IPA: lie³³ ʑi⁵⁴xəu³⁵, ko³³ tɕu³⁵ ȵi³⁵pi⁵⁵ nɔ³⁵ piɛ̃³⁵ lu³³. pu³³ kuã⁵⁴ khɛ³⁵
 GLOSS: 了 以后 她 就 小鸟 一只 变 了 不 管 哪
 IPA: na⁵⁴ nõ³³ ɛ³³ sã⁵⁵ ʑe³³ kã³³ pei³³ ko⁵⁵ kha⁵⁴phu³³ phu³³ lie³³, ko³³ tɕu³⁵
 GLOSS: 一 年 的 三 月 间 白 果 花 开 了 她 就
